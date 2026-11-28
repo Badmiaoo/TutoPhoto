@@ -821,6 +821,16 @@ sources:
     label: "GitHub Docs, Evaluate expressions in workflows and actions, fonction cancelled : « Returns true if the workflow was canceled. » (l. 352-354) (fichier content/actions/reference/workflows-and-actions/expressions.md ; source lue dans le dépôt github/docs, commit 6dd875c du 27 novembre 2026, le 28 novembre 2026)"
     url: "https://raw.githubusercontent.com/github/docs/6dd875c27b0a1262bb71679e979059c80ff8de72/content/actions/reference/workflows-and-actions/expressions.md"
     read: 2026-11-28
+  - id: github-branch-protection-edit
+    group: "Outils"
+    label: "GitHub Docs, Managing a branch protection rule : contrôles requis, « Select Require status checks to pass before merging », « In the search field, search for status checks, selecting the checks you want to require » (l. 71 et 73) ; section « Editing a branch protection rule » (l. 101-108) : Settings (fragment data/reusables/repositories/sidebar-settings.md), puis, dans la barre de gauche, « In the \"Code, planning, and automation\" section of the sidebar, click Branches » (fragment data/reusables/repositories/repository-branches.md), « To the right of the branch protection rule you want to edit, click Edit », « Click Save changes » (fichier content/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/managing-a-branch-protection-rule.md ; source lue dans le dépôt github/docs, commit 6dd875c du 27 novembre 2026, le 28 novembre 2026)"
+    url: "https://raw.githubusercontent.com/github/docs/6dd875c27b0a1262bb71679e979059c80ff8de72/content/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/managing-a-branch-protection-rule.md"
+    read: 2026-11-28
+  - id: github-rulesets-edit
+    group: "Outils"
+    label: "GitHub Docs, Managing rulesets for a repository, section « Editing a ruleset » (l. 47-61) : Settings, puis « In the left sidebar, under \"Code, planning, and automation\", click Rulesets, then click Rulesets » (fragment data/reusables/repositories/repo-rulesets-settings.md, ainsi écrit) ; « On the \"Rulesets\" page, click the name of the ruleset you want to edit », « At the bottom of the page, click Save changes » (fragment data/reusables/repositories/edit-ruleset-steps.md) (fichier content/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/managing-rulesets-for-a-repository.md ; source lue dans le dépôt github/docs, commit 6dd875c du 27 novembre 2026, le 28 novembre 2026)"
+    url: "https://raw.githubusercontent.com/github/docs/6dd875c27b0a1262bb71679e979059c80ff8de72/content/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/managing-rulesets-for-a-repository.md"
+    read: 2026-11-28
   - id: actions-checkout-readme
     group: "Outils"
     label: "actions/checkout, README, au commit épinglé par les workflows (3d3c42e, v7.0.1) : « Only a single commit is fetched by default, for the ref/SHA that triggered the workflow. » (l. 31) ; fetch-depth, « Number of commits to fetch. 0 indicates all history for all branches and tags. », « Default: 1 » (l. 136-138) (lu le 28 novembre 2026)"

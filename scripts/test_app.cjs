@@ -1429,15 +1429,15 @@ async function checkPhoneLayout(browser, base, check) {
  * l'élément comme page.click ; poser le doigt, le glisser, le lever : Input.dispatchTouchEvent du protocole de Chromium
  * (touchStart, touchMove, touchEnd), par une session ouverte au premier geste. La page reçoit alors des pointerdown de
  * type « touch » (essai de la contre-vérification d'INT-13, profil iPhone 14, 14 novembre 2026 ; contrôle « gestes »,
- * étape « bruit »). Babylon.js 9.35.0 les prend dans deux entrées de la caméra (lu dans freeCameraMouseInput.js,
- * freeCameraTouchInput.js, freeCamera.pure.js et targetCamera.pure.js) : celle de la souris, qui accepte les touchers
- * (touchEnabled), ajoute à chaque déplacement du doigt sa part de rotation ; celle du toucher (singleFingerRotate,
- * app/src/scene.ts), à chaque image, tant que le doigt est posé et écarté de son point d'appui, remplace ce qui s'est
- * ainsi ajouté depuis l'image d'avant par une rotation de 1/200000 rad par pixel d'écart. Un glissé au doigt tourne
- * donc l'appareil bien moins qu'à la souris : surtout ce que les derniers déplacements, après la dernière image, ont
- * ajouté avant que le doigt se lève. Mesuré sur la machine de Claude, en rendu logiciel, depuis l'orientation de
- * départ : deux glissés de 150 px vers le haut relèvent l'appareil de 0,169 rad au doigt (profil android), de 0,748 rad
- * à la souris (profil ordinateur). Les contrôles qui tournent l'appareil répètent leurs glissés jusqu'à l'orientation
+ * étape « bruit »). Dans Babylon.js 9.35.0, la caméra de la scène (UniversalCamera, une TouchCamera) a une entrée de la
+ * souris et une entrée du toucher, et l'entrée de la souris ignore alors les touchers (touchEnabled faux,
+ * touchCamera.pure.js, _setupInputs ; relecture de la version 0.4.19, R1) : au doigt, seule l'entrée du toucher
+ * (singleFingerRotate, app/src/scene.ts) tourne l'appareil, à chaque image, tant que le doigt est posé et écarté de son
+ * point d'appui, de 1/200000 rad par pixel d'écart, versés à l'élan de la caméra (freeCameraTouchInput.js,
+ * targetCamera.pure.js). Ce qu'un glissé tourne dépend donc du nombre d'images faites pendant qu'il dure : en rendu
+ * logiciel, sur la machine de Claude, depuis l'orientation de départ, deux glissés de 150 px vers le haut relèvent
+ * l'appareil de 0,169 rad au doigt (profil android ; 0,170 sur l'iPhone 14 émulé, d'après la relecture), de 0,748 rad à
+ * la souris (profil ordinateur). Les contrôles qui tournent l'appareil répètent leurs glissés jusqu'à l'orientation
  * voulue (suivi du chien, inclinaison de l'étape « AF-S, zone L et AF-C », glissé d'après la rafale).
  */
 function gestures(page, context, touch) {
@@ -1702,13 +1702,16 @@ async function runProfile(browser, name, base, say, report) {
       const [nose, left, right] = points.split(" ").map((point) => point.split(",").map(Number));
       return Math.atan2(nose[0] - (left[0] + right[0]) / 2, -(nose[1] - (left[1] + right[1]) / 2));
     });
-  // Orientation de l'appareil lue par l'accès de la routine : lacet, tangage (positif vers le bas) et élan qui reste ;
-  // puis la même, une fois l'élan éteint (l'inertie de Babylon.js l'éteint en une seconde environ), 10 s au plus.
+  // Orientation de l'appareil lue par l'accès de la routine : lacet, tangage (positif vers le bas) et rotation de la
+  // dernière image ; puis la même, une fois l'élan éteint (l'inertie de Babylon.js l'éteint en une seconde environ) :
+  // rotation nulle et deux lectures égales, à 250 ms d'écart, 10 s au plus.
   const pose = () => page.evaluate(() => window.__tutophotoRoutine.pose());
   const settledPose = async () => {
+    let previous = null;
     let current = await pose();
-    for (let i = 0; i < 40 && current.turning > 0; i++) {
+    for (let i = 0; i < 40 && (current.turning > 0 || !previous || previous.yaw !== current.yaw || previous.pitch !== current.pitch); i++) {
       await page.waitForTimeout(250);
+      previous = current;
       current = await pose();
     }
     return current;
@@ -1778,8 +1781,10 @@ async function runProfile(browser, name, base, say, report) {
         )
         .catch(() => false));
     if (!ready || (step.fresh && !sim.fresh)) await reload(previous);
-    if (step.fresh) return;
+    // La page neuve sert à une seule étape (relecture de la version 0.4.19, R9).
+    const fresh = step.fresh;
     sim.fresh = false;
+    if (fresh) return;
     await page.evaluate((changes) => window.__tutophotoRoutine.reset(changes), step.start ? step.start(sim.initial) : {});
     // La vue de dessus se redessine toutes les 250 ms (ui/topView.ts) et l'autofocus mesure à son rythme.
     await page.waitForTimeout(500);
@@ -2900,12 +2905,14 @@ async function runProfile(browser, name, base, say, report) {
           const box = await page.locator("#frame").boundingBox();
           // Glissés vers la droite (lacet croissant) ou vers la gauche, de longueur proportionnelle à l'écart qui reste
           // jusqu'au milieu de la fenêtre : 400 px par radian, au moins 8 px (au-delà du seuil d'un toucher, 6 px), au plus
-          // 120 px. Un glissé de 120 px tourne l'appareil de 0,10 à 0,14 rad sur un écran de 1280 × 800 (contrôle d'après
-          // la rafale) et de 0,30 rad sur un Pixel 7 émulé (mesuré hors de la routine) : à 400 px par radian, chaque glissé
-          // reprend de 40 % à 100 % de l'écart, sans le dépasser.
+          // 120 px. À la souris, un glissé de 120 px tourne l'appareil de 0,10 à 0,14 rad sur un écran de 1280 × 800
+          // (contrôle d'après la rafale) et de 0,30 rad sur un Pixel 7 émulé (mesuré hors de la routine, avant la version
+          // 0.4.19) : à 400 px par radian, chaque glissé reprend de 40 % à 100 % de l'écart, sans le dépasser. Au doigt, il
+          // tourne bien moins (gestures, plus haut) : 17 puis 21 glissés pour aller et revenir, sur un Pixel 7 émulé
+          // (relecture de la version 0.4.19) ; d'où 60 glissés au plus au doigt, 30 à la souris.
           const turnTo = async (low, high) => {
             let current = await readYaw();
-            for (let i = 0; i < 30 && Number.isFinite(current) && !(current >= low && current <= high); i++) {
+            for (let i = 0; i < (g.touch ? 60 : 30) && Number.isFinite(current) && !(current >= low && current <= high); i++) {
               const error = (low + high) / 2 - current;
               const length = Math.min(120, Math.max(8, Math.round(Math.abs(error) * 400)));
               const step = Math.sign(error);

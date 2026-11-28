@@ -51,14 +51,16 @@ jobs:
         with:
           fetch-depth: 2
       - id: tri
-        # Noms de fichiers séparés par un octet nul (-z), lus sans être insérés dans la commande.
+        # Noms de fichiers séparés par un octet nul (-z), lus sans être insérés dans la commande ; sans la détection des
+        # renommages (--no-renames), qui ne donnerait que le nom d'arrivée d'un fichier sorti de app/ (relecture de la
+        # version 0.4.19, R4).
         run: |
           if [ "$GITHUB_EVENT_NAME" != "pull_request" ]; then
             echo "Lancement à la main : scénario et pages."
             { echo "scenario=true"; echo "pages=true"; } >> "$GITHUB_OUTPUT"
             exit 0
           fi
-          git diff -z --name-only HEAD^1 HEAD > "$RUNNER_TEMP/fichiers"
+          git diff -z --no-renames --name-only HEAD^1 HEAD > "$RUNNER_TEMP/fichiers"
           scenario=false
           pages=false
           if grep -zqE '^(app/|scripts/test_app\.cjs$|\.github/workflows/routine\.yml$)' "$RUNNER_TEMP/fichiers"; then
