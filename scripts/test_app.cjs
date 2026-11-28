@@ -169,8 +169,8 @@
 //   au départ » le ramène, à 0,3 m près ;
 // - avec --photo : la photo se calcule et n'est pas noire, sa légende commence par le mode et les réglages
 //   (« M · f/8 · 1/4000 s · ISO 6400 · 50 mm »), le bulletin qui la suit donne l'exposition et la zone nette, et le
-//   bruit au point visé mesuré sur la photo, dont la valeur se relit sur les pixels de la photo à 50 % près (Sujet 50,
-//   version 0.4.20), et la loupe de l'écran de revue fonctionne ; après « Photo entière », une seconde loupe sur la même photo montre le
+//   bruit au point visé mesuré sur la photo, dont la valeur se relit sur les pixels de la photo, aux bornes de
+//   noiseOnPhoto (plus bas ; Sujet 50, version 0.4.20), et la loupe de l'écran de revue fonctionne ; après « Photo entière », une seconde loupe sur la même photo montre le
 //   point touché (COD-14, version 0.3.62) ; une loupe suivie de « Revenir au viseur » pendant son calcul, écran de
 //   revue défilé en bas et bouton cliqué en son centre, est jetée, l'écran de revue reste fermé (COD-08 ; B1 de la
 //   relecture du Sujet 11) ; une photo en échec (canvas.toBlob mis en échec par la routine) après une bonne photo est
@@ -194,8 +194,9 @@
 // - avec --photo, rafale (BOI-12) : en Continu L à 5 vues par seconde, déclencheur tenu jusqu'à deux vues au
 //   moins, espacées de 0,2 s sur l'horloge de la scène, que l'écran de revue fait défiler ; indicateur d'équilibre
 //   coupé, en AF-C, zone automatique et détection des yeux, chacune des deux premières vues a sa ligne « bruit »,
-//   mesurée à l'œil de son instant, que l'animation de Sophia déplace : sa valeur se relit sur sa photo, et les deux
-//   valeurs diffèrent (Sujet 50, version 0.4.20) ;
+//   mesurée à l'œil de son instant, que l'animation de Sophia déplace : la légende de chacune nomme l'œil, les deux
+//   points visés diffèrent, la valeur de chacune se relit sur sa photo, et les deux valeurs diffèrent (Sujet 50,
+//   version 0.4.20) ;
 // - mise au point (MAP-04, MAP-05, MAP-09) : AF-S et point sélectif par défaut, comme le Z 6, lus juste après le
 //   chargement, avant tout réglage de la mise au point (constat INT-05 de l'audit, version 0.3.64) ; depuis AF-C en
 //   zone automatique, AF-S et point sélectif par la fenêtre « Mise au point » (étape « AF-S, zone L et AF-C ») ; en zone
@@ -1614,14 +1615,18 @@ async function runProfile(browser, name, base, say, report) {
   // (app/src/camera/optics.ts, sampleSquare, qui compte les lignes à partir du bas), et si le vert d'un de ses pixels est
   // saturé ou presque (250 ou plus sur 255).
   // Comparaison (noiseOnPhoto) : la valeur relue rapportée à celle du bulletin, de 0,8 à 1,25 pour une valeur de 0,01 ou
-  // plus (essais de la version 0.4.20 : de 0,98 à 1,05 sur des valeurs de 0,08 à 0,18), de 2/3 à 3/2 en deçà, où la
-  // quantification sur 8 bits et le JPEG pèsent plus (0,85 et 1,16 sur des valeurs de 0,0041 et 0,0013). Sur un carré en
-  // partie saturé, la photo borne ses pixels à 1 et sa moyenne passe sous la valeur d'avant le bruit : seule la borne
-  // haute vaut ; une valeur écrêtée (1 et au-delà) demande une moyenne relue de plus de 0,5. Ce que la comparaison voit :
-  // une mesure prise sur une autre image ou un autre carré (hors du centre, un retournement des lignes ; au centre exact
-  // du cadre, un retournement ne déplace pas le carré), sans la division par le nombre de rendus (facteur de 16 au
-  // moins) ou, pour une valeur de 0,01 ou plus, sans l'exposition (facteur de 1,41 à +0,5 IL, l'exposition des trois
-  // étapes qui la font).
+  // plus (essais, CI et contrôle final de la version 0.4.20 : de 0,93 à 1,07 sur des valeurs de 0,03 à 0,84), de 2/3 à
+  // 3/2 en deçà, où la quantification sur 8 bits et le JPEG pèsent plus (de 0,85 à 1,16 sur des valeurs de 0,0013 à
+  // 0,0046). Sur un carré en partie saturé, la photo borne ses pixels à 1 et sa moyenne passe sous la valeur d'avant le
+  // bruit : seule la borne haute vaut (de 0,97 à 1,00 sur des valeurs de 0,73 à 0,90) ; une valeur écrêtée (1 et
+  // au-delà) demande une moyenne relue de plus de 0,5. Ce que la comparaison voit : une mesure prise sur une autre image
+  // ou un autre carré (hors du centre, un retournement des lignes ; au centre exact du cadre, il ne déplace le carré que
+  // d'une ligne au plus : d'aucune sur 999 lignes, d'une sur 1500, cadre vertical) ; sans la division par le nombre de
+  // rendus (facteur de 16 au moins), là où la photo est sous 0,5 au point visé, la valeur, multipliée par ce nombre,
+  // sortant des bornes ou passant écrêtée sans que la moyenne relue dépasse 0,5 (de 0,06 à 0,26 à l'œil visé des étapes
+  // « défis » et « rafale », dans ces essais ; au centre de l'étape « photo et écran de revue », souvent clair, pas
+  // toujours) ; pour une valeur de 0,01 ou plus, sans l'exposition (facteur de 1,41 à +0,5 IL, l'exposition des trois
+  // étapes).
   const noiseLine = /^Bruit au point visé, sur la photo\u00a0: ((excellent|acceptable|insuffisant) \(signal\/bruit \d+:1\)|hautes lumières écrêtées, pas de rapport signal\/bruit)$/;
   const bulletinNoise = () =>
     page.evaluate(async () => {
@@ -2851,12 +2856,15 @@ async function runProfile(browser, name, base, say, report) {
         // hyperfocale vaut 2500 / (22 × 0,02875) ≈ 4 m : mise au point à 6,6 m, la zone nette va jusqu'à l'infini et le
         // fond photo est net (SIT-01 à reprendre), quel que soit le cadrage (vertical sur le profil Android, où la
         // poubelle sort du cadre).
-        const challengeShot = async (id, during = null) => {
+        const challengeShot = async (id, during = null, first = null) => {
           await page.click("#challenge-button");
           await page.check(`#challenge-dialog input[name="challenge"][value="${id}"]`);
           await page.click("#challenge-close");
           await g.tapElement("#shutter-button");
           await page.waitForFunction(() => !document.getElementById("review").hidden && document.getElementById("progress").hidden && !document.getElementById("review-bulletin").hidden, null, { timeout: 300000 });
+          // Ce qui doit être lu aussitôt l'écran de revue ouvert, avant la capture d'écran (le repère du viseur, que l'AF-C
+          // déplace ensuite).
+          if (first) await first();
           const text = await page.evaluate(() => document.getElementById("review-bulletin").innerText);
           if (outDir) await page.screenshot({ path: path.join(outDir, `${name}-defi-${id}.png`), timeout: 120000 });
           if (during) await during();
@@ -2873,25 +2881,36 @@ async function runProfile(browser, name, base, say, report) {
           .catch(() => undefined);
         let groupNoise = null;
         let groupAim = null;
-        const group = await challengeShot("SIT-05", async () => {
-          groupNoise = await bulletinNoise();
-          // Le repère du viseur, ramené au cadre (sans loupe), et la légende de la photo, qui nomme la cible.
-          groupAim = await page.evaluate(() => {
-            const marker = document.getElementById("focus-marker").getBoundingClientRect();
-            const frame = document.getElementById("frame").getBoundingClientRect();
-            return {
-              caption: document.getElementById("review-caption").textContent,
-              x: (marker.left + marker.width / 2 - frame.left) / frame.width,
-              y: (marker.top + marker.height / 2 - frame.top) / frame.height,
-            };
-          });
-        });
+        const group = await challengeShot(
+          "SIT-05",
+          async () => {
+            groupNoise = await bulletinNoise();
+          },
+          async () => {
+            // Le repère du viseur, ramené au cadre (sans loupe), et la légende de la photo, qui nomme la cible.
+            groupAim = await page.evaluate(() => {
+              const marker = document.getElementById("focus-marker").getBoundingClientRect();
+              const frame = document.getElementById("frame").getBoundingClientRect();
+              return {
+                caption: document.getElementById("review-caption").textContent,
+                x: (marker.left + marker.width / 2 - frame.left) / frame.width,
+                y: (marker.top + marker.height / 2 - frame.top) / frame.height,
+              };
+            });
+          },
+        );
         check("défi SIT-05 : groupe net, réussi", /Défi SIT-05 · Photo de groupe\u00a0: réussi/.test(group), group.split("\n").filter((l) => /Défi|Réussi|Manqué/.test(l)).join(" | "));
         // Zone automatique, détection des yeux : le point visé est l'œil sur lequel l'autofocus a fait le point, ramené du
         // canevas au cadre (app/src/ui/cameraPanel.ts, canvasToFrame) ; la photo y mesure sa ligne « bruit » (Sujet 50,
         // version 0.4.20), relue sur ses pixels. La légende doit nommer l'œil, et le point être à 0,03 près du repère que
-        // le viseur montre, ramené au cadre par la page elle-même ; l'AF-C suivant Sophia pendant l'écran de revue, le
-        // repère peut avoir un peu bougé depuis la photo (de 0,0035 dans l'essai de la relecture de la version 0.4.20).
+        // le viseur montre, ramené au cadre par la page elle-même, lu aussitôt l'écran de revue ouvert : l'AF-C suit
+        // Sophia pendant l'écran de revue, et le repère peut passer ensuite à un autre œil ou à un autre visage (essai du
+        // contrôle final de la version 0.4.20, huit photos : écart de 0,000 à 0,010 au premier relevé, de 0,8 à 1,0 s
+        // après l'ouverture, puis, sur quatre d'entre elles, sauts de 0,05 à 0,13 après 4 à 11 s). Le contrôle distingue
+        // l'œil visé du centre du cadre (de 0,08 à 0,13 dans les essais de la version 0.4.20), pas une conversion du
+        // canevas au cadre oubliée, qui ne décalerait le point, aux yeux visés de ces essais, que de 0,001 à 0,017
+        // (calcul sur les cadres du viseur relevés par le contrôle final, trois profils) : cette conversion, l'inverse de
+        // focusOnCanvas, n'est vérifiée que par la lecture du code.
         const [aimX, aimY] = (groupNoise?.point ?? "").split(",").map(Number);
         const aimGap = groupAim ? Math.hypot(aimX - groupAim.x, aimY - groupAim.y) : NaN;
         check(
@@ -3399,6 +3418,7 @@ async function runProfile(browser, name, base, say, report) {
         await page.waitForFunction(() => !document.getElementById("review").hidden && !document.getElementById("review-series").hidden, null, { timeout: 300000 });
         const first = await page.evaluate(() => ({ count: document.getElementById("review-count").textContent, caption: document.getElementById("review-caption").textContent }));
         const firstNoise = await bulletinNoise();
+        const eyeCaption = / · AF-C · Auto · œil · /;
         await page.click("#review-next");
         const second = await page.evaluate(() => document.getElementById("review-caption").textContent);
         const secondNoise = await bulletinNoise();
@@ -3409,12 +3429,18 @@ async function runProfile(browser, name, base, say, report) {
         );
         // Une ligne « bruit » par vue, mesurée sur sa photo, l'indicateur d'équilibre coupé (Sujet 50, version 0.4.20) :
         // avant, la ligne était la dernière lecture de l'indicateur, prise une fois pour la série, et absente quand il est
-        // coupé. Chaque valeur se relit sur la photo de sa vue, et les deux diffèrent, l'œil visé ayant bougé entre elles.
+        // coupé. La légende de chaque vue nomme l'œil, les deux points visés diffèrent, chaque valeur se relit sur la photo
+        // de sa vue, et les deux valeurs diffèrent, l'œil visé ayant bougé entre elles.
         const viewLine = (n) => noiseLine.test(n.text) && noiseOnPhoto(n);
         check(
-          "rafale, indicateur d'équilibre coupé : une ligne « bruit » par vue, sa valeur relue sur sa photo, deux valeurs différentes",
-          viewLine(firstNoise) && viewLine(secondNoise) && firstNoise.value !== secondNoise.value,
-          `vue 1 : ${noiseDetail(firstNoise)} | vue 2 : ${noiseDetail(secondNoise)}`,
+          "rafale, indicateur d'équilibre coupé : une ligne « bruit » par vue, à l'œil visé de la vue, sa valeur relue sur sa photo, deux valeurs différentes",
+          viewLine(firstNoise) &&
+            viewLine(secondNoise) &&
+            eyeCaption.test(first.caption) &&
+            eyeCaption.test(second) &&
+            firstNoise.point !== secondNoise.point &&
+            firstNoise.value !== secondNoise.value,
+          `vue 1 : ${noiseDetail(firstNoise)} | vue 2 : ${noiseDetail(secondNoise)} | légendes : ${eyeCaption.test(first.caption) ? "œil" : "pas d'œil"}, ${eyeCaption.test(second) ? "œil" : "pas d'œil"}`,
         );
         if (outDir) await page.screenshot({ path: path.join(outDir, `${name}-rafale.png`), timeout: 120000 });
         await page.click("#review-back");
