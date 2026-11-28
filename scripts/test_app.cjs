@@ -193,8 +193,9 @@
 //   0.4.20) ; à f/22, le défi SIT-01 est à reprendre, le fond restant net, et le bulletin renvoie à NET-01 ;
 // - avec --photo, rafale (BOI-12) : en Continu L à 5 vues par seconde, déclencheur tenu jusqu'à deux vues au
 //   moins, espacées de 0,2 s sur l'horloge de la scène, que l'écran de revue fait défiler ; indicateur d'équilibre
-//   coupé, et l'appareil qui tourne encore sur l'élan d'un glissé, chacune des deux premières vues a sa ligne « bruit »,
-//   dont la valeur se relit sur sa photo, et les deux valeurs diffèrent (Sujet 50, version 0.4.20) ;
+//   coupé, en AF-C, zone automatique et détection des yeux, chacune des deux premières vues a sa ligne « bruit »,
+//   mesurée à l'œil de son instant, que l'animation de Sophia déplace : sa valeur se relit sur sa photo, et les deux
+//   valeurs diffèrent (Sujet 50, version 0.4.20) ;
 // - mise au point (MAP-04, MAP-05, MAP-09) : AF-S et point sélectif par défaut, comme le Z 6, lus juste après le
 //   chargement, avant tout réglage de la mise au point (constat INT-05 de l'audit, version 0.3.64) ; depuis AF-C en
 //   zone automatique, AF-S et point sélectif par la fenêtre « Mise au point » (étape « AF-S, zone L et AF-C ») ; en zone
@@ -3326,11 +3327,27 @@ async function runProfile(browser, name, base, say, report) {
       name: "rafale",
       simulator: true,
       photo: true,
-      // AF-C et point sélectif, comme à la fin de l'étape « collimateurs » ; indicateur d'équilibre coupé, pour la ligne
-      // « bruit » du bulletin, qui ne dépend plus de lui (Sujet 50, version 0.4.20).
-      start: (s0) => ({ autoIso: false, previewDepthOfField: false, previewBalance: false, iso: s0.iso + 18, shutter: s0.shutter + 16, focusMode: "continuous", areaMode: "point" }),
+      // AF-C, comme à la fin de l'étape « collimateurs », en zone automatique avec la détection des yeux, et indicateur
+      // d'équilibre coupé, pour la ligne « bruit » du bulletin (Sujet 50, version 0.4.20) : en AF-C, la mise au point est
+      // refaite à chaque vue, sur l'œil de Sophia, que son animation, menée par l'horloge de la scène (app/src/scene.ts),
+      // déplace d'une vue à l'autre ; chaque vue mesure son bruit à l'œil de son instant, sur sa photo. Jusqu'à la version
+      // 0.4.19, l'étape jouait la rafale en point sélectif.
+      start: (s0) => ({
+        autoIso: false,
+        previewDepthOfField: false,
+        previewBalance: false,
+        iso: s0.iso + 18,
+        shutter: s0.shutter + 16,
+        focusMode: "continuous",
+        areaMode: "auto",
+        detection: "faceEye",
+      }),
       run: async () => {
         const topCollapsed = !(await page.locator("#top-view-map").isVisible());
+        // L'œil détecté avant l'appui, comme dans l'étape « défis ».
+        await page
+          .waitForFunction(() => /^AF-C · Auto · œil · /.test(document.getElementById("af-badge").textContent), null, { timeout: 30000 })
+          .catch(() => undefined);
         // Rafale : Continu L à 5 vues par seconde. En rendu logiciel, l'horloge de la scène avance moins vite que
         // le temps réel (100 ms au plus par image) : le déclencheur est relâché quand le bouton annonce au moins
         // deux vues, et non au bout d'une durée fixe (une seconde ne suffisait pas sur les profils mobiles).
@@ -3338,17 +3355,6 @@ async function runProfile(browser, name, base, say, report) {
         await page.check('#release-dialog input[name="release"][value="cl"]');
         await page.selectOption('#release-dialog select[name="clRate"]', "5");
         await page.click("#release-close");
-        // L'appareil tourne encore, sur son élan, pendant la rafale (Sujet 50, version 0.4.20) : un glissé de 120 px vers
-        // la droite sur le viseur, juste avant l'appui ; l'inertie de Babylon.js le fait tourner encore pendant des
-        // dizaines d'images (gestures, plus haut), et chaque vue est calculée à l'orientation de son instant. Les vues ne
-        // montrent donc pas tout à fait la même chose au point visé : que chacune relise sa valeur sur sa propre photo dit
-        // qu'elle a été mesurée sur cette photo, et non une fois pour la série.
-        const turnBox = await page.locator("#frame").boundingBox();
-        const tx = turnBox.x + turnBox.width / 2;
-        const ty = turnBox.y + turnBox.height / 2;
-        await g.down(tx, ty);
-        for (let i = 1; i <= 10; i++) await g.move(tx + 12 * i, ty);
-        await g.up();
         const shutterBox = await page.locator("#shutter-button").boundingBox();
         await g.down(shutterBox.x + shutterBox.width / 2, shutterBox.y + shutterBox.height / 2);
         await page.waitForFunction(() => /Rafale\u00a0: ([2-9]|\d\d) vues/.test(document.getElementById("shutter-button").textContent), null, { timeout: 60000 });
@@ -3366,10 +3372,10 @@ async function runProfile(browser, name, base, say, report) {
         );
         // Une ligne « bruit » par vue, mesurée sur sa photo, l'indicateur d'équilibre coupé (Sujet 50, version 0.4.20) :
         // avant, la ligne était la dernière lecture de l'indicateur, prise une fois pour la série, et absente quand il est
-        // coupé. Chaque valeur se relit sur la photo de sa vue, et les deux diffèrent, l'appareil ayant tourné entre elles.
+        // coupé. Chaque valeur se relit sur la photo de sa vue, et les deux diffèrent, l'œil visé ayant bougé entre elles.
         const viewLine = (n) => (measuredNoiseLine.test(n.text) || /^Bruit au point visé, mesuré sur la photo\u00a0: hautes lumières écrêtées/.test(n.text)) && noiseOnPhoto(n);
         check(
-          "rafale, indicateur d'équilibre coupé, appareil qui tourne encore : une ligne « bruit » par vue, sa valeur relue sur sa photo",
+          "rafale, indicateur d'équilibre coupé : une ligne « bruit » par vue, sa valeur relue sur sa photo, deux valeurs différentes",
           viewLine(firstNoise) && viewLine(secondNoise) && firstNoise.value !== secondNoise.value,
           `vue 1 : ${noiseDetail(firstNoise)} | vue 2 : ${noiseDetail(secondNoise)}`,
         );
