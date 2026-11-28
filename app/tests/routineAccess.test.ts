@@ -32,8 +32,17 @@ function targets() {
       eyeAt.z = z;
     },
   };
-  const camera = { rotation: { x: 0.06, y: 0, z: 0 }, cameraRotation: { x: 0, y: 0 } };
-  return { calls, store, settings, eye, eyeAt, camera };
+  // Système de mouvement de test : une vitesse de rotation (l'élan), et la rotation de la dernière image.
+  const movement = {
+    velocity: { x: 0, y: 0 },
+    rotationDeltaCurrentFrame: { x: 0, y: 0 },
+    resetRotationVelocity() {
+      movement.velocity.x = 0;
+      movement.velocity.y = 0;
+    },
+  };
+  const camera = { rotation: { x: 0.06, y: 0, z: 0 }, cameraRotation: { x: 0, y: 0 }, movement };
+  return { calls, store, settings, eye, eyeAt, camera, movement };
 }
 
 test("remise au départ : un seul appel au magasin, avec les écarts demandés, et l'appareil au départ", () => {
@@ -46,12 +55,15 @@ test("remise au départ : un seul appel au magasin, avec les écarts demandés, 
   t.camera.rotation.y = 0.65;
   t.camera.cameraRotation.x = 0.01;
   t.camera.cameraRotation.y = -0.02;
+  t.movement.velocity.x = 0.3;
   t.calls.length = 0;
   access.reset({ autoIso: false, previewDepthOfField: false });
   assert.equal(t.calls.length, 1);
   assert.deepEqual(t.store.all(), { ...initialSettings(), autoIso: false, previewDepthOfField: false });
   assert.deepEqual(t.eyeAt, { x: 0, z: 0 });
   assert.deepEqual(t.camera.rotation, { x: 0.06, y: 0, z: 0 });
+  assert.deepEqual(t.camera.cameraRotation, { x: 0, y: 0 });
+  assert.deepEqual(t.movement.velocity, { x: 0, y: 0 });
   assert.deepEqual(access.pose(), { yaw: 0, pitch: 0.06, turning: 0 });
   // Sans écart : les réglages de départ, tous.
   access.reset();
@@ -69,13 +81,13 @@ test("remise au départ : un réglage refusé lève une exception, sans rien cha
   assert.equal(t.camera.rotation.y, 0.65);
 });
 
-test("orientation : lacet, tangage et élan qui reste", () => {
+test("orientation : lacet, tangage et rotation de la dernière image", () => {
   const t = targets();
   const access = routineAccess({ settings: t.settings, eye: t.eye, camera: t.camera });
   t.camera.rotation.x = -0.3;
   t.camera.rotation.y = 0.2;
-  t.camera.cameraRotation.x = 0.003;
-  t.camera.cameraRotation.y = 0.004;
+  t.movement.rotationDeltaCurrentFrame.x = 0.003;
+  t.movement.rotationDeltaCurrentFrame.y = 0.004;
   const pose = access.pose();
   assert.equal(pose.yaw, 0.2);
   assert.equal(pose.pitch, -0.3);

@@ -20,8 +20,11 @@ export function routineRequested(search: string): boolean {
 /**
  * Ce que l'accès touche : le magasin de réglages, la position de l'œil sur le sol (scene.ts, EyeControl ; celle que
  * remet aussi « Retour au départ » de la vue de dessus) et la caméra de Babylon.js, son orientation (rotation, en
- * radians : x le tangage, positif vers le bas ; y le lacet) et son élan (cameraRotation, que l'inertie fait décroître
- * à chaque image après un glissé).
+ * radians : x le tangage, positif vers le bas ; y le lacet) et son élan. Dans Babylon.js 9.35.0 (lu dans
+ * targetCamera.pure.js et cameraMovement.js), les entrées écrivent dans cameraRotation ce qu'un geste ajoute depuis
+ * l'image d'avant ; à chaque image, la caméra le verse dans son système de mouvement (movement), qui garde l'élan
+ * (une vitesse que l'inertie fait décroître) et donne la rotation de l'image (rotationDeltaCurrentFrame), puis remet
+ * cameraRotation à zéro. L'élan se coupe par movement.resetRotationVelocity().
  */
 export interface RoutineTargets {
   settings: { set(changes: Partial<Settings>): void };
@@ -29,10 +32,14 @@ export interface RoutineTargets {
   camera: {
     rotation: { x: number; y: number; z: number };
     cameraRotation: { x: number; y: number };
+    movement: { resetRotationVelocity(): void; rotationDeltaCurrentFrame: { x: number; y: number } };
   };
 }
 
-/** Orientation de l'appareil : lacet et tangage, en radians, et élan qui reste (0 quand l'appareil ne tourne plus). */
+/**
+ * Orientation de l'appareil : lacet et tangage, en radians, et rotation de la dernière image (0 quand l'appareil ne
+ * tourne plus, l'élan éteint).
+ */
 export interface RoutinePose {
   yaw: number;
   pitch: number;
@@ -68,11 +75,12 @@ export function routineAccess(targets: RoutineTargets): RoutineAccess {
       camera.rotation.z = start.z;
       camera.cameraRotation.x = 0;
       camera.cameraRotation.y = 0;
+      camera.movement.resetRotationVelocity();
     },
     pose: () => ({
       yaw: camera.rotation.y,
       pitch: camera.rotation.x,
-      turning: Math.hypot(camera.cameraRotation.x, camera.cameraRotation.y),
+      turning: Math.hypot(camera.movement.rotationDeltaCurrentFrame.x, camera.movement.rotationDeltaCurrentFrame.y),
     }),
   };
 }

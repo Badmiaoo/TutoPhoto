@@ -1429,10 +1429,16 @@ async function checkPhoneLayout(browser, base, check) {
  * l'élément comme page.click ; poser le doigt, le glisser, le lever : Input.dispatchTouchEvent du protocole de Chromium
  * (touchStart, touchMove, touchEnd), par une session ouverte au premier geste. La page reçoit alors des pointerdown de
  * type « touch » (essai de la contre-vérification d'INT-13, profil iPhone 14, 14 novembre 2026 ; contrôle « gestes »,
- * étape « bruit »), que Babylon.js prend dans son entrée de la souris, qui accepte les touchers (touchEnabled), et dans
- * celle du toucher (FreeCameraTouchInput, singleFingerRotate, app/src/scene.ts), qui tourne l'appareil tant que le
- * doigt est écarté de son point d'appui, à chaque image : un glissé au doigt tourne l'appareil au moins autant qu'à
- * la souris (lu dans freeCameraMouseInput.js et freeCameraTouchInput.js de Babylon.js 9.35.0).
+ * étape « bruit »). Babylon.js 9.35.0 les prend dans deux entrées de la caméra (lu dans freeCameraMouseInput.js,
+ * freeCameraTouchInput.js, freeCamera.pure.js et targetCamera.pure.js) : celle de la souris, qui accepte les touchers
+ * (touchEnabled), ajoute à chaque déplacement du doigt sa part de rotation ; celle du toucher (singleFingerRotate,
+ * app/src/scene.ts), à chaque image, tant que le doigt est posé et écarté de son point d'appui, remplace ce qui s'est
+ * ainsi ajouté depuis l'image d'avant par une rotation de 1/200000 rad par pixel d'écart. Un glissé au doigt tourne
+ * donc l'appareil bien moins qu'à la souris : surtout ce que les derniers déplacements, après la dernière image, ont
+ * ajouté avant que le doigt se lève. Mesuré sur la machine de Claude, en rendu logiciel, depuis l'orientation de
+ * départ : deux glissés de 150 px vers le haut relèvent l'appareil de 0,169 rad au doigt (profil android), de 0,748 rad
+ * à la souris (profil ordinateur). Les contrôles qui tournent l'appareil répètent leurs glissés jusqu'à l'orientation
+ * voulue (suivi du chien, inclinaison de l'étape « AF-S, zone L et AF-C », glissé d'après la rafale).
  */
 function gestures(page, context, touch) {
   let session = null;
@@ -3005,23 +3011,28 @@ async function runProfile(browser, name, base, say, report) {
         );
         const cx = frameBox.x + frameBox.width / 2;
         const cy = frameBox.y + frameBox.height / 2;
-        // Inclinaison de l'appareil, lue par l'accès de la routine avant les deux glissés et une fois leur élan éteint
+        // Inclinaison de l'appareil, lue par l'accès de la routine avant les glissés et après chacun, son élan éteint
         // (version 0.4.19 : jusque-là non lue, l'inertie de Babylon.js la laissant varier, et la zone visait tantôt un
-        // sujet, tantôt le fond). Sur la machine de Claude, profil ordinateur, depuis le départ (0,060 rad vers le bas) :
-        // de 0,685 à 0,688 rad vers le haut, près de la butée de 0,7 rad (app/src/scene.ts), en trois essais.
+        // sujet, tantôt le fond). Glissés de 150 px vers le haut, comme avant, jusqu'à un tangage d'au moins 0,55 rad
+        // vers le haut (butée à 0,7 rad, app/src/scene.ts), douze au plus. Sur la machine de Claude, depuis le départ
+        // (0,060 rad vers le bas) : à la souris, deux glissés amènent l'appareil de −0,685 à −0,688 rad (profil
+        // ordinateur, trois essais) ; au doigt, deux glissés à −0,109 rad (profil android : gestures, plus haut).
         const pitchBefore = (await settledPose()).pitch;
-        for (let k = 0; k < 2; k++) {
+        let tilt = { pitch: pitchBefore, turning: 0 };
+        let tiltDrags = 0;
+        while (tiltDrags < 12 && tilt.pitch > -0.55) {
           await g.down(cx, cy);
           for (let i = 1; i <= 10; i++) await g.move(cx, cy - 15 * i);
           await g.up();
+          tiltDrags++;
+          tilt = await settledPose();
         }
         await page.waitForTimeout(2500);
-        const tilt = await settledPose();
         const tiltedText = await afText();
         check(
           "AF-S : distance gardée en relevant l'appareil",
-          tiltedText === lockedText && tilt.pitch < pitchBefore - 0.3,
-          `${tiltedText} ; appareil relevé de ${pitchBefore.toFixed(3)} à ${tilt.pitch.toFixed(3)} rad (tangage, positif vers le bas)${tilt.turning > 0 ? ", encore en mouvement après 10 s" : ""}`,
+          tiltedText === lockedText && tilt.pitch <= -0.55,
+          `${tiltedText} ; appareil relevé de ${pitchBefore.toFixed(3)} à ${tilt.pitch.toFixed(3)} rad (tangage, positif vers le bas) en ${tiltDrags} glissé(s) de 150 px${tilt.turning > 0 ? ", encore en mouvement après 10 s" : ""}`,
         );
         if (outDir) await page.screenshot({ path: path.join(outDir, `${name}-af-s.png`), timeout: 120000 });
         const topCollapsed = !(await page.locator("#top-view-map").isVisible());
@@ -3273,19 +3284,26 @@ async function runProfile(browser, name, base, say, report) {
         const dy = dragBox.y + dragBox.height / 2;
         if (topCollapsed) await page.click("#top-view-toggle");
         const yawRest = await yaw();
-        await g.down(dx, dy);
-        for (let i = 1; i <= 10; i++) await g.move(dx + 12 * i, dy);
-        await g.up();
         let yawDragged = yawRest;
-        for (let i = 0; i < 40 && !(Math.abs(yawDragged - yawRest) > 0.01); i++) {
-          await page.waitForTimeout(250);
-          yawDragged = await yaw();
+        // Au doigt, un glissé tourne l'appareil bien moins qu'à la souris (gestures, plus haut) : jusqu'à cinq glissés,
+        // chacun suivi de ses lectures (version 0.4.19). Sur une copie qui ne rattache pas les commandes, aucun ne tourne
+        // l'appareil.
+        let dragsAfterBurst = 0;
+        while (dragsAfterBurst < 5 && !(Math.abs(yawDragged - yawRest) > 0.01)) {
+          await g.down(dx, dy);
+          for (let i = 1; i <= 10; i++) await g.move(dx + 12 * i, dy);
+          await g.up();
+          dragsAfterBurst++;
+          for (let i = 0; i < 40 && !(Math.abs(yawDragged - yawRest) > 0.01); i++) {
+            await page.waitForTimeout(250);
+            yawDragged = await yaw();
+          }
         }
         if (topCollapsed) await page.click("#top-view-toggle");
         check(
           "après la rafale : un glissé sur le viseur tourne l'appareil (commandes rattachées après le calcul)",
           Number.isFinite(yawRest) && Math.abs(yawDragged - yawRest) > 0.01,
-          `glissé de 120 px sur le viseur ; orientation de l'appareil (vue de dessus) : ${yawRest.toFixed(5)} rad avant, ${yawDragged.toFixed(5)} rad après, écart de ${(yawDragged - yawRest).toFixed(5)} rad`,
+          `${dragsAfterBurst} glissé(s) de 120 px sur le viseur ; orientation de l'appareil (vue de dessus) : ${yawRest.toFixed(5)} rad avant, ${yawDragged.toFixed(5)} rad après, écart de ${(yawDragged - yawRest).toFixed(5)} rad`,
         );
       },
     },
