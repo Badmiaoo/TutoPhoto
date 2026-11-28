@@ -1,7 +1,7 @@
 // Optique et géométrie de la prise de vue, sans rendu (constat ARC-07 de l'audit, Sujet 27 du plan de corrections,
 // version 0.3.87) : champ de vue, flou acceptable et zone nette, cercle de confusion, position et traînée sur le
-// capteur, rayon d'un point du cadre et distance du sol, fenêtre d'une projection, format de la photo, et plan des
-// rendus de la photo calculée. Ces formules étaient écrites dans les fichiers de rendu (camera/photo.ts,
+// capteur, rayon d'un point du cadre et distance du sol, fenêtre d'une projection, format de la photo et carré de pixels
+// lu au point visé, et plan des rendus de la photo calculée. Ces formules étaient écrites dans les fichiers de rendu (camera/photo.ts,
 // camera/viewfinderDof.ts, camera/autofocus.ts), dans l'interface (ui/balance.ts, ui/cameraPanel.ts, ui/topView.ts,
 // ui/challenges.ts), dans le bulletin (camera/bulletin.ts) et dans deux petits modules (camera/sharpZone.ts,
 // camera/exposure.ts), certaines deux fois ; elles sont ici une fois, et testées sans navigateur
@@ -150,6 +150,20 @@ export function photoSize(sensorWidthMm: number, sensorHeightMm: number, longSid
 /** Longueur sur le capteur, en mm, convertie en pixels d'une image de grand côté longSide : mm × longSide / grand côté. */
 export function sensorMmToPixels(mm: number, sensorLongSideMm: number, longSide: number = PHOTO_LONG_SIDE): number {
   return (mm * longSide) / sensorLongSideMm;
+}
+
+/**
+ * Carré de side × side pixels centré sur le pixel qui contient un point du cadre (de 0 à 1, origine en haut à gauche),
+ * dans une image de width × height pixels dont les lignes sont lues à partir du bas (readPixels de WebGL) : coin bas
+ * gauche du carré, en pixels, ramené dans l'image. Pour la mesure de la photo au point visé (camera/photo.ts,
+ * version 0.4.20) ; l'image fait au moins side pixels de côté.
+ */
+export function sampleSquare(point: FramePoint, width: number, height: number, side: number): { x: number; y: number } {
+  const half = Math.floor(side / 2);
+  const clamp = (value: number, max: number) => Math.min(Math.max(0, max), Math.max(0, value));
+  const column = clamp(Math.floor(point.x * width), width - 1);
+  const rowFromTop = clamp(Math.floor(point.y * height), height - 1);
+  return { x: clamp(column - half, width - side), y: clamp(height - 1 - rowFromTop - half, height - side) };
 }
 
 // ——— Rayon d'un point du cadre et distance du sol ———

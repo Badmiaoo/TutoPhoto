@@ -19,9 +19,21 @@
 // comme un fond à la distance de la sphère du fond (500 m dans la scène du parc : scene.ts, DOME_RADIUS), toujours
 // dans le cadre ; cette distance est donnée par l'appelant (judgeChallenge). La distance est la profondeur le long de
 // l'axe (z de la caméra), celle de la mise au point.
+//
+// Ligne « bruit » (Sujet 50 du plan de corrections, refonte 5 du rapport d'architecture, constat ARC-10 de l'audit ;
+// décision D21 de Julien, 28 novembre 2026 : « Mesurer sur la photo » ; version 0.4.20) : mesurée sur la photo de la
+// vue, pas dans le viseur. La photo (camera/photo.ts, takePhoto) rend avec elle la valeur moyenne, avant le bruit, du
+// canal vert sur un carré de AIM_SAMPLE_SIDE × AIM_SAMPLE_SIDE pixels autour du point visé, lue dans la somme de ses
+// rendus, et les paramètres du bruit qu'elle a tiré (PhotoMeasures) ; le bulletin en tire le rapport signal sur bruit
+// d'un pixel de la photo par la loi du bruit (camera/noiseModel.ts, signalToNoise) et son niveau, aux seuils de la
+// norme des sensibilités numériques, 40:1 et 10:1 [wikipedia-film-speed], comme l'indicateur d'équilibre
+// (ui/balance.ts) le fait dans le viseur. Canal vert seul : approximation de l'indicateur, la norme pondérant
+// luminance et couleur d'une façon que l'article ne détaille pas. Une valeur qui atteint la saturation (1) est
+// écrêtée : la photo y est blanche, sans rapport signal sur bruit à donner (choix de TutoPhoto).
 
 import { Vector3, type Matrix } from "@babylonjs/core/Maths/math.vector";
-import { blurLimitMm, onSensor, sensorMmToPixels, sensorPosition, sensorVelocity, sharpZone, trailMm } from "./optics";
+import { GREEN, noiseLevel, signalToNoise, type NoiseLevel, type NoiseParameters } from "./noiseModel";
+import { blurLimitMm, onSensor, sensorMmToPixels, sensorPosition, sensorVelocity, sharpZone, trailMm, type FramePoint } from "./optics";
 
 export type ChallengeId = "SIT-01" | "SIT-05" | "SIT-06";
 export const CHALLENGES: readonly ChallengeId[] = ["SIT-01", "SIT-05", "SIT-06"];
@@ -71,11 +83,41 @@ export interface Criterion {
   notions: string[];
 }
 
+/**
+ * Côté du carré de pixels de la photo lu autour du point visé, en pixels : 5, comme le carré que l'indicateur
+ * d'équilibre lit dans le viseur (ui/balance.ts, SAMPLE_SIDE). Choix de TutoPhoto.
+ */
+export const AIM_SAMPLE_SIDE = 5;
+
+/** Valeur avant le bruit, rapportée à la saturation, à partir de laquelle le point visé est écrêté. */
+export const CLIPPED_VALUE = 1;
+
+/** Ce que la photo mesure d'elle-même au point visé (camera/photo.ts, PhotoResult.measures). */
+export interface PhotoMeasures {
+  /** Point visé, dans le cadre (de 0 à 1, origine en haut à gauche). */
+  aim: FramePoint;
+  /**
+   * Valeur linéaire moyenne du canal vert sur AIM_SAMPLE_SIDE × AIM_SAMPLE_SIDE pixels autour du point visé,
+   * rapportée à la saturation, exposition comprise, avant le bruit ; null si la lecture a échoué.
+   */
+  aimGreen: number | null;
+  /** Paramètres du bruit tiré sur la photo (camera/noiseModel.ts, noiseParameters). */
+  noise: NoiseParameters;
+}
+
+/**
+ * Bruit au point visé, sur la photo : rapport signal sur bruit d'un pixel et son niveau ; point écrêté ; ou non mesuré
+ * (lecture de la photo en échec, ou photo sans mesure).
+ */
+export type NoiseReading = { kind: "measured"; snr: number; level: NoiseLevel } | { kind: "clipped" } | { kind: "unknown" };
+
 export interface Bulletin {
   near: number;
   far: number;
   blurMm: number;
   measures: ThingMeasure[];
+  /** Bruit au point visé, mesuré sur la photo de la vue. */
+  noise: NoiseReading;
   criteria: Criterion[];
 }
 
@@ -114,11 +156,24 @@ export function measureThing(thing: SceneThing, g: Omit<ShotGeometry, "things">)
   };
 }
 
-export function measureShot(g: ShotGeometry): Bulletin {
+/** Bruit au point visé, à partir des mesures de la photo : rapport signal sur bruit, canal vert, et son niveau. */
+export function noiseAtAim(photo: PhotoMeasures | null): NoiseReading {
+  const v = photo?.aimGreen ?? null;
+  if (!photo || v === null || !Number.isFinite(v)) return { kind: "unknown" };
+  if (v >= CLIPPED_VALUE) return { kind: "clipped" };
+  const snr = signalToNoise(v, photo.noise, GREEN);
+  return { kind: "measured", snr, level: noiseLevel(snr) };
+}
+
+/**
+ * Bulletin d'une vue, à partir de sa géométrie et des mesures de sa photo (null : photo sans mesure, ligne « bruit »
+ * non mesurée) ; les critères du défi s'y ajoutent ensuite (judgeChallenge).
+ */
+export function measureShot(g: ShotGeometry, photo: PhotoMeasures | null): Bulletin {
   const blurMm = blurLimitMm(g.sensorWidthMm, g.sensorHeightMm);
   const zone = sharpZone(g.focalMm, g.aperture, g.focusDistance, blurMm);
   const measures = g.things.map((thing) => measureThing(thing, g));
-  return { near: zone.near, far: zone.far, blurMm, measures, criteria: [] };
+  return { near: zone.near, far: zone.far, blurMm, measures, noise: noiseAtAim(photo), criteria: [] };
 }
 
 /**

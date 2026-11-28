@@ -416,6 +416,20 @@ export class CameraPanel {
   }
 
   /**
+   * Point du canevas (de 0 à 1, origine en haut à gauche), loupe comprise, vers le point du cadre complet qu'il montre :
+   * l'inverse de focusOnCanvas. Pour le point visé de la zone automatique (camera/autofocus.ts, FocusTarget), où la
+   * photo mesure le bruit du bulletin (ui/shutter.ts, version 0.4.20).
+   */
+  canvasToFrame(point: Point): Point {
+    if (!this.frame) return { ...point };
+    const frame = this.frame;
+    return this.displayedToFrame({
+      x: (point.x * this.canvasSize.width - frame.left) / frame.width,
+      y: (point.y * this.canvasSize.height - frame.top) / frame.height,
+    });
+  }
+
+  /**
    * Point et zone de mise au point dans le canevas, loupe comprise : zone large rognée à la zone couverte par
    * l'autofocus, ou toute cette zone et le réglage de détection en zone automatique.
    */

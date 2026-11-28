@@ -168,8 +168,9 @@
 //   dans la zone nette ; l'appareil reculé de 4 m en touchant la carte mesure de 3,5 à 4,5 m de plus, et « Retour
 //   au départ » le ramène, à 0,3 m près ;
 // - avec --photo : la photo se calcule et n'est pas noire, sa légende commence par le mode et les réglages
-//   (« M · f/8 · 1/4000 s · ISO 6400 · 50 mm »), le bulletin qui la suit donne l'exposition et la zone nette, et la
-//   loupe de l'écran de revue fonctionne ; après « Photo entière », une seconde loupe sur la même photo montre le
+//   (« M · f/8 · 1/4000 s · ISO 6400 · 50 mm »), le bulletin qui la suit donne l'exposition et la zone nette, et le
+//   bruit au point visé mesuré sur la photo, du même ordre que celui que lit l'indicateur d'équilibre au même point
+//   juste avant (rapport des deux de 0,5 à 2 ; Sujet 50, version 0.4.20), et la loupe de l'écran de revue fonctionne ; après « Photo entière », une seconde loupe sur la même photo montre le
 //   point touché (COD-14, version 0.3.62) ; une loupe suivie de « Revenir au viseur » pendant son calcul, écran de
 //   revue défilé en bas et bouton cliqué en son centre, est jetée, l'écran de revue reste fermé (COD-08 ; B1 de la
 //   relecture du Sujet 11) ; une photo en échec (canvas.toBlob mis en échec par la routine) après une bonne photo est
@@ -190,7 +191,8 @@
 // - avec --photo, défis, en AF-C, zone automatique et détection des yeux : à f/8, le défi SIT-05 (photo de groupe)
 //   est réussi ; à f/22, le défi SIT-01 est à reprendre, le fond restant net, et le bulletin renvoie à NET-01 ;
 // - avec --photo, rafale (BOI-12) : en Continu L à 5 vues par seconde, déclencheur tenu jusqu'à deux vues au
-//   moins, espacées de 0,2 s sur l'horloge de la scène, que l'écran de revue fait défiler ;
+//   moins, espacées de 0,2 s sur l'horloge de la scène, que l'écran de revue fait défiler ; indicateur d'équilibre
+//   coupé, chacune des deux premières vues a sa ligne « bruit », mesurée sur sa photo (Sujet 50, version 0.4.20) ;
 // - mise au point (MAP-04, MAP-05, MAP-09) : AF-S et point sélectif par défaut, comme le Z 6, lus juste après le
 //   chargement, avant tout réglage de la mise au point (constat INT-05 de l'audit, version 0.3.64) ; depuis AF-C en
 //   zone automatique, AF-S et point sélectif par la fenêtre « Mise au point » (étape « AF-S, zone L et AF-C ») ; en zone
@@ -2303,6 +2305,10 @@ async function runProfile(browser, name, base, say, report) {
         const centreBox = await page.locator("#frame").boundingBox();
         await g.tap(centreBox.x + centreBox.width / 2, centreBox.y + centreBox.height / 2);
         await page.waitForTimeout(500);
+        // Bruit au point visé lu par l'indicateur d'équilibre juste avant la photo, au même point que celui où la photo
+        // mesure le sien (le point de mise au point, au centre du cadre) : la ligne « bruit » du bulletin en est comparée.
+        const indicatorNoise =
+          (await balanceLine("balance-noise", /ISO 6400 · bruit \S+ \(signal\/bruit \d+:1\)/)) ?? (await page.evaluate(() => document.getElementById("balance-noise").textContent));
         await g.tapElement("#shutter-button");
         await page.waitForFunction(() => !document.getElementById("review").hidden && document.getElementById("review-image").complete, null, { timeout: 300000 });
         const photo = await page.evaluate(() => {
@@ -2322,6 +2328,17 @@ async function runProfile(browser, name, base, say, report) {
         check("légende : mode et réglages retenus", /^M · f\/8 · 1\/4000 s · ISO 6400 · 50 mm · /.test(photo.caption), photo.caption.slice(0, 60));
         const bulletinText = await page.evaluate(() => document.getElementById("review-bulletin").innerText);
         check("bulletin sous la photo", /Exposition\u00a0: /.test(bulletinText) && /Zone nette\u00a0: /.test(bulletinText), bulletinText.split("\n").slice(0, 3).join(" | "));
+        // Ligne « bruit » mesurée sur la photo (Sujet 50 du plan de corrections, constat ARC-10, version 0.4.20) : au point
+        // visé, du même ordre que la lecture de l'indicateur dans le viseur juste avant. Les deux lisent le canal vert sur
+        // 5 × 5 pixels, la photo avant le bruit dans la somme de ses rendus, l'indicateur dans l'image de 8 bits du viseur,
+        // bruit compris ; un rapport hors de 0,5 à 2 dirait une mesure prise ailleurs, ou à une autre échelle.
+        const bulletinNoise = bulletinText.split("\n").find((line) => line.startsWith("Bruit au point visé")) ?? "";
+        const noiseRatio = snrOf(bulletinNoise) / snrOf(indicatorNoise);
+        check(
+          "bulletin : bruit au point visé mesuré sur la photo, du même ordre que l'indicateur d'équilibre au même point",
+          /^Bruit au point visé, mesuré sur la photo\u00a0: (excellent|acceptable|insuffisant) \(signal\/bruit \d+:1\)$/.test(bulletinNoise) && noiseRatio > 0.5 && noiseRatio < 2,
+          `${bulletinNoise || "aucune ligne « bruit »"} ; indicateur juste avant : ${indicatorNoise} ; rapport ${noiseRatio.toFixed(2)}`,
+        );
         if (outDir) await page.screenshot({ path: path.join(outDir, `${name}-photo.png`), timeout: 120000 });
 
         // Histogrammes et hautes lumières de l'écran de revue (MES-06, MES-07 ; version 0.3.57). Le bouton « Infos »
@@ -3260,8 +3277,9 @@ async function runProfile(browser, name, base, say, report) {
       name: "rafale",
       simulator: true,
       photo: true,
-      // AF-C et point sélectif, comme à la fin de l'étape « collimateurs ».
-      start: (s0) => ({ autoIso: false, previewDepthOfField: false, iso: s0.iso + 18, shutter: s0.shutter + 16, focusMode: "continuous", areaMode: "point" }),
+      // AF-C et point sélectif, comme à la fin de l'étape « collimateurs » ; indicateur d'équilibre coupé, pour la ligne
+      // « bruit » du bulletin, qui ne dépend plus de lui (Sujet 50, version 0.4.20).
+      start: (s0) => ({ autoIso: false, previewDepthOfField: false, previewBalance: false, iso: s0.iso + 18, shutter: s0.shutter + 16, focusMode: "continuous", areaMode: "point" }),
       run: async () => {
         const topCollapsed = !(await page.locator("#top-view-map").isVisible());
         // Rafale : Continu L à 5 vues par seconde. En rendu logiciel, l'horloge de la scène avance moins vite que
@@ -3276,13 +3294,30 @@ async function runProfile(browser, name, base, say, report) {
         await page.waitForFunction(() => /Rafale\u00a0: ([2-9]|\d\d) vues/.test(document.getElementById("shutter-button").textContent), null, { timeout: 60000 });
         await g.up();
         await page.waitForFunction(() => !document.getElementById("review").hidden && !document.getElementById("review-series").hidden, null, { timeout: 300000 });
+        // Ligne « bruit » de la vue affichée, et son rapport signal sur bruit non arrondi (attribut data-snr).
+        const viewNoise = () =>
+          page.evaluate(() => {
+            const line = [...document.querySelectorAll("#review-bulletin li")].find((li) => li.textContent.startsWith("Bruit au point visé"));
+            return { text: line?.textContent ?? "", snr: line?.dataset.snr ?? null };
+          });
         const first = await page.evaluate(() => ({ count: document.getElementById("review-count").textContent, caption: document.getElementById("review-caption").textContent }));
+        const firstNoise = await viewNoise();
         await page.click("#review-next");
         const second = await page.evaluate(() => document.getElementById("review-caption").textContent);
+        const secondNoise = await viewNoise();
         check(
           "rafale : série de vues espacées de 0,2 s",
           /^Vue 1\/[2-9]\d* · \+0,00 s · /.test(first.caption) && /^Vue 2\/\d+ · \+0,20 s · /.test(second),
           `${first.count} ; ${first.caption.slice(0, 60)} | ${second.slice(0, 60)}`,
+        );
+        // Une ligne « bruit » par vue, mesurée sur sa photo, l'indicateur d'équilibre coupé (Sujet 50, version 0.4.20) :
+        // avant, la ligne était la dernière lecture de l'indicateur, prise une fois pour la série, et absente quand il est
+        // coupé.
+        const measuredLine = /^Bruit au point visé, mesuré sur la photo\u00a0: (excellent|acceptable|insuffisant) \(signal\/bruit \d+:1\)$/;
+        check(
+          "rafale, indicateur d'équilibre coupé : une ligne « bruit » par vue, mesurée sur sa photo",
+          measuredLine.test(firstNoise.text) && measuredLine.test(secondNoise.text) && firstNoise.snr !== null && secondNoise.snr !== null,
+          `vue 1 : ${firstNoise.text || "aucune ligne « bruit »"} (${firstNoise.snr ?? "-"}) | vue 2 : ${secondNoise.text || "aucune ligne « bruit »"} (${secondNoise.snr ?? "-"})`,
         );
         if (outDir) await page.screenshot({ path: path.join(outDir, `${name}-rafale.png`), timeout: 120000 });
         await page.click("#review-back");
