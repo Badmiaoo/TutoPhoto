@@ -169,8 +169,8 @@
 //   au départ » le ramène, à 0,3 m près ;
 // - avec --photo : la photo se calcule et n'est pas noire, sa légende commence par le mode et les réglages
 //   (« M · f/8 · 1/4000 s · ISO 6400 · 50 mm »), le bulletin qui la suit donne l'exposition et la zone nette, et le
-//   bruit au point visé mesuré sur la photo, du même ordre que celui que lit l'indicateur d'équilibre au même point
-//   juste avant (rapport des deux de 0,5 à 2 ; Sujet 50, version 0.4.20), et la loupe de l'écran de revue fonctionne ; après « Photo entière », une seconde loupe sur la même photo montre le
+//   bruit au point visé mesuré sur la photo, dont la valeur se relit sur les pixels de la photo à 50 % près (Sujet 50,
+//   version 0.4.20), et la loupe de l'écran de revue fonctionne ; après « Photo entière », une seconde loupe sur la même photo montre le
 //   point touché (COD-14, version 0.3.62) ; une loupe suivie de « Revenir au viseur » pendant son calcul, écran de
 //   revue défilé en bas et bouton cliqué en son centre, est jetée, l'écran de revue reste fermé (COD-08 ; B1 de la
 //   relecture du Sujet 11) ; une photo en échec (canvas.toBlob mis en échec par la routine) après une bonne photo est
@@ -189,10 +189,12 @@
 //   aucune zone, plus de la moitié des pixels de luminance dans la moitié gauche ; retour à « photo seule » et aux
 //   réglages de départ ;
 // - avec --photo, défis, en AF-C, zone automatique et détection des yeux : à f/8, le défi SIT-05 (photo de groupe)
-//   est réussi ; à f/22, le défi SIT-01 est à reprendre, le fond restant net, et le bulletin renvoie à NET-01 ;
+//   est réussi, et la ligne « bruit » de son bulletin, mesurée à l'œil visé, se relit sur la photo (Sujet 50, version
+//   0.4.20) ; à f/22, le défi SIT-01 est à reprendre, le fond restant net, et le bulletin renvoie à NET-01 ;
 // - avec --photo, rafale (BOI-12) : en Continu L à 5 vues par seconde, déclencheur tenu jusqu'à deux vues au
 //   moins, espacées de 0,2 s sur l'horloge de la scène, que l'écran de revue fait défiler ; indicateur d'équilibre
-//   coupé, chacune des deux premières vues a sa ligne « bruit », mesurée sur sa photo (Sujet 50, version 0.4.20) ;
+//   coupé, et l'appareil qui tourne encore sur l'élan d'un glissé, chacune des deux premières vues a sa ligne « bruit »,
+//   dont la valeur se relit sur sa photo, et les deux valeurs diffèrent (Sujet 50, version 0.4.20) ;
 // - mise au point (MAP-04, MAP-05, MAP-09) : AF-S et point sélectif par défaut, comme le Z 6, lus juste après le
 //   chargement, avant tout réglage de la mise au point (constat INT-05 de l'audit, version 0.3.64) ; depuis AF-C en
 //   zone automatique, AF-S et point sélectif par la fenêtre « Mise au point » (étape « AF-S, zone L et AF-C ») ; en zone
@@ -1603,6 +1605,48 @@ async function runProfile(browser, name, base, say, report) {
     const m = /signal\/bruit (\d+):1/.exec(text ?? "");
     return m ? Number(m[1]) : NaN;
   };
+  // Ligne « bruit » du bulletin de la vue affichée, mesurée sur sa photo (Sujet 50 du plan de corrections, constat
+  // ARC-10, version 0.4.20) : son texte, la valeur du vert avant le bruit et le point visé où la photo l'a mesurée
+  // (attributs data-valeur et data-point, app/src/ui/challenges.ts), et la même valeur relue sur les pixels de la photo
+  // affichée, bruit et JPEG compris : moyenne en lumière linéaire (puissance 2,2, la photo étant encodée en puissance
+  // 1/2,2) du vert du même carré de 5 × 5 pixels, centré sur le pixel qui contient le point (app/src/camera/optics.ts,
+  // sampleSquare, qui compte les lignes à partir du bas). Relue à 50 % près (rapport de 2/3 à 3/2), la valeur dit une
+  // mesure prise sur cette photo, au point visé et à son échelle ; une valeur écrêtée (1 et au-delà) n'a de sens que
+  // blanche sur la photo.
+  const measuredNoiseLine = /^Bruit au point visé, mesuré sur la photo\u00a0: (excellent|acceptable|insuffisant) \(signal\/bruit \d+:1\)$/;
+  const bulletinNoise = () =>
+    page.evaluate(() => {
+      const line = [...document.querySelectorAll("#review-bulletin li")].find((li) => li.textContent.startsWith("Bruit au point visé"));
+      const value = line?.dataset.valeur === undefined ? NaN : Number(line.dataset.valeur);
+      const [x, y] = (line?.dataset.point ?? "").split(",").map(Number);
+      const img = document.getElementById("review-image");
+      let photoValue = NaN;
+      if (img.naturalWidth && Number.isFinite(x) && Number.isFinite(y)) {
+        const w = img.naturalWidth;
+        const h = img.naturalHeight;
+        const side = 5;
+        const half = 2;
+        const clamp = (v, max) => Math.min(Math.max(0, max), Math.max(0, v));
+        const column = clamp(Math.floor(x * w), w - 1);
+        const row = clamp(Math.floor(y * h), h - 1);
+        const left = clamp(column - half, w - side);
+        const fromBottom = clamp(h - 1 - row - half, h - side);
+        const canvas = document.createElement("canvas");
+        canvas.width = w;
+        canvas.height = h;
+        const g2 = canvas.getContext("2d");
+        g2.drawImage(img, 0, 0);
+        const data = g2.getImageData(left, h - side - fromBottom, side, side).data;
+        let sum = 0;
+        for (let i = 1; i < data.length; i += 4) sum += (data[i] / 255) ** 2.2;
+        photoValue = sum / (side * side);
+      }
+      return { text: line?.textContent ?? "", value, point: line?.dataset.point ?? "", photoValue };
+    });
+  const noiseOnPhoto = (n) => (n.value >= 1 ? n.photoValue > 0.95 : n.photoValue / n.value > 2 / 3 && n.photoValue / n.value < 1.5);
+  const noiseDetail = (n) =>
+    `${n.text || "aucune ligne « bruit »"} ; vert avant le bruit ${Number.isFinite(n.value) ? n.value.toFixed(5) : "-"} au point ${n.point || "-"}, ` +
+    `${Number.isFinite(n.photoValue) ? n.photoValue.toFixed(5) : "-"} relu sur la photo (rapport ${(n.photoValue / n.value).toFixed(2)})`;
   // Clics répétés sur un bouton (molettes) ; profondeur de champ du viseur, par la fenêtre « Aperçu ».
   const clicks = async (selector, n) => { for (let i = 0; i < n; i++) await page.click(selector); };
   const setDof = async (on) => {
@@ -2305,10 +2349,6 @@ async function runProfile(browser, name, base, say, report) {
         const centreBox = await page.locator("#frame").boundingBox();
         await g.tap(centreBox.x + centreBox.width / 2, centreBox.y + centreBox.height / 2);
         await page.waitForTimeout(500);
-        // Bruit au point visé lu par l'indicateur d'équilibre juste avant la photo, au même point que celui où la photo
-        // mesure le sien (le point de mise au point, au centre du cadre) : la ligne « bruit » du bulletin en est comparée.
-        const indicatorNoise =
-          (await balanceLine("balance-noise", /ISO 6400 · bruit \S+ \(signal\/bruit \d+:1\)/)) ?? (await page.evaluate(() => document.getElementById("balance-noise").textContent));
         await g.tapElement("#shutter-button");
         await page.waitForFunction(() => !document.getElementById("review").hidden && document.getElementById("review-image").complete, null, { timeout: 300000 });
         const photo = await page.evaluate(() => {
@@ -2328,16 +2368,13 @@ async function runProfile(browser, name, base, say, report) {
         check("légende : mode et réglages retenus", /^M · f\/8 · 1\/4000 s · ISO 6400 · 50 mm · /.test(photo.caption), photo.caption.slice(0, 60));
         const bulletinText = await page.evaluate(() => document.getElementById("review-bulletin").innerText);
         check("bulletin sous la photo", /Exposition\u00a0: /.test(bulletinText) && /Zone nette\u00a0: /.test(bulletinText), bulletinText.split("\n").slice(0, 3).join(" | "));
-        // Ligne « bruit » mesurée sur la photo (Sujet 50 du plan de corrections, constat ARC-10, version 0.4.20) : au point
-        // visé, du même ordre que la lecture de l'indicateur dans le viseur juste avant. Les deux lisent le canal vert sur
-        // 5 × 5 pixels, la photo avant le bruit dans la somme de ses rendus, l'indicateur dans l'image de 8 bits du viseur,
-        // bruit compris ; un rapport hors de 0,5 à 2 dirait une mesure prise ailleurs, ou à une autre échelle.
-        const bulletinNoise = bulletinText.split("\n").find((line) => line.startsWith("Bruit au point visé")) ?? "";
-        const noiseRatio = snrOf(bulletinNoise) / snrOf(indicatorNoise);
+        // Ligne « bruit » mesurée sur la photo (Sujet 50 du plan de corrections, constat ARC-10, version 0.4.20), au point
+        // visé, le point de mise au point au centre du cadre : sa valeur relue sur les pixels de la photo (bulletinNoise).
+        const photoNoise = await bulletinNoise();
         check(
-          "bulletin : bruit au point visé mesuré sur la photo, du même ordre que l'indicateur d'équilibre au même point",
-          /^Bruit au point visé, mesuré sur la photo\u00a0: (excellent|acceptable|insuffisant) \(signal\/bruit \d+:1\)$/.test(bulletinNoise) && noiseRatio > 0.5 && noiseRatio < 2,
-          `${bulletinNoise || "aucune ligne « bruit »"} ; indicateur juste avant : ${indicatorNoise} ; rapport ${noiseRatio.toFixed(2)}`,
+          "bulletin : bruit au point visé mesuré sur la photo, sa valeur relue sur les pixels de la photo à 50 % près",
+          measuredNoiseLine.test(photoNoise.text) && noiseOnPhoto(photoNoise),
+          noiseDetail(photoNoise),
         );
         if (outDir) await page.screenshot({ path: path.join(outDir, `${name}-photo.png`), timeout: 120000 });
 
@@ -2812,8 +2849,18 @@ async function runProfile(browser, name, base, say, report) {
         await page
           .waitForFunction(() => /^AF-C · Auto · œil · /.test(document.getElementById("af-badge").textContent), null, { timeout: 30000 })
           .catch(() => undefined);
-        const group = await challengeShot("SIT-05");
+        let groupNoise = null;
+        const group = await challengeShot("SIT-05", async () => {
+          groupNoise = await bulletinNoise();
+        });
         check("défi SIT-05 : groupe net, réussi", /Défi SIT-05 · Photo de groupe\u00a0: réussi/.test(group), group.split("\n").filter((l) => /Défi|Réussi|Manqué/.test(l)).join(" | "));
+        // Zone automatique, détection des yeux : le point visé est l'œil sur lequel l'autofocus a fait le point, ramené du
+        // canevas au cadre ; la photo y mesure sa ligne « bruit » (Sujet 50, version 0.4.20), relue sur ses pixels.
+        check(
+          "bulletin, zone automatique : bruit mesuré à l'œil visé, sa valeur relue sur la photo à 50 % près",
+          groupNoise !== null && measuredNoiseLine.test(groupNoise.text) && noiseOnPhoto(groupNoise),
+          groupNoise ? noiseDetail(groupNoise) : "bulletin non lu",
+        );
         await clicks('[data-dial="aperture"][data-step="1"]', 9);
         // Fiche ouverte depuis le bulletin, puis une autre fiche depuis un lien de la première (version 0.3.47).
         const ficheTitle = (prefix) =>
@@ -2928,10 +2975,11 @@ async function runProfile(browser, name, base, say, report) {
           // jusqu'au milieu de la fenêtre : 400 px par radian, au moins 8 px (au-delà du seuil d'un toucher, 6 px), au
           // plus 120 px. À la souris, un glissé de 120 px tourne l'appareil d'environ 0,30 rad (120 / 4000,
           // angularSensibility de app/src/scene.ts, porté à dix fois plus par l'inertie de 0,9 : gestures, plus haut) :
-          // 0,299 et 0,272 rad au contrôle d'après la rafale, profils ordinateur et webgl1, dans la CI de la version
-          // 0.4.19 (0,30 rad sur un Pixel 7 émulé, mesuré hors de la routine avant elle) ; à 400 px par radian, un
-          // glissé de moins de 120 px reprend donc de 90 % à 100 % de l'écart. Au doigt, il tourne bien moins (0,061 et
-          // 0,062 rad au même contrôle, profils android et iphone) : 17 puis 21 glissés pour aller et revenir, sur un
+          // 0,299 et 0,272 rad au contrôle d'après la rafale, profils ordinateur et webgl1, dans la CI de 013579d
+          // (version 0.4.19 ; 0,299 et 0,273 dans celle de 41ce6e6, son dernier commit), 0,30 rad sur un Pixel 7 émulé,
+          // mesuré hors de la routine avant elle ; à 400 px par radian, un glissé de moins de 120 px reprend donc de 90 %
+          // à 100 % de l'écart. Au doigt, il tourne bien moins (0,061 et 0,062 rad au même contrôle, profils android et
+          // iphone, CI de 013579d ; 0,062 et 0,062 dans celle de 41ce6e6) : 17 puis 21 glissés pour aller et revenir, sur un
           // Pixel 7 émulé (relecture de la version 0.4.19) ; d'où 60 glissés au plus au doigt, 30 à la souris.
           const turnTo = async (low, high) => {
             let current = await readYaw();
@@ -3047,9 +3095,10 @@ async function runProfile(browser, name, base, say, report) {
         // vers le haut (butée à 0,7 rad, app/src/scene.ts), vingt au plus. Sur la machine de Claude, depuis le départ
         // (0,060 rad vers le bas) : à la souris, deux glissés amènent l'appareil de −0,685 à −0,688 rad (profil
         // ordinateur, trois essais) ; au doigt, deux glissés à −0,109 rad (profil android : gestures, plus haut). Dans
-        // la CI de la version 0.4.19 : deux glissés à la souris (ordinateur, webgl1), huit et neuf au doigt (android,
-        // iphone, de 0,072 à 0,078 rad chacun) ; vingt laissent de la marge à une cadence d'images plus basse (contrôle
-        // final de la version 0.4.19, C5).
+        // la CI de 013579d (version 0.4.19) : deux glissés à la souris (ordinateur, webgl1), huit et neuf au doigt
+        // (android, iphone, de 0,072 à 0,078 rad chacun) ; dans celle de 41ce6e6, son dernier commit : trois à la
+        // souris, jusqu'à la butée (−0,700 rad), huit et neuf au doigt (−0,571 et −0,594 rad) ; vingt laissent de la
+        // marge à une cadence d'images plus basse (contrôle final de la version 0.4.19, C5).
         const pitchBefore = (await settledPose()).pitch;
         let tilt = { pitch: pitchBefore, turning: 0 };
         let tiltDrags = 0;
@@ -3289,22 +3338,27 @@ async function runProfile(browser, name, base, say, report) {
         await page.check('#release-dialog input[name="release"][value="cl"]');
         await page.selectOption('#release-dialog select[name="clRate"]', "5");
         await page.click("#release-close");
+        // L'appareil tourne encore, sur son élan, pendant la rafale (Sujet 50, version 0.4.20) : un glissé de 120 px vers
+        // la droite sur le viseur, juste avant l'appui ; l'inertie de Babylon.js le fait tourner encore pendant des
+        // dizaines d'images (gestures, plus haut), et chaque vue est calculée à l'orientation de son instant. Les vues ne
+        // montrent donc pas tout à fait la même chose au point visé : que chacune relise sa valeur sur sa propre photo dit
+        // qu'elle a été mesurée sur cette photo, et non une fois pour la série.
+        const turnBox = await page.locator("#frame").boundingBox();
+        const tx = turnBox.x + turnBox.width / 2;
+        const ty = turnBox.y + turnBox.height / 2;
+        await g.down(tx, ty);
+        for (let i = 1; i <= 10; i++) await g.move(tx + 12 * i, ty);
+        await g.up();
         const shutterBox = await page.locator("#shutter-button").boundingBox();
         await g.down(shutterBox.x + shutterBox.width / 2, shutterBox.y + shutterBox.height / 2);
         await page.waitForFunction(() => /Rafale\u00a0: ([2-9]|\d\d) vues/.test(document.getElementById("shutter-button").textContent), null, { timeout: 60000 });
         await g.up();
         await page.waitForFunction(() => !document.getElementById("review").hidden && !document.getElementById("review-series").hidden, null, { timeout: 300000 });
-        // Ligne « bruit » de la vue affichée, et son rapport signal sur bruit non arrondi (attribut data-snr).
-        const viewNoise = () =>
-          page.evaluate(() => {
-            const line = [...document.querySelectorAll("#review-bulletin li")].find((li) => li.textContent.startsWith("Bruit au point visé"));
-            return { text: line?.textContent ?? "", snr: line?.dataset.snr ?? null };
-          });
         const first = await page.evaluate(() => ({ count: document.getElementById("review-count").textContent, caption: document.getElementById("review-caption").textContent }));
-        const firstNoise = await viewNoise();
+        const firstNoise = await bulletinNoise();
         await page.click("#review-next");
         const second = await page.evaluate(() => document.getElementById("review-caption").textContent);
-        const secondNoise = await viewNoise();
+        const secondNoise = await bulletinNoise();
         check(
           "rafale : série de vues espacées de 0,2 s",
           /^Vue 1\/[2-9]\d* · \+0,00 s · /.test(first.caption) && /^Vue 2\/\d+ · \+0,20 s · /.test(second),
@@ -3312,12 +3366,12 @@ async function runProfile(browser, name, base, say, report) {
         );
         // Une ligne « bruit » par vue, mesurée sur sa photo, l'indicateur d'équilibre coupé (Sujet 50, version 0.4.20) :
         // avant, la ligne était la dernière lecture de l'indicateur, prise une fois pour la série, et absente quand il est
-        // coupé.
-        const measuredLine = /^Bruit au point visé, mesuré sur la photo\u00a0: (excellent|acceptable|insuffisant) \(signal\/bruit \d+:1\)$/;
+        // coupé. Chaque valeur se relit sur la photo de sa vue, et les deux diffèrent, l'appareil ayant tourné entre elles.
+        const viewLine = (n) => (measuredNoiseLine.test(n.text) || /^Bruit au point visé, mesuré sur la photo\u00a0: hautes lumières écrêtées/.test(n.text)) && noiseOnPhoto(n);
         check(
-          "rafale, indicateur d'équilibre coupé : une ligne « bruit » par vue, mesurée sur sa photo",
-          measuredLine.test(firstNoise.text) && measuredLine.test(secondNoise.text) && firstNoise.snr !== null && secondNoise.snr !== null,
-          `vue 1 : ${firstNoise.text || "aucune ligne « bruit »"} (${firstNoise.snr ?? "-"}) | vue 2 : ${secondNoise.text || "aucune ligne « bruit »"} (${secondNoise.snr ?? "-"})`,
+          "rafale, indicateur d'équilibre coupé, appareil qui tourne encore : une ligne « bruit » par vue, sa valeur relue sur sa photo",
+          viewLine(firstNoise) && viewLine(secondNoise) && firstNoise.value !== secondNoise.value,
+          `vue 1 : ${noiseDetail(firstNoise)} | vue 2 : ${noiseDetail(secondNoise)}`,
         );
         if (outDir) await page.screenshot({ path: path.join(outDir, `${name}-rafale.png`), timeout: 120000 });
         await page.click("#review-back");
@@ -3329,9 +3383,9 @@ async function runProfile(browser, name, base, say, report) {
         // plus de 0,01 rad, lu sur la vue de dessus (dépliée le temps du contrôle sur les petits écrans). Mesuré hors
         // de la routine à la version 0.3.63, sur un écran de 1280 × 800 : de 0,10 à 0,14 rad avec les commandes
         // rattachées à la fin du calcul, 0 sur une copie qui ne les rattache pas, sur laquelle le contrôle du glissé
-        // pendant le calcul réussit ; dans la CI de la version 0.4.19 : 0,299 et 0,272 rad (profils ordinateur et
-        // webgl1). L'orientation est relue toutes les 250 ms, 10 s au plus : la caméra tourne image par image
-        // (inertie).
+        // pendant le calcul réussit ; dans la CI de 013579d (version 0.4.19) : 0,299 et 0,272 rad (profils ordinateur
+        // et webgl1 ; 0,299 et 0,273 dans celle de 41ce6e6). L'orientation est relue toutes les 250 ms, 10 s au plus :
+        // la caméra tourne image par image (inertie).
         const dragBox = await page.locator("#frame").boundingBox();
         const dx = dragBox.x + dragBox.width / 2;
         const dy = dragBox.y + dragBox.height / 2;
@@ -3340,7 +3394,7 @@ async function runProfile(browser, name, base, say, report) {
         // Un seul glissé, au doigt comme à la souris : un défaut qui perdrait le premier glissé après le calcul doit
         // faire échouer le contrôle (contrôle final de la version 0.4.19, C1). Au doigt, il tourne l'appareil bien
         // moins (gestures, plus haut), mais au-delà du seuil : 0,061 et 0,062 rad sur les profils android et iphone,
-        // dans la CI de la version 0.4.19.
+        // dans la CI de 013579d (version 0.4.19), 0,062 sur les deux dans celle de 41ce6e6.
         await g.down(dx, dy);
         for (let i = 1; i <= 10; i++) await g.move(dx + 12 * i, dy);
         await g.up();

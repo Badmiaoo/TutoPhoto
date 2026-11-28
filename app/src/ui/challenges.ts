@@ -157,8 +157,9 @@ function ficheButton(id: string, label: string): HTMLButtonElement {
 
 /**
  * Bulletin d'une vue : exposition, zone nette, bruit au point visé mesuré sur la photo (camera/bulletin.ts, noiseAtAim ;
- * version 0.4.20), sujets en mouvement, puis le défi et les notions à revoir. Le rapport signal sur bruit non arrondi
- * est aussi écrit dans l'attribut data-snr de sa ligne, que lit la routine de test (scripts/test_app.cjs).
+ * version 0.4.20), sujets en mouvement, puis le défi et les notions à revoir. La ligne du bruit porte aussi, pour la
+ * routine de test (scripts/test_app.cjs), qui les relit sur les pixels de la photo, la valeur mesurée (attribut
+ * data-valeur) et le point visé (data-point, « x,y » dans le cadre).
  */
 export function renderBulletin(
   list: HTMLElement,
@@ -172,17 +173,20 @@ export function renderBulletin(
   };
   const metres = (value: number) => (Number.isFinite(value) ? `${decimal(value)} m` : "∞");
   const name = (id: string) => (THING_KEYS[id] ? tr(THING_KEYS[id]) : id);
-  const lines: { text: string; className?: string; fiches?: string[]; snr?: number }[] = [];
+  const lines: { text: string; className?: string; fiches?: string[]; data?: Record<string, string> }[] = [];
   const offset = extra.exposureOffset;
   const sign = offset > 0.05 ? "+" : offset < -0.05 ? "−" : "";
   lines.push({ text: `${tr("bulletinExposure")} ${sign}${decimal(Math.abs(offset))} ${tr("meterUnit")}` });
   lines.push({ text: `${tr("bulletinZone")} ${metres(bulletin.near)} – ${metres(bulletin.far)} (${tr("bulletinFocus")} ${metres(extra.focusDistance)})` });
   const noise = bulletin.noise;
+  const data: Record<string, string> = {};
+  if (noise.kind !== "unknown") data.valeur = String(noise.value);
+  if (bulletin.aim) data.point = `${bulletin.aim.x},${bulletin.aim.y}`;
   if (noise.kind === "measured") {
     const level = tr(noise.level === "ok" ? "balanceExcellent" : noise.level === "warn" ? "balanceAcceptable" : "balanceInsufficient");
-    lines.push({ text: `${tr("bulletinNoise")} ${level} (${tr("balanceSnr")} ${Math.round(noise.snr)}:1)`, snr: noise.snr });
+    lines.push({ text: `${tr("bulletinNoise")} ${level} (${tr("balanceSnr")} ${Math.round(noise.snr)}:1)`, data });
   } else {
-    lines.push({ text: `${tr("bulletinNoise")} ${tr(noise.kind === "clipped" ? "bulletinNoiseClipped" : "bulletinNoiseUnknown")}` });
+    lines.push({ text: `${tr("bulletinNoise")} ${tr(noise.kind === "clipped" ? "bulletinNoiseClipped" : "bulletinNoiseUnknown")}`, data });
   }
   // Flou acceptable en pixels de la photo : (diagonale / 1500) × 1500 / grand côté (camera/optics.ts, PHOTO_LONG_SIDE).
   const limitPx = sensorMmToPixels(bulletin.blurMm, extra.longSideMm);
@@ -220,7 +224,7 @@ export function renderBulletin(
       const li = document.createElement("li");
       li.textContent = line.text;
       if (line.className) li.className = line.className;
-      if (line.snr !== undefined) li.dataset.snr = String(line.snr);
+      for (const [key, value] of Object.entries(line.data ?? {})) li.dataset[key] = value;
       // Notions à revoir : chacune ouvre sa fiche (« À revoir : NET-01 Profondeur de champ ; NET-06 … »).
       line.fiches?.forEach((id, i) => {
         li.append(i === 0 ? " " : "\u202f; ", ficheButton(id, `${id} ${NOTION_TITLES[id] ?? ""}`.trim()));

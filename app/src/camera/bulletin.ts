@@ -107,9 +107,12 @@ export interface PhotoMeasures {
 
 /**
  * Bruit au point visé, sur la photo : rapport signal sur bruit d'un pixel et son niveau ; point écrêté ; ou non mesuré
- * (lecture de la photo en échec, ou photo sans mesure).
+ * (lecture de la photo en échec, ou photo sans mesure). value : la valeur lue (PhotoMeasures.aimGreen).
  */
-export type NoiseReading = { kind: "measured"; snr: number; level: NoiseLevel } | { kind: "clipped" } | { kind: "unknown" };
+export type NoiseReading =
+  | { kind: "measured"; value: number; snr: number; level: NoiseLevel }
+  | { kind: "clipped"; value: number }
+  | { kind: "unknown" };
 
 export interface Bulletin {
   near: number;
@@ -118,6 +121,8 @@ export interface Bulletin {
   measures: ThingMeasure[];
   /** Bruit au point visé, mesuré sur la photo de la vue. */
   noise: NoiseReading;
+  /** Point visé où la photo a mesuré ce bruit, dans le cadre ; null sans mesures de la photo. */
+  aim: FramePoint | null;
   criteria: Criterion[];
 }
 
@@ -160,9 +165,9 @@ export function measureThing(thing: SceneThing, g: Omit<ShotGeometry, "things">)
 export function noiseAtAim(photo: PhotoMeasures | null): NoiseReading {
   const v = photo?.aimGreen ?? null;
   if (!photo || v === null || !Number.isFinite(v)) return { kind: "unknown" };
-  if (v >= CLIPPED_VALUE) return { kind: "clipped" };
+  if (v >= CLIPPED_VALUE) return { kind: "clipped", value: v };
   const snr = signalToNoise(v, photo.noise, GREEN);
-  return { kind: "measured", snr, level: noiseLevel(snr) };
+  return { kind: "measured", value: v, snr, level: noiseLevel(snr) };
 }
 
 /**
@@ -173,7 +178,7 @@ export function measureShot(g: ShotGeometry, photo: PhotoMeasures | null): Bulle
   const blurMm = blurLimitMm(g.sensorWidthMm, g.sensorHeightMm);
   const zone = sharpZone(g.focalMm, g.aperture, g.focusDistance, blurMm);
   const measures = g.things.map((thing) => measureThing(thing, g));
-  return { near: zone.near, far: zone.far, blurMm, measures, noise: noiseAtAim(photo), criteria: [] };
+  return { near: zone.near, far: zone.far, blurMm, measures, noise: noiseAtAim(photo), aim: photo ? { ...photo.aim } : null, criteria: [] };
 }
 
 /**

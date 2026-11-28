@@ -148,6 +148,7 @@ test("bulletin : limites de la zone nette et mesure de chaque sujet, sans critè
   assert.deepEqual(b.criteria, []);
   // Sans mesures de la photo, la ligne « bruit » dit « non mesuré » : elle ne disparaît pas.
   assert.deepEqual(b.noise, { kind: "unknown" });
+  assert.equal(b.aim, null);
 });
 
 test("ligne « bruit » : tirée des mesures de la photo de la vue ; deux vues de valeurs différentes, deux lignes différentes", () => {
@@ -158,6 +159,8 @@ test("ligne « bruit » : tirée des mesures de la photo de la vue ; deux vues d
   const second = measureShot(g, photoMeasures(0.2));
   assert.deepEqual(first.noise, noiseAtAim(photoMeasures(0.1)));
   assert.deepEqual(second.noise, noiseAtAim(photoMeasures(0.2)));
+  // Le point visé où la photo a mesuré est gardé avec le bulletin.
+  assert.deepEqual(measureShot(g, { ...photoMeasures(0.1), aim: { x: 0.3, y: 0.7 } }).aim, { x: 0.3, y: 0.7 });
   // Même géométrie, mêmes réglages : seule la ligne « bruit » change, de vue en vue (une valeur par vue d'une rafale).
   assert.deepEqual(first.measures, second.measures);
   assert.ok(first.noise.kind === "measured" && second.noise.kind === "measured" && second.noise.snr > first.noise.snr);
@@ -168,6 +171,7 @@ test("bruit au point visé : rapport signal sur bruit d'un pixel de la photo, ca
   // relatif du vert d'environ 3,1 %, soit un rapport d'environ 32:1 (1 / 0,031), « acceptable ».
   const reading = noiseAtAim(photoMeasures(0.1));
   assert.ok(reading.kind === "measured");
+  assert.equal(reading.value, 0.1);
   assertClose(reading.snr, 0.1 / noiseSigma(0.1, photoNoise(6400), GREEN), 1e-12, "v / σ du vert");
   assertClose(reading.snr, 1 / 0.031, 0.6, "environ 32:1");
   assert.equal(reading.level, "warn");
@@ -177,13 +181,13 @@ test("bruit au point visé : rapport signal sur bruit d'un pixel de la photo, ca
   assert.ok(low.kind === "measured" && low.snr > 40 && low.level === "ok");
   const dark = noiseAtAim(photoMeasures(0.005));
   assert.ok(dark.kind === "measured" && dark.snr < 10 && dark.level === "bad");
-  assert.deepEqual(noiseAtAim(photoMeasures(0)), { kind: "measured", snr: 0, level: "bad" });
+  assert.deepEqual(noiseAtAim(photoMeasures(0)), { kind: "measured", value: 0, snr: 0, level: "bad" });
 });
 
 test("bruit au point visé : écrêté à la saturation, non mesuré quand la lecture de la photo a échoué", () => {
   assert.equal(CLIPPED_VALUE, 1);
-  assert.deepEqual(noiseAtAim(photoMeasures(1)), { kind: "clipped" });
-  assert.deepEqual(noiseAtAim(photoMeasures(3.2)), { kind: "clipped" });
+  assert.deepEqual(noiseAtAim(photoMeasures(1)), { kind: "clipped", value: 1 });
+  assert.deepEqual(noiseAtAim(photoMeasures(3.2)), { kind: "clipped", value: 3.2 });
   assert.equal(noiseAtAim(photoMeasures(0.999)).kind, "measured");
   assert.deepEqual(noiseAtAim(photoMeasures(null)), { kind: "unknown" });
   assert.deepEqual(noiseAtAim(photoMeasures(Number.NaN)), { kind: "unknown" });
