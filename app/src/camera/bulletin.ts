@@ -29,7 +29,9 @@
 // norme des sensibilités numériques, 40:1 et 10:1 [wikipedia-film-speed], comme l'indicateur d'équilibre
 // (ui/balance.ts) le fait dans le viseur. Canal vert seul : approximation de l'indicateur, la norme pondérant
 // luminance et couleur d'une façon que l'article ne détaille pas. Une valeur qui atteint la saturation (1) est
-// écrêtée : la photo y est blanche, sans rapport signal sur bruit à donner (choix de TutoPhoto).
+// écrêtée, sans rapport signal sur bruit à donner (choix de TutoPhoto). Approximation : l'écrêtage est décidé sur la
+// moyenne du carré, avant le bruit ; un carré de moyenne 1 ou plus peut garder des pixels sous la saturation, et un
+// carré de moyenne plus basse peut en avoir d'écrêtés, dont le rapport est alors donné comme s'ils ne l'étaient pas.
 
 import { Vector3, type Matrix } from "@babylonjs/core/Maths/math.vector";
 import { GREEN, noiseLevel, signalToNoise, type NoiseLevel, type NoiseParameters } from "./noiseModel";

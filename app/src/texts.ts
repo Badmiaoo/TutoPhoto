@@ -182,7 +182,7 @@ const messages = {
   bulletinExposure: "Exposition :",
   bulletinZone: "Zone nette :",
   bulletinFocus: "mise au point à",
-  bulletinNoise: "Bruit au point visé, mesuré sur la photo :",
+  bulletinNoise: "Bruit au point visé, sur la photo :",
   bulletinNoiseClipped: "hautes lumières écrêtées, pas de rapport signal/bruit",
   bulletinNoiseUnknown: "non mesuré",
   bulletinTrailIs: "traînée de",

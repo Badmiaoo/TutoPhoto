@@ -1609,19 +1609,31 @@ async function runProfile(browser, name, base, say, report) {
   // Ligne « bruit » du bulletin de la vue affichée, mesurée sur sa photo (Sujet 50 du plan de corrections, constat
   // ARC-10, version 0.4.20) : son texte, la valeur du vert avant le bruit et le point visé où la photo l'a mesurée
   // (attributs data-valeur et data-point, app/src/ui/challenges.ts), et la même valeur relue sur les pixels de la photo
-  // affichée, bruit et JPEG compris : moyenne en lumière linéaire (puissance 2,2, la photo étant encodée en puissance
-  // 1/2,2) du vert du même carré de 5 × 5 pixels, centré sur le pixel qui contient le point (app/src/camera/optics.ts,
-  // sampleSquare, qui compte les lignes à partir du bas). Relue à 50 % près (rapport de 2/3 à 3/2), la valeur dit une
-  // mesure prise sur cette photo, au point visé et à son échelle ; une valeur écrêtée (1 et au-delà) n'a de sens que
-  // blanche sur la photo.
-  const measuredNoiseLine = /^Bruit au point visé, mesuré sur la photo\u00a0: (excellent|acceptable|insuffisant) \(signal\/bruit \d+:1\)$/;
+  // affichée, une fois l'image décodée, bruit et JPEG compris : moyenne en lumière linéaire (puissance 2,2, la photo
+  // étant encodée en puissance 1/2,2) du vert du même carré de 5 × 5 pixels, centré sur le pixel qui contient le point
+  // (app/src/camera/optics.ts, sampleSquare, qui compte les lignes à partir du bas), et si le vert d'un de ses pixels est
+  // saturé ou presque (250 ou plus sur 255).
+  // Comparaison (noiseOnPhoto) : la valeur relue rapportée à celle du bulletin, de 0,8 à 1,25 pour une valeur de 0,01 ou
+  // plus (essais de la version 0.4.20 : de 0,98 à 1,05 sur des valeurs de 0,08 à 0,18), de 2/3 à 3/2 en deçà, où la
+  // quantification sur 8 bits et le JPEG pèsent plus (0,85 et 1,16 sur des valeurs de 0,0041 et 0,0013). Sur un carré en
+  // partie saturé, la photo borne ses pixels à 1 et sa moyenne passe sous la valeur d'avant le bruit : seule la borne
+  // haute vaut ; une valeur écrêtée (1 et au-delà) demande une moyenne relue de plus de 0,5. Ce que la comparaison voit :
+  // une mesure prise sur une autre image ou un autre carré (hors du centre, un retournement des lignes ; au centre exact
+  // du cadre, un retournement ne déplace pas le carré), sans la division par le nombre de rendus (facteur de 16 au
+  // moins) ou, pour une valeur de 0,01 ou plus, sans l'exposition (facteur de 1,41 à +0,5 IL, l'exposition des trois
+  // étapes qui la font).
+  const noiseLine = /^Bruit au point visé, sur la photo\u00a0: ((excellent|acceptable|insuffisant) \(signal\/bruit \d+:1\)|hautes lumières écrêtées, pas de rapport signal\/bruit)$/;
   const bulletinNoise = () =>
-    page.evaluate(() => {
+    page.evaluate(async () => {
       const line = [...document.querySelectorAll("#review-bulletin li")].find((li) => li.textContent.startsWith("Bruit au point visé"));
       const value = line?.dataset.valeur === undefined ? NaN : Number(line.dataset.valeur);
       const [x, y] = (line?.dataset.point ?? "").split(",").map(Number);
       const img = document.getElementById("review-image");
+      // Juste après un changement de src, l'image peut ne pas être encore décodée, et drawImage ne dessine rien
+      // (relecture de la version 0.4.20, R4).
+      await img.decode().catch(() => undefined);
       let photoValue = NaN;
+      let saturated = false;
       if (img.naturalWidth && Number.isFinite(x) && Number.isFinite(y)) {
         const w = img.naturalWidth;
         const h = img.naturalHeight;
@@ -1639,15 +1651,24 @@ async function runProfile(browser, name, base, say, report) {
         g2.drawImage(img, 0, 0);
         const data = g2.getImageData(left, h - side - fromBottom, side, side).data;
         let sum = 0;
-        for (let i = 1; i < data.length; i += 4) sum += (data[i] / 255) ** 2.2;
+        for (let i = 1; i < data.length; i += 4) {
+          sum += (data[i] / 255) ** 2.2;
+          if (data[i] >= 250) saturated = true;
+        }
         photoValue = sum / (side * side);
       }
-      return { text: line?.textContent ?? "", value, point: line?.dataset.point ?? "", photoValue };
+      return { text: line?.textContent ?? "", value, point: line?.dataset.point ?? "", photoValue, saturated };
     });
-  const noiseOnPhoto = (n) => (n.value >= 1 ? n.photoValue > 0.95 : n.photoValue / n.value > 2 / 3 && n.photoValue / n.value < 1.5);
+  const noiseOnPhoto = (n) => {
+    if (!Number.isFinite(n.value) || !Number.isFinite(n.photoValue)) return false;
+    if (n.value >= 1) return n.photoValue > 0.5;
+    const ratio = n.photoValue / n.value;
+    const [low, high] = n.value >= 0.01 ? [0.8, 1.25] : [2 / 3, 1.5];
+    return ratio < high && (n.saturated || ratio > low);
+  };
   const noiseDetail = (n) =>
     `${n.text || "aucune ligne « bruit »"} ; vert avant le bruit ${Number.isFinite(n.value) ? n.value.toFixed(5) : "-"} au point ${n.point || "-"}, ` +
-    `${Number.isFinite(n.photoValue) ? n.photoValue.toFixed(5) : "-"} relu sur la photo (rapport ${(n.photoValue / n.value).toFixed(2)})`;
+    `${Number.isFinite(n.photoValue) ? n.photoValue.toFixed(5) : "-"} relu sur la photo (rapport ${(n.photoValue / n.value).toFixed(2)}${n.saturated ? ", carré en partie saturé" : ""})`;
   // Clics répétés sur un bouton (molettes) ; profondeur de champ du viseur, par la fenêtre « Aperçu ».
   const clicks = async (selector, n) => { for (let i = 0; i < n; i++) await page.click(selector); };
   const setDof = async (on) => {
@@ -2373,8 +2394,8 @@ async function runProfile(browser, name, base, say, report) {
         // visé, le point de mise au point au centre du cadre : sa valeur relue sur les pixels de la photo (bulletinNoise).
         const photoNoise = await bulletinNoise();
         check(
-          "bulletin : bruit au point visé mesuré sur la photo, sa valeur relue sur les pixels de la photo à 50 % près",
-          measuredNoiseLine.test(photoNoise.text) && noiseOnPhoto(photoNoise),
+          "bulletin : bruit au point visé mesuré sur la photo, sa valeur relue sur les pixels de la photo",
+          noiseLine.test(photoNoise.text) && noiseOnPhoto(photoNoise),
           noiseDetail(photoNoise),
         );
         if (outDir) await page.screenshot({ path: path.join(outDir, `${name}-photo.png`), timeout: 120000 });
@@ -2851,16 +2872,32 @@ async function runProfile(browser, name, base, say, report) {
           .waitForFunction(() => /^AF-C · Auto · œil · /.test(document.getElementById("af-badge").textContent), null, { timeout: 30000 })
           .catch(() => undefined);
         let groupNoise = null;
+        let groupAim = null;
         const group = await challengeShot("SIT-05", async () => {
           groupNoise = await bulletinNoise();
+          // Le repère du viseur, ramené au cadre (sans loupe), et la légende de la photo, qui nomme la cible.
+          groupAim = await page.evaluate(() => {
+            const marker = document.getElementById("focus-marker").getBoundingClientRect();
+            const frame = document.getElementById("frame").getBoundingClientRect();
+            return {
+              caption: document.getElementById("review-caption").textContent,
+              x: (marker.left + marker.width / 2 - frame.left) / frame.width,
+              y: (marker.top + marker.height / 2 - frame.top) / frame.height,
+            };
+          });
         });
         check("défi SIT-05 : groupe net, réussi", /Défi SIT-05 · Photo de groupe\u00a0: réussi/.test(group), group.split("\n").filter((l) => /Défi|Réussi|Manqué/.test(l)).join(" | "));
         // Zone automatique, détection des yeux : le point visé est l'œil sur lequel l'autofocus a fait le point, ramené du
-        // canevas au cadre ; la photo y mesure sa ligne « bruit » (Sujet 50, version 0.4.20), relue sur ses pixels.
+        // canevas au cadre (app/src/ui/cameraPanel.ts, canvasToFrame) ; la photo y mesure sa ligne « bruit » (Sujet 50,
+        // version 0.4.20), relue sur ses pixels. La légende doit nommer l'œil, et le point être à 0,03 près du repère que
+        // le viseur montre, ramené au cadre par la page elle-même ; l'AF-C suivant Sophia pendant l'écran de revue, le
+        // repère peut avoir un peu bougé depuis la photo (de 0,0035 dans l'essai de la relecture de la version 0.4.20).
+        const [aimX, aimY] = (groupNoise?.point ?? "").split(",").map(Number);
+        const aimGap = groupAim ? Math.hypot(aimX - groupAim.x, aimY - groupAim.y) : NaN;
         check(
-          "bulletin, zone automatique : bruit mesuré à l'œil visé, sa valeur relue sur la photo à 50 % près",
-          groupNoise !== null && measuredNoiseLine.test(groupNoise.text) && noiseOnPhoto(groupNoise),
-          groupNoise ? noiseDetail(groupNoise) : "bulletin non lu",
+          "bulletin, zone automatique : bruit mesuré à l'œil visé, au repère du viseur, sa valeur relue sur la photo",
+          groupNoise !== null && noiseLine.test(groupNoise.text) && noiseOnPhoto(groupNoise) && / · Auto · œil · /.test(groupAim?.caption ?? "") && aimGap < 0.03,
+          `${groupNoise ? noiseDetail(groupNoise) : "bulletin non lu"} ; repère du viseur au point ${groupAim ? `${groupAim.x.toFixed(4)},${groupAim.y.toFixed(4)}` : "-"} (écart ${Number.isFinite(aimGap) ? aimGap.toFixed(4) : "-"}) ; légende : ${(groupAim?.caption ?? "").slice(0, 90)}`,
         );
         await clicks('[data-dial="aperture"][data-step="1"]', 9);
         // Fiche ouverte depuis le bulletin, puis une autre fiche depuis un lien de la première (version 0.3.47).
@@ -3373,7 +3410,7 @@ async function runProfile(browser, name, base, say, report) {
         // Une ligne « bruit » par vue, mesurée sur sa photo, l'indicateur d'équilibre coupé (Sujet 50, version 0.4.20) :
         // avant, la ligne était la dernière lecture de l'indicateur, prise une fois pour la série, et absente quand il est
         // coupé. Chaque valeur se relit sur la photo de sa vue, et les deux diffèrent, l'œil visé ayant bougé entre elles.
-        const viewLine = (n) => (measuredNoiseLine.test(n.text) || /^Bruit au point visé, mesuré sur la photo\u00a0: hautes lumières écrêtées/.test(n.text)) && noiseOnPhoto(n);
+        const viewLine = (n) => noiseLine.test(n.text) && noiseOnPhoto(n);
         check(
           "rafale, indicateur d'équilibre coupé : une ligne « bruit » par vue, sa valeur relue sur sa photo, deux valeurs différentes",
           viewLine(firstNoise) && viewLine(secondNoise) && firstNoise.value !== secondNoise.value,
