@@ -21,10 +21,12 @@ export function routineRequested(search: string): boolean {
  * Ce que l'accès touche : le magasin de réglages, la position de l'œil sur le sol (scene.ts, EyeControl ; celle que
  * remet aussi « Retour au départ » de la vue de dessus) et la caméra de Babylon.js, son orientation (rotation, en
  * radians : x le tangage, positif vers le bas ; y le lacet) et son élan. Dans Babylon.js 9.35.0 (lu dans
- * targetCamera.pure.js et cameraMovement.js), les entrées écrivent dans cameraRotation ce qu'un geste ajoute depuis
- * l'image d'avant ; à chaque image, la caméra le verse dans son système de mouvement (movement), qui garde l'élan
- * (une vitesse que l'inertie fait décroître) et donne la rotation de l'image (rotationDeltaCurrentFrame), puis remet
- * cameraRotation à zéro. L'élan se coupe par movement.resetRotationVelocity().
+ * targetCamera.pure.js, cameraMovement.js, Inputs/freeCameraMouseInput.js et Inputs/freeCameraTouchInput.js), les
+ * entrées écrivent dans cameraRotation : celle de la souris y ajoute ce que le pointeur a parcouru depuis son
+ * événement d'avant ; celle du toucher y écrit, à chaque image, l'écart du doigt à son point d'appui. À chaque
+ * image, la caméra le verse dans son système de mouvement (movement), qui garde l'élan (une vitesse que l'inertie
+ * fait décroître) et donne la rotation de l'image (rotationDeltaCurrentFrame), puis remet cameraRotation à zéro.
+ * L'élan se coupe par movement.resetRotationVelocity().
  */
 export interface RoutineTargets {
   settings: { set(changes: Partial<Settings>): void };
