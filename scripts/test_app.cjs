@@ -2900,17 +2900,18 @@ async function runProfile(browser, name, base, say, report) {
           },
         );
         check("défi SIT-05 : groupe net, réussi", /Défi SIT-05 · Photo de groupe\u00a0: réussi/.test(group), group.split("\n").filter((l) => /Défi|Réussi|Manqué/.test(l)).join(" | "));
-        // Zone automatique, détection des yeux : le point visé est l'œil sur lequel l'autofocus a fait le point, ramené du
-        // canevas au cadre (app/src/ui/cameraPanel.ts, canvasToFrame) ; la photo y mesure sa ligne « bruit » (Sujet 50,
-        // version 0.4.20), relue sur ses pixels. La légende doit nommer l'œil, et le point être à 0,03 près du repère que
-        // le viseur montre, ramené au cadre par la page elle-même, lu aussitôt l'écran de revue ouvert : l'AF-C suit
-        // Sophia pendant l'écran de revue, et le repère peut passer ensuite à un autre œil ou à un autre visage (essai du
-        // contrôle final de la version 0.4.20, huit photos : écart de 0,000 à 0,010 au premier relevé, de 0,8 à 1,0 s
-        // après l'ouverture, puis, sur quatre d'entre elles, sauts de 0,05 à 0,13 après 4 à 11 s). Le contrôle distingue
-        // l'œil visé du centre du cadre (de 0,08 à 0,13 dans les essais de la version 0.4.20), pas une conversion du
-        // canevas au cadre oubliée, qui ne décalerait le point, aux yeux visés de ces essais, que de 0,001 à 0,017
-        // (calcul sur les cadres du viseur relevés par le contrôle final, trois profils) : cette conversion, l'inverse de
-        // focusOnCanvas, n'est vérifiée que par la lecture du code.
+        // Zone automatique, détection des yeux : le point visé est l'œil sur lequel l'autofocus a fait le point, ramené
+        // du canevas au cadre (app/src/ui/panel/view.ts, canvasToFrame, que garde app/src/ui/cameraPanel.ts) ; la photo
+        // y mesure sa ligne « bruit » (Sujet 50, version 0.4.20), relue sur ses pixels. La légende doit nommer l'œil,
+        // et le point être à 0,03 près du repère que le viseur montre, ramené au cadre par la page elle-même, lu
+        // aussitôt l'écran de revue ouvert : l'AF-C suit Sophia pendant l'écran de revue, et le repère peut passer
+        // ensuite à un autre œil ou à un autre visage (essai du contrôle final de la version 0.4.20, huit photos :
+        // écart de 0,000 à 0,010 au premier relevé, de 0,8 à 1,0 s après l'ouverture, puis, sur quatre d'entre elles,
+        // sauts de 0,05 à 0,13 après 4 à 11 s). Le contrôle distingue l'œil visé du centre du cadre (de 0,08 à 0,13
+        // dans les essais de la version 0.4.20), pas une conversion du canevas au cadre oubliée, qui ne décalerait le
+        // point, aux yeux visés de ces essais, que de 0,001 à 0,017 (calcul sur les cadres du viseur relevés par le
+        // contrôle final, trois profils) : cette conversion, l'inverse de focusOnCanvas, n'est vérifiée que par la
+        // lecture du code.
         const [aimX, aimY] = (groupNoise?.point ?? "").split(",").map(Number);
         const aimGap = groupAim ? Math.hypot(aimX - groupAim.x, aimY - groupAim.y) : NaN;
         check(

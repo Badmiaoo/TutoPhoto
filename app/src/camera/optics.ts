@@ -2,7 +2,7 @@
 // version 0.3.87) : champ de vue, flou acceptable et zone nette, cercle de confusion, position et traînée sur le
 // capteur, rayon d'un point du cadre et distance du sol, fenêtre d'une projection, format de la photo et carré de pixels
 // lu au point visé, et plan des rendus de la photo calculée. Ces formules étaient écrites dans les fichiers de rendu (camera/photo.ts,
-// camera/viewfinderDof.ts, camera/autofocus.ts), dans l'interface (ui/balance.ts, ui/cameraPanel.ts, ui/topView.ts,
+// camera/viewfinderDof.ts, camera/autofocus.ts), dans l'interface (ui/balance.ts, ui/panel/loupe.ts, ui/topView.ts,
 // ui/challenges.ts), dans le bulletin (camera/bulletin.ts) et dans deux petits modules (camera/sharpZone.ts,
 // camera/exposure.ts), certaines deux fois ; elles sont ici une fois, et testées sans navigateur
 // (app/tests/optics.test.ts). Les shaders gardent leur écriture en GLSL du cercle de confusion (camera/photo.ts,
@@ -236,7 +236,7 @@ export function depthOrGround(
 /**
  * Projection resserrée sur une fenêtre de l'image, en coordonnées normalisées : x' = (x − centre) × grossissement, soit
  * m0 et m8 − centre multipliés par le grossissement horizontal, m5 et m9 − centre par le grossissement vertical. La
- * loupe du viseur (ui/cameraPanel.ts) et la fenêtre calculée d'une photo (camera/photo.ts, loupe de l'écran de revue)
+ * loupe du viseur (ui/panel/loupe.ts) et la fenêtre calculée d'une photo (camera/photo.ts, loupe de l'écran de revue)
  * passent par elle.
  */
 export function windowProjection(projection: ArrayLike<number>, center: { x: number; y: number }, zoom: { x: number; y: number }): number[] {

@@ -4,7 +4,7 @@
 // Mise au point (camera/autofocus.ts) : en AF-S, la photo prend la distance verrouillée ; sans verrou,
 // l'autofocus fait le point au déclenchement, avec le mode de zone choisi, et cette distance est verrouillée.
 // En AF-C, il fait le point au déclenchement.
-// Mode de déclenchement (BOI-12, ui/cameraPanel.ts) : vue par vue au toucher ; en rafale, des vues tant que le
+// Mode de déclenchement (BOI-12, ui/panel/releaseDialog.ts) : vue par vue au toucher ; en rafale, des vues tant que le
 // déclencheur reste appuyé, une par intervalle (1 / cadence, jamais moins que la durée de pose), chacune
 // calculée à son instant et avec l'orientation de l'appareil à cet instant (on peut suivre le sujet). En AF-C,
 // la mise au point est refaite à chaque vue ; en AF-S, elle reste celle de la première (verrouillée à
@@ -276,7 +276,7 @@ export class Shutter {
     if (x < 0 || x > 1 || y < 0 || y > 1) return;
     // Pendant le calcul d'une photo, l'autofocus est suspendu : le toucher déplacerait le repère sans faire le point.
     if (!this.panel.isEnabled()) return;
-    // Hors de la zone couverte par l'autofocus, le point est ramené au bord de cette zone (cameraPanel.ts).
+    // Hors de la zone couverte par l'autofocus, le point est ramené au bord de cette zone (ui/panel/view.ts).
     this.panel.setFocusPoint(this.panel.displayedToFrame({ x, y }));
   }
 

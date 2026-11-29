@@ -17,7 +17,7 @@
 // - AF point sélectif : la distance au point choisi ;
 // - AF zone large (S) et (L) : « If the selected focus area contains subjects at different distances from the
 //   camera, the camera will assign priority to the closest subject » ; ici, la plus petite distance de la
-//   zone. Le manuel ne donne pas la taille des zones : elle est choisie pour TutoPhoto (ui/cameraPanel.ts).
+//   zone. Le manuel ne donne pas la taille des zones : elle est choisie pour TutoPhoto (ui/panel/view.ts).
 // - AF zone automatique (MAP-09, décision du 9 novembre 2026) : priorité aux visages et aux yeux détectés
 //   (camera/faces.ts), selon le réglage a4 du Z 6. Toucher le viseur choisit le visage le plus proche du point
 //   touché, que l'appareil suit ensuite (« the camera will track the selected subject as it moves through
