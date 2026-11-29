@@ -55,8 +55,8 @@ Protocole retenu par Julien le 11 novembre 2026 : `docs/propositions.md`, sectio
 
 ### Ce qui entre dans la synthèse
 
-- Y entrent : le code du testeur (A à E) ; le type d'appareil, son modèle, son système et son navigateur ; la version du site ; le chargement de la scène et le calcul des photos ; pour chaque défi, le résultat, les photos prises, la durée et l'aide reçue ; le niveau de chaque réponse, avant et après ; les blocages et les remarques, dits sur le site, sans rien qui désigne le testeur.
-- N'y entrent jamais : un nom, des initiales, un âge, un métier, un lien avec Julien, un lieu, une adresse, un numéro de téléphone, une photo d'une personne. Une capture d'écran n'y entre que si elle ne montre que le site, vidée de ses métadonnées (`docs/publication.md`, « Images »).
+- Y entrent : le code du testeur (A à E, dans l'ordre des séances) ; le type d'appareil (iPhone, téléphone Android, ordinateur…), son système et son navigateur, et leur modèle et leurs versions seulement quand un problème en dépend ; la version du site ; le chargement de la scène et le calcul des photos ; pour chaque défi, le résultat, les photos prises, la durée et l'aide reçue ; le niveau de chaque réponse, avant et après ; les blocages et les remarques, dits sur le site, et une phrase du testeur quand elle aide à comprendre ; jamais rien qui le désigne.
+- N'y entrent jamais : un nom, des initiales, un âge, un métier, un lien avec Julien, un lieu, une adresse, un numéro de téléphone, une photo d'une personne. Une photo ou une capture d'écran n'y entre que si elle ne montre que le site, vidée de ses métadonnées (`docs/publication.md`, « Images ») : une photo de l'écran prise avec un autre appareil peut montrer une main, un reflet ou la pièce, et ses métadonnées le lieu.
 
 ### Lecture des réponses
 
@@ -72,14 +72,14 @@ Chaque réponse prend un niveau : juste, en partie, ou faux (« ne sait pas » c
 
 Les critères sont ceux que Julien a tranchés le 11 novembre 2026 : « tous les testeurs » (`docs/propositions.md`, section 2). La synthèse les lit ainsi (choix 10 de la même section 5) :
 
-1. Aucun blocage technique : pour chaque testeur, la scène s'est chargée et chaque photo s'est calculée. Un arrêt que règle un rechargement compte comme un blocage, avec le nombre de rechargements.
-2. Chaque défi réussi sans aide extérieure, fiches comprises : pour chaque testeur et chaque défi, un bulletin a dit « réussi » sans aide de l'observateur ni d'un tiers ; ouvrir une fiche n'est pas une aide.
-3. Des réponses meilleures après qu'avant : pour chaque testeur, au moins une des trois questions monte d'un niveau, et aucune ne descend. Un testeur qui répond juste aux trois avant ne peut pas répondre mieux : la synthèse le dit, sans compter le critère comme tenu pour lui.
-4. Les problèmes relevés corrigés : chaque problème de la synthèse a sa suite, la version qui le corrige ou sa ligne dans la file de `docs/etat-des-travaux.md`.
+1. Aucun blocage technique : pour chaque testeur, la scène s'est chargée à chaque ouverture du simulateur, et chaque photo s'est calculée. Un arrêt que règle un rechargement compte comme un blocage, avec le nombre de rechargements.
+2. Chaque défi réussi sans aide extérieure, fiches comprises : pour chaque testeur et chaque défi, un bulletin a dit « réussi » sans aide de l'observateur ni d'un tiers, dans les 30 minutes des tâches. Ouvrir une fiche n'est pas une aide : « fiches comprises » se lit « les fiches permises », la première tâche demandant de trouver la recette dans une fiche. Pour la tâche 1, le critère ne juge que le défi ; la recette trouvée se lit avec les blocages.
+3. Des réponses meilleures après qu'avant : pour chaque testeur, au moins une des trois questions monte (d'un niveau ou plus), et aucune ne descend. Un testeur qui répond juste aux trois avant ne peut pas répondre mieux : la synthèse le dit, sans compter le critère comme tenu pour lui.
+4. Les problèmes relevés corrigés : tenu quand chaque problème relevé a la version qui le corrige ; un problème qui n'a que sa ligne dans la file de `docs/etat-des-travaux.md` le laisse non tenu. La synthèse donne la suite de chacun.
 
 ### Synthèse
 
-Aucun test fait au 29 novembre 2026. Quand les grilles arrivent : une ligne par testeur, puis chaque critère, tenu ou non, et la liste des problèmes relevés, chacun avec sa suite.
+Aucune grille reçue au 29 novembre 2026. Quand les grilles arrivent : une ligne par testeur, puis chaque critère, tenu ou non, et la liste des problèmes relevés, chacun avec sa suite.
 
 | Testeur | Appareil, système, navigateur | Version | Scène chargée ; photos calculées | SIT-05 | SIT-01 | SIT-06 | Réponses, avant puis après |
 | --- | --- | --- | --- | --- | --- | --- | --- |

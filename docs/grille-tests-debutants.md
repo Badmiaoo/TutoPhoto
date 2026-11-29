@@ -2,22 +2,22 @@
 
 Une grille par testeur, remplie par l'observateur pendant la séance. C'est le relevé que demande le protocole retenu par Julien le 11 novembre 2026 (`docs/propositions.md`, section 2, « Relevé »), qui reste la référence : cinq débutants de l'entourage de Julien, chacun sur son propre téléphone ou ordinateur ; une séance de 45 minutes environ, en quatre temps (avant, découverte, trois tâches, après). Grille écrite à la version 0.4.23 ; ses choix : `docs/propositions.md`, section 5, « Grille de relevé des tests avec les débutants ».
 
-La grille se remplit sans nom. Imprimée ou recopiée dans un fichier, elle reste hors du dépôt, qui est public, et hors des issues et des pull requests : seule une synthèse anonyme y entre (`docs/publication.md`). Julien donne les grilles remplies à Claude dans une session ; Claude en écrit la synthèse dans `docs/tests-a-faire-faire.md`, « Avec des débutants ». Cette section donne aussi les réponses attendues aux trois questions : ne pas la montrer au testeur.
+La grille se remplit sans nom. Imprimée ou recopiée dans un fichier, elle reste hors du dépôt, qui est public, et hors des issues et des pull requests : seule une synthèse anonyme y entre (`docs/publication.md`). Julien donne les grilles remplies à Claude dans une session ; Claude en écrit la synthèse dans `docs/tests-a-faire-faire.md`, « Avec des débutants ». Cette section donne aussi les réponses attendues aux trois questions : ne pas la montrer au testeur. Pendant la séance, la grille elle-même reste hors de sa vue : elle nomme des boutons et des fiches.
 
 Pour remplir : entourer ce qui convient, ou effacer le reste ; écrire les réponses et les remarques du testeur telles qu'il les dit.
 
 ## Avant la séance
 
-- Donner au testeur un code, une lettre de A à E, à écrire en tête de sa grille : ni nom, ni initiales, ni rien qui le désigne.
-- Lire la version du site en bas de l'accueil, « Version X.Y.Z » (`docs/tests-a-faire-faire.md`, « Avant tout test : lire la version »).
-- Dire au testeur que c'est le site que l'on essaie, pas lui ; que l'observateur ne l'aidera pas avant la fin de la séance, et répondra alors à ses questions ; que seule une synthèse sans nom sera publiée. Lui demander s'il est d'accord.
+- Donner au testeur un code, une lettre de A à E dans l'ordre des séances (A pour la première), à écrire en tête de sa grille : ni nom, ni initiales, ni rien qui le désigne.
+- Lire la version du site en bas de l'accueil, « Version X.Y.Z ». Celle qui compte est celle du simulateur que le navigateur a chargé, dans sa fenêtre « Crédits » (`docs/tests-a-faire-faire.md`, « Avant tout test : lire la version ») : elle se lit à la fin de la séance, pour ne pas ouvrir le simulateur avant la découverte.
+- Dire au testeur que c'est le site que l'on essaie, pas lui ; que l'observateur ne l'aidera pas avant la fin de la séance, et répondra alors à ses questions ; que sa grille, sans son nom, sera donnée à Claude, l'intelligence artificielle qui écrit TutoPhoto avec Julien, et qu'une synthèse sans nom en sera publiée. Lui demander s'il est d'accord. S'il ne l'est pas, ne rien relever : la séance peut avoir lieu sans grille, et rien n'en entre dans la synthèse.
 - Ne pas lui dire avant la fin de la séance si ses réponses aux trois questions sont justes : elles reviennent à la fin.
 
 | Testeur | Relevé |
 | --- | --- |
 | Code (A à E) | |
 | Date | |
-| Version du site, lue sur l'accueil | |
+| Version du site : sur l'accueil, puis dans « Crédits », à la fin | |
 | Appareil (téléphone, tablette ou ordinateur) et son modèle | |
 | Système et sa version, si on les connaît | |
 | Navigateur et sa version, si on les connaît | |
@@ -26,7 +26,7 @@ Pour remplir : entourer ce qui convient, ou effacer le reste ; écrire les répo
 | TutoPhoto déjà ouvert sur cet appareil | oui / non / ne sait pas |
 | Accord du testeur | oui / non |
 
-TutoPhoto déjà ouvert : le simulateur garde la plupart des réglages d'une visite à l'autre, seules les molettes revenant à f/8, 1/100 s, ISO 100 et 50 mm (fiche EXP-04, « Simulateur ») ; les recettes partent des réglages de départ.
+TutoPhoto déjà ouvert : le simulateur garde la plupart des réglages d'une visite à l'autre, seules les molettes revenant à f/8, 1/100 s, ISO 100 et 50 mm (fiche EXP-04, « Simulateur »), et il garde le défi choisi ; les recettes supposent le boîtier de départ (Nikon Z 6) et la focale de 50 mm (fiche de SIT-05, « Recette »).
 
 ## 1. Avant (5 minutes) : trois questions, sans aide
 
@@ -59,9 +59,9 @@ Dire les tâches l'une après l'autre, telles qu'elles sont écrites :
 Pendant les tâches :
 
 - Observer sans aider : aucun indice sur un réglage, un geste ou une fiche. À une question du testeur, répondre qu'on y répondra à la fin.
-- Une tâche est réussie quand le bulletin d'une photo dit « réussi » pour son défi (par exemple « Défi SIT-05 · Photo de groupe : réussi ») ; « à reprendre » ne l'est pas.
+- Un défi est réussi quand le bulletin d'une photo dit « réussi » pour lui (par exemple « Défi SIT-05 · Photo de groupe : réussi ») ; « à reprendre » ne l'est pas. Pour la tâche 1, la recette trouvée et le défi réussi se notent chacun.
 - Photos prises : chaque appui sur « Déclencher » compte pour un, vue par vue, rafale ou retardateur ; pour une rafale, noter aussi son nombre de vues, si on le voit.
-- Le protocole donne 30 minutes aux trois tâches, sans limite pour chacune. Si le testeur dit qu'il abandonne une tâche, passer à la suivante ; au bout des 30 minutes, noter où il en est et passer à « Après ».
+- Le protocole donne 30 minutes aux trois tâches, sans limite pour chacune. Le temps où la scène se charge, ou où un problème technique arrête le testeur, n'y compte pas : le noter sous « Chargement et calcul ». Si le testeur dit qu'il abandonne une tâche, passer à la suivante ; au bout des 30 minutes, noter où il en est et passer à « Après ».
 - Une aide, c'est toute intervention de l'observateur ou d'un tiers sur la façon de faire : la noter, avec son moment. Les fiches ne sont pas une aide : le testeur les ouvre quand il veut.
 - Un problème technique se note à part, sous « Chargement et calcul ». Si un message propose « Recharger », c'est le testeur qui recharge ; si l'observateur doit intervenir, le noter là.
 
@@ -69,9 +69,9 @@ Pendant les tâches :
 | --- | --- | --- | --- |
 | Heure de début | | | |
 | Recette de la photo de groupe trouvée : heure, et par où | | sans objet | sans objet |
-| Défi choisi par « Jouer le défi » d'une fiche, ou dans la fenêtre « Défis » du simulateur | | | |
+| Défi choisi : par « Jouer le défi » d'une fiche, dans la fenêtre « Défis » du simulateur, ou déjà choisi | | | |
 | Photos prises (appuis sur « Déclencher ») | | | |
-| Résultat : réussi / abandonné / pas fini à 30 min / pas commencé | | | |
+| Résultat du défi : réussi / abandonné / pas fini à 30 min / pas commencé | | | |
 | Heure de la réussite ou de l'arrêt | | | |
 | Aide reçue : non, ou laquelle et quand | | | |
 | Fiches ouvertes depuis le bulletin (« À revoir : … ») | | | |
@@ -83,23 +83,25 @@ Blocages, tâche par tâche : où il a bloqué (écran, réglage, geste), ce qu'
 - Tâche 2 :
 - Tâche 3 :
 
+Ce qu'il dit de la scène en 3D (le décor, les personnages, le chien), s'il en parle de lui-même :
+
 ### Chargement et calcul
 
 | Chargement et calcul | Relevé |
 | --- | --- |
-| La scène s'est chargée | oui / non |
-| Durée du chargement, à peu près | |
-| Rechargements de la page avant que la scène s'affiche | |
-| Message à la place de la scène, s'il y en a un, par exemple « Le simulateur n'a pas pu démarrer… » ou « La scène n'a pas pu être chargée. » (le recopier ou le photographier : il donne la version du site) | |
+| Ouvertures du simulateur : combien (le lien « Accueil » du simulateur le quitte, et « Jouer le défi » d'une fiche le rouvre) | |
+| Durée du premier chargement, à peu près | |
+| Ouvertures arrêtées, chacune avec sa tâche, son message (par exemple « Le simulateur n'a pas pu démarrer… » ou « La scène n'a pas pu être chargée. » ; le recopier, ou le photographier sans rien d'autre que l'écran dans l'image : il donne la version du site), ses rechargements avant que la scène s'affiche et le temps perdu | |
 | Une photo qui ne s'est pas calculée : « La photo n'a pas pu être calculée. », ou « Photo impossible sur cet appareil » et le bouton « Déclencher » grisé | non / oui, à quelle tâche |
 | Autre problème technique (le décrire) | |
 | Intervention de l'observateur pour un problème technique | non / oui, laquelle |
+| Facultatif : pour une photo de chaque tâche, sa légende sous la photo (« 64 rendus, calculée en 1,2 s » ; « 120/256 rendus » si le calcul a été arrêté) | |
 
-C'est déjà arrivé sur iPhone : à la demande de Julien du 22 novembre 2026, le simulateur s'arrêtait au démarrage ; à celle du 23 novembre, au chargement, avec de trois à dix rechargements avant un démarrage, d'après Julien (essais T22 et T29 de `docs/tests-a-faire-faire.md`). Compter les rechargements et noter le message.
+Sur iPhone, le simulateur s'est déjà arrêté au démarrage et au chargement (essais T22 et T29 de `docs/tests-a-faire-faire.md`) : compter les rechargements et noter le message.
 
 ## 4. Après (5 minutes)
 
-Les trois mêmes questions, posées de même, puis la quatrième.
+Les trois mêmes questions, posées de même, sans aide et sans le site (le testeur ne regarde ni le simulateur ni une fiche), puis la quatrième.
 
 | Question | Réponse du testeur |
 | --- | --- |
@@ -108,8 +110,8 @@ Les trois mêmes questions, posées de même, puis la quatrième.
 | « Que règle l'ISO auto ? » | |
 | « Qu'est-ce qui t'a gêné ou manqué ? » | |
 
-La séance finie, l'observateur peut répondre aux questions du testeur et lui donner les réponses.
+La séance finie : ouvrir la fenêtre « Crédits » du simulateur et noter sa ligne « Version du site » en tête de la grille. L'observateur peut ensuite répondre aux questions du testeur et lui donner les réponses.
 
 ## 5. L'appareil (facultatif, après la séance)
 
-Si le testeur le veut bien, sur son appareil : ouvrir l'adresse du site, https://badmiaoo.github.io/TutoPhoto/, suivie de `simulateur/?diagnostic` ; attendre que « Chargement de la scène… » disparaisse ; photographier ou recopier l'affichage de diagnostic, en bas à gauche du viseur, de sa première ligne (« Diagnostic (moyennes sur 1 s) · Version du site : … ») à la ligne « Textures ». C'est le relevé de l'essai T21 de `docs/tests-a-faire-faire.md`, sur l'appareil d'un testeur ; ce que disent ses lignes : `docs/outillage.md`, « Affichage de diagnostic ».
+Si le testeur le veut bien, sur son appareil : ouvrir l'adresse du site, https://badmiaoo.github.io/TutoPhoto/, suivie de `simulateur/?diagnostic` ; attendre que « Chargement de la scène… » disparaisse ; recopier l'affichage de diagnostic, en bas à gauche du viseur, de sa première ligne (« Diagnostic (moyennes sur 1 s) · Version du site : … ») à la ligne « Textures », ou le photographier sans rien d'autre que l'écran dans l'image. On y lit la part de l'essai T21 de `docs/tests-a-faire-faire.md` qui ne dépend pas des réglages : le processeur graphique, les densités, les capacités de rendu en flottants et les textures. Le débit et les durées d'une image dépendent des réglages que la séance a laissés : ils ne se comparent pas à ceux de T21, qui fixe les siens. Ce que disent ces lignes : `docs/outillage.md`, « Affichage de diagnostic ».
