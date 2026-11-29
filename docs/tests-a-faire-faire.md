@@ -51,4 +51,35 @@ Depuis la version 0.3.59, le site dit quelle version il est : en bas de la page 
 
 ## Avec des débutants
 
-Protocole retenu par Julien le 11 novembre 2026 : `docs/propositions.md`, section 2 (cinq testeurs). La grille de relevé reste à écrire (`docs/etat-des-travaux.md`, « File de travail ») ; Claude l'ajoute ici quand elle est écrite.
+Protocole retenu par Julien le 11 novembre 2026 : `docs/propositions.md`, section 2 (cinq testeurs, débutants de son entourage, chacun sur son propre téléphone ou ordinateur ; les quatre critères pour étendre). Grille de relevé, une par testeur, à imprimer ou à recopier : `docs/grille-tests-debutants.md` (version 0.4.23). Les grilles remplies restent hors du dépôt, qui est public ; Julien les donne à Claude dans une session, et Claude écrit ici la synthèse, anonyme, puis ce qu'il en fait (`docs/publication.md`). Ce qui suit, sauf la synthèse, se lit avant les tests, mais ne se montre pas aux testeurs : il donne les réponses attendues.
+
+### Ce qui entre dans la synthèse
+
+- Y entrent : le code du testeur (A à E) ; le type d'appareil, son modèle, son système et son navigateur ; la version du site ; le chargement de la scène et le calcul des photos ; pour chaque défi, le résultat, les photos prises, la durée et l'aide reçue ; le niveau de chaque réponse, avant et après ; les blocages et les remarques, dits sur le site, sans rien qui désigne le testeur.
+- N'y entrent jamais : un nom, des initiales, un âge, un métier, un lien avec Julien, un lieu, une adresse, un numéro de téléphone, une photo d'une personne. Une capture d'écran n'y entre que si elle ne montre que le site, vidée de ses métadonnées (`docs/publication.md`, « Images »).
+
+### Lecture des réponses
+
+Chaque réponse prend un niveau : juste, en partie, ou faux (« ne sait pas » compris), d'après ce que disent les fiches. Ces niveaux sont un choix de Claude : aucune source lue ne dit comment noter de telles réponses (`docs/propositions.md`, section 5, « Grille de relevé des tests avec les débutants », choix 9). La réponse mot pour mot reste dans la grille ; la synthèse en donne le niveau, et la phrase quand elle aide à comprendre.
+
+| Question | Ce que disent les fiches | Juste | En partie | Faux |
+| --- | --- | --- | --- | --- |
+| « Pour flouter le fond, tu ouvres ou tu fermes le diaphragme ? » | Fermer le diaphragme (un nombre f plus grand) agrandit la zone nette (NET-01) ; la tache de flou d'un fond est proportionnelle à A = f / N, donc grandit quand le nombre f diminue (NET-06) ; pour un portrait au fond flou, « ouvre à f/2 ou davantage (f/1.8, f/1.6, f/1.4 : un nombre plus petit) » (BOI-07). | Ouvrir (une grande ouverture, un petit nombre f). | Sans objet : la question n'a que deux réponses. | Fermer, ou ne sait pas. |
+| « Que fait l'autofocus continu ? » | En AF-C, l'appareil fait le point en continu tant que le déclencheur est à mi-course, et prédit la distance d'un sujet qui bouge : c'est le mode des sujets en mouvement ; en AF-S, la mise au point se verrouille (MAP-04, d'après le manuel du Nikon Z 6). | La mise au point se refait sans cesse, ou suit un sujet qui bouge. | Une mise au point faite par l'appareil, sans l'idée qu'elle se refait ou qu'elle suit le sujet. | Autre chose, ou ne sait pas. |
+| « Que règle l'ISO auto ? » | L'appareil règle lui-même la sensibilité quand l'exposition optimale est impossible avec la valeur choisie ; une sensibilité maximale et une vitesse minimale l'encadrent ; en mode M, il la règle pour l'exposition optimale à la vitesse et à l'ouverture choisies (MES-10, d'après le manuel du Nikon Z 6). | L'appareil règle la sensibilité (les ISO) pour que la photo soit bien exposée. | La sensibilité, sans dire pour quoi ; ou la luminosité de la photo, sans dire par quoi. | Autre chose, ou ne sait pas. |
+
+### Lecture des quatre critères
+
+Les critères sont ceux que Julien a tranchés le 11 novembre 2026 : « tous les testeurs » (`docs/propositions.md`, section 2). La synthèse les lit ainsi (choix 10 de la même section 5) :
+
+1. Aucun blocage technique : pour chaque testeur, la scène s'est chargée et chaque photo s'est calculée. Un arrêt que règle un rechargement compte comme un blocage, avec le nombre de rechargements.
+2. Chaque défi réussi sans aide extérieure, fiches comprises : pour chaque testeur et chaque défi, un bulletin a dit « réussi » sans aide de l'observateur ni d'un tiers ; ouvrir une fiche n'est pas une aide.
+3. Des réponses meilleures après qu'avant : pour chaque testeur, au moins une des trois questions monte d'un niveau, et aucune ne descend. Un testeur qui répond juste aux trois avant ne peut pas répondre mieux : la synthèse le dit, sans compter le critère comme tenu pour lui.
+4. Les problèmes relevés corrigés : chaque problème de la synthèse a sa suite, la version qui le corrige ou sa ligne dans la file de `docs/etat-des-travaux.md`.
+
+### Synthèse
+
+Aucun test fait au 29 novembre 2026. Quand les grilles arrivent : une ligne par testeur, puis chaque critère, tenu ou non, et la liste des problèmes relevés, chacun avec sa suite.
+
+| Testeur | Appareil, système, navigateur | Version | Scène chargée ; photos calculées | SIT-05 | SIT-01 | SIT-06 | Réponses, avant puis après |
+| --- | --- | --- | --- | --- | --- | --- | --- |
