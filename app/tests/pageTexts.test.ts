@@ -10,14 +10,18 @@ import { isMessageKey, t } from "../src/texts";
 import { TEXT_ATTRIBUTE, applyPageTexts } from "../src/ui/pageTexts";
 
 const PAGE = readFileSync(new URL("../simulateur/index.html", import.meta.url), "utf8");
-/** Chaque balise ouvrante qui porte l'attribut : la balise entière, son nom, la clé. */
-const TAGS = [...PAGE.matchAll(/<(\w+)\b[^>]*\sdata-texte="([^"]*)"[^>]*>/g)];
+/**
+ * Chaque balise ouvrante qui porte l'attribut : la balise entière, son nom, la clé. Un nom d'attribut s'écrit sans
+ * égard à la casse en HTML, et le navigateur trouve « DATA-TEXTE » comme « data-texte » : l'expression aussi (drapeau i).
+ */
+const TAGS = [...PAGE.matchAll(/<(\w+)\b[^>]*\sdata-texte="([^"]*)"[^>]*>/gi)];
 
 test("page du simulateur : chaque attribut data-texte est lu, entre guillemets doubles", () => {
   // Une forme que l'expression ne lit pas (guillemets simples ou absents, espaces autour du signe égal, deux attributs
-  // dans une balise) ferait passer une clé sans contrôle : chaque occurrence du nom de l'attribut doit être lue.
+  // dans une balise) ferait passer une clé sans contrôle : chaque occurrence du nom de l'attribut, quelle que soit sa
+  // casse, doit être lue.
   assert.ok(TAGS.length > 0);
-  assert.equal(PAGE.split(TEXT_ATTRIBUTE).length - 1, TAGS.length);
+  assert.equal(PAGE.toLowerCase().split(TEXT_ATTRIBUTE).length - 1, TAGS.length);
 });
 
 test("page du simulateur : chaque clé de data-texte existe dans texts.ts", () => {

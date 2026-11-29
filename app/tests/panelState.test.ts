@@ -1,9 +1,11 @@
 // Tests rapides de l'état du panneau du boîtier (ui/panel/state.ts, sorti de ui/cameraPanel.ts à la version 0.4.21 :
 // Sujet 52 du plan de corrections, refonte 7 du rapport d'architecture, constat ARC-02 de l'audit). Ce qui est attendu :
 // les écritures que disent les commentaires du module (la correction comme l'affiche le Z 6, l'ouverture avec le point
-// d'après la décision D5, les poses longues avec la virgule, le résumé de la photo) et ce que dit docs/camera-physique.md
-// (« Modes d'exposition, correction et ISO auto ») : la photo suit les réglages que retient l'appareil. Ce que
-// l'appareil retient est testé dans tests/exposureModes.test.ts, et n'est pas refait ici.
+// d'après la décision D5, le résumé de la photo) ; la virgule des autres valeurs décimales, poses longues et IL compris
+// (docs/propositions.md, « Fiches d'exposition : des exercices jouables à la lettre », choix 1) ; et
+// docs/camera-physique.md, « Modes d'exposition, correction et ISO auto » : le calcul par indices des échelles, son
+// exemple et celui de la légende de la photo, que la photo suit les réglages que retient l'appareil. Le reste de ce que
+// l'appareil retient est testé dans tests/exposureModes.test.ts.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { FOCAL_LENGTHS, SCALES, apertureLabel, apertureValue, isoLabel, isoValue, shutterIndexOf, shutterSeconds } from "../src/camera/exposure";
@@ -61,10 +63,11 @@ test("résumé de la photo : mode, ouverture, vitesse, ISO, correction s'il y en
   assert.equal(exposureSummary(manual, resolvedExposure(manual)), "M · f/8 · 1/100 s · ISO 100 · 50 mm");
   const corrected = { ...manual, compensation: 3 };
   assert.equal(exposureSummary(corrected, resolvedExposure(corrected)), "M · f/8 · 1/100 s · ISO 100 · corr. +1,0 IL · 50 mm");
-  // ISO auto : la valeur retenue, suivie de « (auto) ».
+  // ISO auto, en M : la sensibilité donne l'exposition visée (docs/camera-physique.md). En indices des échelles, a + s − i
+  // = 49,5 (f/8 : a = 15 ; 1/100 s : s = 35), d'où i = 0,5 : à égalité entre ISO 100 et ISO 125, l'appareil prend celui
+  // qui assombrit la photo, ISO 100 ; la valeur retenue, suivie de « (auto) ».
   const auto = { ...manual, autoIso: true };
-  const resolved = resolvedExposure(auto);
-  assert.match(exposureSummary(auto, resolved), new RegExp(`^M · f/8 · 1/100 s · ISO ${isoLabel(resolved.settings.iso)} \\(auto\\) · 50 mm$`));
+  assert.equal(exposureSummary(auto, resolvedExposure(auto)), "M · f/8 · 1/100 s · ISO 100 (auto) · 50 mm");
 });
 
 test("clignotement : aucune phrase sans clignotement ; en A, trop de lumière pour 1/4000 s, la phrase de la vitesse", () => {
@@ -90,22 +93,24 @@ test("aperçu : un effet montré seulement quand l'interrupteur général et le 
 });
 
 test("réglages courants : la photo suit ce que retient l'appareil, avec le boîtier, la focale et le cadre", () => {
-  // Mode A avec ISO auto : l'appareil choisit la vitesse et peut changer l'ISO.
-  const s = settings({ exposureMode: "A", autoIso: true, brand: "canon", focalIndex: FOCAL_LENGTHS.indexOf(85) });
-  const resolved = resolvedExposure(s);
+  // Les exemples de docs/camera-physique.md, « Modes d'exposition, correction et ISO auto » : en A à f/4 (a = 9) et
+  // ISO 100, s = 40,5, et l'appareil prend 1/400 s (s = 41) ; avec +1 IL, s = 49,5 − 3 − 9 = 37,5, d'où 1/200 s
+  // (s = 38, le cran qui assombrit), et la légende « A · f/4 · 1/200 s · ISO 100 (auto) · corr. +1,0 IL · 50 mm ». La
+  // vitesse choisie, celle de départ (1/100 s), n'est pas celle que retient l'appareil.
+  const s = settings({ exposureMode: "A", autoIso: true, aperture: aperture("4"), iso: iso("100"), compensation: 3, brand: "canon", focalIndex: FOCAL_LENGTHS.indexOf(50) });
+  assert.equal(s.shutter, shutterIndexOf("1/100"));
   const current = currentSettings(s, FRAME);
+  assert.equal(current.summary, "A · f/4 · 1/200 s · ISO 100 (auto) · corr. +1,0 IL · 50 mm");
+  assert.deepEqual(current.labels, { aperture: "f/4", shutter: "1/200 s", iso: "ISO 100", focal: "50 mm" });
+  assert.equal(current.shutterSeconds, shutterSeconds(shutterIndexOf("1/200")));
+  assert.equal(current.aperture, apertureValue(aperture("4")));
+  assert.equal(current.iso, isoValue(iso("100")));
+  // Exposition : 2^écart, l'écart étant la différence entre 12,5 et EV100 = (a + s − i − 12) / 3 = (9 + 38 − 0 − 12) / 3.
+  assert.ok(Math.abs(current.exposure - 2 ** (12.5 - 35 / 3)) < 1e-12, String(current.exposure));
   assert.equal(current.body.model, "Canon EOS R50");
-  assert.equal(current.focalMm, 85);
+  assert.equal(current.focalMm, 50);
   assert.equal(current.frame, FRAME);
-  assert.equal(current.aperture, apertureValue(resolved.settings.aperture));
-  assert.equal(current.shutterSeconds, shutterSeconds(resolved.settings.shutter));
-  assert.equal(current.iso, isoValue(resolved.settings.iso));
-  assert.equal(current.exposure, 2 ** resolved.offset);
-  assert.equal(current.summary, exposureSummary(s, resolved));
-  assert.deepEqual(current.labels, {
-    aperture: `f/${apertureLabel(resolved.settings.aperture)}`,
-    shutter: dialLabel("shutter", resolved.settings, s.focalIndex),
-    iso: `ISO ${isoLabel(resolved.settings.iso)}`,
-    focal: "85 mm",
-  });
+  const plain = currentSettings({ ...s, compensation: 0 }, FRAME);
+  assert.equal(plain.summary, "A · f/4 · 1/400 s · ISO 100 (auto) · 50 mm");
+  assert.equal(plain.labels.shutter, "1/400 s");
 });

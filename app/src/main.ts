@@ -230,8 +230,9 @@ window.addEventListener("error", (event) => report("problemError", event.message
 window.addEventListener("unhandledrejection", (event) => report("problemError", String(event.reason)));
 
 function applyTexts(): void {
-  // Textes fixes de la page, en-tête et fenêtres : l'attribut data-texte de simulateur/index.html (ui/pageTexts.ts, version
-  // 0.4.21) ; les textes qui changent, et ceux qui composent une clé avec une valeur calculée, sont posés par leur module.
+  // Textes de l'attribut data-texte de simulateur/index.html, dans l'en-tête et les fenêtres (ui/pageTexts.ts, version
+  // 0.4.21) ; les textes qui changent, ceux qui composent une clé avec une valeur calculée et les textes fixes que les
+  // autres modules posent sur leurs éléments, par leur module.
   applyPageTexts(document);
   renderVersion(element("credits-version"));
   renderCodeCredits(element("credits-code"));

@@ -4,8 +4,10 @@
 // textes (applyTexts). Avant, chaque texte était posé par une ligne de code qui cherchait l'élément par son identifiant :
 // 57 lignes de ui/cameraPanel.ts, 4 de ui/challenges.ts et 7 de main.ts.
 // Ce qui reste dans le code : les textes qui changent avec les réglages (boutons du panneau, molettes, indicateur,
-// pastilles du viseur), et ceux qui composent une clé avec une valeur calculée (cadences des rafales, capteurs et noms
-// des boîtiers, note de la loupe, défis), qu'une clé seule ne donne pas.
+// pastilles du viseur) ; ceux qui composent une clé avec une valeur calculée (cadences des rafales, capteurs et noms
+// des boîtiers, note de la loupe, défis), qu'une clé seule ne donne pas ; et les textes fixes que les autres modules
+// posent sur les éléments que main.ts leur passe (déclencheur et écran de revue, indicateur d'équilibre, vue de dessus,
+// fenêtre de fiche, bouton « Aperçu », consigne de mise au point).
 // Le compilateur ne voit pas une clé écrite dans la page, comme il voyait celle d'un appel à t() : le test rapide de la
 // page (tests/pageTexts.test.ts) refuse une clé absente de texts.ts, et la contre-vérification d'ARC-02 ne voulait pas de
 // l'attribut sans lui. Une clé inconnue qui passerait quand même laisse l'élément tel qu'il est et l'écrit dans la console,
