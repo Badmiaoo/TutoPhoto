@@ -1618,15 +1618,15 @@ async function runProfile(browser, name, base, say, report) {
   // plus (essais, CI et contrôle final de la version 0.4.20 : de 0,93 à 1,07 sur des valeurs de 0,03 à 0,84), de 2/3 à
   // 3/2 en deçà, où la quantification sur 8 bits et le JPEG pèsent plus (de 0,85 à 1,16 sur des valeurs de 0,0013 à
   // 0,0046). Sur un carré en partie saturé, la photo borne ses pixels à 1 et sa moyenne passe sous la valeur d'avant le
-  // bruit : seule la borne haute vaut (de 0,97 à 1,00 sur des valeurs de 0,73 à 0,90) ; une valeur écrêtée (1 et
-  // au-delà) demande une moyenne relue de plus de 0,5. Ce que la comparaison voit : une mesure prise sur une autre image
-  // ou un autre carré (hors du centre, un retournement des lignes ; au centre exact du cadre, il ne déplace le carré que
-  // d'une ligne au plus : d'aucune sur 999 lignes, d'une sur 1500, cadre vertical) ; sans la division par le nombre de
-  // rendus (facteur de 16 au moins), là où la photo est sous 0,5 au point visé, la valeur, multipliée par ce nombre,
-  // sortant des bornes ou passant écrêtée sans que la moyenne relue dépasse 0,5 (de 0,06 à 0,26 à l'œil visé des étapes
-  // « défis » et « rafale », dans ces essais ; au centre de l'étape « photo et écran de revue », souvent clair, pas
-  // toujours) ; pour une valeur de 0,01 ou plus, sans l'exposition (facteur de 1,41 à +0,5 IL, l'exposition des trois
-  // étapes).
+  // bruit : seule la borne haute vaut (de 0,94 à 1,00 sur des valeurs de 0,73 à 0,98, CI du dernier commit de la version
+  // 0.4.20 comprise) ; une valeur écrêtée (1 et au-delà) demande une moyenne relue de plus de 0,5. Ce que la comparaison
+  // voit : une mesure prise sur une autre image ou un autre carré (hors du centre, un retournement des lignes ; au centre
+  // exact du cadre, il ne déplace le carré que d'une ligne au plus : d'aucune sur 999 lignes, d'une sur 1500, cadre
+  // vertical) ; sans la division par le nombre de rendus (facteur de 16 au moins), là où la photo est sous 0,5 au point
+  // visé, la valeur, multipliée par ce nombre, sortant des bornes ou passant écrêtée sans que la moyenne relue dépasse
+  // 0,5 (de 0,06 à 0,26 à l'œil visé des étapes « défis » et « rafale », dans ces essais ; au centre de l'étape « photo
+  // et écran de revue », souvent clair, pas toujours) ; pour une valeur de 0,01 ou plus, sans l'exposition (facteur de
+  // 1,41 à +0,5 IL, l'exposition des trois étapes).
   const noiseLine = /^Bruit au point visé, sur la photo\u00a0: ((excellent|acceptable|insuffisant) \(signal\/bruit \d+:1\)|hautes lumières écrêtées, pas de rapport signal\/bruit)$/;
   const bulletinNoise = () =>
     page.evaluate(async () => {
@@ -2900,17 +2900,18 @@ async function runProfile(browser, name, base, say, report) {
           },
         );
         check("défi SIT-05 : groupe net, réussi", /Défi SIT-05 · Photo de groupe\u00a0: réussi/.test(group), group.split("\n").filter((l) => /Défi|Réussi|Manqué/.test(l)).join(" | "));
-        // Zone automatique, détection des yeux : le point visé est l'œil sur lequel l'autofocus a fait le point, ramené du
-        // canevas au cadre (app/src/ui/cameraPanel.ts, canvasToFrame) ; la photo y mesure sa ligne « bruit » (Sujet 50,
-        // version 0.4.20), relue sur ses pixels. La légende doit nommer l'œil, et le point être à 0,03 près du repère que
-        // le viseur montre, ramené au cadre par la page elle-même, lu aussitôt l'écran de revue ouvert : l'AF-C suit
-        // Sophia pendant l'écran de revue, et le repère peut passer ensuite à un autre œil ou à un autre visage (essai du
-        // contrôle final de la version 0.4.20, huit photos : écart de 0,000 à 0,010 au premier relevé, de 0,8 à 1,0 s
-        // après l'ouverture, puis, sur quatre d'entre elles, sauts de 0,05 à 0,13 après 4 à 11 s). Le contrôle distingue
-        // l'œil visé du centre du cadre (de 0,08 à 0,13 dans les essais de la version 0.4.20), pas une conversion du
-        // canevas au cadre oubliée, qui ne décalerait le point, aux yeux visés de ces essais, que de 0,001 à 0,017
-        // (calcul sur les cadres du viseur relevés par le contrôle final, trois profils) : cette conversion, l'inverse de
-        // focusOnCanvas, n'est vérifiée que par la lecture du code.
+        // Zone automatique, détection des yeux : le point visé est l'œil sur lequel l'autofocus a fait le point, ramené
+        // du canevas au cadre (app/src/ui/panel/view.ts, canvasToFrame, que garde app/src/ui/cameraPanel.ts) ; la photo
+        // y mesure sa ligne « bruit » (Sujet 50, version 0.4.20), relue sur ses pixels. La légende doit nommer l'œil,
+        // et le point être à 0,03 près du repère que le viseur montre, ramené au cadre par la page elle-même, lu
+        // aussitôt l'écran de revue ouvert : l'AF-C suit Sophia pendant l'écran de revue, et le repère peut passer
+        // ensuite à un autre œil ou à un autre visage (essai du contrôle final de la version 0.4.20, huit photos :
+        // écart de 0,000 à 0,010 au premier relevé, de 0,8 à 1,0 s après l'ouverture, puis, sur quatre d'entre elles,
+        // sauts de 0,05 à 0,13 après 4 à 11 s). Le contrôle distingue l'œil visé du centre du cadre (de 0,08 à 0,13
+        // dans les essais de la version 0.4.20), pas une conversion du canevas au cadre oubliée, qui ne décalerait le
+        // point, aux yeux visés de ces essais, que de 0,001 à 0,017 (calcul sur les cadres du viseur relevés par le
+        // contrôle final, trois profils) : cette conversion, l'inverse de focusOnCanvas, n'est vérifiée que par la
+        // lecture du code.
         const [aimX, aimY] = (groupNoise?.point ?? "").split(",").map(Number);
         const aimGap = groupAim ? Math.hypot(aimX - groupAim.x, aimY - groupAim.y) : NaN;
         check(

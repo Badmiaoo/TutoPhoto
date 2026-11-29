@@ -11,7 +11,7 @@
 //   frame » ou si les yeux sont cachés.
 //
 // Simulation (le manuel ne donne ni seuils ni règle de choix ; valeurs choisies pour TutoPhoto) :
-// - un œil est vu s'il est dans la zone couverte par l'autofocus (MAP-06, ui/cameraPanel.ts) et si la carte
+// - un œil est vu s'il est dans la zone couverte par l'autofocus (MAP-06, ui/panel/view.ts) et si la carte
 //   de profondeur, sur les 3 × 3 pixels centrés sur le sien, montre une surface à moins de 4 cm de l'œil : ni
 //   obstacle devant (nez, autre personne), ni fond derrière seulement (le centre de l'œil d'un squelette est
 //   environ 1 cm derrière la surface). On retient, des neuf pixels, la surface la plus proche de l'œil : vu de

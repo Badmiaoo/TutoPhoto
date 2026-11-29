@@ -62,7 +62,7 @@ const messages = {
   // Décision D3 de Julien (15 novembre 2026, docs/historique.md) : « Les noms des modes et des menus restent ceux du
   // Nikon Z 6 ». La première phrase dit ce que change le boîtier (camera/bodies.ts : taille et définition du capteur,
   // capacité des photosites et bruit de lecture ; couverture de l'autofocus quand elle est sourcée, sinon celle du Z 6,
-  // ui/cameraPanel.ts). Espaces insécables (\u00a0) dans « Z 6 », pour qu'il ne se coupe pas en fin de ligne.
+  // ui/panel/view.ts). Espaces insécables (\u00a0) dans « Z 6 », pour qu'il ne se coupe pas en fin de ligne.
   bodyNote:
     "Le boîtier choisi ne change que le capteur (taille, définition, bruit) et la zone couverte par l'autofocus, quand elle est connue (sinon, celle du Z\u00a06). Les noms des modes et des menus restent ceux du Nikon Z\u00a06.",
   shutterButton: "Déclencher",
@@ -376,4 +376,13 @@ const spaced = Object.fromEntries(Object.entries(messages).map(([key, text]) => 
 
 export function t(key: MessageKey): string {
   return spaced[key];
+}
+
+/**
+ * Vrai si la chaîne est une clé de la table : pour les textes que la page du simulateur pose par l'attribut data-texte
+ * (ui/pageTexts.ts, version 0.4.21), dont le compilateur ne voit pas les clés ; le test rapide de la page les contrôle
+ * (tests/pageTexts.test.ts).
+ */
+export function isMessageKey(key: string): key is MessageKey {
+  return Object.prototype.hasOwnProperty.call(spaced, key);
 }

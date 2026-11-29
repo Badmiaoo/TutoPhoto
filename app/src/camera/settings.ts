@@ -154,7 +154,7 @@ export const SETTINGS: { readonly [K in SettingKey]: Spec<Settings[K]> } = {
   release: { initial: "single", valid: oneOf(RELEASE_KINDS) },
   clRate: { initial: 3, valid: oneOf(CL_RATES) },
   timerDelay: { initial: 10, valid: oneOf(TIMER_DELAYS) },
-  // Aperçu dans le viseur en marche par défaut (décision du 9 novembre 2026, ui/cameraPanel.ts) ; grille « Aucune » par
+  // Aperçu dans le viseur en marche par défaut (décision du 9 novembre 2026, ui/panel/previewDialog.ts) ; grille « Aucune » par
   // défaut, comme sur le Z 6 (réglage d9, « Off ») [nikon-z6-defaults] et l'A6000 (« Off (default setting) »)
   // [sony-a6000-grid-line] (docs/camera-physique.md, « Grilles de cadrage »).
   previewAll: { initial: true, valid: isBoolean },

@@ -236,7 +236,7 @@ export function depthOrGround(
 /**
  * Projection resserrée sur une fenêtre de l'image, en coordonnées normalisées : x' = (x − centre) × grossissement, soit
  * m0 et m8 − centre multipliés par le grossissement horizontal, m5 et m9 − centre par le grossissement vertical. La
- * loupe du viseur (ui/cameraPanel.ts) et la fenêtre calculée d'une photo (camera/photo.ts, loupe de l'écran de revue)
+ * loupe du viseur (ui/panel/loupe.ts) et la fenêtre calculée d'une photo (camera/photo.ts, loupe de l'écran de revue)
  * passent par elle.
  */
 export function windowProjection(projection: ArrayLike<number>, center: { x: number; y: number }, zoom: { x: number; y: number }): number[] {

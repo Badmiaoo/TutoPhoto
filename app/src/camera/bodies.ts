@@ -46,7 +46,7 @@ export interface Body {
   /**
    * Couverture de l'autofocus (MAP-06), en fraction du grand côté (horizontal) et du petit côté (vertical) du
    * capteur, au centre, pour le point ou la zone que l'on place ; absente quand elle n'est pas sourcée
-   * (ui/cameraPanel.ts prend alors celle du Z 6).
+   * (ui/panel/view.ts prend alors celle du Z 6).
    */
   afCoverage?: { horizontal: number; vertical: number };
   /**
