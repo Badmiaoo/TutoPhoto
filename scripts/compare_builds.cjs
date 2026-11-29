@@ -52,6 +52,9 @@
 // des modèles : qu'il pèse ou non sur le choix d'un visage n'est pas vérifié. Ce tableau donne aussi l'ordre des mesures
 // du bulletin (app/src/ui/shutter.ts, snapshot), donc celui des lignes des traînées et des noms de « encore net : … »
 // (relecture de la version 0.4.22, R1) : ecarts les compare sans leur ordre, chaque ligne et chaque nom restant comparés.
+// Le tri de « encore net : … » porte sur toute la liste, dont une part suit l'ordre du code (le banc et la poubelle après
+// les sujets, le fond photo en dernier : app/src/ui/shutter.ts, app/src/camera/bulletin.ts) : un objet déplacé dans la
+// liste n'y serait pas vu (contrôle final de la version 0.4.22, C3).
 
 const http = require("http");
 const fs = require("fs");
