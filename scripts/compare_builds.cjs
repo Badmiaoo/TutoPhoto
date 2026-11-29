@@ -28,11 +28,13 @@
 // blob: des photos, tirées à chaque photo.
 //
 // Limites : Chromium en rendu logiciel, profil d'ordinateur seul (la routine joue les profils de téléphone et WebGL 1) ;
-// le bruit du viseur n'entre pas dans les pixels. Un indicateur qui lit le viseur sur une horloge réelle peut ne pas
-// avoir fini sa lecture 1,5 s après le geste : à la version 0.4.21, l'indicateur d'équilibre, après le toucher du
-// viseur au 105 mm à f/9, aperçu de la profondeur de champ en marche, prenait la nouvelle mise au point de 1,25 à 2,69 s
-// après le toucher sur main et de 1,48 à 2,81 s sur la branche (sept passages chacune) : un écart à ce relevé se
-// vérifie par un essai qui mesure ce délai sur les deux constructions, avant d'en tirer quoi que ce soit.
+// le bruit du viseur n'entre pas dans les pixels. Un affichage qui se met à jour sur une horloge réelle (l'indicateur
+// d'équilibre, toutes les 0,3 s ; la vue de dessus, toutes les 0,25 s) peut ne pas avoir pris un changement 1,5 s après
+// le geste : à la version 0.4.21, après le toucher du viseur au 105 mm à f/9, aperçu de la profondeur de champ en
+// marche, l'indicateur d'équilibre prenait la nouvelle mise au point de 1,25 à 2,69 s après le toucher sur main et de
+// 1,48 à 2,81 s sur la branche (sept passages chacune), et un passage de la branche, la machine plus chargée, a trouvé
+// la vue de dessus pas encore à jour à ce relevé, où les quatre passages d'avant la trouvaient à jour : un écart à ce
+// relevé se vérifie par un essai qui mesure ce délai, avant d'en tirer quoi que ce soit.
 
 const http = require("http");
 const fs = require("fs");
