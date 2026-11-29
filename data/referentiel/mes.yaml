@@ -31,6 +31,7 @@ notions:
       simulator: "Scènes piégeuses, erreur affichée en IL"
       exercise: "Corriger cinq scènes piégeuses"
     situations: [SIT-13, SIT-19, SIT-31]
+    sources: [wikipedia-light-meter, wikipedia-exposure-compensation, nikon-usa-antarctica-snow, nikon-usa-cold-weather-snow, nikon-z6-defaults-fr, nikon-z6-metering-fr, canon-eos-r50-metering-fr, sony-a6000-metering-fr]
     since: v0.1
   - id: MES-04
     title: "Correction d'exposition"
