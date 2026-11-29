@@ -23,7 +23,7 @@ import {
 import { assertClose } from "./approx";
 
 // Luminosité de la scène du parc, que porte la scène depuis la version 0.4.22 (app/src/scene.ts, PARK.ev100 ; Sujet 53,
-// constat ARC-03) : scene.ts ne se charge pas sans navigateur, le test la donne donc lui-même.
+// constat ARC-03) : scene.ts ne se charge pas dans les tests rapides, le test la donne donc lui-même.
 const PARK_EV100 = 12.5;
 
 /** Durée écrite par un libellé de vitesse : « 1/250 » vaut 1/250 s, « 0.8 » 0,8 s, « 30 » 30 s. */

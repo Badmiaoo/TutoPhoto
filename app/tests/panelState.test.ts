@@ -31,7 +31,7 @@ const iso = (wanted: string) => indexOf(isoLabel, SCALES.iso, wanted);
 const settings = (changes: Partial<Settings>): Settings => ({ ...initialSettings(), ...changes });
 const FRAME = { left: 39, top: 0, width: 1202, height: 800, portrait: false } as Frame;
 // Luminosité de la scène du parc, que porte la scène depuis la version 0.4.22 (app/src/scene.ts, PARK.ev100 ; Sujet 53,
-// constat ARC-03) : scene.ts ne se charge pas sans navigateur, le test la donne donc lui-même.
+// constat ARC-03) : scene.ts ne se charge pas dans les tests rapides, le test la donne donc lui-même.
 const PARK_EV100 = 12.5;
 
 test("correction : un chiffre après la virgule et son signe, comme l'affiche le Z 6 (« ±0.0 »), avec la virgule", () => {

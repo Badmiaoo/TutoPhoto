@@ -14,7 +14,7 @@ import { COMPENSATION_RANGE, resolveExposure, type ExposureControl, type Exposur
 import { assertClose } from "./approx";
 
 // Luminosité de la scène du parc, que porte la scène depuis la version 0.4.22 (app/src/scene.ts, PARK.ev100 ; Sujet 53,
-// constat ARC-03) : scene.ts ne se charge pas sans navigateur, le test la donne donc lui-même.
+// constat ARC-03) : scene.ts ne se charge pas dans les tests rapides, le test la donne donc lui-même.
 const PARK_EV100 = 12.5;
 
 function placeOf(label: (index: number) => string, size: number, wanted: string): number {
@@ -94,8 +94,8 @@ test("A : la vitesse donne l'exposition correcte pour les 475 couples d'ouvertur
 });
 
 test("A, scène sombre : la vitesse bute sur 30 s et clignote, photo sous-exposée", () => {
-  // resolveExposure prend la luminosité de la scène en paramètre (12,5 IL par défaut) ; avec la scène du parc, la
-  // vitesse ne descend jamais sous 30 s (s ≥ 26). Scène à EV₁₀₀ 0 : a + s − i = 3 × 0 + 12 = 12, d'où, à f/8 et
+  // resolveExposure prend la luminosité de la scène en paramètre, sans valeur par défaut depuis la version 0.4.22 ;
+  // avec celle du parc (12,5 IL), la vitesse ne descend jamais sous 30 s (s ≥ 26). Scène à EV₁₀₀ 0 : a + s − i = 3 × 0 + 12 = 12, d'où, à f/8 et
   // ISO 100, s = 12 − 15 = −3 : la vitesse reste à 30 s et clignote [nikon-z6-indicators] (« Subject too dark »), et
   // la photo est sous-exposée de 0 − (15 + 0 − 0 − 12) / 3 = −1 IL.
   const dark = resolveExposure(control("A", "8", "1/100", "100"), 0);

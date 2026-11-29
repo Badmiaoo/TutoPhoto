@@ -58,7 +58,8 @@ const DOME_ROTATION = Math.PI / 2;
 export interface SceneDescription {
   /**
    * Luminosité de la scène : son indice de lumination pour ISO 100, en IL, le même où que l'on vise (pas de mesure de
-   * la lumière : constat PHY-12 de l'audit) ; ce que visent les modes A et S et l'ISO auto (camera/exposureModes.ts).
+   * la lumière : constat PHY-12 de l'audit) ; ce que visent les modes A et S et l'ISO auto (camera/exposureModes.ts), et
+   * la référence de l'écart d'exposition dans tous les modes, M compris (camera/exposure.ts, exposureOffset).
    */
   ev100: number;
   /** Quel sujet tient chaque rôle des défis (camera/bulletin.ts, judgeChallenge). */

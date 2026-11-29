@@ -31,7 +31,7 @@ const BLUR_Z6 = blurLimitMm(z6.sensorWidthMm, z6.sensorHeightMm);
 const BACKDROP_M = 500;
 /**
  * La scène du parc, vue des défis : ses rôles, recopiés de scene.ts (PARK.roles ; version 0.4.22, Sujet 53, constat
- * ARC-03), qui ne se charge pas sans navigateur, et la distance de son fond.
+ * ARC-03), qui ne se charge pas dans les tests rapides, et la distance de son fond.
  */
 const PARK_SCENE: ChallengeScene = {
   roles: { portrait: "sophia", group: ["dennis", "sophia", "fabienne", "percy"], runner: "jim" },
