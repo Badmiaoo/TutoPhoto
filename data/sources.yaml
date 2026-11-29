@@ -1038,7 +1038,7 @@ sources:
     read: 2026-11-22
   - id: nikon-z6-iso-button-fr
     group: "Constructeurs : manuels et pages techniques"
-    label: "Nikon, manuel en ligne Z 7/Z 6 en français, Commande ISO (sensibilité [ISO]) : « entre 100 ISO et 51 200 ISO » pour le Z 6, réglages étendus Lo 0,3 à Lo 1 et Hi 0,3 à Hi 2 (lu le 20 novembre 2026) ; ce qu'en tire la fiche EXP-06 : « Plus la sensibilité est élevée, moins il vous faut de lumière pour réaliser votre prise de vue » ; « Le bruit est notamment plus susceptible d'apparaître avec les réglages Hi 0,3 à Hi 2 » ; en Lo, « Il est possible que les hautes lumières perdent en détails » (apostrophes typographiques dans la page ; relu le 22 novembre 2026)"
+    label: "Nikon, manuel en ligne Z 7/Z 6 en français, Commande ISO (sensibilité [ISO]) : « entre 100 ISO et 51 200 ISO » pour le Z 6, réglages étendus Lo 0,3 à Lo 1 et Hi 0,3 à Hi 2 (lu le 20 novembre 2026) ; ce qu'en tirent la fiche EXP-06 et, pour la plage d'ISO et la phrase sur Lo, la fiche SIT-13 : « Plus la sensibilité est élevée, moins il vous faut de lumière pour réaliser votre prise de vue » ; « Le bruit est notamment plus susceptible d'apparaître avec les réglages Hi 0,3 à Hi 2 » ; en Lo, « Il est possible que les hautes lumières perdent en détails » (apostrophes typographiques dans la page ; relu le 22 novembre 2026)"
     url: "https://onlinemanual.nikonimglib.com/z7_z6/fr/06_shooting_controls_02.html"
     read: 2026-11-22
   - id: nikon-z6-iso-settings
