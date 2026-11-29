@@ -419,7 +419,7 @@ function startSimulator(engine: Engine): void {
   const fullTextureSize = caps.maxTextureSize;
   const lightTextures = lightTexturesRequested(window.location.search);
   if (lightTextures) caps.maxTextureSize = Math.min(fullTextureSize, LIGHT_TEXTURE_SIZE);
-  const { scene, camera, ready, filesSettled, time, subjects, eye } = createScene(engine, canvas);
+  const { scene, camera, ready, filesSettled, time, subjects, eye, description } = createScene(engine, canvas);
   if (lightTextures) {
     void filesSettled.then(() => {
       caps.maxTextureSize = fullTextureSize;
@@ -466,6 +466,7 @@ function startSimulator(engine: Engine): void {
     },
     noise,
     settings,
+    description.ev100,
   );
   const panel = cameraPanel;
   const ground = { eyeHeight: EYE_HEIGHT, domeRadius: DOME_RADIUS };
@@ -524,6 +525,7 @@ function startSimulator(engine: Engine): void {
     dof,
     autofocus,
     subjects,
+    description,
     () => challenges?.current() ?? null,
     // Affichages de l'écran de revue (version 0.3.57) : photo seule, histogrammes, hautes lumières.
     new ReviewInfo(
@@ -552,6 +554,7 @@ function startSimulator(engine: Engine): void {
     autofocus,
     panel,
     subjects,
+    description.names,
     {
       root: element("balance"),
       toggle: element<HTMLButtonElement>("balance-toggle"),

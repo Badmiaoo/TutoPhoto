@@ -15,6 +15,7 @@ import {
   measureShot,
   measureThing,
   noiseAtAim,
+  type ChallengeScene,
   type PhotoMeasures,
   type SceneThing,
   type ShotGeometry,
@@ -28,6 +29,14 @@ const z6 = findBody("nikon");
 const BLUR_Z6 = blurLimitMm(z6.sensorWidthMm, z6.sensorHeightMm);
 /** Rayon de la sphère du fond de la scène du parc (scene.ts, DOME_RADIUS), que l'appelant donne à judgeChallenge. */
 const BACKDROP_M = 500;
+/**
+ * La scène du parc, vue des défis : ses rôles, recopiés de scene.ts (PARK.roles ; version 0.4.22, Sujet 53, constat
+ * ARC-03), qui ne se charge pas sans navigateur, et la distance de son fond.
+ */
+const PARK_SCENE: ChallengeScene = {
+  roles: { portrait: "sophia", group: ["dennis", "sophia", "fabienne", "percy"], runner: "jim" },
+  backdropDistanceM: BACKDROP_M,
+};
 
 /** Vue du Z 6 : 50 mm, f/8, 1/100 s, mise au point à 6,6 m, cadre horizontal, appareil à l'origine. */
 function geometry(options: Partial<Omit<ShotGeometry, "things">> = {}): Omit<ShotGeometry, "things"> {
@@ -203,7 +212,7 @@ test("SIT-01 : l'œil de Sophia net, et rien de net à plus de 1 m derrière lui
   const bench = thing("bench", [[-1, 0, 9]]); // 2,4 m derrière, dans le cadre
   const fabienne = thing("fabienne", [[0.5, 0, 7.1]]); // 0,5 m derrière : pas « derrière »
   const walker = thing("nathan", [[8, 0, 9]]); // derrière, hors du cadre (x ≈ 44 mm)
-  const judge = (aperture: number, things: SceneThing[]) => judgeChallenge("SIT-01", measureShot({ ...geometry({ aperture }), things }, null), BACKDROP_M);
+  const judge = (aperture: number, things: SceneThing[]) => judgeChallenge("SIT-01", measureShot({ ...geometry({ aperture }), things }, null), PARK_SCENE);
   // f/1.4 : zone d'environ 6,0 à 7,4 m ; le banc à 9 m est flou, le fond aussi.
   const open = judge(apertureValue(0), [sophia, bench, fabienne, walker]);
   assert.deepEqual(open.map((c) => [c.key, c.ok]), [["eyeSharp", true], ["backgroundBlurred", true]]);
@@ -233,11 +242,11 @@ test("SIT-01 : l'œil de Sophia net, et rien de net à plus de 1 m derrière lui
     const focus = focusForFar(farM);
     const b = measureShot({ ...geometry({ focusDistance: focus }), things: [thing("sophia", [[0, 0, focus]])] }, null);
     assertClose(b.far, farM, 1e-6, "limite lointaine");
-    const criteria = judgeChallenge("SIT-01", b, BACKDROP_M);
+    const criteria = judgeChallenge("SIT-01", b, PARK_SCENE);
     assert.equal(criteria[0].ok, true, `${farM} m`);
     assert.equal(criteria[1].values.sharp, sharp, `${farM} m`);
     // La distance du fond est celle que donne l'appelant (version 0.3.87) : un fond vu à 600 m reste flou à 510 m.
-    assert.equal(judgeChallenge("SIT-01", b, 600)[1].values.sharp, "", `${farM} m, fond à 600 m`);
+    assert.equal(judgeChallenge("SIT-01", b, { ...PARK_SCENE, backdropDistanceM: 600 })[1].values.sharp, "", `${farM} m, fond à 600 m`);
   }
   // Sans Sophia dans les mesures, ni l'un ni l'autre critère ne passe.
   const absent = judge(apertureValue(0), [bench]);
@@ -253,36 +262,73 @@ test("SIT-05 : les yeux des quatre personnages dans le cadre et nets ; les manqu
     thing("fabienne", [[0.5, 0, 6.8]]),
     thing("percy", [[1.2, 0, 7.4]]),
   ];
-  const open = judgeChallenge("SIT-05", measureShot({ ...geometry({ focalMm: 85, aperture: apertureValue(0) }), things: group }, null), BACKDROP_M);
+  const open = judgeChallenge("SIT-05", measureShot({ ...geometry({ focalMm: 85, aperture: apertureValue(0) }), things: group }, null), PARK_SCENE);
   assert.equal(open.length, 1);
   assert.equal(open[0].key, "groupSharp");
   assert.equal(open[0].ok, false);
   assert.equal(open[0].values.missed, "dennis, percy");
   // À f/8, tous nets.
-  const closed = judgeChallenge("SIT-05", measureShot({ ...geometry({ focalMm: 85 }), things: group }, null), BACKDROP_M);
+  const closed = judgeChallenge("SIT-05", measureShot({ ...geometry({ focalMm: 85 }), things: group }, null), PARK_SCENE);
   assert.equal(closed[0].ok, true);
   assert.equal(closed[0].values.missed, "");
   // Percy net mais hors du cadre (x = 85 × 5 / 6,6 ≈ 64 mm) : manqué.
   const outside = group.slice(0, 3).concat(thing("percy", [[5, 0, 6.6]]));
-  const out = judgeChallenge("SIT-05", measureShot({ ...geometry({ focalMm: 85 }), things: outside }, null), BACKDROP_M);
+  const out = judgeChallenge("SIT-05", measureShot({ ...geometry({ focalMm: 85 }), things: outside }, null), PARK_SCENE);
   assert.equal(out[0].values.missed, "percy");
   // Un personnage absent des mesures compte comme manqué, nommé « ? ».
-  const three = judgeChallenge("SIT-05", measureShot({ ...geometry({ focalMm: 85 }), things: group.slice(0, 3) }, null), BACKDROP_M);
+  const three = judgeChallenge("SIT-05", measureShot({ ...geometry({ focalMm: 85 }), things: group.slice(0, 3) }, null), PARK_SCENE);
   assert.equal(three[0].values.missed, "?");
 });
 
 test("SIT-06 : le chien dans le cadre, net et figé", () => {
   const run = (shutterSeconds: number, x: number) =>
-    judgeChallenge("SIT-06", measureShot({ ...geometry({ shutterSeconds, focusDistance: 8 }), things: [thing("jim", [[x, 0.3, 8]], [3.5, 0, 0])] }, null), BACKDROP_M);
+    judgeChallenge("SIT-06", measureShot({ ...geometry({ shutterSeconds, focusDistance: 8 }), things: [thing("jim", [[x, 0.3, 8]], [3.5, 0, 0])] }, null), PARK_SCENE);
   const ok = (criteria: ReturnType<typeof run>) => criteria.map((c) => [c.key, c.ok]);
-  assert.deepEqual(ok(run(1 / 1000, 0)), [["dogInFrame", true], ["dogSharp", true], ["dogFrozen", true]]);
-  assert.deepEqual(ok(run(1 / 500, 0)), [["dogInFrame", true], ["dogSharp", true], ["dogFrozen", false]]);
+  assert.deepEqual(ok(run(1 / 1000, 0)), [["runnerInFrame", true], ["runnerSharp", true], ["runnerFrozen", true]]);
+  assert.deepEqual(ok(run(1 / 500, 0)), [["runnerInFrame", true], ["runnerSharp", true], ["runnerFrozen", false]]);
   // Chien hors du cadre (x = 50 × 5 / 8 ≈ 31 mm) : ni dans le cadre, ni net. Le critère « figé » n'est pas jugé ici :
   // qu'il réussisse alors est un défaut connu (constat B17 de la relecture de la version 0.3.68, « Défauts connus »
   // de docs/etat-des-travaux.md), que ce test ne fige pas.
   const outside = run(1 / 1000, 5);
-  assert.deepEqual(outside.slice(0, 2).map((c) => [c.key, c.ok]), [["dogInFrame", false], ["dogSharp", false]]);
+  assert.deepEqual(outside.slice(0, 2).map((c) => [c.key, c.ok]), [["runnerInFrame", false], ["runnerSharp", false]]);
   // Sans le chien dans les mesures : rien ne passe.
-  const none = judgeChallenge("SIT-06", measureShot({ ...geometry(), things: [] }, null), BACKDROP_M);
+  const none = judgeChallenge("SIT-06", measureShot({ ...geometry(), things: [] }, null), PARK_SCENE);
   assert.deepEqual(none.map((c) => c.ok), [false, false, false]);
+});
+
+test("scène factice : les critères jugent les sujets qui tiennent les rôles que donne la scène, pas les noms du parc", () => {
+  // Rôles tenus par d'autres sujets que ceux du parc (Sujet 53, refonte 8 du rapport d'architecture : « Tests rapides
+  // des critères sur une scène factice ») ; des sujets portent les noms du parc sans tenir ses rôles.
+  const fake: ChallengeScene = { roles: { portrait: "ada", group: ["ada", "ben", "cyd"], runner: "rex" }, backdropDistanceM: 300 };
+  const shot = (things: SceneThing[], options: Partial<Omit<ShotGeometry, "things">> = {}) => measureShot({ ...geometry(options), things }, null);
+  // SIT-01, f/8 (zone jusqu'à 16,6 m) : l'œil jugé est celui d'Ada ; « sophia », nette à 2,4 m derrière, compte parmi ce
+  // qui est derrière le sujet, et le portrait est à reprendre.
+  const ada = thing("ada", [[0, 0, 6.6]]);
+  const portrait = judgeChallenge("SIT-01", shot([ada, thing("sophia", [[-1, 0, 9]])]), fake);
+  assert.deepEqual(portrait.map((c) => [c.key, c.ok]), [["eyeSharp", true], ["backgroundBlurred", false]]);
+  assert.equal(portrait[1].values.sharp, "sophia");
+  // Sans le sujet du portrait, « sophia » seule ne le remplace pas : rien ne passe.
+  assert.deepEqual(judgeChallenge("SIT-01", shot([thing("sophia", [[0, 0, 6.6]])]), fake).map((c) => c.ok), [false, false]);
+  // Le fond de la scène factice, vu à 300 m : la limite lointaine à 400 m le laisse net, quand le fond du parc, à 500 m,
+  // resterait flou (mise au point d'après la limite lointaine, comme au test de SIT-01).
+  const k = BLUR_Z6 * 8;
+  const focus = (400000 * (1 + k / 50)) / (1 + (400000 * k) / 2500) / 1000;
+  const far = shot([thing("ada", [[0, 0, focus]])], { focusDistance: focus });
+  assertClose(far.far, 400, 1e-6, "limite lointaine");
+  assert.equal(judgeChallenge("SIT-01", far, fake)[1].values.sharp, "backdrop");
+  assert.equal(judgeChallenge("SIT-01", far, { ...fake, backdropDistanceM: BACKDROP_M })[1].values.sharp, "");
+  // SIT-05 : le groupe est celui de la scène, trois sujets ; sans Dennis ni Percy, il est réussi, et un manqué est nommé
+  // par son identifiant.
+  const trio = [ada, thing("ben", [[-0.8, 0, 6.5]]), thing("cyd", [[0.8, 0, 6.7]])];
+  assert.deepEqual(judgeChallenge("SIT-05", shot(trio), fake).map((c) => [c.ok, c.values.missed]), [[true, ""]]);
+  assert.equal(judgeChallenge("SIT-05", shot(trio), PARK_SCENE)[0].values.missed, "?, ?, ?, ?");
+  const cydAside = trio.slice(0, 2).concat(thing("cyd", [[5, 0, 6.6]]));
+  assert.equal(judgeChallenge("SIT-05", shot(cydAside), fake)[0].values.missed, "cyd");
+  // SIT-06 : le sujet qui court est Rex, dans le cadre ; « jim », hors du cadre, n'est pas jugé. Avec les rôles du parc,
+  // c'est l'inverse.
+  const runners = [thing("rex", [[0, 0.3, 8]], [3.5, 0, 0]), thing("jim", [[5, 0.3, 8]], [3.5, 0, 0])];
+  const geometry8 = { shutterSeconds: 1 / 1000, focusDistance: 8 };
+  const keys = (criteria: ReturnType<typeof judgeChallenge>) => criteria.map((c) => [c.key, c.ok]);
+  assert.deepEqual(keys(judgeChallenge("SIT-06", shot(runners, geometry8), fake)), [["runnerInFrame", true], ["runnerSharp", true], ["runnerFrozen", true]]);
+  assert.deepEqual(keys(judgeChallenge("SIT-06", shot(runners, geometry8), PARK_SCENE)).slice(0, 2), [["runnerInFrame", false], ["runnerSharp", false]]);
 });

@@ -31,12 +31,6 @@ const ISO_LABELS = [
   "2000", "2500", "3200", "4000", "5000", "6400",
 ] as const;
 
-/**
- * Indice de lumination de la scène de parc pour ISO 100 (docs/camera-physique.md) : 12,5, à mi-chemin
- * entre « couvert lumineux » (13) et « couvert épais » (12) de la table de Wikipedia [wikipedia-exposure-value].
- */
-export const SCENE_EV100 = 12.5;
-
 export interface ExposureSettings {
   /** Position dans l'échelle des ouvertures (0 = f/1.4). */
   aperture: number;
@@ -70,13 +64,14 @@ export function settingsEv100(s: ExposureSettings): number {
 
 /**
  * Écart à l'exposition correcte, en IL : positif si la photo est surexposée.
- * La scène reçoit 2^écart fois la lumière d'une exposition correcte.
+ * La scène reçoit 2^écart fois la lumière d'une exposition correcte. sceneEv100 : la luminosité de la scène, que la
+ * scène porte (scene.ts, PARK.ev100 : 12,5 pour le parc) depuis la version 0.4.22 (Sujet 53, constat ARC-03).
  */
-export function exposureOffset(s: ExposureSettings, sceneEv100 = SCENE_EV100): number {
+export function exposureOffset(s: ExposureSettings, sceneEv100: number): number {
   return sceneEv100 - settingsEv100(s);
 }
 
-/** Réglages de départ : f/8, 1/100 s, ISO 100, soit EV₁₀₀ 12,67, à −1/6 IL de la scène. */
+/** Réglages de départ : f/8, 1/100 s, ISO 100, soit EV₁₀₀ 12,67, à −1/6 IL de la scène du parc (12,5). */
 export const DEFAULT_SETTINGS: ExposureSettings = {
   aperture: APERTURE_LABELS.indexOf("8"),
   shutter: SHUTTER_LABELS.indexOf("1/100"),

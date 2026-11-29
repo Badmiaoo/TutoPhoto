@@ -24,14 +24,14 @@
 //   https://onlinemanual.nikonimglib.com/d850/en/10_iso_sensitivity_02.html
 //
 // Choix de TutoPhoto, non sourcés : l'appareil choisit la vitesse, l'ouverture ou la sensibilité par tiers d'IL,
-// sur les échelles du boîtier virtuel ; à égalité entre deux crans (la scène est à 12,5 IL), il prend celui qui
+// sur les échelles du boîtier virtuel ; à égalité entre deux crans (la scène du parc est à 12,5 IL), il prend celui qui
 // assombrit la photo.
 //
 // Calcul. EV₁₀₀ des réglages : log₂(N²) − log₂(t) − log₂(S/100). Sur les échelles (camera/exposure.ts), N² = 2^((3 + a)/3),
 // t = 2^(−(s − 15)/3), S/100 = 2^(i/3) ; d'où EV₁₀₀ = (a + s − i − 12)/3, en indices a, s, i. L'exposition optimale
 // avec une correction de c tiers d'IL demande EV₁₀₀ = EV₁₀₀ de la scène − c/3, soit a + s − i = 3 × EV₁₀₀ scène + 12 − c.
 
-import { SCALES, SCENE_EV100, exposureOffset, type ExposureSettings } from "./exposure";
+import { SCALES, exposureOffset, type ExposureSettings } from "./exposure";
 
 export type ExposureMode = "M" | "A" | "S";
 
@@ -78,8 +78,11 @@ function nearest(value: number, darker: 1 | -1): number {
 
 const clampIndex = (value: number, size: number) => Math.min(size - 1, Math.max(0, value));
 
-/** Réglages retenus par l'appareil pour la scène de luminosité sceneEv100. */
-export function resolveExposure(control: ExposureControl, sceneEv100 = SCENE_EV100): ResolvedExposure {
+/**
+ * Réglages retenus par l'appareil pour la scène de luminosité sceneEv100, que la scène porte (scene.ts, PARK.ev100)
+ * depuis la version 0.4.22 ; elle valait jusque-là par défaut la constante SCENE_EV100 de camera/exposure.ts.
+ */
+export function resolveExposure(control: ExposureControl, sceneEv100: number): ResolvedExposure {
   const { mode, chosen, compensation, autoIso } = control;
   // Somme visée a + s − i (voir l'en-tête).
   const target = 3 * sceneEv100 + 12 - compensation;

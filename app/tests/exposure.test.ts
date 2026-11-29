@@ -10,7 +10,6 @@ import {
   DEFAULT_SETTINGS,
   FOCAL_LENGTHS,
   SCALES,
-  SCENE_EV100,
   apertureLabel,
   apertureValue,
   exposureOffset,
@@ -22,6 +21,10 @@ import {
   shutterSeconds,
 } from "../src/camera/exposure";
 import { assertClose } from "./approx";
+
+// Luminosité de la scène du parc, que porte la scène depuis la version 0.4.22 (app/src/scene.ts, PARK.ev100 ; Sujet 53,
+// constat ARC-03) : scene.ts ne se charge pas sans navigateur, le test la donne donc lui-même.
+const PARK_EV100 = 12.5;
 
 /** Durée écrite par un libellé de vitesse : « 1/250 » vaut 1/250 s, « 0.8 » 0,8 s, « 30 » 30 s. */
 function labelSeconds(label: string): number {
@@ -106,34 +109,33 @@ test("EV₁₀₀ des réglages : log₂(N²/t) − log₂(S/100), soit (a + s �
 
 test("réglages de départ : f/8, 1/100 s, ISO 100, soit EV₁₀₀ 38/3 ≈ 12,67, à −1/6 IL de la scène à 12,5", () => {
   // Commentaire de DEFAULT_SETTINGS ; scène de parc à EV₁₀₀ 12,5 (docs/camera-physique.md, « Exposition »).
-  assert.equal(SCENE_EV100, 12.5);
   assert.equal(apertureLabel(DEFAULT_SETTINGS.aperture), "8");
   assert.equal(shutterLabel(DEFAULT_SETTINGS.shutter), "1/100");
   assert.equal(isoLabel(DEFAULT_SETTINGS.iso), "100");
   assertClose(settingsEv100(DEFAULT_SETTINGS), 38 / 3, 1e-12, "EV₁₀₀ de départ");
-  assertClose(exposureOffset(DEFAULT_SETTINGS), -1 / 6, 1e-12, "écart de départ");
+  assertClose(exposureOffset(DEFAULT_SETTINGS, PARK_EV100), -1 / 6, 1e-12, "écart de départ");
 });
 
 test("exemple de docs/camera-physique.md : à ISO 100 et f/8, l'exposition correcte demande t = 64 / 2^12,5 ≈ 1/90 s", () => {
   // « Exemple : à ISO 100 et f/8, l'exposition correcte demande N²/t = 2^12,5 ≈ 5 793, soit t = 64 / 5 793 ≈ 1/90 s. »
   // 2^12,5 / 64 = 90,51 : 1/t vaut 90,5 à 0,05 près.
-  assertClose(1 / (64 / 2 ** SCENE_EV100), 90.5, 0.05, "1 / t");
+  assertClose(1 / (64 / 2 ** PARK_EV100), 90.5, 0.05, "1 / t");
   // Ce temps tombe à mi-chemin, en IL, entre les crans « 1/80 » (t = 2^(−19/3)) et « 1/100 » (t = 2^(−20/3)) :
   // +1/6 IL d'un côté, −1/6 IL de l'autre. C'est l'égalité entre deux crans que tranche camera/exposureModes.ts.
   const f8 = DEFAULT_SETTINGS.aperture;
-  assertClose(exposureOffset({ aperture: f8, shutter: shutterIndexOf("1/80"), iso: 0 }), 1 / 6, 1e-12, "à 1/80 s");
-  assertClose(exposureOffset({ aperture: f8, shutter: shutterIndexOf("1/100"), iso: 0 }), -1 / 6, 1e-12, "à 1/100 s");
+  assertClose(exposureOffset({ aperture: f8, shutter: shutterIndexOf("1/80"), iso: 0 }, PARK_EV100), 1 / 6, 1e-12, "à 1/80 s");
+  assertClose(exposureOffset({ aperture: f8, shutter: shutterIndexOf("1/100"), iso: 0 }, PARK_EV100), -1 / 6, 1e-12, "à 1/100 s");
 });
 
 test("écart à la scène : un cran vaut un tiers d'IL, une scène plus claire d'un IL surexpose d'un IL", () => {
   // exposureOffset = EV₁₀₀ de la scène − EV₁₀₀ des réglages : positif si la photo est surexposée.
   const base = DEFAULT_SETTINGS;
-  const offset = exposureOffset(base);
-  assertClose(exposureOffset({ ...base, iso: base.iso + 1 }) - offset, 1 / 3, 1e-12, "un cran d'ISO de plus");
-  assertClose(exposureOffset({ ...base, iso: base.iso + 3 }) - offset, 1, 1e-12, "sensibilité doublée");
-  assertClose(exposureOffset({ ...base, shutter: base.shutter + 1 }) - offset, -1 / 3, 1e-12, "vitesse plus rapide d'un cran");
-  assertClose(exposureOffset({ ...base, aperture: base.aperture + 1 }) - offset, -1 / 3, 1e-12, "diaphragme fermé d'un cran");
-  assertClose(exposureOffset(base, SCENE_EV100 + 1) - offset, 1, 1e-12, "scène plus claire d'un IL");
+  const offset = exposureOffset(base, PARK_EV100);
+  assertClose(exposureOffset({ ...base, iso: base.iso + 1 }, PARK_EV100) - offset, 1 / 3, 1e-12, "un cran d'ISO de plus");
+  assertClose(exposureOffset({ ...base, iso: base.iso + 3 }, PARK_EV100) - offset, 1, 1e-12, "sensibilité doublée");
+  assertClose(exposureOffset({ ...base, shutter: base.shutter + 1 }, PARK_EV100) - offset, -1 / 3, 1e-12, "vitesse plus rapide d'un cran");
+  assertClose(exposureOffset({ ...base, aperture: base.aperture + 1 }, PARK_EV100) - offset, -1 / 3, 1e-12, "diaphragme fermé d'un cran");
+  assertClose(exposureOffset(base, PARK_EV100 + 1) - offset, 1, 1e-12, "scène plus claire d'un IL");
 });
 
 test("focales : de 18 à 200 mm, 50 mm au départ", () => {

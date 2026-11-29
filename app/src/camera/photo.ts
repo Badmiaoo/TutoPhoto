@@ -90,8 +90,11 @@ export interface SceneTimeControl {
   now(): number;
   /** Décalage de l'œil dans le repère monde, en mètres (null : œil au centre de l'objectif). */
   setEyeOffset(offset: Vector3 | null): void;
-  /** Sujets en mouvement : position et vitesse, pour estimer le flou de mouvement. */
-  movers(): { id: string; position: Vector3; speed: number; velocity: Vector3 }[];
+  /**
+   * Sujets en mouvement : position et vitesse, pour estimer le flou de mouvement ; leur nature, personnage ou animal,
+   * pour la vue de dessus (ui/topView.ts ; version 0.4.22).
+   */
+  movers(): { id: string; kind: "person" | "animal"; position: Vector3; speed: number; velocity: Vector3 }[];
 }
 
 export interface PhotoRequest {

@@ -1,10 +1,11 @@
 // Défis des trois situations de la V1 minimale et bulletin de la photo dans l'écran de revue (camera/bulletin.ts).
 // Le défi se choisit dans la fenêtre « Défis » de l'en-tête ; le bulletin s'affiche sous chaque photo, défi ou non.
 
-import { CHALLENGES, type Bulletin, type ChallengeId, type Criterion } from "../camera/bulletin";
+import { BACKDROP_ID, CHALLENGES, type Bulletin, type ChallengeId, type Criterion } from "../camera/bulletin";
 import { sensorMmToPixels } from "../camera/optics";
 import { openDialog } from "./dialogs";
 import { t, type MessageKey } from "../texts";
+import type { ThingNames } from "../scene";
 
 const STORAGE_KEY = "tutophoto.defi";
 
@@ -33,25 +34,13 @@ const CHALLENGE_KEYS: Record<ChallengeId, { title: MessageKey; goal: MessageKey 
   "SIT-06": { title: "challenge06Title", goal: "challenge06Goal" },
 };
 
-const THING_KEYS: Record<string, MessageKey> = {
-  dennis: "thingDennis",
-  sophia: "thingSophia",
-  fabienne: "thingFabienne",
-  percy: "thingPercy",
-  nathan: "thingWalker",
-  jim: "thingDog",
-  bench: "thingBench",
-  bin: "thingBin",
-  backdrop: "thingBackdrop",
-};
-
 const CRITERION_KEYS: Record<Criterion["key"], MessageKey> = {
   eyeSharp: "critEyeSharp",
   backgroundBlurred: "critBackgroundBlurred",
   groupSharp: "critGroupSharp",
-  dogInFrame: "critDogInFrame",
-  dogSharp: "critDogSharp",
-  dogFrozen: "critDogFrozen",
+  runnerInFrame: "critDogInFrame",
+  runnerSharp: "critDogSharp",
+  runnerFrozen: "critDogFrozen",
 };
 
 interface ChallengeElements {
@@ -155,12 +144,20 @@ function ficheButton(id: string, label: string): HTMLButtonElement {
  * Bulletin d'une vue : exposition, zone nette, bruit au point visé mesuré sur la photo (camera/bulletin.ts, noiseAtAim ;
  * version 0.4.20), sujets en mouvement, puis le défi et les notions à revoir. La ligne du bruit porte aussi, pour la
  * routine de test (scripts/test_app.cjs), qui les relit sur les pixels de la photo, la valeur mesurée (attribut
- * data-valeur) et le point visé (data-point, « x,y » dans le cadre).
+ * data-valeur) et le point visé (data-point, « x,y » dans le cadre). Les sujets et les objets sont nommés comme le dit
+ * la scène (names : scene.ts, PARK.names, version 0.4.22 ; jusque-là, une table de ce fichier), le fond photo à 360°
+ * comme le fond photo ; un identifiant sans nom s'écrit tel quel.
  */
 export function renderBulletin(
   list: HTMLElement,
   bulletin: Bulletin,
-  extra: { exposureOffset: number; focusDistance: number; challenge: ChallengeId | null; longSideMm: number },
+  extra: {
+    exposureOffset: number;
+    focusDistance: number;
+    challenge: ChallengeId | null;
+    longSideMm: number;
+    names: Readonly<Record<string, ThingNames>>;
+  },
 ): void {
   const tr = t;
   const decimal = (value: number, digits = 1) => {
@@ -168,7 +165,10 @@ export function renderBulletin(
     return text.replace(".", ",");
   };
   const metres = (value: number) => (Number.isFinite(value) ? `${decimal(value)} m` : "∞");
-  const name = (id: string) => (THING_KEYS[id] ? tr(THING_KEYS[id]) : id);
+  const name = (id: string) => {
+    const key = id === BACKDROP_ID ? "thingBackdrop" : extra.names[id]?.bulletin;
+    return key ? tr(key) : id;
+  };
   const lines: { text: string; className?: string; fiches?: string[]; data?: Record<string, string> }[] = [];
   const offset = extra.exposureOffset;
   const sign = offset > 0.05 ? "+" : offset < -0.05 ? "−" : "";

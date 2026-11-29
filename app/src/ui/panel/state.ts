@@ -46,16 +46,22 @@ export function chosenExposure(s: Settings): ExposureSettings {
   return { aperture: s.aperture, shutter: s.shutter, iso: s.iso };
 }
 
-/** Réglages retenus par l'appareil, selon le mode, la correction et l'ISO auto. */
-export function resolvedExposure(s: Settings): ResolvedExposure {
-  return resolveExposure({
-    mode: s.exposureMode,
-    chosen: chosenExposure(s),
-    compensation: s.compensation,
-    autoIso: s.autoIso,
-    maxIso: s.maxIso,
-    minShutter: s.minShutter,
-  });
+/**
+ * Réglages retenus par l'appareil, selon le mode, la correction et l'ISO auto, pour une scène de luminosité sceneEv100
+ * (scene.ts, PARK.ev100 ; version 0.4.22).
+ */
+export function resolvedExposure(s: Settings, sceneEv100: number): ResolvedExposure {
+  return resolveExposure(
+    {
+      mode: s.exposureMode,
+      chosen: chosenExposure(s),
+      compensation: s.compensation,
+      autoIso: s.autoIso,
+      maxIso: s.maxIso,
+      minShutter: s.minShutter,
+    },
+    sceneEv100,
+  );
 }
 
 /** Correction en IL, avec un chiffre après la virgule, comme l'affiche le Z 6 (« ±0.0 »). */
@@ -122,9 +128,12 @@ export function previewShows(s: Settings): { brightness: boolean; noise: boolean
   };
 }
 
-/** Réglages courants pour la photo : ceux que retient l'appareil, avec le boîtier, la focale et le cadre du viseur. */
-export function currentSettings(s: Settings, frame: Frame): CurrentSettings {
-  const resolved = resolvedExposure(s);
+/**
+ * Réglages courants pour la photo : ceux que retient l'appareil dans une scène de luminosité sceneEv100, avec le
+ * boîtier, la focale et le cadre du viseur.
+ */
+export function currentSettings(s: Settings, frame: Frame, sceneEv100: number): CurrentSettings {
+  const resolved = resolvedExposure(s, sceneEv100);
   const label = (dial: Dial) => dialLabel(dial, resolved.settings, s.focalIndex);
   return {
     body: findBody(s.brand),
