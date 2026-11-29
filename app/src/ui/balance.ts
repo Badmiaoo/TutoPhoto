@@ -45,7 +45,7 @@ import { GREEN, noiseLevel, noiseParameters, signalToNoise } from "../camera/noi
 import type { SceneTimeControl } from "../camera/photo";
 import { measureThing } from "../camera/bulletin";
 import type { FaceSubject } from "../camera/faces";
-import { judgedPoints } from "../scene";
+import { judgedPoints, type ThingNames } from "../scene";
 import type { CameraPanel } from "./cameraPanel";
 import { t } from "../texts";
 
@@ -95,6 +95,8 @@ export class BalanceIndicator {
     private readonly autofocus: Autofocus,
     private readonly panel: CameraPanel,
     private readonly subjects: readonly FaceSubject[],
+    /** Noms des sujets, que dit la scène (scene.ts, PARK.names ; version 0.4.22) : celui d'un sujet en mouvement visé. */
+    private readonly names: Readonly<Record<string, ThingNames>>,
     private readonly el: BalanceElements,
   ) {
     setInterval(() => void this.refresh(), REFRESH_MS);
@@ -222,7 +224,9 @@ export class BalanceIndicator {
           },
         );
         const ratio = measure.trailMm / blurLimit;
-        const who = tr(mover.id === "jim" ? "balanceDog" : "balanceWalker");
+        // Nom court que la scène donne au sujet visé (« chien », « promeneur »), ou son identifiant s'il n'en a pas.
+        const short = this.names[mover.id]?.balance;
+        const who = short ? tr(short) : mover.id;
         const pixels = measure.trailPx;
         const pixelText = `${this.decimal(pixels, pixels < 10 ? 1 : 0)} ${tr("balancePixels")}`;
         motion = measure.frozen ? "ok" : "bad";

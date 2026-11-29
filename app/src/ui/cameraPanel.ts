@@ -128,6 +128,8 @@ export class CameraPanel {
     private readonly noise: ViewfinderNoise,
     /** Magasin de réglages (camera/settings.ts), relu dans la mémoire du navigateur avant le panneau. */
     private readonly settings: SettingsStore,
+    /** Luminosité de la scène, en IL à ISO 100, que la scène porte (scene.ts, PARK.ev100 ; version 0.4.22). */
+    private readonly sceneEv100: number,
   ) {
     this.loupe = new ViewfinderLoupe(engine, camera, { button: el.loupeButton, badge: el.loupeBadge });
     this.view = new ViewfinderView(engine, camera, { frame: el.frame, grid: el.grid, afCoverage: el.afCoverage }, settings, this.loupe);
@@ -173,7 +175,7 @@ export class CameraPanel {
 
   current(): CurrentSettings {
     if (!this.view.frame()) this.applyView();
-    return currentSettings(this.settings.all(), this.view.frame()!);
+    return currentSettings(this.settings.all(), this.view.frame()!, this.sceneEv100);
   }
 
   /** Indicateur d'équilibre, créé après le panneau. */
@@ -185,7 +187,7 @@ export class CameraPanel {
   /** Rapport entre l'image réelle et l'image affichée : 2^écart quand l'aperçu de la luminosité est coupé. */
   displayGain(): number {
     const s = this.settings.all();
-    return previewShows(s).brightness ? 1 : 2 ** resolvedExposure(s).offset;
+    return previewShows(s).brightness ? 1 : 2 ** resolvedExposure(s, this.sceneEv100).offset;
   }
 
   /** Autofocus du viseur, créé après le panneau (il lit le point de mise au point, et son mode dans le magasin). */
@@ -337,7 +339,7 @@ export class CameraPanel {
    */
   private update(): void {
     const s = this.settings.all();
-    const resolved = resolvedExposure(s);
+    const resolved = resolvedExposure(s, this.sceneEv100);
     this.updateDials(s, resolved);
     this.loupe.applyTexts();
     this.updateFocus();
@@ -363,7 +365,7 @@ export class CameraPanel {
     if (!frame) return;
     const body = this.body();
     const s = this.settings.all();
-    const resolved = resolvedExposure(s);
+    const resolved = resolvedExposure(s, this.sceneEv100);
     const zoom = this.loupe.zoom();
     // Bruit du viseur : chaque pixel du cadre regroupe effectivePixels / (largeur × hauteur × grossissement²)
     // photosites, compté par pixel calculé, ou par pixel CSS quand un pixel calculé compte moins d'un photosite de

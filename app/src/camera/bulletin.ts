@@ -20,6 +20,11 @@
 // dans le cadre ; cette distance est donnée par l'appelant (judgeChallenge). La distance est la profondeur le long de
 // l'axe (z de la caméra), celle de la mise au point.
 //
+// Rôles (Sujet 53 du plan de corrections, refonte 8 du rapport d'architecture, constat ARC-03 de l'audit, premier temps
+// de sa voie C ; version 0.4.22) : les critères désignent le sujet du portrait, le groupe et le sujet qui court, et non
+// les sujets du parc par leur nom ; la scène dit quel sujet tient chaque rôle (ChallengeRoles, scene.ts, PARK), et
+// l'appelant la passe à judgeChallenge, avec la distance du fond.
+//
 // Ligne « bruit » (Sujet 50 du plan de corrections, refonte 5 du rapport d'architecture, constat ARC-10 de l'audit ;
 // décision D21 de Julien, 28 novembre 2026 : « Mesurer sur la photo » ; version 0.4.20) : mesurée sur la photo de la
 // vue, pas dans le viseur. La photo (camera/photo.ts, takePhoto) rend avec elle la valeur moyenne, avant le bruit, du
@@ -75,9 +80,32 @@ export interface ThingMeasure {
   frozen: boolean;
 }
 
+/**
+ * Rôles que jugent les défis : la scène dit quel sujet tient chacun (scene.ts, PARK.roles), par son identifiant
+ * (SceneThing.id). Les mots du rapport d'architecture : « sujet du portrait », « groupe », « sujet qui court ».
+ */
+export interface ChallengeRoles {
+  /** Sujet du portrait (SIT-01) : son œil dans le cadre et dans la zone nette, ce qui est derrière lui hors d'elle. */
+  portrait: string;
+  /** Groupe (SIT-05) : chacun dans le cadre et dans la zone nette. */
+  group: readonly string[];
+  /** Sujet qui court (SIT-06) : dans le cadre, dans la zone nette et figé. */
+  runner: string;
+}
+
+/** Ce que les défis demandent à la scène : ses rôles, et la distance où se voit son fond photo à 360°. */
+export interface ChallengeScene {
+  roles: ChallengeRoles;
+  /** Rayon de la sphère du fond, en mètres (scene.ts, DOME_RADIUS, 500 m dans la scène du parc). */
+  backdropDistanceM: number;
+}
+
+/** Identifiant du fond photo à 360° dans les critères (« encore net : … le fond photo »), qui n'est pas un sujet. */
+export const BACKDROP_ID = "backdrop";
+
 export interface Criterion {
   /** Clé du texte (texts.ts), complétée par les valeurs. */
-  key: "eyeSharp" | "backgroundBlurred" | "groupSharp" | "dogInFrame" | "dogSharp" | "dogFrozen";
+  key: "eyeSharp" | "backgroundBlurred" | "groupSharp" | "runnerInFrame" | "runnerSharp" | "runnerFrozen";
   ok: boolean;
   /** Valeurs à afficher. */
   values: Record<string, number | string>;
@@ -184,32 +212,34 @@ export function measureShot(g: ShotGeometry, photo: PhotoMeasures | null): Bulle
 }
 
 /**
- * Critères du défi, sur une vue déjà mesurée. backdropDistanceM : distance à laquelle le fond photo à 360° est vu, le
- * rayon de la sphère du fond (scene.ts, DOME_RADIUS, 500 m dans la scène du parc).
+ * Critères du défi, sur une vue déjà mesurée, pour la scène donnée : quel sujet tient chaque rôle, et à quelle distance
+ * se voit le fond photo à 360° (le rayon de la sphère du fond). Un sujet qui tient un rôle sans être mesuré (ses yeux
+ * pas encore chargés) manque son critère.
  */
-export function judgeChallenge(id: ChallengeId, b: Bulletin, backdropDistanceM: number): Criterion[] {
+export function judgeChallenge(id: ChallengeId, b: Bulletin, scene: ChallengeScene): Criterion[] {
+  const { roles, backdropDistanceM } = scene;
   const get = (thing: string) => b.measures.find((m) => m.id === thing);
   if (id === "SIT-01") {
-    const sophia = get("sophia");
-    const eyeOk = Boolean(sophia && sophia.inFrame && sophia.sharp);
-    const behind = b.measures.filter((m) => sophia && m.id !== "sophia" && m.inFrame && m.depth > sophia.depth + BEHIND_M);
+    const portrait = get(roles.portrait);
+    const eyeOk = Boolean(portrait && portrait.inFrame && portrait.sharp);
+    const behind = b.measures.filter((m) => portrait && m.id !== roles.portrait && m.inFrame && m.depth > portrait.depth + BEHIND_M);
     const sharpBehind = behind.filter((m) => m.sharp).map((m) => m.id);
     // Le fond photo, vu à backdropDistanceM, est flou si la limite lointaine est en deçà.
-    if (b.far >= backdropDistanceM) sharpBehind.push("backdrop");
+    if (b.far >= backdropDistanceM) sharpBehind.push(BACKDROP_ID);
     return [
-      { key: "eyeSharp", ok: eyeOk, values: { depth: sophia?.depth ?? NaN }, notions: ["MAP-06", "MAP-09", "NET-01"] },
-      { key: "backgroundBlurred", ok: Boolean(sophia) && sharpBehind.length === 0, values: { sharp: sharpBehind.join(", ") }, notions: ["NET-01", "NET-06"] },
+      { key: "eyeSharp", ok: eyeOk, values: { depth: portrait?.depth ?? NaN }, notions: ["MAP-06", "MAP-09", "NET-01"] },
+      { key: "backgroundBlurred", ok: Boolean(portrait) && sharpBehind.length === 0, values: { sharp: sharpBehind.join(", ") }, notions: ["NET-01", "NET-06"] },
     ];
   }
   if (id === "SIT-05") {
-    const group = ["dennis", "sophia", "fabienne", "percy"].map((g) => get(g));
+    const group = roles.group.map((g) => get(g));
     const missed = group.filter((m) => !m || !m.inFrame || !m.sharp).map((m) => m?.id ?? "?");
     return [{ key: "groupSharp", ok: missed.length === 0, values: { missed: missed.join(", ") }, notions: ["NET-01", "MAP-05", "MAP-09"] }];
   }
-  const dog = get("jim");
+  const runner = get(roles.runner);
   return [
-    { key: "dogInFrame", ok: Boolean(dog?.inFrame), values: {}, notions: ["MAP-04", "BOI-12"] },
-    { key: "dogSharp", ok: Boolean(dog?.inFrame && dog.sharp), values: { depth: dog?.depth ?? NaN }, notions: ["MAP-04", "MAP-05", "NET-01"] },
-    { key: "dogFrozen", ok: Boolean(dog?.frozen), values: { px: dog?.trailPx ?? NaN }, notions: ["MVT-01", "BOI-08", "MES-10"] },
+    { key: "runnerInFrame", ok: Boolean(runner?.inFrame), values: {}, notions: ["MAP-04", "BOI-12"] },
+    { key: "runnerSharp", ok: Boolean(runner?.inFrame && runner.sharp), values: { depth: runner?.depth ?? NaN }, notions: ["MAP-04", "MAP-05", "NET-01"] },
+    { key: "runnerFrozen", ok: Boolean(runner?.frozen), values: { px: runner?.trailPx ?? NaN }, notions: ["MVT-01", "BOI-08", "MES-10"] },
   ];
 }

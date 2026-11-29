@@ -15,19 +15,22 @@
 // Méthode (docs/etat-des-travaux.md, « Comparer deux constructions » ; versions 0.3.87 et 0.3.88) : fenêtre de
 // 1280 × 800, densité 1 ; horloge figée (performance.now constant : personnages immobiles, photo jamais coupée par le
 // plafond de 5 s) ; Math.random à graine fixe, remise avant chaque déclenchement ; tampon de dessin conservé pour lire
-// le viseur. Le parcours (45 relevés) : chargement, aperçu du bruit coupé (le bruit tire de nouvelles valeurs à chaque
-// image : les pixels ne se comparent que sans lui), les quatre molettes, les modes A, S et M avec la correction, l'ISO
-// auto, son plafond et sa vitesse minimale, les trois boîtiers, l'aperçu coupé en entier puis effet par effet, les cinq
-// grilles, neuf réglages de mise au point, les cinq modes de déclenchement, un toucher du viseur, la loupe à ses crans,
-// un toucher sous la loupe, une fenêtre plus haute que large, puis deux photos (point sélectif ; zone automatique,
-// AF-C, détection des yeux) avec leur écran de revue. Chaque relevé, 1,5 s après le geste : le HTML du corps de la
-// page (sans les scripts, les commentaires ni l'attribut data-texte, écrit dans la page et que lit
-// app/src/ui/pageTexts.ts ; les marqueurs de la vue de dessus triés, voir les limites), les valeurs, cases et états
-// des champs et des boutons, le texte affiché, et, aperçu du bruit coupé, l'empreinte des pixels du viseur, copiés
-// dans un canevas 2D comme le fait la routine ; de chaque photo, l'empreinte du JPEG. Le relevé dit s'il est allé au
-// bout du parcours (champ complet).
-// Ce que « ecarts » ramène à une forme commune : le numéro de version du site, que donne CHANGELOG.md, et les adresses
-// blob: des photos, tirées à chaque photo. Il rend 1 dès qu'un des deux relevés porte une erreur ou n'est pas allé au
+// le viseur. Le parcours (55 relevés depuis la version 0.4.22, 45 avant) : chargement, aperçu du bruit coupé (le bruit
+// tire de nouvelles valeurs à chaque image : les pixels ne se comparent que sans lui), les quatre molettes, les modes
+// A, S et M avec la correction, l'ISO auto, son plafond et sa vitesse minimale, les trois boîtiers, l'aperçu coupé en
+// entier puis effet par effet, les cinq grilles, neuf réglages de mise au point, les cinq modes de déclenchement, un
+// toucher du viseur, la loupe à ses crans, un toucher sous la loupe, une fenêtre plus haute que large, puis deux photos
+// (point sélectif ; zone automatique, AF-C, détection des yeux) avec leur écran de revue, et, depuis la version 0.4.22
+// (Sujet 53), cinq photos avec un défi (SIT-01 et SIT-05 dans l'état où la photo d'avant laisse l'appareil, SIT-06 et
+// SIT-01 à 18 mm, SIT-05 à 135 mm), avec leur bulletin, dont les critères nomment les sujets. Chaque relevé, 1,5 s après
+// le geste : le HTML du corps de la page (sans les scripts, les commentaires ni l'attribut data-texte, écrit dans la
+// page et que lit app/src/ui/pageTexts.ts ; les marqueurs de la vue de dessus triés, voir les limites), les valeurs,
+// cases et états des champs et des boutons, le texte affiché, et, aperçu du bruit coupé, l'empreinte des pixels du
+// viseur, copiés dans un canevas 2D comme le fait la routine ; de chaque photo, l'empreinte du JPEG. Le relevé dit s'il
+// est allé au bout du parcours (champ complet).
+// Ce que « ecarts » ramène à une forme commune : le numéro de version du site, que donne CHANGELOG.md, les adresses
+// blob: des photos, tirées à chaque photo, et, depuis la version 0.4.22, l'ordre des lignes du bulletin qui suit
+// l'arrivée des modèles (voir les limites et arrivalOrder). Il rend 1 dès qu'un des deux relevés porte une erreur ou n'est pas allé au
 // bout du parcours, compare pixels et photo dès qu'un des deux relevés en a, et, quand deux HTML n'ont aucune ligne
 // d'un seul côté, montre leur premier écart.
 //
@@ -46,7 +49,12 @@
 // (app/src/scene.ts, walkers ; app/src/ui/topView.ts) : d'un passage à l'autre d'une même construction, l'un ou l'autre
 // vient d'abord (contrôle final de la version 0.4.21). Le relevé trie donc les enfants de .top-things. Le tableau des
 // sujets que voit la détection des visages (subjects, app/src/scene.ts) se remplit lui aussi dans l'ordre d'arrivée
-// des modèles : qu'il pèse ou non sur le choix d'un visage n'est pas vérifié.
+// des modèles : qu'il pèse ou non sur le choix d'un visage n'est pas vérifié. Ce tableau donne aussi l'ordre des mesures
+// du bulletin (app/src/ui/shutter.ts, snapshot), donc celui des lignes des traînées et des noms de « encore net : … »
+// (relecture de la version 0.4.22, R1) : ecarts les compare sans leur ordre, chaque ligne et chaque nom restant comparés.
+// Le tri de « encore net : … » porte sur toute la liste, dont une part suit l'ordre du code (le banc et la poubelle après
+// les sujets, le fond photo en dernier : app/src/ui/shutter.ts, app/src/camera/bulletin.ts) : un objet déplacé dans la
+// liste n'y serait pas vu (contrôle final de la version 0.4.22, C3).
 
 const http = require("http");
 const fs = require("fs");
@@ -295,6 +303,24 @@ async function record(root, out) {
     });
     await snapshot("avant la photo en zone automatique");
     await shoot("photo, zone automatique");
+    // Une photo par défi (version 0.4.22, Sujet 53 : les critères jugent les rôles que donne la scène), dans l'état où
+    // la photo d'avant laisse l'appareil ; pour SIT-06, à 18 mm, où le chien et le promeneur sont dans le cadre (l'horloge
+    // figée les garde à x = −5 m, z = 9 m, et à x = −4 m, z = 12,5 m), avec leurs traînées et leurs noms au bulletin.
+    // Puis SIT-01 à 18 mm, à reprendre, dont le critère nomme ce qui reste net derrière Sophia (le banc, la poubelle,
+    // le promeneur, le chien, le fond photo), et SIT-05 à 135 mm, où le cadre perd une part du groupe, que le critère
+    // nomme : les noms que donne la scène (scene.ts, PARK.names) entrent ainsi dans le bulletin.
+    for (const [id, focal, label] of [
+      ["SIT-01", 0, "SIT-01"],
+      ["SIT-05", 0, "SIT-05"],
+      ["SIT-06", -7, "SIT-06 à 18 mm"],
+      ["SIT-01", 0, "SIT-01 à 18 mm"],
+      ["SIT-05", 8, "SIT-05 à 135 mm"],
+    ]) {
+      await dial("focal", focal < 0 ? "-1" : "1", Math.abs(focal));
+      await openClose("challenge-button", "challenge-dialog", () => page.check(`#challenge-dialog input[name="challenge"][value="${id}"]`));
+      await snapshot(`défi ${label}`);
+      await shoot(`photo, défi ${label}`);
+    }
     complete = true;
   } catch (e) {
     errors.push("script : " + (e && e.stack ? e.stack : String(e)));
@@ -306,11 +332,52 @@ async function record(root, out) {
   return errors.length === 0 && complete;
 }
 
-/** Numéro de version du site et adresses blob: des photos ramenés à une forme commune. */
+/**
+ * Lignes du bulletin dont l'ordre suit l'arrivée des modèles (version 0.4.22) : les traînées des sujets en mouvement,
+ * une ligne par sujet, et la liste de ce qui reste net derrière le sujet du portrait (« encore net : … »), dans l'ordre
+ * des mesures, celui des sujets de la scène (app/src/scene.ts, subjects, rempli au chargement de chaque modèle). Chaque
+ * suite de lignes de traînée, dans le HTML (un <li> par ligne) comme dans le texte (une ligne chacune), et chaque liste
+ * de noms sont triées : ecarts les compare sans leur ordre, mais compare chaque ligne et chaque nom.
+ */
+function arrivalOrder(text) {
+  const trail = /(?:&nbsp;|\u00a0): traînée de /;
+  const sorted = (items) => [...items].sort((x, y) => (x < y ? -1 : x > y ? 1 : 0));
+  let out = text.replace(/(?:<li>(?:(?!<\/li>).)*?<\/li>)+/g, (run) => {
+    const items = run.match(/<li>(?:(?!<\/li>).)*?<\/li>/g);
+    const result = [];
+    for (let i = 0; i < items.length; ) {
+      if (!trail.test(items[i])) {
+        result.push(items[i++]);
+        continue;
+      }
+      const block = [];
+      while (i < items.length && trail.test(items[i])) block.push(items[i++]);
+      result.push(...sorted(block));
+    }
+    return result.join("");
+  });
+  const lines = out.split("\n");
+  for (let i = 0; i < lines.length; ) {
+    if (!trail.test(lines[i])) {
+      i++;
+      continue;
+    }
+    let j = i;
+    while (j < lines.length && trail.test(lines[j])) j++;
+    lines.splice(i, j - i, ...sorted(lines.slice(i, j)));
+    i = j;
+  }
+  out = lines.join("\n");
+  return out.replace(/(encore net(?:&nbsp;|\u00a0): )([^<\n]*)/g, (_, head, names) => head + sorted(names.split(", ")).join(", "));
+}
+
+/** Numéro de version du site et adresses blob: des photos ramenés à une forme commune ; ordre d'arrivée des modèles. */
 function normalize(text) {
-  return text
-    .replace(/Version du site(&nbsp;|\u00a0): \d+\.\d+\.\d+/g, "Version du site : X")
-    .replace(/blob:http:\/\/127\.0\.0\.1:\d+\/[0-9a-f-]+/g, "blob:X");
+  return arrivalOrder(
+    text
+      .replace(/Version du site(&nbsp;|\u00a0): \d+\.\d+\.\d+/g, "Version du site : X")
+      .replace(/blob:http:\/\/127\.0\.0\.1:\d+\/[0-9a-f-]+/g, "blob:X"),
+  );
 }
 
 function compare(fileA, fileB) {

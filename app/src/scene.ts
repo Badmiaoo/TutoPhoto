@@ -1,8 +1,10 @@
 // Scène de parc de la V1 minimale (décision du 8 novembre 2026, docs/historique.md).
 // Le fond et l'éclairage viennent d'une photo à 360° (autumn_hockey, Poly Haven, CC0) ;
-// seul le premier plan est en 3D. L'appareil reste au point de prise de vue de la photo :
-// on tourne et on zoome, on ne s'y déplace pas. Unités : 1 unité de scène = 1 mètre.
+// seul le premier plan est en 3D. L'appareil part du point de prise de vue de la photo : on tourne et on zoome, et,
+// depuis la version 0.3.37, la vue de dessus le déplace sur le sol (NET-06 ; docs/camera-physique.md, « Vue de dessus
+// et appareil déplaçable »), le fond photo restant celui de ce point. Unités : 1 unité de scène = 1 mètre.
 // Auteurs, licences et adresses d'origine : public/scenes/parc/scene.json.
+// Ce que la scène dit d'elle-même au reste du simulateur (luminosité, rôles des défis, noms) : PARK, plus bas.
 
 import type { Engine } from "@babylonjs/core/Engines/engine";
 import { Scene } from "@babylonjs/core/scene";
@@ -20,6 +22,8 @@ import { HDRCubeTexture } from "@babylonjs/core/Materials/Textures/hdrCubeTextur
 import { PhotoDome } from "@babylonjs/core/Helpers/photoDome";
 import { ImportMeshAsync } from "@babylonjs/core/Loading/sceneLoader";
 import type { FaceSubject } from "./camera/faces";
+import type { ChallengeRoles } from "./camera/bulletin";
+import type { MessageKey } from "./texts";
 import { TransformNode } from "@babylonjs/core/Meshes/transformNode";
 import type { AnimationGroup } from "@babylonjs/core/Animations/animationGroup";
 import type { SceneTimeControl } from "./camera/photo";
@@ -43,24 +47,79 @@ export const DOME_RADIUS = 500;
  */
 const DOME_ROTATION = Math.PI / 2;
 
+/**
+ * Ce que la scène dit d'elle-même au reste du simulateur (Sujet 53 du plan de corrections, refonte 8 du rapport
+ * d'architecture, constat ARC-03 de l'audit, premier temps de sa voie C ; version 0.4.22) : sa luminosité, quel sujet
+ * tient quel rôle des défis, et les noms de ses sujets et de ses objets. main.ts la passe au panneau, au déclencheur et
+ * à l'indicateur d'équilibre. Le reste de la description de la scène (fichiers, positions, trajets, yeux) et le
+ * changement de scène viennent avec la deuxième scène (second temps d'ARC-03) : ce format, dessiné sur la seule scène
+ * du parc, se revoit alors.
+ */
+export interface SceneDescription {
+  /**
+   * Luminosité de la scène : son indice de lumination pour ISO 100, en IL, le même où que l'on vise (pas de mesure de
+   * la lumière : constat PHY-12 de l'audit) ; ce que visent les modes A et S et l'ISO auto (camera/exposureModes.ts), et
+   * la référence de l'écart d'exposition dans tous les modes, M compris (camera/exposure.ts, exposureOffset).
+   */
+  ev100: number;
+  /** Quel sujet tient chaque rôle des défis (camera/bulletin.ts, judgeChallenge). */
+  roles: ChallengeRoles;
+  /** Noms des sujets et des objets, par identifiant (SceneThing.id, Landmark.id, time.movers()). */
+  names: Readonly<Record<string, ThingNames>>;
+}
+
+/** Noms d'un sujet ou d'un objet de la scène, clés de texts.ts. */
+export interface ThingNames {
+  /** Dans le bulletin de la photo (ui/challenges.ts) : « Sophia », « le chien ». */
+  bulletin: MessageKey;
+  /** Dans l'indicateur d'équilibre (ui/balance.ts), pour un sujet en mouvement : « chien ». */
+  balance?: MessageKey;
+}
+
+/** La scène du parc, vue du reste du simulateur. */
+export const PARK: SceneDescription = {
+  // Indice de lumination de la scène de parc pour ISO 100 (docs/camera-physique.md) : 12,5, à mi-chemin entre
+  // « couvert lumineux » (13) et « couvert épais » (12) de la table de Wikipedia [wikipedia-exposure-value]. Valeur
+  // de camera/exposure.ts (SCENE_EV100) jusqu'à la version 0.4.21 ; son étalonnage attend les décisions D15 et D16.
+  ev100: 12.5,
+  // Portrait (SIT-01) : Sophia ; groupe (SIT-05) : Dennis, Sophia, Fabienne et Percy, face à l'appareil ; sujet qui
+  // court (SIT-06) : le chien.
+  roles: { portrait: "sophia", group: ["dennis", "sophia", "fabienne", "percy"], runner: "jim" },
+  names: {
+    dennis: { bulletin: "thingDennis" },
+    sophia: { bulletin: "thingSophia" },
+    fabienne: { bulletin: "thingFabienne" },
+    percy: { bulletin: "thingPercy" },
+    nathan: { bulletin: "thingWalker", balance: "balanceWalker" },
+    jim: { bulletin: "thingDog", balance: "balanceDog" },
+    bench: { bulletin: "thingBench" },
+    bin: { bulletin: "thingBin" },
+  },
+};
+
 /** Repère de la vue de dessus (ui/topView.ts) : objet ou personnage immobile, position au sol en mètres. */
 export interface Landmark {
   id: string;
   kind: "person" | "object";
   x: number;
   z: number;
+  /** Dessiné en rectangle, de cette largeur (x) et de cette profondeur (z), en mètres ; sinon en cercle. */
+  footprint?: { width: number; depth: number };
+  /** Repère commun à plusieurs personnages : ceux qu'il faut juger (vert si tous sont nets) ; sinon le repère seul. */
+  judged?: readonly string[];
 }
 
 /**
  * Objets et personnages immobiles de la scène, aux positions où ils sont chargés. Le promeneur et le chien
- * bougent : leur position vient de time.movers().
+ * bougent : leur position vient de time.movers(). Le rectangle du banc et le repère commun de Fabienne et Percy étaient
+ * écrits dans ui/topView.ts jusqu'à la version 0.4.21.
  */
 export const LANDMARKS: readonly Landmark[] = [
-  { id: "bench", kind: "object", x: -3.4, z: 8 },
+  { id: "bench", kind: "object", x: -3.4, z: 8, footprint: { width: 1.6, depth: 0.5 } },
   { id: "bin", kind: "object", x: 3.2, z: 10.5 },
   { id: "dennis", kind: "person", x: -1.0, z: 6.5 },
   { id: "sophia", kind: "person", x: -0.2, z: 6.6 },
-  { id: "fabienne-percy", kind: "person", x: 0.75, z: 6.5 },
+  { id: "fabienne-percy", kind: "person", x: 0.75, z: 6.5, judged: ["fabienne", "percy"] },
 ];
 const place = (id: string): Landmark => LANDMARKS.find((l) => l.id === id)!;
 
@@ -110,6 +169,8 @@ export interface ParkScene {
   subjects: FaceSubject[];
   /** Déplacement de l'appareil sur le sol (vue de dessus). */
   eye: EyeControl;
+  /** Ce que la scène dit d'elle-même : luminosité, rôles des défis, noms (PARK). */
+  description: SceneDescription;
 }
 
 /**
@@ -177,7 +238,7 @@ export function createScene(engine: Engine, canvas: HTMLCanvasElement): ParkScen
   let frozen = false;
   let eyeOffset: Vector3 | null = null;
   const animations: { group: AnimationGroup; from: number; to: number; fps: number }[] = [];
-  const walkers: { id: string; holder: TransformNode; speed: number; minX: number; maxX: number; phase: number }[] = [];
+  const walkers: { id: string; kind: "person" | "animal"; holder: TransformNode; speed: number; minX: number; maxX: number; phase: number }[] = [];
 
   /** Aller-retour à vitesse constante entre minX et maxX : position et sens à l'instant donné. */
   const applyTime = (time: number): void => {
@@ -226,6 +287,7 @@ export function createScene(engine: Engine, canvas: HTMLCanvasElement): ParkScen
     movers: () =>
       walkers.map((w) => ({
         id: w.id,
+        kind: w.kind,
         position: w.holder.position.clone(),
         speed: w.speed,
         velocity: new Vector3(Math.sign(w.holder.rotation.y) * w.speed, 0, 0),
@@ -376,7 +438,7 @@ export function createScene(engine: Engine, canvas: HTMLCanvasElement): ParkScen
     // l'appui, le pied posé recule de 1,23 à 1,27 m/s selon le pied et le point mesuré.
     load("nathan_animated_003/scene.gltf", -4, 12.5, Math.PI / 2, CM).then(({ holder, result }) => {
       for (const group of result.animationGroups) animate(group);
-      walkers.push({ id: "nathan", holder, speed: 1.25, minX: -5, maxX: 5, phase: 1 });
+      walkers.push({ id: "nathan", kind: "person", holder, speed: 1.25, minX: -5, maxX: 5, phase: 1 });
       boneEyes("nathan", result.transformNodes);
     }),
     // Chien qui court (SIT-06). Le fichier contient deux chiens : on ne garde que « Jim », qui galope.
@@ -394,7 +456,7 @@ export function createScene(engine: Engine, canvas: HTMLCanvasElement): ParkScen
         if (group.name === "Jim canter") animate(group);
         else group.dispose();
       }
-      walkers.push({ id: "jim", holder, speed: 3.5, minX: -5, maxX: 5, phase: 0 });
+      walkers.push({ id: "jim", kind: "animal", holder, speed: 3.5, minX: -5, maxX: 5, phase: 0 });
       // Os de la tête de Jim (nommé « Ethan_Head_013 » dans le fichier, sous la cible de tête de Jim).
       const head = result.transformNodes.find((node) => node.name === "Ethan_Head_013");
       if (head) {
@@ -421,5 +483,5 @@ export function createScene(engine: Engine, canvas: HTMLCanvasElement): ParkScen
       eye.z = z;
     },
   };
-  return { scene, camera, ready, filesSettled, time, subjects, eye: eyeControl };
+  return { scene, camera, ready, filesSettled, time, subjects, eye: eyeControl, description: PARK };
 }

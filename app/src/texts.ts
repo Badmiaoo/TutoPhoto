@@ -222,10 +222,11 @@ const messages = {
   tooDark: "le sujet est trop sombre ; la photo sera sous-exposée",
   limitShutter: "La vitesse clignote avec l'indicateur d'exposition",
   limitAperture: "L'ouverture clignote avec l'indicateur d'exposition",
-  // Limite de TutoPhoto (constat PHY-12 de l'audit) : la scène vaut 12,5 IL où que l'on vise (SCENE_EV100,
-  // camera/exposure.ts). Phrase provisoire, à retirer avec la mesure de la lumière ; la phrase de la fiche MES-04,
-  // complétée sur le mode de mesure. Espaces insécables (\u00a0) dans « Z 6 », « ISO 100 », « 12,5 IL » et « mode P » :
-  // « Z 6 » se coupait en fin de ligne dans lensNote, et « le mode » / « P » dans cette note (Pixel 7 émulé).
+  // Limite de TutoPhoto (constat PHY-12 de l'audit) : la scène vaut 12,5 IL où que l'on vise (scene.ts, PARK.ev100,
+  // depuis la version 0.4.22 ; SCENE_EV100, camera/exposure.ts, avant). Phrase provisoire, à retirer avec la mesure de
+  // la lumière ; la phrase de la fiche MES-04, complétée sur le mode de mesure. Espaces insécables (\u00a0) dans
+  // « Z 6 », « ISO 100 », « 12,5 IL » et « mode P » : « Z 6 » se coupait en fin de ligne dans lensNote, et « le mode »
+  // / « P » dans cette note (Pixel 7 émulé).
   exposureNote:
     "D'après le manuel du Nikon Z\u00a06. En A et en S, l'appareil choisit la vitesse ou l'ouverture ; hors de ses limites, elle clignote avec l'indicateur. En M, la correction ne déplace que l'indicateur, sauf avec l'ISO auto, qui en tient compte. L'ISO auto va de ISO\u00a0100 à la sensibilité maximale ; en A, il ne monte que si la vitesse passerait sous la vitesse minimale. Limite de TutoPhoto : sa mesure de la lumière donne la même valeur où que tu vises (toute la scène vaut 12,5\u00a0IL), et tu ne peux pas choisir de mode de mesure. Non simulés : le mode\u00a0P, l'option « Automatique » de la vitesse minimale, les poses longues.",
   releaseFpsShort: "vps",

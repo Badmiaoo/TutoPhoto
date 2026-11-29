@@ -32,7 +32,7 @@ import { releaseMode, type AreaMode, type FocusMode, type ReleaseMode, type Sett
 import { t, type MessageKey } from "../texts";
 import { judgeChallenge, measureShot, type Bulletin, type ChallengeId, type SceneThing } from "../camera/bulletin";
 import type { FaceSubject } from "../camera/faces";
-import { LANDMARKS } from "../scene";
+import { LANDMARKS, type SceneDescription } from "../scene";
 import { renderBulletin } from "./challenges";
 import type { ReviewInfo } from "./reviewInfo";
 
@@ -185,6 +185,8 @@ export class Shutter {
     private readonly dof: ViewfinderDepthOfField,
     private readonly autofocus: Autofocus,
     private readonly subjects: readonly FaceSubject[],
+    /** Ce que la scène dit d'elle-même (scene.ts, PARK) : quel sujet tient chaque rôle des défis, noms du bulletin. */
+    private readonly description: SceneDescription,
     private readonly challenge: () => ChallengeId | null,
     private readonly info: ReviewInfo,
     /** État du chargement : un fichier en échec (failed), et la scène toujours pas prête après (stuck). */
@@ -517,7 +519,7 @@ export class Shutter {
           },
           photo.measures,
         );
-        if (challenge) bulletin.criteria = judgeChallenge(challenge, bulletin, this.ground.domeRadius);
+        if (challenge) bulletin.criteria = judgeChallenge(challenge, bulletin, { roles: this.description.roles, backdropDistanceM: this.ground.domeRadius });
         shots.push({ settings, request, photo, focusMode, areaMode, focusLocked, target, frame, bulletin, challenge });
       }
     } catch (error) {
@@ -579,6 +581,7 @@ export class Shutter {
       focusDistance: shot.photo.focusDistance,
       challenge: shot.challenge,
       longSideMm: Math.max(shot.settings.body.sensorWidthMm, shot.settings.body.sensorHeightMm),
+      names: this.description.names,
     });
   }
 

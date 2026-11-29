@@ -41,8 +41,6 @@ const MAP = { minX: -8, maxX: 8, minZ: -7, maxZ: 15 } as const;
 const RAY = 30;
 const REFRESH_MS = 250;
 const NS = "http://www.w3.org/2000/svg";
-/** Repère commun à plusieurs personnages : ceux qu'il faut juger (vert si tous sont nets). */
-const JUDGED: Record<string, string[]> = { "fabienne-percy": ["fabienne", "percy"] };
 
 interface TopViewElements {
   root: HTMLElement;
@@ -181,25 +179,25 @@ export class TopView {
       portrait: s.frame.portrait,
     };
     const sharpAt = (id: string, points: Vector3[]) => measureThing({ id, points, velocity: Vector3.Zero() }, geometry).sharp;
-    const judged = (id: string, kind: string, ground: { x: number; z: number }) =>
-      kind === "object"
-        ? sharpAt(id, [new Vector3(ground.x, 0.5, ground.z)])
-        : (JUDGED[id] ?? [id]).every((who) => sharpAt(who, judgedPoints(this.subjects, who, ground)));
-    const things: { id: string; kind: string; x: number; z: number; sharp: boolean }[] = [
-      ...LANDMARKS.map((l) => ({ ...l, sharp: judged(l.id, l.kind, l) })),
-      ...this.time.movers().map((m) => {
-        const kind = m.id === "jim" ? "animal" : "person";
-        return { id: m.id, kind, x: m.position.x, z: m.position.z, sharp: judged(m.id, kind, { x: m.position.x, z: m.position.z }) };
-      }),
+    // Un repère commun à plusieurs personnages juge chacun d'eux (Landmark.judged, que donne la scène).
+    const judged = (id: string, kind: string, ground: { x: number; z: number }, who: readonly string[] = [id]) =>
+      kind === "object" ? sharpAt(id, [new Vector3(ground.x, 0.5, ground.z)]) : who.every((one) => sharpAt(one, judgedPoints(this.subjects, one, ground)));
+    // Nature et dessin de chaque repère, que donne la scène (scene.ts : Landmark.kind et footprint, et la nature des
+    // sujets en mouvement, time.movers() ; version 0.4.22) : jusque-là, ce fichier reconnaissait le chien, le banc et le
+    // repère de Fabienne et Percy à leur identifiant.
+    const things: { id: string; kind: string; x: number; z: number; sharp: boolean; footprint?: { width: number; depth: number } }[] = [
+      ...LANDMARKS.map((l) => ({ id: l.id, kind: l.kind, x: l.x, z: l.z, footprint: l.footprint, sharp: judged(l.id, l.kind, l, l.judged) })),
+      ...this.time.movers().map((m) => ({ id: m.id, kind: m.kind, x: m.position.x, z: m.position.z, sharp: judged(m.id, m.kind, { x: m.position.x, z: m.position.z }) })),
     ];
     const shapes = things.map((thing) => {
       const sharp = thing.sharp;
-      const shape = document.createElementNS(NS, thing.id === "bench" ? "rect" : "circle");
-      if (thing.id === "bench") {
-        shape.setAttribute("x", String(thing.x - 0.8));
-        shape.setAttribute("y", String(-thing.z - 0.25));
-        shape.setAttribute("width", "1.6");
-        shape.setAttribute("height", "0.5");
+      const footprint = thing.footprint;
+      const shape = document.createElementNS(NS, footprint ? "rect" : "circle");
+      if (footprint) {
+        shape.setAttribute("x", String(thing.x - footprint.width / 2));
+        shape.setAttribute("y", String(-thing.z - footprint.depth / 2));
+        shape.setAttribute("width", String(footprint.width));
+        shape.setAttribute("height", String(footprint.depth));
       } else {
         shape.setAttribute("cx", String(thing.x));
         shape.setAttribute("cy", String(-thing.z));
