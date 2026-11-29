@@ -864,9 +864,9 @@ sources:
     note: "Source secondaire : le Lexique de l'Imprimerie nationale n'est pas en ligne ; la page française de Wikipedia n'est pas joignable depuis l'environnement de Claude."
   - id: wikipedia-exposure-value
     group: "Physique, rendu et technique"
-    label: "Wikipedia, Exposure value, table 2 « Exposure values (ISO 100) for various lighting conditions », tirée des guides ANSI PH2.7-1973 et PH2.7-1986 (révision 1352562239, source secondaire, lue le 8 novembre 2026)"
+    label: "Wikipedia, Exposure value, table 2 « Exposure values (ISO 100) for various lighting conditions », tirée des guides ANSI PH2.7-1973 et PH2.7-1986 (révision 1352562239, source secondaire, lue le 8 novembre 2026) ; relue le 29 novembre 2026 pour la fiche EXP-11 : rangées « Light sand or snow in full or slightly hazy sunlight (distinct shadows) » 16, « Typical scene in full or slightly hazy sunlight (distinct shadows) » 15, avec la note « This is approximately the value given by the sunny 16 rule. », « Typical scene in hazy sunlight (soft shadows) » 14, « Typical scene, cloudy bright (no shadows) » 13, « Typical scene, heavy overcast » 12, « Areas in open shade, clear sunlight » 12, « Night street scenes and window displays » 7 à 8, « Home interiors » 5 à 7 ; note : « Values for direct sunlight apply between approximately two hours after sunrise and two hours before sunset, and assume front lighting. As a rough general rule, decrease EV by 1 for side lighting, and decrease EV by 2 for back lighting. » ; « Exposure values in Table 2 are reasonable general guidelines, but they should be used with caution. » ; section « Tabulated exposure values », « An exposure meter may not always be available »"
     url: "https://en.wikipedia.org/w/index.php?title=Exposure_value&oldid=1352562239"
-    read: 2026-11-14
+    read: 2026-11-29
   - id: wikipedia-image-sensor-format
     group: "Physique, rendu et technique"
     label: "Wikipedia, Image sensor format, tableau des formats : Canon APS-C 22,30 × 14,90 mm ; APS-C Sony, Nikon DX, Pentax, Fujifilm 23,6 à 23,7 × 15,60 mm (révision 1374408806, source secondaire, lue le 8 novembre 2026)"
@@ -1454,6 +1454,16 @@ sources:
     group: "Cours et pédagogie"
     label: "Nikon USA, « Tips and Techniques for Photographing Wildlife in Antarctica », par Tom Bol (« By and Featuring »), rubrique « Tips & Techniques », niveau « Beginner » ; publiée le 30 avril 2026 d'après les métadonnées de la page (« published_at »), son texte ne donnant pas de date ; guide, source secondaire (lu le 29 novembre 2026), paragraphe « Exposure » : « Camera meters average scenes out for the correct exposure. If you photograph a white snow field with no exposure adjustments, the snow will be underexposed and gray in color. » ; « I often added 1-2 stops of light using the exposure compensation dial on my Z9. The amount of light to add will depend on how much snow/ice is in the scene and whether it is cloudy or sunny outside. » (apostrophes typographiques dans la page)"
     url: "https://www.nikonusa.com/learn-and-explore/c/tips-and-techniques/tips-and-techniques-for-photographing-wildlife-in-antarcica"
+    read: 2026-11-29
+  - id: kodak-trix-f4017
+    group: "Constructeurs : manuels et pages techniques"
+    label: "Kodak Alaris, « KODAK PROFESSIONAL TRI-X 320 and 400 Films », fiche technique F-4017 (« TECHNICAL DATA / BLACK-AND-WHITE FILM », « October 2021 », « © 2021 Kodak Alaris Inc. »), PDF, page 2, « EXPOSURE », « Daylight » : « Use the exposures in the table below for average front-lit subjects from 2 hours after sunrise to 2 hours before sunset. » ; pour le TRI-X 400, à 1/500 s : « Bright/Hazy Sun on Light Sand or Snow » f/22, « Bright or Hazy Sun, Distinct Shadows » f/16, « Weak, Hazy Sun (Soft Shadows) » f/11, « Cloudy Bright (No Shadows) » f/8, « Heavy Overcast, Open Shade » f/5.6 ; « Use f/8 at 1/500 for backlit close-up subjects. » ; « Subject shaded from the sun but lighted by a large area of clear sky. » ; pour le TRI-X 320, à 1/500 s, une ouverture plus grande d'un cran à chaque rangée (lu le 29 novembre 2026)"
+    url: "https://kodakprofessional.com/sites/default/files/wysiwyg/film/f4017_trix_320400.pdf"
+    read: 2026-11-29
+  - id: wikipedia-sunny-16
+    group: "Physique, rendu et technique"
+    label: "Wikipedia, Sunny 16 rule, révision 1382475636 du 28 octobre 2026, la révision du jour (source secondaire, lue le 29 novembre 2026) : une méthode pour estimer l'exposition en plein jour sans posemètre ; « As the rule is based on incident light, rather than reflected light as with most camera light meters, very bright or very dark subjects are compensated for. » ; par beau soleil, f/16 et une vitesse égale à l'inverse de la sensibilité, pour un sujet en plein soleil ; à ISO 100, 1/100 s ou 1/125 s, la vitesse la plus proche sur certains appareils ; 1/250 s à f/11 équivaut à 1/125 s à f/16 ; section « Alternative rule », table des ouvertures : f/22 « Snow/sand », f/16 « Sunny », f/11 « Slight overcast », f/8 « Overcast », f/5.6 « Heavy overcast », f/4 « Open shade/sunset », « Add one stop » pour « Backlighting » ; la fiche F-4017 de Kodak citée pour le Tri-X 400"
+    url: "https://en.wikipedia.org/w/index.php?title=Sunny_16_rule&oldid=1382475636"
     read: 2026-11-29
   - id: wikipedia-polarizing-filter
     group: "Physique, rendu et technique"

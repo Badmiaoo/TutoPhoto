@@ -110,6 +110,7 @@ notions:
       simulator: "Mode « cellule cachée »"
       exercise: "Exposer trois scènes sans posemètre"
     situations: [SIT-13, SIT-31]
+    sources: [wikipedia-sunny-16, kodak-trix-f4017, wikipedia-exposure-value]
     since: v0.1
   - id: EXP-12
     title: "Exposer à droite"
