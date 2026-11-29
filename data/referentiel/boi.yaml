@@ -70,7 +70,7 @@ notions:
       explanation: "Choisir la profondeur de champ, surveiller la vitesse"
       simulator: "Alerte de vitesse trop lente"
       exercise: "Portrait fond flou sans bougé"
-    situations: [SIT-01, SIT-11]
+    situations: [SIT-01, SIT-11, SIT-13]
     sources: [nikon-z6-mode-dial, nikon-z6-mode-dial-fr, nikon-z6-indicators, nikon-z6-indicators-fr, sony-a6000-aperture-priority-fr, canon-eos-r50-av-fr]
     terms:
       - brand: nikon

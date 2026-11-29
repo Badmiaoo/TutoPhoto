@@ -1232,9 +1232,9 @@ sources:
     read: 2026-11-14
   - id: nikon-z6-photo-information-fr
     group: "Constructeurs : manuels et pages techniques"
-    label: "Nikon, manuel en ligne Z 7/Z 6 en français, Informations sur les photos : « Histogramme RVB », « Histogramme (canal RVB) », canaux rouge, vert et bleu ; « Hautes lumières (zones susceptibles d'être surexposées) » ; « la luminosité des pixels (tons) figurant sur l'axe horizontal et le nombre de pixels figurant sur l'axe vertical » ; « Les histogrammes de l'appareil photo ne doivent servir que de référence. » (apostrophes typographiques dans la page ; lu le 12 novembre 2026)"
+    label: "Nikon, manuel en ligne Z 7/Z 6 en français, Informations sur les photos : « Histogramme RVB », « Histogramme (canal RVB) », canaux rouge, vert et bleu ; « Hautes lumières (zones susceptibles d'être surexposées) » ; « la luminosité des pixels (tons) figurant sur l'axe horizontal et le nombre de pixels figurant sur l'axe vertical » ; « Les histogrammes de l'appareil photo ne doivent servir que de référence. » (apostrophes typographiques dans la page ; lu le 12 novembre 2026) ; relu le 29 novembre 2026 pour la fiche SIT-13 : les pages « Histogramme RVB » et « Hautes lumières » « S'affiche uniquement si l'option correspondante est sélectionnée pour Options de visualisation dans le menu Visualisation. » ; « Si vous augmentez la correction d'exposition, la répartition des tons est décalée vers la droite, alors que si vous la diminuez, la répartition des tons est décalée vers la gauche. »"
     url: "https://onlinemanual.nikonimglib.com/z7_z6/fr/08_more_about_playback_02.html"
-    read: 2026-11-22
+    read: 2026-11-29
   - id: nikon-z6-g6
     group: "Constructeurs : manuels et pages techniques"
     label: "Nikon, manuel en ligne Z 7/Z 6, réglage personnalisé g6 Highlight Display, groupe « g: Movie » : des hachures indiquent les hautes lumières en vidéo ; « Highlight display threshold », « If 255 is selected, the highlight display will show only areas that are potentially overexposed. » ; seule valeur de seuil écrite dans les pages lues (lu le 12 novembre 2026)"
@@ -1422,9 +1422,9 @@ sources:
     read: 2026-11-29
   - id: sony-a6000-zebra-fr
     group: "Constructeurs : manuels et pages techniques"
-    label: "Sony, Manuel d'aide ILCE-6000 (α6000) en français, Rayons diagon. : « Le motif zébré apparaît sur la portion d'une image si le niveau de luminosité dépasse l'IRE que vous avez défini. » ; « MENU → (Réglages personnalis.) → [Rayons diagon.] » ; « OFF (réglage par défaut) » et les niveaux « 70/75/80/85/90/95/100/100+ » ; la page ne parle pas de vidéo (apostrophes typographiques dans la page ; lu le 22 novembre 2026)"
+    label: "Sony, Manuel d'aide ILCE-6000 (α6000) en français, Rayons diagon. : « Le motif zébré apparaît sur la portion d'une image si le niveau de luminosité dépasse l'IRE que vous avez défini. » ; « MENU → (Réglages personnalis.) → [Rayons diagon.] » ; « OFF (réglage par défaut) » et les niveaux « 70/75/80/85/90/95/100/100+ » ; la page ne parle pas de vidéo (apostrophes typographiques dans la page ; lu le 22 novembre 2026) ; relu le 29 novembre 2026 pour la fiche SIT-13 : « Utilisez le motif zébré comme guide pour ajuster la luminosité. » ; la page ne dit ni quel niveau choisir, ni ce qu'est l'échelle IRE"
     url: "https://helpguide.sony.net/mig/Z001924A11/FR/contents/TP0000227056.html"
-    read: 2026-11-22
+    read: 2026-11-29
   - id: canon-eos-r50-metering-fr
     group: "Constructeurs : manuels et pages techniques"
     label: "Canon, manuel de l'EOS R50 en français, Mode de mesure : « Mesure évaluative », « Mesure sélective », « Mesure spot » et « Moy. à préd. centrale » ; « En principe, la mesure évaluative est conseillée. » (lu le 22 novembre 2026) ; ce qu'en tire la fiche MES-03 : mesure évaluative, « Mode de mesure polyvalent idéal même pour les sujets en contre-jour. L'appareil photo ajuste automatiquement l'exposition convenant à la scène. » ; mesure sélective, « Efficace en présence de lumières très vives autour du sujet en raison d'un contre-éclairage, etc. » (relu le 29 novembre 2026)"
@@ -1464,6 +1464,26 @@ sources:
     group: "Physique, rendu et technique"
     label: "Wikipedia, Sunny 16 rule, révision 1382475636 du 28 octobre 2026, la révision du jour (source secondaire, lue le 29 novembre 2026) : une méthode pour estimer l'exposition en plein jour sans posemètre ; « As the rule is based on incident light, rather than reflected light as with most camera light meters, very bright or very dark subjects are compensated for. » ; par beau soleil, f/16 et une vitesse égale à l'inverse de la sensibilité, pour un sujet en plein soleil ; à ISO 100, 1/100 s ou 1/125 s, la vitesse la plus proche sur certains appareils ; 1/250 s à f/11 équivaut à 1/125 s à f/16 ; section « Alternative rule », table des ouvertures : f/22 « Snow/sand », f/16 « Sunny », f/11 « Slight overcast », f/8 « Overcast », f/5.6 « Heavy overcast », f/4 « Open shade/sunset », « Add one stop » pour « Backlighting » ; la fiche F-4017 de Kodak citée pour le Tri-X 400"
     url: "https://en.wikipedia.org/w/index.php?title=Sunny_16_rule&oldid=1382475636"
+    read: 2026-11-29
+  - id: sony-a6000-exposure-compensation-fr
+    group: "Constructeurs : manuels et pages techniques"
+    label: "Sony, Manuel d'aide ILCE-6000 (α6000) en français, Correct. exposition : « vous pouvez éclaircir ou assombrir l'image entière » vers le côté plus ou le côté moins ; « Vous pouvez régler l'exposition dans la plage de –5,0 EV à +5,0 EV. » ; « Si vous prenez un sujet dans des conditions extrêmement lumineuses ou sombres, ou lorsque vous utilisez le flash, il est possible que vous n'obteniez pas un effet satisfaisant. » ; en exposition manuelle, la correction n'agit que si l'ISO est sur ISO AUTO (apostrophes typographiques dans la page ; lu le 29 novembre 2026)"
+    url: "https://helpguide.sony.net/mig/Z001924A11/FR/contents/TP0000378571.html"
+    read: 2026-11-29
+  - id: sony-a6000-playback-display-fr
+    group: "Constructeurs : manuels et pages techniques"
+    label: "Sony, Manuel d'aide ILCE-6000 (α6000) en français, Changement d'affichage d'écran (pendant la lecture) : « L'affichage à l'écran change dans l'ordre « Info. affichage → Histogramme → Pas d'info affich → Info. affichage » à chaque pression sur la touche DISP. » ; la page ne décrit pas d'avertissement de surexposition (apostrophes typographiques dans la page ; lu le 29 novembre 2026)"
+    url: "https://helpguide.sony.net/mig/Z001924A11/FR/contents/TP0000226946.html"
+    read: 2026-11-29
+  - id: canon-eos-r50-playback-info-fr
+    group: "Constructeurs : manuels et pages techniques"
+    label: "Canon, manuel de l'EOS R50 en français, Personnalisation de l'affichage des informations de lecture : menu « Aff. informations de lecture » ; histogramme « Luminosité » ou « RVB », changé par la touche INFO ; affichage Luminosité, « Si le nombre de pixels sur la gauche est trop élevé, les détails dans les ombres sont perdus, et si le nombre de pixels sur la droite est trop élevé, les détails dans les hautes lumières sont perdus. » ; affichage RVB, « si le nombre de pixels sur la droite est trop élevé, la couleur sera trop saturée sans aucune gradation » (lu le 29 novembre 2026)"
+    url: "https://cam.start.canon/fr/C011/manual/html/UG-07_Playback_0270.html"
+    read: 2026-11-29
+  - id: canon-eos-r50-playback-menu-fr
+    group: "Constructeurs : manuels et pages techniques"
+    label: "Canon, manuel de l'EOS R50 en français, Menus de l'onglet : Lecture : pages Lecture 1 à Lecture 4 ; Lecture 4, « Aff. informations de lecture », « Aff. Collim AF », « Quadrill. lecture », « Cont. Lect. Vidéo », « Sortie HDR HDMI » ; aucun réglage n'y nomme d'alerte de surexposition, et aucun titre du sommaire du manuel ne la nomme (lu le 29 novembre 2026)"
+    url: "https://cam.start.canon/fr/C011/manual/html/UG-07_Playback_0020.html"
     read: 2026-11-29
   - id: wikipedia-polarizing-filter
     group: "Physique, rendu et technique"
