@@ -533,16 +533,8 @@ export class CameraPanel {
     this.el.releaseButton.textContent = labels[release];
     this.el.releaseButton.title = tr("releaseTitle");
     const dialog = this.el.releaseDialog;
-    dialog.querySelector("#release-title")!.textContent = tr("releaseTitle");
-    dialog.querySelector("#release-single-label")!.textContent = tr("releaseSingle");
-    dialog.querySelector("#release-cl-label")!.textContent = tr("releaseCL");
     dialog.querySelector("#release-ch-label")!.textContent = `${tr("releaseCH")} (${fpsText(RELEASE_FPS.ch)})`;
     dialog.querySelector("#release-chx-label")!.textContent = `${tr("releaseCHX")} (${fpsText(RELEASE_FPS.chx)})`;
-    dialog.querySelector("#release-timer-label")!.textContent = tr("releaseTimer");
-    dialog.querySelector("#release-cl-rate-label")!.textContent = tr("releaseClRate");
-    dialog.querySelector("#release-delay-label")!.textContent = tr("releaseDelay");
-    dialog.querySelector("#release-note")!.textContent = tr("releaseNote");
-    dialog.querySelector("#release-close")!.textContent = tr("close");
     for (const input of dialog.querySelectorAll<HTMLInputElement>("input[type=radio]")) input.checked = input.value === release;
     const rate = dialog.querySelector<HTMLSelectElement>("select[name=clRate]")!;
     const delay = dialog.querySelector<HTMLSelectElement>("select[name=timerDelay]")!;
@@ -564,26 +556,13 @@ export class CameraPanel {
   /** Fenêtre « Exposition » : mode, correction, ISO auto. */
   private updateExposureDialog(tr: (key: MessageKey) => string, resolved: ResolvedExposure): void {
     const dialog = this.el.exposureDialog;
-    dialog.querySelector("#exposure-title")!.textContent = tr("exposureTitle");
     // Ce que dit l'indicateur, et la phrase du clignotement tant qu'il dure : écrites dans la fenêtre que le bouton de
     // l'indicateur ouvre, au doigt et au clavier, et plus seulement dans son infobulle (constat INT-09 de l'audit,
     // version 0.4.7). La phrase n'est réécrite que quand elle change : elle est dans une zone vivante.
-    dialog.querySelector("#exposure-meter-help")!.textContent = tr("meterHelp");
     const limit = dialog.querySelector<HTMLElement>("#exposure-limit")!;
     const sentence = this.limitSentence(resolved);
     if (limit.textContent !== sentence) limit.textContent = sentence;
     limit.hidden = sentence === "";
-    dialog.querySelector("#exposure-mode-legend")!.textContent = tr("exposureModeLegend");
-    dialog.querySelector("#exposure-m-label")!.textContent = tr("modeM");
-    dialog.querySelector("#exposure-a-label")!.textContent = tr("modeA");
-    dialog.querySelector("#exposure-s-label")!.textContent = tr("modeS");
-    dialog.querySelector("#exposure-comp-label")!.textContent = tr("compensation");
-    dialog.querySelector("#exposure-auto-legend")!.textContent = tr("autoIsoLegend");
-    dialog.querySelector("#exposure-auto-label")!.textContent = tr("autoIsoOn");
-    dialog.querySelector("#exposure-max-label")!.textContent = tr("maxIso");
-    dialog.querySelector("#exposure-min-label")!.textContent = tr("minShutter");
-    dialog.querySelector("#exposure-note")!.textContent = tr("exposureNote");
-    dialog.querySelector("#exposure-close")!.textContent = tr("close");
     const s = this.settings.all();
     for (const input of dialog.querySelectorAll<HTMLInputElement>("input[name=exposureMode]")) input.checked = input.value === s.exposureMode;
     dialog.querySelector<HTMLInputElement>("input[name=autoIso]")!.checked = s.autoIso;
@@ -751,15 +730,10 @@ export class CameraPanel {
     const mm = (value: number) => String(value).replace(".", ",");
     this.el.bodyButton.textContent = body.model;
     this.el.bodyButton.title = `${tr("bodyTitle")}\u00a0: ${body.model}`;
-    this.el.bodyDialog.querySelector("#body-title")!.textContent = tr("bodyTitle");
-    this.el.bodyDialog.querySelector("#brand-legend")!.textContent = tr("brand");
     // Les choix nomment le boîtier de chaque marque, d'après BODIES, sans coupure dans le nom.
     for (const b of BODIES) {
       this.el.bodyDialog.querySelector(`#brand-${b.brand}-label`)!.textContent = b.model.replace(/ /g, "\u00a0");
     }
-    this.el.bodyDialog.querySelector("#body-note")!.textContent = tr("bodyNote");
-    this.el.bodyDialog.querySelector("#lens-note")!.textContent = tr("lensNote");
-    this.el.bodyDialog.querySelector("#body-close")!.textContent = tr("close");
     // Les trois capteurs, pour les comparer. Espaces insécables dans les noms et entre les nombres et leur unité,
     // pour qu'ils ne se coupent pas en fin de ligne.
     const sensors = BODIES.map(
@@ -969,26 +943,10 @@ export class CameraPanel {
       .replace("{area}", tr(AREA_KEYS[areaMode].label));
     this.el.afButton.setAttribute("aria-label", `${afText}\u00a0: ${afName}`);
     const dialog = this.el.afDialog;
-    dialog.querySelector("#af-title")!.textContent = tr("afTitle");
-    dialog.querySelector("#af-mode-legend")!.textContent = tr("afMode");
-    dialog.querySelector("#af-single-label")!.textContent = tr("afSingle");
-    dialog.querySelector("#af-continuous-label")!.textContent = tr("afContinuous");
-    dialog.querySelector("#af-area-legend")!.textContent = tr("areaMode");
-    dialog.querySelector("#af-point-label")!.textContent = tr("areaPoint");
-    dialog.querySelector("#af-wide-s-label")!.textContent = tr("areaWideS");
-    dialog.querySelector("#af-wide-l-label")!.textContent = tr("areaWideL");
-    dialog.querySelector("#af-auto-label")!.textContent = tr("areaAuto");
-    dialog.querySelector("#af-detection-legend")!.textContent = tr("detectionLegend");
-    dialog.querySelector("#af-det-face-eye-label")!.textContent = tr("detFaceEye");
-    dialog.querySelector("#af-det-face-label")!.textContent = tr("detFace");
-    dialog.querySelector("#af-det-animal-label")!.textContent = tr("detAnimal");
-    dialog.querySelector("#af-det-off-label")!.textContent = tr("detOff");
-    dialog.querySelector("#af-note")!.textContent = tr("afHelp");
     // La loupe grossit autour du point de mise au point : son aide est écrite dans cette fenêtre, et plus seulement dans
     // l'infobulle de son bouton (constat INT-09 de l'audit, version 0.4.7).
     const loupeHelp = tr("loupeHelp");
     dialog.querySelector("#af-loupe-note")!.textContent = `${tr("loupeNoteLead")} ${loupeHelp.charAt(0).toLowerCase()}${loupeHelp.slice(1)}`;
-    dialog.querySelector("#af-close")!.textContent = tr("close");
     for (const input of dialog.querySelectorAll<HTMLInputElement>("input[type=radio]")) {
       const current = input.name === "focusMode" ? focusMode : input.name === "areaMode" ? areaMode : detection;
       input.checked = input.value === current;
@@ -1048,21 +1006,6 @@ export class CameraPanel {
     const dialog = this.el.previewDialog;
     this.el.previewButton.textContent = tr("previewButton");
     this.el.previewButton.title = tr("previewTitle");
-    dialog.querySelector("#preview-title")!.textContent = tr("previewTitle");
-    dialog.querySelector("#preview-all-label")!.textContent = tr("previewAll");
-    dialog.querySelector("#preview-brightness-label")!.textContent = tr("previewBrightness");
-    dialog.querySelector("#preview-noise-label")!.textContent = tr("previewNoise");
-    dialog.querySelector("#preview-dof-label")!.textContent = tr("previewDepthOfField");
-    dialog.querySelector("#preview-balance-label")!.textContent = tr("previewBalance");
-    dialog.querySelector("#preview-note")!.textContent = tr("previewNote");
-    dialog.querySelector("#preview-grid-legend")!.textContent = tr("gridLegend");
-    dialog.querySelector("#preview-grid-none-label")!.textContent = tr("gridNone");
-    dialog.querySelector("#preview-grid-thirds-label")!.textContent = tr("gridThirds");
-    dialog.querySelector("#preview-grid-sixteen-label")!.textContent = tr("gridSixteen");
-    dialog.querySelector("#preview-grid-twentyfour-label")!.textContent = tr("gridTwentyFour");
-    dialog.querySelector("#preview-grid-diagonals-label")!.textContent = tr("gridThirdsDiagonals");
-    dialog.querySelector("#preview-grid-note")!.textContent = tr("gridNote");
-    dialog.querySelector("#preview-close")!.textContent = tr("close");
     const s = this.settings.all();
     for (const input of dialog.querySelectorAll<HTMLInputElement>("input[type=checkbox]")) {
       input.checked = s[PREVIEW_SWITCHES[input.value as PreviewSwitch]];

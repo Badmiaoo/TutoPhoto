@@ -13,12 +13,12 @@
   <body>
     <header id="header" class="bar">
       <h1>TutoPhoto</h1>
-      <p id="subtitle" class="subtitle"></p>
+      <p id="subtitle" class="subtitle" data-texte="subtitle"></p>
       <nav class="links">
-        <a id="home" href="../"></a>
+        <a id="home" href="../" data-texte="home"></a>
         <button id="challenge-button" type="button"></button>
-        <button id="credits" type="button"></button>
-        <a id="licences" href="../licences/"></a>
+        <button id="credits" type="button" data-texte="credits"></button>
+        <a id="licences" href="../licences/" data-texte="licences"></a>
       </nav>
     </header>
     <main>
@@ -162,124 +162,124 @@
       <p id="focus-hint" class="note focus-hint"><span id="focus-hint-single"></span><span id="focus-hint-continuous"></span></p>
     </section>
     <dialog id="body-dialog" aria-labelledby="body-title">
-      <h2 id="body-title"></h2>
+      <h2 id="body-title" data-texte="bodyTitle"></h2>
       <fieldset>
-        <legend id="brand-legend"></legend>
+        <legend id="brand-legend" data-texte="brand"></legend>
         <label><input type="radio" name="brand" value="nikon" /> <span id="brand-nikon-label"></span></label>
         <label><input type="radio" name="brand" value="sony" /> <span id="brand-sony-label"></span></label>
         <label><input type="radio" name="brand" value="canon" /> <span id="brand-canon-label"></span></label>
       </fieldset>
-      <p id="body-note" class="note"></p>
+      <p id="body-note" class="note" data-texte="bodyNote"></p>
       <p id="sensor-note" class="note"></p>
-      <p id="lens-note" class="note"></p>
+      <p id="lens-note" class="note" data-texte="lensNote"></p>
       <form method="dialog">
-        <button id="body-close" type="submit"></button>
+        <button id="body-close" type="submit" data-texte="close"></button>
       </form>
     </dialog>
     <dialog id="preview-dialog" aria-labelledby="preview-title">
-      <h2 id="preview-title"></h2>
-      <label class="toggle"><input type="checkbox" value="all" /> <span id="preview-all-label"></span></label>
+      <h2 id="preview-title" data-texte="previewTitle"></h2>
+      <label class="toggle"><input type="checkbox" value="all" /> <span id="preview-all-label" data-texte="previewAll"></span></label>
       <div class="toggle-group">
-        <label class="toggle"><input type="checkbox" value="brightness" /> <span id="preview-brightness-label"></span></label>
-        <label class="toggle"><input type="checkbox" value="noise" /> <span id="preview-noise-label"></span></label>
-        <label class="toggle"><input type="checkbox" value="depthOfField" /> <span id="preview-dof-label"></span></label>
-        <label class="toggle"><input type="checkbox" value="balance" /> <span id="preview-balance-label"></span></label>
+        <label class="toggle"><input type="checkbox" value="brightness" /> <span id="preview-brightness-label" data-texte="previewBrightness"></span></label>
+        <label class="toggle"><input type="checkbox" value="noise" /> <span id="preview-noise-label" data-texte="previewNoise"></span></label>
+        <label class="toggle"><input type="checkbox" value="depthOfField" /> <span id="preview-dof-label" data-texte="previewDepthOfField"></span></label>
+        <label class="toggle"><input type="checkbox" value="balance" /> <span id="preview-balance-label" data-texte="previewBalance"></span></label>
       </div>
-      <p id="preview-note" class="note"></p>
+      <p id="preview-note" class="note" data-texte="previewNote"></p>
       <fieldset>
-        <legend id="preview-grid-legend"></legend>
-        <label><input type="radio" name="grid" value="none" /> <span id="preview-grid-none-label"></span></label>
-        <label><input type="radio" name="grid" value="thirds" /> <span id="preview-grid-thirds-label"></span></label>
-        <label><input type="radio" name="grid" value="sixteen" /> <span id="preview-grid-sixteen-label"></span></label>
-        <label><input type="radio" name="grid" value="twentyFour" /> <span id="preview-grid-twentyfour-label"></span></label>
-        <label><input type="radio" name="grid" value="thirdsDiagonals" /> <span id="preview-grid-diagonals-label"></span></label>
+        <legend id="preview-grid-legend" data-texte="gridLegend"></legend>
+        <label><input type="radio" name="grid" value="none" /> <span id="preview-grid-none-label" data-texte="gridNone"></span></label>
+        <label><input type="radio" name="grid" value="thirds" /> <span id="preview-grid-thirds-label" data-texte="gridThirds"></span></label>
+        <label><input type="radio" name="grid" value="sixteen" /> <span id="preview-grid-sixteen-label" data-texte="gridSixteen"></span></label>
+        <label><input type="radio" name="grid" value="twentyFour" /> <span id="preview-grid-twentyfour-label" data-texte="gridTwentyFour"></span></label>
+        <label><input type="radio" name="grid" value="thirdsDiagonals" /> <span id="preview-grid-diagonals-label" data-texte="gridThirdsDiagonals"></span></label>
       </fieldset>
-      <p id="preview-grid-note" class="note"></p>
+      <p id="preview-grid-note" class="note" data-texte="gridNote"></p>
       <form method="dialog">
-        <button id="preview-close" type="submit"></button>
+        <button id="preview-close" type="submit" data-texte="close"></button>
       </form>
     </dialog>
     <dialog id="af-dialog" aria-labelledby="af-title">
-      <h2 id="af-title"></h2>
+      <h2 id="af-title" data-texte="afTitle"></h2>
       <fieldset>
-        <legend id="af-mode-legend"></legend>
-        <label><input type="radio" name="focusMode" value="single" /> <span id="af-single-label"></span></label>
-        <label><input type="radio" name="focusMode" value="continuous" /> <span id="af-continuous-label"></span></label>
+        <legend id="af-mode-legend" data-texte="afMode"></legend>
+        <label><input type="radio" name="focusMode" value="single" /> <span id="af-single-label" data-texte="afSingle"></span></label>
+        <label><input type="radio" name="focusMode" value="continuous" /> <span id="af-continuous-label" data-texte="afContinuous"></span></label>
       </fieldset>
       <fieldset>
-        <legend id="af-area-legend"></legend>
-        <label><input type="radio" name="areaMode" value="point" /> <span id="af-point-label"></span></label>
-        <label><input type="radio" name="areaMode" value="wideS" /> <span id="af-wide-s-label"></span></label>
-        <label><input type="radio" name="areaMode" value="wideL" /> <span id="af-wide-l-label"></span></label>
-        <label><input type="radio" name="areaMode" value="auto" /> <span id="af-auto-label"></span></label>
+        <legend id="af-area-legend" data-texte="areaMode"></legend>
+        <label><input type="radio" name="areaMode" value="point" /> <span id="af-point-label" data-texte="areaPoint"></span></label>
+        <label><input type="radio" name="areaMode" value="wideS" /> <span id="af-wide-s-label" data-texte="areaWideS"></span></label>
+        <label><input type="radio" name="areaMode" value="wideL" /> <span id="af-wide-l-label" data-texte="areaWideL"></span></label>
+        <label><input type="radio" name="areaMode" value="auto" /> <span id="af-auto-label" data-texte="areaAuto"></span></label>
       </fieldset>
       <fieldset>
-        <legend id="af-detection-legend"></legend>
-        <label><input type="radio" name="detection" value="faceEye" /> <span id="af-det-face-eye-label"></span></label>
-        <label><input type="radio" name="detection" value="face" /> <span id="af-det-face-label"></span></label>
-        <label><input type="radio" name="detection" value="animal" /> <span id="af-det-animal-label"></span></label>
-        <label><input type="radio" name="detection" value="off" /> <span id="af-det-off-label"></span></label>
+        <legend id="af-detection-legend" data-texte="detectionLegend"></legend>
+        <label><input type="radio" name="detection" value="faceEye" /> <span id="af-det-face-eye-label" data-texte="detFaceEye"></span></label>
+        <label><input type="radio" name="detection" value="face" /> <span id="af-det-face-label" data-texte="detFace"></span></label>
+        <label><input type="radio" name="detection" value="animal" /> <span id="af-det-animal-label" data-texte="detAnimal"></span></label>
+        <label><input type="radio" name="detection" value="off" /> <span id="af-det-off-label" data-texte="detOff"></span></label>
       </fieldset>
-      <p id="af-note" class="note"></p>
+      <p id="af-note" class="note" data-texte="afHelp"></p>
       <p id="af-loupe-note" class="note"></p>
       <form method="dialog">
-        <button id="af-close" type="submit"></button>
+        <button id="af-close" type="submit" data-texte="close"></button>
       </form>
     </dialog>
     <dialog id="challenge-dialog" aria-labelledby="challenge-title">
-      <h2 id="challenge-title"></h2>
+      <h2 id="challenge-title" data-texte="challengesTitle"></h2>
       <!-- Groupe nommé par le titre de la fenêtre, comme celui de la fenêtre « Mode de déclenchement » (constat INT-19 de
            l'audit, point 6, version 0.4.7 ; [wcag-22-info-and-relationships]). -->
       <fieldset aria-labelledby="challenge-title">
-        <label><input type="radio" name="challenge" value="none" /> <span id="challenge-none-label"></span></label>
+        <label><input type="radio" name="challenge" value="none" /> <span id="challenge-none-label" data-texte="challengeNone"></span></label>
         <div class="challenge-line"><label><input type="radio" name="challenge" value="SIT-01" /> <span id="challenge-SIT-01-label"></span></label> <button type="button" class="fiche-open" data-fiche="SIT-01"></button></div>
         <div class="challenge-line"><label><input type="radio" name="challenge" value="SIT-05" /> <span id="challenge-SIT-05-label"></span></label> <button type="button" class="fiche-open" data-fiche="SIT-05"></button></div>
         <div class="challenge-line"><label><input type="radio" name="challenge" value="SIT-06" /> <span id="challenge-SIT-06-label"></span></label> <button type="button" class="fiche-open" data-fiche="SIT-06"></button></div>
       </fieldset>
-      <p id="challenge-note" class="note"></p>
+      <p id="challenge-note" class="note" data-texte="challengeNote"></p>
       <form method="dialog">
-        <button id="challenge-close" type="submit"></button>
+        <button id="challenge-close" type="submit" data-texte="close"></button>
       </form>
     </dialog>
     <dialog id="exposure-dialog" aria-labelledby="exposure-title">
-      <h2 id="exposure-title"></h2>
+      <h2 id="exposure-title" data-texte="exposureTitle"></h2>
       <!-- Ce que dit l'indicateur, et pourquoi une valeur clignote : écrits ici et non dans une seule infobulle (constat
            INT-09 de l'audit, version 0.4.7). La phrase du clignotement n'est affichée que pendant qu'il dure ; la zone
            vivante qui la contient reste dans la page. -->
-      <p id="exposure-meter-help" class="note"></p>
+      <p id="exposure-meter-help" class="note" data-texte="meterHelp"></p>
       <div role="status"><p id="exposure-limit" class="note" hidden></p></div>
       <fieldset>
-        <legend id="exposure-mode-legend"></legend>
-        <label><input type="radio" name="exposureMode" value="M" /> <span id="exposure-m-label"></span></label>
-        <label><input type="radio" name="exposureMode" value="A" /> <span id="exposure-a-label"></span></label>
-        <label><input type="radio" name="exposureMode" value="S" /> <span id="exposure-s-label"></span></label>
+        <legend id="exposure-mode-legend" data-texte="exposureModeLegend"></legend>
+        <label><input type="radio" name="exposureMode" value="M" /> <span id="exposure-m-label" data-texte="modeM"></span></label>
+        <label><input type="radio" name="exposureMode" value="A" /> <span id="exposure-a-label" data-texte="modeA"></span></label>
+        <label><input type="radio" name="exposureMode" value="S" /> <span id="exposure-s-label" data-texte="modeS"></span></label>
       </fieldset>
-      <p class="release-select"><label><span id="exposure-comp-label"></span> <select name="compensation"></select></label></p>
+      <p class="release-select"><label><span id="exposure-comp-label" data-texte="compensation"></span> <select name="compensation"></select></label></p>
       <fieldset>
-        <legend id="exposure-auto-legend"></legend>
-        <label><input type="checkbox" name="autoIso" /> <span id="exposure-auto-label"></span></label>
-        <p class="release-select"><label><span id="exposure-max-label"></span> <select name="maxIso"></select></label></p>
-        <p class="release-select"><label><span id="exposure-min-label"></span> <select name="minShutter"></select></label></p>
+        <legend id="exposure-auto-legend" data-texte="autoIsoLegend"></legend>
+        <label><input type="checkbox" name="autoIso" /> <span id="exposure-auto-label" data-texte="autoIsoOn"></span></label>
+        <p class="release-select"><label><span id="exposure-max-label" data-texte="maxIso"></span> <select name="maxIso"></select></label></p>
+        <p class="release-select"><label><span id="exposure-min-label" data-texte="minShutter"></span> <select name="minShutter"></select></label></p>
       </fieldset>
-      <p id="exposure-note" class="note"></p>
+      <p id="exposure-note" class="note" data-texte="exposureNote"></p>
       <form method="dialog">
-        <button id="exposure-close" type="submit"></button>
+        <button id="exposure-close" type="submit" data-texte="close"></button>
       </form>
     </dialog>
     <dialog id="release-dialog" aria-labelledby="release-title">
-      <h2 id="release-title"></h2>
+      <h2 id="release-title" data-texte="releaseTitle"></h2>
       <fieldset aria-labelledby="release-title">
-        <label><input type="radio" name="release" value="single" /> <span id="release-single-label"></span></label>
-        <label><input type="radio" name="release" value="cl" /> <span id="release-cl-label"></span></label>
+        <label><input type="radio" name="release" value="single" /> <span id="release-single-label" data-texte="releaseSingle"></span></label>
+        <label><input type="radio" name="release" value="cl" /> <span id="release-cl-label" data-texte="releaseCL"></span></label>
         <label><input type="radio" name="release" value="ch" /> <span id="release-ch-label"></span></label>
         <label><input type="radio" name="release" value="chx" /> <span id="release-chx-label"></span></label>
-        <label><input type="radio" name="release" value="timer" /> <span id="release-timer-label"></span></label>
+        <label><input type="radio" name="release" value="timer" /> <span id="release-timer-label" data-texte="releaseTimer"></span></label>
       </fieldset>
-      <p class="release-select"><label><span id="release-cl-rate-label"></span> <select name="clRate"></select></label></p>
-      <p class="release-select"><label><span id="release-delay-label"></span> <select name="timerDelay"></select></label></p>
-      <p id="release-note" class="note"></p>
+      <p class="release-select"><label><span id="release-cl-rate-label" data-texte="releaseClRate"></span> <select name="clRate"></select></label></p>
+      <p class="release-select"><label><span id="release-delay-label" data-texte="releaseDelay"></span> <select name="timerDelay"></select></label></p>
+      <p id="release-note" class="note" data-texte="releaseNote"></p>
       <form method="dialog">
-        <button id="release-close" type="submit"></button>
+        <button id="release-close" type="submit" data-texte="close"></button>
       </form>
     </dialog>
     <dialog id="fiche-dialog" class="fiche-dialog" aria-labelledby="fiche-title">
@@ -290,8 +290,8 @@
       </form>
     </dialog>
     <dialog id="credits-dialog" aria-labelledby="credits-title">
-      <h2 id="credits-title"></h2>
-      <p id="credits-intro"></p>
+      <h2 id="credits-title" data-texte="creditsTitle"></h2>
+      <p id="credits-intro" data-texte="creditsIntro"></p>
       <!-- Version du site, écrite par credits.ts : le numéro du premier titre de version de CHANGELOG.md. Au-dessus
            de la liste des crédits, pour se lire dès l'ouverture de la fenêtre, sans la faire défiler. -->
       <p id="credits-version" class="note"></p>
@@ -300,7 +300,7 @@
            décision D13). -->
       <p id="credits-code" class="note"></p>
       <form method="dialog">
-        <button id="credits-close" type="submit"></button>
+        <button id="credits-close" type="submit" data-texte="close"></button>
       </form>
     </dialog>
     <script type="module" src="/src/main.ts"></script>

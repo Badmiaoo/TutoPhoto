@@ -16,8 +16,17 @@ Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré
 
 Sujet 52 du plan de corrections de l'audit (`docs/audit/README.md`) : les textes fixes de la page du simulateur posés par un attribut et une seule fonction, puis `app/src/ui/cameraPanel.ts` découpé ; deuxième et troisième temps de la voie B du constat ARC-02, refonte 7 du rapport d'architecture (`docs/audit/architecture-application.md`, avec sa contre-vérification). Sans changement visible. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
 
+### Ajouté
+
+- `app/src/ui/pageTexts.ts` : `applyPageTexts`, la seule fonction qui pose les textes fixes de la page du simulateur : chaque élément qui porte l'attribut `data-texte="clé"` reçoit le texte de cette clé de `app/src/texts.ts` ; une clé inconnue laisse l'élément tel qu'il est et s'écrit dans la console, sans arrêter le démarrage (refonte 7 du rapport d'architecture, constat ARC-02, deuxième temps de sa voie B).
+- `app/src/texts.ts` : `isMessageKey`, qui dit si une chaîne est une clé de la table.
+- `app/tests/pageTexts.test.ts` : cinq tests rapides, 122 en tout : chaque attribut de la page lu, entre guillemets doubles ; chaque clé de la page dans `texts.ts` ; aucun texte posé par l'attribut avec un paramètre à remplacer ; chaque élément qui porte l'attribut vide dans la page ; `applyPageTexts` sur une page factice. Le compilateur ne voit pas une clé écrite dans la page : ces tests la contrôlent à sa place, comme le voulait la contre-vérification d'ARC-02.
+
 ### Modifié
 
+- `app/simulateur/index.html` : l'attribut `data-texte` sur les 68 éléments dont le texte ne change pas : l'en-tête et la fenêtre « Crédits » (7), les fenêtres « Boîtier de référence » (5), « Aperçu » (15), « Mise au point » (16), « Défis » (4), « Exposition » (13) et « Mode de déclenchement » (8) ; leurs identifiants restent.
+- `app/src/main.ts` : `applyTexts` appelle `applyPageTexts` à la place de ses sept textes fixes ; les textes fixes des fenêtres sont donc posés dès le démarrage, et non plus à la création du panneau, après le chargement de la scène.
+- `app/src/ui/cameraPanel.ts` et `app/src/ui/challenges.ts` : les 57 et 4 lignes `querySelector("#…")!.textContent = tr(…)` des textes fixes, retirées ; les quatre lignes de `cameraPanel.ts` qui composent une clé avec une valeur calculée restent (cadences de « Continu H » et « Continu H (étendu) », capteurs des trois boîtiers, note de la loupe), comme les noms des boîtiers et les lignes des défis.
 - `docs/etat-des-travaux.md` : la fin de la version 0.4.20 relue ; le Sujet 50 publié, le Sujet 52 en cours ; « Lignée des sessions » ; dans « Ce que Julien seul peut faire », la session du Sujet 47, archivée depuis.
 
 ### Corrigé

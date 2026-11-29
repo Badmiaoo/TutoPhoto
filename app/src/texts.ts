@@ -377,3 +377,12 @@ const spaced = Object.fromEntries(Object.entries(messages).map(([key, text]) => 
 export function t(key: MessageKey): string {
   return spaced[key];
 }
+
+/**
+ * Vrai si la chaîne est une clé de la table : pour les textes que la page du simulateur pose par l'attribut data-texte
+ * (ui/pageTexts.ts, version 0.4.21), dont le compilateur ne voit pas les clés ; le test rapide de la page les contrôle
+ * (tests/pageTexts.test.ts).
+ */
+export function isMessageKey(key: string): key is MessageKey {
+  return Object.prototype.hasOwnProperty.call(spaced, key);
+}

@@ -18,6 +18,7 @@ import { FicheDialog } from "./ui/ficheDialog";
 import { ReviewInfo } from "./ui/reviewInfo";
 import { DiagnosticView } from "./ui/diagnosticView";
 import { closeOnBackdrop, openDialog } from "./ui/dialogs";
+import { applyPageTexts } from "./ui/pageTexts";
 import {
   LIGHT_TEXTURE_SIZE,
   diagnosticRequested,
@@ -229,15 +230,11 @@ window.addEventListener("error", (event) => report("problemError", event.message
 window.addEventListener("unhandledrejection", (event) => report("problemError", String(event.reason)));
 
 function applyTexts(): void {
-  element("subtitle").textContent = t("subtitle");
-  element("licences").textContent = t("licences");
-  element("home").textContent = t("home");
-  creditsButton.textContent = t("credits");
-  element("credits-title").textContent = t("creditsTitle");
-  element("credits-intro").textContent = t("creditsIntro");
+  // Textes fixes de la page, en-tête et fenêtres : l'attribut data-texte de simulateur/index.html (ui/pageTexts.ts, version
+  // 0.4.21) ; les textes qui changent, et ceux qui composent une clé avec une valeur calculée, sont posés par leur module.
+  applyPageTexts(document);
   renderVersion(element("credits-version"));
   renderCodeCredits(element("credits-code"));
-  element("credits-close").textContent = t("close");
   element("no-webgl").textContent = withVersion(t("noWebgl"));
   canvas.setAttribute("aria-label", t("sceneLabel"));
   renderStatus();

@@ -125,14 +125,10 @@ export class ChallengePicker {
     const tr = t;
     this.el.button.textContent = this.active ? `${tr("challengeShort")} ${this.active}` : tr("challengesTitle");
     const dialog = this.el.dialog;
-    dialog.querySelector("#challenge-title")!.textContent = tr("challengesTitle");
-    dialog.querySelector("#challenge-none-label")!.textContent = tr("challengeNone");
     for (const id of CHALLENGES) {
       const label = dialog.querySelector(`#challenge-${id}-label`)!;
       label.textContent = `${id} · ${tr(CHALLENGE_KEYS[id].title)}\u00a0: ${tr(CHALLENGE_KEYS[id].goal)}`;
     }
-    dialog.querySelector("#challenge-note")!.textContent = tr("challengeNote");
-    dialog.querySelector("#challenge-close")!.textContent = tr("close");
     // Trois boutons « Fiche » : chacun son nom, le texte affiché puis la situation (constat INT-19 de l'audit, point 7,
     // version 0.4.7).
     for (const button of dialog.querySelectorAll<HTMLButtonElement>(".fiche-open")) {
