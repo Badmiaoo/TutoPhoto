@@ -39,7 +39,9 @@
 // toucher sur main et de 1,48 à 2,81 s sur la branche (sept passages chacune, entrelacés), et un passage de la branche,
 // la machine plus chargée, a trouvé la vue de dessus pas encore à jour à ce relevé, où les quatre passages d'avant la
 // trouvaient à jour : un écart à ce relevé se vérifie par un essai qui mesure ce délai, avant d'en tirer quoi que ce
-// soit.
+// soit. De même, à un passage sur six (deux de main, quatre de la branche), la ligne du bruit de l'indicateur, masqué,
+// avait déjà changé au relevé qui suit la coupure de l'aperçu (40:1, contre 43:1 aux cinq autres, puis 44:1 au relevé
+// suivant pour tous), le texte affiché restant le même.
 // Les marqueurs des deux sujets qui marchent, dans la vue de dessus, suivent l'ordre d'arrivée de leurs modèles
 // (app/src/scene.ts, walkers ; app/src/ui/topView.ts) : d'un passage à l'autre d'une même construction, l'un ou l'autre
 // vient d'abord (contrôle final de la version 0.4.21). Le relevé trie donc les enfants de .top-things. Le tableau des
