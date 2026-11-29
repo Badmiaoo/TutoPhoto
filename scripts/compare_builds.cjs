@@ -21,20 +21,30 @@
 // grilles, neuf réglages de mise au point, les cinq modes de déclenchement, un toucher du viseur, la loupe à ses crans,
 // un toucher sous la loupe, une fenêtre plus haute que large, puis deux photos (point sélectif ; zone automatique,
 // AF-C, détection des yeux) avec leur écran de revue. Chaque relevé, 1,5 s après le geste : le HTML du corps de la
-// page (sans les scripts, les commentaires ni l'attribut data-texte, que pose app/src/ui/pageTexts.ts), les valeurs,
-// cases et états des champs et des boutons, le texte affiché, et, aperçu du bruit coupé, l'empreinte des pixels du
-// viseur, copiés dans un canevas 2D comme le fait la routine ; de chaque photo, l'empreinte du JPEG.
+// page (sans les scripts, les commentaires ni l'attribut data-texte, écrit dans la page et que lit
+// app/src/ui/pageTexts.ts ; les marqueurs de la vue de dessus triés, voir les limites), les valeurs, cases et états
+// des champs et des boutons, le texte affiché, et, aperçu du bruit coupé, l'empreinte des pixels du viseur, copiés
+// dans un canevas 2D comme le fait la routine ; de chaque photo, l'empreinte du JPEG. Le relevé dit s'il est allé au
+// bout du parcours (champ complet).
 // Ce que « ecarts » ramène à une forme commune : le numéro de version du site, que donne CHANGELOG.md, et les adresses
-// blob: des photos, tirées à chaque photo.
+// blob: des photos, tirées à chaque photo. Il rend 1 dès qu'un des deux relevés porte une erreur ou n'est pas allé au
+// bout du parcours, compare pixels et photo dès qu'un des deux relevés en a, et, quand deux HTML n'ont aucune ligne
+// d'un seul côté, montre leur premier écart.
 //
-// Limites : Chromium en rendu logiciel, profil d'ordinateur seul (la routine joue les profils de téléphone et WebGL 1) ;
-// le bruit du viseur n'entre pas dans les pixels. Un affichage qui se met à jour sur une horloge réelle (l'indicateur
-// d'équilibre, toutes les 0,3 s ; la vue de dessus, toutes les 0,25 s) peut ne pas avoir pris un changement 1,5 s après
-// le geste : à la version 0.4.21, après le toucher du viseur au 105 mm à f/9, aperçu de la profondeur de champ en
-// marche, l'indicateur d'équilibre prenait la nouvelle mise au point de 1,25 à 2,69 s après le toucher sur main et de
-// 1,48 à 2,81 s sur la branche (sept passages chacune), et un passage de la branche, la machine plus chargée, a trouvé
-// la vue de dessus pas encore à jour à ce relevé, où les quatre passages d'avant la trouvaient à jour : un écart à ce
-// relevé se vérifie par un essai qui mesure ce délai, avant d'en tirer quoi que ce soit.
+// Limites : Chromium en rendu logiciel, profil d'ordinateur seul (la routine joue les profils de téléphone et
+// WebGL 1) ; le bruit du viseur n'entre pas dans les pixels. Un affichage qui se met à jour sur une horloge réelle
+// (l'indicateur d'équilibre, toutes les 0,3 s ; la vue de dessus, toutes les 0,25 s) peut ne pas avoir pris un
+// changement 1,5 s après le geste : à la version 0.4.21, après le toucher du viseur au 105 mm à f/9, aperçu de la
+// profondeur de champ en marche, l'indicateur d'équilibre prenait la nouvelle mise au point de 1,25 à 2,69 s après le
+// toucher sur main et de 1,48 à 2,81 s sur la branche (sept passages chacune, entrelacés), et un passage de la branche,
+// la machine plus chargée, a trouvé la vue de dessus pas encore à jour à ce relevé, où les quatre passages d'avant la
+// trouvaient à jour : un écart à ce relevé se vérifie par un essai qui mesure ce délai, avant d'en tirer quoi que ce
+// soit.
+// Les marqueurs des deux sujets qui marchent, dans la vue de dessus, suivent l'ordre d'arrivée de leurs modèles
+// (app/src/scene.ts, walkers ; app/src/ui/topView.ts) : d'un passage à l'autre d'une même construction, l'un ou l'autre
+// vient d'abord (contrôle final de la version 0.4.21). Le relevé trie donc les enfants de .top-things. Le tableau des
+// sujets que voit la détection des visages (subjects, app/src/scene.ts) se remplit lui aussi dans l'ordre d'arrivée
+// des modèles : qu'il pèse ou non sur le choix d'un visage n'est pas vérifié.
 
 const http = require("http");
 const fs = require("fs");
@@ -92,6 +102,7 @@ async function record(root, out) {
     if (m.type() === "error") errors.push("console : " + m.text());
   });
   const steps = [];
+  let complete = false;
   const snapshot = async (label, { pixels = true } = {}) => {
     await page.waitForTimeout(1500);
     const dom = await page.evaluate(() => {
@@ -102,6 +113,10 @@ async function record(root, out) {
       while (walker.nextNode()) comments.push(walker.currentNode);
       for (const c of comments) c.remove();
       for (const e of clone.querySelectorAll("[data-texte]")) e.removeAttribute("data-texte");
+      // Marqueurs de la vue de dessus dans l'ordre de leur HTML, et non dans celui de l'arrivée des modèles.
+      for (const g of clone.querySelectorAll(".top-things")) {
+        g.replaceChildren(...[...g.children].sort((x, y) => (x.outerHTML < y.outerHTML ? -1 : x.outerHTML > y.outerHTML ? 1 : 0)));
+      }
       // Valeurs des champs, que le HTML ne dit pas.
       const fields = [...document.querySelectorAll("input, select, button, output")].map((e) =>
         [e.id || e.name || e.dataset.dial || "", e.value ?? "", e.checked ?? "", e.disabled ?? "", e.selectedIndex ?? ""].join(":"),
@@ -278,14 +293,15 @@ async function record(root, out) {
     });
     await snapshot("avant la photo en zone automatique");
     await shoot("photo, zone automatique");
+    complete = true;
   } catch (e) {
     errors.push("script : " + (e && e.stack ? e.stack : String(e)));
   }
-  fs.writeFileSync(out, JSON.stringify({ errors, steps }, null, 1));
-  console.log("erreurs :", JSON.stringify(errors));
+  fs.writeFileSync(out, JSON.stringify({ errors, complet: complete, steps }, null, 1));
+  console.log("erreurs :", JSON.stringify(errors), complete ? "; parcours complet" : "; parcours incomplet");
   await browser.close();
   server.close();
-  return errors.length === 0;
+  return errors.length === 0 && complete;
 }
 
 /** Numéro de version du site et adresses blob: des photos ramenés à une forme commune. */
@@ -298,7 +314,21 @@ function normalize(text) {
 function compare(fileA, fileB) {
   const a = JSON.parse(fs.readFileSync(fileA, "utf8"));
   const b = JSON.parse(fs.readFileSync(fileB, "utf8"));
-  if (a.errors.length || b.errors.length) console.log("erreurs des relevés :", JSON.stringify(a.errors), JSON.stringify(b.errors));
+  // Un relevé en erreur ou arrêté en route ne prouve rien : deux relevés vides seraient « identiques ».
+  let usable = true;
+  for (const [file, r] of [
+    [fileA, a],
+    [fileB, b],
+  ]) {
+    if (!Array.isArray(r.errors) || r.errors.length) {
+      console.log(`erreurs du relevé ${file} : ${JSON.stringify(r.errors)}`);
+      usable = false;
+    }
+    if (r.complet !== true) {
+      console.log(`relevé ${file} incomplet : le parcours n'est pas allé au bout`);
+      usable = false;
+    }
+  }
   if (a.steps.length !== b.steps.length) console.log(`nombres de relevés différents : ${a.steps.length} et ${b.steps.length}`);
   const same = { html: 0, texte: 0, champs: 0, pixels: 0, photos: 0 };
   let withPixels = 0;
@@ -320,21 +350,29 @@ function compare(fileA, fileB) {
       const lb = hb.replace(/></g, ">\n<").split("\n");
       const onlyA = la.filter((line) => !lb.includes(line));
       const onlyB = lb.filter((line) => !la.includes(line));
-      faults.push(`HTML : ${onlyA.slice(0, 3).map((l) => `- ${l.trim().slice(0, 160)}`).join(" ")} ${onlyB.slice(0, 3).map((l) => `+ ${l.trim().slice(0, 160)}`).join(" ")}`);
+      if (onlyA.length || onlyB.length) {
+        faults.push(`HTML : ${onlyA.slice(0, 3).map((l) => `- ${l.trim().slice(0, 160)}`).join(" ")} ${onlyB.slice(0, 3).map((l) => `+ ${l.trim().slice(0, 160)}`).join(" ")}`);
+      } else {
+        // Aucune ligne d'un seul côté : un ordre ou un nombre de lignes qui change. Le premier écart, avec son contexte.
+        let k = 0;
+        while (k < ha.length && ha[k] === hb[k]) k++;
+        const around = (html) => html.slice(Math.max(0, k - 80), k + 80);
+        faults.push(`HTML, aucune ligne d'un seul côté ; premier écart au caractère ${k} : « ${around(ha)} » / « ${around(hb)} »`);
+      }
     }
     if (normalize(sa.text) === normalize(sb.text)) same.texte++;
     else faults.push("texte");
     if (sa.fields === sb.fields) same.champs++;
     else faults.push("champs");
-    if (sa.pixels) {
+    if (sa.pixels || sb.pixels) {
       withPixels++;
       if (sa.pixels === sb.pixels) same.pixels++;
-      else faults.push(`pixels ${sa.pixels} / ${sb.pixels}`);
+      else faults.push(`pixels ${sa.pixels ?? "absents"} / ${sb.pixels ?? "absents"}`);
     }
-    if (sa.photo) {
+    if (sa.photo || sb.photo) {
       photos++;
       if (sa.photo === sb.photo) same.photos++;
-      else faults.push(`photo ${sa.photo} / ${sb.photo}`);
+      else faults.push(`photo ${sa.photo ?? "absente"} / ${sb.photo ?? "absente"}`);
     }
     if (faults.length) {
       differing++;
@@ -344,7 +382,7 @@ function compare(fileA, fileB) {
   console.log(
     `${a.steps.length} relevés ; identiques : HTML ${same.html}, texte ${same.texte}, champs ${same.champs}, pixels ${same.pixels} sur ${withPixels}, photos ${same.photos} sur ${photos} ; relevés différents : ${differing}`,
   );
-  return differing === 0 && a.steps.length === b.steps.length;
+  return usable && differing === 0 && a.steps.length === b.steps.length;
 }
 
 const [mode, first, second] = process.argv.slice(2);

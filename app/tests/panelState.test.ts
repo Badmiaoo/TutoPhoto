@@ -114,3 +114,29 @@ test("réglages courants : la photo suit ce que retient l'appareil, avec le boî
   assert.equal(plain.summary, "A · f/4 · 1/400 s · ISO 100 (auto) · 50 mm");
   assert.equal(plain.labels.shutter, "1/400 s");
 });
+
+test("réglages courants : en S, l'ouverture que retient l'appareil ; en M avec ISO auto, l'ISO qu'il retient", () => {
+  // En A, l'ouverture retenue est l'ouverture choisie, et l'ISO auto du test d'au-dessus retient ISO 100, l'ISO choisi :
+  // ces deux cas voient l'ouverture et l'ISO (contrôle final de la version 0.4.21). Même règle, a + s − i = 49,5 − c
+  // (docs/camera-physique.md), et le cran qui assombrit la photo. En S à 1/400 s (s = 41), ISO 100 (i = 0), ISO auto
+  // coupé : a = 8,5, d'où f/4 (a = 9), l'ouverture choisie étant f/8.
+  const shutterPriority = settings({
+    exposureMode: "S",
+    autoIso: false,
+    compensation: 0,
+    aperture: aperture("8"),
+    shutter: shutterIndexOf("1/400"),
+    iso: iso("100"),
+    focalIndex: FOCAL_LENGTHS.indexOf(50),
+  });
+  const inS = currentSettings(shutterPriority, FRAME);
+  assert.equal(inS.summary, "S · f/4 · 1/400 s · ISO 100 · 50 mm");
+  assert.equal(inS.labels.aperture, "f/4");
+  assert.equal(inS.aperture, apertureValue(aperture("4")));
+  // En M à f/8 (a = 15) et 1/400 s, ISO auto : i = 6,5, d'où ISO 400 (i = 6), l'ISO choisi étant ISO 100.
+  const manualAutoIso = { ...shutterPriority, exposureMode: "M" as const, autoIso: true };
+  const inM = currentSettings(manualAutoIso, FRAME);
+  assert.equal(inM.summary, "M · f/8 · 1/400 s · ISO 400 (auto) · 50 mm");
+  assert.equal(inM.labels.iso, "ISO 400");
+  assert.equal(inM.iso, isoValue(iso("400")));
+});
