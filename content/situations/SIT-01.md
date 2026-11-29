@@ -11,7 +11,7 @@ Le solveur de situations viendra en V2 ; cette recette est écrite à la main, a
 - **AF-S, AF zone automatique, « Détection visage/yeux activée »** : l'appareil fait le point sur l'œil (MAP-04, MAP-09). En point sélectif, il faut viser l'œil soi-même (MAP-06).
 - **ISO auto** : à f/2 et ISO 100, l'appareil prend environ 1/1600 s.
 - **Lumière** : par ciel couvert, tout le ciel nuageux est la source ; bien plus grande que Sophia, elle donne une lumière douce, aux ombres peu marquées (LUM-02). Rien à régler : la scène n'a que cette lumière, celle de la photo à 360° du parc, prise par ciel couvert ([Poly Haven, « Autumn Hockey HDRI »](https://polyhaven.com/a/autumn_hockey), lu le 20 novembre 2026). Dans TutoPhoto, les ombres au sol sont floues, d'un réglage choisi à vue, et ne sont pas calculées depuis ce ciel.
-- **Cadrage** : avec la grille « Tiers (3 × 3) » de la fenêtre « Aperçu », tu peux aligner Sophia sur une ligne verticale et ses yeux près d'une ligne horizontale ; c'est un usage courant de la règle des tiers, pas une loi (CMP-02).
+- **Cadrage** : avec la grille « Tiers (3 × 3) » de la fenêtre « Aperçu », tu peux aligner Sophia sur une ligne verticale et ses yeux près d'une ligne horizontale ; c'est un usage courant de la règle des tiers, pas une loi (CMP-02). Le centre est une autre option : pour un sujet seul qui fait face à l'appareil, il est souvent préféré, sur des images simples (CMP-02, « Centre et symétrie ») ; au 50 mm, Dennis, Fabienne et Percy, à moins d'un mètre de Sophia, entrent aussi dans le cadre, un cas que ces études n'ont pas essayé.
 - **Plan B** : sans ouvrir davantage, se rapprocher du sujet (NET-06) ou allonger la focale (NET-01).
 
 ## Défi
