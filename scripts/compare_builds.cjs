@@ -15,17 +15,18 @@
 // Méthode (docs/etat-des-travaux.md, « Comparer deux constructions » ; versions 0.3.87 et 0.3.88) : fenêtre de
 // 1280 × 800, densité 1 ; horloge figée (performance.now constant : personnages immobiles, photo jamais coupée par le
 // plafond de 5 s) ; Math.random à graine fixe, remise avant chaque déclenchement ; tampon de dessin conservé pour lire
-// le viseur. Le parcours (45 relevés) : chargement, aperçu du bruit coupé (le bruit tire de nouvelles valeurs à chaque
-// image : les pixels ne se comparent que sans lui), les quatre molettes, les modes A, S et M avec la correction, l'ISO
-// auto, son plafond et sa vitesse minimale, les trois boîtiers, l'aperçu coupé en entier puis effet par effet, les cinq
-// grilles, neuf réglages de mise au point, les cinq modes de déclenchement, un toucher du viseur, la loupe à ses crans,
-// un toucher sous la loupe, une fenêtre plus haute que large, puis deux photos (point sélectif ; zone automatique,
-// AF-C, détection des yeux) avec leur écran de revue. Chaque relevé, 1,5 s après le geste : le HTML du corps de la
-// page (sans les scripts, les commentaires ni l'attribut data-texte, écrit dans la page et que lit
-// app/src/ui/pageTexts.ts ; les marqueurs de la vue de dessus triés, voir les limites), les valeurs, cases et états
-// des champs et des boutons, le texte affiché, et, aperçu du bruit coupé, l'empreinte des pixels du viseur, copiés
-// dans un canevas 2D comme le fait la routine ; de chaque photo, l'empreinte du JPEG. Le relevé dit s'il est allé au
-// bout du parcours (champ complet).
+// le viseur. Le parcours (51 relevés depuis la version 0.4.22, 45 avant) : chargement, aperçu du bruit coupé (le bruit
+// tire de nouvelles valeurs à chaque image : les pixels ne se comparent que sans lui), les quatre molettes, les modes
+// A, S et M avec la correction, l'ISO auto, son plafond et sa vitesse minimale, les trois boîtiers, l'aperçu coupé en
+// entier puis effet par effet, les cinq grilles, neuf réglages de mise au point, les cinq modes de déclenchement, un
+// toucher du viseur, la loupe à ses crans, un toucher sous la loupe, une fenêtre plus haute que large, puis deux photos
+// (point sélectif ; zone automatique, AF-C, détection des yeux) avec leur écran de revue, et, depuis la version 0.4.22
+// (Sujet 53), une photo par défi (SIT-01, SIT-05, puis SIT-06 à 18 mm), avec son bulletin. Chaque relevé, 1,5 s après
+// le geste : le HTML du corps de la page (sans les scripts, les commentaires ni l'attribut data-texte, écrit dans la
+// page et que lit app/src/ui/pageTexts.ts ; les marqueurs de la vue de dessus triés, voir les limites), les valeurs,
+// cases et états des champs et des boutons, le texte affiché, et, aperçu du bruit coupé, l'empreinte des pixels du
+// viseur, copiés dans un canevas 2D comme le fait la routine ; de chaque photo, l'empreinte du JPEG. Le relevé dit s'il
+// est allé au bout du parcours (champ complet).
 // Ce que « ecarts » ramène à une forme commune : le numéro de version du site, que donne CHANGELOG.md, et les adresses
 // blob: des photos, tirées à chaque photo. Il rend 1 dès qu'un des deux relevés porte une erreur ou n'est pas allé au
 // bout du parcours, compare pixels et photo dès qu'un des deux relevés en a, et, quand deux HTML n'ont aucune ligne
@@ -295,6 +296,15 @@ async function record(root, out) {
     });
     await snapshot("avant la photo en zone automatique");
     await shoot("photo, zone automatique");
+    // Une photo par défi (version 0.4.22, Sujet 53 : les critères jugent les rôles que donne la scène), dans l'état où
+    // la photo d'avant laisse l'appareil ; pour SIT-06, à 18 mm, où le chien et le promeneur sont dans le cadre (l'horloge
+    // figée les garde à x = −5 m, z = 9 m, et à x = −4 m, z = 12,5 m), avec leurs traînées et leurs noms au bulletin.
+    for (const [id, wider] of [["SIT-01", 0], ["SIT-05", 0], ["SIT-06", 7]]) {
+      await dial("focal", "-1", wider);
+      await openClose("challenge-button", "challenge-dialog", () => page.check(`#challenge-dialog input[name="challenge"][value="${id}"]`));
+      await snapshot(`défi ${id}`);
+      await shoot(`photo, défi ${id}`);
+    }
     complete = true;
   } catch (e) {
     errors.push("script : " + (e && e.stack ? e.stack : String(e)));
