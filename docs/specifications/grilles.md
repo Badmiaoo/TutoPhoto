@@ -88,7 +88,7 @@ Notés par l'agent de Claude qui a mis la spécification en œuvre, le 12 novemb
 - Note de la fenêtre, en anglais : guillemets typographiques, comme les autres textes de `app/src/i18n.ts`.
 - Fenêtre « Aperçu » : le groupe « Grille de cadrage » est placé après la note des interrupteurs, qui les explique, et non entre les interrupteurs et cette note.
 - Sources (section 7) : deux de plus, les pages françaises du réglage d9 du Z 6 et du réglage « Quadrillage » de l'A7 III, que la fiche française cite ; la page « Defaults » du Z 6, déjà dans `data/sources.yaml`, sert pour le réglage par défaut.
-- Fiche CMP-02 : l'article « Rule of thirds » de Wikipedia (révision 1383322855) ne dit pas quand centrer le sujet, et aucune page lue ne traite de la symétrie ; la fiche l'écrit au lieu de combler le manque.
+- Fiche CMP-02 : l'article « Rule of thirds » de Wikipedia (révision 1383322855) ne dit pas quand centrer le sujet, et aucune page lue ne traite de la symétrie ; la fiche l'écrit au lieu de combler le manque (note du 29 novembre 2026, section 11).
 - Routine de test : un contrôle de plus que la section 5, les lignes ne prennent pas les touchers du viseur.
 
 ## 11. Décisions de Julien du 12 novembre 2026
