@@ -99,5 +99,5 @@ Prises avant la fusion de la version ; détail dans `docs/propositions.md`, sect
 - Les grilles les plus communes : aux deux tracés des sections 2 et 3 s'ajoutent « Vingt-quatre cases (6 × 4) » et « Tiers et diagonales », les grilles « 6x4 » et « 3x3+diag » des manuels Canon lus (EOS 850D, EOS R6). Aucune page lue ne nomme une grille « 9*9 ».
 - Grille masquée sous la loupe, et dans le viseur seulement : retenu.
 - CMP-02 ajoutée au jalon de la V1 minimale et citée dans la fiche de SIT-01.
-- Une source est à chercher pour le centrage et la symétrie, afin de compléter la fiche.
+- Une source est à chercher pour le centrage et la symétrie, afin de compléter la fiche. Note du 29 novembre 2026 : faite à la version 0.4.24 (fiche CMP-02, paragraphe « Centre et symétrie » ; ses choix dans `docs/propositions.md`, section 5, « Une source pour « quand centrer » et pour la symétrie (CMP-02) »).
 
