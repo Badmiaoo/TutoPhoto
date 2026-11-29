@@ -527,7 +527,6 @@ function startSimulator(engine: Engine): void {
     autofocus,
     subjects,
     () => challenges?.current() ?? null,
-    () => balance?.lastNoise() ?? null,
     // Affichages de l'écran de revue (version 0.3.57) : photo seule, histogrammes, hautes lumières.
     new ReviewInfo(
       {

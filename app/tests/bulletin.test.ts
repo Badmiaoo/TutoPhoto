@@ -1,14 +1,27 @@
 // Tests rapides de camera/bulletin.ts (Sujet 26 du plan de corrections, constat ARC-05) : mesure d'un sujet (dans le
-// cadre, profondeur, netteté, traînée) et critères des défis SIT-01, SIT-05 et SIT-06. Comportement attendu : en-tête
+// cadre, profondeur, netteté, traînée), critères des défis SIT-01, SIT-05 et SIT-06, et, depuis la version 0.4.20
+// (Sujet 50, constat ARC-10), ligne « bruit » tirée des mesures de la photo, données ici. Comportement attendu : en-tête
 // du module et docs/camera-physique.md, « Défis et bulletin ». Les vecteurs et les matrices sont ceux de Babylon.js,
 // qui se chargent sans navigateur ; une matrice de vue identité place l'appareil à l'origine, visant les z positifs.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { Matrix, Vector3 } from "@babylonjs/core/Maths/math.vector";
 import { findBody } from "../src/camera/bodies";
-import { CHALLENGES, judgeChallenge, measureShot, measureThing, type SceneThing, type ShotGeometry } from "../src/camera/bulletin";
+import {
+  AIM_SAMPLE_SIDE,
+  CHALLENGES,
+  CLIPPED_VALUE,
+  judgeChallenge,
+  measureShot,
+  measureThing,
+  noiseAtAim,
+  type PhotoMeasures,
+  type SceneThing,
+  type ShotGeometry,
+} from "../src/camera/bulletin";
 import { apertureValue } from "../src/camera/exposure";
-import { blurLimitMm, sharpZone } from "../src/camera/optics";
+import { GREEN, noiseParameters, noiseSigma, type NoiseParameters } from "../src/camera/noiseModel";
+import { PHOTO_LONG_SIDE, blurLimitMm, photoSize, sharpZone } from "../src/camera/optics";
 import { assertClose } from "./approx";
 
 const z6 = findBody("nikon");
@@ -29,6 +42,17 @@ function geometry(options: Partial<Omit<ShotGeometry, "things">> = {}): Omit<Sho
     portrait: false,
     ...options,
   };
+}
+
+/** Paramètres du bruit d'une photo de 1500 px de grand côté du Z 6, à un ISO donné, comme camera/photo.ts les tire. */
+function photoNoise(iso: number): NoiseParameters {
+  const size = photoSize(z6.sensorWidthMm, z6.sensorHeightMm, PHOTO_LONG_SIDE, false);
+  return noiseParameters(z6, iso, size.width * size.height);
+}
+
+/** Mesures d'une photo au point visé, au centre du cadre : valeur du vert avant le bruit, ISO 6400 par défaut. */
+function photoMeasures(aimGreen: number | null, noise: NoiseParameters = photoNoise(6400)): PhotoMeasures {
+  return { aim: { x: 0.5, y: 0.5 }, aimGreen, noise };
 }
 
 /** Sujet immobile ou mobile, d'un point ou de plusieurs, en coordonnées de la scène (mètres). */
@@ -115,13 +139,59 @@ test("traînée : f (vX Z − X vZ) / Z² × t sur le capteur ; figé si elle ne
 
 test("bulletin : limites de la zone nette et mesure de chaque sujet, sans critère avant le défi", () => {
   const things = [thing("sophia", [[0, 0, 6.6]]), thing("bin", [[3.2, 0, 10.5]])];
-  const b = measureShot({ ...geometry(), things });
+  const b = measureShot({ ...geometry(), things }, null);
   const zone = sharpZone(50, 8, 6.6, BLUR_Z6);
   assert.equal(b.near, zone.near);
   assert.equal(b.far, zone.far);
   assert.equal(b.blurMm, BLUR_Z6);
   assert.deepEqual(b.measures.map((m) => m.id), ["sophia", "bin"]);
   assert.deepEqual(b.criteria, []);
+  // Sans mesures de la photo, la ligne « bruit » dit « non mesuré » : elle ne disparaît pas.
+  assert.deepEqual(b.noise, { kind: "unknown" });
+  assert.equal(b.aim, null);
+});
+
+test("ligne « bruit » : tirée des mesures de la photo de la vue ; deux vues de valeurs différentes, deux lignes différentes", () => {
+  // Le carré lu autour du point visé fait 5 pixels de côté, comme celui de l'indicateur d'équilibre dans le viseur.
+  assert.equal(AIM_SAMPLE_SIDE, 5);
+  const g = { ...geometry(), things: [thing("sophia", [[0, 0, 6.6]])] };
+  const first = measureShot(g, photoMeasures(0.1));
+  const second = measureShot(g, photoMeasures(0.2));
+  assert.deepEqual(first.noise, noiseAtAim(photoMeasures(0.1)));
+  assert.deepEqual(second.noise, noiseAtAim(photoMeasures(0.2)));
+  // Le point visé où la photo a mesuré est gardé avec le bulletin.
+  assert.deepEqual(measureShot(g, { ...photoMeasures(0.1), aim: { x: 0.3, y: 0.7 } }).aim, { x: 0.3, y: 0.7 });
+  // Même géométrie, mêmes réglages : seule la ligne « bruit » change, de vue en vue (une valeur par vue d'une rafale).
+  assert.deepEqual(first.measures, second.measures);
+  assert.ok(first.noise.kind === "measured" && second.noise.kind === "measured" && second.noise.snr > first.noise.snr);
+});
+
+test("bruit au point visé : rapport signal sur bruit d'un pixel de la photo, canal vert, aux seuils 40:1 et 10:1", () => {
+  // Exemple de docs/camera-physique.md (« Bruit numérique ») : Z 6 à ISO 6400, v = 0,10, photo de 1500 px ; bruit
+  // relatif du vert d'environ 3,1 %, soit un rapport d'environ 32:1 (1 / 0,031), « acceptable ».
+  const reading = noiseAtAim(photoMeasures(0.1));
+  assert.ok(reading.kind === "measured");
+  assert.equal(reading.value, 0.1);
+  assertClose(reading.snr, 0.1 / noiseSigma(0.1, photoNoise(6400), GREEN), 1e-12, "v / σ du vert");
+  assertClose(reading.snr, 1 / 0.031, 0.6, "environ 32:1");
+  assert.equal(reading.level, "warn");
+  // Même valeur à ISO 100 : environ 260:1, « excellent » ; à ISO 6400 et v = 0,005 : environ 6,6:1, « insuffisant » ;
+  // noir : 0:1, « insuffisant ».
+  const low = noiseAtAim(photoMeasures(0.1, photoNoise(100)));
+  assert.ok(low.kind === "measured" && low.snr > 40 && low.level === "ok");
+  const dark = noiseAtAim(photoMeasures(0.005));
+  assert.ok(dark.kind === "measured" && dark.snr < 10 && dark.level === "bad");
+  assert.deepEqual(noiseAtAim(photoMeasures(0)), { kind: "measured", value: 0, snr: 0, level: "bad" });
+});
+
+test("bruit au point visé : écrêté à la saturation, non mesuré quand la lecture de la photo a échoué", () => {
+  assert.equal(CLIPPED_VALUE, 1);
+  assert.deepEqual(noiseAtAim(photoMeasures(1)), { kind: "clipped", value: 1 });
+  assert.deepEqual(noiseAtAim(photoMeasures(3.2)), { kind: "clipped", value: 3.2 });
+  assert.equal(noiseAtAim(photoMeasures(0.999)).kind, "measured");
+  assert.deepEqual(noiseAtAim(photoMeasures(null)), { kind: "unknown" });
+  assert.deepEqual(noiseAtAim(photoMeasures(Number.NaN)), { kind: "unknown" });
+  assert.deepEqual(noiseAtAim(null), { kind: "unknown" });
 });
 
 test("défis : SIT-01, SIT-05 et SIT-06", () => {
@@ -133,7 +203,7 @@ test("SIT-01 : l'œil de Sophia net, et rien de net à plus de 1 m derrière lui
   const bench = thing("bench", [[-1, 0, 9]]); // 2,4 m derrière, dans le cadre
   const fabienne = thing("fabienne", [[0.5, 0, 7.1]]); // 0,5 m derrière : pas « derrière »
   const walker = thing("nathan", [[8, 0, 9]]); // derrière, hors du cadre (x ≈ 44 mm)
-  const judge = (aperture: number, things: SceneThing[]) => judgeChallenge("SIT-01", measureShot({ ...geometry({ aperture }), things }), BACKDROP_M);
+  const judge = (aperture: number, things: SceneThing[]) => judgeChallenge("SIT-01", measureShot({ ...geometry({ aperture }), things }, null), BACKDROP_M);
   // f/1.4 : zone d'environ 6,0 à 7,4 m ; le banc à 9 m est flou, le fond aussi.
   const open = judge(apertureValue(0), [sophia, bench, fabienne, walker]);
   assert.deepEqual(open.map((c) => [c.key, c.ok]), [["eyeSharp", true], ["backgroundBlurred", true]]);
@@ -161,7 +231,7 @@ test("SIT-01 : l'œil de Sophia net, et rien de net à plus de 1 m derrière lui
   };
   for (const [farM, sharp] of [[490, ""], [510, "backdrop"]] as const) {
     const focus = focusForFar(farM);
-    const b = measureShot({ ...geometry({ focusDistance: focus }), things: [thing("sophia", [[0, 0, focus]])] });
+    const b = measureShot({ ...geometry({ focusDistance: focus }), things: [thing("sophia", [[0, 0, focus]])] }, null);
     assertClose(b.far, farM, 1e-6, "limite lointaine");
     const criteria = judgeChallenge("SIT-01", b, BACKDROP_M);
     assert.equal(criteria[0].ok, true, `${farM} m`);
@@ -183,27 +253,27 @@ test("SIT-05 : les yeux des quatre personnages dans le cadre et nets ; les manqu
     thing("fabienne", [[0.5, 0, 6.8]]),
     thing("percy", [[1.2, 0, 7.4]]),
   ];
-  const open = judgeChallenge("SIT-05", measureShot({ ...geometry({ focalMm: 85, aperture: apertureValue(0) }), things: group }), BACKDROP_M);
+  const open = judgeChallenge("SIT-05", measureShot({ ...geometry({ focalMm: 85, aperture: apertureValue(0) }), things: group }, null), BACKDROP_M);
   assert.equal(open.length, 1);
   assert.equal(open[0].key, "groupSharp");
   assert.equal(open[0].ok, false);
   assert.equal(open[0].values.missed, "dennis, percy");
   // À f/8, tous nets.
-  const closed = judgeChallenge("SIT-05", measureShot({ ...geometry({ focalMm: 85 }), things: group }), BACKDROP_M);
+  const closed = judgeChallenge("SIT-05", measureShot({ ...geometry({ focalMm: 85 }), things: group }, null), BACKDROP_M);
   assert.equal(closed[0].ok, true);
   assert.equal(closed[0].values.missed, "");
   // Percy net mais hors du cadre (x = 85 × 5 / 6,6 ≈ 64 mm) : manqué.
   const outside = group.slice(0, 3).concat(thing("percy", [[5, 0, 6.6]]));
-  const out = judgeChallenge("SIT-05", measureShot({ ...geometry({ focalMm: 85 }), things: outside }), BACKDROP_M);
+  const out = judgeChallenge("SIT-05", measureShot({ ...geometry({ focalMm: 85 }), things: outside }, null), BACKDROP_M);
   assert.equal(out[0].values.missed, "percy");
   // Un personnage absent des mesures compte comme manqué, nommé « ? ».
-  const three = judgeChallenge("SIT-05", measureShot({ ...geometry({ focalMm: 85 }), things: group.slice(0, 3) }), BACKDROP_M);
+  const three = judgeChallenge("SIT-05", measureShot({ ...geometry({ focalMm: 85 }), things: group.slice(0, 3) }, null), BACKDROP_M);
   assert.equal(three[0].values.missed, "?");
 });
 
 test("SIT-06 : le chien dans le cadre, net et figé", () => {
   const run = (shutterSeconds: number, x: number) =>
-    judgeChallenge("SIT-06", measureShot({ ...geometry({ shutterSeconds, focusDistance: 8 }), things: [thing("jim", [[x, 0.3, 8]], [3.5, 0, 0])] }), BACKDROP_M);
+    judgeChallenge("SIT-06", measureShot({ ...geometry({ shutterSeconds, focusDistance: 8 }), things: [thing("jim", [[x, 0.3, 8]], [3.5, 0, 0])] }, null), BACKDROP_M);
   const ok = (criteria: ReturnType<typeof run>) => criteria.map((c) => [c.key, c.ok]);
   assert.deepEqual(ok(run(1 / 1000, 0)), [["dogInFrame", true], ["dogSharp", true], ["dogFrozen", true]]);
   assert.deepEqual(ok(run(1 / 500, 0)), [["dogInFrame", true], ["dogSharp", true], ["dogFrozen", false]]);
@@ -213,6 +283,6 @@ test("SIT-06 : le chien dans le cadre, net et figé", () => {
   const outside = run(1 / 1000, 5);
   assert.deepEqual(outside.slice(0, 2).map((c) => [c.key, c.ok]), [["dogInFrame", false], ["dogSharp", false]]);
   // Sans le chien dans les mesures : rien ne passe.
-  const none = judgeChallenge("SIT-06", measureShot({ ...geometry(), things: [] }), BACKDROP_M);
+  const none = judgeChallenge("SIT-06", measureShot({ ...geometry(), things: [] }, null), BACKDROP_M);
   assert.deepEqual(none.map((c) => c.ok), [false, false, false]);
 });

@@ -28,6 +28,7 @@ import {
   minFocusDistanceM,
   onSensor,
   photoSize,
+  sampleSquare,
   pixelWindow,
   plannedSamples,
   rayThrough,
@@ -297,6 +298,20 @@ test("longueurs du capteur en pixels de la photo : mm × 1500 / grand côté ; f
 /** Projection de la photo d'un Z 6 au 50 mm, cadre horizontal : champ vertical le long du petit côté (camera/photo.ts). */
 const photoProjection = Matrix.PerspectiveFovLH(fieldOfView(z6.sensorHeightMm, 50), 1500 / 999, 0.1, 1000);
 const parc: GroundInfo = { eyeHeight: 1.6, domeRadius: 500 };
+
+test("carré lu au point visé : centré sur le pixel qui contient le point, lignes comptées à partir du bas, ramené dans l'image", () => {
+  // Photo du Z 6, 1500 × 999 px, carré de 5 px : le centre du cadre (0,5 ; 0,5) est dans la colonne 750 et la ligne 499
+  // depuis le haut, soit la ligne 999 − 1 − 499 = 499 depuis le bas ; le carré commence 2 pixels avant.
+  assert.deepEqual(sampleSquare({ x: 0.5, y: 0.5 }, 1500, 999, 5), { x: 748, y: 497 });
+  // Un point du haut du cadre est lu près du haut de l'image, loin du bas : ligne 99 depuis le haut, 899 depuis le bas.
+  assert.deepEqual(sampleSquare({ x: 0.25, y: 0.1 }, 1500, 999, 5), { x: 373, y: 897 });
+  // Coins et bords du cadre, et points hors du cadre : le carré est ramené dans l'image.
+  assert.deepEqual(sampleSquare({ x: 0, y: 0 }, 1500, 999, 5), { x: 0, y: 994 });
+  assert.deepEqual(sampleSquare({ x: 1, y: 1 }, 1500, 999, 5), { x: 1495, y: 0 });
+  assert.deepEqual(sampleSquare({ x: -0.2, y: 1.3 }, 1500, 999, 5), { x: 0, y: 0 });
+  // Cadre vertical, 999 × 1500 px : mêmes règles, largeur et hauteur échangées.
+  assert.deepEqual(sampleSquare({ x: 0.5, y: 0.5 }, 999, 1500, 5), { x: 497, y: 747 });
+});
 
 test("rayon d'un point du cadre : le point vu à la profondeur z, en z × rayon, se projette sur ce point du cadre", () => {
   assert.deepEqual(rayThrough(photoProjection.asArray(), { x: 0.5, y: 0.5 }), { x: 0, y: 0, z: 1 });

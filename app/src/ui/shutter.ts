@@ -12,6 +12,9 @@
 // délai. L'écran de revue fait défiler la série, pour la trier.
 // Histogrammes et hautes lumières (MES-06, MES-07 ; version 0.3.57) : chaque photo garde ses mesures
 // (camera/histogram.ts), la fenêtre de la loupe a les siennes ; ui/reviewInfo.ts les affiche selon le bouton « Infos ».
+// Bulletin (camera/bulletin.ts, ui/challenges.ts) : un par vue, de la géométrie de la scène à l'instant de la vue et des
+// mesures de sa photo ; sa ligne « bruit » est mesurée sur la photo, au point visé (Sujet 50 du plan de corrections,
+// version 0.4.20), et ne dépend plus de l'indicateur d'équilibre.
 
 import type { Engine } from "@babylonjs/core/Engines/engine";
 import type { Observer } from "@babylonjs/core/Misc/observable";
@@ -30,7 +33,7 @@ import { t, type MessageKey } from "../texts";
 import { judgeChallenge, measureShot, type Bulletin, type ChallengeId, type SceneThing } from "../camera/bulletin";
 import type { FaceSubject } from "../camera/faces";
 import { LANDMARKS } from "../scene";
-import { renderBulletin, type NoiseReading } from "./challenges";
+import { renderBulletin } from "./challenges";
 import type { ReviewInfo } from "./reviewInfo";
 
 /** Un toucher qui bouge de moins de 6 px et dure moins de 0,4 s choisit le point ; au-delà, on tourne. */
@@ -83,10 +86,9 @@ interface Shot {
   target: "eye" | "face" | "nearest" | "point" | null;
   /** Vue d'une rafale : rang, nombre de vues, écart au début de la rafale en secondes. */
   frame: { index: number; count: number; offset: number } | null;
-  /** Bulletin de la vue (camera/bulletin.ts), défi en cours et bruit lu dans le viseur au déclenchement. */
+  /** Bulletin de la vue (camera/bulletin.ts), bruit mesuré sur sa photo compris, et défi en cours. */
   bulletin: Bulletin;
   challenge: ChallengeId | null;
-  noise: NoiseReading | null;
 }
 
 /** Fenêtre affichée par la loupe, dans l'image à la définition du capteur. */
@@ -184,7 +186,6 @@ export class Shutter {
     private readonly autofocus: Autofocus,
     private readonly subjects: readonly FaceSubject[],
     private readonly challenge: () => ChallengeId | null,
-    private readonly noiseReading: () => NoiseReading | null,
     private readonly info: ReviewInfo,
     /** État du chargement : un fichier en échec (failed), et la scène toujours pas prête après (stuck). */
     private readonly sceneState: () => { failed: boolean; stuck: boolean },
@@ -468,7 +469,6 @@ export class Shutter {
     const { focusMode, areaMode } = this.settings.all();
     const current = this.camera.rotation.clone();
     const challenge = this.challenge();
-    const noise = this.noiseReading();
     const shots: Shot[] = [];
     let failure: unknown = null;
     try {
@@ -483,6 +483,9 @@ export class Shutter {
         if (!focusLocked) measured = await this.autofocus.measureNow();
         else this.scene.render();
         const snapshot = this.snapshot();
+        // Point visé, où la photo mesure le bruit du bulletin : œil, visage, sujet le plus proche ou point touché de la
+        // zone automatique, là où le viseur en montre le repère, sinon point de mise au point (version 0.4.20).
+        const aimed = areaMode === "auto" ? this.autofocus.target() : null;
         const request: PhotoRequest = {
           body: settings.body,
           focalMm: settings.focalMm,
@@ -494,24 +497,28 @@ export class Shutter {
           focusDistance: measured ? this.autofocus.distance() : undefined,
           portrait: settings.frame.portrait,
           moment,
+          aim: aimed ? this.panel.canvasToFrame(aimed.point) : this.panel.focusPointInFrame(),
         };
         const series = moments.length > 1 ? { index: i, count: moments.length } : null;
         const photo = await this.compute(request, series ? `${t("computingFrame")} ${i + 1}/${moments.length}…` : t("computing"));
         if (focusMode === "single" && !focusLocked) this.autofocus.lockAt(photo.focusDistance);
         const target = areaMode === "auto" ? (this.autofocus.target()?.kind ?? null) : null;
         const frame = series ? { ...series, offset: moment.t0 - moments[0].t0 } : null;
-        const bulletin = measureShot({
-          ...snapshot,
-          focalMm: settings.focalMm,
-          aperture: settings.aperture,
-          shutterSeconds: settings.shutterSeconds,
-          focusDistance: photo.focusDistance,
-          sensorWidthMm: settings.body.sensorWidthMm,
-          sensorHeightMm: settings.body.sensorHeightMm,
-          portrait: settings.frame.portrait,
-        });
+        const bulletin = measureShot(
+          {
+            ...snapshot,
+            focalMm: settings.focalMm,
+            aperture: settings.aperture,
+            shutterSeconds: settings.shutterSeconds,
+            focusDistance: photo.focusDistance,
+            sensorWidthMm: settings.body.sensorWidthMm,
+            sensorHeightMm: settings.body.sensorHeightMm,
+            portrait: settings.frame.portrait,
+          },
+          photo.measures,
+        );
         if (challenge) bulletin.criteria = judgeChallenge(challenge, bulletin, this.ground.domeRadius);
-        shots.push({ settings, request, photo, focusMode, areaMode, focusLocked, target, frame, bulletin, challenge, noise });
+        shots.push({ settings, request, photo, focusMode, areaMode, focusLocked, target, frame, bulletin, challenge });
       }
     } catch (error) {
       this.report(error);
@@ -571,7 +578,6 @@ export class Shutter {
       exposureOffset: Math.log2(shot.settings.exposure),
       focusDistance: shot.photo.focusDistance,
       challenge: shot.challenge,
-      noise: shot.noise,
       longSideMm: Math.max(shot.settings.body.sensorWidthMm, shot.settings.body.sensorHeightMm),
     });
   }

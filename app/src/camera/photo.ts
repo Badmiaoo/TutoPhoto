@@ -22,6 +22,12 @@
 // - Histogrammes et zones écrêtées (MES-06, MES-07 ; version 0.3.57) : mesurés sur les pixels 8 bits de la photo
 //   finale, avant sa compression en JPEG (camera/histogram.ts). La loupe passant par ce même calcul, ses mesures
 //   portent sur la fenêtre agrandie.
+// - Mesure au point visé (Sujet 50 du plan de corrections, constat ARC-10 de l'audit, version 0.4.20) : la photo
+//   entière rend avec elle la valeur moyenne du canal vert, avant le bruit, sur AIM_SAMPLE_SIDE × AIM_SAMPLE_SIDE
+//   pixels autour du point visé, et les paramètres du bruit qu'elle a tiré (PhotoResult.measures) ; le bulletin en tire
+//   sa ligne « bruit » (camera/bulletin.ts). La valeur est lue dans la somme des rendus, divisée par leur nombre et
+//   multipliée par l'exposition, comme la finition la reçoit avant le bruit, mais sans son lissage, qui ne fait que
+//   mêler des pixels voisins. La loupe, fenêtre de la photo, n'a pas cette mesure.
 // Les formules de ce calcul (cercle de confusion, traînée estimée, nombre de rendus, disque d'ouverture, instants,
 // projections décentrée et resserrée, distance du sol, format de la photo) sont dans camera/optics.ts, et la loi du
 // bruit dans camera/noiseModel.ts, sans rendu, où les tests rapides les vérifient (constat ARC-07 de l'audit, version
@@ -41,6 +47,7 @@ import type { Body } from "./bodies";
 import { bindNoise } from "./noise";
 import { NOISE_GLSL, NOISE_UNIFORMS, noiseParameters } from "./noiseModel";
 import { measureTones, type PhotoTones } from "./histogram";
+import { AIM_SAMPLE_SIDE, type PhotoMeasures } from "./bulletin";
 import {
   PHOTO_LONG_SIDE,
   backdropDepth,
@@ -59,6 +66,7 @@ import {
   plannedSamples,
   sampleInstant,
   sampleOrder,
+  sampleSquare,
   sensorMmToPixels,
   shiftedProjection,
   smoothingFactor,
@@ -115,6 +123,12 @@ export interface PhotoRequest {
    * l'appareil relevée à cet instant. Absent : l'instant présent et l'orientation courante.
    */
   moment?: { t0: number; rotation: Vector3 };
+  /**
+   * Point visé, dans le cadre (de 0 à 1, origine en haut à gauche), où la photo entière mesure sa valeur avant le bruit
+   * (PhotoResult.measures) : œil, visage ou sujet de la zone automatique, sinon point de mise au point (ui/shutter.ts).
+   * Absent, ou pour une fenêtre (loupe) : pas de mesure.
+   */
+  aim?: { x: number; y: number };
 }
 
 /** Fenêtre de l'image complète, en pixels, origine en haut à gauche. */
@@ -148,6 +162,8 @@ export interface PhotoResult {
   fullHeight: number;
   /** Histogrammes et zones écrêtées de l'image calculée : la photo, ou la fenêtre de la loupe (camera/histogram.ts). */
   tones: PhotoTones;
+  /** Mesures de la photo entière au point visé, dont le bulletin tire sa ligne « bruit » ; null pour la loupe ou sans point visé. */
+  measures: PhotoMeasures | null;
 }
 
 const ACCUMULATE = `
@@ -257,6 +273,34 @@ function whenCompiled(wrapper: EffectWrapper, timeoutMs = 20000): Promise<void> 
     };
     check();
   });
+}
+
+/**
+ * Valeur linéaire moyenne du canal vert, avant le bruit, sur AIM_SAMPLE_SIDE × AIM_SAMPLE_SIDE pixels autour du point
+ * visé : lue dans la somme des rendus (texture en flottants, lignes lues à partir du bas), divisée par leur nombre et
+ * multipliée par l'exposition. Null si la lecture échoue : la photo n'en dépend pas.
+ */
+async function meanGreenBeforeNoise(
+  sum: RenderTargetTexture,
+  aim: { x: number; y: number },
+  width: number,
+  height: number,
+  samples: number,
+  exposure: number,
+): Promise<number | null> {
+  const side = AIM_SAMPLE_SIDE;
+  if (width < side || height < side || samples < 1) return null;
+  const { x, y } = sampleSquare(aim, width, height, side);
+  try {
+    const data = (await sum.readPixels(0, 0, null, true, false, x, y, side, side)) as Float32Array | null;
+    if (!data || data.length < side * side * 4) return null;
+    let total = 0;
+    for (let i = 1; i < side * side * 4; i += 4) total += data[i];
+    const value = (total / (side * side) / samples) * exposure;
+    return Number.isFinite(value) ? value : null;
+  } catch {
+    return null;
+  }
 }
 
 export async function takePhoto(
@@ -426,6 +470,11 @@ export async function takePhoto(
     }
 
     const sum = accumulation[done % 2];
+    const noise = noiseParameters(request.body, request.iso, fullWidth * fullHeight);
+    const measures: PhotoMeasures | null =
+      request.aim && !request.view?.crop
+        ? { aim: { ...request.aim }, aimGreen: await meanGreenBeforeNoise(sum, request.aim, width, height, done, request.exposure), noise }
+        : null;
     finish.onApplyObservable.addOnce(() => {
       const e = finish.effect;
       e.setTexture("accumulated", sum);
@@ -442,7 +491,7 @@ export async function takePhoto(
       e.setFloat3("upInCamera", upInCamera.x, upInCamera.y, upInCamera.z);
       e.setFloat("eyeHeight", ground.eyeHeight);
       e.setFloat("domeDistance", backdropDepth(ground));
-      bindNoise(e, scene, noiseParameters(request.body, request.iso, fullWidth * fullHeight));
+      bindNoise(e, scene, noise);
     });
     effectRenderer.render(finish, output);
     const pixels = (await output.readPixels()) as Uint8Array;
@@ -476,6 +525,7 @@ export async function takePhoto(
       fullWidth,
       fullHeight,
       tones,
+      measures,
     };
   } finally {
     scene.disableDepthRenderer(camera);

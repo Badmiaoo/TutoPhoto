@@ -41,7 +41,6 @@ import type { Camera } from "@babylonjs/core/Cameras/camera";
 import { Vector3 } from "@babylonjs/core/Maths/math.vector";
 import type { Autofocus } from "../camera/autofocus";
 import { PHOTO_LONG_SIDE, blurLimitMm, photoSize, rayThrough, sharpZone } from "../camera/optics";
-import type { NoiseReading } from "./challenges";
 import { GREEN, noiseLevel, noiseParameters, signalToNoise } from "../camera/noiseModel";
 import type { SceneTimeControl } from "../camera/photo";
 import { measureThing } from "../camera/bulletin";
@@ -132,13 +131,6 @@ export class BalanceIndicator {
     this.el.root.hidden = !enabled;
   }
 
-  private noiseReading: NoiseReading | null = null;
-
-  /** Dernier rapport signal sur bruit au point visé, pour le bulletin de la photo ; null s'il n'est pas connu. */
-  lastNoise(): NoiseReading | null {
-    return this.enabled ? this.noiseReading : null;
-  }
-
   private async refresh(): Promise<void> {
     // Pas de rafraîchissement pendant le calcul d'une photo : les images rendues sont alors celles de la photo.
     if (!this.enabled || this.busy || !this.panel.isEnabled()) return;
@@ -172,7 +164,6 @@ export class BalanceIndicator {
       if (green === "computing" || !this.panel.isEnabled()) return;
       this.el.dof.textContent = dofText;
       let noise: Status = "neutral";
-      this.noiseReading = null;
       if (green === null) {
         this.el.noise.textContent = `${isoText} · ${tr("balanceNoiseUnknown")}`;
       } else {
@@ -185,7 +176,6 @@ export class BalanceIndicator {
           const snr = signalToNoise(v, p, GREEN);
           const level = noiseLevel(snr);
           noise = level;
-          this.noiseReading = { snr, level };
           const levelText = tr(level === "ok" ? "balanceExcellent" : level === "warn" ? "balanceAcceptable" : "balanceInsufficient");
           this.el.noise.textContent = `${isoText} · ${tr("balanceNoise")} ${levelText} (${tr("balanceSnr")} ${Math.round(snr)}:1)`;
         }
