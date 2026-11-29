@@ -864,9 +864,9 @@ sources:
     note: "Source secondaire : le Lexique de l'Imprimerie nationale n'est pas en ligne ; la page française de Wikipedia n'est pas joignable depuis l'environnement de Claude."
   - id: wikipedia-exposure-value
     group: "Physique, rendu et technique"
-    label: "Wikipedia, Exposure value, table 2 « Exposure values (ISO 100) for various lighting conditions », tirée des guides ANSI PH2.7-1973 et PH2.7-1986 (révision 1352562239, source secondaire, lue le 8 novembre 2026)"
+    label: "Wikipedia, Exposure value, table 2 « Exposure values (ISO 100) for various lighting conditions », tirée des guides ANSI PH2.7-1973 et PH2.7-1986 (révision 1352562239, source secondaire, lue le 8 novembre 2026) ; relue le 29 novembre 2026 pour la fiche EXP-11 : rangées « Light sand or snow in full or slightly hazy sunlight (distinct shadows) » 16, « Typical scene in full or slightly hazy sunlight (distinct shadows) » 15, avec la note « This is approximately the value given by the sunny 16 rule. », « Typical scene in hazy sunlight (soft shadows) » 14, « Typical scene, cloudy bright (no shadows) » 13, « Typical scene, heavy overcast » 12, « Areas in open shade, clear sunlight » 12, « Night street scenes and window displays » 7 à 8, « Home interiors » 5 à 7 ; note : « Values for direct sunlight apply between approximately two hours after sunrise and two hours before sunset, and assume front lighting. As a rough general rule, decrease EV by 1 for side lighting, and decrease EV by 2 for back lighting. » ; « Exposure values in Table 2 are reasonable general guidelines, but they should be used with caution. » ; section « Tabulated exposure values », « An exposure meter may not always be available, and using a meter to determine exposure for some scenes with unusual lighting distribution may be difficult. However, natural light, as well as many scenes with artificial lighting, is predictable, so that exposure often can be determined with reasonable accuracy from tabulated values. » ; « For simplicity, they are rounded to the nearest integer, and they omit numerous considerations described in the ANSI exposure guides from which they are derived. »"
     url: "https://en.wikipedia.org/w/index.php?title=Exposure_value&oldid=1352562239"
-    read: 2026-11-14
+    read: 2026-11-29
   - id: wikipedia-image-sensor-format
     group: "Physique, rendu et technique"
     label: "Wikipedia, Image sensor format, tableau des formats : Canon APS-C 22,30 × 14,90 mm ; APS-C Sony, Nikon DX, Pentax, Fujifilm 23,6 à 23,7 × 15,60 mm (révision 1374408806, source secondaire, lue le 8 novembre 2026)"
@@ -1038,7 +1038,7 @@ sources:
     read: 2026-11-22
   - id: nikon-z6-iso-button-fr
     group: "Constructeurs : manuels et pages techniques"
-    label: "Nikon, manuel en ligne Z 7/Z 6 en français, Commande ISO (sensibilité [ISO]) : « entre 100 ISO et 51 200 ISO » pour le Z 6, réglages étendus Lo 0,3 à Lo 1 et Hi 0,3 à Hi 2 (lu le 20 novembre 2026) ; ce qu'en tire la fiche EXP-06 : « Plus la sensibilité est élevée, moins il vous faut de lumière pour réaliser votre prise de vue » ; « Le bruit est notamment plus susceptible d'apparaître avec les réglages Hi 0,3 à Hi 2 » ; en Lo, « Il est possible que les hautes lumières perdent en détails » (apostrophes typographiques dans la page ; relu le 22 novembre 2026)"
+    label: "Nikon, manuel en ligne Z 7/Z 6 en français, Commande ISO (sensibilité [ISO]) : « entre 100 ISO et 51 200 ISO » pour le Z 6, réglages étendus Lo 0,3 à Lo 1 et Hi 0,3 à Hi 2 (lu le 20 novembre 2026) ; ce qu'en tirent la fiche EXP-06 et, pour la plage d'ISO et la phrase sur Lo, la fiche SIT-13 : « Plus la sensibilité est élevée, moins il vous faut de lumière pour réaliser votre prise de vue » ; « Le bruit est notamment plus susceptible d'apparaître avec les réglages Hi 0,3 à Hi 2 » ; en Lo, « Il est possible que les hautes lumières perdent en détails » (apostrophes typographiques dans la page ; relu le 22 novembre 2026)"
     url: "https://onlinemanual.nikonimglib.com/z7_z6/fr/06_shooting_controls_02.html"
     read: 2026-11-22
   - id: nikon-z6-iso-settings
@@ -1058,9 +1058,9 @@ sources:
     read: 2026-11-22
   - id: nikon-z6-defaults-fr
     group: "Constructeurs : manuels et pages techniques"
-    label: "Nikon, manuel en ligne Z 7/Z 6 en français, Réglages par défaut : « Délai du retardateur 10 s » ; d1, CL « 3 vps » (lu le 20 novembre 2026) ; « Contrôle de la sensibilité auto. » « Activée », que tire la fiche MES-10, avec le délai du retardateur et la cadence en CL que tire la fiche BOI-12 (relu le 22 novembre 2026)"
+    label: "Nikon, manuel en ligne Z 7/Z 6 en français, Réglages par défaut : « Délai du retardateur 10 s » ; d1, CL « 3 vps » (lu le 20 novembre 2026) ; « Contrôle de la sensibilité auto. » « Activée », que tire la fiche MES-10, avec le délai du retardateur et la cadence en CL que tire la fiche BOI-12 (relu le 22 novembre 2026) ; menu Prise de vue photo, « Mesure » « Mesure matricielle », que tire la fiche MES-03 (relu le 29 novembre 2026)"
     url: "https://onlinemanual.nikonimglib.com/z7_z6/fr/09_menu_guide_01.html"
-    read: 2026-11-22
+    read: 2026-11-29
   - id: nikon-d850-auto-iso
     group: "Constructeurs : manuels et pages techniques"
     label: "Nikon, manuel en ligne D850, Auto ISO Sensitivity Control : « the minimum value for auto ISO sensitivity is automatically set to ISO 64 » ; en P et A, « sensitivity will only be adjusted if underexposure would result at the shutter speed selected for Minimum shutter speed » ; vitesse minimale fixée à 1/30 s avec un objectif sans données (lu le 10 novembre 2026, relu le 20 novembre 2026). Autre boîtier que le Z 6 : retenu là où le manuel du Z 6 ne dit rien."
@@ -1232,9 +1232,9 @@ sources:
     read: 2026-11-14
   - id: nikon-z6-photo-information-fr
     group: "Constructeurs : manuels et pages techniques"
-    label: "Nikon, manuel en ligne Z 7/Z 6 en français, Informations sur les photos : « Histogramme RVB », « Histogramme (canal RVB) », canaux rouge, vert et bleu ; « Hautes lumières (zones susceptibles d'être surexposées) » ; « la luminosité des pixels (tons) figurant sur l'axe horizontal et le nombre de pixels figurant sur l'axe vertical » ; « Les histogrammes de l'appareil photo ne doivent servir que de référence. » (apostrophes typographiques dans la page ; lu le 12 novembre 2026)"
+    label: "Nikon, manuel en ligne Z 7/Z 6 en français, Informations sur les photos : « Histogramme RVB », « Histogramme (canal RVB) », canaux rouge, vert et bleu ; « Hautes lumières (zones susceptibles d'être surexposées) » ; « la luminosité des pixels (tons) figurant sur l'axe horizontal et le nombre de pixels figurant sur l'axe vertical » ; « Les histogrammes de l'appareil photo ne doivent servir que de référence. » (apostrophes typographiques dans la page ; lu le 12 novembre 2026) ; relu le 29 novembre 2026 pour la fiche SIT-13 : les pages « Histogramme RVB » et « Hautes lumières » « S'affiche uniquement si l'option correspondante est sélectionnée pour Options de visualisation dans le menu Visualisation. » ; « Si vous augmentez la correction d'exposition, la répartition des tons est décalée vers la droite, alors que si vous la diminuez, la répartition des tons est décalée vers la gauche. »"
     url: "https://onlinemanual.nikonimglib.com/z7_z6/fr/08_more_about_playback_02.html"
-    read: 2026-11-22
+    read: 2026-11-29
   - id: nikon-z6-g6
     group: "Constructeurs : manuels et pages techniques"
     label: "Nikon, manuel en ligne Z 7/Z 6, réglage personnalisé g6 Highlight Display, groupe « g: Movie » : des hachures indiquent les hautes lumières en vidéo ; « Highlight display threshold », « If 255 is selected, the highlight display will show only areas that are potentially overexposed. » ; seule valeur de seuil écrite dans les pages lues (lu le 12 novembre 2026)"
@@ -1242,9 +1242,9 @@ sources:
     read: 2026-11-14
   - id: nikon-z6-g6-fr
     group: "Constructeurs : manuels et pages techniques"
-    label: "Nikon, manuel en ligne Z 7/Z 6 en français, g6 : Affichage des hautes lumières : « Si 255 est sélectionné, seules les zones susceptibles d'être surexposées seront indiquées. » (lu le 12 novembre 2026)"
+    label: "Nikon, manuel en ligne Z 7/Z 6 en français, g6 : Affichage des hautes lumières : « Si 255 est sélectionné, seules les zones susceptibles d'être surexposées seront indiquées. » (lu le 12 novembre 2026) ; relu le 29 novembre 2026 pour la fiche SIT-13 : le réglage est dans le groupe « g : Vidéo », et son seuil choisit « la plage des luminosités affichées comme hautes lumières sur les vidéos »"
     url: "https://onlinemanual.nikonimglib.com/z7_z6/fr/09_menu_guide_05_g06.html"
-    read: 2026-11-22
+    read: 2026-11-29
   - id: nikon-z6-camera-controls
     group: "Constructeurs : manuels et pages techniques"
     label: "Nikon, manuel en ligne Z 7/Z 6, Camera Controls, The DISP Button : en mode photo, la commande DISP fait défiler « Indicators on », « Simplified display », « Histogram », « Virtual horizon », « Information display », « Flash info » ; l'histogramme n'est pas affiché quand le réglage d8 (Apply settings to live view) est sur Off (lu le 12 novembre 2026)"
@@ -1317,9 +1317,9 @@ sources:
     read: 2026-11-20
   - id: canon-eos-r50-av-fr
     group: "Constructeurs : manuels et pages techniques"
-    label: "Canon, manuel de l'EOS R50 en français, Av : Priorité à l'ouverture : « Av signifie « Aperture value » (valeur d'ouverture). » ; « Positionnez la molette de sélection des modes sur Av. » (lu le 20 novembre 2026)"
+    label: "Canon, manuel de l'EOS R50 en français, Av : Priorité à l'ouverture : « Av signifie « Aperture value » (valeur d'ouverture). » ; « Positionnez la molette de sélection des modes sur Av. » (lu le 20 novembre 2026) ; titre de la page, « Av : Priorité à l'ouverture », relu le 29 novembre 2026 pour la fiche SIT-13"
     url: "https://cam.start.canon/fr/C011/manual/html/UG-03_CustomShooting_0040.html"
-    read: 2026-11-20
+    read: 2026-11-29
   - id: canon-eos-r50-tv-fr
     group: "Constructeurs : manuels et pages techniques"
     label: "Canon, manuel de l'EOS R50 en français, Tv : Priorité à l'obturation : « Tv signifie « Time value » (valeur temporelle). » ; « Positionnez la molette de sélection des modes sur Tv. » (lu le 20 novembre 2026)"
@@ -1382,9 +1382,9 @@ sources:
     url: "https://www.digitalcameraworld.com/cameras/dslr-cameras/this-canon-dslr-dominates-amazon-us-and-uk-best-seller-lists-with-multiple-kit-options-and-new-bodies-available-from-usd529-or-gbp285-50"
   - id: nikon-z6-metering-fr
     group: "Constructeurs : manuels et pages techniques"
-    label: "Nikon, manuel en ligne Z 7/Z 6 en français, Menu i du mode photo, section « Mesure » : « La « mesure » permet d'indiquer la manière avec laquelle l'appareil photo règle l'exposition. » ; options « Mesure matricielle », « Mesure pondérée centrale », « Mesure spot » et « Mesure pondérée hautes lumières » (apostrophes typographiques dans la page ; lu le 22 novembre 2026)"
+    label: "Nikon, manuel en ligne Z 7/Z 6 en français, Menu i du mode photo, section « Mesure » : « La « mesure » permet d'indiquer la manière avec laquelle l'appareil photo règle l'exposition. » ; options « Mesure matricielle », « Mesure pondérée centrale », « Mesure spot » et « Mesure pondérée hautes lumières » (apostrophes typographiques dans la page ; lu le 22 novembre 2026) ; ce qu'en tire la fiche MES-03 : mesure matricielle, « L'appareil photo mesure la majeure partie de la vue et règle l'exposition en fonction de la répartition tonale, de la couleur, de la composition et de la distance. Le rendu obtenu est proche de celui perçu par l'œil. » ; mesure spot, « L'appareil photo mesure un cercle de ⌀4 mm (équivalent à environ 1,5% de la vue) centré sur le point AF sélectionné, ce qui permet de mesurer des sujets décentrés (si le mode AF zone automatique est activé, l'appareil photo mesure à la place le point AF central). La mesure spot garantit une exposition correcte du sujet, même lorsque l'arrière-plan est beaucoup plus clair ou sombre. » ; mesure pondérée hautes lumières, « Utilisez cette option pour conserver plus de détails dans les hautes lumières, par exemple lorsque vous photographiez des artistes sur scène éclairés par des projecteurs. » (apostrophes typographiques dans la page ; relu le 29 novembre 2026)"
     url: "https://onlinemanual.nikonimglib.com/z7_z6/fr/07_the_i_button_02.html"
-    read: 2026-11-22
+    read: 2026-11-29
   - id: nikon-z6-d10
     group: "Constructeurs : manuels et pages techniques"
     label: "Nikon, manuel en ligne Z 7/Z 6, d10: Peaking Highlights : « When focus peaking is enabled in manual focus mode, objects that are in focus are indicated by colored outlines in the display. » (lu le 22 novembre 2026)"
@@ -1417,24 +1417,74 @@ sources:
     read: 2026-11-22
   - id: sony-a6000-metering-fr
     group: "Constructeurs : manuels et pages techniques"
-    label: "Sony, Manuel d'aide ILCE-6000 (α6000) en français, Mode de mesure : « Multi » (réglage par défaut, « mesure Multi »), « Centre » (« mesure Pondération centrale ») et « Spot » (« mesure Spot ») (lu le 22 novembre 2026)"
+    label: "Sony, Manuel d'aide ILCE-6000 (α6000) en français, Mode de mesure : « Multi » (réglage par défaut, « mesure Multi »), « Centre » (« mesure Pondération centrale ») et « Spot » (« mesure Spot ») (lu le 22 novembre 2026) ; ce qu'en tire la fiche MES-03 : Multi, « Mesure l'intensité lumineuse dans chaque zone après avoir divisé la surface totale en plusieurs surfaces et détermine l'exposition appropriée de l'ensemble de l'écran (mesure Multi). » ; Spot, « Cette fonction est utile lorsque le sujet est à contre-jour, ou que le sujet et l'arrière-plan présentent un contraste important. » (apostrophes typographiques dans la page ; relu le 29 novembre 2026)"
     url: "https://helpguide.sony.net/mig/Z001924A11/FR/contents/TP0000227050.html"
-    read: 2026-11-22
+    read: 2026-11-29
   - id: sony-a6000-zebra-fr
     group: "Constructeurs : manuels et pages techniques"
-    label: "Sony, Manuel d'aide ILCE-6000 (α6000) en français, Rayons diagon. : « Le motif zébré apparaît sur la portion d'une image si le niveau de luminosité dépasse l'IRE que vous avez défini. » ; « MENU → (Réglages personnalis.) → [Rayons diagon.] » ; « OFF (réglage par défaut) » et les niveaux « 70/75/80/85/90/95/100/100+ » ; la page ne parle pas de vidéo (apostrophes typographiques dans la page ; lu le 22 novembre 2026)"
+    label: "Sony, Manuel d'aide ILCE-6000 (α6000) en français, Rayons diagon. : « Le motif zébré apparaît sur la portion d'une image si le niveau de luminosité dépasse l'IRE que vous avez défini. » ; « MENU → (Réglages personnalis.) → [Rayons diagon.] » ; « OFF (réglage par défaut) » et les niveaux « 70/75/80/85/90/95/100/100+ » ; la page ne parle pas de vidéo (apostrophes typographiques dans la page ; lu le 22 novembre 2026) ; relu le 29 novembre 2026 pour la fiche SIT-13 : « Utilisez le motif zébré comme guide pour ajuster la luminosité. » ; la page ne dit ni quel niveau choisir, ni ce qu'est l'échelle IRE"
     url: "https://helpguide.sony.net/mig/Z001924A11/FR/contents/TP0000227056.html"
-    read: 2026-11-22
+    read: 2026-11-29
   - id: canon-eos-r50-metering-fr
     group: "Constructeurs : manuels et pages techniques"
-    label: "Canon, manuel de l'EOS R50 en français, Mode de mesure : « Mesure évaluative », « Mesure sélective », « Mesure spot » et « Moy. à préd. centrale » ; « En principe, la mesure évaluative est conseillée. » (lu le 22 novembre 2026)"
+    label: "Canon, manuel de l'EOS R50 en français, Mode de mesure : « Mesure évaluative », « Mesure sélective », « Mesure spot » et « Moy. à préd. centrale » ; « En principe, la mesure évaluative est conseillée. » (lu le 22 novembre 2026) ; ce qu'en tire la fiche MES-03 : mesure évaluative, « Mode de mesure polyvalent idéal même pour les sujets en contre-jour. L'appareil photo ajuste automatiquement l'exposition convenant à la scène. » ; mesure sélective, « Efficace en présence de lumières très vives autour du sujet en raison d'un contre-éclairage, etc. » ; mesure spot, « Efficace pour mesurer une partie spécifique du sujet. » (relu le 29 novembre 2026)"
     url: "https://cam.start.canon/fr/C011/manual/html/UG-05_Shooting-1_0150.html"
-    read: 2026-11-22
+    read: 2026-11-29
   - id: canon-eos-r50-zebra-fr
     group: "Constructeurs : manuels et pages techniques"
-    label: "Canon, manuel de l'EOS R50 en français, Réglages des zébrures, dans la partie « Enregistrement vidéo » du sommaire : « Pour vous aider à ajuster l'exposition avant ou pendant l'enregistrement vidéo, vous pouvez afficher un motif rayé sur ou autour des zones d'image de la luminosité spécifiée. » (lu le 22 novembre 2026)"
+    label: "Canon, manuel de l'EOS R50 en français, Réglages des zébrures, dans la partie « Enregistrement vidéo » du sommaire : « Pour vous aider à ajuster l'exposition avant ou pendant l'enregistrement vidéo, vous pouvez afficher un motif rayé sur ou autour des zones d'image de la luminosité spécifiée. » (lu le 22 novembre 2026, relu le 29 novembre 2026 pour la fiche SIT-13)"
     url: "https://cam.start.canon/fr/C011/manual/html/UG-05_Shooting-2_0140.html"
-    read: 2026-11-22
+    read: 2026-11-29
+  - id: wikipedia-light-meter
+    group: "Physique, rendu et technique"
+    label: "Wikipedia, Light meter, révision 1382667037 du 29 octobre 2026, la révision du jour (source secondaire, lue le 29 novembre 2026) : section « Reflected and incident measurements », « All in-camera meters are reflected-light meters. » ; ces cellules sont étalonnées pour des scènes « moyennes » (\"average\") ; une scène où dominent les couleurs claires ou les reflets mène la cellule à sous-exposer, « Badly underexposed sunset photos are common exactly because of this effect » ; la cellule à lumière incidente évite ce piège, « but not in the setting-sun case », sa lecture étant « independent of the subject's reflectance », mais il faut la placer à l'endroit du sujet, « something not always achievable in practice, e.g., in landscape photography where the subject distance approaches infinity » ; « Another way to avoid under- or over-exposure for subjects with unusual reflectance is to use a spot meter: a specialized reflected-light meter that measures light in a very tight cone » ; « Many modern cameras include sophisticated multi-segment metering systems that measure the luminance of different parts of the scene to determine the optimal exposure. » ; section « Exposure meter calibration », « In most cases, an incident-light meter will cause a medium tone to be recorded as a medium tone, and a reflected-light meter will cause whatever is metered to be recorded as a medium tone. » ; section « Calibrated reflectance », « It is commonly stated that reflected-light meters are calibrated to an 18% reflectance », « but the calibration has nothing to do with reflectance », avec la note « Some authors (Ctein 1997, 29) have argued that the calibrated reflectance is closer to 12% than to 18%. », et les réflectances que l'article tire de la comparaison des deux étalonnages : 15,7 %, 17,6 % (avec K = 14) et 11,9 %"
+    url: "https://en.wikipedia.org/w/index.php?title=Light_meter&oldid=1382667037"
+    read: 2026-11-29
+  - id: wikipedia-exposure-compensation
+    group: "Physique, rendu et technique"
+    label: "Wikipedia, Exposure compensation, révision 1382677993 du 29 octobre 2026, la révision du jour (source secondaire, lue le 29 novembre 2026) : section « Adjustment for lighting distribution », « a scene with predominantly light tones (e.g., a white horse) often will be underexposed, while a scene with predominantly dark tones (e.g., a black horse) often will be overexposed » ; « A photographer usually can recognize the difference between a white horse and a black horse; a meter usually cannot. » ; « When metering a white horse, a photographer can apply exposure compensation so that the white horse is rendered as white. » ; les systèmes de mesure modernes « sometimes cannot match the judgment of a skilled photographer, so exposure compensation still may be needed » ; deux photos d'une montagne enneigée, « Snowy Mountains without exposure compensation » et « Same place with +2EV exposure compensation » ; la page ne donne pas de règle d'ampleur"
+    url: "https://en.wikipedia.org/w/index.php?title=Exposure_compensation&oldid=1382677993"
+    read: 2026-11-29
+  - id: nikon-usa-cold-weather-snow
+    group: "Cours et pédagogie"
+    label: "Nikon USA, « Tips for Shooting in Cold Weather », « By Nikon Ambassador Corey Rich & Dixie Dixon », rubrique « Tips & Techniques », niveau « Beginner » ; publiée le 9 décembre 2019 d'après les métadonnées de la page (« published_at »), son texte ne donnant pas de date ; guide, source secondaire (lu le 29 novembre 2026), section « Camera settings for photographing in the snow » : « If the camera doesn't have a Snow Scene Mode, set it to Matrix Metering. Usually this metering mode will choose the correct exposure for Snow. » ; « Today's camera meters are designed to be smart enough to know you're photographing snow, want it to look white and will adjust the exposure accordingly. » ; « If the snow doesn't look white, use the exposure compensation to overexpose the scene. Try +.3 (1/3 of an f/stop) first. If that doesn't do the trick, try a setting of +7 (2/3 of an f/stop), and if that's still not enough, you can try a setting of +1 (one full f/stop). » (« +7 » tel que la page l'écrit ; apostrophes typographiques dans la page)"
+    url: "https://www.nikonusa.com/learn-and-explore/c/tips-and-techniques/tips-for-shooting-in-cold-weather"
+    read: 2026-11-29
+  - id: nikon-usa-antarctica-snow
+    group: "Cours et pédagogie"
+    label: "Nikon USA, « Tips and Techniques for Photographing Wildlife in Antarctica », par Tom Bol (« By and Featuring »), rubrique « Tips & Techniques », niveau « Beginner » ; publiée le 30 avril 2026 d'après les métadonnées de la page (« published_at »), son texte ne donnant pas de date ; guide, source secondaire (lu le 29 novembre 2026), paragraphe « Exposure » : « Camera meters average scenes out for the correct exposure. If you photograph a white snow field with no exposure adjustments, the snow will be underexposed and gray in color. » ; « I often added 1-2 stops of light using the exposure compensation dial on my Z9. The amount of light to add will depend on how much snow/ice is in the scene and whether it is cloudy or sunny outside. » (apostrophes typographiques dans la page)"
+    url: "https://www.nikonusa.com/learn-and-explore/c/tips-and-techniques/tips-and-techniques-for-photographing-wildlife-in-antarcica"
+    read: 2026-11-29
+  - id: kodak-trix-f4017
+    group: "Constructeurs : manuels et pages techniques"
+    label: "Kodak Alaris, « KODAK PROFESSIONAL TRI-X 320 and 400 Films », fiche technique F-4017 (« TECHNICAL DATA / BLACK-AND-WHITE FILM », « October 2021 », « © 2021 Kodak Alaris Inc. »), PDF, page 2, « EXPOSURE », « Daylight » : « Use the exposures in the table below for average front-lit subjects from 2 hours after sunrise to 2 hours before sunset. » ; pour le TRI-X 400, à 1/500 s : « Bright/Hazy Sun on Light Sand or Snow » f/22, « Bright or Hazy Sun, Distinct Shadows » f/16, « Weak, Hazy Sun (Soft Shadows) » f/11, « Cloudy Bright (No Shadows) » f/8, « Heavy Overcast, Open Shade » f/5.6 ; « Use f/8 at 1/500 for backlit close-up subjects. » ; « Subject shaded from the sun but lighted by a large area of clear sky. » ; pour le TRI-X 320, à 1/500 s, une ouverture plus grande d'un cran à chaque rangée ; la fiche n'écrit nulle part « ISO » : la sensibilité de 400 vient du nom du film et, page 1, de la ligne « Film Speed 400 » des caractéristiques de l'appareil jetable « KODAK PROFESSIONAL TRI-X 400 Single Use Camera » (lu le 29 novembre 2026, relu le même jour)"
+    url: "https://kodakprofessional.com/sites/default/files/wysiwyg/film/f4017_trix_320400.pdf"
+    read: 2026-11-29
+  - id: wikipedia-sunny-16
+    group: "Physique, rendu et technique"
+    label: "Wikipedia, Sunny 16 rule, révision 1382475636 du 28 octobre 2026, la révision du jour (source secondaire, lue le 29 novembre 2026) : une méthode pour estimer l'exposition en plein jour sans posemètre ; « As the rule is based on incident light, rather than reflected light as with most camera light meters, very bright or very dark subjects are compensated for. » ; par beau soleil, f/16 et une vitesse égale à l'inverse de la sensibilité, pour un sujet en plein soleil ; à ISO 100, 1/100 s ou 1/125 s, la vitesse la plus proche sur certains appareils ; 1/250 s à f/11 équivaut à 1/125 s à f/16 ; section « Alternative rule », table des ouvertures : f/22 « Snow/sand », f/16 « Sunny », f/11 « Slight overcast », f/8 « Overcast », f/5.6 « Heavy overcast », f/4 « Open shade/sunset », « Add one stop » pour « Backlighting » ; la fiche F-4017 de Kodak citée pour le Tri-X 400"
+    url: "https://en.wikipedia.org/w/index.php?title=Sunny_16_rule&oldid=1382475636"
+    read: 2026-11-29
+  - id: sony-a6000-exposure-compensation-fr
+    group: "Constructeurs : manuels et pages techniques"
+    label: "Sony, Manuel d'aide ILCE-6000 (α6000) en français, Correct. exposition : « vous pouvez éclaircir ou assombrir l'image entière » vers le côté plus ou le côté moins ; « Vous pouvez régler l'exposition dans la plage de –5,0 EV à +5,0 EV. » ; « Si vous prenez un sujet dans des conditions extrêmement lumineuses ou sombres, ou lorsque vous utilisez le flash, il est possible que vous n'obteniez pas un effet satisfaisant. » ; en exposition manuelle, la correction n'agit que si l'ISO est sur ISO AUTO (apostrophes typographiques dans la page ; lu le 29 novembre 2026)"
+    url: "https://helpguide.sony.net/mig/Z001924A11/FR/contents/TP0000378571.html"
+    read: 2026-11-29
+  - id: sony-a6000-playback-display-fr
+    group: "Constructeurs : manuels et pages techniques"
+    label: "Sony, Manuel d'aide ILCE-6000 (α6000) en français, Changement d'affichage d'écran (pendant la lecture) : « L'affichage à l'écran change dans l'ordre « Info. affichage → Histogramme → Pas d'info affich → Info. affichage » à chaque pression sur la touche DISP. » ; la page ne décrit pas d'avertissement de surexposition (apostrophes typographiques dans la page ; lu le 29 novembre 2026) ; les 306 pages des deux sommaires du manuel, lues le même jour, n'en décrivent aucune, et le mot « neige » n'y apparaît pas"
+    url: "https://helpguide.sony.net/mig/Z001924A11/FR/contents/TP0000226946.html"
+    read: 2026-11-29
+  - id: canon-eos-r50-playback-info-fr
+    group: "Constructeurs : manuels et pages techniques"
+    label: "Canon, manuel de l'EOS R50 en français, Personnalisation de l'affichage des informations de lecture : menu « Aff. informations de lecture » ; histogramme « Luminosité » ou « RVB », changé par la touche INFO ; affichage Luminosité, « Si le nombre de pixels sur la gauche est trop élevé, les détails dans les ombres sont perdus, et si le nombre de pixels sur la droite est trop élevé, les détails dans les hautes lumières sont perdus. » ; affichage RVB, « si le nombre de pixels sur la droite est trop élevé, la couleur sera trop saturée sans aucune gradation » (lu le 29 novembre 2026)"
+    url: "https://cam.start.canon/fr/C011/manual/html/UG-07_Playback_0270.html"
+    read: 2026-11-29
+  - id: canon-eos-r50-playback-menu-fr
+    group: "Constructeurs : manuels et pages techniques"
+    label: "Canon, manuel de l'EOS R50 en français, Menus de l'onglet : Lecture : pages Lecture 1 à Lecture 4 ; Lecture 4, « Aff. informations de lecture », « Aff. Collim AF », « Quadrill. lecture », « Cont. Lect. Vidéo », « Sortie HDR HDMI » ; aucun réglage n'y nomme d'alerte de surexposition, et aucun titre du sommaire du manuel ne la nomme (lu le 29 novembre 2026) ; les 233 pages du sommaire, lues le même jour, n'en décrivent aucune, et ne parlent de la neige qu'une fois, à propos de l'autofocus (« Assombri par la pluie, la neige ou les nuages de poussière »)"
+    url: "https://cam.start.canon/fr/C011/manual/html/UG-07_Playback_0020.html"
+    read: 2026-11-29
   - id: wikipedia-polarizing-filter
     group: "Physique, rendu et technique"
     label: "Wikipedia, Polarizing filter (photography), révision 1382680188 du 29 octobre 2026, la révision du jour (source secondaire, lue le 22 novembre 2026) : « this effect is maximum at Brewster's angle, about 56° from the vertical for common glass » ; « In practice, reflections from non-metallic surfaces are strongly polarized when they leave the surface at an angle of about 30 to 40°. » ; « a picture taken in a direction at 90 degrees from the sun can take advantage of this polarization ». Pour ces deux dernières phrases, la page cite un article de Canon Academy, non lu."
