@@ -1618,15 +1618,15 @@ async function runProfile(browser, name, base, say, report) {
   // plus (essais, CI et contrôle final de la version 0.4.20 : de 0,93 à 1,07 sur des valeurs de 0,03 à 0,84), de 2/3 à
   // 3/2 en deçà, où la quantification sur 8 bits et le JPEG pèsent plus (de 0,85 à 1,16 sur des valeurs de 0,0013 à
   // 0,0046). Sur un carré en partie saturé, la photo borne ses pixels à 1 et sa moyenne passe sous la valeur d'avant le
-  // bruit : seule la borne haute vaut (de 0,97 à 1,00 sur des valeurs de 0,73 à 0,90) ; une valeur écrêtée (1 et
-  // au-delà) demande une moyenne relue de plus de 0,5. Ce que la comparaison voit : une mesure prise sur une autre image
-  // ou un autre carré (hors du centre, un retournement des lignes ; au centre exact du cadre, il ne déplace le carré que
-  // d'une ligne au plus : d'aucune sur 999 lignes, d'une sur 1500, cadre vertical) ; sans la division par le nombre de
-  // rendus (facteur de 16 au moins), là où la photo est sous 0,5 au point visé, la valeur, multipliée par ce nombre,
-  // sortant des bornes ou passant écrêtée sans que la moyenne relue dépasse 0,5 (de 0,06 à 0,26 à l'œil visé des étapes
-  // « défis » et « rafale », dans ces essais ; au centre de l'étape « photo et écran de revue », souvent clair, pas
-  // toujours) ; pour une valeur de 0,01 ou plus, sans l'exposition (facteur de 1,41 à +0,5 IL, l'exposition des trois
-  // étapes).
+  // bruit : seule la borne haute vaut (de 0,94 à 1,00 sur des valeurs de 0,73 à 0,98, CI du dernier commit de la version
+  // 0.4.20 comprise) ; une valeur écrêtée (1 et au-delà) demande une moyenne relue de plus de 0,5. Ce que la comparaison
+  // voit : une mesure prise sur une autre image ou un autre carré (hors du centre, un retournement des lignes ; au centre
+  // exact du cadre, il ne déplace le carré que d'une ligne au plus : d'aucune sur 999 lignes, d'une sur 1500, cadre
+  // vertical) ; sans la division par le nombre de rendus (facteur de 16 au moins), là où la photo est sous 0,5 au point
+  // visé, la valeur, multipliée par ce nombre, sortant des bornes ou passant écrêtée sans que la moyenne relue dépasse
+  // 0,5 (de 0,06 à 0,26 à l'œil visé des étapes « défis » et « rafale », dans ces essais ; au centre de l'étape « photo
+  // et écran de revue », souvent clair, pas toujours) ; pour une valeur de 0,01 ou plus, sans l'exposition (facteur de
+  // 1,41 à +0,5 IL, l'exposition des trois étapes).
   const noiseLine = /^Bruit au point visé, sur la photo\u00a0: ((excellent|acceptable|insuffisant) \(signal\/bruit \d+:1\)|hautes lumières écrêtées, pas de rapport signal\/bruit)$/;
   const bulletinNoise = () =>
     page.evaluate(async () => {
