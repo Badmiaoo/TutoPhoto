@@ -62,7 +62,7 @@ notions:
       explanation: "L'ISO éclaircit sans ajouter de lumière ; le bruit vient surtout du manque de lumière, et chaque IL d'ISO en plus coûte environ un IL de marge dans les hautes lumières ; les ISO étendus coûtent en qualité : plage dynamique réduite en bas, bruit et couleurs irrégulières en haut"
       simulator: "Même lumière captée, ISO variable : la luminosité change, le rapport signal/bruit presque pas (selon le profil d'appareil)"
       exercise: "ISO le plus bas utilisable à vitesse et ouverture imposées"
-    situations: [SIT-07, SIT-13, SIT-19]
+    situations: [SIT-07, SIT-19]
     sources: [dpreview-iso-invariance, pl-iso-invariance, canon-5ds-iso, nikon-z6-iso-button, wikipedia-film-speed, nikon-z6-iso-button-fr]
     since: v0.1
   - id: EXP-07
