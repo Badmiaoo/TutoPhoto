@@ -8,7 +8,7 @@
 >
 > Avant de s'appuyer sur un fait, relire la citation à l'adresse donnée. Les pages brutes, les PDF et les scripts de lecture étaient sur la machine de Claude et ne sont pas dans le dépôt : les manuels et la plupart des articles ne sont pas sous licence libre.
 >
-> Ce dossier rassemble ce que disent les sources ; il ne choisit ni les défis, ni leur forme, ni leur mise en œuvre, qui reviennent à la spécification (deuxième temps de la méthode, `docs/etat-des-travaux.md`, « Méthode »).
+> Ce dossier rassemble ce que disent les sources ; il ne choisit ni les défis, ni leur forme, ni leur mise en œuvre, qui reviennent à la spécification (deuxième temps de la méthode, `docs/etat-des-travaux.md`, « Méthode »). Cette spécification est écrite : `docs/specifications/situations-jouables.md` (version 0.4.29).
 
 Date de lecture de toutes les pages : 2026-11-29 (UTC) : entre 20 h 53 et 21 h 55 à la rédaction, entre 22 h 27 et 22 h 37 à la contre-vérification ; heure de chaque page en section 6.
 
