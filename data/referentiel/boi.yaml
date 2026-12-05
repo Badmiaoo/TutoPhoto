@@ -21,7 +21,7 @@ notions:
       simulator: "Déclencheur à deux niveaux, confirmation de netteté"
       exercise: "Faire le point, recadrer, déclencher sans relâcher"
     situations: [SIT-05]
-    sources: [nikon-z6-taking-photographs-fr, nikon-z6-sub-selector-fr, canon-eos-r50-basic-operations-fr]
+    sources: [nikon-z6-taking-photographs-fr, nikon-z6-sub-selector-fr, canon-eos-r50-basic-operations-fr, canon-eos-r50-af-operation-fr]
     since: v0.1
   - id: BOI-03
     title: "Viseur et écran"
