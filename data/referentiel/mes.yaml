@@ -54,7 +54,7 @@ notions:
       simulator: "Bouton de mémorisation, mesure puis rotation dans la scène"
       exercise: "Mesurer sur le visage, recadrer au tiers"
     situations: [SIT-03, SIT-19, SIT-30]
-    sources: [canon-eos-r50-ae-lock-fr]
+    sources: [canon-eos-r50-ae-lock-fr, canon-eos-r50-parts-fr, nikon-z6-sub-selector-fr, nikon-z6-defaults-fr, sony-a6000-parts-fr, sony-a6000-ael-button-fr, sony-a6000-ael-shutter-fr]
     since: v0.1
   - id: MES-06
     title: "Histogramme"

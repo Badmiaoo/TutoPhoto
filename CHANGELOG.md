@@ -12,6 +12,20 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.0.47] - 2026-12-05
+
+Fiches courtes des bases, ligne 1 de la file de la V2 : une notion N2 du boîtier, la mémorisation d'exposition. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
+
+### Ajouté
+
+- Fiche MES-05 (mémorisation d'exposition) : à quoi elle sert, le geste sur l'EOS R50, le Z 6 et l'A6000, ce qui est mémorisé selon le mode de mesure, les réglages du déclencheur à mi-course. Pas de section « Simulateur » (ni mémorisation ni mode de mesure). Exercice sur son boîtier : mesurer sur le visage, recadrer au tiers, comparer avec une photo sans mémorisation.
+- `data/sources.yaml` : trois pages du manuel d'aide de l'A6000 (pièces, bouton AEL, « AEL avec obturat. ») ; complétées : celles de l'EOS R50 et du Z 6 sur la mémorisation, les réglages par défaut du Z 6.
+
+### Modifié
+
+- `data/referentiel/mes.yaml` : les sources de MES-05.
+- `docs/etat-des-travaux.md`, `docs/propositions.md` : l'état et le choix.
+
 ## [1.0.46] - 2026-12-05
 
 Fiches courtes des bases, ligne 1 de la file de la V2 : la première notion N2, le bruit numérique. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
@@ -4186,6 +4200,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.0.47]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.46...v1.0.47
 [1.0.46]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.45...v1.0.46
 [1.0.45]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.44...v1.0.45
 [1.0.44]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.43...v1.0.44
