@@ -14,6 +14,7 @@ notions:
       simulator: "Mode lumière qui révèle sources et ombres"
       exercise: "Décrire la lumière de cinq scènes"
     situations: all
+    sources: [canon-snapshot-lesson-8-light, nikon-school-better-photos, tiffen-lowel-soft-light, wikipedia-color-temperature, polyhaven-autumn-hockey]
     since: v0.1
   - id: LUM-02
     title: "Lumière dure ou douce"
