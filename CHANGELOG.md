@@ -12,6 +12,25 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.0.24] - 2026-12-05
+
+Fiches courtes des bases, ligne 1 de la file de la V2 : RAW, JPEG ou HEIF ; qualité et taille d'image. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
+
+### Ajouté
+
+- Fiche BOI-16 (RAW, JPEG ou HEIF) : ce que contient un RAW et un JPEG, la marge du RAW pour les fortes corrections, le poids des fichiers, RAW + JPEG, le RAW compressé, le HEIF de l'EOS R50 (seulement en HDR PQ). Exercice « Rattraper un ciel trop clair », avec son boîtier.
+- Fiche BOI-17 (qualité et taille d'image) : les tailles en pixels de l'EOS R50, la compression du JPEG, la taille d'impression à 300 ppp, la marge de recadrage, le nombre de photos sur une carte de 32 Go. Exercice « Choisir la qualité pour un voyage », un calcul avec les chiffres de Canon.
+- Sans section « Simulateur » : TutoPhoto n'a ni choix du format ni choix de la qualité ; BOI-16 et BOI-17 ne sont donc pas comptées couvertes (31 notions).
+- `data/sources.yaml` : sept sources lues (EOS R50 : « Qualité d'image », « Prise de vue HDR », « Conversion de HEIF en JPEG », « Recadrage des images JPEG/HEIF » ; Z 6 : « Enregistrement NEF (RAW) », « Taille d'image » ; Wikipedia, « Raw image format »).
+
+### Modifié
+
+- `data/sources.yaml` : deux sources relues (caractéristiques de l'EOS R50, menu i du Z 6) ; la page de Canon sur le HEIF en 10 bits, introuvable (404), notée comme telle.
+- `data/referentiel/boi.yaml` : les sources de BOI-16 et BOI-17.
+- `docs/etat-des-travaux.md`, `docs/propositions.md` : l'état et les choix de la version.
+
+Essais : `scripts/validate.py`, `scripts/coverage.py`, `npm run build`, `scripts/changelog.py check` et `scripts/check_public.py --commits all` sans problème ; les pages construites relues, leurs renvois compris ; les calculs des exercices refaits. La CI joue « routine (pages) ». Aucun agent.
+
 ## [1.0.23] - 2026-12-05
 
 Fiche courte des bases, ligne 1 de la file de la V2 : formater sa carte. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
@@ -3815,6 +3834,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.0.24]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.23...v1.0.24
 [1.0.23]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.22...v1.0.23
 [1.0.22]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.21...v1.0.22
 [1.0.21]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.20...v1.0.21
