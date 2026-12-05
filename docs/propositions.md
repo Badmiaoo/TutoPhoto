@@ -1719,3 +1719,8 @@ Choix de la version 1.0.22 (fiches des bases) :
 Choix de la version 1.0.23 (fiches des bases) :
 1. BOI-21 (formater sa carte) avant BOI-16 et BOI-17 : niveau N1, trois pages de manuel suffisent ; BOI-16 (RAW, JPEG ou HEIF) et BOI-17 (qualité et taille d'image) demandent plus de sources et viennent ensuite. Sans section « Simulateur », TutoPhoto n'ayant pas de carte mémoire : l'exercice se fait avec son boîtier.
 2. BOI-21 : l'encadré « Pendant le formatage » de la page du Z 6 est illisible en français ; la fiche ne cite de Nikon que l'effacement et la sauvegarde, et le voyant d'accès d'après Canon.
+
+Choix de la version 1.0.24 (fiches des bases) :
+1. BOI-16 et BOI-17 dans une même version : les mêmes pages de manuel (qualité d'image, caractéristiques de l'EOS R50) servent aux deux. Sans section « Simulateur », TutoPhoto n'ayant ni choix du format ni choix de la qualité : les exercices se font avec son boîtier ou par le calcul.
+2. BOI-16 : le HEIF n'est présenté que comme l'EOS R50 le propose (en HDR PQ) ; les 10 bits du HEIF ne sont pas cités, leur page chez Canon étant introuvable (404). La marge du RAW s'appuie sur Wikipedia (source secondaire) et sur Nikon (réglages modifiables au traitement, 12 ou 14 bits) ; l'exercice demande de comparer, sans promettre de résultat.
+3. BOI-17 : la taille d'impression se calcule à 300 ppp, la base des tableaux de Nikon ; les nombres de photos par carte sont ceux de Canon, approchés, pour une carte de 32 Go.
