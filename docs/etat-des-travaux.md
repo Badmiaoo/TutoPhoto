@@ -9,7 +9,7 @@ L'ancienne page, longue, telle qu'elle était le 5 décembre 2026 : `git show 5e
 État au 5 décembre 2026.
 
 - **En ligne : version 1.0.3** (pull request 136, commit de fusion 76caad9, tag `v1.0.3`) : les fiches BOI-02 et MAP-08, le geste de la mise au point.
-- **Version 1.0.4, en cours** (branche `fiche-net-07`) : la fiche NET-07 (pourquoi c'est flou).
+- **Version 1.0.4, en cours** (pull request 137, branche `fiche-net-07`) : la fiche NET-07 (pourquoi c'est flou).
 - **La V1 est close** : une scène de parc, trois défis (SIT-01, SIT-05, SIT-06) ; le jalon `v1-min` à 17 notions sur 17. Avec la version 1.0.4 : 31 fiches (27 notions, 4 situations), 24 notions couvertes. Ce que fait le simulateur : `docs/recadrage-v2.md`, partie 1.
 - **Lignée** : la session des fiches courtes des bases d'après la version 1.0.3, profondeur 5 sur 8. La suivante sera à la profondeur 6.
 
