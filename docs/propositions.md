@@ -1633,3 +1633,8 @@ Choix de la version 1.0.1 (D28) :
 Choix de la version 1.0.2 (fiches des bases) :
 1. Trois fiches du mode M, les plus utiles à un néophyte parmi les notions N1 sans fiche, et que le simulateur montre déjà : EXP-07 (expositions équivalentes), BOI-09 (mode manuel), MES-09 (indicateur d'exposition en M). La mise au point et la composition viennent aux versions suivantes.
 2. Exercices de BOI-09 et MES-09 adaptés au parc, dont la lumière est fixe : ni concert ni lumière qui change.
+
+Choix de la version 1.0.3 (fiches des bases) :
+1. Deux fiches du geste de la mise au point, le premier que fait un néophyte : BOI-02 (déclencheur à mi-course) et MAP-08 (mémorisation AF, puis recadrer). NET-07 et CMP-04 viennent ensuite.
+2. MAP-08 : la limite du recadrage à grande ouverture est un calcul de TutoPhoto (S × cos a), tiré de la géométrie que donne Wikipedia ; l'exercice la montre à 2 m et f/1.4, sans le premier plan flou de la fiche du référentiel, que le parc n'a pas.
+3. BOI-02 : un exercice sur le vrai boîtier, en plus de celui du simulateur, qui n'a pas de déclencheur à deux positions.

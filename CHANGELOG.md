@@ -12,6 +12,22 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.0.3] - 2026-12-05
+
+Fiches courtes des bases, ligne 1 de la file de la V2 : le geste de la mise au point. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
+
+### Ajouté
+
+- Fiches BOI-02 (déclencheur à mi-course) et MAP-08 (mémorisation AF, mise au point puis recadrage) : une explication, une section « Simulateur » et un exercice chacune, sourcés par les manuels du Canon EOS R50 et du Nikon Z 6 et par Wikipedia. MAP-08 calcule, au 50 mm et à f/1.4 à 2 m, pourquoi le sujet recadré au bord sort de la zone nette, et pas au tiers. BOI-02 et MAP-08 ont leurs quatre briques : 23 notions couvertes.
+- `data/sources.yaml` : Wikipedia « Scheimpflug principle ».
+
+### Modifié
+
+- `data/referentiel/` : les sources de BOI-02 et MAP-08 ; `data/sources.yaml` : cinq pages des manuels de l'EOS R50 et du Z 6, relues le 5 décembre 2026.
+- `docs/etat-des-travaux.md`, `docs/propositions.md` : l'état et le choix de la version.
+
+Essais : `scripts/validate.py`, `scripts/coverage.py`, `npm run build`, `scripts/changelog.py check` et `scripts/check_public.py --commits all` sans problème ; la CI joue « routine (pages) ». Aucun agent.
+
 ## [1.0.2] - 2026-12-05
 
 Fiches courtes des bases, ligne 1 de la file de la V2 : trois fiches du mode M. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
@@ -3472,6 +3488,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.0.3]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.2...v1.0.3
 [1.0.2]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.1...v1.0.2
 [1.0.1]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/Badmiaoo/TutoPhoto/compare/v0.4.33...v1.0.0
