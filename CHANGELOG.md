@@ -12,6 +12,20 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.0.35] - 2026-12-05
+
+Fiches courtes des bases, ligne 1 de la file de la V2 : la dernière notion N1 de l'exposition sans fiche. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
+
+### Ajouté
+
+- Fiche EXP-14 (l'œil et l'appareil) : l'œil se règle à chaque regard, l'appareil prend une image avec un seul réglage ; hautes lumières et ombres écrêtées ; que faire (alerte et histogramme, correction, filtre gris dégradé, mode HDR de l'EOS R50). Exercice sur le papier puis sur le terrain : trois scènes contrastées. Pas de section « Simulateur » : il ne montre pas la scène vue à l'œil.
+- `data/sources.yaml` : Wikipedia « Human eye » et « Dynamic range », le manuel de l'EOS R50 (« Mode HDR »).
+
+### Modifié
+
+- `data/referentiel/exp.yaml` : les sources d'EXP-14 ; `data/sources.yaml` : Cambridge in Colour (« Cameras vs. The Human Eye »), derrière une protection anti-robots, non relue. Couverture inchangée : 36 notions (EXP-14 attend une fiche de SIT-03 ou de SIT-32).
+- `docs/etat-des-travaux.md`, `docs/propositions.md` : l'état et les choix de la version.
+
 ## [1.0.34] - 2026-12-05
 
 Fiches courtes des bases, ligne 1 de la file de la V2 : le mouvement et l'optique, après OPT-02 et OPT-04. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
@@ -4001,6 +4015,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.0.35]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.34...v1.0.35
 [1.0.34]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.33...v1.0.34
 [1.0.33]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.32...v1.0.33
 [1.0.32]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.31...v1.0.32
