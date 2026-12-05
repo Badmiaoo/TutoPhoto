@@ -1646,3 +1646,7 @@ Choix de la version 1.0.4 (fiches des bases) :
 Choix de la version 1.0.5 (fiches des bases) :
 1. Deux fiches : MAP-01 (plan de mise au point) et CMP-04 (horizon), la base de la mise au point et un minimum de composition ; CMP-01 (cadrer) vient ensuite.
 2. CMP-04 : le simulateur n'a pas de roulis ; l'exercice déplace l'horizon par l'inclinaison de l'appareil, repéré par les yeux du groupe (à la hauteur de l'appareil) sur la grille des tiers. MAP-01 : sans bague de mise au point, le toucher en AF-S déplace le plan.
+
+Choix de la version 1.0.6 (fiches des bases) :
+1. CMP-01 (cadrer) : la composition d'abord, comme le demande la file ; CMP-03 (lignes) et MAP-02 viennent ensuite.
+2. CMP-01 : le simulateur n'a pas de bouton pour tourner l'appareil ; l'exercice passe en cadre vertical en tenant le téléphone debout ou en rétrécissant la fenêtre du navigateur. Le format (3:2, 4:3, 16:9, 1:1) est expliqué avec l'EOS R50, sans simulateur.

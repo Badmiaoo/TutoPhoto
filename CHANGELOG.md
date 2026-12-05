@@ -12,6 +12,22 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.0.6] - 2026-12-05
+
+Fiche courte des bases, ligne 1 de la file de la V2 : cadrer. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
+
+### Ajouté
+
+- Fiche CMP-01 (cadrer) : ce qui entre dans le cadre (se rapprocher ou zoomer, parcourir les bords avant de déclencher), l'orientation, le format (celui de l'EOS R50). L'exercice fait trois cadrages pour trois intentions : le lieu à 24 mm, le groupe à 70 mm, Sophia seule en cadre vertical à 200 mm. Le simulateur n'a ni bouton d'orientation (le cadre suit la forme de l'écran) ni réglage du format : la fiche le dit. CMP-01 a ses quatre briques : 26 notions couvertes.
+- `data/sources.yaml` : deux guides de Nikon USA, Wikipedia « Page orientation », la page du format des images du manuel de l'EOS R50.
+
+### Modifié
+
+- `data/referentiel/cmp.yaml` : les sources de CMP-01 ; `data/sources.yaml` : Wikipedia « Angle of view », relue le 5 décembre 2026.
+- `docs/etat-des-travaux.md`, `docs/propositions.md` : l'état et les choix de la version.
+
+Essais : `scripts/validate.py`, `scripts/coverage.py`, `npm run build`, `scripts/changelog.py check` et `scripts/check_public.py --commits all` sans problème ; les cadrages de l'exercice vus dans le site construit (Chromium, Playwright, ordinateur, fenêtre étroite et Pixel 7 émulé) ; la CI joue « routine (pages) ». Aucun agent.
+
 ## [1.0.5] - 2026-12-05
 
 Fiches courtes des bases, ligne 1 de la file de la V2 : le plan de mise au point et l'horizon. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
@@ -3521,6 +3537,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.0.6]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.5...v1.0.6
 [1.0.5]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.4...v1.0.5
 [1.0.4]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.3...v1.0.4
 [1.0.3]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.2...v1.0.3
