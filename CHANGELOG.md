@@ -12,6 +12,21 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.0.39] - 2026-12-05
+
+Fiches courtes des bases, ligne 1 de la file de la V2 : le flash, après LUM-03 et LUM-06. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
+
+### Ajouté
+
+- Fiche LUM-09 (flash : portée et chute) : le nombre guide et la portée, calculée pour l'EOS R50 (nombre guide 6) à côté de la table du manuel ; la lumière qui baisse comme le carré de la distance, d'où le fond noir ; rapprocher le fond, la synchronisation lente, la correction d'exposition au flash. Exercice : un ami devant un fond lointain, puis contre un mur, puis en synchro lente, avec les écarts en IL calculés.
+- Fiche LUM-17 (yeux rouges) : la cause, la réduction des yeux rouges chez Canon et Nikon, la lumière de la pièce, le regard hors de l'axe, le flash éloigné de l'objectif ; le reflet blanc ou jaune chez un enfant, à montrer à un médecin. Exercice : quatre photos d'un ami au flash. Pas de section « Simulateur » dans les deux fiches : pas de flash dans le simulateur.
+- `data/sources.yaml` : Wikipedia (« Guide number », « Red-eye effect »), le manuel de l'EOS R50 (« Prise de vue avec le flash intégré »), Canon Asie SNAPSHOT (« Built-in Flash Techniques #4 », « Knowing the Different Parts of the Camera »), l'Académie américaine d'ophtalmologie ; relus et complétés : les caractéristiques et les réglages du flash de l'EOS R50, les modes de flash du Nikon Z 6 et du Z f.
+
+### Modifié
+
+- `data/referentiel/lum.yaml` : les sources de LUM-09 et de LUM-17. Couverture inchangée : 37 notions (leurs situations n'ont pas de fiche et elles n'ont pas de section « Simulateur »).
+- `docs/etat-des-travaux.md`, `docs/propositions.md` : l'état et les choix de la version.
+
 ## [1.0.38] - 2026-12-05
 
 Fiches courtes des bases, ligne 1 de la file de la V2 : la direction de la lumière et le contre-jour, après LUM-01. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
@@ -4059,6 +4074,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.0.39]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.38...v1.0.39
 [1.0.38]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.37...v1.0.38
 [1.0.37]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.36...v1.0.37
 [1.0.36]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.35...v1.0.36

@@ -1777,3 +1777,6 @@ Choix de la version 1.0.37 (fiches des bases) :
 
 Choix de la version 1.0.38 (fiches des bases) :
 1. LUM-03 (direction de la lumière) et LUM-06 (contre-jour et silhouettes) dans une même version, sans section « Simulateur » (une seule lumière de ciel couvert, ni contre-jour ni flash). Les directions et la texture viennent de Canon Asie (SNAPSHOT), la silhouette de Nikon États-Unis, le débouchage du portrait à contre-jour de Canon Asie ; la phrase de « Lesson 14 » qui associe contre-jour aux hommes et lumière de face aux femmes, contradictoire avec le reste de l'article, n'est pas reprise. Viennent LUM-04, 05, 07, 09 et 17.
+
+Choix de la version 1.0.39 (fiches des bases) :
+1. LUM-09 (flash : portée et chute) et LUM-17 (yeux rouges) dans une même version, avant LUM-04, LUM-05 et LUM-07 : le flash est un réglage du boîtier, et le manuel de l'EOS R50 le documente. Pas de section « Simulateur » (pas de flash dans le simulateur). Les portées sont calculées avec le nombre guide 6 de l'EOS R50, à côté de la table du manuel, un peu plus prudente, dont l'écart n'est pas expliqué. LUM-17 ajoute l'avis de l'Académie américaine d'ophtalmologie sur le reflet blanc ou jaune chez un enfant ; la correction après coup, de la retouche, n'est que nommée.
