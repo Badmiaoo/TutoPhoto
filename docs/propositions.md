@@ -1757,3 +1757,6 @@ Choix de la version 1.0.31 (fiches des bases) :
 
 Choix de la version 1.0.32 (fiches des bases) :
 1. OPT-01 (focale et angle de champ) et OPT-05 (luminosité d'un objectif) dans une même version, avant MVT-10 : l'optique se sourçait avec des pages lues dans la session. Les sources d'OPT-01 dans le référentiel (PetaPixel, Photography Life) étant protégées contre les lecteurs automatiques, la fiche s'appuie sur Wikipedia et Nikon School. Le zoom du simulateur ouvrant à f/1.4 partout, l'exercice d'OPT-05 imite un zoom à ouverture variable en changeant l'ouverture à la main.
+
+Choix de la version 1.0.33 (fiches des bases) :
+1. OPT-02 (taille de capteur) et OPT-04 (familles d'objectifs) dans une même version, avant MVT-10. OPT-02 a une section « Simulateur » : son exercice compare la zone nette du Nikon Z 6 et de l'EOS R50 à cadrage égal ; il dépend des trois boîtiers du simulateur et sera à reprendre quand il n'y en aura plus qu'un. Le bruit n'y est pas comparé, le simulateur le tirant de mesures propres à chaque boîtier. OPT-04 : la liste d'objectifs du voyage est celle de Nikon School (2013), sans prix ni poids.

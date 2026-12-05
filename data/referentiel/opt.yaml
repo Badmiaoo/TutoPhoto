@@ -23,6 +23,7 @@ notions:
       simulator: "Profils plein format, APS-C, Micro 4/3, 1 pouce"
       exercise: "Même cadrage sur deux formats"
     situations: [SIT-08]
+    sources: [wikipedia-image-sensor-format, nikon-school-better-photos, canon-eos-r50-specifications-fr]
     since: v0.1
   - id: OPT-03
     title: "Équivalences entre formats"
@@ -43,6 +44,7 @@ notions:
       simulator: "Sac d'objectifs virtuels"
       exercise: "Choisir deux objectifs pour un voyage"
     situations: [SIT-08, SIT-24, SIT-36, SIT-38]
+    sources: [wikipedia-wide-angle-lens, wikipedia-prime-lens, wikipedia-zoom-lens, wikipedia-macro-photography, wikipedia-fisheye-lens, nikon-school-better-photos]
     since: v0.1
   - id: OPT-05
     title: "Luminosité d'un objectif"
