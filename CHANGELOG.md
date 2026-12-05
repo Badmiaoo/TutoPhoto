@@ -12,6 +12,21 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.0.33] - 2026-12-05
+
+Fiches courtes des bases, ligne 1 de la file de la V2 : l'optique, après OPT-01 et OPT-05. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
+
+### Ajouté
+
+- Fiche OPT-02 (taille de capteur) : coefficient de recadrage et focale équivalente, profondeur de champ et bruit selon ce qu'on compare. Exercice mesuré dans le site construit : Sophia à f/2.8, zone nette d'environ 1 m au Z 6 à 85 mm, de 5,7 à 7,5 m à l'EOS R50 à 50 mm, de 6,2 à 6,8 m à l'EOS R50 à 85 mm, de 5,8 à 7,3 m au Z 6 à f/4.5 et ISO 250.
+- Fiche OPT-04 (familles d'objectifs) : standard, grand-angle, téléobjectif, focale fixe, zoom, macro, fisheye. Exercice : le cadre de l'EOS R50 à 18 puis 200 mm, puis deux objectifs pour un voyage, dans la liste de Nikon School.
+- `data/sources.yaml` : Wikipedia « Wide-angle lens », « Prime lens », « Macro photography » et « Fisheye lens ».
+
+### Modifié
+
+- `data/sources.yaml` : « Image sensor format », Nikon School, les caractéristiques de l'EOS R50 et « Zoom lens », relus ; `data/referentiel/opt.yaml` : les sources d'OPT-02 et d'OPT-04. Couverture inchangée (35 notions).
+- `docs/etat-des-travaux.md`, `docs/propositions.md` : l'état et les choix de la version.
+
 ## [1.0.32] - 2026-12-05
 
 Fiches courtes des bases, ligne 1 de la file de la V2 : l'optique, après le bougé. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
@@ -3971,6 +3986,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.0.33]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.32...v1.0.33
 [1.0.32]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.31...v1.0.32
 [1.0.31]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.30...v1.0.31
 [1.0.30]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.29...v1.0.30
