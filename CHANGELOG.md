@@ -16,6 +16,10 @@ Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré
 
 Le recadrage de la V2, demandé par Julien le 5 décembre 2026 (« Je pense qu'on peut dire que la v1 s'arrête là. Et on redéfini la v2. », `docs/historique.md`) : un état des lieux, `docs/recadrage-v2.md`, puis les questions du recadrage posées à Julien par questions à choix. Documentation seule : au site, ne change que le numéro de version. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z ; ce que la fin de la V1 change au numéro (« X : 0 jusqu'à la publication de la V1 ») est une des questions du recadrage.
 
+### Ajouté
+
+- `docs/recadrage-v2.md` : l'état des lieux, écrit pour Julien, daté du 5 décembre 2026, chaque fait renvoyant à sa source dans le dépôt ou sur le site publié : ce que le site fait aujourd'hui pour un débutant, essayé dans Chromium (les fenêtres « Défis », « Exposition », « Boîtier de référence », « Aperçu dans le viseur », « Mise au point » et « Mode de déclenchement », une photo et son écran de revue) ; ce que contient la V1, avec la couverture de `scripts/coverage.py` ; les 67 versions depuis le 15 novembre 2026, classées par les dossiers que change chacune, dont les 13 dernières sans changement dans le simulateur ; ce qui attend ; ce qui a éloigné le travail de l'essentiel (la règle des sources, les trois boîtiers et leurs manuels, la méthode à plusieurs agents, les refontes avant les fonctions, les choix notés) ; ce que coûte la méthode (agents des versions 0.4.23 à 0.4.33, mots des pages de suivi aux tags v0.3.58 et v0.4.33, arrêts par la limite d'usage hebdomadaire ; le coût en argent, « Je ne sais pas ») ; les sept questions du recadrage.
+
 ### Modifié
 
 - `docs/etat-des-travaux.md` : la fin de la version 0.4.33 relue (« En ligne ») ; la spécification de la version 0.4.33 dite publiée ; le recadrage en cours ; « Lignée des sessions » réécrite en un état, sans récit (les créations précédentes restent dans l'historique de git de la page).
