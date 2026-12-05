@@ -12,6 +12,7 @@ notions:
       simulator: "Exercice inverse : retrouver les réglages d'une image produite par le moteur"
       exercise: "Retrouver les réglages de dix images"
     situations: all
+    sources: [nikon-usa-john-shaw-vision, nikon-usa-composition-guidelines, canon-eos-r50-av-fr, canon-eos-r50-tv-fr, canon-eos-r50-iso-fr, nikon-school-better-photos, canon-eos-r50-playback-fr, canon-snapshot-showcase-works]
     since: v0.1
   - id: LEC-02
     title: "Critiquer ses photos"
@@ -21,6 +22,7 @@ notions:
       simulator: "Bulletin du moteur et grille d'auto-évaluation"
       exercise: "Critiquer cinq de ses photos, puis comparer au bulletin"
     situations: all
+    sources: [nikon-usa-composition-guidelines, nikon-usa-john-shaw-vision, nikon-usa-top-10-photo-tips, canon-eos-r50-playback-info-fr, canon-snapshot-showcase-works, canon-snapshot-3-simple-tips, canon-eos-r50-rating-fr]
     since: v0.1
   - id: LEC-03
     title: "Culture photographique"
