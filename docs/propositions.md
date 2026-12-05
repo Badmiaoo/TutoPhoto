@@ -1670,3 +1670,8 @@ Choix de la version 1.0.10 (fiches des bases) :
 Choix de la version 1.0.11 (fiches des bases) :
 1. CMP-03 (lignes) avant CMP-06 et CMP-07 : la composition d'abord, et sa source se lit (Nikon USA) ; CMP-07 demande une hauteur d'appareil que le simulateur fixe à 1,6 m.
 2. CMP-03 : pas de section « Simulateur » ni de lignes surlignées, comme le prévoyait le référentiel : le parc n'a ni allée ni route ; l'exercice se fait dehors avec son boîtier.
+
+Choix de la version 1.0.12 (fiches des bases) :
+1. CMP-10 (direction et espace) avant CMP-06, CMP-07 et CMP-13 : niveau N1, sa source se lit (Nikon USA), et le promeneur du parc, qui marche de profil, en fait un exercice du simulateur ; CMP-07 demande une hauteur d'appareil que le simulateur fixe à 1,6 m.
+2. CMP-10 : l'exercice du simulateur porte sur le mouvement seulement (le promeneur, appareil tourné vers la gauche, Dennis hors du cadre, 85 mm, 1/400 s) ; le regard de côté se travaille dehors, le parc n'ayant pas de personnage qui regarde vers un côté du cadre.
+3. MAP-19 corrigée : recharger la page d'abord, puis régler, car le rechargement remet les molettes à leur valeur de départ.
