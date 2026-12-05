@@ -12,6 +12,21 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.0.31] - 2026-12-05
+
+Fiches courtes des bases, ligne 1 de la file de la V2 : la fin du bougé, après MVT-02 et MVT-03. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
+
+### Ajouté
+
+- Fiche MVT-04 (ce que la stabilisation ne fait pas) : elle compense les petits tremblements de la main, pas le mouvement du sujet ni les grands mouvements de l'appareil ; à couper sur trépied. Section « Simulateur » : l'appareil du simulateur ne bouge jamais, comme parfaitement stabilisé. Exercice mesuré dans le site construit : le chien à 1/13 s (64 px de traînée, décor net), puis figé à 1/800 s et ISO 800.
+- Fiche MVT-12 (trépied et appuis) : quand le trépied s'impose, colonne centrale basse, poids suspendu, retardateur de 2 s ou télécommande, appuis de fortune. Exercice : une pose de 2 s (f/108 au parc à ISO 100, d'où « M · +4,5 IL » à f/22 dans le simulateur), puis sur son boîtier, avec et sans trépied.
+- `data/sources.yaml` : l'article de Nikon États-Unis sur les feux d'artifice (colonne centrale), la page du trépied Element Traveller de Manfrotto (crochet pour un poids), la temporisation de l'exposition du Z 6.
+
+### Modifié
+
+- `data/sources.yaml` : Image stabilization, Shutter speed, Nikon School, Canon Asie, le retardateur de l'EOS R50, la réduction de vibration et les poses longues du Z 6, relus ; `data/referentiel/mvt.yaml` : les sources de MVT-04 et MVT-12. Couverture inchangée (35 notions).
+- `docs/etat-des-travaux.md`, `docs/propositions.md` : l'état et les choix de la version.
+
 ## [1.0.30] - 2026-12-05
 
 Fiches courtes des bases, ligne 1 de la file de la V2 : le bougé, premières notions N1 du domaine du mouvement après MVT-01. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
@@ -3941,6 +3956,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.0.31]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.30...v1.0.31
 [1.0.30]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.29...v1.0.30
 [1.0.29]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.28...v1.0.29
 [1.0.28]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.27...v1.0.28
