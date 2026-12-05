@@ -8,9 +8,9 @@ L'ancienne page, longue, telle qu'elle était le 5 décembre 2026 : `git show 5e
 
 État au 5 décembre 2026.
 
-- **Dernière version : 1.0.33** (pull request 166, branche `fiches-opt-02-04` ; en ligne dès sa fusion, tag `v1.0.33`, à vérifier par `git tag`) : les fiches OPT-02 (taille de capteur) et OPT-04 (familles d'objectifs). La précédente, 1.0.32 (pull request 165, tag `v1.0.32`, vérifié le 5 décembre 2026), est en ligne : les fiches OPT-01 et OPT-05.
+- **Dernière version : 1.0.33** (pull request 166, branche `fiches-opt-02-04` ; tag `v1.0.33`, vérifié le 5 décembre 2026, en ligne) : les fiches OPT-02 (taille de capteur) et OPT-04 (familles d'objectifs). La précédente, 1.0.32 (pull request 165, tag `v1.0.32`, vérifié le 5 décembre 2026), est en ligne : les fiches OPT-01 et OPT-05.
 - **La V1 est close** : une scène de parc, trois défis (SIT-01, SIT-05, SIT-06) ; le jalon `v1-min` à 17 notions sur 17. Avec la version 1.0.33 : 72 fiches (68 notions, 4 situations), 35 notions couvertes (BOI-03, CMP-04, CMP-05, CMP-06, CMP-10, MAP-07, EXP-01, EXP-03, MVT-04, OPT-01, OPT-02, OPT-04 et OPT-05 attendent la fiche d'une de leurs situations ; MAP-02, CMP-03, CMP-07, BOI-30, BOI-04, BOI-05, BOI-21, BOI-16, BOI-17, BOI-22, BOI-23, BOI-35, MES-01, MES-02, MVT-02, MVT-03 et MVT-12 n'ont pas de section « Simulateur »). Ce que fait le simulateur : `docs/recadrage-v2.md`, partie 1. L'exercice d'OPT-02, comme ceux de BOI-28 et d'OPT-01, compare les boîtiers du simulateur : à reprendre quand il n'y en aura plus qu'un.
-- **Lignée** : la session des fiches courtes des bases d'après la version 1.0.32, profondeur 6 ; après la fusion, elle crée la suivante, à la profondeur 7, qui fera créer la sienne par la session de départ (« Mandat en cours »).
+- **Lignée** : la session des fiches courtes des bases d'après la version 1.0.33, profondeur 7 ; en cours : les fiches MVT-10 et OPT-15 (version 1.0.34, branche `fiches-mvt-10-opt-15`) ; après la fusion, elle fait créer la suivante par la session de départ, qui repart à la profondeur 1 (« Mandat en cours »).
 
 ## File de travail (V2)
 
