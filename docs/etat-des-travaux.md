@@ -10,7 +10,7 @@ L'ancienne page, longue, telle qu'elle était le 5 décembre 2026 : `git show 5e
 
 - **Dernière version : 1.0.32** (pull request 165, branche `fiches-opt-01-05` ; en ligne dès sa fusion, tag `v1.0.32`, à vérifier par `git tag`) : les fiches OPT-01 (focale et angle de champ) et OPT-05 (luminosité d'un objectif). La précédente, 1.0.31 (pull request 164, tag `v1.0.31`, vérifié le 5 décembre 2026), est en ligne : les fiches MVT-04 et MVT-12.
 - **La V1 est close** : une scène de parc, trois défis (SIT-01, SIT-05, SIT-06) ; le jalon `v1-min` à 17 notions sur 17. Avec la version 1.0.32 : 70 fiches (66 notions, 4 situations), 35 notions couvertes (BOI-03, CMP-04, CMP-05, CMP-06, CMP-10, MAP-07, EXP-01, EXP-03, MVT-04, OPT-01 et OPT-05 attendent la fiche d'une de leurs situations ; MAP-02, CMP-03, CMP-07, BOI-30, BOI-04, BOI-05, BOI-21, BOI-16, BOI-17, BOI-22, BOI-23, BOI-35, MES-01, MES-02, MVT-02, MVT-03 et MVT-12 n'ont pas de section « Simulateur »). Ce que fait le simulateur : `docs/recadrage-v2.md`, partie 1.
-- **Lignée** : la session des fiches courtes des bases d'après la version 1.0.31, profondeur 5 ; après la fusion, elle crée la suivante, à la profondeur 6.
+- **Lignée** : la session des fiches courtes des bases d'après la version 1.0.32, profondeur 6 ; en cours : les fiches OPT-02 et OPT-04 (version 1.0.33, branche `fiches-opt-02-04`) ; après la fusion, elle crée la suivante, à la profondeur 7.
 
 ## File de travail (V2)
 
