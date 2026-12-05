@@ -1786,3 +1786,6 @@ Choix de la version 1.0.40 (fiches des bases) :
 
 Choix de la version 1.0.41 (fiches des bases) :
 1. COU-04 (balance créative) et COU-05 (styles d'image) dans une même version, avant LUM-05 et LUM-07, sans section « Simulateur » (ni balance des blancs ni style d'image dans le simulateur). L'exercice de COU-05 compare quatre styles au lieu de « choisir un profil pour juger l'exposition » : les sources lues ne disent pas quel style aide à juger l'exposition. La source indirecte de COU-05 (Print Studio Pro, jamais lue) est remplacée par le manuel de l'EOS R50 et retirée de `data/sources.yaml` ; pour le RAW, la fiche cite Nikon, le manuel de l'EOS R50 lu ne le disant pas.
+
+Choix de la version 1.0.42 (fiches des bases) :
+1. LUM-05 (météo et lumière) et LUM-07 (lumière de fenêtre) dans une même version, sans section « Simulateur » (ni météo ni fenêtre dans le simulateur). LUM-05 donne les deux valeurs de correction pour le brouillard, +1/3 (Canon) et environ une valeur (Nikon), sans trancher, et renvoie à l'écran ; l'exercice reprend f/16 et ISO 200, les réglages du photographe de Canon. Pour la distance à la fenêtre, LUM-07 ne dit que « près de la fenêtre » : les sources lues ne donnent ni distance ni loi de baisse de la lumière. Viennent PLA-06 à PLA-08, puis LEC-01 et LEC-02.
