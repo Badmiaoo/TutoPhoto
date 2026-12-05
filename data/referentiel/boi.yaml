@@ -326,6 +326,7 @@ notions:
       simulator: "Lecture avec loupe à 100 %, histogramme et alertes"
       exercise: "Trier cinq photos nettes ou floues en lecture, sans ordinateur"
     situations: [SIT-05, SIT-37]
+    sources: [canon-eos-r50-playback-fr, canon-eos-r50-magnified-view-fr, canon-eos-r50-af-point-display-fr, canon-eos-r50-screen-brightness-fr, nikon-z6-playback-zoom-fr, nikon-z6-photo-information-fr]
     since: v0.2
   - id: BOI-30
     title: "Réglage dioptrique du viseur"
