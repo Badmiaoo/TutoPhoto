@@ -12,6 +12,22 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.0.23] - 2026-12-05
+
+Fiche courte des bases, ligne 1 de la file de la V2 : formater sa carte. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
+
+### Ajouté
+
+- Fiche BOI-21 (formater sa carte) : le formatage efface tout, même les images protégées, donc sauvegarder d'abord ; formater dans l'appareil une carte neuve ou formatée ailleurs ; où le trouver sur l'EOS R50 et le Z 6 ; le formatage de bas niveau de l'EOS R50 ; ne pas toucher à la carte quand le voyant d'accès est allumé. Exercice « Préparer sa carte pour une journée de prise de vue », avec son boîtier. Sans section « Simulateur » : TutoPhoto n'a pas de carte mémoire ; BOI-21 n'est donc pas comptée couverte (31 notions).
+- `data/sources.yaml` : trois pages lues (EOS R50 : « Formatage de la carte », « Insertion/Retrait de la batterie et de la carte » ; Z 6 : « Formater la carte mémoire »).
+
+### Modifié
+
+- `data/referentiel/boi.yaml` : les sources de BOI-21.
+- `docs/etat-des-travaux.md`, `docs/propositions.md` : l'état et les choix de la version.
+
+Essais : `scripts/validate.py`, `scripts/coverage.py`, `npm run build`, `scripts/changelog.py check` et `scripts/check_public.py --commits all` sans problème ; la page construite relue, son renvoi à la fiche BOI-29 compris ; la CI joue « routine (pages) ». Aucun agent.
+
 ## [1.0.22] - 2026-12-05
 
 Fiche courte des bases, ligne 1 de la file de la V2 : les modes auto et scènes. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
@@ -3799,6 +3815,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.0.23]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.22...v1.0.23
 [1.0.22]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.21...v1.0.22
 [1.0.21]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.20...v1.0.21
 [1.0.20]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.19...v1.0.20
