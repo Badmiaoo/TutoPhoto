@@ -1624,3 +1624,8 @@ Choix de la session du recadrage :
 6. Les spécifications faites (bougé de la main, situations jouables, aides d'exposition du viseur) gardées, simplifiées à leur mise en œuvre d'après le recadrage, sans nouvelle relecture à la source.
 7. Le Sujet 54 réduit à une mise à jour courte de `docs/architecture.md`, après le Sujet 40.
 8. `CLAUDE.md` : la construction (`npm run build`) aussi avant une pull request qui touche `content/`, une fiche mal balisée arrêtant la construction.
+
+Choix de la version 1.0.1 (D28) :
+1. Trois sections « Situation réelle » et non six : la règle en demandait deux langues jusqu'à la version 0.3.59.
+2. Les anciens renvois d'EXP-04 (SIT-04, SIT-18), EXP-05 (SIT-17) et EXP-06 (SIT-07, SIT-19) disparaissent avec `situations: all` ; les fiches renvoient à SIT-01, SIT-05 et SIT-06, rédigées.
+3. EXP-06 ne renvoie à aucun défi : la scène du parc a une lumière fixe, l'ISO y reste bas.

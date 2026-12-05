@@ -17,3 +17,7 @@ La molette « Vitesse » va de 30 s à 1/4000 s par tiers de cran ; le Z 6 va ju
 ## Exercice
 
 En mode M, sans ISO auto, à ISO 100 et avec la correction d'exposition à « ±0,0 IL », règle f/4 et 1/400 s, puis passe à f/8 : l'indicateur descend de deux IL, de −0,2 à −2,2 IL. Retrouve l'exposition de départ par la seule vitesse. Sur la molette « Vitesse », « + » allonge la pose et « − » la raccourcit. Réponse : 1/100 s, l'indicateur revient à −0,2 IL ; la pose est quatre fois plus longue, car f/4 → f/8 fait deux crans, soit quatre fois moins de lumière.
+
+## Situation réelle
+
+Un enfant ou un chien qui court : une pose courte fige le mouvement, comme au sport ; 1/500 s et 1/250 s servent à photographier net des personnes en mouvement dans la vie courante, et à partir de 1/125 s la pose ne fige plus le mouvement ([Wikipedia, « Shutter speed », révision 1382495283](https://en.wikipedia.org/w/index.php?title=Shutter_speed&oldid=1382495283), source secondaire, relue le 5 décembre 2026). Une pose plus longue, en suivant le sujet avec le boîtier (filé), le garde à peu près net sur un fond flou (même source). À l'inverse, à 1/30 s et plus lent, une photo nette demande normalement un trépied ou un stabilisateur, et le stabilisateur ne corrige pas le flou d'un sujet qui bouge (même source). Dans le simulateur : SIT-06 (enfant ou chien qui court).

@@ -12,6 +12,22 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.0.1] - 2026-12-05
+
+D28, première ligne de la file de la V2 : EXP-04, EXP-05 et EXP-06 valent pour toutes les situations. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
+
+### Ajouté
+
+- Fiches EXP-04, EXP-05 et EXP-06 : une section « Situation réelle », courte et sourcée. Ouverture : grande pour un portrait sur fond flou, petite pour tout avoir net, avec la diffraction. Vitesse : 1/500 à 1/250 s pour figer une personne qui bouge, le filé, un trépied ou un stabilisateur à 1/30 s et plus lent. ISO : le monter quand la lumière manque, au prix du bruit.
+
+### Modifié
+
+- `data/referentiel/exp.yaml` : `situations: all` pour EXP-04, EXP-05 et EXP-06 ; le jalon `v1-min` passe à 17 notions sur 17.
+- `data/sources.yaml` : les entrées de Wikipedia « F-number », « Shutter speed » et de la page de la commande ISO du Z 6 en français, relues le 5 décembre 2026 pour ces sections.
+- `docs/etat-des-travaux.md`, `docs/propositions.md` : l'état et les choix de la version.
+
+Essais : `scripts/validate.py`, `scripts/coverage.py`, `npm run build`, `scripts/changelog.py check` et `scripts/check_public.py --commits all` sans problème ; la CI joue « routine (pages) ». Aucun agent.
+
 ## [1.0.0] - 2026-12-05
 
 La fin de la V1 et le recadrage de la V2, décidés par Julien le 5 décembre 2026 : un état des lieux, puis quatorze questions à choix, dont il a validé le résultat (`docs/historique.md`). Documentation seule : au site, ne change que le numéro de version. Numérotation : X passe à 1 avec la fin de la V1 (réponse « 1.0.0 maintenant »).
@@ -3440,6 +3456,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.0.1]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/Badmiaoo/TutoPhoto/compare/v0.4.33...v1.0.0
 [0.4.33]: https://github.com/Badmiaoo/TutoPhoto/compare/v0.4.32...v0.4.33
 [0.4.32]: https://github.com/Badmiaoo/TutoPhoto/compare/v0.4.31...v0.4.32
