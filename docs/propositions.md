@@ -1707,3 +1707,7 @@ Choix de la version 1.0.19 (fiches des bases) :
 Choix de la version 1.0.20 (fiches des bases) :
 1. BOI-04 (aides à l'affichage) après BOI-03 : niveau N1, premier nommé dans la file ; sans section « Simulateur », TutoPhoto n'ayant ni niveau ni histogramme en direct (sa grille a déjà la fiche CMP-02) : l'exercice se fait avec son boîtier.
 2. BOI-04 : ce que montre un niveau (roulis, tangage) vient du manuel du Nikon D850, un boîtier voisin, faute d'une description dans ceux du Z 6 et de l'EOS R50 ; la fiche le dit.
+
+Choix de la version 1.0.21 (fiches des bases) :
+1. BOI-01 (anatomie du boîtier) après BOI-04 : niveau N1, premier nommé dans la file, et le simulateur aide (son panneau tient lieu de commandes : la fiche dit ce que chaque bouton remplace).
+2. BOI-01 : l'exercice du référentiel (« Trouve le réglage » chronométré) se fait sur son boîtier, avec la page des pièces de son manuel, puis dans TutoPhoto pour l'ordre des gestes ; les noms de Sony manquent, son guide d'aide refusant l'accès automatisé.

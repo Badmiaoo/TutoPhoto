@@ -12,6 +12,23 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.0.21] - 2026-12-05
+
+Fiche courte des bases, ligne 1 de la file de la V2 : l'anatomie du boîtier. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
+
+### Ajouté
+
+- Fiche BOI-01 (anatomie du boîtier) : le déclencheur, la molette des modes, les molettes (une sur l'EOS R50, deux sur le Z 6), les touches et leurs seconds rôles, le viseur et l'écran, la prise en main, d'après les pages des pièces des manuels de l'EOS R50 et du Z 6 ; les noms de Sony n'y sont pas, son guide d'aide n'ayant pas pu être lu. Section « Simulateur » : ce que chaque bouton du panneau remplace. Exercice « Trouve le réglage », chronométré, sur son boîtier puis dans TutoPhoto, mesuré dans le site construit : en A, f/4 et +1,0 IL, la vitesse affichée est 1/200 s ; en M sans ISO auto, f/8, 1/250 s et ISO 400, « M · +0,5 IL ». BOI-01 est comptée couverte (31 notions).
+- `data/sources.yaml` : les pages « Nom des pièces » de l'EOS R50 et « Nomenclature de l'appareil photo » du Z 6.
+
+### Modifié
+
+- `data/referentiel/boi.yaml` : les sources de BOI-01.
+- `data/sources.yaml` : cinq pages relues (EOS R50 : opérations de base, mode M ; Z 6 : sélecteur de mode, commande ISO, commandes de l'appareil photo), leurs citations ajoutées.
+- `docs/etat-des-travaux.md`, `docs/propositions.md` : l'état et les choix de la version.
+
+Essais : `scripts/validate.py`, `scripts/coverage.py`, `npm run build`, `scripts/changelog.py check` et `scripts/check_public.py --commits all` sans problème ; le panneau et les deux valeurs de l'exercice relevés dans Chromium, en rendu logiciel ; la CI joue « routine (pages) ». Aucun agent.
+
 ## [1.0.20] - 2026-12-05
 
 Fiche courte des bases, ligne 1 de la file de la V2 : les aides à l'affichage. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
@@ -3765,6 +3782,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.0.21]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.20...v1.0.21
 [1.0.20]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.19...v1.0.20
 [1.0.19]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.18...v1.0.19
 [1.0.18]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.17...v1.0.18
