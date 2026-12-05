@@ -597,7 +597,7 @@ Dans TutoPhoto :
 - **Photo et écran de revue.** Pas de grille. Les réglages par défaut, l'image du viseur, la photo et les trois défis ne changent pas.
 
 Décisions de Julien du 12 novembre 2026, sur les choix que Claude avait faits sans lui (`docs/propositions.md`, section 4) :
-- les mêmes grilles pour tous les boîtiers, et non la copie du menu de chacun : « Mmmh en vrai les grilles sont des outils plutôt "global" ça fait partie de la composition et en vrai tous les boitiers ont les mêmes. Donc faisons les même pour tous les boitiers, 3*3 9*9 ect.. tous les plus communes ». Les grilles retenues sont celles que les manuels lus nomment ou montrent ; aucune page lue ne nomme une grille « 9*9 », et je ne sais pas si Julien désignait par là les neuf cases de la grille 3 × 3 : elle n'est pas ajoutée ;
+- les mêmes grilles pour tous les boîtiers, et non la copie du menu de chacun : « Mmmh en vrai les grilles sont des outils plutôt "global" ça fait partie de la composition et en vrai tous les boitiers ont les mêmes. Donc faisons les même pour tous les boitiers, 3*3 9*9 ect.. tous les plus communes ». Les grilles retenues sont celles que les manuels lus nomment ou montrent ; aucune page lue ne nomme une grille « 9*9 », et je ne sais pas si Julien désignait par là les neuf cases de la grille 3 × 3 : elle n'est pas ajoutée (Julien, le 5 décembre 2026 : « C'est que j'ai dû dire une bêtise. », `docs/historique.md` : la question est close) ;
 - la grille masquée quand la loupe agrandit l'image ;
 - pas de grille sur la photo ni sur l'écran de revue ;
 - CMP-02 ajoutée au jalon de la V1 minimale et citée dans la fiche de SIT-01.
