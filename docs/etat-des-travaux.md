@@ -8,16 +8,16 @@ L'ancienne page, longue, telle qu'elle était le 5 décembre 2026 : `git show 5e
 
 État au 5 décembre 2026.
 
-- **En ligne : version 1.0.2** (pull request 135, commit de fusion a2de5b4, tag `v1.0.2`) : les fiches EXP-07, BOI-09 et MES-09, le mode M.
-- **Version 1.0.3, en cours** (pull request 136, branche `fiches-bases-map`) : les fiches BOI-02 (déclencheur à mi-course) et MAP-08 (mémorisation AF, puis recadrer).
-- **La V1 est close** : une scène de parc, trois défis (SIT-01, SIT-05, SIT-06) ; le jalon `v1-min` à 17 notions sur 17. Avec la version 1.0.3 : 30 fiches (26 notions, 4 situations), 23 notions couvertes. Ce que fait le simulateur : `docs/recadrage-v2.md`, partie 1.
-- **Lignée** : la session « TutoPhoto : fiches courtes des bases, mise au point et composition (après la version 1.0.2) », profondeur 4 sur 8. La suivante sera à la profondeur 5.
+- **En ligne : version 1.0.3** (pull request 136, commit de fusion 76caad9, tag `v1.0.3`) : les fiches BOI-02 et MAP-08, le geste de la mise au point.
+- **Version 1.0.4, en cours** (branche `fiche-net-07`) : la fiche NET-07 (pourquoi c'est flou).
+- **La V1 est close** : une scène de parc, trois défis (SIT-01, SIT-05, SIT-06) ; le jalon `v1-min` à 17 notions sur 17. Avec la version 1.0.4 : 31 fiches (27 notions, 4 situations), 24 notions couvertes. Ce que fait le simulateur : `docs/recadrage-v2.md`, partie 1.
+- **Lignée** : la session des fiches courtes des bases d'après la version 1.0.3, profondeur 5 sur 8. La suivante sera à la profondeur 6.
 
 ## File de travail (V2)
 
 L'ordre que Julien a gardé le 5 décembre 2026 (`docs/historique.md`). Prendre la première ligne que rien n'arrête.
 
-1. **Fiches courtes, jusqu'à l'essai T21.** D28 est faite (version 1.0.1), le mode M aussi (EXP-07, BOI-09, MES-09 : version 1.0.2), et le geste de la mise au point (BOI-02, MAP-08 : version 1.0.3). Ensuite, les fiches des bases qui manquent, la mise au point et un minimum de composition d'abord (NET-07, CMP-04, CMP-01, MAP-01…) ; `python3 -B scripts/coverage.py` liste les notions sans fiche. Une fiche : une explication courte et un exercice, sourcés ; une section « Simulateur » seulement si le simulateur aide.
+1. **Fiches courtes, jusqu'à l'essai T21.** D28 est faite (version 1.0.1), le mode M aussi (EXP-07, BOI-09, MES-09 : version 1.0.2), le geste de la mise au point (BOI-02, MAP-08 : version 1.0.3), et les causes du flou (NET-07 : version 1.0.4). Ensuite, les fiches des bases qui manquent, la composition et la mise au point d'abord (CMP-04, CMP-01, MAP-01…) ; `python3 -B scripts/coverage.py` liste les notions sans fiche. Une fiche : une explication courte et un exercice, sourcés ; une section « Simulateur » seulement si le simulateur aide.
 2. **Le Sujet 40**, un seul calcul de l'image pour le viseur et la photo (`docs/audit/README.md`), dès que l'essai T21 donne ses chiffres ; effort « max ». Puis le Sujet 54 : une mise à jour courte de `docs/architecture.md`.
 3. **Les nouveautés du simulateur**, dans cet ordre :
    - un seul boîtier avec un capteur APS-C (celui de l'EOS R50, déjà simulé) ; les noms de Canon par défaut, ceux de Nikon et de Sony au choix (les termes par marque sont dans le champ `terms` du référentiel) ;

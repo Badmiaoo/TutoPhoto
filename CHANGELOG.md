@@ -12,6 +12,22 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.0.4] - 2026-12-05
+
+Fiches courtes des bases, ligne 1 de la file de la V2 : reconnaître la cause d'un flou. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
+
+### Ajouté
+
+- Fiche NET-07 (pourquoi c'est flou) : bougé de l'appareil, flou de sujet, mise au point ratée, profondeur de champ trop courte, diffraction, chacun reconnu à ce qui est net sur la photo, avec ses remèdes ; sourcée par le manuel de l'EOS R50 et par Wikipedia. L'exercice produit trois flous dans le parc et lit leur cause dans le bulletin ; le bougé et la diffraction ne sont pas simulés, la fiche le dit. NET-07 a ses quatre briques : 24 notions couvertes.
+- `data/sources.yaml` : deux pages du manuel de l'EOS R50 (« Guide de dépannage », « Réduire les photos floues »), Wikipedia « Motion blur » et « Image stabilization ».
+
+### Modifié
+
+- `data/referentiel/net.yaml` : les sources de NET-07 ; `data/sources.yaml` : Wikipedia « F-number », relue le 5 décembre 2026.
+- `docs/etat-des-travaux.md`, `docs/propositions.md` : l'état et le choix de la version.
+
+Essais : `scripts/validate.py`, `scripts/coverage.py`, `npm run build`, `scripts/changelog.py check` et `scripts/check_public.py --commits all` sans problème ; la CI joue « routine (pages) ». Aucun agent.
+
 ## [1.0.3] - 2026-12-05
 
 Fiches courtes des bases, ligne 1 de la file de la V2 : le geste de la mise au point. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
@@ -3488,6 +3504,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.0.4]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.3...v1.0.4
 [1.0.3]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.2...v1.0.3
 [1.0.2]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.1...v1.0.2
 [1.0.1]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.0...v1.0.1

@@ -1638,3 +1638,7 @@ Choix de la version 1.0.3 (fiches des bases) :
 1. Deux fiches du geste de la mise au point, le premier que fait un néophyte : BOI-02 (déclencheur à mi-course) et MAP-08 (mémorisation AF, puis recadrer). NET-07 et CMP-04 viennent ensuite.
 2. MAP-08 : la limite du recadrage à grande ouverture est un calcul de TutoPhoto (S × cos a), tiré de la géométrie que donne Wikipedia ; l'exercice la montre à 2 m et f/1.4, sans le premier plan flou de la fiche du référentiel, que le parc n'a pas.
 3. BOI-02 : un exercice sur le vrai boîtier, en plus de celui du simulateur, qui n'a pas de déclencheur à deux positions.
+
+Choix de la version 1.0.4 (fiches des bases) :
+1. NET-07 (pourquoi c'est flou) avant CMP-04 et MAP-01 : un néophyte rate d'abord ses photos par le flou, et la fiche relie les causes aux fiches déjà faites (NET-01, MVT-01, MAP-04). CMP-04 (horizon) et CMP-01 (cadrer) viennent ensuite.
+2. Exercice de NET-07 inversé : le simulateur ne tire pas de photos floues au hasard ; le débutant produit trois flous (mise au point ailleurs, mouvement, profondeur trop courte) et lit leur cause dans le bulletin. La règle du 1/focale équivalente est donnée telle que Wikipedia la dit, une règle empirique.
