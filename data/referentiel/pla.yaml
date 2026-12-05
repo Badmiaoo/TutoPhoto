@@ -13,7 +13,7 @@ notions:
       simulator: "Calculateur relié aux scènes"
       exercise: "Planifier une sortie au coucher du soleil"
     situations: [SIT-10, SIT-17]
-    sources: [suncalc]
+    sources: [suncalc, usno-rs-oneday, wikipedia-golden-hour, wikipedia-blue-hour]
     since: v0.1
   - id: PLA-02
     title: "Position du soleil"
