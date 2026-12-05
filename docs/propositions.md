@@ -1715,3 +1715,7 @@ Choix de la version 1.0.21 (fiches des bases) :
 Choix de la version 1.0.22 (fiches des bases) :
 1. BOI-05 (modes auto et scènes) après BOI-01 : niveau N1, premier nommé dans la file ; sans section « Simulateur », TutoPhoto n'ayant pas de mode auto : l'exercice se fait avec son boîtier.
 2. BOI-05 : « où ça casse » ne reprend que les limites écrites dans les pages de Canon (A+, Portrait, Sports) ; le Z 6 n'a pas de modes scène dans sa page « Sélecteur de mode », et le guide de Sony n'a pas pu être lu.
+
+Choix de la version 1.0.23 (fiches des bases) :
+1. BOI-21 (formater sa carte) avant BOI-16 et BOI-17 : niveau N1, trois pages de manuel suffisent ; BOI-16 (RAW, JPEG ou HEIF) et BOI-17 (qualité et taille d'image) demandent plus de sources et viennent ensuite. Sans section « Simulateur », TutoPhoto n'ayant pas de carte mémoire : l'exercice se fait avec son boîtier.
+2. BOI-21 : l'encadré « Pendant le formatage » de la page du Z 6 est illisible en français ; la fiche ne cite de Nikon que l'effacement et la sauvegarde, et le voyant d'accès d'après Canon.

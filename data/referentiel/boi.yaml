@@ -248,7 +248,7 @@ notions:
       simulator: "Menu de formatage, alerte si les photos ne sont pas sauvegardées"
       exercise: "Préparer une carte pour une journée de prise de vue"
     situations: [SIT-36]
-    sources: [canon-format-card]
+    sources: [canon-eos-r50-format-card-fr, nikon-z6-format-card-fr, canon-eos-r50-card-insertion-fr, canon-format-card]
     notes:
       - "Scission de BOI-21 en v0.2 : les doubles emplacements passent dans BOI-36."
     since: v0.1
