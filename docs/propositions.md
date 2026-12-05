@@ -1801,3 +1801,6 @@ Choix de la version 1.0.45 (fiches des bases) :
 
 Choix de la version 1.0.46 (fiches des bases) :
 1. EXP-08 (bruit numérique), première notion N2 : le bruit se voit et se mesure dans le simulateur. Le référentiel prévoyait un exercice sur une scène de nuit ; le parc n'en a pas : l'exercice compare deux réglages de même luminosité finale dans le parc. Les sources de DPReview et de Photography Life, relevées par Julien, ne sont plus dans le champ sources d'EXP-08 (la fiche ne les cite pas) ; EXP-06 les cite encore.
+
+Choix de la version 1.0.47 (fiches des bases) :
+1. MES-05 (mémorisation d'exposition) seule, sans section « Simulateur » (ni mémorisation ni mode de mesure dans le simulateur) ; l'exercice du référentiel (mesurer sur le visage, recadrer au tiers) se fait sur son boîtier, comparé à une photo sans mémorisation ; l'écart entre les deux n'est pas chiffré, aucune page lue ne le donne.
