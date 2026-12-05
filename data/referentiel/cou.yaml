@@ -41,6 +41,7 @@ notions:
       simulator: "Kelvins libres"
       exercise: "Renforcer une heure bleue sans la dénaturer"
     situations: [SIT-14, SIT-17]
+    sources: [canon-snapshot-6d-white-balance, nikon-usa-creative-white-balance, nikon-usa-dawn-to-dusk, canon-snapshot-pre-dawn, canon-snapshot-golden-hour-road, canon-eos-r50-white-balance-fr, canon-eos-r50-wb-correction-fr, nikon-z6-white-balance-fr, nikon-z6-metering-fr]
     since: v0.1
   - id: COU-05
     title: "Styles d'image"
@@ -50,9 +51,7 @@ notions:
       simulator: "Profils génériques : standard, neutre, vif, monochrome"
       exercise: "Choisir un profil pour juger l'exposition"
     situations: [SIT-10]
-    sources: [canon-psp]
-    todo:
-      - "Remplacer Canon Print Studio Pro, source indirecte, par une source directe (audit A)."
+    sources: [canon-eos-r50-picture-style-fr, canon-eos-r50-picture-style-settings-fr, nikon-z6-metering-fr]
     since: v0.1
   - id: COU-06
     title: "Espaces couleur et écrans"

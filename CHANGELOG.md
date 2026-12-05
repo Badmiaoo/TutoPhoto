@@ -12,6 +12,25 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.0.41] - 2026-12-05
+
+Fiches courtes des bases, ligne 1 de la file de la V2 : la couleur, après la lumière. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
+
+### Ajouté
+
+- Fiche COU-04 (balance créative) : décaler la balance des blancs exprès pour réchauffer ou refroidir une photo, le sens du décalage en kelvins, garder l'ambiance au lieu de la corriger, les réglages de l'EOS R50, le RAW qui laisse le choix ouvert. Exercice : une heure bleue en Auto, Lumière du jour, 4000 K et Lumière tungstène.
+- Fiche COU-05 (styles d'image) : les styles de l'EOS R50 et les Picture Control du Nikon Z 6, leurs réglages, les filtres du monochrome, le JPEG qui garde le style et le RAW qui le laisse changer (d'après Nikon). Exercice : une même scène en Standard, Paysage, Neutre et Monochrome avec filtre rouge. Pas de section « Simulateur » dans les deux fiches : le simulateur n'a ni balance des blancs ni style d'image.
+- `data/sources.yaml` : le manuel de l'EOS R50 (« Sélection du style d'image », « Personnalisation du style d'image »), Canon Asie SNAPSHOT (« [Part 1] Quick Control and White Balance »), Nikon États-Unis (« Getting Creative with White Balance ») ; relu et complété : le menu i du Nikon Z 6 (Picture Control).
+
+### Modifié
+
+- `data/referentiel/cou.yaml` : les sources de COU-04 et de COU-05 ; la tâche de COU-05 (source indirecte) est retirée. Couverture inchangée : 37 notions (leurs situations n'ont pas de fiche et elles n'ont pas de section « Simulateur »).
+- `docs/etat-des-travaux.md`, `docs/propositions.md` : l'état et les choix de la version.
+
+### Retiré
+
+- `data/sources.yaml` : l'entrée `canon-psp` (manuel de Print Studio Pro, source indirecte de COU-05, jamais lue), qui n'est plus citée.
+
 ## [1.0.40] - 2026-12-05
 
 Fiches courtes des bases, ligne 1 de la file de la V2 : l'heure dorée et l'heure bleue, puis leurs horaires. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
@@ -4090,6 +4109,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.0.41]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.40...v1.0.41
 [1.0.40]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.39...v1.0.40
 [1.0.39]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.38...v1.0.39
 [1.0.38]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.37...v1.0.38

@@ -1783,3 +1783,6 @@ Choix de la version 1.0.39 (fiches des bases) :
 
 Choix de la version 1.0.40 (fiches des bases) :
 1. LUM-04 (heure dorée, heure bleue) et PLA-01 (heures de lumière) dans une même version, sans section « Simulateur » (le parc n'a ni soleil ni heure). Les horaires de PLA-01 sont calculés avec SunCalc 2.1.4, figé, et l'heure bleue prise de 4 à 8 degrés sous l'horizon, l'exemple de son mode d'emploi ; ils sont contre-vérifiés auprès de l'Observatoire naval des États-Unis. Les températures de couleur de l'image de l'article « Golden hour » de Wikipedia, sans source dans l'article, ne sont pas reprises. Viennent LUM-05, LUM-07, COU-04 et COU-05.
+
+Choix de la version 1.0.41 (fiches des bases) :
+1. COU-04 (balance créative) et COU-05 (styles d'image) dans une même version, avant LUM-05 et LUM-07, sans section « Simulateur » (ni balance des blancs ni style d'image dans le simulateur). L'exercice de COU-05 compare quatre styles au lieu de « choisir un profil pour juger l'exposition » : les sources lues ne disent pas quel style aide à juger l'exposition. La source indirecte de COU-05 (Print Studio Pro, jamais lue) est remplacée par le manuel de l'EOS R50 et retirée de `data/sources.yaml` ; pour le RAW, la fiche cite Nikon, le manuel de l'EOS R50 lu ne le disant pas.
