@@ -12,6 +12,21 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.0.30] - 2026-12-05
+
+Fiches courtes des bases, ligne 1 de la file de la V2 : le bougé, premières notions N1 du domaine du mouvement après MVT-01. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
+
+### Ajouté
+
+- Fiche MVT-02 (flou de bougé) : la focale qui agrandit le bougé, la vitesse de sécurité (1/focale, focale équivalente en 24 × 36, marge du double pour les capteurs de haute définition), ce que la stabilisation fait gagner et ne fait pas, le prix en ISO. Exercice au 200 mm : 1/200 s au Z 6, 1/320 s à l'EOS R50 ; dans le simulateur, l'ISO auto qui suit (ISO 200, 320, 640), mesuré dans le site construit. Le bougé n'est pas simulé : la fiche le dit.
+- Fiche MVT-03 (tenir son appareil) : mains, coudes, pieds, viseur, déclenchement en douceur, appuis, d'après les manuels de l'EOS R50 et du Z 6 et un cours de Nikon ; aucune source lue ne mesure le gain d'une posture, ni ne parle de la respiration. Exercice sur son boîtier : mesurer ce que la tenue fait gagner.
+- `data/sources.yaml` : l'article de Canon Asie sur la stabilisation (« Lens FAQ #3 ») et les notes de cours de Nikon School (« Better Photos »).
+
+### Modifié
+
+- `data/sources.yaml` : Shutter speed, Image stabilization, pages de la tenue de l'EOS R50 et du Z 6, relues ; `data/referentiel/mvt.yaml` : les sources de MVT-02 et MVT-03, et le « à faire » de MVT-02 (sourcer à la rédaction) retiré. Couverture inchangée (35 notions) : ni l'une ni l'autre n'a de section « Simulateur ».
+- `docs/etat-des-travaux.md`, `docs/propositions.md` : l'état et les choix de la version.
+
 ## [1.0.29] - 2026-12-05
 
 Fiches courtes des bases, ligne 1 de la file de la V2 : les dernières notions N1 de l'exposition et de la mesure sans fiche. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
@@ -3926,6 +3941,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.0.30]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.29...v1.0.30
 [1.0.29]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.28...v1.0.29
 [1.0.28]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.27...v1.0.28
 [1.0.27]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.26...v1.0.27

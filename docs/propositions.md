@@ -1748,3 +1748,6 @@ Choix de la version 1.0.29 (fiches des bases) :
 1. EXP-03 (diaphs et IL), MES-01 (ce que mesure la cellule) et MES-02 (modes de mesure) dans une même version : les dernières notions N1 de l'exposition et de la mesure sans fiche ; MES-01 et MES-02 renvoient à MES-03 pour les pièges et les remèdes.
 2. EXP-03 : le compteur d'IL du référentiel est l'indicateur d'exposition ; exercice dans le simulateur (2 IL de vitesse rattrapés par six tiers d'ouverture ou d'ISO, mesurés dans le site construit). Le mot « diaph » n'est défini par aucune page lue : la fiche le dit.
 3. MES-01 et MES-02 : pas de section « Simulateur », TutoPhoto n'ayant ni cellule qui lit l'image ni mode de mesure ; exercices sur le papier. Les « Quand » de MES-02 ne disent que ce que les manuels en disent.
+
+Choix de la version 1.0.30 (fiches des bases) :
+1. MVT-02 (flou de bougé) et MVT-03 (tenir son appareil) dans une même version, sans section « Simulateur » : le bougé n'est pas simulé. L'exercice de MVT-02 se sert du simulateur pour le prix de la vitesse de sécurité en ISO ; celui de MVT-03 se fait sur son boîtier, faute de mesure publiée du gain d'une posture.
