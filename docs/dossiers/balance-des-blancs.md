@@ -20,6 +20,8 @@ Ce que je n'ai pas pu lire (détail en section 6) : le manuel du Canon EOS RP, c
 
 ## 1. Réglages par boîtier
 
+Corrigé le 5 décembre 2026 : sous-sections réordonnées, les trois boîtiers de référence d'abord, Nikon Z 6 (1.1), Canon EOS R50 (1.2, ajoutée) et Sony A6000 (1.3), choisis à la version 0.3.79 et seuls boîtiers du simulateur depuis la version 0.3.80 (`app/src/camera/bodies.ts`), puis les quatre boîtiers qui ne le sont plus (1.4), puis la synthèse (1.5). Anciens numéros : 1.2 (Sony A7 III), devenu 1.4.1 ; 1.3 (Canon EOS RP), devenu 1.4.2 ; 1.4 (Nikon D5600), devenu 1.4.3 ; 1.5 (Sony A6000), devenu 1.3 ; 1.6 (Canon EOS 2000D), devenu 1.4.4 ; 1.7 (synthèse), devenu 1.5.
+
 ### 1.1 Nikon Z 6 (boîtier par défaut) : entièrement sourcé
 
 Source : Nikon Corporation, « Z 7/Z 6 Online Manual », page « White Balance » (Basic Settings), https://onlinemanual.nikonimglib.com/z7_z6/en/05_basic_settings_02.html — fichier `P/nikon-z7z6-white-balance.html`. Version française (libellés officiels) : https://onlinemanual.nikonimglib.com/z7_z6/fr/05_basic_settings_02.html — fichier `P/nikon-z7z6-fr-white-balance.html`. La page ne porte pas de date.
@@ -46,8 +48,10 @@ Tableau de la page (colonne « K * », avec la note « Color temperature. All va
 | Fluorescent > Daylight fluorescent | Fluorescentes lumière diurne | 6500 | |
 | Fluorescent > High temp. mercury-vapor | Vapeur mercure haute temp. | 7200 | |
 | Flash | Flash | 5400 | « Use with studio strobe lighting and other large flash units. » |
-| Choose color temperature | Choisir température de couleur | 2500–10,000 | « Choose color temperature from list of values » |
+| Choose color temperature | Choisir température de couleur | 2500–10,000 | « Choose color temperature from list of values or by holding Fn1 button and rotating sub-command dial. » |
 | Preset manual | Pré-réglage manuel | — | mesure sur le sujet ou la source, ou copie depuis une photo |
+
+Corrigé le 5 décembre 2026 : la description de « Choose color temperature » était coupée sans marque après « list of values » ; elle est donnée entière (page relue le 2026-12-05). Ajout du 5 décembre 2026 : la ligne « Fluorescent » et ses sept types partagent une description, dans une seule cellule du tableau pour les huit lignes : « Use under fluorescent lighting; choose bulb type according to light source. » (en français : « Utilisez cette option sous un éclairage fluorescent ; choisissez le type d'ampoule en fonction de la source lumineuse. », apostrophe typographique dans la page).
 
 Les trois variantes de l'automatique partagent la plage 3500–8000 dans le tableau (une seule cellule pour les trois lignes).
 
@@ -65,6 +69,8 @@ Réglage fin (menu Prise de vue photo, « White Balance »), https://onlinemanua
 
 Valeur d'une unité de l'axe ambre–bleu, page « Auto bracketing », https://onlinemanual.nikonimglib.com/z7_z6/en/09_menu_guide_03_27.html — `P/nikon-z7z6-09_menu_guide_03_27-auto-bracketing.html` : « Each increment is roughly equivalent to 5 mired. » et « Choose from increments of 1 (5 mired), 2 (10 mired), or 3 (15 mired). Higher B values correspond to increased amounts of blue, higher A values to increased amounts of amber. »
 
+Ajout du 5 décembre 2026 : la même page décrit le bracketing de la balance des blancs (« White Balance Bracketing » ; en français « Bracketing de la balance des blancs », https://onlinemanual.nikonimglib.com/z7_z6/fr/09_menu_guide_03_27.html ; pages relues le 2026-12-05) : « The camera creates multiple copies of each photograph, each with a different white balance. » ; programmes de 2, 3, 5, 7 ou 9 copies, par exemple « 9F » : « 0/A4/A3/A2/A1/B1/B2/B3/B4 » à l'incrément 1 ; « White balance bracketing is not available at an image quality of NEF (RAW). » ; « White balance bracketing affects only color temperature (the amber-blue axis in the white balance fine-tuning display). No adjustments are made on the green-magenta axis. »
+
 Menu i, https://onlinemanual.nikonimglib.com/z7_z6/en/07_the_i_button_02.html — `P/nikon-z7z6-07_the_i_button_02.html` :
 - sens des quatre directions du réglage fin : « Increase green », « Increase blue », « Increase amber », « Increase magenta » ;
 - mesure personnalisée : « Preset manual is used to record and recall up to six custom white balance settings for shooting under mixed lighting or to compensate for light sources with a strong color cast. » ; on mesure sur « a white or gray object » ; mémoires d-1 à d-6 ;
@@ -76,36 +82,142 @@ Définition de la température de couleur par le manuel : « defined with refere
 
 Non trouvé pour le Z 6 : le pas en kelvins de « Choose color temperature » (la page dit seulement que la valeur se règle chiffre par chiffre) ; l'étendue des axes A–B et G–M du réglage fin (pas dans le texte des pages lues).
 
-### 1.2 Sony A7 III (ILCE-7M3) : réglages sourcés, kelvins absents
+Corrigé le 5 décembre 2026 : ni l'un ni l'autre n'est dans le texte du manuel entier, 249 pages en anglais et 249 en français, relu ce jour-là (recherche en texte intégral, entre autres, de « in steps of », « increments of », « ±6 », « 10 K », « 100 K », « A6 », « B6 », « G6 », « M6 », « mired », et en français de « incréments », « par pas », « ±6 », « 10 K », « 100 K », « A6 », « B6 », « G6 », « M6 »). Deux illustrations de la page du réglage fin en montrent quelque chose, sans le dire. Celle de l'écran « Choose color temperature » (https://onlinemanual.nikonimglib.com/z7_z6/en/img/z7_MN_SM_WB_K_AB_AddLine_En.png ; en français « Choisir température de couleur », https://onlinemanual.nikonimglib.com/z7_z6/fr/img/z7_MN_SM_WB_K_AB_AddLine_Fr.png) affiche « 5 0 0 0 » : trois chiffres dans des cases, le dernier hors case, avec « 2500 – 10000 K ». Celle du réglage fin (https://onlinemanual.nikonimglib.com/z7_z6/en/img/z7_MN_SM_WB_A_FA_AddLine_En.png) montre une grille de 6 cases de chaque côté du centre, sur les deux axes (mesuré sur l'image : un trait tous les 9 pixels, 6 intervalles du trait central à chaque bord). En tirer un pas de 10 K ou une étendue de 6 unités serait une lecture des illustrations, pas une phrase du manuel ; l'illustration ne dit pas non plus ce que vaut une case.
 
-Source : Sony Corporation, « Help Guide, Interchangeable Lens Digital Camera ILCE-7M3 α7III », PDF complet, https://helpguide.sony.net/ilc/1720/v1/en/print.pdf, mention « 4-732-947-18(2) Copyright 2018 Sony Corporation » — fichiers `P/sony-ilce-7m3-help-guide-print.pdf` et `P/sony-ilce-7m3-help-guide-print.txt` (texte extrait par `pdftotext -layout`).
+Ajout du 5 décembre 2026 : libellés français (manuel en français, pages lues le 2026-12-05 ; apostrophes typographiques dans les pages). Le réglage fin s'appelle « Réglage précis de la balance des blancs » (https://onlinemanual.nikonimglib.com/z7_z6/fr/05_basic_settings_02.html, dont la note du tableau dit : « Température de couleur. Les valeurs sont toutes approximatives et ne tiennent pas compte du réglage précis (si utilisable). » ; la plage de « Choisir température de couleur » y est écrite « 2500-10 000 »). Ses quatre directions : « Accentuer la dominante verte », « Accentuer la dominante bleue », « Accentuer la dominante ambre », « Accentuer la dominante magenta » ; mémoire vide : « Si aucune valeur n'existe actuellement pour le pré-réglage sélectionné, la balance des blancs sera réglée sur 5200 K, comme pour Ensoleillé. » (https://onlinemanual.nikonimglib.com/z7_z6/fr/07_the_i_button_02.html). Ses axes : « La balance des blancs peut être réglée précisément sur l'axe Ambre (A)–Bleu (B) par incréments de 0,5 et sur l'axe Vert (G)–Magenta (M) par incréments de 0,25. » ; « L'axe horizontal est divisé en incréments équivalant à 5 mired environ, tandis que l'axe vertical est divisé en incréments d'environ 0,05 unité de densité diffuse. » (https://onlinemanual.nikonimglib.com/z7_z6/fr/09_menu_guide_03_09.html). Réglages par défaut (https://onlinemanual.nikonimglib.com/z7_z6/fr/09_menu_guide_01.html) : « Balance des blancs » « Automatique > Conserver l'ambiance générale » ; « Réglage précis » « A-B : 0, G-M : 0 » ; « Choisir température de couleur » « 5000 K » ; « Pré-réglage manuel » « d-1 ».
+
+### 1.2 Canon EOS R50 (boîtier de référence Canon) : sourcé, sauf l'étendue de la correction et le réglage par défaut
+
+Sous-section ajoutée le 5 décembre 2026 ; pages lues ce jour-là. L'EOS R50 est le boîtier de référence Canon depuis la version 0.3.79, seul boîtier Canon du simulateur depuis la version 0.3.80 (`app/src/camera/bodies.ts`) ; ce dossier, écrit le 11 novembre 2026, ne lisait pas son manuel. Dans les citations, « (icône) » marque une image dans le texte de la page ; son texte de remplacement est donné entre « » quand il compte.
+
+Source : Canon Inc., manuel en ligne « EOS R50 » (code C011 dans la liste « EOS Cameras » de https://cam.start.canon/en/), page « White Balance » (code de page D266-073), https://cam.start.canon/en/C011/manual/html/UG-05_Shooting-1_0160.html, et page « White Balance Correction » (D266-074), https://cam.start.canon/en/C011/manual/html/UG-05_Shooting-1_0170.html, « © CANON INC. 2026 ». Version française (libellés officiels) : « Balance des blancs », https://cam.start.canon/fr/C011/manual/html/UG-05_Shooting-1_0160.html, et « Correction de la balance des blancs », https://cam.start.canon/fr/C011/manual/html/UG-05_Shooting-1_0170.html. Manuel lu en entier dans les deux langues, 233 pages chacune, d'après son sommaire (https://cam.start.canon/en/C011/manual/html/js/contents.json et https://cam.start.canon/fr/C011/manual/html/js/contents.json).
+
+Définition : « White balance (WB) is for making the white areas look white. » (« La balance des blancs (WB) sert à rendre blanches les zones blanches. »)
+
+Menus (page « Tab Menus: Still Photo Shooting », https://cam.start.canon/en/C011/manual/html/UG-05_Shooting-1_0020.html ; en français « Menus de l'onglet : Prise de photos ») : onglet « Shooting 4 » (« Prise de vue 4 ») : « White balance » (« Balance blancs »), « Custom White Balance » (« B. blanc personnal. »), « WB Shift/Bkt. » (« Écart br/Bal B »).
+
+Tableau de la page « White Balance », « (Approx.) », colonne « Color Temperature (K: Kelvin) » (« Température de couleur (K : Kelvin) ») :
+
+| Réglage (EN) | Libellé français du manuel | K du manuel |
+|---|---|---|
+| Auto (Ambience priority) | Auto (Priorité ambiance) | 3000–7000 |
+| Auto (White priority) | Auto (Priorité blanc) | 3000–7000 (même cellule) |
+| Daylight | Lumière du jour | 5200 |
+| Shade | Ombragé | 7000 |
+| Cloudy, twilight, sunset | Nuageux, crépuscule, coucher de soleil | 6000 |
+| Tungsten light | Lumière tungstène | 3200 |
+| White fluorescent light | Lumière fluo blanche | 4000 |
+| When using Flash | Lors de l'utilisation du Flash | « Automatically set* » (« Réglée automatiquement* ») |
+| Custom | Personnalisé | 2000–10000 |
+| Color temperature | Température de couleur | 2500–10000 |
+
+Note du tableau, pour le flash : « Applicable with Speedlites having a color temperature transmission function. Otherwise, it will be fixed to approx. 6000K. » (« Applicable avec les flashes Speedlite pourvus d'une fonction de transmission de la température de couleur. À défaut, le réglage sera d'environ 6000K. »)
+
+Ce sont les valeurs des manuels des EOS R5, R6 et 850D (section 1.4.2), relues le même jour.
+
+Automatique :
+- « Normally, the Auto [ (icône) ] (Ambience priority) or [ (icône) ] (White priority) setting will obtain the correct white balance. » (textes de remplacement des deux icônes : « Auto white balance » et « Auto: White priority ») ;
+- « With [ (icône) ] (Ambience priority), you can slightly increase the intensity of the image's warm color cast when shooting a tungsten-light scene. » ; « If you select [ (icône) ] (White priority), you can reduce the intensity of the image's warm color cast. » (« Avec [ (icône) ] (Priorité ambiance), vous pouvez augmenter légèrement l'intensité de la dominante des couleurs chaudes de l'image lorsque vous photographiez une scène éclairée par une lumière au tungstène. » ; « Si vous sélectionnez [ (icône) ] (Priorité blanc), vous pouvez réduire l'intensité de la dominante des couleurs chaudes de l'image. ») ;
+- précautions de la priorité au blanc : « The warm color cast of subjects may fade. » ; « When multiple light sources are included in the scene, the warm color cast of the picture may not be reduced. » ; « When using flash, the color tone will be the same as with [ (icône) ] (Ambience priority). » ;
+- « In Basic Zone modes, [ (icône) ] (Ambience priority) is set automatically. » ; la priorité au blanc est réglée en mode « Food » : « ([ (icône) ] (White priority) is set in (icône) mode.) », l'icône du mode ayant pour texte de remplacement « Food » (en français « Aliments » ; page « Food Mode », « Mode Aliments »).
+
+Température de couleur : « The color temperature can be set from approx. 2500K to 10000K in 100K increments. » (« La température de couleur est réglable entre approximativement 2500K et 10000K (par paliers de 100K). ») ; « When setting the color temperature for an artificial light source, set the white balance correction (magenta or green bias) as necessary. » (« Lors du réglage de la température de couleur pour une source de lumière artificielle, réglez la correction de la balance des blancs (biais magenta ou vert) en fonction de vos besoins. »)
+
+Mesure personnalisée (« Custom White Balance », « Balance des blancs personnalisée ») : deux voies, « Registration from an image on a card » et « Shooting and registering white balances » (« Enregistrement à partir d'une image sur une carte », « Photographier et enregistrer des balances des blancs ») ; « Aim the camera at a plain white object, so that white fills the screen. » ; « Correct white balance may not be obtained if the exposure of your image differs greatly from standard exposure. » ; « Instead of shooting a white object, you can also shoot a gray card or standard 18% gray reflector (commercially available). » (« Au lieu de photographier un objet blanc, vous pouvez également photographier une carte de gris ou un réflecteur gris standard à 18 % (en vente dans le commerce). ») ; plage du tableau : 2000–10000 K. La page ne dit pas combien de mesures le boîtier garde (« The custom white balance is registered to the camera. »).
+
+Correction (« WB Shift/Bkt. », « Écart br/Bal B ») :
+- « You can correct the white balance that is set. This adjustment will have the same effect as using a commercially available color temperature conversion filter or color compensating filter. » ;
+- « B is for blue, A for amber, M for magenta, and G for green. White balance is corrected in the direction you move the mark. » (« B signifie bleu, A ambre, M magenta et G vert. ») ; exemple « Sample setting: A2, G1 » (« Exemple de réglage : A2, G1 ») ;
+- « One level of the blue/amber correction is equivalent to approx. 5 mireds of a color temperature conversion filter. » (« Un niveau de correction bleu/ambre est égal à environ 5 mireds pour un filtre de conversion de température de couleur. ») ; l'axe magenta–vert n'est pas chiffré ;
+- étendue : pas dans le texte des 233 pages, en anglais ni en français (« ±9 » n'est dans aucune page ; « mired » n'est que dans la page de la correction, et « levels », pour la balance des blancs, que dans « B/A bias ±3 levels »). L'illustration de l'écran de l'exemple (https://cam.start.canon/en/C011/manual/html/screens/UG-05_s0660.png ; même grille dans la page française) montre une grille de 9 cases de part et d'autre du centre sur chaque axe (mesuré sur l'image : un trait tous les 5 pixels, 9 intervalles du trait central à chaque bord) et la marque de « A2,G1 » à deux cases à droite du centre et une case au-dessus : y lire ±9 niveaux est une lecture de l'illustration, pas une phrase du manuel.
+
+Bracketing : « White balance bracketing enables you to capture three images at once with different color tones. » ; « Turning the dial clockwise sets the B/A bracketing, and turning it counterclockwise sets the M/G bracketing. » ; ordre : « 1. Standard white balance, 2. Blue (B) bias, and 3. Amber (A) bias, or 1. Standard white balance, 2. Magenta (M) bias, and 3. Green (G) bias. » ; « B/A bias ±3 levels » (« Biais B/A ±3 niveaux ») est le titre de l'illustration de l'exemple (https://cam.start.canon/en/C011/manual/html/screens/UG-05_s0670.png : « 0,0/BA±3 », trois marques à 3 cases à gauche du centre, au centre et à 3 cases à droite), pas une borne : l'étendue du bracketing n'est pas écrite.
+
+Réglage par défaut : pas écrit. Le manuel n'a pas de tableau des réglages par défaut (« default » est dans 29 pages, dont aucune ne donne celui de la balance des blancs), et la page « Resetting the Camera » ne les liste pas. L'illustration du menu (https://cam.start.canon/en/C011/manual/html/screens/UG-05_s0510.png) montre « White balance » sur l'icône « AWB » et « WB Shift/Bkt. » à « 0,0/±0 » (en français « Balance blancs », « Écart br/Bal B »), sans dire que c'est le réglage par défaut.
+
+Fiche technique (« Specifications », https://cam.start.canon/en/C011/manual/html/UG-11_Reference_0090.html) : rien sur la balance des blancs (« White » n'y est que la couleur du boîtier).
+
+Non trouvé pour l'EOS R50 : l'étendue de la correction et du bracketing (hors la lecture des illustrations), l'échelle de l'axe magenta–vert, le réglage par défaut, le nombre de mesures personnalisées gardées, la méthode de l'automatique et la part de dominante chaude gardée par chaque variante (le manuel dit seulement « slightly increase » et « reduce », « augmenter légèrement » et « réduire »).
+
+### 1.3 Sony A6000 (ILCE-6000) : réglages sourcés, kelvins absents
+
+Source : Sony Corporation, guide d'aide (« Help Guide ») de l'« Interchangeable Lens Digital Camera ILCE-6000 », « White Balance », https://helpguide.sony.net/gbmig/45349331/v1/en/contents/TP0000522853.html, « 4-534-933-11(2) Copyright 2014 Sony Corporation » — `P/sony-ilce-6000-white-balance.html`. Corrigé le 5 décembre 2026 : « Help Guide » et « Interchangeable Lens Digital Camera ILCE-6000 » sont deux éléments de l'en-tête de la page, le premier à côté du logo, le second au-dessus du titre ; la citation les joignait par une virgule en un seul titre.
+
+- « Auto (default setting): » « The product automatically detects the light source and adjusts the color tones. »
+- Daylight, Shade, Cloudy (« The color temperature is adjusted for a cloudy sky. »), Incandescent, Fluor.: Warm White, Fluor.: Cool White, Fluor.: Day White, Fluor.: Daylight, Flash, Underwater Auto, C.Temp./Filter, Custom, Custom Setup.
+- C.Temp./Filter : « you can use the right button to display the color temperature setting screen and perform a setting ».
+- Mesure personnalisée, https://helpguide.sony.net/gbmig/45349331/v1/en/contents/TP0000518345.html (`P/sony-ilce-6000-custom-setup.html`) : « The calibrated values (Color Temperature and Color Filter) are displayed and registered. »
+- La table des matières du guide (`P/sony-ilce-6000-contentslist01.html`) ne contient pas d'entrée « Priority Set in AWB » : seules « White Balance », « Capturing a basic white color in [Custom Setup] mode » et « WB bracket » traitent du sujet. Corrigé le 5 décembre 2026 : l'absence vaut pour le guide entier, pas seulement pour sa table des matières. Ni « Priority Set » ni « AWB » dans les 306 pages du guide anglais ; ni « AWB », ni « Priority », ni « Priorité » avec sa majuscule hors de « Priorité vitesse » et « Priorité ouvert. », dans les 306 pages du manuel français (recherche en texte intégral, le 2026-12-05 ; « priorité » en minuscule y parle d'autre chose : détection des visages, réduction du bruit, point d'accès Wi-Fi, rafale, touche AEL, autofocus, priorité à la vitesse d'obturation). D'autres pages parlent de la balance des blancs, sans autre variante de l'automatique : « Drive Mode » (« Entraînement »), « Bracket order » (« Ordre Bracket. » : « You can set the shooting order for exposure bracketing and white balance bracketing. »), « List of icons on the screen » (« Liste des icônes sur l'écran »), « The image colors are not correct. » (« Les couleurs d'image ne sont pas correctes. » : « Adjust [White Balance]. »), « Live View Display » (« Affichage Live View »), « The advantages of automatic shooting » (« Les avantages de la prise de vue automatique ») et « “Image Data Converter” » (« « Image Data Converter » ») ; apostrophes typographiques dans les titres français.
+
+Aucun kelvin, aucune plage.
+
+Ajout du 5 décembre 2026 : guide d'aide anglais et « Manuel d'aide » français lus en entier ce jour-là, 306 pages chacun, d'après leurs sommaires (https://helpguide.sony.net/gbmig/45349331/v1/en/contents/contentslist01.html et `contentslist02.html` ; https://helpguide.sony.net/mig/Z001924A11/FR/contents/contentslist01.html et `contentslist02.html`). Version française (libellés officiels) : « Manuel d'aide » de l'« Appareil photo à objectif interchangeable » ILCE-6000 (deux éléments de l'en-tête, collés l'un à l'autre dans le texte de la page), page « Bal. des blancs », https://helpguide.sony.net/mig/Z001924A11/FR/contents/TP0000429231.html, « 4-534-933-21(1) ». Menu : « MENU → (Camera Settings) → [White Balance] → desired setting. » (« MENU → (Réglages de prise de vue) → [Bal. des blancs] → réglage souhaité. »)
+
+| Réglage (EN) | Libellé français du manuel | Description du guide anglais |
+|---|---|---|
+| Auto (default setting) | Auto (réglage par défaut) | « The product automatically detects the light source and adjusts the color tones. » |
+| Daylight | Lumière jour | « The color tones are adjusted for the daylight. » |
+| Shade | Ombre | « The color tones are adjusted for shadiness. » |
+| Cloudy | Nuageux | « The color temperature is adjusted for a cloudy sky. » |
+| Incandescent | Incandescent | « The color temperature is adjusted for places under an incandescent lamp, or under bright lighting, such as in a photo studio. » |
+| Fluor.: Warm White | Fluor. : Blanc chaud | « The color temperature is adjusted for warm white fluorescent lighting. » |
+| Fluor.: Cool White | Fluor. : Blanc froid | « The color temperature is adjusted for white fluorescent lighting. » |
+| Fluor.: Day White | Fluor. : Blanc neutre | « The color temperature is adjusted for neutral white fluorescent lighting. » |
+| Fluor.: Daylight | Fluor. : Lumière jour | « The color temperature is adjusted for daylight fluorescent lighting. » |
+| Flash | Flash | « The color temperature is adjusted for flash light. » |
+| Underwater Auto | Sous l'eau auto | « The color temperature is adjusted for underwater shooting. » |
+| C.Temp./Filter | Temp./Filtre C. | « Adjusts the color tones depending on the light source. Achieves the effect of CC (Color Compensation) filters for photography. » |
+| Custom | Personnalisée | « Uses the white balance setting saved in [Custom Setup]. » |
+| Custom Setup | Réglage personnel | « Memorizes the basic white color under the light conditions for the shooting environment. » |
+
+- C.Temp./Filter, en français : « Règle les tonalités de couleur selon la source d'éclairage. Permet d'obtenir l'effet des filtres de CC (Compensation des couleurs) pour la photographie. » (apostrophes typographiques dans la page, sauf dans « d'obtenir »).
+- Réglage fin : « You can use the right side of the control wheel to display the fine adjustment screen and perform fine adjustments of the color temperature as required. » (« Vous pouvez appuyer sur le côté droit de la molette de commande pour afficher l'écran de réglage précis et régler de façon précise la température de couleur si nécessaire. ») Ni échelle ni étendue.
+- C.Temp./Filter, phrase entière : « In [C.Temp./Filter], you can use the right button to display the color temperature setting screen and perform a setting. When you press the right button again, the fine adjustment screen appears to allow you perform fine adjustments as required. » Ni plage ni pas.
+- Automatique imposée : « [White Balance] is fixed to [Auto] in the following situations: » « [Intelligent Auto] », « [Superior Auto] », « [Scene Selection] » (« [Bal. des blancs] est fixé sur [Auto] dans les situations suivantes : » « [Auto intelligent] », « [Automat. supérieur] », « [Sélection scène] »).
+- Mesure personnalisée (page citée plus haut ; en français « Capturer la couleur blanche de base en mode [Réglage personnel] », https://helpguide.sony.net/mig/Z001924A11/FR/contents/TP0000378595.html) : « Hold the product so that the white area fully covers the AF area located in the center, and then press on the center of the control wheel. » ; « The calibrated values (Color Temperature and Color Filter) are displayed and registered. » (« Les valeurs étalonnées (Température de couleur et Filtre couleur) s'affichent et sont enregistrées. », apostrophe typographique dans la page) ; erreur : « The message [Custom WB Error] indicates that the value is higher than the expected range, when the flash is used on a subject with too bright colors in the frame. » Le guide ne dit pas combien de mesures le boîtier garde ; il nomme un seul réglage « Custom ».
+- « WB bracket », https://helpguide.sony.net/gbmig/45349331/v1/en/contents/TP0000518232.html (« Bracket.bal.B », https://helpguide.sony.net/mig/Z001924A11/FR/contents/TP0000378566.html) : « White Balance Bracket: Lo (default setting): » « Records a series of three images with small changes in the white balance. » ; « White Balance Bracket: Hi: » « Records a series of three images with large changes in the white balance. » Aucun écart chiffré : les « 10MK-1 » et « 20MK-1 » sont dans le guide de l'A7 III (section 1.4.1), qui n'est pas une source pour l'A6000.
+- Liste des icônes de l'écran, https://helpguide.sony.net/gbmig/45349331/v1/en/contents/TP0000522399.html (« Liste des icônes sur l'écran », apostrophe typographique dans la page, https://helpguide.sony.net/mig/Z001924A11/FR/contents/TP0000429243.html) : « 7500K A5 G5 » sur la ligne « White balance » (« Balance des blancs ») : l'écran montre des kelvins et deux valeurs de filtre.
+- Écran de prise de vue, page « Live View Display », https://helpguide.sony.net/gbmig/45349331/v1/en/contents/TP0000508275.html (« Affichage Live View », https://helpguide.sony.net/mig/Z001924A11/FR/contents/TP0000226975.html) : « Sets whether or not to show images altered with effects of the exposure compensation, white balance, [Creative Style], or [Picture Effect] on the screen. » ; « Setting Effect OFF » : « Shows Live View without the effects of exposure compensation, white balance, [Creative Style], or [Picture Effect]. »
+- Aucune variante de l'automatique (voir plus haut).
+
+Aucun kelvin de préréglage, aucune plage ni aucun pas de « C.Temp./Filter », aucune échelle ni étendue du réglage fin, dans les deux guides (recherche en texte intégral, le 2026-12-05 : « 9900 », « Kelvin », « mired », « MK », « amber », « magenta », « A-B », « G-M », et en français « ambre », « magenta » ; « 2500 » n'est que dans la liste des sensibilités ISO ; le seul nombre suivi de « K » est celui de « 7500K A5 G5 »).
+
+### 1.4 Boîtiers qui ne sont plus de référence
+
+Ajout du 5 décembre 2026 : les quatre boîtiers qui suivent étaient de référence quand ce dossier a été écrit ; ils ne le sont plus depuis la version 0.3.79, ni boîtiers du simulateur depuis la version 0.3.80 (`app/src/camera/bodies.ts`). Ce qu'en disent leurs manuels reste sourcé et sert de recoupement : les valeurs du tableau des R5, R6 et 850D sont celles de l'EOS R50, ce qui ne prouve rien pour l'EOS RP ; le guide de l'A7 III, comme celui de l'A6000, ne donne aucun kelvin de préréglage, et il est seul à chiffrer l'écart du « WB bracket » (10 et 20 MK⁻¹), ce qui ne vaut pas pour l'A6000 ; le Digitutor du D5600 montre en illustration les noms des sept types de fluorescent, ceux du Z 6.
+
+#### 1.4.1 Sony A7 III (ILCE-7M3) (n'est plus boîtier de référence) : réglages sourcés, kelvins absents
+
+Source : Sony Corporation, guide d'aide (« Help Guide ») de l'« Interchangeable Lens Digital Camera » « ILCE-7M3 α7III », PDF complet, https://helpguide.sony.net/ilc/1720/v1/en/print.pdf, mention « 4-732-947-18(2) Copyright 2018 Sony Corporation » — fichiers `P/sony-ilce-7m3-help-guide-print.pdf` et `P/sony-ilce-7m3-help-guide-print.txt` (texte extrait par `pdftotext -layout`). Corrigé le 5 décembre 2026 : « Help Guide », « Interchangeable Lens Digital Camera » et « ILCE-7M3 α7III » sont trois lignes de la première page du PDF, pas un titre ; la citation les joignait en une seule chaîne. PDF relu le 2026-12-05 : 682 pages, 7 009 515 octets.
 
 Page « White Balance » (page 196 du PDF) :
 - « Corrects the tone effect of the ambient light condition to record a neutral white subject in white. »
 - Liste : Auto / Daylight / Shade / Cloudy / Incandescent / Fluor.: Warm White / Fluor.: Cool White / Fluor.: Day White / Fluor.: Daylight / Flash / Underwater Auto ; puis « C.Temp./Filter » ; « Custom 1/Custom 2/Custom 3 » ; « Custom Setup ».
-- C.Temp./Filter : « Adjusts the color tones depending on the light source. »
+- C.Temp./Filter : « Adjusts the color tones depending on the light source. » Ajout du 5 décembre 2026 : la phrase suivante dit ce que fait le filtre : « Achieves the effect of CC (Color Compensation) filters for photography. »
 - Réglage fin : « You can display the fine adjustment screen and perform fine adjustments of the color tones as required by pressing the right side of the control wheel. »
 - « [White Balance] is fixed to [Auto] in the following shooting modes: » Intelligent Auto, Scene Selection.
 - Limite : « If you use a mercury lamp or a sodium lamp as a light source, the accurate white balance will not be obtained ».
 
 Page « Priority Set in AWB » (page 198 du PDF), voir section 4.
 
+Ajout du 5 décembre 2026 : réglages par défaut (page 669 du PDF, colonne « Default setting ») : « White Balance » « Auto » ; « Priority Set in AWB » « Standard ».
+
 Page « Capturing a basic white color in [Custom Setup] mode » (page 199 du PDF) : « You can register 3 settings. » ; la zone blanche doit couvrir le cercle central ; « After the shutter sound beeps, the calibrated values (Color Temperature and Color Filter) are displayed. »
 
 Page « WB bracket » (page 136 du PDF) : « Records a series of three images with small changes in the white balance (within the range of 10MK-1*). » ; Hi : 20 MK⁻¹ ; la note dit que MK⁻¹ « indicates the same value as "mired." ».
 
-Exemple d'affichage du guide (liste des icônes de l'écran) : « 7500K A5 G5 » sur la ligne « White Balance (Auto, Preset, Underwater Auto, Custom, Color temperature, Color filter) » : l'écran montre des kelvins et deux valeurs de filtre (A et G dans l'exemple).
+Exemple d'affichage du guide (liste des icônes de l'écran) : « 7500K A5 G5 » sur la ligne « White Balance (Auto, Preset, Underwater Auto, Custom, Color temperature, Color filter) » : l'écran montre des kelvins et deux valeurs de filtre (A et G dans l'exemple). Corrigé le 5 décembre 2026 : c'est la page 45 du PDF ; le guide de l'A6000 a le même exemple, sur sa ligne « White balance » (section 1.3).
 
-Non trouvé dans le guide (recherche des chaînes « 2500 », « 9900 », « amber », « magenta », « K » près de la balance des blancs dans `P/sony-ilce-7m3-help-guide-print.txt`) : la température en kelvins de chaque préréglage ; la plage et le pas de « C.Temp./Filter » ; l'étendue du réglage fin. La fiche technique de `www.sony.ca` a répondu 403 « Access Denied » (trois adresses essayées).
+Non trouvé dans le guide (recherche des chaînes « 2500 », « 9900 », « amber », « magenta », « K » près de la balance des blancs dans `P/sony-ilce-7m3-help-guide-print.txt`) : la température en kelvins de chaque préréglage ; la plage et le pas de « C.Temp./Filter » ; l'étendue du réglage fin. La fiche technique de `www.sony.ca` a répondu 403 « Access Denied » (trois adresses essayées). Ajout du 5 décembre 2026 : recherche refaite sur les 682 pages : ni « 9900 », ni « amber », ni « kelvin » ; « magenta » seulement dans « Picture Profile » (pages 247 et 485) ; la chaîne « 2500 » seulement dans le nombre « 25000 » d'un tableau du nombre d'images (page 655) ; « mired » et « MK » seulement à la page 136 (« WB bracket »), seul écart chiffré du guide. `www.sony.ca` répond toujours 403 (section 6).
 
-### 1.3 Canon EOS RP : manuel non lu ; ce que disent trois autres manuels Canon
+#### 1.4.2 Canon EOS RP (n'est plus boîtier de référence) : manuel non lu ; ce que disent trois autres manuels Canon
 
-Le site des manuels Canon, https://cam.start.canon/en/ (`P/canon-cam-start-en.html`), ne liste ni l'EOS RP ni l'EOS 2000D ; pour les « Models except the above », il renvoie vers le site d'un distributeur. `www.canon.co.uk` a répondu 403 « Access Denied » (`P/canon-uk-eos-rp-specifications-403-acces-refuse.html`). Je n'ai donc lu aucune page Canon sur l'EOS RP.
+Le site des manuels Canon, https://cam.start.canon/en/ (`P/canon-cam-start-en.html`), ne liste ni l'EOS RP ni l'EOS 2000D ; pour les « Models except the above », il renvoie vers le site d'un distributeur. `www.canon.co.uk` a répondu 403 « Access Denied » (`P/canon-uk-eos-rp-specifications-403-acces-refuse.html`). Je n'ai donc lu aucune page Canon sur l'EOS RP. Ajout du 5 décembre 2026 : relu ce jour-là, en anglais et en français (https://cam.start.canon/fr/), la liste « EOS Cameras » (« Appareils photo EOS ») n'a toujours ni l'EOS RP ni l'EOS 2000D ; elle a l'EOS R50 (code C011, section 1.2). « Models except the above » renvoie toujours à un distributeur : « You will be directed to the site of a distributor in your area. » (« Vous serez dirigé vers le site d'un distributeur dans votre région. »). `https://www.canon.co.uk/` répond toujours 403 « Access Denied », page servie par le site lui-même (le proxy de l'environnement a ouvert la connexion).
 
-Ce qui suit vient de manuels d'autres boîtiers Canon. Ce n'est pas une source pour l'EOS RP : les trois manuels lus donnent le même tableau, ce qui rend la valeur plausible pour l'EOS RP, sans la prouver.
+Ce qui suit vient de manuels d'autres boîtiers Canon. Ce n'est pas une source pour l'EOS RP : les trois manuels lus donnent le même tableau, ce qui rend la valeur plausible pour l'EOS RP, sans la prouver. Ajout du 5 décembre 2026 : le manuel de l'EOS R50 donne les mêmes valeurs (section 1.2) ; c'est une source pour l'EOS R50, pas pour l'EOS RP.
 
 Source A : Canon Inc., « EOS R6 : White Balance », https://cam.start.canon/en/C004/manual/html/UG-03_Shooting-1_0110.html, © CANON INC. 2024 — `P/canon-eos-r6-white-balance.html`.
-Source B : Canon Inc., « EOS R5 : White Balance », https://cam.start.canon/en/C003/manual/html/UG-03_Shooting-1_0120.html, © CANON INC. 2025 — `P/canon-eos-r5-white-balance.html` (c'est la source `canon-r5-wb` de `data/sources.yaml`).
+Source B : Canon Inc., « EOS R5 : White Balance », https://cam.start.canon/en/C003/manual/html/UG-03_Shooting-1_0120.html, © CANON INC. 2025 — `P/canon-eos-r5-white-balance.html` (c'est la source `canon-r5-wb` de `data/sources.yaml`). Corrigé le 5 décembre 2026 : relue ce jour-là, la page porte « © CANON INC. 2026 » (code de page D090-048) ; son tableau et les phrases citées ici sont les mêmes.
 Source C : Canon Inc., « EOS REBEL T8i / EOS 850D : White Balance Settings », https://cam.start.canon/en/C002/manual/html/UG-06_Shooting-1_0150.html, © CANON INC. 2020 — `P/canon-eos-850d-white-balance.html`.
 
 Tableau identique dans A, B et C (« (Approx.) », « Color Temperature (K: Kelvin) ») :
@@ -122,44 +234,39 @@ Tableau identique dans A, B et C (« (Approx.) », « Color Temperature (K: Kelv
 | Custom | 2000–10000 |
 | Color temperature | 2500–10000 |
 
-- Pas en kelvins (A, C) : « The color temperature can be set from approx. 2500K to 10000K in 100K increments. »
-- Mesure personnalisée (A) : on photographie un objet blanc qui remplit l'écran ; « Instead of shooting a white object, you can also shoot a gray card or standard 18% gray reflector (commercially available). »
+Corrigé le 5 décembre 2026 : les valeurs sont identiques dans A, B et C, pas les libellés : C nomme autrement quatre lignes, « Auto: Ambience priority », « Auto: White priority », « Flash », « Color temp. » (A et B : « Auto (Ambience priority) », « Auto (White priority) », « When using Flash », « Color temperature »).
+
+- Pas en kelvins (A, C) : « The color temperature can be set from approx. 2500K to 10000K in 100K increments. » Corrigé le 5 décembre 2026 : la même phrase est aussi dans B (et dans le manuel de l'EOS R50, section 1.2).
+- Mesure personnalisée (A) : on photographie un objet blanc qui remplit l'écran ; « Instead of shooting a white object, you can also shoot a gray card or standard 18% gray reflector (commercially available). » Corrigé le 5 décembre 2026 : même phrase dans B (et dans le manuel de l'EOS R50) ; C écrit « gray chart » : « Instead of shooting a white object, you can also shoot a gray chart or standard 18% gray reflector (commercially available). »
 - Correction (A : https://cam.start.canon/en/C004/manual/html/UG-03_Shooting-1_0120.html, `P/canon-eos-r6-white-balance-correction.html` ; C : https://cam.start.canon/en/C002/manual/html/UG-06_Shooting-1_0160.html, `P/canon-eos-850d-white-balance-correction.html`) : « B is for blue, A for amber, M for magenta, and G for green. » ; « One level of the blue/amber correction is equivalent to approx. 5 mireds of a color temperature conversion filter. » ; exemple « Sample setting: A2, G1 ». L'étendue de la correction n'est pas dans le texte de ces pages.
 
-### 1.4 Nikon D5600 : liste des réglages seulement
+#### 1.4.3 Nikon D5600 (n'est plus boîtier de référence) : liste des réglages seulement
 
 Source : Nikon Corporation, « D5600 | Digitutor », « White Balance », https://imaging.nikon.com/imaging/support/digitutor/d5600/functions/whitebalance.html, © 2025 Nikon Corporation — `P/nikon-digitutor-d5600-whitebalance.html`.
 
 Réglages listés : Auto (« Automatic white balance adjustment. Recommended in most situations. »), Incandescent, Fluorescent, Direct sunlight, Flash, Cloudy (« Use in daylight under overcast skies. »), Shade, Preset manual (« Measure white balance or copy white balance from existing photo. »). La page ne liste pas de réglage en kelvins ni de variante de l'automatique, et ne donne aucun kelvin. Elle dit que le menu Prise de vue sert aussi à « fine-tune white balance ».
 
+Ajout du 5 décembre 2026 (page relue ce jour-là) : du réglage « Fluorescent », la page dit « Use with the light sources listed on page 141. » et « The Fluorescent option in the White balance menu can be used to select the light source from the bulb types shown at right. » L'illustration de droite (https://imaging.nikon.com/imaging/support/digitutor/img/setting/d5600/d5600_whitebalance-05.jpg) montre l'écran « Fluorescent » et ses sept types, numérotés de 1 à 7, sans kelvins : « Sodium-vapor lamps », « Warm-white fluorescent », « White fluorescent », « Cool-white fluorescent », « Day white fluorescent », « Daylight fluorescent », « High temp. mercury-vapor », les noms des sept types du Z 6 (section 1.1). Celle de l'écran « White balance » (https://imaging.nikon.com/imaging/support/digitutor/img/setting/d5600/d5600_whitebalance-03.jpg) montre huit icônes, celles des huit réglages listés, sans réglage en kelvins.
+
 Le manuel de référence du D5600 existe (« Reference Manual », « English », « 21.39 MB », https://downloadcenter.nikonimglib.com/en/products/351/D5600.html, `P/nikon-downloadcenter-d5600.html`), mais son lien de téléchargement pointe vers `crossgate.nikonimglib.com`, hors des hôtes autorisés. Non lu.
 
-### 1.5 Sony A6000 (ILCE-6000) : réglages sourcés, kelvins absents
+#### 1.4.4 Canon EOS 2000D (n'est plus boîtier de référence) : manuel non lu
 
-Source : Sony Corporation, « Help Guide, Interchangeable Lens Digital Camera ILCE-6000 », « White Balance », https://helpguide.sony.net/gbmig/45349331/v1/en/contents/TP0000522853.html, « 4-534-933-11(2) Copyright 2014 Sony Corporation » — `P/sony-ilce-6000-white-balance.html`.
+Même situation que l'EOS RP (section 1.4.2). Le manuel Canon le plus proche que j'ai pu lire est celui d'un autre reflex, l'EOS 850D (source C), qui n'est pas une source pour le 2000D.
 
-- « Auto (default setting): » « The product automatically detects the light source and adjusts the color tones. »
-- Daylight, Shade, Cloudy (« The color temperature is adjusted for a cloudy sky. »), Incandescent, Fluor.: Warm White, Fluor.: Cool White, Fluor.: Day White, Fluor.: Daylight, Flash, Underwater Auto, C.Temp./Filter, Custom, Custom Setup.
-- C.Temp./Filter : « you can use the right button to display the color temperature setting screen and perform a setting ».
-- Mesure personnalisée, https://helpguide.sony.net/gbmig/45349331/v1/en/contents/TP0000518345.html (`P/sony-ilce-6000-custom-setup.html`) : « The calibrated values (Color Temperature and Color Filter) are displayed and registered. »
-- La table des matières du guide (`P/sony-ilce-6000-contentslist01.html`) ne contient pas d'entrée « Priority Set in AWB » : seules « White Balance », « Capturing a basic white color in [Custom Setup] mode » et « WB bracket » traitent du sujet.
+### 1.5 Synthèse
 
-Aucun kelvin, aucune plage.
-
-### 1.6 Canon EOS 2000D : manuel non lu
-
-Même situation que l'EOS RP (section 1.3). Le manuel Canon le plus proche que j'ai pu lire est celui d'un autre reflex, l'EOS 850D (source C), qui n'est pas une source pour le 2000D.
-
-### 1.7 Synthèse
+Corrigé le 5 décembre 2026 : tableau refait avec l'EOS R50 et ce que les relectures du 5 décembre 2026 ont trouvé ; les boîtiers qui ne sont plus de référence en bas.
 
 | Boîtier | Liste des réglages | K des préréglages | Plage et pas en K | Réglage fin |
 |---|---|---|---|---|
-| Nikon Z 6 | sourcée (manuel) | sourcés | 2500–10 000 K ; pas : je ne sais pas | A–B par 0,5 (1 unité ≈ 5 mired), G–M par 0,25 (graduation ≈ 0,05 de densité) ; étendue : je ne sais pas |
-| Sony A7 III | sourcée (guide) | je ne sais pas | je ne sais pas | existe ; échelle : je ne sais pas |
-| Canon EOS RP | je ne sais pas (manuel non lu) | je ne sais pas ; R5, R6 et 850D : 5200, 7000, 6000, 3200, 4000 | je ne sais pas ; R6 et 850D : 2500–10 000 K par 100 K | je ne sais pas ; R6 et 850D : 1 niveau B/A ≈ 5 mired |
-| Nikon D5600 | sourcée (Digitutor) | je ne sais pas | pas de réglage en K dans la liste lue | existe ; échelle : je ne sais pas |
-| Sony A6000 | sourcée (guide) | je ne sais pas | je ne sais pas | existe ; échelle : je ne sais pas |
-| Canon EOS 2000D | je ne sais pas | je ne sais pas | je ne sais pas | je ne sais pas |
+| Nikon Z 6 | sourcée (manuel, anglais et français) | sourcés | 2500–10 000 K ; pas : pas écrit (illustration : « 5 0 0 0 », dernier chiffre hors case) | A–B par 0,5 (1 unité ≈ 5 mired), G–M par 0,25 (graduation ≈ 0,05 de densité) ; étendue : pas écrite (illustration : 6 cases de chaque côté) |
+| Canon EOS R50 | sourcée (manuel, anglais et français) | sourcés : 5200, 7000, 6000, 3200, 4000 ; flash vers 6000 sans Speedlite qui transmet sa température | 2500–10 000 K par 100 K | B/A : 1 niveau ≈ 5 mired ; M/G : pas chiffré ; étendue : pas écrite (illustration : 9 cases de chaque côté) |
+| Sony A6000 | sourcée (guide anglais, manuel français) | je ne sais pas | je ne sais pas | existe ; échelle et étendue : je ne sais pas |
+| Sony A7 III (n'est plus boîtier de référence) | sourcée (guide) | je ne sais pas | je ne sais pas | existe ; échelle : je ne sais pas ; « WB bracket » : 10 et 20 MK⁻¹ |
+| Canon EOS RP (n'est plus boîtier de référence) | je ne sais pas (manuel non lu) | je ne sais pas ; R5, R6, 850D et EOS R50 : 5200, 7000, 6000, 3200, 4000 | je ne sais pas ; R5, R6, 850D et EOS R50 : 2500–10 000 K par 100 K | je ne sais pas ; R6, 850D et EOS R50 : 1 niveau B/A ≈ 5 mired |
+| Nikon D5600 (n'est plus boîtier de référence) | sourcée (Digitutor) | je ne sais pas | pas de réglage en K dans la liste lue | existe ; échelle : je ne sais pas |
+| Canon EOS 2000D (n'est plus boîtier de référence) | je ne sais pas | je ne sais pas | je ne sais pas | je ne sais pas |
 
 ---
 
@@ -507,7 +614,7 @@ Méthode d'adaptation :
 ### 7.8 Ce que Julien peut relever pour lever les inconnues
 
 - Le manuel de l'EOS RP et celui de l'EOS 2000D (pages « White balance » et « White balance correction »).
-- Le manuel de référence du D5600 (Nikon Download Center, page citée en 1.4).
+- Le manuel de référence du D5600 (Nikon Download Center, page citée en 1.4.3).
 - La fiche technique Sony du A7 III et du A6000 (plage de « C.Temp./Filter », étendue du réglage fin).
 - La documentation de Poly Haven sur le champ « whitebalance » et sur l'espace de couleur des fichiers HDR, ou une question directe à l'auteur sur la balance d'autumn_hockey.
 
