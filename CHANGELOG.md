@@ -12,6 +12,21 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.0.32] - 2026-12-05
+
+Fiches courtes des bases, ligne 1 de la file de la V2 : l'optique, après le bougé. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
+
+### Ajouté
+
+- Fiche OPT-01 (focale et angle de champ) : la focale règle le champ ; depuis le même point, la perspective ne change pas, la profondeur de champ si. Exercice : le groupe au 24 mm puis au 70 mm sans bouger ; mesuré dans le site construit, le milieu du viseur au 24 mm, agrandi 70 ÷ 24 fois, se superpose au viseur au 70 mm.
+- Fiche OPT-05 (luminosité d'un objectif) : ouverture maximale, inscription « 1:3.5-5.6 », zoom à ouverture constante ou variable. Le zoom du simulateur ouvre à f/1.4 partout : l'exercice change l'ouverture à la main (f/3.5 puis f/5.6 à 1/400 s, « M · +0,2 IL » puis « M · −1,2 IL », mesurés dans le site construit).
+- `data/sources.yaml` : Wikipedia « Perspective distortion », « Lens speed » et « Zoom lens ».
+
+### Modifié
+
+- `data/sources.yaml` : Nikon School et « Angle of view », relus ; `data/referentiel/opt.yaml` : les sources d'OPT-01 (PetaPixel et Photography Life, protégés contre les lecteurs automatiques, n'ont pas été relus et restent à OPT-06) et d'OPT-05. Couverture inchangée (35 notions).
+- `docs/etat-des-travaux.md`, `docs/propositions.md` : l'état et les choix de la version.
+
 ## [1.0.31] - 2026-12-05
 
 Fiches courtes des bases, ligne 1 de la file de la V2 : la fin du bougé, après MVT-02 et MVT-03. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
@@ -3956,6 +3971,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.0.32]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.31...v1.0.32
 [1.0.31]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.30...v1.0.31
 [1.0.30]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.29...v1.0.30
 [1.0.29]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.28...v1.0.29

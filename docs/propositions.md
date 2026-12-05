@@ -1754,3 +1754,6 @@ Choix de la version 1.0.30 (fiches des bases) :
 
 Choix de la version 1.0.31 (fiches des bases) :
 1. MVT-04 (ce que la stabilisation ne fait pas) et MVT-12 (trépied et appuis) dans une même version. MVT-04 a une section « Simulateur » : l'appareil fixe du simulateur vaut une stabilisation parfaite, simplification dite dans la fiche ; son exercice prend le chien du parc, détecté par l'autofocus, à la place de la personne qui marche du référentiel. MVT-12 n'en a pas ; la page de Cambridge in Colour (cic-tripods), protégée contre les lecteurs automatiques, n'a pas été relue : la fiche s'appuie sur Nikon États-Unis et Manfrotto, et ne chiffre pas le gain du poids suspendu.
+
+Choix de la version 1.0.32 (fiches des bases) :
+1. OPT-01 (focale et angle de champ) et OPT-05 (luminosité d'un objectif) dans une même version, avant MVT-10 : l'optique se sourçait avec des pages lues dans la session. Les sources d'OPT-01 dans le référentiel (PetaPixel, Photography Life) étant protégées contre les lecteurs automatiques, la fiche s'appuie sur Wikipedia et Nikon School. Le zoom du simulateur ouvrant à f/1.4 partout, l'exercice d'OPT-05 imite un zoom à ouverture variable en changeant l'ouverture à la main.
