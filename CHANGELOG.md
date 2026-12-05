@@ -12,6 +12,23 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.0.20] - 2026-12-05
+
+Fiche courte des bases, ligne 1 de la file de la V2 : les aides à l'affichage. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
+
+### Ajouté
+
+- Fiche BOI-04 (aides à l'affichage) : quadrillage, niveau et histogramme en direct sur le Z 6 (DISP) et l'EOS R50 (INFO, « Affichage info pdv ») ; ce que montre un niveau, roulis et tangage, d'après le manuel du D850, ceux du Z 6 et de l'EOS R50 ne le disant pas ; pourquoi les verticales convergent quand l'appareil est incliné vers le haut (Wikipedia, source secondaire). Pas de section « Simulateur » : TutoPhoto n'a ni niveau ni histogramme en direct, et son appareil ne penche pas sur le côté ; l'exercice (redresser un horizon, voir l'histogramme glisser avec la correction d'exposition) se fait avec son boîtier. BOI-04 n'est pas comptée couverte.
+- `data/sources.yaml` : le manuel du Nikon D850, « Horizon virtuel ».
+
+### Modifié
+
+- `data/referentiel/boi.yaml` : les sources de BOI-04 ; sa note de travail sur les verticales et le tangage est close (réponse dans la fiche, ce qui reste ouvert dans `docs/questions-ouvertes.md`).
+- `data/sources.yaml` : cinq pages relues (Z 6 : commandes de l'appareil photo ; EOS R50 : affichage des informations de prise de vue, affichage des informations, caractéristiques techniques ; EOS 850D : grille), leurs citations ajoutées.
+- `docs/etat-des-travaux.md`, `docs/propositions.md`, `docs/questions-ouvertes.md` : l'état, les choix et la question ouverte de la version.
+
+Essais : `scripts/validate.py`, `scripts/coverage.py`, `npm run build`, `scripts/changelog.py check` et `scripts/check_public.py --commits all` sans problème ; l'inclinaison de l'appareil vers le haut regardée dans Chromium, en rendu logiciel ; la CI joue « routine (pages) ». Aucun agent.
+
 ## [1.0.19] - 2026-12-05
 
 Fiche courte des bases, ligne 1 de la file de la V2 : viseur et écran. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
@@ -3748,6 +3765,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.0.20]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.19...v1.0.20
 [1.0.19]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.18...v1.0.19
 [1.0.18]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.17...v1.0.18
 [1.0.17]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.16...v1.0.17
