@@ -9,7 +9,7 @@ L'ancienne page, longue, telle qu'elle était le 5 décembre 2026 : `git show 5e
 État au 5 décembre 2026.
 
 - **En ligne : version 1.0.1** (pull request 134, commit de fusion 1120002, tag `v1.0.1`) : D28.
-- **Version 1.0.2, en cours** (branche `fiches-bases-m`) : les fiches EXP-07, BOI-09 et MES-09, le mode M.
+- **Version 1.0.2, en cours** (pull request 135, branche `fiches-bases-m`) : les fiches EXP-07, BOI-09 et MES-09, le mode M.
 - **La V1 est close** : une scène de parc, trois défis (SIT-01, SIT-05, SIT-06) ; le jalon `v1-min` à 17 notions sur 17. Avec la version 1.0.2 : 28 fiches (24 notions, 4 situations), 21 notions couvertes. Ce que fait le simulateur : `docs/recadrage-v2.md`, partie 1.
 - **Lignée** : la session des fiches des bases, « TutoPhoto : fiches courtes des bases (après la version 1.0.1) », profondeur 3 sur 8. La suivante sera à la profondeur 4.
 
