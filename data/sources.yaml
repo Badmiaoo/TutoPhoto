@@ -894,7 +894,7 @@ sources:
     read: 2026-11-22
   - id: wikipedia-f-number
     group: "Physique, rendu et technique"
-    label: "Wikipedia, F-number (révision 1382682702, source secondaire) : « Typical one-third-stop f-number scale » (lue le 8 novembre 2026) ; ce qu'en tire la fiche EXP-04 : la définition, « the ratio of the system's focal length to the diameter of the entrance pupil » ; l'éclairement de l'image, qui « decreases with the square of the f-number » ; le cran entier, diamètre divisé par √2 et « a halving of the area of the pupil », qui vaut un IL (« The one-stop unit is also known as the EV (exposure value) unit ») ; le nombre f, « key in determining the depth of field » (lue le 11 novembre 2026) ; le tout relu le 22 novembre 2026 ; pour la section « Situation réelle » : une grande ouverture (petit nombre f) ne laisse nets que les sujets à une seule distance ; le flou d'arrière-plan « frequently used for nature photography and portraiture » ; « Depth of field increases with f-number » ; à petite ouverture, « diffraction creates more spreading of the light, causing blur » (relu le 5 décembre 2026)"
+    label: "Wikipedia, F-number (révision 1382682702, source secondaire) : « Typical one-third-stop f-number scale » (lue le 8 novembre 2026) ; ce qu'en tire la fiche EXP-04 : la définition, « the ratio of the system's focal length to the diameter of the entrance pupil » ; l'éclairement de l'image, qui « decreases with the square of the f-number » ; le cran entier, diamètre divisé par √2 et « a halving of the area of the pupil », qui vaut un IL (« The one-stop unit is also known as the EV (exposure value) unit ») ; le nombre f, « key in determining the depth of field » (lue le 11 novembre 2026) ; le tout relu le 22 novembre 2026 ; pour la section « Situation réelle » : une grande ouverture (petit nombre f) ne laisse nets que les sujets à une seule distance ; le flou d'arrière-plan « frequently used for nature photography and portraiture » ; « Depth of field increases with f-number » ; à petite ouverture, « diffraction creates more spreading of the light, causing blur » (relu le 5 décembre 2026, aussi pour la fiche NET-07)"
     url: "https://en.wikipedia.org/w/index.php?title=F-number&oldid=1382682702"
     read: 2026-12-05
   - id: wikipedia-shutter-speed
@@ -1574,6 +1574,26 @@ sources:
     group: "Physique, rendu et technique"
     label: "Wikipedia, Scheimpflug principle (révision 1376929725, source secondaire) : « Normally, the lens and image (film or sensor) planes of a camera are parallel, and the plane of focus (PoF) is parallel to the lens and image planes. » ; « When the lens and image planes are parallel, the depth of field (DoF) extends between parallel planes on either side of the plane of focus. » ; la fiche MAP-08 en tire, par un calcul de TutoPhoto, qu'un sujet verrouillé à la distance S puis placé à l'angle a de l'axe n'est plus qu'à S × cos(a), comptée le long de l'axe (lue le 5 décembre 2026)"
     url: "https://en.wikipedia.org/w/index.php?title=Scheimpflug_principle&oldid=1376929725"
+    read: 2026-12-05
+  - id: wikipedia-motion-blur
+    group: "Physique, rendu et technique"
+    label: "Wikipedia, Motion blur (révision 1382655646, source secondaire) : l'image représente « an integration of all positions of those objects, as well as the camera's viewpoint, over the period of exposure determined by the shutter speed » ; « any object moving with respect to the camera will look blurred or smeared along the direction of relative motion. This smearing may occur on an object that is moving or on a static background if the camera is moving. » ; en filé, « the moving objects will appear sharper while the background will become more blurred » (lue le 5 décembre 2026 pour la fiche NET-07)"
+    url: "https://en.wikipedia.org/w/index.php?title=Motion_blur&oldid=1382655646"
+    read: 2026-12-05
+  - id: wikipedia-image-stabilization
+    group: "Physique, rendu et technique"
+    label: "Wikipedia, Image stabilization (révision 1389401737, source secondaire) : la règle empirique de la vitesse la plus lente à main levée, « the reciprocal of the 35 mm equivalent focal length of the lens », dite « 1/mm rule », avec la note « with modern high-resolution digital sensors a minimum shutter speed of the reciprocal of twice the focal length may be more appropriate » ; le facteur de recadrage, 1,5, 1,6 ou 2 ; « image stabilization does not prevent motion blur caused by the movement of the subject or by extreme movements of the camera » (lue le 5 décembre 2026 pour la fiche NET-07)"
+    url: "https://en.wikipedia.org/w/index.php?title=Image_stabilization&oldid=1389401737"
+    read: 2026-12-05
+  - id: canon-eos-r50-troubleshooting-fr
+    group: "Constructeurs : manuels et pages techniques"
+    label: "Canon, manuel de l'EOS R50 en français, Guide de dépannage, « L'image est floue. » : « Réglez le mode de mise au point sur […] » (l'AF) ; « Appuyez délicatement sur le déclencheur pour empêcher le flou de bougé » ; « Avec un objectif pourvu d'un stabilisateur d'image, placez le commutateur du stabilisateur d'image sur […] » ; « Sous un faible éclairage, la vitesse d'obturation peut devenir lente. Utilisez une vitesse d'obturation plus rapide […], réglez une sensibilité ISO plus élevée […], utilisez le flash […] ou encore un trépied. » ; « La prise de vue n'est pas possible si le collimateur AF devient orange lorsque vous essayez de faire la mise au point. » (les crochets remplacent une icône ou un renvoi ; lu le 5 décembre 2026 pour la fiche NET-07)"
+    url: "https://cam.start.canon/fr/C011/manual/html/UG-11_Reference_0050.html"
+    read: 2026-12-05
+  - id: canon-eos-r50-scene-auto-fr
+    group: "Constructeurs : manuels et pages techniques"
+    label: "Canon, manuel de l'EOS R50 en français, A+ : Prise de vue entièrement automatique (Scène intelligente auto), « Réduire les photos floues » : « Prenez garde au flou de bougé lors de la prise de photos à main levée. Pour éviter le flou de bougé, envisagez l'utilisation d'un trépied. » ; FAQ : « Placez le collimateur AF sur une zone fortement contrastée, puis enfoncez le déclencheur à mi-course […]. Si vous êtes trop près du sujet, éloignez-vous et reprenez la photo. » ; « Lorsque vous utilisez un objectif à zoom, vous pouvez réduire le flou provoqué par le bougé de l'appareil photo en réglant l'objectif sur la position grand-angle. » ; « Tout mouvement pendant que vous photographiez rendra la personne floue sur l'image. » ; « L'affichage de la vitesse d'obturation clignote. » : « Le sujet risque d'être flou en raison du flou de bougé, car il fait trop sombre. Il est recommandé d'utiliser un trépied, le flash intégré ou un flash externe […]. » (lu le 5 décembre 2026 pour la fiche NET-07)"
+    url: "https://cam.start.canon/fr/C011/manual/html/UG-02_BasicShooting_0020.html"
     read: 2026-12-05
   - id: canon-eos-r50-shutter-mode-fr
     group: "Constructeurs : manuels et pages techniques"

@@ -75,6 +75,7 @@ notions:
       simulator: "Photos floues générées avec une cause cachée"
       exercise: "Trouver la cause de dix flous"
     situations: all
+    sources: [canon-eos-r50-troubleshooting-fr, canon-eos-r50-scene-auto-fr, wikipedia-motion-blur, wikipedia-image-stabilization, wikipedia-f-number]
     since: v0.1
   - id: NET-08
     title: "Empilement de mise au point"
