@@ -12,6 +12,22 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.0.11] - 2026-12-05
+
+Fiche courte des bases, ligne 1 de la file de la V2 : les lignes. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
+
+### Ajouté
+
+- Fiche CMP-03 (lignes) : une ligne guide le regard vers le sujet ou hors du cadre, les courbes aussi ; où trouver des lignes (lignes réelles, limites de couleur ou de luminosité, suites d'éléments, mouvement flou) ; la ligne qui traverse la tête d'un portrait. Pas de section « Simulateur » : le parc n'a ni allée ni route ; l'exercice se fait dehors avec son boîtier (la ligne qui traverse, la ligne qui mène au sujet, la ligne qui gêne).
+- `data/sources.yaml` : Nikon USA, « 5 Easy Composition Guidelines » (2012) ; Wikipedia, « Composition (visual arts) ».
+
+### Modifié
+
+- `data/referentiel/cmp.yaml` : les sources de CMP-03.
+- `docs/etat-des-travaux.md`, `docs/propositions.md` : l'état et les choix de la version.
+
+Essais : `scripts/validate.py`, `scripts/coverage.py`, `npm run build`, `scripts/changelog.py check` et `scripts/check_public.py --commits all` sans problème ; la scène du parc relue dans le site construit (Chromium, Playwright, fenêtre de 1280 × 800 px) : ni allée ni route ; la CI joue « routine (pages) ». Aucun agent.
+
 ## [1.0.10] - 2026-12-05
 
 Fiche courte des bases, ligne 1 de la file de la V2 : déplacer son collimateur. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
@@ -3599,6 +3615,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.0.11]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.10...v1.0.11
 [1.0.10]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.9...v1.0.10
 [1.0.9]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.8...v1.0.9
 [1.0.8]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.7...v1.0.8

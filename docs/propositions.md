@@ -1666,3 +1666,7 @@ Choix de la version 1.0.9 (fiches des bases) :
 Choix de la version 1.0.10 (fiches des bases) :
 1. MAP-19 (déplacer son collimateur) avant CMP-03, CMP-06 et CMP-07 : le geste de tous les jours sur son boîtier, et le simulateur place déjà le point d'un toucher ; CMP-03 demande d'abord de vérifier les lignes du parc, CMP-07 une hauteur d'appareil que le simulateur fixe à 1,6 m.
 2. MAP-19 : le simulateur n'a ni touches, ni joystick, ni retour au centre ; l'exercice du simulateur recompose en AF-C (Dennis passe de la ligne gauche à la ligne droite de la grille des tiers, le point reste sur le fond) et l'exercice sur son boîtier cherche les commandes (touche de sélection, touches directionnelles, MENU pour centrer sur l'EOS R50).
+
+Choix de la version 1.0.11 (fiches des bases) :
+1. CMP-03 (lignes) avant CMP-06 et CMP-07 : la composition d'abord, et sa source se lit (Nikon USA) ; CMP-07 demande une hauteur d'appareil que le simulateur fixe à 1,6 m.
+2. CMP-03 : pas de section « Simulateur » ni de lignes surlignées, comme le prévoyait le référentiel : le parc n'a ni allée ni route ; l'exercice se fait dehors avec son boîtier.
