@@ -12,6 +12,21 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.0.45] - 2026-12-05
+
+Fiches courtes des bases, ligne 1 de la file de la V2 : les deux notions N1 de la lecture d'image. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
+
+### Ajouté
+
+- Fiche LEC-01 (analyser une photo) : quatre questions, l'intention, la lumière, la composition, les réglages probables (zone nette, mouvement, grain), puis la vérification par les données EXIF ou la touche INFO. Exercice : retrouver les réglages de trois photos du simulateur, puis de huit photos d'un photographe de paysage publiées par Canon avec leurs réglages.
+- Fiche LEC-02 (critiquer ses photos) : une grille en quatre questions, juger sur tirage, se comparer à des photos qu'on aime, classer de 1 à 5. Exercice : critiquer cinq photos du simulateur, puis comparer au bulletin de l'écran de revue.
+- `data/sources.yaml` : deux pages du manuel de l'EOS R50 (sensibilité ISO, classement), l'article de Nikon USA sur John Shaw, deux articles de Canon Asie ; complétées, avec leurs citations : cinq autres pages déjà citées.
+
+### Modifié
+
+- `data/referentiel/lec.yaml` : les sources de LEC-01 et LEC-02. Couverture : 39 notions (37 avant) ; les valeurs des exercices sont calculées avec les formules du simulateur et relevées dans le site construit.
+- `docs/etat-des-travaux.md`, `docs/propositions.md` : l'état et les choix.
+
 ## [1.0.44] - 2026-12-05
 
 Fiches courtes des bases, ligne 1 de la file de la V2 : la dernière notion N1 de la planification dans le périmètre. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
@@ -4157,6 +4172,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.0.45]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.44...v1.0.45
 [1.0.44]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.43...v1.0.44
 [1.0.43]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.42...v1.0.43
 [1.0.42]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.41...v1.0.42
