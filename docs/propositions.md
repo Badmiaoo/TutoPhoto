@@ -1743,3 +1743,8 @@ Choix de la version 1.0.28 (fiches des bases) :
 1. EXP-01 (exposition et luminosité) et EXP-02 (lumière de la scène) dans une même version, les deux premières notions N1 de l'exposition sans fiche ; EXP-03, MES-01 et MES-02 suivent.
 2. EXP-01 : la jauge de lumière captée du référentiel n'existe pas ; la ligne du rapport signal sur bruit de l'indicateur d'équilibre en tient lieu dans l'exercice. Pas de section « Situation réelle » : SIT-07 et SIT-18 n'ont pas de fiche.
 3. EXP-02 : le curseur de lumière ambiante du référentiel n'existe pas ; la section « Simulateur » dit que le parc vaut 12,5 IL, choix approché de TutoPhoto, non mesuré. Les rangées de la table de Wikipedia sont traduites sans ajouter « la nuit » ni « paysage » là où la table ne les dit pas.
+
+Choix de la version 1.0.29 (fiches des bases) :
+1. EXP-03 (diaphs et IL), MES-01 (ce que mesure la cellule) et MES-02 (modes de mesure) dans une même version : les dernières notions N1 de l'exposition et de la mesure sans fiche ; MES-01 et MES-02 renvoient à MES-03 pour les pièges et les remèdes.
+2. EXP-03 : le compteur d'IL du référentiel est l'indicateur d'exposition ; exercice dans le simulateur (2 IL de vitesse rattrapés par six tiers d'ouverture ou d'ISO, mesurés dans le site construit). Le mot « diaph » n'est défini par aucune page lue : la fiche le dit.
+3. MES-01 et MES-02 : pas de section « Simulateur », TutoPhoto n'ayant ni cellule qui lit l'image ni mode de mesure ; exercices sur le papier. Les « Quand » de MES-02 ne disent que ce que les manuels en disent.

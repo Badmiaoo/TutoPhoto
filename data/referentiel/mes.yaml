@@ -12,6 +12,7 @@ notions:
       simulator: "Zone mesurée et valeur visée affichées"
       exercise: "Prédire si l'appareil va sous-exposer ou surexposer"
     situations: [SIT-13, SIT-31]
+    sources: [wikipedia-light-meter, wikipedia-exposure-compensation]
     since: v0.1
   - id: MES-02
     title: "Modes de mesure"
@@ -21,7 +22,7 @@ notions:
       simulator: "Motif de pondération superposé, exposition recalculée"
       exercise: "Exposer un visage en contre-jour avec le bon mode"
     situations: [SIT-03, SIT-19]
-    sources: [canon-m50ii-metering, nikon-zr-metering, sony-a9-metering, fujifilm-xt4-photometry, fujifilm-gfx100-photometry, nikon-z6-metering-fr, canon-eos-r50-metering-fr, sony-a6000-metering-fr]
+    sources: [canon-m50ii-metering, nikon-zr-metering, sony-a9-metering, fujifilm-xt4-photometry, fujifilm-gfx100-photometry, nikon-z6-metering-fr, canon-eos-r50-metering-fr, sony-a6000-metering-fr, nikon-z6-defaults-fr]
     since: v0.1
   - id: MES-03
     title: "Pièges de la mesure"

@@ -12,6 +12,22 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.0.29] - 2026-12-05
+
+Fiches courtes des bases, ligne 1 de la file de la V2 : les dernières notions N1 de l'exposition et de la mesure sans fiche. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
+
+### Ajouté
+
+- Fiche EXP-03 (diaphs et IL) : un IL, c'est deux fois la lumière, pour la vitesse, l'ouverture (suite des puissances de √2, nombres arrondis) et l'ISO ; les tiers de cran, par défaut sur le Z 6 et sur l'EOS R50. Exercice dans le simulateur : 2 IL de vitesse rattrapés par six tiers d'ouverture (f/8 à f/4) ou d'ISO (ISO 400), mesurés dans le site construit (−0,2 IL, −2,2 IL, −0,2 IL).
+- Fiche MES-01 (ce que mesure la cellule) : la lumière renvoyée, rendue en ton moyen ; exercice sur le papier : le mur gris, la robe blanche, le chat noir, les deux chevaux.
+- Fiche MES-02 (modes de mesure) : multizone, pondérée centrale, spot, sélective (Canon), pondérée hautes lumières (Nikon), et quand s'en servir d'après les manuels ; exercice : un visage à contre-jour avec chacun des trois boîtiers.
+- `data/sources.yaml` : le réglage b1 du Z 6 (« Incrément de l'exposition »).
+
+### Modifié
+
+- `data/sources.yaml` : F-number, Film speed, Light meter, Exposure compensation, réglages par défaut du Z 6, caractéristiques de l'EOS R50 et pages de mesure des trois manuels, relus ; `data/referentiel/` : les sources d'EXP-03, MES-01 et MES-02. Couverture inchangée (35 notions) : EXP-03 attend la fiche de SIT-10, MES-01 et MES-02 n'ont pas de section « Simulateur ».
+- `docs/etat-des-travaux.md`, `docs/propositions.md` : l'état et les choix de la version.
+
 ## [1.0.28] - 2026-12-05
 
 Fiches courtes des bases, ligne 1 de la file de la V2 : les deux premières notions N1 de l'exposition sans fiche. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
@@ -3910,6 +3926,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.0.29]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.28...v1.0.29
 [1.0.28]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.27...v1.0.28
 [1.0.27]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.26...v1.0.27
 [1.0.26]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.25...v1.0.26
