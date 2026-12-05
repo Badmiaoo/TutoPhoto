@@ -1373,7 +1373,7 @@ sources:
     read: 2026-12-05
   - id: canon-eos-r50-specifications-fr
     group: "Constructeurs : manuels et pages techniques"
-    label: "Canon, manuel de l'EOS R50 en français, Caractéristiques techniques : capteur d'image « Capteur CMOS APS-C », « Environ 22,3 × 14,9 mm » ; « Pixels effectifs », « Environ 24,2 mégapixels max. », arrondi aux 100 000 les plus proches ; autofocus, « Nombre de zones autofocus disponibles pour la sélection automatique », zone de mise au point « Horizontal : environ 100 %, vertical : environ 100 % » ; « Positions sélectionnables pour le collimateur AF », zone de mise au point « Horizontal : environ 90 %, vertical : environ 100 % », « En cas de réglage sur [1 collimateur AF] et de sélection avec les touches directionnelles » ; sous le tableau de la sélection automatique, « Peut varier selon les réglages. » ; « Compatibilité des objectifs d'après la zone de mise au point : reportez-vous au site Web de Canon » ; pixels enregistrés en RAW et en JPEG L, « 24,0 mégapixels (6000×4000) » (lu le 21 novembre 2026) ; viseur, « Correcteur dioptrique : environ -3,0 – +1,0 m –1 (dioptrie) » (relu le 5 décembre 2026 pour la fiche BOI-30) ; fonctions de lecture, « Quadrillage de lecture », « Désactivé / 3×3 / 6×4 / 3×3+diag » (relu le 5 décembre 2026 pour la fiche BOI-04) ; nombre de pixels des photos en 3:2, JPEG/HEIF Grande « 24,0 mégapixels (6000 × 4000) », Moyenne « Environ 10,6 mégapixels (3984 × 2656) », Petite 1 « Environ 5,9 mégapixels (2976 × 1984) », Petite 2 « Environ 3,8 mégapixels (2400 × 1600) », RAW et RAW Compact « 24,0 mégapixels (6000 × 4000) » ; taille de fichier et prises de vue disponibles (approx., « carte de 32 Go conforme aux normes d'essai de Canon ») : JPEG Fine Grande 8,7 Mo et 3510, Normale Grande 4,6 Mo et 6610, RAW 27,0 Mo et 1140, RAW Compact 14,0 Mo et 2230, RAW + Fine Grande 27,0 + 8,7 Mo et 860, RAW Compact + Fine Grande 14,0 + 8,7 Mo et 1360 ; « La taille du fichier dépend des conditions de prise de vue (comme le ratio d'aspect, le sujet, la sensibilité ISO, le style d'image et les fonctions personnalisées). » (relu le 5 décembre 2026 pour les fiches BOI-16 et BOI-17)"
+    label: "Canon, manuel de l'EOS R50 en français, Caractéristiques techniques : capteur d'image « Capteur CMOS APS-C », « Environ 22,3 × 14,9 mm » ; « Pixels effectifs », « Environ 24,2 mégapixels max. », arrondi aux 100 000 les plus proches ; autofocus, « Nombre de zones autofocus disponibles pour la sélection automatique », zone de mise au point « Horizontal : environ 100 %, vertical : environ 100 % » ; « Positions sélectionnables pour le collimateur AF », zone de mise au point « Horizontal : environ 90 %, vertical : environ 100 % », « En cas de réglage sur [1 collimateur AF] et de sélection avec les touches directionnelles » ; sous le tableau de la sélection automatique, « Peut varier selon les réglages. » ; « Compatibilité des objectifs d'après la zone de mise au point : reportez-vous au site Web de Canon » ; pixels enregistrés en RAW et en JPEG L, « 24,0 mégapixels (6000×4000) » (lu le 21 novembre 2026) ; viseur, « Correcteur dioptrique : environ -3,0 – +1,0 m –1 (dioptrie) » (relu le 5 décembre 2026 pour la fiche BOI-30) ; fonctions de lecture, « Quadrillage de lecture », « Désactivé / 3×3 / 6×4 / 3×3+diag » (relu le 5 décembre 2026 pour la fiche BOI-04) ; nombre de pixels des photos en 3:2, JPEG/HEIF Grande « 24,0 mégapixels (6000 × 4000) », Moyenne « Environ 10,6 mégapixels (3984 × 2656) », Petite 1 « Environ 5,9 mégapixels (2976 × 1984) », Petite 2 « Environ 3,8 mégapixels (2400 × 1600) », RAW et RAW Compact « 24,0 mégapixels (6000 × 4000) » ; taille de fichier et prises de vue disponibles (approx., « carte de 32 Go conforme aux normes d'essai de Canon ») : JPEG Fine Grande 8,7 Mo et 3510, Normale Grande 4,6 Mo et 6610, RAW 27,0 Mo et 1140, RAW Compact 14,0 Mo et 2230, RAW + Fine Grande 27,0 + 8,7 Mo et 860, RAW Compact + Fine Grande 14,0 + 8,7 Mo et 1360 ; « La taille du fichier dépend des conditions de prise de vue (comme le ratio d'aspect, le sujet, la sensibilité ISO, le style d'image et les fonctions personnalisées). » (relu le 5 décembre 2026 pour les fiches BOI-16 et BOI-17) ; nombre de prises possibles avec une batterie LP-E17 complètement chargée, à +23 °C, « Utilisation du flash à 50 % », « Économie d'énergie », conforme aux directives CIPA : « Prise de vue par le viseur » 310, « Prise de vue à l'écran » 440 ; « Le nombre de prises possibles peut considérablement varier selon l'environnement de prise de vue. » (relu le 5 décembre 2026 pour la fiche BOI-23)"
     url: "https://cam.start.canon/fr/C011/manual/html/UG-11_Reference_0090.html"
     read: 2026-12-05
   - id: bcn-2025-petapixel
@@ -1583,9 +1583,9 @@ sources:
     read: 2026-11-22
   - id: nikon-z6-cautions-fr
     group: "Constructeurs : manuels et pages techniques"
-    label: "Nikon, manuel en ligne Z 7/Z 6 en français, page « Entretien de l'appareil photo et de l'accumulateur : précautions » : « Gardez-le au sec : ce produit n'étant pas étanche, il peut présenter des dysfonctionnements s'il est immergé dans l'eau ou exposé à de forts taux d'humidité. » ; « Notez que par temps froid, la capacité des accumulateurs a tendance à diminuer. » (apostrophes typographiques dans la page ; lu le 22 novembre 2026)"
+    label: "Nikon, manuel en ligne Z 7/Z 6 en français, page « Entretien de l'appareil photo et de l'accumulateur : précautions » : « Gardez-le au sec : ce produit n'étant pas étanche, il peut présenter des dysfonctionnements s'il est immergé dans l'eau ou exposé à de forts taux d'humidité. » ; « Notez que par temps froid, la capacité des accumulateurs a tendance à diminuer. » (apostrophes typographiques dans la page ; lu le 22 novembre 2026) ; « Veillez à ce que l'accumulateur soit entièrement chargé avant de photographier en extérieur par temps froid. Gardez un accumulateur de rechange au chaud et intervertissez les deux accumulateurs dès que nécessaire. Une fois réchauffé, un accumulateur peut retrouver de sa capacité. » (relu le 5 décembre 2026 pour la fiche BOI-23)"
     url: "https://onlinemanual.nikonimglib.com/z7_z6/fr/14_technical_notes_05.html"
-    read: 2026-11-22
+    read: 2026-12-05
   - id: wikipedia-underwater-photography
     group: "Physique, rendu et technique"
     label: "Wikipedia, Underwater photography, révision 1386793341 du 20 novembre 2026, la révision du jour (source secondaire, lue le 22 novembre 2026) : « Cameras made for dry work can also work underwater, protected by add-on housings, which are made for point and shoot cameras, compact cameras with full exposure controls, single lens reflex cameras (SLRs), and mirrorless cameras. » ; « Most such housings are specific to the camera model. »"
@@ -1630,6 +1630,61 @@ sources:
     group: "Constructeurs : manuels et pages techniques"
     label: "Canon, manuel de l'EOS R50 en français, Insertion/Retrait de la batterie et de la carte : pour le retrait, « Placez le commutateur d'alimentation sur [Hors tension]. Vérifiez que le voyant d'accès (1) est éteint avant d'ouvrir le couvercle du compartiment à carte/batterie. » ; « n'effectuez aucune des opérations suivantes alors que le voyant d'accès est allumé ou clignote » : retirer la carte, retirer la batterie, secouer ou frapper l'appareil photo ; « Si un message d'erreur lié à la carte s'affiche sur l'écran, retirez et réinsérez la carte. Si l'erreur persiste, utilisez une autre carte. Si vous pouvez transférer les images de la carte sur un ordinateur, transférez-les en totalité, puis formatez la carte avec l'appareil photo » (les crochets notent un libellé de l'appareil ; lu le 5 décembre 2026 pour la fiche BOI-21)"
     url: "https://cam.start.canon/fr/C011/manual/html/UG-01_Preparations_0030.html"
+    read: 2026-12-05
+  - id: canon-eos-r50-power-on-fr
+    group: "Constructeurs : manuels et pages techniques"
+    label: "Canon, manuel de l'EOS R50 en français, Mise sous tension : « Réglez la Langue si l'écran de réglage [Langue] apparaît après avoir allumé l'appareil photo. » ; « Réglez la Date/Heure/Zone si l'écran de réglage [Date/Heure/Zone] apparaît. » ; indicateur du niveau de charge à la mise sous tension, niveaux 3 « suffisant », 2 « faible, mais vous pouvez encore utiliser l'appareil photo », 1 « La batterie est presque vide (clignote). », 0 « Chargez la batterie. » ; « Si vous effectuez l'une des actions suivantes, la batterie se déchargera plus rapidement : Enfoncer le déclencheur à mi-course pendant une période prolongée. Activer fréquemment l'autofocus sans prendre de photo. Utiliser un stabilisateur d'image. Utiliser la fonction Wi-Fi ou la fonction Bluetooth. Utiliser fréquemment l'écran. » (les crochets notent un libellé de l'appareil ; lu le 5 décembre 2026 pour les fiches BOI-22 et BOI-23)"
+    url: "https://cam.start.canon/fr/C011/manual/html/UG-01_Preparations_0050.html"
+    read: 2026-12-05
+  - id: canon-eos-r50-battery-charging-fr
+    group: "Constructeurs : manuels et pages techniques"
+    label: "Canon, manuel de l'EOS R50 en français, Charge de la batterie : « La charge d'une batterie épuisée dure environ 2 heures à température ambiante (23 °C/73 °F). » ; « la charge à basse température (5–10 °C/41–50 °F) prend plus de temps (jusqu'à environ 4 heures). » ; « La batterie n'est pas complètement chargée à l'achat. » ; « Chargez la batterie la veille de son utilisation ou le jour même. » ; « Une batterie chargée se décharge progressivement, même si elle n'est pas utilisée. » ; « Retirez la batterie de l'appareil lorsque vous ne l'utilisez pas. » ; « Si vous laissez la batterie dans l'appareil photo pendant une période prolongée, une petite quantité de courant continuera d'être libérée » (lu le 5 décembre 2026 pour la fiche BOI-23)"
+    url: "https://cam.start.canon/fr/C011/manual/html/UG-01_Preparations_0020.html"
+    read: 2026-12-05
+  - id: canon-eos-r50-power-saving-fr
+    group: "Constructeurs : manuels et pages techniques"
+    label: "Canon, manuel de l'EOS R50 en français, Économie d'énergie : « Vous pouvez régler le moment où l'écran s'assombrit puis s'éteint, lorsque l'appareil photo se met hors tension et lorsque le viseur s'éteint après une période d'inactivité de l'appareil photo (atténuateur écran, écran éteint, arrêt auto et viseur désactivé). » ; réglage « Mode éco » du menu Configuration (lu le 5 décembre 2026 pour la fiche BOI-23)"
+    url: "https://cam.start.canon/fr/C011/manual/html/UG-09_Set-up_0150.html"
+    read: 2026-12-05
+  - id: canon-eos-r50-battery-info-fr
+    group: "Constructeurs : manuels et pages techniques"
+    label: "Canon, manuel de l'EOS R50 en français, Informations de la batterie : menu Configuration, « Info batterie » ; « Performance de recharge de la batterie, en trois niveaux » : deux niveaux verts, bonne ou légèrement diminuée, et un rouge, « L'achat d'une batterie neuve est recommandé. » (lu le 5 décembre 2026 pour la fiche BOI-23)"
+    url: "https://cam.start.canon/fr/C011/manual/html/UG-09_Set-up_0260.html"
+    read: 2026-12-05
+  - id: nikon-z6-battery-life-fr
+    group: "Constructeurs : manuels et pages techniques"
+    label: "Nikon, manuel en ligne Z 7/Z 6 en français, Autonomie de l'accumulateur : avec un EN-EL15b entièrement chargé, « Viseur uniquement : 330 prises de vues (Z 7), 310 prises de vues (Z 6) » ; « Moniteur uniquement : 400 prises de vues (Z 7), 380 prises de vues (Z 6) » ; norme CIPA, mesure à 23 °C (±2 °C), « une photo prise avec les réglages par défaut toutes les 30 s » ; actions qui peuvent réduire l'autonomie : « de longues sollicitations du déclencheur à mi-course », « des opérations de mise au point automatique répétées », « des prises de vues au format NEF (RAW) », « des vitesses d'obturation lentes », « l'utilisation des fonctionnalités Wi-Fi (réseau local sans fil) et Bluetooth », « l'utilisation d'accessoires en option connectés à l'appareil photo », « l'utilisation répétée du zoom » (apostrophes typographiques dans la page ; lu le 5 décembre 2026 pour la fiche BOI-23)"
+    url: "https://onlinemanual.nikonimglib.com/z7_z6/fr/14_technical_notes_11.html"
+    read: 2026-12-05
+  - id: canon-eos-r50-date-time-fr
+    group: "Constructeurs : manuels et pages techniques"
+    label: "Canon, manuel de l'EOS R50 en français, Date/Heure/Zone : « En réglant le fuseau horaire en premier, il vous suffira d'ajuster ce réglage au besoin à l'avenir pour que la date/heure soit actualisée en conséquence. » ; « Étant donné que les informations de la date et heure de prise de vue seront annexées aux images capturées, veillez à régler votre date/heure. » ; avec l'heure d'été, « l'heure réglée à l'étape 3 est avancée d'une heure » ; « Les réglages de date, heure et fuseau horaire risquent d'être réinitialisés lorsque l'appareil photo est rangé sans la batterie, lorsque la batterie est épuisée ou lorsque l'appareil photo est exposé à des températures glaciales pendant une période prolongée. » ; « Après avoir modifié [Zone/Décalage horaire], vérifiez que la bonne date/heure a été réglée. » (lu le 5 décembre 2026 pour la fiche BOI-22)"
+    url: "https://cam.start.canon/fr/C011/manual/html/UG-09_Set-up_0080.html"
+    read: 2026-12-05
+  - id: canon-eos-r50-copyright-fr
+    group: "Constructeurs : manuels et pages techniques"
+    label: "Canon, manuel de l'EOS R50 en français, Infos de copyright : menu Configuration, « Infos de copyright » ; « Lorsque vous réglez les informations sur le copyright, elles sont enregistrées sur l'image sous la forme d'informations Exif. » ; champs « Auteur » et « Copyright » (lu le 5 décembre 2026 pour la fiche BOI-22)"
+    url: "https://cam.start.canon/fr/C011/manual/html/UG-09_Set-up_0270.html"
+    read: 2026-12-05
+  - id: canon-eos-r50-gps-fr
+    group: "Constructeurs : manuels et pages techniques"
+    label: "Canon, manuel de l'EOS R50 en français, Réglages GPS : « Vous pouvez utiliser un smartphone pour géomarquer les images. » ; avec l'application Camera Connect et une connexion Bluetooth, menu Fonctions sans fil, « Réglages GPS », « GPS via mobile » ; « Les informations sur la direction ne sont pas obtenues. » ; « Les informations sur l'emplacement obtenues peuvent ne pas être précises selon les conditions de voyage ou le statut du smartphone. » (lu le 5 décembre 2026 pour la fiche BOI-22)"
+    url: "https://cam.start.canon/fr/C011/manual/html/UG-08_Network_0160.html"
+    read: 2026-12-05
+  - id: canon-eos-r50-other-info-fr
+    group: "Constructeurs : manuels et pages techniques"
+    label: "Canon, manuel de l'EOS R50 en français, Autres informations, Firmware : « Utilisé pour mettre à jour le firmware de l'appareil photo, de l'objectif ou d'autres accessoires compatibles utilisés. » ; « Pour mettre à jour le firmware, sélectionnez [Firmware] et suivez les instructions à l'écran. » (les crochets notent un libellé de l'appareil ; lu le 5 décembre 2026 pour la fiche BOI-22)"
+    url: "https://cam.start.canon/fr/C011/manual/html/UG-09_Set-up_0280.html"
+    read: 2026-12-05
+  - id: canon-eos-r50-reset-fr
+    group: "Constructeurs : manuels et pages techniques"
+    label: "Canon, manuel de l'EOS R50 en français, Réinitialisation de l'appareil photo : menu Configuration, « Réinit. l'appareil » ; « Régl. de base » : « Rétablit les réglages par défaut pour les fonctions de prise de vue de l'appareil et les réglages des menus. » ; ne sont pas réinitialisés, entre autres, « Date/Heure/Zone » et « Langue » (lu le 5 décembre 2026 pour la fiche BOI-22)"
+    url: "https://cam.start.canon/fr/C011/manual/html/UG-09_Set-up_0240.html"
+    read: 2026-12-05
+  - id: nikon-z6-language-clock-fr
+    group: "Constructeurs : manuels et pages techniques"
+    label: "Nikon, manuel en ligne Z 7/Z 6 en français, Choix d'une langue et réglage de l'horloge : « L'option Langue du menu Configuration est automatiquement mise en surbrillance la première fois que s'affichent les menus. » ; « Sélectionnez Fuseau horaire et date. » ; « Si vous sélectionnez Activée, l'horloge avance d'une heure. » ; « Si l'icône t clignote sur l'affichage, l'horloge a été réinitialisée : la date et l'heure enregistrées avec les prochaines photos seront incorrectes. » (apostrophes typographiques dans la page ; l'icône est notée t dans la page ; lu le 5 décembre 2026 pour la fiche BOI-22)"
+    url: "https://onlinemanual.nikonimglib.com/z7_z6/fr/03_first_steps_05.html"
     read: 2026-12-05
   - id: nikon-z6-format-card-fr
     group: "Constructeurs : manuels et pages techniques"

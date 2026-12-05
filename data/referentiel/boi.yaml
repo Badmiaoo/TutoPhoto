@@ -261,6 +261,7 @@ notions:
       simulator: "Menu de première configuration"
       exercise: "Préparer le boîtier pour un voyage avec décalage horaire"
     situations: [SIT-24, SIT-36]
+    sources: [canon-eos-r50-power-on-fr, canon-eos-r50-date-time-fr, nikon-z6-language-clock-fr, canon-eos-r50-copyright-fr, canon-eos-r50-gps-fr, canon-eos-r50-other-info-fr, canon-eos-r50-reset-fr]
     since: v0.1
   - id: BOI-23
     title: "Batteries et autonomie"
@@ -270,6 +271,7 @@ notions:
       simulator: "Jauge d'autonomie qui réagit aux réglages et au froid"
       exercise: "Tenir une journée de randonnée avec deux batteries"
     situations: [SIT-13, SIT-20, SIT-36]
+    sources: [canon-eos-r50-specifications-fr, nikon-z6-battery-life-fr, canon-eos-r50-power-on-fr, canon-eos-r50-power-saving-fr, nikon-z6-cautions-fr, canon-eos-r50-battery-charging-fr, canon-eos-r50-battery-info-fr]
     since: v0.1
   - id: BOI-24
     title: "Entretien et capteur"
