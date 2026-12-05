@@ -35,6 +35,7 @@ sources:
     group: "Cours et pédagogie"
     label: "Cambridge in Colour, Cameras vs. The Human Eye"
     url: "https://www.cambridgeincolour.com/tutorials/cameras-vs-human-eye.htm"
+    note: "Derrière une protection anti-robots, non relue pour la fiche EXP-14 (5 décembre 2026), qui s'appuie sur wikipedia-human-eye, wikipedia-dynamic-range et canon-eos-r50-hdr-mode-fr."
   - id: cic-compact-dslr
     group: "Cours et pédagogie"
     label: "Cambridge in Colour, Compact vs. Digital SLR Cameras"
@@ -1546,6 +1547,16 @@ sources:
     label: "Canon, manuel de l'EOS R50 en français, Réglages des zébrures, dans la partie « Enregistrement vidéo » du sommaire : « Pour vous aider à ajuster l'exposition avant ou pendant l'enregistrement vidéo, vous pouvez afficher un motif rayé sur ou autour des zones d'image de la luminosité spécifiée. » (lu le 22 novembre 2026, relu le 29 novembre 2026 pour la fiche SIT-13)"
     url: "https://cam.start.canon/fr/C011/manual/html/UG-05_Shooting-2_0140.html"
     read: 2026-11-29
+  - id: wikipedia-human-eye
+    group: "Physique, rendu et technique"
+    label: "Wikipedia, Human eye, révision 1389465369 du 3 décembre 2026, la révision du jour (source secondaire, lue le 5 décembre 2026 pour la fiche EXP-14) : section « Dynamic range », « The retina has a static contrast ratio of around 100:1 (about 6.5 f-stops). As soon as the eye moves rapidly to acquire a target (saccades), it re-adjusts its exposure by adjusting the iris, which adjusts the size of the pupil. » ; l'adaptation à l'obscurité est complète à 80 % en trente minutes ; l'œil détecte des luminances de 10 puissance −6 à 10 puissance 8 cd/m², avec adaptation"
+    url: "https://en.wikipedia.org/w/index.php?title=Human_eye&oldid=1389465369"
+    read: 2026-12-05
+  - id: wikipedia-dynamic-range
+    group: "Physique, rendu et technique"
+    label: "Wikipedia, Dynamic range, révision 1384581363 du 9 novembre 2026, la révision du jour (source secondaire, lue le 5 décembre 2026 pour la fiche EXP-14) : « The human eye takes time to adjust to different light levels, and its dynamic range in a given scene is actually quite limited due to optical glare. » ; section « Photography », la plage dynamique désigne l'écart de luminance d'une scène ou celui qu'un appareil peut enregistrer ; le filtre gris dégradé, moitié haute sombre placée sur le ciel, « does not increase the fixed dynamic range available at the film or sensor » mais donne une exposition plus égale ; « If a camera sensor is incapable of recording the full dynamic range of a scene, high-dynamic-range (HDR) techniques may be used in post-processing, which generally involve combining multiple exposures using software. » ; le tableau des appareils donne 10 à 14 diaphs pour l'œil humain"
+    url: "https://en.wikipedia.org/w/index.php?title=Dynamic_range&oldid=1384581363"
+    read: 2026-12-05
   - id: wikipedia-light-meter
     group: "Physique, rendu et technique"
     label: "Wikipedia, Light meter, révision 1382667037 du 29 octobre 2026, la révision du jour (source secondaire, lue le 29 novembre 2026) : section « Reflected and incident measurements », « All in-camera meters are reflected-light meters. » ; ces cellules sont étalonnées pour des scènes « moyennes » (\"average\") ; une scène où dominent les couleurs claires ou les reflets mène la cellule à sous-exposer, « Badly underexposed sunset photos are common exactly because of this effect » ; la cellule à lumière incidente évite ce piège, « but not in the setting-sun case », sa lecture étant « independent of the subject's reflectance », mais il faut la placer à l'endroit du sujet, « something not always achievable in practice, e.g., in landscape photography where the subject distance approaches infinity » ; « Another way to avoid under- or over-exposure for subjects with unusual reflectance is to use a spot meter: a specialized reflected-light meter that measures light in a very tight cone » ; « Many modern cameras include sophisticated multi-segment metering systems that measure the luminance of different parts of the scene to determine the optimal exposure. » ; section « Exposure meter calibration », « In most cases, an incident-light meter will cause a medium tone to be recorded as a medium tone, and a reflected-light meter will cause whatever is metered to be recorded as a medium tone. » ; section « Calibrated reflectance », « It is commonly stated that reflected-light meters are calibrated to an 18% reflectance », « but the calibration has nothing to do with reflectance », avec la note « Some authors (Ctein 1997, 29) have argued that the calibrated reflectance is closer to 12% than to 18%. », et les réflectances que l'article tire de la comparaison des deux étalonnages : 15,7 %, 17,6 % (avec K = 14) et 11,9 % ; relue le 5 décembre 2026 pour la fiche MES-01 : les mêmes passages, et les cellules à lumière incidente, qui mesurent « the amount of light falling on the subject »"
@@ -1805,6 +1816,11 @@ sources:
     group: "Constructeurs : manuels et pages techniques"
     label: "Canon, manuel de l'EOS R50 en français, Prise de vue HDR : « Les réglages HDR PQ permettent à l'appareil photo de produire des images HDR conformes à la spécification PQ définie dans ITU-R BT.2100 et SMPTE ST.2084. (L'affichage réel dépend des performances du moniteur.) » ; « Les photos sont capturées comme des images HEIF ou RAW. » ; avant la lecture sur un dispositif d'affichage HDR, régler la sortie HDR HDMI (lu le 5 décembre 2026 pour la fiche BOI-16)"
     url: "https://cam.start.canon/fr/C011/manual/html/UG-05_Shooting-1_0100.html"
+    read: 2026-12-05
+  - id: canon-eos-r50-hdr-mode-fr
+    group: "Constructeurs : manuels et pages techniques"
+    label: "Canon, manuel de l'EOS R50 en français, Mode HDR : « Vous pouvez prendre des photos avec des hautes lumières et des ombres écrêtées réduites pour une gamme dynamique élevée de tons même dans des scènes au contraste élevé. La prise de vue HDR convient aux paysages et aux natures mortes. » ; trois images fusionnées (standard, sous-exposée, surexposée), en HEIF ou en JPEG ; « La qualité d'image RAW ne peut pas être réglée. » ; à main levée, l'alignement automatique recadre légèrement l'image ; sans lui, « L'utilisation d'un trépied est recommandée » ; le ciel ou des murs blancs peuvent présenter du bruit, une exposition ou des couleurs irrégulières (lu le 5 décembre 2026 pour la fiche EXP-14)"
+    url: "https://cam.start.canon/fr/C011/manual/html/UG-05_Shooting-1_0110.html"
     read: 2026-12-05
   - id: canon-eos-r50-heif-to-jpeg-fr
     group: "Constructeurs : manuels et pages techniques"

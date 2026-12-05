@@ -142,5 +142,5 @@ notions:
       simulator: "Même scène vue à l'œil puis par l'appareil : ombres bouchées ou ciel brûlé"
       exercise: "Repérer dans trois scènes ce que l'appareil ne rendra pas comme l'œil"
     situations: [SIT-03, SIT-32]
-    sources: [cic-eye]
+    sources: [wikipedia-human-eye, wikipedia-dynamic-range, canon-eos-r50-hdr-mode-fr, cic-eye]
     since: v0.2
