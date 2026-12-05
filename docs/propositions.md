@@ -1724,3 +1724,7 @@ Choix de la version 1.0.24 (fiches des bases) :
 1. BOI-16 et BOI-17 dans une même version : les mêmes pages de manuel (qualité d'image, caractéristiques de l'EOS R50) servent aux deux. Sans section « Simulateur », TutoPhoto n'ayant ni choix du format ni choix de la qualité : les exercices se font avec son boîtier ou par le calcul.
 2. BOI-16 : le HEIF n'est présenté que comme l'EOS R50 le propose (en HDR PQ) ; les 10 bits du HEIF ne sont pas cités, leur page chez Canon étant introuvable (404). La marge du RAW s'appuie sur Wikipedia (source secondaire) et sur Nikon (réglages modifiables au traitement, 12 ou 14 bits) ; l'exercice demande de comparer, sans promettre de résultat.
 3. BOI-17 : la taille d'impression se calcule à 300 ppp, la base des tableaux de Nikon ; les nombres de photos par carte sont ceux de Canon, approchés, pour une carte de 32 Go.
+
+Choix de la version 1.0.25 (fiches des bases) :
+1. BOI-22 (configuration de base) et BOI-23 (batteries et autonomie) dans une même version : premières nommées des notions N1 du boîtier sans fiche, le menu Configuration de l'EOS R50 sert aux deux. Sans section « Simulateur », TutoPhoto n'ayant ni menu Configuration ni batterie : les exercices se font avec son boîtier ou par le calcul.
+2. BOI-23 : l'autonomie est donnée par les chiffres CIPA (Canon, flash à 50 %, économie d'énergie ; Nikon), à 23 °C ; ni Canon ni Nikon ne chiffrent la perte par temps froid, la fiche le dit (« je ne sais pas »). BOI-22 : la position est décrite par le GPS via le smartphone de l'EOS R50, le seul que ses pages décrivent.
