@@ -85,7 +85,7 @@ notions:
       simulator: "Bruit calculé à partir des photons captés et du profil d'appareil"
       exercise: "Réduire le bruit d'une scène de nuit à luminosité finale égale"
     situations: [SIT-20, SIT-27, SIT-35]
-    sources: [dpreview-iso-invariance, pl-iso-invariance]
+    sources: [wikipedia-image-noise, photonstophotos-sensor-analysis-primer-gain, canon-eos-r50-high-iso-nr-fr, canon-eos-r50-long-exposure-nr-fr]
     since: v0.1
   - id: EXP-09
     title: "Plage dynamique"

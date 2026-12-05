@@ -1798,3 +1798,6 @@ Choix de la version 1.0.44 (fiches des bases) :
 
 Choix de la version 1.0.45 (fiches des bases) :
 1. LEC-01 (analyser une photo) et LEC-02 (critiquer ses photos) dans une même version, chacune avec une section « Simulateur » (la légende et le bulletin de l'écran de revue) et une section « Situation réelle » (notions rattachées à toutes les situations). L'exercice de LEC-01 (dix images) prend trois photos du simulateur et les huit photos de l'article de Canon Asie sur GOTO AKI, qui donnent leurs réglages : aucune photo n'est reprise dans TutoPhoto, droits obligent. La grille de LEC-02 suit celle du référentiel (intention, lumière, composition, technique), avec des conseils de Nikon USA et de Canon Asie, sources secondaires.
+
+Choix de la version 1.0.46 (fiches des bases) :
+1. EXP-08 (bruit numérique), première notion N2 : le bruit se voit et se mesure dans le simulateur. Le référentiel prévoyait un exercice sur une scène de nuit ; le parc n'en a pas : l'exercice compare deux réglages de même luminosité finale dans le parc. Les sources de DPReview et de Photography Life, relevées par Julien, ne sont plus dans le champ sources d'EXP-08 (la fiche ne les cite pas) ; EXP-06 les cite encore.

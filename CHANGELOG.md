@@ -12,6 +12,20 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.0.46] - 2026-12-05
+
+Fiches courtes des bases, ligne 1 de la file de la V2 : la première notion N2, le bruit numérique. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
+
+### Ajouté
+
+- Fiche EXP-08 (bruit numérique) : bruit photonique, bruit de lecture, bruit dû à la chaleur ; la lumière captée et la taille du capteur ; les deux réductions du bruit de l'appareil et leur prix. Section « Simulateur » : ce qu'il calcule (photons et lecture) et ce qu'il ne simule pas (chaleur, réduction du bruit). Exercice : à luminosité égale, de f/8, 1/100 s, ISO 100 à 1/1600 s, ISO 1600, le rapport signal sur bruit est divisé par environ 4, relevé dans le site construit.
+- `data/sources.yaml` : l'article « Image noise » de Wikipedia, la page du manuel de l'EOS R50 sur la réduction du bruit en ISO élevée ; complétée : celle sur les expositions longues.
+
+### Modifié
+
+- `data/referentiel/exp.yaml` : les sources d'EXP-08.
+- `docs/etat-des-travaux.md`, `docs/propositions.md` : l'état et le choix.
+
 ## [1.0.45] - 2026-12-05
 
 Fiches courtes des bases, ligne 1 de la file de la V2 : les deux notions N1 de la lecture d'image. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
@@ -4172,6 +4186,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.0.46]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.45...v1.0.46
 [1.0.45]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.44...v1.0.45
 [1.0.44]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.43...v1.0.44
 [1.0.43]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.42...v1.0.43
