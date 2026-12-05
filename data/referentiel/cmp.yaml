@@ -40,6 +40,7 @@ notions:
       simulator: "Rotation du cadre et niveau"
       exercise: "Deux versions : ciel dominant, sol dominant"
     situations: [SIT-10]
+    sources: [nikon-usa-mountains-reflections, nikon-z6-camera-controls-fr, canon-eos-r50-information-display-fr, wikipedia-dutch-angle, wikipedia-horizon, wikipedia-rule-of-thirds, canon-eos-r50-shooting-info-display-fr]
     since: v0.1
   - id: CMP-05
     title: "Simplifier"

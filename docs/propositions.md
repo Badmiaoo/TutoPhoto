@@ -1642,3 +1642,7 @@ Choix de la version 1.0.3 (fiches des bases) :
 Choix de la version 1.0.4 (fiches des bases) :
 1. NET-07 (pourquoi c'est flou) avant CMP-04 et MAP-01 : un néophyte rate d'abord ses photos par le flou, et la fiche relie les causes aux fiches déjà faites (NET-01, MVT-01, MAP-04). CMP-04 (horizon) et CMP-01 (cadrer) viennent ensuite.
 2. Exercice de NET-07 inversé : le simulateur ne tire pas de photos floues au hasard ; le débutant produit trois flous (mise au point ailleurs, mouvement, profondeur trop courte) et lit leur cause dans le bulletin. La règle du 1/focale équivalente est donnée telle que Wikipedia la dit, une règle empirique.
+
+Choix de la version 1.0.5 (fiches des bases) :
+1. Deux fiches : MAP-01 (plan de mise au point) et CMP-04 (horizon), la base de la mise au point et un minimum de composition ; CMP-01 (cadrer) vient ensuite.
+2. CMP-04 : le simulateur n'a pas de roulis ; l'exercice déplace l'horizon par l'inclinaison de l'appareil, repéré par les yeux du groupe (à la hauteur de l'appareil) sur la grille des tiers. MAP-01 : sans bague de mise au point, le toucher en AF-S déplace le plan.

@@ -15,6 +15,7 @@ notions:
       simulator: "Bague qui déplace un plan coloré dans la scène"
       exercise: "Faire le point sur trois sujets à des distances différentes"
     situations: [SIT-01, SIT-22]
+    sources: [wikipedia-depth-of-field, wikipedia-scheimpflug-principle, canon-eos-r50-manual-focus-fr, canon-eos-r50-shooting-info-display-fr]
     since: v0.1
   - id: MAP-02
     title: "Mise au point manuelle et aides"
