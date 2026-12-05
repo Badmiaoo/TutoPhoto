@@ -12,6 +12,20 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.0.37] - 2026-12-05
+
+Fiches courtes des bases, ligne 1 de la file de la V2 : la première notion N1 de la lumière sans fiche. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
+
+### Ajouté
+
+- Fiche LUM-01 (lire la lumière) : d'où vient la lumière (de face, de côté, contre-jour), dure ou douce, sa couleur, puis faire le tour du sujet ou attendre. Exercice : décrire la lumière de cinq scènes, puis celle du parc. Section « Simulateur » : lire la lumière du parc, un ciel couvert, aux ombres floues réglées à l'œil (approximation dite). Section « Situation réelle » : un portrait au parc par grand soleil.
+- `data/sources.yaml` : Canon Asie SNAPSHOT, « Lesson 8: How Light Affects Photography » ; la note Nikon School « Better Photos », relue pour sa section « Light ».
+
+### Modifié
+
+- `data/referentiel/lum.yaml` : les sources de LUM-01. Couverture : 37 notions (LUM-01 a ses quatre briques).
+- `docs/etat-des-travaux.md`, `docs/propositions.md` : l'état et les choix de la version.
+
 ## [1.0.36] - 2026-12-05
 
 Fiches courtes des bases, ligne 1 de la file de la V2 : les deux premières notions N1 de la couleur. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
@@ -4030,6 +4044,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.0.37]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.36...v1.0.37
 [1.0.36]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.35...v1.0.36
 [1.0.35]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.34...v1.0.35
 [1.0.34]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.33...v1.0.34

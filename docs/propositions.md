@@ -1771,3 +1771,6 @@ Choix de la version 1.0.35 (fiches des bases) :
 
 Choix de la version 1.0.36 (fiches des bases) :
 1. COU-01 et COU-02 avant LUM-01 : la balance des blancs est un réglage du boîtier, priorité du recadrage ; LUM-01 vient ensuite. Pas de section « Simulateur » (pas de balance des blancs dans le simulateur). Les kelvins des réglages diffèrent entre Canon et Nikon (ombre 7000 ou 8000 K, ampoule 3200 ou 3000 K) : la fiche donne les deux et dit de retenir l'ordre ; l'exercice de COU-01 classe les sources avec les valeurs du Z 6.
+
+Choix de la version 1.0.37 (fiches des bases) :
+1. LUM-01 seule dans sa version, avec une section « Simulateur » : le parc montre une lumière de ciel couvert à lire ; ses ombres de contact, réglées à l'œil, sont dites approximation. Les trois directions viennent du guide de Canon Asie (SNAPSHOT), les qualités et le tour du sujet de la note Nikon School ; LUM-03 et LUM-06 (direction, contre-jour) restent à faire.
