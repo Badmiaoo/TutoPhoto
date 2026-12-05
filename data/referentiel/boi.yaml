@@ -61,7 +61,7 @@ notions:
       simulator: "Couples équivalents affichés pendant le décalage"
       exercise: "En P, obtenir un fond flou"
     situations: [SIT-01]
-    sources: [nikon-z6-mode-dial-fr]
+    sources: [nikon-z6-mode-dial-fr, canon-eos-r50-p-fr]
     since: v0.1
   - id: BOI-07
     title: "Priorité à l'ouverture"

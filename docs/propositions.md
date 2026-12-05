@@ -1687,3 +1687,7 @@ Choix de la version 1.0.14 (fiches des bases) :
 Choix de la version 1.0.15 (fiches des bases) :
 1. CMP-06 (profondeur et premiers plans) après CMP-13 : la dernière notion de composition de la file, ses sources se lisent (Canon Asie), et la vue de dessus du parc permet de créer un premier plan en se déplaçant.
 2. CMP-06 : le sujet de l'exercice est Dennis, immobile, et non Sophia, dont la pose est animée et change la distance de mise au point d'un essai à l'autre ; le premier plan est Percy, vu de côté.
+
+Choix de la version 1.0.16 (fiches des bases) :
+1. BOI-06 (programme et décalage) en premier des notions N1 du boîtier sans fiche : toutes celles de la mise au point en ont une, et le mode P sert à toute prise de vue ; ses sources se lisent (manuels de l'EOS R50 et du Z 6).
+2. BOI-06 : sans mode P dans le simulateur, sa section « Simulateur » fait du mode A le stand-in du décalage (mêmes couples à exposition égale) ; l'exercice finit sur le boîtier de l'élève.
