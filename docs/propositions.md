@@ -1703,3 +1703,7 @@ Choix de la version 1.0.18 (fiches des bases) :
 Choix de la version 1.0.19 (fiches des bases) :
 1. BOI-03 (viseur et écran) après BOI-29 : niveau N1, premier nommé dans la file, et le simulateur aide (case « Luminosité (exposition) » de la fenêtre « Aperçu »).
 2. BOI-03 : la différence entre viseur optique et électronique s'appuie sur Wikipedia (source secondaire), faute d'une page de constructeur lue qui la dise ; l'exercice se fait en mode M sans ISO auto, de 1/100 s à 1/25 s, pour que l'aperçu montre +1,8 IL.
+
+Choix de la version 1.0.20 (fiches des bases) :
+1. BOI-04 (aides à l'affichage) après BOI-03 : niveau N1, premier nommé dans la file ; sans section « Simulateur », TutoPhoto n'ayant ni niveau ni histogramme en direct (sa grille a déjà la fiche CMP-02) : l'exercice se fait avec son boîtier.
+2. BOI-04 : ce que montre un niveau (roulis, tangage) vient du manuel du Nikon D850, un boîtier voisin, faute d'une description dans ceux du Z 6 et de l'EOS R50 ; la fiche le dit.
