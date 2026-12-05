@@ -12,6 +12,25 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.0.26] - 2026-12-05
+
+Fiches courtes des bases, ligne 1 de la file de la V2 : check-up avant de partir ; connexion au smartphone. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
+
+### Ajouté
+
+- Fiche BOI-25 (check-up avant de partir) : tester l'appareil avant une sortie importante, la batterie chargée la veille, la carte formatée dans l'appareil, les réglages oubliés (la correction du Z 6 reste à l'extinction ; la remise à zéro de l'EOS R50), la date et l'heure, l'objectif à la poire. Section « Simulateur » : TutoPhoto garde d'une visite à l'autre le mode, la correction, l'ISO auto, la mise au point et le déclenchement, pas l'ouverture, la vitesse, l'ISO ni la focale (choix du simulateur, dit comme tel). Exercice « Trouver les réglages oubliés en moins d'une minute » : poser des pièges, recharger la page, tout remettre ; puis avec son boîtier.
+- Fiche BOI-35 (connexion au smartphone) : Camera Connect et SnapBridge, la synchronisation en Bluetooth puis le Wi-Fi, ce que permet l'application, la batterie, les échecs de connexion. Exercice « Un autoportrait déclenché depuis le téléphone », avec son boîtier ; sans section « Simulateur ».
+- BOI-25 est comptée couverte (32 notions) ; BOI-35 ne l'est pas, faute de simulateur.
+- `data/sources.yaml` : trois sources lues (EOS R50 : « Précautions d'utilisation », « Connexion à un smartphone ou une tablette » ; Z f : « Application SnapBridge »).
+
+### Modifié
+
+- `data/sources.yaml` : une source relue (correction d'exposition du Z 6).
+- `data/referentiel/boi.yaml` : les sources de BOI-25 et BOI-35.
+- `docs/etat-des-travaux.md`, `docs/propositions.md` : l'état et les choix de la version.
+
+Essais : `scripts/validate.py`, `scripts/coverage.py`, `npm run build`, `scripts/changelog.py check` et `scripts/check_public.py --commits all` sans problème ; les pages construites relues, leurs renvois compris ; les réglages gardés après un rechargement vérifiés dans le site construit (Chromium). La CI joue « routine (pages) ». Aucun agent.
+
 ## [1.0.25] - 2026-12-05
 
 Fiches courtes des bases, ligne 1 de la file de la V2 : configuration de base ; batteries et autonomie. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
@@ -3853,6 +3872,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.0.26]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.25...v1.0.26
 [1.0.25]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.24...v1.0.25
 [1.0.24]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.23...v1.0.24
 [1.0.23]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.22...v1.0.23
