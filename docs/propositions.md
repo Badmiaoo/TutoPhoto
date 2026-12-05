@@ -1760,3 +1760,8 @@ Choix de la version 1.0.32 (fiches des bases) :
 
 Choix de la version 1.0.33 (fiches des bases) :
 1. OPT-02 (taille de capteur) et OPT-04 (familles d'objectifs) dans une même version, avant MVT-10. OPT-02 a une section « Simulateur » : son exercice compare la zone nette du Nikon Z 6 et de l'EOS R50 à cadrage égal ; il dépend des trois boîtiers du simulateur et sera à reprendre quand il n'y en aura plus qu'un. Le bruit n'y est pas comparé, le simulateur le tirant de mesures propres à chaque boîtier. OPT-04 : la liste d'objectifs du voyage est celle de Nikon School (2013), sans prix ni poids.
+
+Choix de la version 1.0.34 (fiches des bases) :
+1. MVT-10 (l'instant décisif) et OPT-15 (choisir son objectif) dans une même version : les dernières notions N1 du mouvement et de l'optique sans fiche. Viennent EXP-14, puis les N1 de la lumière, de la couleur, de la planification et de la lecture d'image.
+2. MVT-10 : section « Simulateur » (la rafale, le chien au trajet prévisible) ; que TutoPhoto prenne la vue à l'instant de l'appui, sans retard au déclenchement ni mi-course, est dit comme un choix du simulateur, non sourcé. Le ballon du référentiel devient le chien qui passe entre deux personnages, à 1/1250 s : sur l'EOS R50, le 1/1000 s de la recette de SIT-06 laisse une traînée au-delà de la limite (mesuré).
+3. OPT-15 : le sac du référentiel devient trois objectifs Canon RF réels, d'après leurs fiches techniques (Canon Asie) : poids, distance minimale, grandissement ; le simulateur ne sert qu'à mesurer l'écart de lumière entre f/1.8 et f/6.3. Pas de section « Situation réelle ».

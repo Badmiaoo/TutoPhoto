@@ -152,6 +152,7 @@ notions:
       simulator: "Sac d'objectifs et situation imposée"
       exercise: "Sac de deux objectifs pour trois situations"
     situations: all
+    sources: [nikon-school-better-photos, canon-rf-s18-45-specifications, canon-rf-s55-210-specifications, canon-rf50-f18-specifications, wikipedia-lens-mount, canon-eos-r50-specifications-fr, nikon-z6-specifications-fr]
     since: v0.1
   - id: OPT-16
     title: "Étoiles de soleil"
