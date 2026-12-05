@@ -62,6 +62,7 @@ notions:
       simulator: "Cadrer avec un premier plan existant, ou se déplacer pour en créer un"
       exercise: "Intégrer un premier plan net ou flou"
     situations: [SIT-11, SIT-V2-03]
+    sources: [canon-asia-dimensionality-depth, canon-asia-f28-depth, canon-asia-f16-deep-focus]
     since: v0.1
   - id: CMP-07
     title: "Point de vue"
