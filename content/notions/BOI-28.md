@@ -11,7 +11,7 @@
 ## Simulateur
 
 - **Trois capteurs, des hybrides.** La fenêtre « Boîtier de référence » (bouton « Nikon Z 6 » au départ) propose le Nikon Z 6, plein format de 35,9 × 23,9 mm, le Sony A6000, APS-C de 23,5 × 15,6 mm, et le Canon EOS R50, APS-C de 22,3 × 14,9 mm. Le boîtier ne change que le capteur et la zone couverte par l'autofocus ; tous se visent comme un hybride, TutoPhoto n'a pas de viseur optique. L'objectif est un zoom de 18 à 200 mm ouvrant à f/1.4, qui n'existe pas : un choix de TutoPhoto, dit dans la même fenêtre.
-- **Le champ de vue.** TutoPhoto le calcule par la formule 2 × arctan(côté du capteur ÷ (2 × focale)) ([Wikipedia, « Angle of view »](https://en.wikipedia.org/w/index.php?title=Angle_of_view_(photography)&oldid=1382676604), source secondaire, relue le 5 décembre 2026) : à la même focale, le capteur APS-C cadre plus serré.
+- **Le champ de vue.** TutoPhoto le calcule par la formule 2 × arctan(côté du capteur ÷ (2 × focale)) ([Wikipedia, « Angle of view »](https://en.wikipedia.org/w/index.php?title=Angle_of_view_%28photography%29&oldid=1382676604), source secondaire, relue le 5 décembre 2026) : à la même focale, le capteur APS-C cadre plus serré.
 
 ## Exercice
 

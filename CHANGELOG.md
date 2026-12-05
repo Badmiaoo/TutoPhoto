@@ -29,7 +29,11 @@ Fiches courtes des bases, ligne 1 de la file de la V2 : le vocabulaire de sa mar
 - `data/referentiel/boi.yaml` : les sources de BOI-27 et BOI-28 ; la mention « source ancienne » de BOI-28 retirée.
 - `docs/etat-des-travaux.md`, `docs/propositions.md` : l'état et les choix de la version.
 
-Essais : `scripts/validate.py`, `scripts/coverage.py`, `npm run build`, `scripts/changelog.py check` et `scripts/check_public.py --commits all` sans problème ; les pages construites relues ; le changement de boîtier, la focale et le cadre vérifiés dans le site construit (Chromium). La CI joue « routine (pages) ». Aucun agent.
+### Corrigé
+
+- Fiche CMP-01 : le lien vers Wikipedia « Angle of view (photography) » se coupait à la parenthèse ; l'adresse s'écrit avec %28 et %29 (fiches, `data/sources.yaml`, `docs/camera-physique.md`).
+
+Essais : `scripts/validate.py`, `scripts/coverage.py`, `npm run build`, `scripts/changelog.py check` et `scripts/check_public.py --commits all` sans problème ; les pages construites relues, sans autre lien coupé ; le changement de boîtier, la focale et le cadre vérifiés dans le site construit (Chromium). La CI joue « routine (pages) ». Aucun agent.
 
 ## [1.0.26] - 2026-12-05
 

@@ -995,7 +995,7 @@ sources:
   - id: wikipedia-angle-of-view
     group: "Physique, rendu et technique"
     label: "Wikipedia, Angle of view (photography) (révision 1382676604 du 29 octobre 2026, source secondaire) : « For a lens projecting a rectilinear image (focused at infinity, see derivation), the angle of view (α) can be calculated from the chosen dimension (d), and effective focal length (f) », α = 2 arctan(d / 2f) ; « Note that the angle of view varies slightly when the focus is not at infinity (See breathing (lens)) », le tirage valant alors S₂ = S₁F / (S₁ − F) (lu le 22 novembre 2026 ; relu le 5 décembre 2026 pour la fiche CMP-01) ; relu le 5 décembre 2026 pour la fiche BOI-28"
-    url: "https://en.wikipedia.org/w/index.php?title=Angle_of_view_(photography)&oldid=1382676604"
+    url: "https://en.wikipedia.org/w/index.php?title=Angle_of_view_%28photography%29&oldid=1382676604"
     read: 2026-12-05
   - id: wikipedia-energy-distance
     group: "Physique, rendu et technique"
