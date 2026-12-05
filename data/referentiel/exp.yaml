@@ -33,7 +33,7 @@ notions:
       simulator: "Compteur d'IL qui additionne ouverture, vitesse et ISO"
       exercise: "Compenser +2 IL de vitesse par l'ouverture"
     situations: [SIT-10]
-    sources: [canon-r5-custom]
+    sources: [canon-r5-custom, wikipedia-f-number, wikipedia-shutter-speed, wikipedia-film-speed, nikon-z6-exposure-step-fr, nikon-z6-defaults-fr, canon-eos-r50-specifications-fr]
     notes:
       - "1 IL = facteur 2 sur la lumière captée (ouverture, vitesse) ou sur l'amplification (ISO)."
     since: v0.1
