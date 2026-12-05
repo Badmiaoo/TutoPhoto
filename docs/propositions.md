@@ -1691,3 +1691,7 @@ Choix de la version 1.0.15 (fiches des bases) :
 Choix de la version 1.0.16 (fiches des bases) :
 1. BOI-06 (programme et décalage) en premier des notions N1 du boîtier sans fiche : toutes celles de la mise au point en ont une, et le mode P sert à toute prise de vue ; ses sources se lisent (manuels de l'EOS R50 et du Z 6).
 2. BOI-06 : sans mode P dans le simulateur, sa section « Simulateur » fait du mode A le stand-in du décalage (mêmes couples à exposition égale) ; l'exercice finit sur le boîtier de l'élève.
+
+Choix de la version 1.0.17 (fiches des bases) :
+1. BOI-30 (réglage dioptrique du viseur) après BOI-06 : niveau N1, un réglage à faire avant tout le reste au viseur, et ses sources se lisent (manuels de l'EOS R50 et du Z 6, FAQ de Nikon).
+2. BOI-30 : pas de section « Simulateur » ; TutoPhoto n'a pas de réglage dioptrique, son viseur est l'écran, et l'exercice suit sur le boîtier de l'élève la méthode de la FAQ de Nikon.

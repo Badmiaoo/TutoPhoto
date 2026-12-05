@@ -12,6 +12,22 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.0.17] - 2026-12-05
+
+Fiche courte des bases, ligne 1 de la file de la V2 : le réglage dioptrique du viseur. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
+
+### Ajouté
+
+- Fiche BOI-30 (réglage dioptrique du viseur) : le viseur se règle à ta vue (EOS R50 et Z 6) ; un viseur flou, la dioptrie d'abord ; régler sur une mise au point déjà faite ; une plage limitée (−3 à +1 dioptrie sur l'EOS R50, −4 à +2 sur le Z 6). Pas de section « Simulateur » : TutoPhoto n'a pas de réglage dioptrique. L'exercice, sur son boîtier, suit la méthode de la FAQ de Nikon. Ses situations ne sont pas rédigées et il n'a pas de simulateur : BOI-30 n'est pas comptée couverte.
+- `data/sources.yaml` : Nikon, FAQ en français, « Le viseur est flou » ; Canon, manuel de l'EOS R50, « Utilisation du viseur ».
+
+### Modifié
+
+- `data/referentiel/boi.yaml` : les sources de BOI-30 ; `data/sources.yaml` : les libellés des caractéristiques techniques de l'EOS R50 et du Z 6 et des commandes du Z 6, relues pour la fiche.
+- `docs/etat-des-travaux.md`, `docs/propositions.md` : l'état et les choix de la version.
+
+Essais : `scripts/validate.py`, `scripts/coverage.py`, `npm run build`, `scripts/changelog.py check` et `scripts/check_public.py --commits all` sans problème ; la CI joue « routine (pages) ». Aucun agent.
+
 ## [1.0.16] - 2026-12-05
 
 Fiche courte des bases, ligne 1 de la file de la V2 : le mode P et le décalage de programme. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
@@ -3699,6 +3715,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.0.17]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.16...v1.0.17
 [1.0.16]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.15...v1.0.16
 [1.0.15]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.14...v1.0.15
 [1.0.14]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.13...v1.0.14

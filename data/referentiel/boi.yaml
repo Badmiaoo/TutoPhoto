@@ -335,7 +335,7 @@ notions:
       simulator: "Molette dioptrique virtuelle, viseur flou tant qu'elle n'est pas réglée"
       exercise: "Régler la dioptrie, puis vérifier la netteté à la loupe"
     situations: [SIT-22, SIT-31]
-    sources: [nikon-faq-diopter]
+    sources: [nikon-faq-diopter, nikon-faq-diopter-fr, canon-eos-r50-viewfinder-fr, nikon-z6-camera-controls-fr, canon-eos-r50-specifications-fr, nikon-z6-specifications-fr]
     since: v0.2
   - id: BOI-31
     title: "Réduction du scintillement"
