@@ -12,6 +12,20 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.0.44] - 2026-12-05
+
+Fiches courtes des bases, ligne 1 de la file de la V2 : la dernière notion N1 de la planification dans le périmètre. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
+
+### Ajouté
+
+- Fiche PLA-07 (droit et respect) : le droit à l'image en France (accord écrit et précis, lieu privé ou public, exceptions, enfants, sanctions), en Suisse et au Québec, d'après les textes officiels ; le droit d'auteur sur ses propres photos en France et en Suisse. Exercice : sept cas pratiques, avec leurs réponses. Pas de section « Simulateur » : le simulateur n'a pas de cas juridiques.
+- `data/sources.yaml` : la page du Préposé fédéral suisse à la protection des données, celle de l'Institut Fédéral de la Propriété Intellectuelle, le Code civil du Québec (LégisQuébec), l'article de la SAIF sur la plateforme du ministère de la Culture ; complétées, avec leurs citations : Service-public.fr et la circulaire du 23 mai 2024.
+
+### Modifié
+
+- `data/referentiel/pla.yaml` : les sources de PLA-07 ; la tâche « Écrire le contenu juridique pays par pays » retirée. Couverture inchangée : 37 notions (ses situations n'ont pas de fiche et elle n'a pas de section « Simulateur »).
+- `docs/etat-des-travaux.md`, `docs/propositions.md`, `docs/questions-ouvertes.md` : l'état, les choix et ce que la fiche ne traite pas encore.
+
 ## [1.0.43] - 2026-12-05
 
 Fiches courtes des bases, ligne 1 de la file de la V2 : la planification, après la lumière. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
@@ -4143,6 +4157,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.0.44]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.43...v1.0.44
 [1.0.43]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.42...v1.0.43
 [1.0.42]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.41...v1.0.42
 [1.0.41]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.40...v1.0.41
