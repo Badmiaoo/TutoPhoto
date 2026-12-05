@@ -12,6 +12,21 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.0.42] - 2026-12-05
+
+Fiches courtes des bases, ligne 1 de la file de la V2 : la météo et la fenêtre, les dernières notions N1 de la lumière. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
+
+### Ajouté
+
+- Fiche LUM-05 (météo et lumière) : le ciel couvert, plat, et l'abri d'un grand arbre pour un portrait ; le brouillard, qui fait sous-exposer (+1/3 chez Canon, environ une valeur chez Nikon), la profondeur et le trépied ; l'orage, la correction positive sans blanchir les nuages ; protéger l'EOS R50 de la pluie et de la condensation. Exercice : une série de brume de 0 à +1.
+- Fiche LUM-07 (lumière de fenêtre) : près de la fenêtre, le sujet de côté, un réflecteur côté ombre, le voilage qui adoucit, le contre-jour. Exercice : un portrait à la fenêtre, avec voilage, carton blanc, puis loin de la fenêtre. Pas de section « Simulateur » dans les deux fiches : le simulateur n'a ni météo ni fenêtre.
+- `data/sources.yaml` : huit articles de Canon Asie SNAPSHOT et un de Nikon États-Unis ; complétés : les précautions d'utilisation de l'EOS R50, l'article de Canon sur le contre-jour d'une fenêtre.
+
+### Modifié
+
+- `data/referentiel/lum.yaml` : les sources de LUM-05 et de LUM-07. Couverture inchangée : 37 notions (leurs situations n'ont pas de fiche et elles n'ont pas de section « Simulateur »).
+- `docs/etat-des-travaux.md`, `docs/propositions.md` : l'état et les choix de la version.
+
 ## [1.0.41] - 2026-12-05
 
 Fiches courtes des bases, ligne 1 de la file de la V2 : la couleur, après la lumière. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
@@ -4109,6 +4124,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.0.42]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.41...v1.0.42
 [1.0.41]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.40...v1.0.41
 [1.0.40]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.39...v1.0.40
 [1.0.39]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.38...v1.0.39

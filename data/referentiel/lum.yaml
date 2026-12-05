@@ -57,6 +57,7 @@ notions:
       simulator: "Variantes météo d'une même scène"
       exercise: "Adapter ses réglages au brouillard"
     situations: [SIT-14, SIT-40]
+    sources: [canon-snapshot-cloudy-day-portrait, canon-snapshot-morning-mist, nikon-usa-national-parks, canon-snapshot-oncoming-storm, canon-snapshot-raindrops-portrait, canon-eos-r50-precautions-fr, canon-snapshot-backlight-window]
     since: v0.1
   - id: LUM-06
     title: "Contre-jour et silhouettes"
@@ -76,6 +77,7 @@ notions:
       simulator: "Sujet déplaçable, fenêtre réglable, voilage activable"
       exercise: "Portrait doux près d'une fenêtre"
     situations: [SIT-04, SIT-23, SIT-32, SIT-39]
+    sources: [canon-snapshot-portrait-work-play, canon-snapshot-portrait-day-night, canon-snapshot-product-flowers, canon-snapshot-lighting-patterns, canon-snapshot-backlight-window]
     since: v0.1
   - id: LUM-08
     title: "Lumières artificielles"
