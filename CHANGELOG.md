@@ -12,6 +12,25 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.0.25] - 2026-12-05
+
+Fiches courtes des bases, ligne 1 de la file de la V2 : configuration de base ; batteries et autonomie. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
+
+### Ajouté
+
+- Fiche BOI-22 (configuration de base) : langue, date, heure et fuseau au premier allumage ; le fuseau réglé d'abord ; l'horloge réinitialisée sans batterie ; l'auteur dans les Exif ; la position par le smartphone ; le firmware ; la remise à zéro. Exercice « Préparer le boîtier pour un voyage avec décalage horaire », avec son boîtier.
+- Fiche BOI-23 (batteries et autonomie) : les chiffres CIPA de l'EOS R50 (310 photos au viseur, 440 à l'écran) et du Z 6, ce qui consomme, le froid, la charge, le niveau et la performance de recharge. Exercice « Tenir une journée de randonnée avec deux batteries », un calcul avec les chiffres de Canon.
+- Sans section « Simulateur » : TutoPhoto n'a ni menu Configuration ni batterie ; BOI-22 et BOI-23 ne sont donc pas comptées couvertes (31 notions).
+- `data/sources.yaml` : onze sources lues (EOS R50 : « Mise sous tension », « Charge de la batterie », « Économie d'énergie », « Informations de la batterie », « Date/Heure/Zone », « Infos de copyright », « Réglages GPS », « Autres informations », « Réinitialisation de l'appareil photo » ; Z 6 : « Autonomie de l'accumulateur », « Choix d'une langue et réglage de l'horloge »).
+
+### Modifié
+
+- `data/sources.yaml` : deux sources relues (caractéristiques de l'EOS R50, précautions du Z 6).
+- `data/referentiel/boi.yaml` : les sources de BOI-22 et BOI-23.
+- `docs/etat-des-travaux.md`, `docs/propositions.md` : l'état et les choix de la version.
+
+Essais : `scripts/validate.py`, `scripts/coverage.py`, `npm run build`, `scripts/changelog.py check` et `scripts/check_public.py --commits all` sans problème ; les pages construites relues, leurs renvois compris ; le calcul de l'exercice refait. La CI joue « routine (pages) ». Aucun agent.
+
 ## [1.0.24] - 2026-12-05
 
 Fiches courtes des bases, ligne 1 de la file de la V2 : RAW, JPEG ou HEIF ; qualité et taille d'image. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
@@ -3834,6 +3853,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.0.25]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.24...v1.0.25
 [1.0.24]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.23...v1.0.24
 [1.0.23]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.22...v1.0.23
 [1.0.22]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.21...v1.0.22
