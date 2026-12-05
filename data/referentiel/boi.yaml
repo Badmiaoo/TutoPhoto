@@ -290,6 +290,7 @@ notions:
       simulator: "Boîtier « piégé » laissé avec des réglages oubliés"
       exercise: "Trouver les réglages oubliés en moins d'une minute"
     situations: all
+    sources: [canon-eos-r50-precautions-fr, canon-eos-r50-battery-charging-fr, canon-eos-r50-format-card-fr, nikon-z6-exposure-compensation-fr, canon-eos-r50-reset-fr, canon-eos-r50-date-time-fr]
     since: v0.1
   - id: BOI-26
     title: "Télécommande et intervallomètre"
@@ -392,7 +393,7 @@ notions:
       simulator: "Téléphone virtuel : visée et déclenchement à distance"
       exercise: "Faire un autoportrait déclenché depuis le téléphone"
     situations: [SIT-28, SIT-36]
-    sources: [nikon-zf-snapbridge]
+    sources: [nikon-zf-snapbridge, canon-eos-r50-smartphone-fr, nikon-zf-snapbridge-fr]
     since: v0.2
   - id: BOI-36
     title: "Doubles emplacements de carte"
