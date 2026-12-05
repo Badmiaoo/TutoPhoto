@@ -12,6 +12,21 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.0.34] - 2026-12-05
+
+Fiches courtes des bases, ligne 1 de la file de la V2 : le mouvement et l'optique, après OPT-02 et OPT-04. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
+
+### Ajouté
+
+- Fiche MVT-10 (l'instant décisif) : l'expression de Cartier-Bresson, le retard au déclenchement et la mi-course, la rafale et ses limites. Exercice : le chien entre deux personnages, vue par vue puis en rafale ; mesuré dans le site construit, à l'EOS R50 et 50 mm, traînée de 1,3 px à 1/1000 s (limite 1,2 px) et de 1,0 px à 1/1250 s, vues d'une rafale à +0,00, +0,18 et +0,36 s.
+- Fiche OPT-15 (choisir son objectif) : champ et ouverture, poids, distance minimale et grandissement, monture et adaptateurs. Exercice : deux objectifs Canon RF sur trois pour trois situations ; mesuré dans le site construit, « M · +0,2 IL » à f/1.8 et « M · −3,5 IL » à f/6.3, à 1/1600 s et ISO 100.
+- `data/sources.yaml` : Wikipedia « Henri Cartier-Bresson », « Shutter lag », « Burst mode (photography) », « Lens mount » ; les fiches techniques de trois objectifs Canon (Canon Asie).
+
+### Modifié
+
+- `data/sources.yaml` : les manuels de l'EOS R50 (mode d'acquisition, opérations de base, caractéristiques) et du Z 6 (caractéristiques), Nikon School, relus ; `data/referentiel/mvt.yaml` et `opt.yaml` : les sources de MVT-10 et d'OPT-15. Couverture : 36 notions (MVT-10).
+- `docs/etat-des-travaux.md`, `docs/propositions.md` : l'état et les choix de la version.
+
 ## [1.0.33] - 2026-12-05
 
 Fiches courtes des bases, ligne 1 de la file de la V2 : l'optique, après OPT-01 et OPT-05. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
@@ -3986,6 +4001,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.0.34]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.33...v1.0.34
 [1.0.33]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.32...v1.0.33
 [1.0.32]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.31...v1.0.32
 [1.0.31]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.30...v1.0.31

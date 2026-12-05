@@ -104,6 +104,7 @@ notions:
       simulator: "Séquence d'action notée selon l'instant capté"
       exercise: "Capter le ballon au contact du pied"
     situations: [SIT-06, SIT-07, SIT-37, SIT-38]
+    sources: [wikipedia-henri-cartier-bresson, wikipedia-shutter-lag, wikipedia-burst-mode, canon-eos-r50-basic-operations-fr, canon-eos-r50-drive-fr]
     since: v0.1
   - id: MVT-11
     title: "Zoom pendant la pose et mouvement volontaire"
