@@ -37,6 +37,7 @@ notions:
       simulator: "Source déplaçable, dont le soleil à plusieurs heures"
       exercise: "Faire ressortir une texture en lumière rasante"
     situations: [SIT-03, SIT-10, SIT-V2-04]
+    sources: [canon-snapshot-lesson-14-light-rays, canon-snapshot-lesson-8-light, canon-snapshot-play-with-lighting, academie-rasant, nikon-school-better-photos]
     since: v0.1
   - id: LUM-04
     title: "Heure dorée, heure bleue"
@@ -67,6 +68,7 @@ notions:
       simulator: "Contre-jour HDR, trois stratégies"
       exercise: "Réussir les trois versions"
     situations: [SIT-03]
+    sources: [canon-snapshot-lesson-14-light-rays, canon-snapshot-lesson-8-light, nikon-usa-silhouette, canon-eos-r50-auto-lighting-optimizer-fr, canon-snapshot-backlight-window]
     since: v0.1
   - id: LUM-07
     title: "Lumière de fenêtre"
