@@ -98,6 +98,7 @@ notions:
       simulator: "Flash sur l'appareil ou placé librement, puissance connue, chute de lumière visible"
       exercise: "Flasher un sujet sans trou noir derrière"
     situations: [SIT-25, SIT-V2-05]
+    sources: [wikipedia-guide-number, canon-eos-r50-specifications-fr, canon-eos-r50-builtin-flash-fr, canon-eos-r50-flash-settings-fr, canon-snapshot-flash-slow-sync, nikon-z6-flash-modes-fr, sony-a6000-flash-mode-fr]
     since: v0.1
   - id: LUM-10
     title: "Flash TTL ou manuel"
@@ -176,7 +177,7 @@ notions:
       simulator: "Portrait au flash intégré, réduction des yeux rouges activable"
       exercise: "Éviter les yeux rouges dans une soirée au flash"
     situations: [SIT-25, SIT-34]
-    sources: [nikon-zf-flash-modes]
+    sources: [nikon-zf-flash-modes, wikipedia-red-eye-effect, canon-eos-r50-flash-settings-fr, canon-snapshot-camera-parts, nikon-z6-flash-modes-fr, aao-red-reflex-photos]
     since: v0.2
   - id: LUM-18
     title: "Éclairage sous l'eau"
