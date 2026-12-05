@@ -75,9 +75,7 @@ notions:
       simulator: "Activité interactive : cas pratiques par pays"
       exercise: "Quiz de cas pratiques"
     situations: [SIT-08, SIT-15, SIT-24, SIT-37]
-    sources: [lingibe-2019, service-public-droit-image, actu-juridique-2024, circulaire-2024, cms-cadio-2017]
-    todo:
-      - "Écrire le contenu juridique pays par pays, à partir des textes officiels ; aucun chiffre ni article inventé."
+    sources: [service-public-droit-image, circulaire-2024, culture-saif-droit-auteur-photo, pfpdt-prendre-publier-photos, ipi-protection-photos-2020, legisquebec-code-civil]
     since: v0.1
   - id: PLA-08
     title: "Préparer son sac"

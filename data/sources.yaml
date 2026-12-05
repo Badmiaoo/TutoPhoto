@@ -370,16 +370,38 @@ sources:
     url: "https://www.village-justice.com/articles/droit-image-quelles-sont-les-regles-applicables,30783.html"
   - id: service-public-droit-image
     group: "Droit et réglementation"
-    label: "Service-public.fr, droit à l'image (vérifié le 6 mai 2022)"
+    label: "Service-public.fr (Direction de l'information légale et administrative, Premier ministre), « Droit à l'image et respect de la vie privée », vérifié le 6 mai 2022 ; texte officiel d'information, lu le 5 décembre 2026 pour la fiche PLA-07 : « Il est nécessaire d'avoir votre accord écrit pour utiliser une image où vous êtes reconnaissable (diffusion, publication, reproduction ou commercialisation). » ; « Dans le cas d'une image prise dans un lieu public, votre autorisation est nécessaire si vous êtes isolé et reconnaissable. » ; « Il ne peut pas se contenter de votre consentement à être photographié ou filmé. » ; « Votre accord doit être précis : sur quel support est diffusé l'image ? Dans quel objectif ? Pour quelle durée ? » ; « Image d'un groupe ou d'une scène de rue dans un lieu public si aucune personne n'est individualisée et dans la limite du droit à l'information. » ; « Si l’image est diffusée par un tiers, l'autorisation des parents (ou du responsable légal) doit obligatoirement être obtenue par écrit. » ; « Il n'y a pas d'exception, y compris pour le journal et l'intranet d'une école. » ; « Photographier ou filmer une personne dans un lieu privé ou transmettre son image, sans son accord, est sanctionné d'un an d'emprisonnement et de 45 000 € d'amende. » (apostrophes droites et typographiques mêlées dans la page)"
     url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F32103"
+    read: 2026-12-05
   - id: actu-juridique-2024
     group: "Droit et réglementation"
     label: "Actu-Juridique, Protection du droit à l'image de l'enfant : publication de la loi (20 février 2024)"
     url: "https://www.actu-juridique.fr/breves/personnes-famille/protection-du-droit-a-limage-de-lenfant-publication-de-la-loi/"
   - id: circulaire-2024
     group: "Droit et réglementation"
-    label: "Ministère de la Justice, circulaire de présentation de la loi n° 2024-120 (23 mai 2024)"
+    label: "Ministère de la Justice, Direction des affaires civiles et du sceau, circulaire du 23 mai 2024 de présentation de la loi n° 2024-120 du 19 février 2024 visant à garantir le respect du droit à l'image des enfants (NOR JUSC2405229C), copie publiée par le Conseil national des barreaux ; texte officiel, lu le 5 décembre 2026 pour la fiche PLA-07 : l'article 372-1 du code civil, rétabli, « prévoit, d’une part, que les parents protègent en commun le droit à l’image de leur enfant mineur, dans le respect du droit à la vie privée mentionné à l’article 9 du code civil, et, d’autre part, qu’ils associent l’enfant à l’exercice de son droit à l’image, selon son âge et son degré de maturité. »"
     url: "https://cnb.avocat.fr/sites/default/files/documents/circulaire_de_presentation_des_dispositions_de_loi_n_2024-120_du_19_fevrier_2024_visant_a_garantir_le_respect_du_droit_a_limage_des_enfants_-_240523.pdf"
+    read: 2026-12-05
+  - id: culture-saif-droit-auteur-photo
+    group: "Droit et réglementation"
+    label: "Ministère de la Culture, plateforme Elles font la culture, « 10 choses à savoir sur le droit d’auteur en photographie », par la SAIF (Wilhelmina Huguet), sans date sur la page ; source secondaire qui cite le code de la propriété intellectuelle, lue le 5 décembre 2026 pour la fiche PLA-07 : « l’auteur d’une œuvre de l’esprit jouit sur cette œuvre, du seul fait de sa création, d’un droit de propriété incorporelle exclusif et opposable à tous » (art. L111-1 CPI) ; « elle est protégée par le droit d’auteur dès sa création sans qu’aucune formalité complémentaire, ni dépôt, ne soit nécessaire » ; « En définitive, c’est le juge qui détermine si une photographie donnée est originale ou pas. » ; les droits patrimoniaux « durent pendant toute la durée de la vie de l’auteur·rice puis 70 ans après son décès » ; « La reproduction et la représentation d’une œuvre, sans le consentement de son auteur sont une violation des droits patrimoniaux de l’auteur·rice (art. L.122-4 CPI) et constituent un délit de contrefaçon (L.335-3 CPI). »"
+    url: "https://ellesfontla.culture.gouv.fr/conseils_articles/100"
+    read: 2026-12-05
+  - id: pfpdt-prendre-publier-photos
+    group: "Droit et réglementation"
+    label: "Préposé fédéral à la protection des données et à la transparence (PFPDT, Suisse), « Prendre et publier des photos », sans date sur la page ; texte officiel d'information, lu le 5 décembre 2026 pour la fiche PLA-07 : « Toute personne détient un droit sur sa propre image. » ; « Dès qu’une personne représentée est reconnaissable sur une photo, celle-ci est considérée comme une donnée à caractère personnel. » ; « On n’a pas le droit de publier la photographie de quelqu’un sans son consentement, à moins que cette publication ne soit justifiée par un intérêt prépondérant privé ou public. » ; « En cas de doute, on veillera à demander préalablement le consentement de la ou des personnes concernées. » ; pour les passants dans l'espace public qui ne sont pas le sujet principal, « il est suffisant de supprimer la photo à la demande des personnes photographiées (immédiatement ou plus tard) ou de renoncer à sa publication » ; « La personne doit ici avoir la possibilité d’examiner les photos qu’il est prévu de publier, et elle devra être informée du contexte de la publication prévue. » ; « il faut également s'assurer du consentement des personnes qui ont l'autorité parentale »"
+    url: "https://www.edoeb.admin.ch/fr/prendre-et-publier-des-photos"
+    read: 2026-12-05
+  - id: ipi-protection-photos-2020
+    group: "Droit et réglementation"
+    label: "Institut Fédéral de la Propriété Intellectuelle (IPI, Suisse), « Photographié. Protégé. Que faut-il savoir sur la nouvelle protection des photographies ? », Anatol Heib, 1er avril 2020 ; page officielle, lue le 5 décembre 2026 pour la fiche PLA-07 : « depuis le 1er avril 2020, de nouvelles règles sont en vigueur en Suisse. Toutes les photographies sont protégées par le droit d’auteur, même celles faites par un amateur dans le cadre de ses loisirs. » ; « Si vous souhaitez employer des photos de tiers, vous devez obtenir leur accord par écrit. » ; « Lorsque vous employez une photo, indiquez toujours qui l’a réalisée. »"
+    url: "https://www.ige.ch/fr/blog/articles-du-blog/photographie-protege-que-faut-il-savoir-sur-la-nouvelle-protection-des-photographies"
+    read: 2026-12-05
+  - id: legisquebec-code-civil
+    group: "Droit et réglementation"
+    label: "LégisQuébec (Éditeur officiel du Québec), Code civil du Québec, à jour au 15 octobre 2026 ; texte officiel, lu le 5 décembre 2026 pour la fiche PLA-07 : article 35, « Nulle atteinte ne peut être portée à la vie privée d’une personne sans que celle-ci y consente ou sans que la loi l’autorise. » ; article 36, « Peuvent être notamment considérés comme des atteintes à la vie privée d’une personne les actes suivants: », dont « 3° Capter ou utiliser son image ou sa voix lorsqu’elle se trouve dans des lieux privés; » et « 5° Utiliser son nom, son image, sa ressemblance ou sa voix à toute autre fin que l’information légitime du public; »"
+    url: "https://www.legisquebec.gouv.qc.ca/fr/document/lc/CCQ-1991"
+    read: 2026-12-05
   - id: cms-cadio-2017
     group: "Droit et réglementation"
     label: "CMS, La nouvelle exception de panorama (Prudence Cadio, 29 juin 2017)"
