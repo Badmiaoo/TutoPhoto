@@ -1699,14 +1699,9 @@ sources:
     read: 2026-11-22
   - id: nikon-z6-cautions-fr
     group: "Constructeurs : manuels et pages techniques"
-    label: "Nikon, manuel en ligne Z 7/Z 6 en français, page « Entretien de l'appareil photo et de l'accumulateur : précautions » : « Gardez-le au sec : ce produit n'étant pas étanche, il peut présenter des dysfonctionnements s'il est immergé dans l'eau ou exposé à de forts taux d'humidité. » ; « Notez que par temps froid, la capacité des accumulateurs a tendance à diminuer. » (apostrophes typographiques dans la page ; lu le 22 novembre 2026) ; « Veillez à ce que l'accumulateur soit entièrement chargé avant de photographier en extérieur par temps froid. Gardez un accumulateur de rechange au chaud et intervertissez les deux accumulateurs dès que nécessaire. Une fois réchauffé, un accumulateur peut retrouver de sa capacité. » (relu le 5 décembre 2026 pour la fiche BOI-23)"
+    label: "Nikon, manuel en ligne Z 7/Z 6 en français, page « Entretien de l'appareil photo et de l'accumulateur : précautions » : « Gardez-le au sec : ce produit n'étant pas étanche, il peut présenter des dysfonctionnements s'il est immergé dans l'eau ou exposé à de forts taux d'humidité. » ; « Notez que par temps froid, la capacité des accumulateurs a tendance à diminuer. » (apostrophes typographiques dans la page ; lu le 22 novembre 2026) ; « Veillez à ce que l'accumulateur soit entièrement chargé avant de photographier en extérieur par temps froid. Gardez un accumulateur de rechange au chaud et intervertissez les deux accumulateurs dès que nécessaire. Une fois réchauffé, un accumulateur peut retrouver de sa capacité. » (relu le 5 décembre 2026 pour la fiche BOI-23 ; relu le 5 décembre 2026 pour la fiche PLA-08)"
     url: "https://onlinemanual.nikonimglib.com/z7_z6/fr/14_technical_notes_05.html"
     read: 2026-12-05
-  - id: wikipedia-underwater-photography
-    group: "Physique, rendu et technique"
-    label: "Wikipedia, Underwater photography, révision 1386793341 du 20 novembre 2026, la révision du jour (source secondaire, lue le 22 novembre 2026) : « Cameras made for dry work can also work underwater, protected by add-on housings, which are made for point and shoot cameras, compact cameras with full exposure controls, single lens reflex cameras (SLRs), and mirrorless cameras. » ; « Most such housings are specific to the camera model. »"
-    url: "https://en.wikipedia.org/w/index.php?title=Underwater_photography&oldid=1386793341"
-    read: 2026-11-22
   - id: nikon-z6-perspective-fr
     group: "Constructeurs : manuels et pages techniques"
     label: "Nikon, manuel en ligne Z 7/Z 6 en français, menu Retouche, Perspective : « Créez des copies où les effets de perspective des objets hauts photographiés d'en bas sont réduits. » ; « (veuillez remarquer qu'un contrôle plus important de la perspective a pour résultat des bords plus rognés) » (apostrophes typographiques dans la page ; lu le 22 novembre 2026)"
@@ -2104,7 +2099,7 @@ sources:
     read: 2026-12-05
   - id: nikon-usa-national-parks
     group: "Cours et pédagogie"
-    label: "Nikon États-Unis, « Photographing the US National Parks », conseils de Chris Nicholson, sans date sur la page ; article, source secondaire (lu le 5 décembre 2026 pour la fiche LUM-05), partie « Fog & Mist » : « Fog will try and trick your camera's meter into underexposing by about 1 stop so you will want to compensate for that. » ; « Fog moves. The density of fog in your scene can change. Be aware of that and continually check it if you want an image with the fog thicker or thinner. »"
+    label: "Nikon États-Unis, « Photographing the US National Parks », conseils de Chris Nicholson, sans date sur la page ; article, source secondaire (lu le 5 décembre 2026 pour la fiche LUM-05), partie « Fog & Mist » : « Fog will try and trick your camera's meter into underexposing by about 1 stop so you will want to compensate for that. » ; « Fog moves. The density of fog in your scene can change. Be aware of that and continually check it if you want an image with the fog thicker or thinner. » ; relu le 5 décembre 2026 pour les fiches PLA-06 et PLA-08 : « National parks usually receive their highest visitation levels on weekends, holidays and occasional fee-free days. If you want more solitude, plan your visit during a less busy time. » ; « So long as you're not doing a commercial shoot with models, props and lighting equipment you should be fine with a camera, some lenses and a tripod; however just to be certain, check the park's website prior to a visit to make sure you won't have any problems. In a very few instances, a park or section of a park may be closed at night, but a permit might get you access. » ; « Having a plan and communicating it to family or friends; or registering an itinerary for backcountry travel with rangers will alert them to your absence, should search and rescue be necessary. »"
     url: "https://www.nikonusa.com/learn-and-explore/c/tips-and-techniques/photographing-the-us-national-parks"
     read: 2026-12-05
   - id: canon-snapshot-oncoming-storm
@@ -2146,6 +2141,41 @@ sources:
     group: "Cours et pédagogie"
     label: "Nikon États-Unis, « Summer Photography From Dawn to Dusk », avec Dave Black, ambassadeur Nikon, sans date sur la page ; article, source secondaire (lu le 5 décembre 2026 pour la fiche LUM-04) : « The Kelvin setting of 5000 is Daylight, which makes a white subject perfectly white. Kelvin numbers higher than 5000 make the image warmer, as if adding yellow-red tones to the image. Kelvin numbers below 5000 make the image cooler, as if adding blue tones. » ; photo prise « roughly 10 minutes after sunset », « dialing a cooler 4000K to enhance blueness throughout while preserving pink tones »"
     url: "https://www.nikonusa.com/learn-and-explore/c/tips-and-techniques/summer-photography-from-dawn-to-dusk"
+    read: 2026-12-05
+  - id: nikon-usa-adventure-checklist
+    group: "Cours et pédagogie"
+    label: "Nikon États-Unis, « Moose Peterson Helps You Prep A Photo Adventure Checklist », Moose Peterson, rubrique « Tips & Techniques », niveau « Beginner », sans date sur la page ; article, source secondaire (lu le 5 décembre 2026 pour les fiches PLA-06 et PLA-08) : « Research things such as probable shoot conditions, parking plus access info for getting to and from the destination, likely weather, vantage points, nearby amenities and more. » ; « Get familiar with probable temperatures for the times when you will be out. Armed with that knowledge, decide what you should wear. Will you need a thick warm or waterproof jacket, or a vest with pockets for lens caps and gloves? Think you should bring hiking boots? How about toting some sunblock and snacks? » ; « don't forget the basics; the biggest one is water. So obvious and necessary, I'm always surprised how often photographers overlook this. » ; « Two of the most common things checked by photographers are details about sunrise and sunset. » ; « Be certain to download the digital instructions manual for your camera model, then keep that info with you always. » ; « These days you can plan in advance where you want to be, as in literally the exact spot. You may even be able to get an advance peek at what a place looks. Do a 'search for photos' on the Internet to pull up geo-tagged images » ; « How much gear should you bring? I find the old saying \"less is more\" applies very well. » ; « There is nothing worse than getting on location and realizing you left an essential item at home. I avoid this by doing two things. First, about a month before the trip I write down a physical checklist of all that I want to take. » ; « Second, I then leave the list on my desk until the last moment and continue to look it over and modify while I continue my location research. Then, two days before I leave, I get everything out. I do not pack yet; I just lay things out. For the next day I ponder all items and adjust as needed. » (apostrophes typographiques et guillemets courbes dans la page)"
+    url: "https://www.nikonusa.com/learn-and-explore/c/tips-and-techniques/moose-peterson-helps-you-prep-a-photo-adventure-checklist"
+    read: 2026-12-05
+  - id: canon-snapshot-sunrise-sunset-tips
+    group: "Cours et pédagogie"
+    label: "Canon Asie, SNAPSHOT, « 5 Tips for Better Sunrise and Sunset Photos », photos de Pierre Huang, « Published on 9 November 2021 », « Updated on 29 January 2026 » ; article, source secondaire (lu le 5 décembre 2026 pour la fiche PLA-06) : « It is important to scout the location in the daytime before the shoot. This way, you will know how long it takes to get there and can plan ahead. For example, traffic may be a hindrance in some countries, so those who want to take sunset images should consider making travel provisions. » ; « Since it may be dark when you reach the shooting site, it will be good for you to note during scouting to see if there are any hazards around you that you need to be aware of. » ; « Foreground also gives context to the location » ; « A wide-angle or ultra-wide-angle lens will allow you to incorporate more of the surroundings into your photo, while a telephoto lens will allow you to isolate the sun » ; « scouting the location ahead of time will let you plan for your shots, allowing you to bring the right lens along. »"
+    url: "https://snapshot.asia.canon/en/article/5-tips-for-better-sunrise-and-sunset-photos"
+    read: 2026-12-05
+  - id: canon-snapshot-night-landscapes
+    group: "Cours et pédagogie"
+    label: "Canon Asie, SNAPSHOT, « Essential tips for shooting landscapes at night », conseils de Keith Liew, « Published on 20 December 2016 », « Updated on 29 January 2026 » ; article, source secondaire (lu le 5 décembre 2026 pour les fiches PLA-06 et PLA-08) : « Before heading out to shoot, take the time to know your landscape during the day. Simple things like finding where to park your car and the route to your preferred spot can help you to work more efficiently and ultimately, get the shots you want. » ; « Find the perfect location for your shoot before nightfall. This will enable you to identify the best composition for your shoot before the sun sets » ; « Don't leave home for a night shoot without your tripod. » ; « Night photography requires a tripod, as stability is important when shooting in low light conditions. This also means a slower shutter speed or a longer exposure time is needed. » (apostrophes typographiques dans la page)"
+    url: "https://snapshot.asia.canon/en/article/essential-tips-for-shooting-landscapes-at-night"
+    read: 2026-12-05
+  - id: canon-snapshot-light-painting-eos-r
+    group: "Cours et pédagogie"
+    label: "Canon Asie, SNAPSHOT, « Night Photography: How to Shoot Light Painting with EOS R », « Published on 26 February 2019 », « Updated on 29 January 2026 » ; article, source secondaire (lu le 5 décembre 2026 pour la fiche PLA-08) : « Equipped your camera with a memory card and battery (pack extra if you intend to shoot all night) »"
+    url: "https://snapshot.asia.canon/en/article/night-photography-how-to-shoot-light-painting-with-eos-r"
+    read: 2026-12-05
+  - id: canon-snapshot-lightning-101
+    group: "Cours et pédagogie"
+    label: "Canon Asie, SNAPSHOT, « Lightning Photography 101 », Chris Ambler, « Published on 3 September 2025 », « Updated on 29 January 2026 » ; article, source secondaire (lu le 5 décembre 2026 pour la fiche PLA-08) : « Rain cover/plastic bags to protect your gear from wet weather » ; « Microfibre towel for wiping water off lens » ; « I pack all my essential equipment, including fully charged batteries and extra memory cards, so that when a storm alert arrives, I can just grab them »"
+    url: "https://snapshot.asia.canon/en/article/lightning-photography-101"
+    read: 2026-12-05
+  - id: canon-snapshot-nightscapes-100d
+    group: "Cours et pédagogie"
+    label: "Canon Asie, SNAPSHOT, « Nightscapes – Controlling Light for Fine Shots », Yurika Kadoi, « Published on 9 January 2014 », « Updated on 29 January 2026 » ; article, source secondaire (lu le 5 décembre 2026 pour la fiche PLA-08) : « Before shooting, have a tripod and remote switch ready so that you can steady your camera and release the shutter gently without causing camera shake. »"
+    url: "https://snapshot.asia.canon/en/article/nightscapes-controlling-light-for-fine-shots"
+    read: 2026-12-05
+  - id: canon-snapshot-moon-photography
+    group: "Cours et pédagogie"
+    label: "Canon Asie, SNAPSHOT, « Exposure Tips and Gears for Moon Photography », « Published on 22 January 2021 », « Updated on 29 January 2026 » ; article, source secondaire (lu le 5 décembre 2026 pour la fiche PLA-08) : « Torch or a headlamp to help see better in the dark » ; « If you don't have a shutter release, set a timer to minimise shake » (apostrophe typographique dans la page)"
+    url: "https://snapshot.asia.canon/en/article/exposure-tips-and-gears-for-moon-photography"
     read: 2026-12-05
   - id: canon-eos-r50-auto-lighting-optimizer-fr
     group: "Constructeurs : manuels et pages techniques"

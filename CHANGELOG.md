@@ -12,6 +12,25 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.0.43] - 2026-12-05
+
+Fiches courtes des bases, ligne 1 de la file de la V2 : la planification, après la lumière. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
+
+### Ajouté
+
+- Fiche PLA-06 (repérage) : se renseigner chez soi (accès, stationnement, météo, points de vue, photos géolocalisées, heures du soleil, affluence et règles du lieu), puis repérer sur place, de jour (trajet, chemin et dangers dans le noir, composition, objectif). Exercice : la fiche de repérage d'un lieu proche de chez soi.
+- Fiche PLA-08 (préparer son sac) : partir de la sortie (heures, températures, vêtements, eau), une liste écrite, batteries et cartes, la pluie, la nuit (trépied, télécommande ou retardateur, lampe frontale), prévenir un proche. Exercice : le sac d'une sortie de nuit. Pas de section « Simulateur » dans les deux fiches : le simulateur n'a ni lieu à repérer ni sac.
+- `data/sources.yaml` : six articles de Canon Asie SNAPSHOT et un de Nikon États-Unis ; complétés : « Photographing the US National Parks » de Nikon États-Unis, les précautions du manuel du Nikon Z 6.
+
+### Modifié
+
+- `data/referentiel/pla.yaml` : les sources de PLA-06 et de PLA-08. Couverture inchangée : 37 notions (leurs situations n'ont pas de fiche et elles n'ont pas de section « Simulateur »).
+- `docs/etat-des-travaux.md`, `docs/propositions.md` : l'état et les choix de la version.
+
+### Retiré
+
+- `data/sources.yaml` : l'entrée `wikipedia-underwater-photography` (caissons pour la photo sous l'eau, hors du périmètre), qui n'est plus citée.
+
 ## [1.0.42] - 2026-12-05
 
 Fiches courtes des bases, ligne 1 de la file de la V2 : la météo et la fenêtre, les dernières notions N1 de la lumière. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
@@ -4124,6 +4143,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.0.43]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.42...v1.0.43
 [1.0.42]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.41...v1.0.42
 [1.0.41]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.40...v1.0.41
 [1.0.40]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.39...v1.0.40

@@ -64,6 +64,7 @@ notions:
       simulator: "Activité interactive : fiche de repérage guidée"
       exercise: "Préparer la fiche d'un lieu proche de chez soi"
     situations: [SIT-10, SIT-24, SIT-36]
+    sources: [canon-snapshot-sunrise-sunset-tips, canon-snapshot-night-landscapes, nikon-usa-adventure-checklist, nikon-usa-national-parks]
     since: v0.1
   - id: PLA-07
     title: "Droit et respect"
@@ -86,7 +87,7 @@ notions:
       simulator: "Sac virtuel lié à une situation"
       exercise: "Préparer le sac d'une sortie de nuit"
     situations: [SIT-12, SIT-20, SIT-36, SIT-40, SIT-42]
-    sources: [nikon-z6-cautions-fr, wikipedia-underwater-photography]
+    sources: [nikon-usa-adventure-checklist, canon-snapshot-light-painting-eos-r, nikon-z6-cautions-fr, canon-snapshot-lightning-101, canon-snapshot-night-landscapes, canon-snapshot-nightscapes-100d, canon-snapshot-moon-photography, nikon-usa-national-parks]
     since: v0.1
   - id: PLA-09
     title: "Photo par drone : règles et sécurité"
