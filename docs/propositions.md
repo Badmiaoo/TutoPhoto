@@ -1699,3 +1699,7 @@ Choix de la version 1.0.17 (fiches des bases) :
 Choix de la version 1.0.18 (fiches des bases) :
 1. BOI-29 (vérifier une photo à l'écran) après BOI-30 : niveau N1, premier nommé dans la file, et le simulateur aide (loupe à 100 %, histogrammes de l'écran de revue).
 2. BOI-29 : l'exercice du référentiel (cinq photos) est ramené à trois photos dans TutoPhoto, qui ne garde que la dernière photo ou la dernière rafale ; les cinq se font avec son boîtier.
+
+Choix de la version 1.0.19 (fiches des bases) :
+1. BOI-03 (viseur et écran) après BOI-29 : niveau N1, premier nommé dans la file, et le simulateur aide (case « Luminosité (exposition) » de la fenêtre « Aperçu »).
+2. BOI-03 : la différence entre viseur optique et électronique s'appuie sur Wikipedia (source secondaire), faute d'une page de constructeur lue qui la dise ; l'exercice se fait en mode M sans ISO auto, de 1/100 s à 1/25 s, pour que l'aperçu montre +1,8 IL.

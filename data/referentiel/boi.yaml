@@ -31,7 +31,7 @@ notions:
       simulator: "Bascule viseur optique ou électronique, luminosité de l'écran réglable"
       exercise: "Voir une surexposition avant de déclencher"
     situations: [SIT-02]
-    sources: [nikon-zfc-d7]
+    sources: [nikon-zfc-d7, wikipedia-electronic-viewfinder, canon-eos-r50-viewfinder-fr, canon-eos-r50-screen-viewfinder-display-fr, nikon-z6-camera-controls-fr, canon-eos-r50-display-simulation-fr, canon-eos-r50-ovf-simulation-fr, nikon-z6-apply-settings-live-view-fr, canon-eos-r50-viewfinder-brightness-fr, nikon-z6-monitor-brightness-fr, canon-eos-r50-screen-brightness-fr, nikon-z6-monitor-colour-balance-fr, nikon-z6-photo-information-fr]
     since: v0.1
   - id: BOI-04
     title: "Aides à l'affichage"
