@@ -12,6 +12,22 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.0.10] - 2026-12-05
+
+Fiche courte des bases, ligne 1 de la file de la V2 : déplacer son collimateur. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
+
+### Ajouté
+
+- Fiche MAP-19 (déplacer son collimateur) : pourquoi le déplacer plutôt que recadrer, surtout en AF-C ; les commandes de l'EOS R50 (touche de sélection et touches directionnelles, toucher, MENU pour recentrer, Toucher/déplacer AF l'œil au viseur) et du Nikon Z 6 (sélecteur secondaire, sélecteur multidirectionnel, réglages f2 et a5). L'exercice recompose en AF-C à 35 mm et f/1.4 : Dennis passe de la ligne gauche à la ligne droite de la grille des tiers, le point reste sur le fond, puis on le déplace sur lui. Sa situation SIT-01 est rédigée : 27 notions couvertes.
+- `data/sources.yaml` : la page « Paramètres Toucher/déplacer AF » du manuel de l'EOS R50.
+
+### Modifié
+
+- `data/referentiel/map.yaml` : les sources de MAP-19 ; `data/sources.yaml` : manuels du Nikon Z 6 (« Mise au point », « Sélecteur secondaire ») et de l'EOS R50 (« Sélection de la zone autofocus »), relus le 5 décembre 2026.
+- `docs/etat-des-travaux.md`, `docs/propositions.md` : l'état et les choix de la version.
+
+Essais : `scripts/validate.py`, `scripts/coverage.py`, `npm run build`, `scripts/changelog.py check` et `scripts/check_public.py --commits all` sans problème ; les étapes de l'exercice mesurées dans le site construit (Chromium, Playwright, fenêtre de 1280 × 800 px) ; la CI joue « routine (pages) ». Aucun agent.
+
 ## [1.0.9] - 2026-12-05
 
 Fiche courte des bases, ligne 1 de la file de la V2 : quand l'appareil choisit la mise au point. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
@@ -3583,6 +3599,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.0.10]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.9...v1.0.10
 [1.0.9]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.8...v1.0.9
 [1.0.8]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.7...v1.0.8
 [1.0.7]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.6...v1.0.7
