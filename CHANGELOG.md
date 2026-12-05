@@ -4,13 +4,35 @@
 
 ## Numérotation `vX.Y.Z`
 
-- X : 0 jusqu'à la publication de la V1.
-- Y : version du référentiel, celle du champ `since` des notions et des situations. Y augmente quand une notion ou une situation est ajoutée, retirée ou reclassée (niveau, notions clés, ou passage d'une notion en activité : décision D9 de Julien, 15 novembre 2026, `docs/historique.md`) ; les nouveautés prennent alors `since: v0.Y`, et une notion ou une situation reclassée garde le sien. La version 0.3.35, où LUM-02 est passée en activité sans que Y monte, est d'avant D9 : le référentiel est resté à la v0.3 jusqu'à la version 0.4.0.
-- Z : tout le reste (textes, sources, documentation, scripts, CI) ; remis à 0 quand Y augmente.
+- X : 0 jusqu'à la fin de la V1 ; 1 depuis la version 1.0.0 (5 décembre 2026, décision de Julien), jusqu'à la V2 finie, 2.0.0.
+- Y : version du référentiel, celle du champ `since` des notions et des situations. Y augmente quand une notion ou une situation est ajoutée, retirée ou reclassée (niveau, notions clés, ou passage d'une notion en activité : décision D9 de Julien, 15 novembre 2026, `docs/historique.md`) ; les nouveautés prennent alors `since: vX.Y`, et une notion ou une situation reclassée garde le sien ; Y revient à 0 quand X augmente. La version 0.3.35, où LUM-02 est passée en activité sans que Y monte, est d'avant D9 : le référentiel est resté à la v0.3 jusqu'à la version 0.4.0.
+- Z : tout le reste (textes, sources, documentation, scripts, CI) ; remis à 0 quand X ou Y augmente.
 
 ## Rubriques
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
+
+## [1.0.0] - 2026-12-05
+
+La fin de la V1 et le recadrage de la V2, décidés par Julien le 5 décembre 2026 : un état des lieux, puis quatorze questions à choix, dont il a validé le résultat (`docs/historique.md`). Documentation seule : au site, ne change que le numéro de version. Numérotation : X passe à 1 avec la fin de la V1 (réponse « 1.0.0 maintenant »).
+
+### Ajouté
+
+- `docs/recadrage-v2.md` : l'état des lieux, écrit pour Julien avant les questions ; ce que fait le site pour un débutant, ce que contient la V1, ce qui est fait depuis le 15 novembre 2026, ce qui attend, ce qui a éloigné le travail de l'essentiel et ce que coûte la méthode.
+- `docs/defauts-connus.md` : les défauts connus du simulateur, sortis de la page d'état, sans ceux déjà corrigés.
+
+### Modifié
+
+- `docs/cadrage.md` : le cadre du 5 décembre 2026 : d'abord pour Julien, néophyte, projet perso ; le boîtier et les bases, sans la retouche, le drone ni la photo sous l'eau ; une fiche courte par notion, le simulateur là où il aide ; un seul boîtier APS-C, les noms de Canon par défaut ; une approximation permise si l'écran le dit ; une méthode sobre ; l'ordre de la file.
+- `CLAUDE.md` : les règles qui en découlent, dont la sobriété (pas d'agent sauf vrai besoin, une documentation courte, effort « high » par défaut).
+- `docs/etat-des-travaux.md` : réécrite, courte (1 344 mots au lieu de 37 134) ; la file de la V2.
+- `docs/historique.md` : les quatorze questions du recadrage et les réponses de Julien.
+- `docs/propositions.md` : les choix d'avant tenus pour acceptés ; les décisions D15 à D37 tranchées par Claude, une ligne chacune ; les choix de la session.
+- « Numérotation », ci-dessus ; `docs/lire-le-referentiel.md`, `README.md` et `docs/audit/README.md`, une ligne chacun.
+
+Fin de la version 0.4.33, relue par git et `gh api` le 5 décembre 2026 vers 10 h 05 UTC : la pull request 132 fusionnée par le commit de fusion 5e9e2a9 (parents e9209e8 et 71dfff1, même arbre que 71dfff1), le tag `v0.4.33` et sa release posés, la CI verte sur 71dfff1 et sur 5e9e2a9 ; le site publié dit « Version 0.4.33 », et son affichage de diagnostic « Textures : 31 », sans erreur (Chromium en rendu logiciel). Rien à corriger dans la section 0.4.33.
+
+Essais : `scripts/validate.py`, `scripts/changelog.py check` et `scripts/check_public.py --commits all` sans problème. La routine n'est pas jouée : documentation seule. Aucun agent.
 
 ## [0.4.33] - 2026-12-05
 
@@ -3418,6 +3440,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.0.0]: https://github.com/Badmiaoo/TutoPhoto/compare/v0.4.33...v1.0.0
 [0.4.33]: https://github.com/Badmiaoo/TutoPhoto/compare/v0.4.32...v0.4.33
 [0.4.32]: https://github.com/Badmiaoo/TutoPhoto/compare/v0.4.31...v0.4.32
 [0.4.31]: https://github.com/Badmiaoo/TutoPhoto/compare/v0.4.30...v0.4.31

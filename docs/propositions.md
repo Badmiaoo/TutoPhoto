@@ -131,6 +131,8 @@ Note du 5 décembre 2026 : le choix 5 (seules les zones surexposées clignotent)
 
 ## 5. Choix faits par Claude en suivant le plan de corrections de l'audit
 
+Note du 5 décembre 2026 : Julien a répondu « Tout clore » (`docs/historique.md`) ; les choix de cette section sont tenus pour acceptés, et chacun se revoit encore s'il le demande. Depuis, seuls les choix qui changent ce que voit le débutant sont notés, en une ligne (`CLAUDE.md`).
+
 Depuis le 15 novembre 2026, Claude suit le plan de corrections de l'audit (`docs/audit/README.md`), une proposition que Julien n'a pas encore tranchée : le texte de chaque sujet du plan tient lieu de proposition. Les choix ci-dessous tranchent ce que le plan laisse ouvert, ou disent une conséquence qu'il n'écrit pas. Julien peut les confirmer, ou les annuler : chaque sujet a sa version, que l'on retire par `git revert -m 1` de son commit de fusion.
 
 ### Règles de `CLAUDE.md` réécrites le 15 novembre 2026 (version 0.3.59)
@@ -1580,3 +1582,45 @@ Choix faits par la session de départ de la chaîne (profondeur 0), ouverte par 
 | 2 | Demander à la session des Sujets 8 et 9 de s'arrêter après cette fusion. | Une session par sujet, avec sa relance horaire (réponse de Julien du 19 novembre 2026, `docs/historique.md`). | La laisser enchaîner les sujets sans relance, ce qu'elle faisait. |
 | 3 | La session de départ reste ouverte pour recréer la chaîne quand elle arrive à la limite de profondeur : la session de profondeur 7 lui demande, par un message, de créer la suivante (`docs/etat-des-travaux.md`, « Mandat en cours »). | Julien n'a pas à rouvrir une session tous les sept sujets. | Julien ouvre une session neuve à chaque fois. |
 | 4 | La relance de repli, de la session de la source de CMP-02 (29 novembre 2026), reprise par la consigne de la session du dossier du bougé : quand Julien a écrit dans la session et qu'elle lui dit, à la fusion, de lancer `/clear` (`CLAUDE.md`), elle garde sa relance horaire, qui crée la session suivante si rien n'a repris à son passage suivant. Le 29 novembre 2026, rien n'ayant repris à 11 h 48 UTC, elle a créé la session du dossier du bougé (`CHANGELOG.md`, section 0.4.25). | Un `/clear` qui ne vient pas laisserait la chaîne arrêtée ; la session suivante part de la page d'état seule, comme après un `/clear`. Noté par la session du dossier du bougé (contrôle final de la version 0.4.25, C14). | Attendre Julien, sans relance ; créer la session suivante tout de suite, même quand Julien est là. |
+
+### Recadrage de la V2 (version 1.0.0, 5 décembre 2026)
+
+Décisions de l'audit qui attendaient Julien, tranchées par Claude à sa demande (« Tout clore ») selon le recadrage (`docs/cadrage.md`) ; Julien peut revenir sur chacune.
+
+| Décision | Ce que Claude tranche |
+| --- | --- |
+| D15 | L'éclairage de la scène reste tel quel, dit comme une approximation ; à revoir avec une vraie mesure de la lumière. |
+| D16 | La scène garde 12,5 IL, et l'indicateur ses dixièmes d'IL. |
+| D17 (1) | Pas de diaphragme animé : la brique « simulateur » de la notion dira ce que fait le simulateur, quand sa fiche sera reprise. |
+| D17 (2) | Pas de rideau animé, de même. |
+| D17 (3) | « L'appareil explique son choix » : le bulletin et l'indicateur d'équilibre le font déjà ; la brique le dira. |
+| D17 (4) | L'alerte de vitesse trop lente viendra avec le bougé de la main. |
+| D17 (5) | Pas de mode silencieux. |
+| D18 | En AF-S, le comportement reste, et la fiche le dit. |
+| D19 | Le défi SIT-06 ne juge pas si le chien est caché ; sa fiche le dit. |
+| D22 | Le sens du cadre suit l'écran ; un choix viendra avec la V3 si l'ergonomie le demande. |
+| D23 | Pas de commandes au clavier avant la V3. |
+| D24 | Pas de repli sans rendu en flottants, sauf si un essai sur téléphone en montre le besoin. |
+| D25 | Le plafond du flou du viseur se revoit avec le Sujet 40 et les chiffres de l'essai T21. |
+| D26 | Pas de scène où le sujet court vers l'appareil dans la V2. |
+| D27 | La brique « situation réelle » n'est plus exigée : une notion est faite avec sa fiche courte (explication, exercice) ; D28 se fait comme Julien l'a tranchée. |
+| D29 | Le périmètre est celui du recadrage : le référentiel, sans la retouche, le drone ni la photo sous l'eau. |
+| D30 | Les niveaux N1, N2 et N3 restent tels quels ; l'épreuvage (RET-12) sort avec la retouche. |
+| D31 | Rien ne change pour le flash tant qu'il n'est pas dans la file. |
+| D32 (1) | Le viseur reste sans flou de mouvement, approximation dite. |
+| D32 (2) | La règle de la médiane reste. |
+| D33 | Le décor d'une scène nouvelle se choisira quand une scène viendra dans la file. |
+| D34 | Sans objet : TutoPhoto est en français seul. |
+| D35 | L'accord pour les personnes scannées de Renderpeople reste une question ouverte (`docs/questions-ouvertes.md`) ; les quatre modèles restent, remplaçables. |
+| D36 | La pull request par l'API REST : faite, toutes passent par `gh api` depuis le 30 novembre 2026, sans lien de session. Pas de garde-fou des licences des dépendances. Pas d'ouverture à d'autres contributeurs : projet perso. |
+| D37 | Les essais sur téléphone se font après la fusion, sur le site publié. |
+
+Choix de la session du recadrage :
+1. L'état des lieux dans une page à part, `docs/recadrage-v2.md`, datée et non tenue à jour.
+2. La relance horaire de la session coupée pendant la discussion avec Julien : chaque réveil d'une longue conversation la relit en entier.
+3. La page d'état réécrite, courte ; l'ancienne dans l'historique de git ; ses « Défauts connus » déplacés tels quels dans `docs/defauts-connus.md`.
+4. Le jalon `v1-min` laissé tel quel dans `data/jalons.yaml`, à 14 notions sur 17 : D28 le complète.
+5. Les notions hors du périmètre laissées dans le référentiel, sans retrait.
+6. Les spécifications faites (bougé de la main, situations jouables, aides d'exposition du viseur) gardées, simplifiées à leur mise en œuvre d'après le recadrage, sans nouvelle relecture à la source.
+7. Le Sujet 54 réduit à une mise à jour courte de `docs/architecture.md`, après le Sujet 40.
+8. `CLAUDE.md` : la construction (`npm run build`) aussi avant une pull request qui touche `content/`, une fiche mal balisée arrêtant la construction.

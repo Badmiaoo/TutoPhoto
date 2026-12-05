@@ -7,7 +7,7 @@ TutoPhoto est le nom du projet. L'application est publiée sur GitHub Pages : ht
 ## État
 
 - Cadrage et référentiel à l'état de brouillon, à remettre en question ; application en construction. Une fiche que les relecteurs n'ont pas encore vérifiée le dit sous son titre (« Fiche en cours de relecture »).
-- Pour débutants avec un boîtier reflex ou hybride. Scènes en 3D de synthèse ; on commence par une V1 minimale (une scène de parc, trois situations), à faire essayer par des débutants.
+- Pour débutants avec un boîtier reflex ou hybride, d'abord pour Julien, néophyte : un projet perso et gratuit. Scènes en 3D de synthèse : une scène de parc. La V1 est close (version 1.0.0) ; le cadre de la V2 : [docs/cadrage.md](docs/cadrage.md).
 - Ce qui est en ligne : [le site](https://badmiaoo.github.io/TutoPhoto/), dont l'accueil et la fenêtre « Crédits » du simulateur donnent la version. Ce que chaque version a changé : [CHANGELOG.md](CHANGELOG.md) ; le modèle de l'appareil simulé, et ce qu'il ne simule pas : [docs/camera-physique.md](docs/camera-physique.md).
 
 ## Contenu du dépôt

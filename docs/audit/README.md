@@ -816,6 +816,8 @@ Ordre : celui du rapport (« Dans l'ordre. »), un sujet arrêté étant sauté 
 
 ## Décisions qui attendent Julien
 
+Note du 5 décembre 2026 : à la demande de Julien (« Tout clore », `docs/historique.md`), les décisions qui attendaient encore sont tranchées par Claude, une ligne chacune : `docs/propositions.md`, « Recadrage de la V2 ».
+
 Cette section s'adresse à toi, Julien. 37 décisions : d'abord les 14 qui bloquent un sujet ou une partie de sujet (D1 à D14), puis les 23 qui ne bloquent rien aujourd'hui (D15 à D37). Les numéros ne suivent pas l'ordre des sujets : celles qui servent en premier sont D6 et D14 (Sujets 4 et 5), D5 (Sujets 7 et 8, puis 20) et D1 (Sujet 11). Pour chacune : les options, ce que recommande l'audit, ce que recommande la contre-vérification, les constats, ce qui est bloqué.
 
 ### Décisions qui bloquent un sujet
