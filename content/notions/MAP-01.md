@@ -16,7 +16,7 @@ TutoPhoto n'a pas de bague de mise au point : en AF-S, toucher le viseur fait le
 
 Faire le point sur trois sujets à des distances différentes, et voir le plan se déplacer. Avec le boîtier de départ (Nikon Z 6) et la focale à 50 mm, choisis le mode A à f/1.4, ISO 100 avec l'ISO auto activé et la correction d'exposition à « ±0,0 IL » ; en AF-S, AF point sélectif. Touche « Retour au départ » sur la vue de dessus et, si tu as tourné l'appareil, fais glisser le viseur jusqu'à revoir le groupe au milieu du cadre.
 
-- **Le groupe.** Touche l'œil de Sophia, la femme au haut blanc : « verrouillée à 6,5 m », zone nette de 5,9 m à 7,3 m. L'homme en costume, à gauche, et la femme qui porte un enfant, à droite, sont nets eux aussi : ils sont dans le même plan, loin du point touché.
+- **Le groupe.** Touche l'œil de Sophia, la femme au haut blanc : « verrouillée à 6,5 m » (ou 6,6 m), zone nette de 5,9 m à 7,3 m. L'homme en costume, à gauche, et la femme qui porte un enfant, à droite, sont nets eux aussi : ils sont dans le même plan, loin du point touché.
 - **La poubelle.** Touche la poubelle grise, à droite : environ 10,1 m (10,1 à 10,3 m selon l'endroit touché), zone de 8,7 m à 12,1 m. Le groupe devient flou ; la zone s'étend de 1,4 m devant le point et de 2,0 m derrière.
 - **Le fond.** Touche le haut des arbres : « verrouillée à 500,0 m », zone de 54,8 m à l'infini. Tout le parc devant toi est flou.
 
