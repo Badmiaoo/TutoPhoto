@@ -12,6 +12,22 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.0.13] - 2026-12-05
+
+Fiche courte des bases, ligne 1 de la file de la V2 : le point de vue. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
+
+### Ajouté
+
+- Fiche CMP-07 (point de vue) : la hauteur, puis l'angle ; plongée et contre-plongée ; ce que donne chaque point de vue ; un enfant ou un animal à sa hauteur ; changer de place. Pas de section « Simulateur » : l'appareil du parc reste à 1,6 m du sol ; l'exercice se fait dehors avec son boîtier. Ses situations ne sont pas rédigées : CMP-07 n'est pas comptée couverte.
+- `data/sources.yaml` : Canon Asie, « Camera Basics #14: Position and Angle » ; Nikon USA, « Taking Better Photos of Your Kids at Play » ; Académie française, « plongée » et « contre-plongée ».
+
+### Modifié
+
+- `data/referentiel/cmp.yaml` : les sources de CMP-07 ; `data/sources.yaml` : Nikon USA, « Top 10 Photo Tips For Better Images », relu le 5 décembre 2026 (« TIP 6 »).
+- `docs/etat-des-travaux.md`, `docs/propositions.md` : l'état et les choix de la version.
+
+Essais : `scripts/validate.py`, `scripts/coverage.py`, `npm run build`, `scripts/changelog.py check` et `scripts/check_public.py --commits all` sans problème ; la CI joue « routine (pages) ». Aucun agent.
+
 ## [1.0.12] - 2026-12-05
 
 Fiche courte des bases, ligne 1 de la file de la V2 : direction et espace. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
@@ -3635,6 +3651,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.0.13]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.12...v1.0.13
 [1.0.12]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.11...v1.0.12
 [1.0.11]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.10...v1.0.11
 [1.0.10]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.9...v1.0.10

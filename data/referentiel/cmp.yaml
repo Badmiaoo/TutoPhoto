@@ -71,6 +71,7 @@ notions:
       simulator: "Appareil déplaçable : hauteur, angle et distance"
       exercise: "Photographier un enfant à sa hauteur"
     situations: [SIT-39, SIT-V2-02, SIT-V2-06]
+    sources: [canon-asia-position-angle, academie-plongee, academie-contre-plongee, nikon-usa-kids-at-play, nikon-usa-top-10-photo-tips]
     since: v0.1
   - id: CMP-08
     title: "Cadre dans le cadre, motifs"
