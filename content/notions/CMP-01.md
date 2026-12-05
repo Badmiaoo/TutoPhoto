@@ -8,7 +8,7 @@
 
 ## Simulateur
 
-- **Le zoom** : les boutons « Focale », de 18 à 200 mm. Plus la focale est longue, moins le cadre en montre : à une distance D, il montre D × côté du capteur ÷ focale, ce qui découle de la formule de l'angle de champ, α = 2 × arctan(côté ÷ (2 × focale)), pour une mise au point à l'infini ([Wikipedia, « Angle of view (photography) », révision 1382676604](https://en.wikipedia.org/w/index.php?title=Angle_of_view_(photography)&oldid=1382676604), source secondaire, relue le 5 décembre 2026).
+- **Le zoom** : les boutons « Focale », de 18 à 200 mm. Plus la focale est longue, moins le cadre en montre : à une distance D, il montre D × côté du capteur ÷ focale, ce qui découle de la formule de l'angle de champ, α = 2 × arctan(côté ÷ (2 × focale)), pour une mise au point à l'infini ([Wikipedia, « Angle of view (photography) », révision 1382676604](https://en.wikipedia.org/w/index.php?title=Angle_of_view_%28photography%29&oldid=1382676604), source secondaire, relue le 5 décembre 2026).
 - **Le pas en avant** : « Touche la carte pour déplacer l'appareil », sur la vue de dessus ; « Retour au départ » le remet à sa place.
 - **L'orientation** : TutoPhoto n'a pas de bouton pour tourner l'appareil ; le cadre suit la forme de l'écran. Il est vertical quand la zone du viseur est plus haute que large (un téléphone tenu debout, ou, sur un ordinateur, une fenêtre de navigateur étroite), horizontal sinon.
 - **Le format** : TutoPhoto n'a pas ce réglage ; ses photos ont les proportions du capteur du boîtier choisi, environ 3:2 pour les trois (35,9 × 23,9 mm pour le Nikon Z 6).
