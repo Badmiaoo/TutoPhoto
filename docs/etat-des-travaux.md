@@ -9,7 +9,7 @@ L'ancienne page, longue, telle qu'elle était le 5 décembre 2026 : `git show 5e
 État au 5 décembre 2026.
 
 - **En ligne : version 1.0.0** (pull request 133, commit de fusion d9a00a2, tag `v1.0.0`) : la fin de la V1 et le recadrage de la V2.
-- **Version 1.0.1, en cours** (branche `fiches-d28`) : D28, les sections « Situation réelle » d'EXP-04, EXP-05 et EXP-06, avec `situations: all`.
+- **Version 1.0.1, en cours** (pull request 134, branche `fiches-d28`) : D28, les sections « Situation réelle » d'EXP-04, EXP-05 et EXP-06, avec `situations: all`.
 - **La V1 est close** : une scène de parc, trois défis (SIT-01, SIT-05, SIT-06), 25 fiches (21 notions, 4 situations) ; le jalon `v1-min` à 17 notions sur 17 avec la version 1.0.1. Ce que fait le simulateur : `docs/recadrage-v2.md`, partie 1.
 - **Lignée** : la session des fiches courtes, « TutoPhoto : fiches courtes, D28 d'abord (après la version 1.0.0) », profondeur 2 sur 8. La suivante sera à la profondeur 3.
 
