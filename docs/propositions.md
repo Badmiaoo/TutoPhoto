@@ -1661,3 +1661,4 @@ Choix de la version 1.0.8 (fiches des bases) :
 
 Choix de la version 1.0.9 (fiches des bases) :
 1. MAP-07 (quand l'appareil choisit) avant CMP-03, CMP-06 et CMP-07 : la mise au point d'abord, et le simulateur a déjà la zone automatique, qui prend le sujet le plus proche sans visage détecté ; CMP-07 demande de changer la hauteur de l'appareil, que le simulateur fixe à 1,6 m.
+2. MAP-07 : l'exercice corrige trois photos ratées à 35 mm et f/1.4, où l'erreur de la zone automatique sort le sujet de la zone nette : le sol au lieu du groupe (détection désactivée), le chien au lieu du groupe (détection des animaux), le groupe au lieu du chien (détection des visages et des yeux) ; la branche au premier plan de la spécification, que le parc n'a pas, reste dans l'explication.

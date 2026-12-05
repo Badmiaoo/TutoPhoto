@@ -12,6 +12,21 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.0.9] - 2026-12-05
+
+Fiche courte des bases, ligne 1 de la file de la V2 : quand l'appareil choisit la mise au point. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
+
+### Ajouté
+
+- Fiche MAP-07 (quand l'appareil choisit) : ce que fait la zone automatique, ses critères (le sujet le plus proche, les visages, le type de sujet demandé), pourquoi elle se trompe et comment reprendre la main. L'exercice corrige trois photos ratées à 35 mm et f/1.4 : le sol au lieu du groupe, le chien au lieu du groupe, le groupe au lieu du chien. Ses situations (SIT-08, SIT-26, SIT-38) ne sont pas rédigées : MAP-07 n'est pas comptée couverte, 26 notions couvertes.
+
+### Modifié
+
+- `data/referentiel/map.yaml` : les sources de MAP-07 ; `data/sources.yaml` : manuels du Nikon Z 6 (« Mise au point ») et du Canon EOS R50 (« Sélection de la zone autofocus »), relus le 5 décembre 2026.
+- `docs/etat-des-travaux.md`, `docs/propositions.md` : l'état et les choix de la version.
+
+Essais : `scripts/validate.py`, `scripts/coverage.py`, `npm run build`, `scripts/changelog.py check` et `scripts/check_public.py --commits all` sans problème ; les trois photos de l'exercice et leurs corrections mesurées dans le site construit (Chromium, Playwright) ; la CI joue « routine (pages) ». Aucun agent.
+
 ## [1.0.8] - 2026-12-05
 
 Fiche courte des bases, ligne 1 de la file de la V2 : simplifier. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
@@ -3568,6 +3583,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.0.9]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.8...v1.0.9
 [1.0.8]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.7...v1.0.8
 [1.0.7]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.6...v1.0.7
 [1.0.6]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.5...v1.0.6
