@@ -12,6 +12,22 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.0.8] - 2026-12-05
+
+Fiche courte des bases, ligne 1 de la file de la V2 : simplifier. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
+
+### Ajouté
+
+- Fiche CMP-05 (simplifier) : savoir ce qu'on photographie, les moyens de retirer ce qui gêne (se rapprocher ou zoomer, changer d'angle, grande ouverture, fond d'une autre couleur ou luminosité), le fond d'un portrait, et pourquoi la focale floute le fond plus que l'ouverture. L'exercice fait un portrait de Sophia chargé (24 mm, f/8), ouvert (f/1.4), puis serré en vertical (200 mm, f/8). Sa situation (SIT-15 ou SIT-23) n'est pas rédigée : CMP-05 n'est pas comptée couverte, 26 notions couvertes.
+- `data/sources.yaml` : le guide « Take Better Portraits » de Nikon USA.
+
+### Modifié
+
+- `data/referentiel/cmp.yaml` : les sources de CMP-05 ; `data/sources.yaml` : « Composing Photographs » de Nikon USA et Wikipedia « Circle of confusion », relus le 5 décembre 2026.
+- `docs/etat-des-travaux.md`, `docs/propositions.md` : l'état et les choix de la version.
+
+Essais : `scripts/validate.py`, `scripts/coverage.py`, `npm run build`, `scripts/changelog.py check` et `scripts/check_public.py --commits all` sans problème ; les trois cadrages de l'exercice mesurés dans le site construit (Chromium, Playwright, fenêtre large et fenêtre de 600 × 1000 px) ; la CI joue « routine (pages) ». Aucun agent.
+
 ## [1.0.7] - 2026-12-05
 
 Fiche courte des bases, ligne 1 de la file de la V2 : la mise au point manuelle. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
@@ -3552,6 +3568,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.0.8]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.7...v1.0.8
 [1.0.7]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.6...v1.0.7
 [1.0.6]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.5...v1.0.6
 [1.0.5]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.4...v1.0.5

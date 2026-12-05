@@ -51,6 +51,7 @@ notions:
       simulator: "Éléments parasites annotés, signalés après la prise"
       exercise: "Portrait devant un fond chargé : cadrer ou flouter pour le simplifier (le poteau qui sort de la tête se règle en se déplaçant : CMP-07)"
     situations: [SIT-15, SIT-23]
+    sources: [nikon-usa-composing-photographs, nikon-usa-take-better-portraits, nikon-usa-top-10-photo-tips, wikipedia-circle-of-confusion]
     since: v0.1
   - id: CMP-06
     title: "Profondeur et premiers plans"
