@@ -13,7 +13,7 @@ notions:
       simulator: "Zoom depuis un point fixe"
       exercise: "Cadrer un monument entier depuis un point fixe"
     situations: [SIT-16, SIT-24, SIT-32]
-    sources: [petapixel-perspective, pl-lens-compression]
+    sources: [wikipedia-angle-of-view, wikipedia-perspective-distortion, nikon-school-better-photos]
     since: v0.1
   - id: OPT-02
     title: "Taille de capteur"
@@ -52,6 +52,7 @@ notions:
       simulator: "Zoom dont l'ouverture maximale change avec la focale"
       exercise: "Comprendre pourquoi l'exposition bouge en zoomant en M"
     situations: [SIT-19]
+    sources: [wikipedia-lens-speed, nikon-school-better-photos, wikipedia-zoom-lens, wikipedia-f-number]
     since: v0.1
   - id: OPT-06
     title: "Perspective"
