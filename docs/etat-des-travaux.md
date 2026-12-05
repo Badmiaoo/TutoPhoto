@@ -8,15 +8,15 @@ L'ancienne page, longue, telle qu'elle était le 5 décembre 2026 : `git show 5e
 
 État au 5 décembre 2026.
 
-- **Dernière version : 1.0.7** (pull request 140, branche `fiche-map-02` ; en ligne dès sa fusion, tag `v1.0.7`, à vérifier par `git tag`) : la fiche MAP-02 (mise au point manuelle et aides), exercice sur son boîtier, sans section « Simulateur ». La précédente, 1.0.6 (pull request 139, tag `v1.0.6`), est en ligne : la fiche CMP-01 (cadrer).
-- **La V1 est close** : une scène de parc, trois défis (SIT-01, SIT-05, SIT-06) ; le jalon `v1-min` à 17 notions sur 17. Avec la version 1.0.7 : 35 fiches (31 notions, 4 situations), 26 notions couvertes (CMP-04 attend la fiche de sa situation, SIT-10 ; MAP-02 n'a pas de section « Simulateur »). Ce que fait le simulateur : `docs/recadrage-v2.md`, partie 1.
-- **Lignée** : la session des fiches courtes des bases d'après la version 1.0.6, profondeur 1 sur 8.
+- **Dernière version : 1.0.8** (pull request 141, branche `fiche-cmp-05` ; en ligne dès sa fusion, tag `v1.0.8`, à vérifier par `git tag`) : la fiche CMP-05 (simplifier). La précédente, 1.0.7 (pull request 140, tag `v1.0.7`), est en ligne : la fiche MAP-02 (mise au point manuelle et aides).
+- **La V1 est close** : une scène de parc, trois défis (SIT-01, SIT-05, SIT-06) ; le jalon `v1-min` à 17 notions sur 17. Avec la version 1.0.8 : 36 fiches (32 notions, 4 situations), 26 notions couvertes (CMP-04 et CMP-05 attendent la fiche de leur situation, SIT-10, SIT-15 ou SIT-23 ; MAP-02 n'a pas de section « Simulateur »). Ce que fait le simulateur : `docs/recadrage-v2.md`, partie 1.
+- **Lignée** : la session des fiches courtes des bases d'après la version 1.0.7, profondeur 2 sur 8.
 
 ## File de travail (V2)
 
 L'ordre que Julien a gardé le 5 décembre 2026 (`docs/historique.md`). Prendre la première ligne que rien n'arrête.
 
-1. **Fiches courtes, jusqu'à l'essai T21.** D28 est faite (version 1.0.1), le mode M aussi (EXP-07, BOI-09, MES-09 : version 1.0.2), le geste de la mise au point (BOI-02, MAP-08 : version 1.0.3), les causes du flou (NET-07 : version 1.0.4), le plan de mise au point et l'horizon (MAP-01, CMP-04 : version 1.0.5), le cadrage (CMP-01 : version 1.0.6), la mise au point manuelle (MAP-02 : version 1.0.7). Ensuite, les fiches des bases qui manquent, la composition et la mise au point d'abord (CMP-03, CMP-05…) ; `python3 -B scripts/coverage.py` liste les notions sans fiche. Une fiche : une explication courte et un exercice, sourcés ; une section « Simulateur » seulement si le simulateur aide.
+1. **Fiches courtes, jusqu'à l'essai T21.** D28 est faite (version 1.0.1), le mode M aussi (EXP-07, BOI-09, MES-09 : version 1.0.2), le geste de la mise au point (BOI-02, MAP-08 : version 1.0.3), les causes du flou (NET-07 : version 1.0.4), le plan de mise au point et l'horizon (MAP-01, CMP-04 : version 1.0.5), le cadrage (CMP-01 : version 1.0.6), la mise au point manuelle (MAP-02 : version 1.0.7), simplifier (CMP-05 : version 1.0.8). Ensuite, les fiches des bases qui manquent, la composition et la mise au point d'abord (CMP-03, CMP-06, CMP-07…) ; `python3 -B scripts/coverage.py` liste les notions sans fiche. Une fiche : une explication courte et un exercice, sourcés ; une section « Simulateur » seulement si le simulateur aide.
 2. **Le Sujet 40**, un seul calcul de l'image pour le viseur et la photo (`docs/audit/README.md`), dès que l'essai T21 donne ses chiffres ; effort « max ». Puis le Sujet 54 : une mise à jour courte de `docs/architecture.md`.
 3. **Les nouveautés du simulateur**, dans cet ordre :
    - un seul boîtier avec un capteur APS-C (celui de l'EOS R50, déjà simulé) ; les noms de Canon par défaut, ceux de Nikon et de Sony au choix (les termes par marque sont dans le champ `terms` du référentiel) ;

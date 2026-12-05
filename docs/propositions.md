@@ -1654,3 +1654,7 @@ Choix de la version 1.0.6 (fiches des bases) :
 Choix de la version 1.0.7 (fiches des bases) :
 1. MAP-02 (mise au point manuelle et aides) : la mise au point d'abord ; CMP-03 (lignes) vient ensuite.
 2. MAP-02 : le simulateur n'a ni bague, ni loupe, ni contours en couleur ; l'exercice se fait sur son boîtier, sans section « Simulateur », et la notion reste non couverte au sens de `scripts/coverage.py`. Celui de la référence (faire le point sur une étoile) passe en « Situation réelle » : un exercice de jour, sur un livre, se fait tout de suite.
+
+Choix de la version 1.0.8 (fiches des bases) :
+1. CMP-05 (simplifier) avant CMP-03 (lignes) : son exercice tient dans le parc avec ce que le simulateur fait déjà (focale, ouverture) ; CMP-03 demande d'abord de vérifier quelles lignes le parc offre.
+2. CMP-05 : l'exercice compare trois portraits de Sophia (24 mm f/8, 24 mm f/1.4, 200 mm f/8 en vertical) pour montrer qu'au grand-angle ouvrir ne suffit pas ; le poteau qui sort de la tête, que le parc n'a pas, reste en « Situation réelle ».
