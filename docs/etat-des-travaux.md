@@ -8,9 +8,9 @@ L'ancienne page, longue, telle qu'elle était le 5 décembre 2026 : `git show 5e
 
 État au 5 décembre 2026.
 
-- **Dernière version : 1.0.28** (pull request 161, branche `fiches-exp-01-02` ; en ligne dès sa fusion, tag `v1.0.28`, à vérifier par `git tag`) : les fiches EXP-01 (exposition et luminosité) et EXP-02 (lumière de la scène). La précédente, 1.0.27 (pull request 160, tag `v1.0.27`, vérifié le 5 décembre 2026), est en ligne : les fiches BOI-27 et BOI-28.
+- **Dernière version : 1.0.28** (pull request 161, branche `fiches-exp-01-02`), en ligne : tag `v1.0.28` vérifié par `git tag` le 5 décembre 2026 ; les fiches EXP-01 (exposition et luminosité) et EXP-02 (lumière de la scène). En cours : la version 1.0.29, fiches EXP-03, MES-01 et MES-02 (branche `fiches-exp-03-mes-01-02`).
 - **La V1 est close** : une scène de parc, trois défis (SIT-01, SIT-05, SIT-06) ; le jalon `v1-min` à 17 notions sur 17. Avec la version 1.0.28 : 61 fiches (57 notions, 4 situations), 35 notions couvertes (BOI-03, CMP-04, CMP-05, CMP-06, CMP-10, MAP-07 et EXP-01 attendent la fiche d'une de leurs situations ; MAP-02, CMP-03, CMP-07, BOI-30, BOI-04, BOI-05, BOI-21, BOI-16, BOI-17, BOI-22, BOI-23 et BOI-35 n'ont pas de section « Simulateur »). Ce que fait le simulateur : `docs/recadrage-v2.md`, partie 1.
-- **Lignée** : la session des fiches courtes des bases d'après la version 1.0.27, profondeur 1 d'une nouvelle chaîne ; après la fusion, elle crée la suivante, à la profondeur 2.
+- **Lignée** : la session des fiches courtes des bases d'après la version 1.0.28, profondeur 2 ; après la fusion, elle crée la suivante, à la profondeur 3.
 
 ## File de travail (V2)
 
