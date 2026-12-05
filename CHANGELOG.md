@@ -12,6 +12,21 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.0.7] - 2026-12-05
+
+Fiche courte des bases, ligne 1 de la file de la V2 : la mise au point manuelle. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
+
+### Ajouté
+
+- Fiche MAP-02 (mise au point manuelle et aides) : quand passer en MF, comment y passer, la loupe, les contours en couleur (repères MF de l'EOS R50, mise en relief du Nikon Z 6), le guide de mise au point de l'EOS R50, l'indicateur du Z 6, la distance affichée. TutoPhoto n'a pas de bague de mise au point : l'exercice se fait sur son boîtier, et la fiche n'a pas de section « Simulateur ». MAP-02 n'est donc pas comptée couverte : 26 notions couvertes.
+
+### Modifié
+
+- `data/referentiel/map.yaml` : les sources de MAP-02 ; `data/sources.yaml` : les pages de la mise au point manuelle de l'EOS R50 et du Z 6, la mise en relief du Z 6 et l'affichage des informations de l'EOS R50, relues le 5 décembre 2026.
+- `docs/etat-des-travaux.md`, `docs/propositions.md` : l'état et les choix de la version.
+
+Essais : `scripts/validate.py`, `scripts/coverage.py`, `npm run build`, `scripts/changelog.py check` et `scripts/check_public.py --commits all` sans problème ; la fiche relue dans le site construit ; la CI joue « routine (pages) ». Aucun agent.
+
 ## [1.0.6] - 2026-12-05
 
 Fiche courte des bases, ligne 1 de la file de la V2 : cadrer. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
@@ -3537,6 +3552,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.0.7]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.6...v1.0.7
 [1.0.6]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.5...v1.0.6
 [1.0.5]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.4...v1.0.5
 [1.0.4]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.3...v1.0.4

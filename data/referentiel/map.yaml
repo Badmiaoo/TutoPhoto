@@ -25,7 +25,7 @@ notions:
       simulator: "Loupe et mise en relief calculées sur l'image simulée"
       exercise: "Faire le point à la loupe sur une étoile"
     situations: [SIT-20, SIT-21, SIT-22]
-    sources: [nikon-z6-d10-fr, nikon-z6-d10, nikon-z6-focus-fr, sony-a6000-manual-focus-fr]
+    sources: [canon-eos-r50-manual-focus-fr, canon-eos-r50-shooting-info-display-fr, nikon-z6-focus-fr, nikon-z6-d10-fr, nikon-z6-d10, sony-a6000-manual-focus-fr]
     since: v0.1
   - id: MAP-03
     title: "Comment l'AF voit"
