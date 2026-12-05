@@ -8,9 +8,9 @@ L'ancienne page, longue, telle qu'elle était le 5 décembre 2026 : `git show 5e
 
 État au 5 décembre 2026.
 
-- **Dernière version : 1.0.38** (pull request 171, branche `fiche-lum-03-06` ; en ligne dès sa fusion, tag `v1.0.38`, à vérifier par `git tag`) : les fiches LUM-03 (direction de la lumière) et LUM-06 (contre-jour et silhouettes). La précédente, 1.0.37 (pull request 170, tag `v1.0.37`, vérifié le 5 décembre 2026), est en ligne : la fiche LUM-01.
+- **Dernière version : 1.0.38** (pull request 171, tag `v1.0.38`, vérifié le 5 décembre 2026) : les fiches LUM-03 (direction de la lumière) et LUM-06 (contre-jour et silhouettes). En cours : la version 1.0.39, branche `fiche-lum-09-17`, les fiches LUM-09 (flash : portée et chute) et LUM-17 (yeux rouges).
 - **La V1 est close** : une scène de parc, trois défis (SIT-01, SIT-05, SIT-06) ; le jalon `v1-min` à 17 notions sur 17. Avec la version 1.0.38 : 80 fiches (76 notions, 4 situations), 37 notions couvertes (EXP-14 attend une fiche de SIT-03 ou de SIT-32 ; BOI-03, CMP-04, CMP-05, CMP-06, CMP-10, MAP-07, EXP-01, EXP-03, MVT-04, OPT-01, OPT-02, OPT-04 et OPT-05 attendent la fiche d'une de leurs situations ; OPT-15, rattachée à toutes les situations, attend une section « Situation réelle » ; MAP-02, CMP-03, CMP-07, BOI-30, BOI-04, BOI-05, BOI-21, BOI-16, BOI-17, BOI-22, BOI-23, BOI-35, MES-01, MES-02, MVT-02, MVT-03, MVT-12, COU-01 et COU-02 n'ont pas de section « Simulateur » ; LUM-01 est couverte ; LUM-03 et LUM-06 attendent la fiche d'une de leurs situations et n'ont pas de section « Simulateur »). Ce que fait le simulateur : `docs/recadrage-v2.md`, partie 1. L'exercice d'OPT-02, comme ceux de BOI-28 et d'OPT-01, compare les boîtiers du simulateur : à reprendre quand il n'y en aura plus qu'un. La recette de SIT-06 (1/1000 s), écrite pour le Z 6, laisse sur l'EOS R50 une traînée du chien au-delà de la limite (1,3 px pour 1,2 ; fiche MVT-10) : à revoir avec le boîtier unique.
-- **Lignée** : la version 1.0.38 est faite par la session de profondeur 4 ; après la fusion, elle crée la suivante, profondeur 5, qui reprend ici (« Mandat en cours »).
+- **Lignée** : la session des fiches courtes des bases d'après la version 1.0.38, profondeur 5 ; après la fusion, elle crée la suivante, profondeur 6 (« Mandat en cours »).
 
 ## File de travail (V2)
 
