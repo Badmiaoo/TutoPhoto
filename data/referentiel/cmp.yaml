@@ -12,6 +12,7 @@ notions:
       simulator: "Cadre mobile : rotation et zoom de l'appareil"
       exercise: "Trois cadrages d'une scène pour trois intentions"
     situations: all
+    sources: [nikon-usa-top-10-photo-tips, wikipedia-page-orientation, nikon-usa-composing-photographs, canon-eos-r50-aspect-ratio-fr, wikipedia-angle-of-view]
     since: v0.1
   - id: CMP-02
     title: "Tiers, centre, symétrie"
