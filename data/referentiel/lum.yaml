@@ -47,9 +47,7 @@ notions:
       simulator: "Même scène à plusieurs moments de la journée"
       exercise: "Choisir le moment pour une scène de ville"
     situations: [SIT-03, SIT-10, SIT-17]
-    sources: [suncalc]
-    todo:
-      - "Sourcer la qualité de la lumière à ces heures à la rédaction ; le calcul des horaires relève de PLA-01."
+    sources: [wikipedia-golden-hour, wikipedia-blue-hour, canon-snapshot-golden-hour-road, canon-snapshot-pre-dawn, nikon-usa-dawn-to-dusk]
     since: v0.1
   - id: LUM-05
     title: "Météo et lumière"

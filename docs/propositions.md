@@ -1780,3 +1780,6 @@ Choix de la version 1.0.38 (fiches des bases) :
 
 Choix de la version 1.0.39 (fiches des bases) :
 1. LUM-09 (flash : portée et chute) et LUM-17 (yeux rouges) dans une même version, avant LUM-04, LUM-05 et LUM-07 : le flash est un réglage du boîtier, et le manuel de l'EOS R50 le documente. Pas de section « Simulateur » (pas de flash dans le simulateur). Les portées sont calculées avec le nombre guide 6 de l'EOS R50, à côté de la table du manuel, un peu plus prudente, dont l'écart n'est pas expliqué. LUM-17 ajoute l'avis de l'Académie américaine d'ophtalmologie sur le reflet blanc ou jaune chez un enfant ; la correction après coup, de la retouche, n'est que nommée.
+
+Choix de la version 1.0.40 (fiches des bases) :
+1. LUM-04 (heure dorée, heure bleue) et PLA-01 (heures de lumière) dans une même version, sans section « Simulateur » (le parc n'a ni soleil ni heure). Les horaires de PLA-01 sont calculés avec SunCalc 2.1.4, figé, et l'heure bleue prise de 4 à 8 degrés sous l'horizon, l'exemple de son mode d'emploi ; ils sont contre-vérifiés auprès de l'Observatoire naval des États-Unis. Les températures de couleur de l'image de l'article « Golden hour » de Wikipedia, sans source dans l'article, ne sont pas reprises. Viennent LUM-05, LUM-07, COU-04 et COU-05.
