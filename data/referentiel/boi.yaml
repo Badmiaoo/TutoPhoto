@@ -201,7 +201,7 @@ notions:
       simulator: "Même prise développée en RAW, en HEIF et en JPEG"
       exercise: "Récupérer un ciel en RAW, pas en JPEG"
     situations: [SIT-10, SIT-17]
-    sources: [canon-hdr-heif, nikon-z7-raw-compression, sony-a7iv-raw-type]
+    sources: [canon-hdr-heif, nikon-z7-raw-compression, sony-a7iv-raw-type, canon-eos-r50-image-quality-fr, canon-eos-r50-specifications-fr, canon-eos-r50-hdr-pq-fr, canon-eos-r50-heif-to-jpeg-fr, nikon-z6-metering-fr, nikon-z6-nef-recording-fr, wikipedia-raw-image-format]
     since: v0.1
   - id: BOI-17
     title: "Qualité et taille d'image"
@@ -211,6 +211,7 @@ notions:
       simulator: "Comparaison à 100 %"
       exercise: "Choisir la qualité pour un voyage"
     situations: [SIT-24, SIT-36]
+    sources: [canon-eos-r50-specifications-fr, canon-eos-r50-image-quality-fr, canon-eos-r50-crop-fr, nikon-z6-metering-fr, nikon-z6-image-size-fr]
     since: v0.1
   - id: BOI-18
     title: "Traitements internes"
