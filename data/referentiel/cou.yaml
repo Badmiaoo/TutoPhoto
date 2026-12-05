@@ -12,8 +12,7 @@ notions:
       simulator: "Sources de températures différentes dans une même scène"
       exercise: "Classer des sources de la plus chaude à la plus froide"
     situations: [SIT-17, SIT-27]
-    todo:
-      - "Sourcer les affirmations à la rédaction de la fiche (audit A du 7 novembre 2026)."
+    sources: [nikon-z6-white-balance-fr, wikipedia-color-temperature, canon-eos-r50-white-balance-fr]
     since: v0.1
   - id: COU-02
     title: "Balance des blancs"
@@ -23,7 +22,7 @@ notions:
       simulator: "Tous les modes, pipette"
       exercise: "Neutraliser un intérieur éclairé à l'ampoule"
     situations: [SIT-18, SIT-23, SIT-42]
-    sources: [canon-r5-wb]
+    sources: [canon-r5-wb, canon-eos-r50-white-balance-fr, canon-eos-r50-wb-correction-fr, nikon-z6-white-balance-fr, wikipedia-color-temperature, nikon-z6-metering-fr]
     since: v0.1
   - id: COU-03
     title: "Lumière mixte"

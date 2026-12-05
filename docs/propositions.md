@@ -1768,3 +1768,6 @@ Choix de la version 1.0.34 (fiches des bases) :
 
 Choix de la version 1.0.35 (fiches des bases) :
 1. EXP-14 (l'œil et l'appareil) seule dans sa version, sans section « Simulateur » (le simulateur ne montre pas la scène vue à l'œil) ; les chiffres de plage dynamique de l'œil, qui varient d'une page à l'autre, ne sont pas retenus. Cambridge in Colour, source du référentiel, reste dans le champ sources avec une note : non relue (protection anti-robots). Viennent les N1 de la lumière et du flash (LUM-01 d'abord).
+
+Choix de la version 1.0.36 (fiches des bases) :
+1. COU-01 et COU-02 avant LUM-01 : la balance des blancs est un réglage du boîtier, priorité du recadrage ; LUM-01 vient ensuite. Pas de section « Simulateur » (pas de balance des blancs dans le simulateur). Les kelvins des réglages diffèrent entre Canon et Nikon (ombre 7000 ou 8000 K, ampoule 3200 ou 3000 K) : la fiche donne les deux et dit de retenir l'ordre ; l'exercice de COU-01 classe les sources avec les valeurs du Z 6.
