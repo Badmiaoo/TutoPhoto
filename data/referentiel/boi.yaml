@@ -12,6 +12,7 @@ notions:
       simulator: "Boîtier virtuel cliquable"
       exercise: "« Trouve le réglage » chronométré"
     situations: all
+    sources: [canon-eos-r50-parts-fr, nikon-z6-parts-fr, canon-eos-r50-basic-operations-fr, canon-eos-r50-m-fr, nikon-z6-mode-dial-fr, nikon-z6-iso-button-fr, nikon-z6-camera-controls-fr]
     since: v0.1
   - id: BOI-02
     title: "Déclencheur à mi-course"
