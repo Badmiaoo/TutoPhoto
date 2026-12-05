@@ -12,6 +12,21 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.0.36] - 2026-12-05
+
+Fiches courtes des bases, ligne 1 de la file de la V2 : les deux premières notions N1 de la couleur. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
+
+### Ajouté
+
+- Fiche COU-01 (température de couleur) : les kelvins, chaud et froid à l'envers des kelvins, les ordres de grandeur des manuels du Z 6 et de l'EOS R50, la teinte. Exercice : classer cinq sources de la plus chaude à la plus froide, puis corriger une photo trop orange.
+- Fiche COU-02 (balance des blancs) : Auto et ses deux variantes, préréglages, kelvins, mesure sur un blanc, correction, RAW, sur l'EOS R50 avec les noms de Nikon. Exercice : neutraliser un intérieur éclairé à l'ampoule avec quatre réglages. Pas de section « Simulateur » : le simulateur n'a pas de balance des blancs.
+- `data/sources.yaml` : Wikipedia « Color temperature », le manuel de l'EOS R50 (« Balance des blancs », « Correction de la balance des blancs »), celui du Z 6 (« Balance des blancs »).
+
+### Modifié
+
+- `data/referentiel/cou.yaml` : les sources de COU-01 (sa tâche de sourçage retirée) et de COU-02. Couverture inchangée : 36 notions (COU-01 et COU-02 n'ont pas de section « Simulateur »).
+- `docs/etat-des-travaux.md`, `docs/propositions.md` : l'état et les choix de la version.
+
 ## [1.0.35] - 2026-12-05
 
 Fiches courtes des bases, ligne 1 de la file de la V2 : la dernière notion N1 de l'exposition sans fiche. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
@@ -4015,6 +4030,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.0.36]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.35...v1.0.36
 [1.0.35]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.34...v1.0.35
 [1.0.34]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.33...v1.0.34
 [1.0.33]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.32...v1.0.33
