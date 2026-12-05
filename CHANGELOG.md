@@ -12,6 +12,21 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.0.38] - 2026-12-05
+
+Fiches courtes des bases, ligne 1 de la file de la V2 : la direction de la lumière et le contre-jour, après LUM-01. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
+
+### Ajouté
+
+- Fiche LUM-03 (direction de la lumière) : de face, de côté, contre-jour ; la texture, qui ressort quand l'angle grandit, jusqu'à la lumière rasante ; changer de direction en tournant autour du sujet. Exercice : un objet texturé sous une lampe, de face, à 45 degrés, au ras, puis à travers un drap. Pas de section « Simulateur » : le parc n'a qu'une lumière de ciel couvert.
+- Fiche LUM-06 (contre-jour et silhouettes) : trois versions, la silhouette exposée pour le fond, le sujet exposé et le fond brûlé, le débouchage au réflecteur ou au flash faible. Exercice : les trois versions d'un ami devant une fenêtre ou le ciel du soir. Pas de section « Simulateur » : ni contre-jour ni flash dans le simulateur.
+- `data/sources.yaml` : Canon Asie SNAPSHOT (« Lesson 14 », « How to play with lighting », le portrait à contre-jour devant une fenêtre), Nikon États-Unis (« How to Shoot a Silhouette »), le manuel de l'EOS R50 (« Correction automatique de luminosité »), l'Académie française (« rasant »).
+
+### Modifié
+
+- `data/referentiel/lum.yaml` : les sources de LUM-03 et de LUM-06. Couverture inchangée : 37 notions (leurs situations n'ont pas de fiche et elles n'ont pas de section « Simulateur »).
+- `docs/etat-des-travaux.md`, `docs/propositions.md` : l'état et les choix de la version.
+
 ## [1.0.37] - 2026-12-05
 
 Fiches courtes des bases, ligne 1 de la file de la V2 : la première notion N1 de la lumière sans fiche. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
@@ -4044,6 +4059,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.0.38]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.37...v1.0.38
 [1.0.37]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.36...v1.0.37
 [1.0.36]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.35...v1.0.36
 [1.0.35]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.34...v1.0.35

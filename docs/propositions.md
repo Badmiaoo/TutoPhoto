@@ -1774,3 +1774,6 @@ Choix de la version 1.0.36 (fiches des bases) :
 
 Choix de la version 1.0.37 (fiches des bases) :
 1. LUM-01 seule dans sa version, avec une section « Simulateur » : le parc montre une lumière de ciel couvert à lire ; ses ombres de contact, réglées à l'œil, sont dites approximation. Les trois directions viennent du guide de Canon Asie (SNAPSHOT), les qualités et le tour du sujet de la note Nikon School ; LUM-03 et LUM-06 (direction, contre-jour) restent à faire.
+
+Choix de la version 1.0.38 (fiches des bases) :
+1. LUM-03 (direction de la lumière) et LUM-06 (contre-jour et silhouettes) dans une même version, sans section « Simulateur » (une seule lumière de ciel couvert, ni contre-jour ni flash). Les directions et la texture viennent de Canon Asie (SNAPSHOT), la silhouette de Nikon États-Unis, le débouchage du portrait à contre-jour de Canon Asie ; la phrase de « Lesson 14 » qui associe contre-jour aux hommes et lumière de face aux femmes, contradictoire avec le reste de l'article, n'est pas reprise. Viennent LUM-04, 05, 07, 09 et 17.
