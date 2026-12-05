@@ -1650,3 +1650,7 @@ Choix de la version 1.0.5 (fiches des bases) :
 Choix de la version 1.0.6 (fiches des bases) :
 1. CMP-01 (cadrer) : la composition d'abord, comme le demande la file ; CMP-03 (lignes) et MAP-02 viennent ensuite.
 2. CMP-01 : le simulateur n'a pas de bouton pour tourner l'appareil ; l'exercice passe en cadre vertical en tenant le téléphone debout ou en rétrécissant la fenêtre du navigateur. Le format (3:2, 4:3, 16:9, 1:1) est expliqué avec l'EOS R50, sans simulateur.
+
+Choix de la version 1.0.7 (fiches des bases) :
+1. MAP-02 (mise au point manuelle et aides) : la mise au point d'abord ; CMP-03 (lignes) vient ensuite.
+2. MAP-02 : le simulateur n'a ni bague, ni loupe, ni contours en couleur ; l'exercice se fait sur son boîtier, sans section « Simulateur », et la notion reste non couverte au sens de `scripts/coverage.py`. Celui de la référence (faire le point sur une étoile) passe en « Situation réelle » : un exercice de jour, sur un livre, se fait tout de suite.
