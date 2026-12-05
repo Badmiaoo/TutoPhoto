@@ -334,3 +334,30 @@ Ce que Claude en fait :
 - La question de la grille « 9*9 » est close : pas de grille 9 × 9.
 - La V1 s'arrête là, d'après Julien, et la V2 se redéfinit dans une session de recadrage, que la session de départ de la chaîne crée après la fusion de la version 0.4.33, avec la consigne de préparer un état des lieux, puis de poser à Julien les questions du recadrage par questions à choix. Ce que le recadrage aura à trancher, d'après le message de Julien : le but rappelé (un outil pour apprendre à maîtriser son boîtier, pour un néophyte) ; des simulations qui se rapprochent du réel sans être fidèles à 100 % ; la simplicité ; les trois boîtiers, entre lesquels un néophyte ne verra pas la différence, les noms seuls changeant, avec au minimum un réglage qui choisit ce qui s'affiche. Ces points touchent des règles de `CLAUDE.md` (« On n'implémente que ce qui est sourcé » ; le réalisme sourcé), les décisions D3 et D4 et le mandat du 15 novembre 2026 (« couvre toutes les fonctionnalités de chaque boutier ») : Claude ne les réécrit pas avant le recadrage. Ce que la fin de la V1 change au numéro de version (`CHANGELOG.md`, « Numérotation » : « X : 0 jusqu'à la publication de la V1 ») et au jalon `v1-min` se décide aussi au recadrage.
 - D20, D28 et la question de la grille « 9*9 » sortent de « Décisions en attente » de `docs/etat-des-travaux.md`. Notées pendant la version 0.4.33, qui ne change pas d'objet.
+
+## 5 décembre 2026 : le recadrage de la V2
+
+Dans la session du recadrage, après l'état des lieux (`docs/recadrage-v2.md`), Claude a posé à Julien quatorze questions à choix, en cinq fois. Ici, chaque question est résumée, ses options données par leur libellé (« (R) » marque la recommandation de Claude), et la réponse citée mot pour mot. Heures UTC, relevées par Claude : la première série posée vers 10 h 20, ses réponses lues vers 10 h 59 ; les quatre suivantes posées et répondues entre 11 h 00 et 11 h 27.
+
+Première série.
+1. Le but de la V2 (« Le parc d'abord » (R), « De nouvelles scènes », « Tout le référentiel ») : « Tout le référentiel ».
+2. Les boîtiers (« Noms par marque » (R), « Noms seuls, un capteur », « Trois boîtiers simulés ») : « Noms seuls, un capteur ».
+3. La règle de fidélité (« Approché, dit » (R) : une approximation quand aucune source ne tranche, dite à l'écran ; « Telle quelle ») : « Approché, dit (Recommandé) ».
+4. La méthode (« Allégée » (R), « Telle quelle », « Sans autre agent »), en texte libre : « Je te laisse faire le meilleur choix pour ça. Mais n'oublie pas qu'on est sur un outil pour débutants pour moi. On est pas sur une application de prod marchands le c'est du pur perso. On est pas une appli pro. Le coût des agents et de tokens ne doit pas exploser. J'ai pas l'impression que tu ait bien compris ça. Je t'ai vu cramer énormément de token sur des détails de documentation. Je crois qu'on doit discuter encore plus avant que tu reprennes le développement parce que pour moi tu n'as pas bien saisi le cadre, l'ampleur, le public visé, l'audience, le but, l'envie et la direction a prendre. »
+
+Deuxième série, chacune donnant la lecture de Claude à corriger.
+5. Pour qui (« Oui, moi d'abord », « Tous les débutants ») : « Oui, moi d'abord ».
+6. Le but (« Le boîtier d'abord », « Toute la photo »), en texte libre : « Un mix entre les deux. La retouche photo effectivement on exclut, mais la compo faut un minimum, l'exposition est importante aussi pour mois tout ça fait partie des bases. Jugeons de tout ça le plus pragmatiquement. »
+7. L'ampleur, ce que veut dire « simple » pour une notion (« Fiche courte, simu si utile », « Simulateur partout ») : « Fiche courte, simu si utile ».
+8. La direction (« Ce qui se voit » (R) : les nouveautés avant les réorganisations du code ; « Garder l'ordre actuel » : le Sujet 40 dès l'essai T21, puis les nouveautés) : « Garder l'ordre actuel ».
+
+Troisième série.
+9. La marque des noms affichés par défaut (« Nikon », « Canon », « Sony », « Fujifilm ») : « Canon ».
+10. D'ici l'essai T21 (« Fiches courtes » (R), D28 d'abord ; « Rien, attendre T21 ») : « Fiches courtes (Recommandé) ».
+11. Le numéro de version (« 1.0.0 maintenant » (R) ; « 1.0.0 après D28 » ; « Garder 0.x ») : « 1.0.0 maintenant (Recommandé) ».
+12. Les 924 choix de Claude et les 20 décisions de l'audit en attente (« Tout clore » (R) : les choix tenus pour acceptés, les décisions tranchées par Claude en une ligne chacune ; « Garder la pile ») : « Tout clore (Recommandé) ».
+
+13. Validation du cadre réécrit en sept points, repris dans `docs/cadrage.md`, « Recadrage du 5 décembre 2026 » (« Oui, écris et reprends », « Oui, mais attends-moi », « Non, on en reparle ») : « Oui, écris et reprends ».
+14. Le niveau d'effort des sessions suivantes (« high, max si difficile » (R), « Garder max partout ») : « high, max si difficile (Recommandé) ». Cette réponse remplace, pour l'effort, celles du 20 et du 28 novembre 2026 ; le modèle reste celui du 28 novembre.
+
+Ce que Claude en fait : le cadre dans `docs/cadrage.md` ; les règles dans `CLAUDE.md` ; la file dans `docs/etat-des-travaux.md` ; les décisions de l'audit tranchées dans `docs/propositions.md` ; la version devient 1.0.0 (`CHANGELOG.md`, « Numérotation »). Le mandat du 15 novembre 2026 (« couvre toutes les fonctionnalités de chaque boutier ») et le principe du 10 novembre 2026 (« On implemente que ce qui est source ») sont remplacés par ce cadre là où il les contredit.

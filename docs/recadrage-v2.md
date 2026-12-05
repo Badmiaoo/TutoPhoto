@@ -86,6 +86,8 @@ Ce qui se compte dans le dépôt :
 
 ## 7. Les questions du recadrage
 
+Posées le 5 décembre 2026, avec d'autres, et toutes répondues : les réponses dans `docs/historique.md`, le cadre qui en sort dans `docs/cadrage.md`, « Recadrage du 5 décembre 2026 ».
+
 Posées à Julien par questions à choix ; ses réponses, mot pour mot, vont dans `docs/historique.md`, et ce qu'elles changent dans `docs/etat-des-travaux.md` et, s'il le décide, dans `CLAUDE.md` et `docs/cadrage.md`.
 
 1. Le but et le périmètre de la V2 : quelles notions, quelles situations, quels exercices, pour un néophyte.

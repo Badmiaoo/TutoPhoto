@@ -1,27 +1,27 @@
 # CLAUDE.md
 
-Simulateur photo open source, en français, pour débutants avec un boîtier reflex ou hybride (pas de smartphone, de compact ni de bridge). Scènes en 3D de synthèse ; V1 minimale d'abord (scène de parc : SIT-01, SIT-05, SIT-06), testée avec des débutants.
+Simulateur photo open source, en français, pour débutants avec un boîtier reflex ou hybride (pas de smartphone, de compact ni de bridge). D'abord pour Julien, néophyte : un projet perso et gratuit, pas une appli pro ni un produit à vendre. Scènes en 3D de synthèse ; une scène de parc aujourd'hui.
 Publication : site statique sur GitHub Pages (https://badmiaoo.github.io/TutoPhoto/), à chaque fusion sur `main` ; tout tourne dans le navigateur. Moteur 3D : Babylon.js (`docs/pile-technique.md`) ; outillage, publication et tests : `docs/outillage.md`.
-Source de vérité : `data/` (référentiel, situations, sources, jalons). Contexte et décisions : `docs/`.
-Archive de reprise : `REPRISE.md`. État des travaux, pour reprendre à tout moment : `docs/etat-des-travaux.md`.
-Mandat de Julien (15 novembre 2026) : finir la V1 en reprenant tout ce que l'audit a remonté, puis enchaîner sur la V2, puis sur une V3 qui ne touche pas au fonctionnel (ergonomie et interface seulement), Claude travaillant seul avec des relances automatiques. Ses mots, et ce que Claude en fait : `docs/etat-des-travaux.md`, « Mandat en cours ».
+Source de vérité : `data/` (référentiel, situations, sources, jalons). Le cadre : `docs/cadrage.md`, « Recadrage du 5 décembre 2026 ». L'état et la file de travail, pour reprendre à tout moment : `docs/etat-des-travaux.md`.
+V1 close (version 1.0.0, 5 décembre 2026). V2 : les notions qui servent à maîtriser son boîtier et les bases, chacune avec une fiche courte et un exercice, le simulateur là où il aide. Puis la V3 : ergonomie et interface seulement. Claude travaille seul, une session par version, avec des relances automatiques, sobrement.
 
 `REPRISE.md`, et les parties de `docs/` qui en sont reprises (leur en-tête le dit), sont un brouillon : probablement incomplet, mal écrit par endroits, avec des erreurs. Tout peut être remis en question, arguments et sources à l'appui ; Julien tranche.
 
 ## Règles
-- Mot d'ordre partout : le réalisme. TutoPhoto est une sandbox de simulation pour s'entraîner ; à chaque choix de simulation, retenir le comportement le plus réaliste, sourcé, et dire ce qui ne l'est pas (Julien, 9 novembre 2026).
-- On n'implémente que ce qui est sourcé. Le but : que des débutants découvrent la photo et maîtrisent leur boîtier et les bases (savoir ce qu'ils font, comprendre leurs erreurs, savoir régler et s'adapter), sans formations hors de prix ni informations glanées à droite et à gauche ; pas en faire des professionnels. Ce critère tranche les questions de conception (Julien, 10 novembre 2026 ; `docs/cadrage.md`).
+- Réaliste mais simple : retenir le comportement le plus proche du réel, sans viser une fidélité parfaite ni les détails qu'un débutant ne verra pas. Quand aucune source ne tranche, une approximation est permise, si l'écran dit que c'en est une (Julien, 5 décembre 2026).
+- Un seul boîtier simulé, avec un capteur APS-C ; un réglage choisit les noms affichés, ceux de Canon par défaut, ceux de Nikon ou de Sony au choix (Julien, 5 décembre 2026).
+- Pragmatique : ce qui aide un néophyte à maîtriser son boîtier et les bases (exposition, mise au point, un minimum de composition) passe d'abord ; la retouche, le drone et la photo sous l'eau sont hors du périmètre.
+- Les fiches enseignent ce qui est sourcé : toute affirmation factuelle d'une fiche est sourcée (auteur, date, lien) ; les sources vont dans `data/sources.yaml`.
+- Ne jamais inventer, extrapoler ou deviner. Information invérifiable : « Je ne sais pas ». Expliquer le calcul de toute donnée discutable.
+- Sobriété (Julien, 5 décembre 2026 : « Le coût des agents et de tokens ne doit pas exploser ») : pas d'agent sauf vrai besoin ; une documentation courte, sans horodatage à la seconde ni récit ; niveau d'effort « high » par défaut, « max » pour une tâche difficile, comme le calcul de l'image (Sujet 40).
 - Français, tutoiement, direct et structuré. Pas d'emoji, pas de formules emphatiques.
-- Ne jamais inventer, extrapoler ou deviner. Information invérifiable : « Je ne sais pas ».
-- Toute affirmation factuelle est sourcée (auteur, date, lien) ; les sources vont dans `data/sources.yaml`.
-- Expliquer le calcul de toute donnée discutable.
-- Claude décide et produit sans attendre Julien ; il note chaque choix dans `docs/propositions.md`, avec sa raison et l'autre voie, et Julien confirme ou annule après coup (Julien, 15 novembre 2026). Une question pour Julien lui est posée dans la session, par une question à choix ; elle ne suspend que le travail qui en dépend.
+- Claude décide et produit sans attendre Julien ; il note en une ligne, dans `docs/propositions.md`, les choix qui changent ce que voit le débutant, et Julien confirme ou annule après coup. Une question pour Julien lui est posée dans la session, par une question à choix ; elle ne suspend que le travail qui en dépend.
 - Contenu juridique pays par pays, à partir des textes officiels.
 
 ## Dépôt public : rien ne doit filtrer (`docs/publication.md`)
 - Ne jamais écrire dans un fichier, un message de commit, une pull request ou un commentaire : secret (jeton, clé, mot de passe, clé privée), donnée personnelle (adresse électronique hors « noreply », téléphone, adresse postale), lien vers une ressource privée (Claude, Google Docs ou Drive, Dropbox, Notion), chemin local qui révèle un nom d'utilisateur. Seules exceptions : le nom de Julien comme auteur des commits et comme titulaire du copyright dans `LICENSE`.
-- Commits uniquement avec une adresse « noreply ». Ni ligne « Claude-Session » ni lien vers une session Claude dans les commits et les pull requests (fuite du 8 novembre 2026, `docs/publication.md`).
-- À la création d'une pull request, l'outil GitHub de Claude remplace le pied de la description par un pied avec le lien de la session : réécrire la description aussitôt, sans le lien. Le contrôle `description` de la CI échoue tant que le lien y est (11 novembre 2026, `docs/publication.md`).
+- Commits uniquement avec une adresse « noreply ». Ni ligne « Claude-Session » ni lien vers une session Claude dans les commits et les pull requests (fuite du 8 novembre 2026, `docs/publication.md`). Aucun nom de modèle dans le dépôt.
+- Après chaque écriture de la description d'une pull request, la relire : un lien de session se retire toujours ; le contrôle `description` de la CI échoue tant qu'il y est (`docs/publication.md`).
 - Un secret nécessaire à un workflow va dans les secrets GitHub du dépôt, jamais dans un fichier.
 - `python3 scripts/check_public.py --commits all` avant toute pull request ; la CI le lance, avec gitleaks sur tout l'historique.
 - Si quelque chose a fuité : le dire à Julien tout de suite ; un secret se révoque chez son émetteur, l'historique publié ne se réécrit pas.
@@ -29,29 +29,28 @@ Mandat de Julien (15 novembre 2026) : finir la V1 en reprenant tout ce que l'aud
 ## Dépôt
 - Jamais de push sur `main` : une branche et une pull request par sujet.
 - Julien autorise Claude à gérer la configuration de ce dépôt, et de lui seul (7 novembre 2026). Ce qui vit dans le dépôt (workflows, `.github/`) passe par une pull request ; un réglage de GitHub que les outils de Claude ne permettent pas de changer est indiqué à Julien, avec le chemin exact dans l'interface.
-- `python3 scripts/validate.py` avant toute pull request qui touche `data/` ; `cd app && npm run build` avant toute pull request qui touche `app/` ; `python3 scripts/check_scenes.py` avant toute pull request qui touche `app/public/scenes/`.
-- Toute pull request qui touche `app/` est testée sur ordinateur et sur mobile : `node scripts/test_app.cjs --photo` (ordinateur, Android, iPhone, WebGL 1), plus les tests propres au sujet ; faire le maximum de tests soi-même (Julien, 9 novembre 2026). Depuis la version 0.3.54, la CI lance cette routine sur la pull request, un job par profil (`routine.yml`) : attendre verts ses quatre jobs et, depuis la version 0.4.19, le job « routine (pages) », qui joue avec eux, et reporter leurs résultats ; une pull request qui ne touche que `content/` ou `data/` ne joue que ce dernier, à attendre vert de même. Ces tests émulent la taille et la densité de l'écran et l'identification du navigateur, pas le processeur graphique ni le moteur de Safari ; sur les profils mobiles, les gestes du viseur, de la carte, de la photo et du déclencheur sont des touchers émulés par Chromium, les autres boutons étant cliqués à la souris (depuis la version 0.4.19) : le dire dans la pull request, avec les résultats.
+- `python3 scripts/validate.py` avant toute pull request qui touche `data/` ; `cd app && npm run build` avant toute pull request qui touche `app/` ou `content/` ; `python3 scripts/check_scenes.py` avant toute pull request qui touche `app/public/scenes/`.
+- Toute pull request qui touche `app/` est testée sur ordinateur et sur mobile par la routine que la CI lance (`routine.yml` : ordinateur, Android, iPhone, WebGL 1, et « routine (pages) ») ; faire le maximum de tests soi-même (Julien, 9 novembre 2026). Une pull request qui ne touche que `content/` ou `data/` ne joue que « routine (pages) ». Attendre ses jobs verts et dire leurs résultats dans la pull request, avec ce que ces tests n'émulent pas : le processeur graphique et le moteur de Safari (`docs/outillage.md`).
 - Claude fusionne lui-même ses pull requests quand la CI est verte sur le dernier commit (commit de fusion, pas de squash), puis vérifie que le tag de version a été posé.
-- Chaque pull request fusionnée est une version : elle ajoute sa section à `CHANGELOG.md` (contrôlée par `python3 scripts/changelog.py check --base origin/main`), et le workflow `tag.yml` pose le tag annoté `vX.Y.Z` sur son commit de fusion et publie la release GitHub. Numérotation dans `CHANGELOG.md`.
-- Chaque pull request réécrit `docs/etat-des-travaux.md`, qui doit suffire à reprendre depuis une session neuve, sans rien d'autre que le dépôt : où on en est, la file de travail, ce qui attend Julien (Julien, 12 et 13 novembre 2026). Réécrit, pas complété : un seul état, sans récit (Sujet 5 du plan de corrections).
-- Un seul sujet à la fois. Son premier commit est poussé aussitôt, dans une pull request en brouillon, et chaque étape ensuite : aucun sujet commencé ne reste sur la machine de Claude (Julien, 13 novembre 2026).
-- Après chaque fusion, le travail repart d'une session neuve, à partir de `docs/etat-des-travaux.md` : une longue conversation relit tout son contenu à chaque action et épuise la limite d'usage (Julien, 13 novembre 2026). Si Julien est là, Claude lui dit de lancer `/clear` ; sinon Claude crée lui-même la session suivante sur le dépôt, avec la consigne de reprendre à partir de ce fichier, et la session finie s'arrête (Julien, 15 novembre 2026).
+- Chaque pull request fusionnée est une version : sa section de `CHANGELOG.md`, en quelques lignes (ce qui change pour le débutant, les essais, la CI), contrôlée par `python3 scripts/changelog.py check --base origin/main` ; le workflow `tag.yml` pose le tag annoté `vX.Y.Z` sur son commit de fusion et publie la release GitHub. Numérotation dans `CHANGELOG.md`.
+- Chaque pull request réécrit `docs/etat-des-travaux.md`, courte : où on en est, la file de travail, ce qui attend Julien ; un seul état, sans récit. Elle doit suffire à reprendre depuis une session neuve, avec le dépôt seul.
+- Un seul sujet à la fois. Son premier commit est poussé aussitôt, dans une pull request en brouillon : aucun sujet commencé ne reste sur la machine de Claude (Julien, 13 novembre 2026).
+- Après chaque fusion, le travail repart d'une session neuve, à partir de `docs/etat-des-travaux.md` : une longue conversation relit tout son contenu à chaque action. Si Julien est là, Claude lui dit de lancer `/clear` ; sinon Claude crée lui-même la session suivante, et la session finie s'arrête (Julien, 13 et 15 novembre 2026).
 - Audit du travail antérieur (`docs/audit/`) : ne corriger que les constats contre-vérifiés par un second agent.
 - Identifiants stables, jamais renumérotés ; un identifiant retiré va dans `data/referentiel/retired.yaml`.
-- Les tests avec des débutants ne bloquent pas le travail (Julien, 15 novembre 2026) : Claude continue avec ses propres tests et tient à jour `docs/tests-a-faire-faire.md`, la liste des tests que Julien fera faire ; leurs résultats servent à ajuster.
+- Les tests avec des débutants ne bloquent pas le travail (Julien, 15 novembre 2026) : Claude tient à jour `docs/tests-a-faire-faire.md`, la liste des tests que Julien fera faire.
 - Vérifier la licence de toute dépendance, de tout modèle et de toute scène avant de l'ajouter.
 - Licences (`docs/licences.md`) : code sous MIT, contenus et données sous CC BY-SA 4.0 ; modèles et textures 3D de tiers sous CC0 ou CC BY uniquement, avec auteur, adresse d'origine et licence dans les métadonnées de la scène.
 
 ## Quelle page pour quelle information
-Une information, un endroit ; les autres pages y renvoient (accepté par Julien le 15 novembre 2026, décision D6).
+Une information, un endroit ; les autres pages y renvoient (décision D6 de Julien, 15 novembre 2026).
 
 | Information | Page |
 | --- | --- |
-| Ce qui a changé, version par version, avec ses essais et sa relecture : le seul récit | `CHANGELOG.md` |
-| L'état, la file de travail, les décisions en attente de Julien, et les essais qu'il fera sur son téléphone, par leur numéro dans `docs/tests-a-faire-faire.md` | `docs/etat-des-travaux.md` |
+| Le cadre : pour qui, le but, le périmètre, les règles de simulation | `docs/cadrage.md` |
+| Ce qui a changé, version par version, en quelques lignes | `CHANGELOG.md` |
+| L'état, la file de travail, ce qui attend Julien | `docs/etat-des-travaux.md` |
 | Les décisions de Julien, datées et citées ; rien d'autre | `docs/historique.md` |
-| Les choix faits par Claude sans Julien, avec leur raison et l'autre voie | `docs/propositions.md` |
-| Ce qui reste ouvert ou non sourcé dans la simulation et les contenus ; un point fermé en sort | `docs/questions-ouvertes.md` |
+| Les choix de Claude qui changent ce que voit le débutant, une ligne chacun | `docs/propositions.md` |
+| Ce qui reste ouvert ou non sourcé dans la simulation et les contenus | `docs/questions-ouvertes.md` |
 | Les tests que Julien fera faire, et leurs résultats | `docs/tests-a-faire-faire.md` |
-
-Une page n'écrit pas « à confirmer » : ce qui attend Julien a sa ligne dans « Décisions en attente » de `docs/etat-des-travaux.md`, et la page y renvoie.
