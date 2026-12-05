@@ -12,6 +12,21 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.0.28] - 2026-12-05
+
+Fiches courtes des bases, ligne 1 de la file de la V2 : les deux premières notions N1 de l'exposition sans fiche. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
+
+### Ajouté
+
+- Fiche EXP-01 (exposition et luminosité) : la lumière captée (ouverture, vitesse, lumière de la scène) et l'ISO, qui l'amplifie ; le bruit photonique, racine carrée de la lumière reçue. Exercice dans le simulateur : même luminosité avec 16 fois moins de lumière, rapport signal sur bruit divisé par 4 (176:1, puis 44:1, mesurés dans le site construit avec le Z 6).
+- Fiche EXP-02 (lumière de la scène) : l'échelle en IL de la nuit au soleil sur la neige, d'après la table de Wikipedia ; section « Simulateur » : le parc à 12,5 IL, un choix approché de TutoPhoto ; exercices : classer cinq scènes, retrouver la lumière du parc par ses réglages.
+- EXP-02 est comptée couverte (35 notions) ; `data/sources.yaml` : Wikipedia, « Exposure (photography) ».
+
+### Modifié
+
+- `data/sources.yaml` : Wikipedia, « Exposure value », relue ; `data/referentiel/exp.yaml` : les sources d'EXP-01 et EXP-02.
+- `docs/etat-des-travaux.md`, `docs/propositions.md` : l'état et les choix de la version.
+
 ## [1.0.27] - 2026-12-05
 
 Fiches courtes des bases, ligne 1 de la file de la V2 : le vocabulaire de sa marque ; choisir son appareil. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
@@ -3895,6 +3910,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.0.28]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.27...v1.0.28
 [1.0.27]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.26...v1.0.27
 [1.0.26]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.25...v1.0.26
 [1.0.25]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.24...v1.0.25

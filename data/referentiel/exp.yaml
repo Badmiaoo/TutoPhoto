@@ -13,6 +13,7 @@ notions:
       simulator: "Jauge de lumière captée séparée de la luminosité affichée"
       exercise: "Même luminosité avec deux quantités de lumière, puis comparer le bruit"
     situations: [SIT-07, SIT-18]
+    sources: [wikipedia-exposure-photography, nikon-z6-iso-button-fr, dpreview-iso-invariance, pl-iso-invariance]
     since: v0.1
   - id: EXP-02
     title: "Lumière de la scène"
@@ -22,6 +23,7 @@ notions:
       simulator: "Curseur de lumière ambiante sur une même scène"
       exercise: "Classer cinq scènes de la plus sombre à la plus claire"
     situations: [SIT-13, SIT-20]
+    sources: [wikipedia-exposure-value]
     since: v0.1
   - id: EXP-03
     title: "Diaphs et IL"

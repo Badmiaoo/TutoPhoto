@@ -1738,3 +1738,8 @@ Choix de la version 1.0.27 (fiches des bases) :
 1. BOI-27 (vocabulaire de sa marque) et BOI-28 (choisir son appareil) dans une même version : les dernières notions N1 du boîtier sans fiche. Les deux ont une section « Simulateur » : les noms du Z 6 affichés pour les trois boîtiers (BOI-27), la fenêtre « Boîtier de référence » et le cadre à focale égale (BOI-28).
 2. BOI-27 : cinq familles de réglages (modes, mise au point, zone AF, mesure, déclenchement) ; les noms de Sony viennent du manuel d'aide de l'A6000, relu le 5 décembre 2026, ses pages répondant ce jour-là.
 3. BOI-28 : l'exercice du référentiel, « Choisir un appareil pour trois profils de photographe », devient la comparaison du cadre de deux capteurs dans TutoPhoto et la lecture des caractéristiques de son boîtier : aucune source lue ne dit quel appareil conseiller à qui. Les poids sont ceux des manuels, sans objectif ; la source ancienne (Cambridge in Colour) reste dans le champ sources, complétée.
+
+Choix de la version 1.0.28 (fiches des bases) :
+1. EXP-01 (exposition et luminosité) et EXP-02 (lumière de la scène) dans une même version, les deux premières notions N1 de l'exposition sans fiche ; EXP-03, MES-01 et MES-02 suivent.
+2. EXP-01 : la jauge de lumière captée du référentiel n'existe pas ; la ligne du rapport signal sur bruit de l'indicateur d'équilibre en tient lieu dans l'exercice. Pas de section « Situation réelle » : SIT-07 et SIT-18 n'ont pas de fiche.
+3. EXP-02 : le curseur de lumière ambiante du référentiel n'existe pas ; la section « Simulateur » dit que le parc vaut 12,5 IL, choix approché de TutoPhoto, non mesuré. Les rangées de la table de Wikipedia sont traduites sans ajouter « la nuit » ni « paysage » là où la table ne les dit pas.
