@@ -115,6 +115,7 @@ notions:
       simulator: "Zone automatique qui accroche une branche au premier plan"
       exercise: "Corriger trois photos ratées en zone automatique"
     situations: [SIT-08, SIT-26, SIT-38]
+    sources: [nikon-z6-focus-fr, canon-eos-r50-af-area-fr, nikon-p1100-af-area]
     since: v0.1
   - id: MAP-08
     title: "Mémorisation AF, mise au point puis recadrage"
