@@ -12,6 +12,22 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.0.18] - 2026-12-05
+
+Fiche courte des bases, ligne 1 de la file de la V2 : vérifier une photo à l'écran. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
+
+### Ajouté
+
+- Fiche BOI-29 (vérifier une photo à l'écran) : revoir la photo, l'agrandir pour juger la netteté (EOS R50 et Z 6), regarder là où devait tomber la mise au point, trier une série au même endroit, juger l'exposition à l'histogramme plutôt qu'à la luminosité de l'écran (Canon). Section « Simulateur » : la loupe à 100 % et le bouton « Infos » de l'écran de revue, et ce qui diffère d'un boîtier. Exercice mesuré dans le site construit : trois photos de Dennis à trier, nette à f/2.8 (mise au point à 6,3 m), floue à f/2.8 (mise au point à 10,1 m), nette à f/8 (même verrou) ; puis cinq photos avec son boîtier. BOI-29 est comptée couverte : 30 notions.
+- `data/sources.yaml` : cinq pages des manuels de l'EOS R50 (lecture, image agrandie, collimateur AF en lecture, luminosité de l'écran) et du Z 6 (fonction Loupe).
+
+### Modifié
+
+- `data/referentiel/boi.yaml` : les sources de BOI-29.
+- `docs/etat-des-travaux.md`, `docs/propositions.md` : l'état et les choix de la version.
+
+Essais : `scripts/validate.py`, `scripts/coverage.py`, `npm run build`, `scripts/changelog.py check` et `scripts/check_public.py --commits all` sans problème ; les trois photos de l'exercice prises et regardées à la loupe dans Chromium, en rendu logiciel ; la CI joue « routine (pages) ». Aucun agent.
+
 ## [1.0.17] - 2026-12-05
 
 Fiche courte des bases, ligne 1 de la file de la V2 : le réglage dioptrique du viseur. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
@@ -3715,6 +3731,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.0.18]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.17...v1.0.18
 [1.0.17]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.16...v1.0.17
 [1.0.16]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.15...v1.0.16
 [1.0.15]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.14...v1.0.15

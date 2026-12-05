@@ -1695,3 +1695,7 @@ Choix de la version 1.0.16 (fiches des bases) :
 Choix de la version 1.0.17 (fiches des bases) :
 1. BOI-30 (réglage dioptrique du viseur) après BOI-06 : niveau N1, un réglage à faire avant tout le reste au viseur, et ses sources se lisent (manuels de l'EOS R50 et du Z 6, FAQ de Nikon).
 2. BOI-30 : pas de section « Simulateur » ; TutoPhoto n'a pas de réglage dioptrique, son viseur est l'écran, et l'exercice suit sur le boîtier de l'élève la méthode de la FAQ de Nikon.
+
+Choix de la version 1.0.18 (fiches des bases) :
+1. BOI-29 (vérifier une photo à l'écran) après BOI-30 : niveau N1, premier nommé dans la file, et le simulateur aide (loupe à 100 %, histogrammes de l'écran de revue).
+2. BOI-29 : l'exercice du référentiel (cinq photos) est ramené à trois photos dans TutoPhoto, qui ne garde que la dernière photo ou la dernière rafale ; les cinq se font avec son boîtier.

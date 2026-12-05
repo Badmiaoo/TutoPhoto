@@ -1510,6 +1510,31 @@ sources:
     label: "Canon, manuel de l'EOS R50 en français, Menus de l'onglet : Lecture : pages Lecture 1 à Lecture 4 ; Lecture 4, « Aff. informations de lecture », « Aff. Collim AF », « Quadrill. lecture », « Cont. Lect. Vidéo », « Sortie HDR HDMI » ; aucun réglage n'y nomme d'alerte de surexposition, et aucun titre du sommaire du manuel ne la nomme (lu le 29 novembre 2026) ; les 233 pages du sommaire, lues le même jour, n'en décrivent aucune, et ne parlent de la neige qu'une fois, à propos de l'autofocus (« Assombri par la pluie, la neige ou les nuages de poussière »)"
     url: "https://cam.start.canon/fr/C011/manual/html/UG-07_Playback_0020.html"
     read: 2026-11-29
+  - id: canon-eos-r50-playback-fr
+    group: "Constructeurs : manuels et pages techniques"
+    label: "Canon, manuel de l'EOS R50 en français, Lecture des images : « Appuyez sur la touche [Lecture]. La dernière image capturée ou lue s'affiche. » ; la touche INFO change l'affichage ; lecture tactile, « Vous pouvez également agrandir l'affichage par un double tapotement d'un doigt. » (lu le 5 décembre 2026 pour la fiche BOI-29)"
+    url: "https://cam.start.canon/fr/C011/manual/html/UG-07_Playback_0030.html"
+    read: 2026-12-05
+  - id: canon-eos-r50-magnified-view-fr
+    group: "Constructeurs : manuels et pages techniques"
+    label: "Canon, manuel de l'EOS R50 en français, Affichage de l'image agrandie : « Pendant la lecture des images, appuyez sur la touche [Agrandir/Réduire]. » ; « L'emplacement de la zone d'agrandissement s'affiche dans le coin inférieur droit de l'écran. » ; « Parcourez l'image agrandie à l'aide des touches [Touches directionnelles]. » ; la page ne donne pas le grossissement maximal (lu le 5 décembre 2026 pour la fiche BOI-29)"
+    url: "https://cam.start.canon/fr/C011/manual/html/UG-07_Playback_0040.html"
+    read: 2026-12-05
+  - id: canon-eos-r50-af-point-display-fr
+    group: "Constructeurs : manuels et pages techniques"
+    label: "Canon, manuel de l'EOS R50 en français, Affichage du collimateur AF : « Vous pouvez afficher les collimateurs AF qui ont été utilisés pour la mise au point, lesquels seront entourés en rouge sur l'écran de lecture. » ; réglage « Aff. Collim AF », « Act. » (lu le 5 décembre 2026 pour la fiche BOI-29)"
+    url: "https://cam.start.canon/fr/C011/manual/html/UG-07_Playback_0280.html"
+    read: 2026-12-05
+  - id: canon-eos-r50-screen-brightness-fr
+    group: "Constructeurs : manuels et pages techniques"
+    label: "Canon, manuel de l'EOS R50 en français, Luminosité de l'écran : réglage « Luminosité de l'écran » du menu Configuration ; « Pour vérifier l'exposition de l'image, il est recommandé de consulter l'histogramme. » (lu le 5 décembre 2026 pour la fiche BOI-29)"
+    url: "https://cam.start.canon/fr/C011/manual/html/UG-09_Set-up_0170.html"
+    read: 2026-12-05
+  - id: nikon-z6-playback-zoom-fr
+    group: "Constructeurs : manuels et pages techniques"
+    label: "Nikon, manuel en ligne Z 7/Z 6 en français, Regarder de plus près : fonction Loupe : zoom avant à la lecture plein écran par la commande X ou en écartant deux doigts, jusqu'à environ 24× pour une grande image sur le Z 6 ; « la zone actuellement visible à l'écran est encadrée en jaune » ; la barre sous la fenêtre de navigation « devient verte à 1 : 1 » ; tourner la molette de commande principale montre « la même zone sur d'autres photos, en conservant le même rapport d'agrandissement » (apostrophes typographiques dans la page ; lu le 5 décembre 2026 pour la fiche BOI-29)"
+    url: "https://onlinemanual.nikonimglib.com/z7_z6/fr/08_more_about_playback_04.html"
+    read: 2026-12-05
   - id: wikipedia-polarizing-filter
     group: "Physique, rendu et technique"
     label: "Wikipedia, Polarizing filter (photography), révision 1382680188 du 29 octobre 2026, la révision du jour (source secondaire, lue le 22 novembre 2026) : « this effect is maximum at Brewster's angle, about 56° from the vertical for common glass » ; « In practice, reflections from non-metallic surfaces are strongly polarized when they leave the surface at an angle of about 30 to 40°. » ; « a picture taken in a direction at 90 degrees from the sun can take advantage of this polarization ». Pour ces deux dernières phrases, la page cite un article de Canon Academy, non lu."
