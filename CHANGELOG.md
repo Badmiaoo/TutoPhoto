@@ -12,6 +12,23 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.0.5] - 2026-12-05
+
+Fiches courtes des bases, ligne 1 de la file de la V2 : le plan de mise au point et l'horizon. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
+
+### Ajouté
+
+- Fiche MAP-01 (plan de mise au point) : la netteté maximale est un plan parallèle au capteur, que l'autofocus ou la bague déplace ; la zone nette s'étend plus loin derrière que devant. L'exercice fait le point sur le groupe, la poubelle et le fond du parc, et suit le plan dans la vue de dessus. MAP-01 a ses quatre briques : 25 notions couvertes.
+- Fiche CMP-04 (horizon) : un horizon droit, puis sa hauteur, sur une ligne des tiers plutôt qu'au milieu. L'exercice fait deux versions, sol dominant et ciel dominant, en inclinant l'appareil ; le simulateur n'a ni roulis ni niveau, la fiche le dit. Sa situation (SIT-10) n'est pas encore rédigée.
+- `data/sources.yaml` : trois pages du manuel de l'EOS R50, la commande DISP du Nikon Z 6 en français, Wikipedia « Depth of field », « Horizon » et « Dutch angle ».
+
+### Modifié
+
+- `data/referentiel/map.yaml`, `data/referentiel/cmp.yaml` : les sources de MAP-01 et de CMP-04 ; `data/sources.yaml` : la page de Nikon USA sur les montagnes et Wikipedia « Rule of thirds », relues le 5 décembre 2026.
+- `docs/etat-des-travaux.md`, `docs/propositions.md` : l'état et les choix de la version.
+
+Essais : `scripts/validate.py`, `scripts/coverage.py`, `npm run build`, `scripts/changelog.py check` et `scripts/check_public.py --commits all` sans problème ; les valeurs des exercices mesurées dans le site construit (Chromium, Playwright) ; la CI joue « routine (pages) ». Aucun agent.
+
 ## [1.0.4] - 2026-12-05
 
 Fiches courtes des bases, ligne 1 de la file de la V2 : reconnaître la cause d'un flou. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
@@ -3504,6 +3521,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.0.5]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.4...v1.0.5
 [1.0.4]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.3...v1.0.4
 [1.0.3]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.2...v1.0.3
 [1.0.2]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.1...v1.0.2
