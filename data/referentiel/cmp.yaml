@@ -32,6 +32,7 @@ notions:
       simulator: "Lignes annotées surlignées"
       exercise: "Cadrer pour qu'une route mène au sujet"
     situations: [SIT-10, SIT-15]
+    sources: [nikon-usa-composition-guidelines, wikipedia-composition-visual-arts, nikon-usa-take-better-portraits]
     since: v0.1
   - id: CMP-04
     title: "Horizon"
