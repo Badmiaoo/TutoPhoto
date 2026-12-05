@@ -1711,3 +1711,7 @@ Choix de la version 1.0.20 (fiches des bases) :
 Choix de la version 1.0.21 (fiches des bases) :
 1. BOI-01 (anatomie du boîtier) après BOI-04 : niveau N1, premier nommé dans la file, et le simulateur aide (son panneau tient lieu de commandes : la fiche dit ce que chaque bouton remplace).
 2. BOI-01 : l'exercice du référentiel (« Trouve le réglage » chronométré) se fait sur son boîtier, avec la page des pièces de son manuel, puis dans TutoPhoto pour l'ordre des gestes ; les noms de Sony manquent, son guide d'aide refusant l'accès automatisé.
+
+Choix de la version 1.0.22 (fiches des bases) :
+1. BOI-05 (modes auto et scènes) après BOI-01 : niveau N1, premier nommé dans la file ; sans section « Simulateur », TutoPhoto n'ayant pas de mode auto : l'exercice se fait avec son boîtier.
+2. BOI-05 : « où ça casse » ne reprend que les limites écrites dans les pages de Canon (A+, Portrait, Sports) ; le Z 6 n'a pas de modes scène dans sa page « Sélecteur de mode », et le guide de Sony n'a pas pu être lu.
