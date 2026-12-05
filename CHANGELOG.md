@@ -12,6 +12,25 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.0.27] - 2026-12-05
+
+Fiches courtes des bases, ligne 1 de la file de la V2 : le vocabulaire de sa marque ; choisir son appareil. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
+
+### Ajouté
+
+- Fiche BOI-27 (le vocabulaire de sa marque) : les noms des modes, de la mise au point, de la zone AF, de la mesure et du déclenchement chez Canon (EOS R50), Nikon (Z 6) et Sony (A6000). Section « Simulateur » : TutoPhoto affiche les noms du Z 6 quel que soit le boîtier choisi. Exercice « Cinq réglages dans ton manuel », puis dans TutoPhoto.
+- Fiche BOI-28 (choisir son appareil) : reflex ou hybride, taille du capteur et coefficient de 1,6 de l'EOS R50, monture et objectifs, encombrement, d'après les caractéristiques techniques de l'EOS R50, du Z 6 et du D850 et Wikipedia. Section « Simulateur » et exercice : le même cadre avec deux capteurs, l'EOS R50 à 50 mm contre le Z 6 à 85 mm.
+- BOI-27 et BOI-28 sont comptées couvertes (34 notions).
+- `data/sources.yaml` : deux sources lues (caractéristiques techniques du D850 ; Wikipedia, « Mirrorless camera »).
+
+### Modifié
+
+- `data/sources.yaml` : vingt sources relues (manuels de l'EOS R50, du Z 6 et de l'A6000 ; Wikipedia, « Angle of view »).
+- `data/referentiel/boi.yaml` : les sources de BOI-27 et BOI-28 ; la mention « source ancienne » de BOI-28 retirée.
+- `docs/etat-des-travaux.md`, `docs/propositions.md` : l'état et les choix de la version.
+
+Essais : `scripts/validate.py`, `scripts/coverage.py`, `npm run build`, `scripts/changelog.py check` et `scripts/check_public.py --commits all` sans problème ; les pages construites relues ; le changement de boîtier, la focale et le cadre vérifiés dans le site construit (Chromium). La CI joue « routine (pages) ». Aucun agent.
+
 ## [1.0.26] - 2026-12-05
 
 Fiches courtes des bases, ligne 1 de la file de la V2 : check-up avant de partir ; connexion au smartphone. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
@@ -3872,6 +3891,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.0.27]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.26...v1.0.27
 [1.0.26]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.25...v1.0.26
 [1.0.25]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.24...v1.0.25
 [1.0.24]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.23...v1.0.24
