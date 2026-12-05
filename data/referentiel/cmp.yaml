@@ -98,6 +98,7 @@ notions:
       simulator: "Sujets orientés annotés"
       exercise: "Cadrer un cycliste avec de l'espace devant lui"
     situations: [SIT-09]
+    sources: [nikon-usa-composition-guidelines, wikipedia-lead-room]
     since: v0.1
   - id: CMP-11
     title: "Échelle"

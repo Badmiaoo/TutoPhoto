@@ -12,6 +12,26 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.0.12] - 2026-12-05
+
+Fiche courte des bases, ligne 1 de la file de la V2 : direction et espace. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
+
+### Ajouté
+
+- Fiche CMP-10 (direction et espace) : laisser plus d'espace du côté où le sujet regarde ou va ; l'espace devant le sujet (« lead room ») ; avec la grille des tiers. L'exercice du simulateur tourne l'appareil vers la gauche à 85 mm, f/8 et 1/400 s : le promeneur passe au même endroit du cadre dans un sens, puis dans l'autre ; l'exercice sur son boîtier fait de même avec un ami qui marche, puis avec un regard de côté. Sa situation SIT-09 n'est pas rédigée : CMP-10 n'est pas comptée couverte.
+- `data/sources.yaml` : Wikipedia, « Lead room ».
+
+### Modifié
+
+- `data/referentiel/cmp.yaml` : les sources de CMP-10 ; `data/sources.yaml` : Nikon USA, « 5 Easy Composition Guidelines », relu le 5 décembre 2026 (« Lean Into the Frame »).
+- `docs/etat-des-travaux.md`, `docs/propositions.md` : l'état et les choix de la version.
+
+### Corrigé
+
+- Fiche MAP-19 : l'exercice du simulateur faisait recharger la page après les réglages, ce qui remet les molettes (ouverture, vitesse, ISO, focale) à leur valeur de départ (`app/src/camera/settings.ts`) ; on recharge maintenant d'abord.
+
+Essais : `scripts/validate.py`, `scripts/coverage.py`, `npm run build`, `scripts/changelog.py check` et `scripts/check_public.py --commits all` sans problème ; l'exercice mesuré dans le site construit (Chromium, Playwright, fenêtre de 1280 × 800 px) : orientation de l'appareil, zone nette, bulletin de la photo, sens du promeneur dans le viseur ; la CI joue « routine (pages) ». Aucun agent.
+
 ## [1.0.11] - 2026-12-05
 
 Fiche courte des bases, ligne 1 de la file de la V2 : les lignes. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
@@ -3615,6 +3635,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.0.12]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.11...v1.0.12
 [1.0.11]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.10...v1.0.11
 [1.0.10]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.9...v1.0.10
 [1.0.9]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.8...v1.0.9
