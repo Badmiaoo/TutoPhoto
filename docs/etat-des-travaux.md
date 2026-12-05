@@ -8,16 +8,16 @@ L'ancienne page, longue, telle qu'elle était le 5 décembre 2026 : `git show 5e
 
 État au 5 décembre 2026.
 
-- **En ligne : version 0.4.33** (pull request 132, commit de fusion 5e9e2a9, tag `v0.4.33`), relue le 5 décembre 2026 vers 10 h 05 UTC : CI verte, le site dit « Version 0.4.33 ».
-- **Version 1.0.0, en cours** (pull request 133, branche `recadrage-v2`) : la fin de la V1 et le recadrage de la V2, documentation seule.
-- **La V1 est close** : une scène de parc, trois défis (SIT-01, SIT-05, SIT-06), 25 fiches (21 notions, 4 situations), le jalon `v1-min` à 14 notions sur 17. Ce que fait le simulateur : `docs/recadrage-v2.md`, partie 1.
-- **Lignée** : la session du recadrage, « TutoPhoto : recadrage de la V2 (après la version 0.4.33) », profondeur 1 sur 8, créée le 5 décembre 2026 à 10 h 01 UTC par la session de départ (profondeur 0). La suivante sera à la profondeur 2.
+- **En ligne : version 1.0.0** (pull request 133, commit de fusion d9a00a2, tag `v1.0.0`) : la fin de la V1 et le recadrage de la V2.
+- **Version 1.0.1, en cours** (branche `fiches-d28`) : D28, les sections « Situation réelle » d'EXP-04, EXP-05 et EXP-06, avec `situations: all`.
+- **La V1 est close** : une scène de parc, trois défis (SIT-01, SIT-05, SIT-06), 25 fiches (21 notions, 4 situations) ; le jalon `v1-min` à 17 notions sur 17 avec la version 1.0.1. Ce que fait le simulateur : `docs/recadrage-v2.md`, partie 1.
+- **Lignée** : la session des fiches courtes, « TutoPhoto : fiches courtes, D28 d'abord (après la version 1.0.0) », profondeur 2 sur 8. La suivante sera à la profondeur 3.
 
 ## File de travail (V2)
 
 L'ordre que Julien a gardé le 5 décembre 2026 (`docs/historique.md`). Prendre la première ligne que rien n'arrête.
 
-1. **Fiches courtes, jusqu'à l'essai T21.** D'abord D28 : les sections « Situation réelle » d'EXP-04, EXP-05 et EXP-06, avec `situations: all` (le jalon `v1-min` passe à 17 sur 17). Puis les fiches des bases qui manquent : exposition, mise au point, un minimum de composition ; `python3 -B scripts/coverage.py` liste les notions sans fiche. Une fiche : une explication courte et un exercice, sourcés ; une section « Simulateur » seulement si le simulateur aide.
+1. **Fiches courtes, jusqu'à l'essai T21.** D28 est faite (version 1.0.1). Les fiches des bases qui manquent : exposition, mise au point, un minimum de composition ; `python3 -B scripts/coverage.py` liste les notions sans fiche. Une fiche : une explication courte et un exercice, sourcés ; une section « Simulateur » seulement si le simulateur aide.
 2. **Le Sujet 40**, un seul calcul de l'image pour le viseur et la photo (`docs/audit/README.md`), dès que l'essai T21 donne ses chiffres ; effort « max ». Puis le Sujet 54 : une mise à jour courte de `docs/architecture.md`.
 3. **Les nouveautés du simulateur**, dans cet ordre :
    - un seul boîtier avec un capteur APS-C (celui de l'EOS R50, déjà simulé) ; les noms de Canon par défaut, ceux de Nikon et de Sony au choix (les termes par marque sont dans le champ `terms` du référentiel) ;

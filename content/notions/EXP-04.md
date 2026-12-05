@@ -19,3 +19,7 @@ La molette « Ouverture » va de f/1.4 à f/22 par tiers de cran. L'indicateur d
 ## Exercice
 
 En mode M, sans ISO auto, à ISO 100 et avec la correction d'exposition à « ±0,0 IL », règle f/5.6 et 1/200 s. Sur la molette « Vitesse », « − » raccourcit la pose (1/100 s, puis 1/125 s…) et « + » l'allonge. L'indicateur affiche −0,2 IL : à f/5.6, aucune vitesse ne donne 0 pile, et 1/160 s donnerait +0,2 IL. Trouve l'ouverture qui donne un IL de plus sans toucher à la vitesse ni à l'ISO. Réponse : f/4, l'indicateur affiche +0,8 IL ; c'est un cran entier plus ouvert, car (5,6 / 4)² ≈ 1,96, soit environ deux fois plus de lumière.
+
+## Situation réelle
+
+Un portrait, ou un chien devant une haie : ouvre grand (petit nombre f). Le sujet reste net, ce qui est devant et derrière lui devient flou, et ce flou attire le regard sur le sujet ; on s'en sert souvent pour le portrait et la photo de nature ([Wikipedia, « F-number », révision 1382682702](https://en.wikipedia.org/w/index.php?title=F-number&oldid=1382682702), source secondaire, relue le 5 décembre 2026). Un groupe sur plusieurs rangs, ou un paysage net du premier plan au fond : ferme davantage (grand nombre f), car la profondeur de champ augmente avec le nombre f (même source). Fermer beaucoup a un prix : la diffraction étale la lumière et floute un peu toute l'image (même source). Dans le simulateur : SIT-01 (portrait à l'ombre) et SIT-05 (photo de groupe).
