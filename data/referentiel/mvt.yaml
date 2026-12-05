@@ -45,6 +45,7 @@ notions:
       simulator: "Stabilisation activable : le décor se fige, le sujet reste flou"
       exercise: "Intérieur sombre avec une personne qui marche"
     situations: [SIT-18, SIT-19, SIT-34, SIT-35]
+    sources: [wikipedia-image-stabilization, nikon-school-better-photos, canon-asia-lens-faq-3, nikon-z6-metering-fr]
     since: v0.1
   - id: MVT-05
     title: "Flou de mouvement créatif"
@@ -121,5 +122,5 @@ notions:
       simulator: "Bougé résiduel selon le support, la colonne centrale et le mode de déclenchement"
       exercise: "Réussir une pose de 2 s sans flou, avec puis sans trépied"
     situations: [SIT-12, SIT-17, SIT-20, SIT-21, SIT-24, SIT-33, SIT-35]
-    sources: [cic-tripods, nikon-z6-mode-dial-fr]
+    sources: [wikipedia-shutter-speed, nikon-school-better-photos, nikon-z6-mode-dial-fr, nikonusa-fireworks, manfrotto-element-traveller-small, canon-eos-r50-self-timer-fr, nikon-z6-exposure-delay-fr, cic-tripods]
     since: v0.2

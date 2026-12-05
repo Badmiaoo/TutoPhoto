@@ -1,0 +1,22 @@
+# MVT-12 · Trépied et appuis
+
+## Explication
+
+- **Quand le trépied s'impose.** Quand la vitesse est trop lente pour tenir l'appareil à la main, il faut un support, le plus souvent un trépied ([Wikipedia, « Shutter speed », révision 1382495283](https://en.wikipedia.org/w/index.php?title=Shutter_speed&oldid=1382495283), source secondaire, relue le 5 décembre 2026) : sous la vitesse de sécurité de ta focale (MVT-02), au-delà de ce que la stabilisation fait gagner (MVT-04). La même page juge 1/4 s, 1/2 s et 1 s praticables seulement sur trépied ; autour d'une seconde, le flou est presque garanti sans trépied ([Nikon School of Photography, « Working Notes Section One - Better Photos »](https://static.nikonusa.com/pdf/nikonschool/sat.pdf), document de cours, source secondaire, relu le 5 décembre 2026). Pour les poses longues, Nikon conseille un trépied ou un déclenchement à distance ([Nikon, manuel en ligne Z 7/Z 6, « Sélecteur de mode », section « Poses longues »](https://onlinemanual.nikonimglib.com/z7_z6/fr/06_shooting_controls_01.html), relu le 5 décembre 2026).
+- **La colonne centrale basse.** Monte l'appareil à hauteur d'œil par les jambes du trépied, pas par la colonne centrale, et garde la colonne aussi basse que possible ([Lindsay Silverman, Nikon États-Unis, « Taking Pictures of Fireworks »](https://www.nikonusa.com/learn-and-explore/c/tips-and-techniques/taking-pictures-of-fireworks), article sans date, source secondaire, lu le 5 décembre 2026).
+- **Le poids suspendu.** Des trépieds de voyage, légers, ont un crochet au bas de la colonne centrale pour y accrocher un poids, un sac par exemple, quand il faut plus de stabilité ([Manfrotto, page du trépied Element Traveller small](https://www.manfrotto.com/global-en/element-traveller-tripod-small-with-ball-head-carbon-fiber-mkeles5cf-bh/), page de fabricant, lue le 5 décembre 2026). Ce que cela fait gagner, aucune source lue ne le mesure : je ne sais pas.
+- **Déclencher sans toucher l'appareil.** Le retardateur de 2 secondes sert à démarrer la prise de vue « sans toucher l'appareil photo (pour éviter un flou de bougé) lorsqu'il est monté sur un trépied » ([Canon, manuel de l'EOS R50, « Utilisation du retardateur »](https://cam.start.canon/fr/C011/manual/html/UG-06_AF-Drive_0130.html), relu le 5 décembre 2026). Une télécommande fait de même ; « moins tu touches l'appareil, mieux c'est » (Lindsay Silverman). Le Z 6 peut aussi retarder le déclenchement de 0,2 à 3 secondes environ après la pression du déclencheur ([Nikon, manuel en ligne Z 7/Z 6, « d4 : Temporisation de l'exposition »](https://onlinemanual.nikonimglib.com/z7_z6/fr/09_menu_guide_05_d04.html), lu le 5 décembre 2026).
+- **La stabilisation coupée.** Sur trépied, les manuels conseillent de la couper (MVT-04).
+- **Les appuis de fortune.** Un monopode, s'adosser à un mur, s'allonger par terre (Nikon School) ; caler l'appareil, les bras ou le corps (Wikipedia, « Shutter speed ») ; pour une pose longue, Nikon propose aussi de poser l'appareil sur une surface plane et stable (manuel du Z 6).
+
+**Dans TutoPhoto.** Le trépied n'est pas simulé : l'appareil du simulateur ne bouge jamais pendant la pose, comme sur un trépied parfait (MVT-04).
+
+## Exercice
+
+La fiche du référentiel demande de réussir une pose de 2 s sans flou, avec puis sans trépied.
+
+- **Sur le papier, puis dans le simulateur.** Une pose de 2 s demande peu de lumière. Au parc du simulateur (12,5 IL), il faudrait à ISO 100 une ouverture N telle que N² / 2 = 2 puissance 12,5, soit N = 2 puissance 6,75, environ f/108. Le simulateur s'arrête à f/22 : en mode M, ISO auto coupé, ISO 100, f/22, 2 s, l'indicateur dit « M · +4,5 IL », et la ligne du bruit « hautes lumières écrêtées au point visé ». En indices de tiers d'IL, (24 + 12 − 0 − 12) / 3 = 8 IL, pour une scène à 12,5 IL : 4,5 IL de trop. En plein jour, une pose de 2 s demande un lieu sombre.
+- **Sur ton boîtier.** Le soir ou dans une pièce peu éclairée, mode M, ISO 100, 2 s ; ferme le diaphragme jusqu'à ce que l'indicateur soit à zéro (MES-09). S'il reste du côté du plus à la plus petite ouverture, il y a trop de lumière : attends qu'il fasse plus sombre. Vise un objet immobile avec des détails fins.
+- **Sur trépied** : jambes déployées, colonne centrale basse, stabilisation coupée, retardateur de 2 s ; trois photos.
+- **Sans trépied** : l'appareil posé sur une table ou un muret, retardateur de 2 s ; trois photos. Puis trois photos à main levée, adossé à un mur.
+- Agrandis chaque photo à l'écran (BOI-29) et compare : lesquelles sont nettes ?

@@ -1751,3 +1751,6 @@ Choix de la version 1.0.29 (fiches des bases) :
 
 Choix de la version 1.0.30 (fiches des bases) :
 1. MVT-02 (flou de bougé) et MVT-03 (tenir son appareil) dans une même version, sans section « Simulateur » : le bougé n'est pas simulé. L'exercice de MVT-02 se sert du simulateur pour le prix de la vitesse de sécurité en ISO ; celui de MVT-03 se fait sur son boîtier, faute de mesure publiée du gain d'une posture.
+
+Choix de la version 1.0.31 (fiches des bases) :
+1. MVT-04 (ce que la stabilisation ne fait pas) et MVT-12 (trépied et appuis) dans une même version. MVT-04 a une section « Simulateur » : l'appareil fixe du simulateur vaut une stabilisation parfaite, simplification dite dans la fiche ; son exercice prend le chien du parc, détecté par l'autofocus, à la place de la personne qui marche du référentiel. MVT-12 n'en a pas ; la page de Cambridge in Colour (cic-tripods), protégée contre les lecteurs automatiques, n'a pas été relue : la fiche s'appuie sur Nikon États-Unis et Manfrotto, et ne chiffre pas le gain du poids suspendu.
