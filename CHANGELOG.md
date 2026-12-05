@@ -12,6 +12,22 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.0.40] - 2026-12-05
+
+Fiches courtes des bases, ligne 1 de la file de la V2 : l'heure dorée et l'heure bleue, puis leurs horaires. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
+
+### Ajouté
+
+- Fiche LUM-04 (heure dorée, heure bleue) : une lumière plus chaude, plus douce et plus rasante quand le soleil est bas ; l'heure bleue, sans ombres nettes, pour les sujets éclairés ; des définitions qui varient d'un outil à l'autre ; la balance des blancs qui neutralise ou garde ces couleurs ; la pose qui s'allonge (25 s à f/22 devient 3,3 s à f/8). Exercice : une scène de ville photographiée d'une heure avant l'heure dorée à la fin de l'heure bleue, balance des blancs sur Lumière du jour.
+- Fiche PLA-01 (heures de lumière) : les repères par la hauteur du soleil, les horaires de Paris aux équinoxes et aux solstices de 2027, et leur durée à Marseille, Paris et Lille, calculés avec SunCalc 2.1.4 et contre-vérifiés auprès de l'Observatoire naval des États-Unis. Exercice : planifier une sortie au coucher du soleil, après avoir vérifié son outil sur Paris. Pas de section « Simulateur » dans les deux fiches : le parc n'a qu'une lumière de ciel couvert, sans heure.
+- `data/sources.yaml` : Wikipedia (« Golden hour (photography) », « Blue hour »), Canon Asie SNAPSHOT (« How I Nailed the Shot: Golden Hour On the Road », « 4 Keys to Shooting Pre-dawn Landscapes »), Nikon États-Unis (« Summer Photography From Dawn to Dusk »), l'Observatoire naval des États-Unis.
+
+### Modifié
+
+- SunCalc figé à la version 2.1.4 (entrée `suncalc`) ; la question ouverte correspondante est retirée de `docs/questions-ouvertes.md`.
+- `data/referentiel/lum.yaml`, `data/referentiel/pla.yaml` : les sources de LUM-04 et de PLA-01 ; la tâche de LUM-04 est retirée. Couverture inchangée : 37 notions (leurs situations n'ont pas de fiche et elles n'ont pas de section « Simulateur »).
+- `docs/etat-des-travaux.md`, `docs/propositions.md` : l'état et les choix de la version.
+
 ## [1.0.39] - 2026-12-05
 
 Fiches courtes des bases, ligne 1 de la file de la V2 : le flash, après LUM-03 et LUM-06. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
@@ -4074,6 +4090,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.0.40]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.39...v1.0.40
 [1.0.39]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.38...v1.0.39
 [1.0.38]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.37...v1.0.38
 [1.0.37]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.36...v1.0.37
