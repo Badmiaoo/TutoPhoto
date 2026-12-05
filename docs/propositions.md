@@ -1679,3 +1679,7 @@ Choix de la version 1.0.12 (fiches des bases) :
 Choix de la version 1.0.13 (fiches des bases) :
 1. CMP-07 (point de vue) avant CMP-06 et CMP-13 : niveau N1, ses sources se lisent (Canon Asie, Nikon USA, Académie française), et le dossier des situations jouables les avait déjà repérées.
 2. CMP-07 : pas de section « Simulateur » ; l'appareil du parc reste à 1,6 m du sol, la fiche le dit, et l'exercice (debout, à sa hauteur, plus bas, plus près) se fait dehors avec son boîtier, sur un sujet bas.
+
+Choix de la version 1.0.14 (fiches des bases) :
+1. CMP-13 (choisir son sujet) avant CMP-06 : niveau N1 (CMP-06 est N2), ses sources se lisent (Nikon USA, Canon Asie), et le parc offre plusieurs sujets depuis la place de départ.
+2. CMP-13 est une activité (`activity: true`) : sa section « Activité » fait du parc du simulateur la scène à plusieurs sujets, sans page d'activité propre ; la fiche propose donc « Ouvrir le simulateur ».

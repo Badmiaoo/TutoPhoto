@@ -129,6 +129,7 @@ notions:
       simulator: "Activité interactive : une scène, plusieurs sujets possibles, une intention à formuler"
       exercise: "Trouver trois sujets dans une même scène et les cadrer"
     situations: all
+    sources: [nikon-usa-composing-photographs, canon-asia-main-secondary-subjects]
     since: v0.2
   - id: CMP-14
     title: "Diriger une personne"
