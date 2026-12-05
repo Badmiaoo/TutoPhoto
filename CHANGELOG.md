@@ -12,6 +12,23 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.0.22] - 2026-12-05
+
+Fiche courte des bases, ligne 1 de la file de la V2 : les modes auto et scènes. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
+
+### Ajouté
+
+- Fiche BOI-05 (modes auto et scènes) : ce que décident la Scène intelligente auto (A+) et les modes scène de l'EOS R50, et le mode Automatique du Z 6 ; comment orienter l'automatisme (Création assistée) ; où ça casse, d'après les pages de Canon (mouvement mal détecté, vitesse qui clignote en lumière faible, fond qui reste net, couleurs plus vives) ; reprendre la main en Tv, Av ou M. Exercice « Trois photos ratées en mode auto », avec son boîtier. Sans section « Simulateur » : TutoPhoto n'a pas de mode auto ; BOI-05 n'est donc pas comptée couverte (31 notions).
+- `data/sources.yaml` : six pages du manuel de l'EOS R50 (zone élémentaire, fonctions d'assistance de A+, mode Scène spéciale, modes Portrait et Sports, zone de création).
+
+### Modifié
+
+- `data/referentiel/boi.yaml` : les sources de BOI-05.
+- `data/sources.yaml` : quatre pages relues (EOS R50 : A+, opérations de base, guide de dépannage ; Z 6 : sélecteur de mode), leurs citations ajoutées.
+- `docs/etat-des-travaux.md`, `docs/propositions.md` : l'état et les choix de la version.
+
+Essais : `scripts/validate.py`, `scripts/coverage.py`, `npm run build`, `scripts/changelog.py check` et `scripts/check_public.py --commits all` sans problème ; la page construite relue, ses renvois aux fiches BOI-07, BOI-08, BOI-09, BOI-29 et SIT-06 compris ; la CI joue « routine (pages) ». Aucun agent.
+
 ## [1.0.21] - 2026-12-05
 
 Fiche courte des bases, ligne 1 de la file de la V2 : l'anatomie du boîtier. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
@@ -3782,6 +3799,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.0.22]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.21...v1.0.22
 [1.0.21]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.20...v1.0.21
 [1.0.20]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.19...v1.0.20
 [1.0.19]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.18...v1.0.19
