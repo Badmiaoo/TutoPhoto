@@ -314,7 +314,7 @@ sources:
     read: 2026-12-05
   - id: canon-eos-r50-viewfinder-fr
     group: "Constructeurs : manuels et pages techniques"
-    label: "Canon, manuel de l'EOS R50 en français, Utilisation du viseur : « Regardez dans le viseur pour l'activer. » ; « Réglage dioptrique », « Faites glisser le curseur de réglage dioptrique. », « Faites glisser le curseur à gauche ou à droite pour que l'affichage du viseur soit net. » ; « Le viseur et l'écran ne peuvent pas être activés en même temps. » (lu le 5 décembre 2026 pour la fiche BOI-30)"
+    label: "Canon, manuel de l'EOS R50 en français, Utilisation du viseur : « Regardez dans le viseur pour l'activer. » ; « Réglage dioptrique », « Faites glisser le curseur de réglage dioptrique. », « Faites glisser le curseur à gauche ou à droite pour que l'affichage du viseur soit net. » ; « Le viseur et l'écran ne peuvent pas être activés en même temps. » (lu le 5 décembre 2026 pour la fiche BOI-30) ; relu le même jour pour la fiche BOI-03 : « Vous pouvez également restreindre l'affichage à l'écran ou au viseur »"
     url: "https://cam.start.canon/fr/C011/manual/html/UG-01_Preparations_0090.html"
     read: 2026-12-05
   - id: nikon-zf-snapbridge
@@ -1187,7 +1187,7 @@ sources:
     read: 2026-11-20
   - id: nikon-z6-apply-settings-live-view-fr
     group: "Constructeurs : manuels et pages techniques"
-    label: "Nikon, manuel en ligne Z 7/Z 6 en français, « d8 : Appliquer réglages à visée écran » : « sélectionnez Désactivé pour régler la luminosité et la teinte afin de faciliter le visionnage » (lu le 20 novembre 2026)"
+    label: "Nikon, manuel en ligne Z 7/Z 6 en français, « d8 : Appliquer réglages à visée écran » : « sélectionnez Désactivé pour régler la luminosité et la teinte afin de faciliter le visionnage » (lu le 20 novembre 2026) ; relu le 5 décembre 2026 pour la fiche BOI-03 : « Choisissez Activé pour avoir un aperçu de la façon dont la modification de réglages comme la balance des blancs, les Picture Control et la correction d'exposition affecte la couleur et la luminosité en mode photo » ; « L'icône g s'affiche lorsque Désactivé est sélectionné. » (apostrophes typographiques dans la page)"
     url: "https://onlinemanual.nikonimglib.com/z7_z6/fr/09_menu_guide_05_d08.html"
     read: 2026-11-20
   - id: sony-a6000-grid-line
@@ -1242,7 +1242,7 @@ sources:
     read: 2026-11-14
   - id: nikon-z6-photo-information-fr
     group: "Constructeurs : manuels et pages techniques"
-    label: "Nikon, manuel en ligne Z 7/Z 6 en français, Informations sur les photos : « Histogramme RVB », « Histogramme (canal RVB) », canaux rouge, vert et bleu ; « Hautes lumières (zones susceptibles d'être surexposées) » ; « la luminosité des pixels (tons) figurant sur l'axe horizontal et le nombre de pixels figurant sur l'axe vertical » ; « Les histogrammes de l'appareil photo ne doivent servir que de référence. » (apostrophes typographiques dans la page ; lu le 12 novembre 2026) ; relu le 29 novembre 2026 pour la fiche SIT-13 : les pages « Histogramme RVB » et « Hautes lumières » « S'affiche uniquement si l'option correspondante est sélectionnée pour Options de visualisation dans le menu Visualisation. » ; « Si vous augmentez la correction d'exposition, la répartition des tons est décalée vers la droite, alors que si vous la diminuez, la répartition des tons est décalée vers la gauche. »"
+    label: "Nikon, manuel en ligne Z 7/Z 6 en français, Informations sur les photos : « Histogramme RVB », « Histogramme (canal RVB) », canaux rouge, vert et bleu ; « Hautes lumières (zones susceptibles d'être surexposées) » ; « la luminosité des pixels (tons) figurant sur l'axe horizontal et le nombre de pixels figurant sur l'axe vertical » ; « Les histogrammes de l'appareil photo ne doivent servir que de référence. » (apostrophes typographiques dans la page ; lu le 12 novembre 2026) ; relu le 29 novembre 2026 pour la fiche SIT-13 : les pages « Histogramme RVB » et « Hautes lumières » « S'affiche uniquement si l'option correspondante est sélectionnée pour Options de visualisation dans le menu Visualisation. » ; « Si vous augmentez la correction d'exposition, la répartition des tons est décalée vers la droite, alors que si vous la diminuez, la répartition des tons est décalée vers la gauche. » ; relu le 5 décembre 2026 pour la fiche BOI-03 : « Les histogrammes donnent une idée de l'exposition générale lorsqu'une forte luminosité ambiante empêche de bien voir les images affichées. »"
     url: "https://onlinemanual.nikonimglib.com/z7_z6/fr/08_more_about_playback_02.html"
     read: 2026-11-29
   - id: nikon-z6-g6
@@ -1530,6 +1530,41 @@ sources:
     label: "Canon, manuel de l'EOS R50 en français, Luminosité de l'écran : réglage « Luminosité de l'écran » du menu Configuration ; « Pour vérifier l'exposition de l'image, il est recommandé de consulter l'histogramme. » (lu le 5 décembre 2026 pour la fiche BOI-29)"
     url: "https://cam.start.canon/fr/C011/manual/html/UG-09_Set-up_0170.html"
     read: 2026-12-05
+  - id: canon-eos-r50-display-simulation-fr
+    group: "Constructeurs : manuels et pages techniques"
+    label: "Canon, manuel de l'EOS R50 en français, Simulation de l'affichage : « Avec la simulation de l'affichage, l'affichage de la luminosité des images et la profondeur de champ correspond plus précisément à la luminosité réelle (exposition) des photos obtenues. » ; réglage « Afficher simulation » du menu Prise de vue, options « Exposition+DOF », « Exposition », « Expo seulement pdt DOF » et « Désac. » ; « Exposition » : « La luminosité des images telle qu'affichée correspond précisément à la luminosité réelle (exposition) des photos obtenues. Si vous réglez la correction d'exposition, la luminosité de l'image changera en conséquence. » ; « Désac. » : « L'image s'affiche à une luminosité standard pour être facilement visible. Même si vous avez réglé la correction d'exposition, l'image est affichée avec une luminosité standard. » ; « La profondeur de champ affichée n'est fournie qu'à titre indicatif. » (lu le 5 décembre 2026 pour la fiche BOI-03)"
+    url: "https://cam.start.canon/fr/C011/manual/html/UG-05_Shooting-1_0380.html"
+    read: 2026-12-05
+  - id: canon-eos-r50-ovf-simulation-fr
+    group: "Constructeurs : manuels et pages techniques"
+    label: "Canon, manuel de l'EOS R50 en français, Simulation du viseur optique : « Un affichage d'aspect naturel dans le viseur ou sur l'écran, ressemblant à l'affichage depuis un viseur optique, est disponible pour la prise de photos. Veuillez noter que les images affichées avec cette fonction réglée sur [Act.] peuvent différer des résultats de la prise de vue réelle. » ; réglage « Aide aff.sim.vis.opt. » ; « Si vous réglez cette fonction sur [Act.], [Prise de vue : Afficher simulation] se règle sur [Désac.]. » (lu le 5 décembre 2026 pour la fiche BOI-03)"
+    url: "https://cam.start.canon/fr/C011/manual/html/UG-05_Shooting-1_0390.html"
+    read: 2026-12-05
+  - id: canon-eos-r50-screen-viewfinder-display-fr
+    group: "Constructeurs : manuels et pages techniques"
+    label: "Canon, manuel de l'EOS R50 en français, Affichage de l'écran et du viseur : réglage « Affichage écran/viseur » du menu Configuration, options « Auto 1 », « Auto 2 », « Viseur » et « Écran » ; « Viseur » : « Utilisez toujours le viseur pour l'affichage. » ; « Vous pouvez également basculer entre l'affichage du viseur et de l'écran en appuyant sur une touche que vous avez personnalisée en l'attribuant au basculement. » (lu le 5 décembre 2026 pour la fiche BOI-03)"
+    url: "https://cam.start.canon/fr/C011/manual/html/UG-09_Set-up_0160.html"
+    read: 2026-12-05
+  - id: canon-eos-r50-viewfinder-brightness-fr
+    group: "Constructeurs : manuels et pages techniques"
+    label: "Canon, manuel de l'EOS R50 en français, Luminosité du viseur : réglage « Luminosité du viseur » du menu Configuration, « Auto » ou « Manuel » ; « Vérifiez l'effet dans le viseur. » (lu le 5 décembre 2026 pour la fiche BOI-03)"
+    url: "https://cam.start.canon/fr/C011/manual/html/UG-09_Set-up_0180.html"
+    read: 2026-12-05
+  - id: nikon-z6-monitor-brightness-fr
+    group: "Constructeurs : manuels et pages techniques"
+    label: "Nikon, manuel en ligne Z 7/Z 6 en français, Luminosité du moniteur : « Sélectionnez des valeurs élevées pour augmenter la luminosité et des valeurs faibles pour la réduire. » ; la page ne dit pas si le réglage change les photos (lu le 5 décembre 2026 pour la fiche BOI-03)"
+    url: "https://onlinemanual.nikonimglib.com/z7_z6/fr/09_menu_guide_06_06.html"
+    read: 2026-12-05
+  - id: nikon-z6-monitor-colour-balance-fr
+    group: "Constructeurs : manuels et pages techniques"
+    label: "Nikon, manuel en ligne Z 7/Z 6 en français, Équilibre couleur du moniteur : « L'équilibre colorimétrique du moniteur s'applique uniquement pendant la prise de vue, la visualisation et l'affichage des menus ; les images créées avec l'appareil photo ne sont pas modifiées. » (apostrophes typographiques dans la page ; lu le 5 décembre 2026 pour la fiche BOI-03)"
+    url: "https://onlinemanual.nikonimglib.com/z7_z6/fr/09_menu_guide_06_07.html"
+    read: 2026-12-05
+  - id: wikipedia-electronic-viewfinder
+    group: "Physique, rendu et technique"
+    label: "Wikipedia, Electronic viewfinder : « It differs from a live preview screen in being smaller and shaded from ambient light » ; section « Comparison with optical viewfinders » : « an optical viewfinder (OVF) typically uses a prism and mirror to direct the image coming through the camera's lens to the viewfinder » ; « The digital preview shown in an EVF incorporates the camera's settings (including exposure, white balance, etc.) and so the image seen can be an exact preview of what the taken photograph will look like, which is not possible with an OVF. » (révision 1312186182, source secondaire, lue le 5 décembre 2026 pour la fiche BOI-03)"
+    url: "https://en.wikipedia.org/w/index.php?title=Electronic_viewfinder&oldid=1312186182"
+    read: 2026-12-05
   - id: nikon-z6-playback-zoom-fr
     group: "Constructeurs : manuels et pages techniques"
     label: "Nikon, manuel en ligne Z 7/Z 6 en français, Regarder de plus près : fonction Loupe : zoom avant à la lecture plein écran par la commande X ou en écartant deux doigts, jusqu'à environ 24× pour une grande image sur le Z 6 ; « la zone actuellement visible à l'écran est encadrée en jaune » ; la barre sous la fenêtre de navigation « devient verte à 1 : 1 » ; tourner la molette de commande principale montre « la même zone sur d'autres photos, en conservant le même rapport d'agrandissement » (apostrophes typographiques dans la page ; lu le 5 décembre 2026 pour la fiche BOI-29)"
@@ -1662,7 +1697,7 @@ sources:
     read: 2026-12-05
   - id: nikon-z6-camera-controls-fr
     group: "Constructeurs : manuels et pages techniques"
-    label: "Nikon, manuel en ligne Z 7/Z 6 en français, Commandes de l'appareil photo, Commande DISP : « Utilisez la commande DISP pour afficher ou masquer les indicateurs sur le moniteur ou dans le viseur. » ; en mode photo, elle « permet de commuter entre les affichages suivants : », puis la liste « Indicateurs activés », « Affichage simplifié », « Histogramme », « Horizon virtuel », « Affichage des informations », « Infos des flashes » ; la page ne dit pas ce que mesure l'horizon virtuel (lu le 5 décembre 2026 pour la fiche CMP-04) ; Viseur, « Commande de réglage dioptrique » : « Pour régler la netteté du viseur, soulevez puis tournez la commande de réglage dioptrique, en faisant attention de ne pas vous mettre accidentellement le doigt ou l'ongle dans l'œil. Remettez en place la commande une fois que le réglage de netteté vous convient. » (relu le 5 décembre 2026 pour la fiche BOI-30)"
+    label: "Nikon, manuel en ligne Z 7/Z 6 en français, Commandes de l'appareil photo, Commande DISP : « Utilisez la commande DISP pour afficher ou masquer les indicateurs sur le moniteur ou dans le viseur. » ; en mode photo, elle « permet de commuter entre les affichages suivants : », puis la liste « Indicateurs activés », « Affichage simplifié », « Histogramme », « Horizon virtuel », « Affichage des informations », « Infos des flashes » ; la page ne dit pas ce que mesure l'horizon virtuel (lu le 5 décembre 2026 pour la fiche CMP-04) ; Viseur, « Commande de réglage dioptrique » : « Pour régler la netteté du viseur, soulevez puis tournez la commande de réglage dioptrique, en faisant attention de ne pas vous mettre accidentellement le doigt ou l'ongle dans l'œil. Remettez en place la commande une fois que le réglage de netteté vous convient. » (relu le 5 décembre 2026 pour la fiche BOI-30) ; relu le même jour pour la fiche BOI-03 : « Lorsque vous approchez l'œil du viseur, le détecteur oculaire s'active : le moniteur s'éteint et le viseur s'allume » ; « Utilisation prolongée », « vous pouvez régler sa luminosité et sa teinte pour faciliter le visionnage, en sélectionnant Désactivé pour le réglage personnalisé d8 » ; « Commande du mode moniteur », « Appuyez sur la commande du mode moniteur pour commuter entre le viseur et le moniteur », modes « Sélection automatique », « Viseur uniquement », « Moniteur uniquement », « Priorité au viseur » (apostrophes typographiques dans la page)"
     url: "https://onlinemanual.nikonimglib.com/z7_z6/fr/02_getting_to_know_the_camera_02.html"
     read: 2026-12-05
   - id: canon-eos-r50-aspect-ratio-fr

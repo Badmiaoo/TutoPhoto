@@ -12,6 +12,23 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.0.19] - 2026-12-05
+
+Fiche courte des bases, ligne 1 de la file de la V2 : viseur et écran. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
+
+### Ajouté
+
+- Fiche BOI-03 (viseur et écran) : viseur électronique et viseur optique, passer du viseur à l'écran (EOS R50 et Z 6), l'aperçu de l'exposition et son réglage (« Afficher simulation » de l'EOS R50, d8 du Z 6), la luminosité de l'écran et du viseur, qui sert à tes yeux, l'histogramme pour juger l'exposition. Section « Simulateur » : la case « Luminosité (exposition) » de la fenêtre « Aperçu ». Exercice mesuré dans le site construit : en M sans ISO auto, f/8, de 1/100 s (−0,2 IL) à 1/25 s (+1,8 IL), le viseur s'éclaircit ; l'aperçu coupé, il redevient normal ; la photo reste à +1,8 IL, avec 6,2 % de pixels à la valeur maximale dans l'essai. Sa situation SIT-02 n'est pas rédigée : BOI-03 n'est pas comptée couverte.
+- `data/sources.yaml` : six pages des manuels de l'EOS R50 (simulation de l'affichage, simulation du viseur optique, affichage écran/viseur, luminosité du viseur) et du Z 6 (luminosité et équilibre couleur du moniteur) ; Wikipedia, « Electronic viewfinder » (source secondaire).
+
+### Modifié
+
+- `data/referentiel/boi.yaml` : les sources de BOI-03.
+- `data/sources.yaml` : trois pages relues (Z 6 : d8, commandes de l'appareil photo, informations sur les photos ; EOS R50 : utilisation du viseur), leurs citations ajoutées.
+- `docs/etat-des-travaux.md`, `docs/propositions.md` : l'état et les choix de la version.
+
+Essais : `scripts/validate.py`, `scripts/coverage.py`, `npm run build`, `scripts/changelog.py check` et `scripts/check_public.py --commits all` sans problème ; l'exercice joué dans Chromium, en rendu logiciel (indicateur, luminosité du viseur, photo, histogrammes et hautes lumières) ; la CI joue « routine (pages) ». Aucun agent.
+
 ## [1.0.18] - 2026-12-05
 
 Fiche courte des bases, ligne 1 de la file de la V2 : vérifier une photo à l'écran. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
@@ -3731,6 +3748,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.0.19]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.18...v1.0.19
 [1.0.18]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.17...v1.0.18
 [1.0.17]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.16...v1.0.17
 [1.0.16]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.15...v1.0.16
