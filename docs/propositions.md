@@ -1629,3 +1629,7 @@ Choix de la version 1.0.1 (D28) :
 1. Trois sections « Situation réelle » et non six : la règle en demandait deux langues jusqu'à la version 0.3.59.
 2. Les anciens renvois d'EXP-04 (SIT-04, SIT-18), EXP-05 (SIT-17) et EXP-06 (SIT-07, SIT-19) disparaissent avec `situations: all` ; les fiches renvoient à SIT-01, SIT-05 et SIT-06, rédigées.
 3. EXP-06 ne renvoie à aucun défi : la scène du parc a une lumière fixe, l'ISO y reste bas.
+
+Choix de la version 1.0.2 (fiches des bases) :
+1. Trois fiches du mode M, les plus utiles à un néophyte parmi les notions N1 sans fiche, et que le simulateur montre déjà : EXP-07 (expositions équivalentes), BOI-09 (mode manuel), MES-09 (indicateur d'exposition en M). La mise au point et la composition viennent aux versions suivantes.
+2. Exercices de BOI-09 et MES-09 adaptés au parc, dont la lumière est fixe : ni concert ni lumière qui change.

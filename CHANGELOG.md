@@ -12,6 +12,22 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.0.2] - 2026-12-05
+
+Fiches courtes des bases, ligne 1 de la file de la V2 : trois fiches du mode M. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
+
+### Ajouté
+
+- Fiches EXP-07 (expositions équivalentes), BOI-09 (mode manuel) et MES-09 (posemètre en manuel) : une explication et un exercice dans le parc, sourcés par les manuels du Nikon Z 6 et du Canon EOS R50 et par Wikipedia ; une section « Simulateur » chacune. EXP-07 a ses quatre briques, avec SIT-06 : 21 notions couvertes.
+- `data/sources.yaml` : la page « M : Exposition manuelle » du manuel de l'EOS R50.
+
+### Modifié
+
+- `data/referentiel/` : les sources d'EXP-07, BOI-09 et MES-09 ; `data/sources.yaml` : la page « Sélecteur de mode » du Z 6 et Wikipedia « Exposure value », relues le 5 décembre 2026.
+- `docs/etat-des-travaux.md`, `docs/propositions.md` : l'état et les choix de la version.
+
+Essais : `scripts/validate.py`, `scripts/coverage.py`, `npm run build`, `scripts/changelog.py check` et `scripts/check_public.py --commits all` sans problème ; la CI joue « routine (pages) ». Aucun agent.
+
 ## [1.0.1] - 2026-12-05
 
 D28, première ligne de la file de la V2 : EXP-04, EXP-05 et EXP-06 valent pour toutes les situations. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
@@ -3456,6 +3472,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.0.2]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.1...v1.0.2
 [1.0.1]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/Badmiaoo/TutoPhoto/compare/v0.4.33...v1.0.0
 [0.4.33]: https://github.com/Badmiaoo/TutoPhoto/compare/v0.4.32...v0.4.33
