@@ -25,8 +25,7 @@ notions:
       simulator: "Tremblement selon focale, vitesse, posture et stabilisation"
       exercise: "Vitesse la plus lente utilisable à main levée au 200 mm"
     situations: [SIT-08, SIT-18, SIT-29, SIT-35]
-    todo:
-      - "Sourcer les affirmations à la rédaction de la fiche (audit A du 7 novembre 2026)."
+    sources: [canon-eos-r50-basic-operations-fr, nikon-school-better-photos, canon-asia-lens-faq-3, wikipedia-shutter-speed, wikipedia-image-stabilization]
     since: v0.1
   - id: MVT-03
     title: "Tenir son appareil"
@@ -36,6 +35,7 @@ notions:
       simulator: "Postures qui changent l'amplitude du tremblement"
       exercise: "Mesurer ce que la posture fait gagner en vitesse"
     situations: [SIT-18, SIT-35]
+    sources: [canon-eos-r50-basic-operations-fr, nikon-z6-taking-photographs-fr, nikon-school-better-photos, wikipedia-shutter-speed]
     since: v0.1
   - id: MVT-04
     title: "Ce que la stabilisation ne fait pas"

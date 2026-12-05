@@ -1,0 +1,24 @@
+# MVT-02 · Flou de bougé
+
+## Explication
+
+Le flou de bougé, c'est le mouvement de l'appareil pendant la pose, quand tu photographies à main levée ([Canon, manuel de l'EOS R50, « Opérations de base »](https://cam.start.canon/fr/C011/manual/html/UG-01_Preparations_0100.html), relu le 5 décembre 2026). Le sujet en mouvement est une autre cause de flou (MVT-01) ; la photo dit laquelle (NET-07).
+
+- **La focale l'agrandit.** Un téléobjectif grossit l'image, et avec elle chaque mouvement de l'appareil : plus la focale est longue, plus le bougé se voit ([Nikon School of Photography, « Working Notes Section One - Better Photos »](https://static.nikonusa.com/pdf/nikonschool/sat.pdf), document de cours, source secondaire, lu le 5 décembre 2026).
+- **La règle de la vitesse de sécurité.** À main levée, ne pas descendre sous 1 divisé par la focale : 1/300 s au 300 mm, 1/35 s au 35 mm (même source) ; Canon donne la même règle ([Canon Asie, « Lens FAQ #3: How are Image Stabilisation Stops Determined? »](https://snapshot.asia.canon/article/lens-faq-3-how-are-image-stabilization-stops-determined), guide, source secondaire, lu le 5 décembre 2026). On prend la vitesse la plus proche de l'échelle des crans entiers : 1/60 s au 50 mm, 1/200 s au 200 mm ; pour une photo agrandie et vue de près, il faut plus rapide ([Wikipedia, « Shutter speed », révision 1382495283](https://en.wikipedia.org/w/index.php?title=Shutter_speed&oldid=1382495283), source secondaire, relue le 5 décembre 2026). C'est une règle empirique, pas une mesure ; qui l'a posée la première, je ne sais pas.
+- **La taille du capteur compte.** La focale de la règle est l'équivalent en 24 × 36 : la focale multipliée par le facteur de recadrage, qui vaut 1,5, 1,6 ou 2 pour beaucoup de reflex numériques ([Wikipedia, « Image stabilization », révision 1389401737](https://en.wikipedia.org/w/index.php?title=Image_stabilization&oldid=1389401737), source secondaire, relue le 5 décembre 2026). Avec les capteurs de haute définition, la même page juge qu'1 divisé par le double de cette focale peut mieux convenir ; elle s'appuie sur une page que TutoPhoto n'a pas lue.
+- **La stabilisation fait gagner des crans.** Elle permet souvent de poser 2 à 4 IL plus lentement, par exemple 1/50 s au lieu de 1/200 s au 200 mm (Nikon School) ; Canon annonce environ 4 ou 5 IL pour beaucoup de ses objectifs, mesurés sur une machine qui secoue l'appareil : à la main, le gain peut différer (Wikipedia, « Shutter speed »). Elle ne corrige pas le flou d'un sujet qui bouge (Canon Asie).
+- **Le prix de la vitesse.** Dans la pénombre, tenir 1/focale n'est pas toujours possible : il faut déjà la plus grande ouverture, et une vitesse plus lente pour que la photo soit assez exposée sans trop de bruit (Canon Asie). Monter l'ISO rachète la vitesse, au prix du bruit (EXP-06).
+
+**Dans TutoPhoto.** Le bougé n'est pas simulé : l'appareil ne bouge pas pendant la pose, et une photo au 200 mm à 1/10 s y sort nette. Le simulateur sert ici à voir ce que coûte la vitesse de sécurité en ISO.
+
+## Exercice
+
+La fiche du référentiel demande la vitesse la plus lente utilisable à main levée au 200 mm, sans stabilisation.
+
+- **Sur le papier.** Facteur de recadrage : diagonale du 24 × 36 (43,3 mm) divisée par celle du capteur. Nikon Z 6 (35,9 × 23,9 mm, diagonale 43,1 mm) : facteur 1,0, d'où 1/200 s. Canon EOS R50 (22,3 × 14,9 mm, diagonale 26,8 mm) : facteur 1,61, focale équivalente 322 mm, d'où 1/320 s ; 1/640 s avec la marge du double. Avec une stabilisation qui fait gagner 2 à 4 IL, l'EOS R50 au 200 mm descendrait de 1/320 s à 1/80 s (2 IL, 4 fois plus long) ou 1/20 s (4 IL, 16 fois plus long), pour un sujet immobile.
+- **Dans le simulateur.** Mode M, ISO auto activé, correction d'exposition à « ±0,0 IL », f/8, focale 200 mm. Avec le Nikon Z 6, règle 1/200 s : l'ISO auto prend ISO 200. Passe au Canon EOS R50 (fenêtre « Boîtier de référence ») : à 1/320 s, ISO 320 ; à 1/640 s, ISO 640. L'indicateur reste à « M · −0,2 IL », et la ligne du bruit dit « bruit excellent » dans les trois cas. Le petit capteur demande une vitesse plus rapide, donc plus d'ISO.
+
+Calcul de l'ISO, avec les formules du simulateur (EXP-03) : le parc vaut 12,5 IL. Le cran « 1/320 » vaut 2 puissance −25/3 s, soit 1/323 s ; avec f/8, cela fait 6 + 25/3 = 14,33 IL à ISO 100. Il faut donc 14,33 − 12,5 = 1,83 IL de sensibilité en plus, ISO 100 × 2 puissance 1,83, environ 356 : à mi-chemin, en tiers de cran, entre ISO 320 et ISO 400. À égalité, le simulateur prend le cran le plus sombre, ISO 320, et la photo reçoit 1/6 d'IL de moins que l'exposition correcte, d'où l'indicateur à −0,2 IL. Même calcul à 1/640 s (un cran de plus, ISO 640) et au Z 6 à 1/200 s (ISO 200).
+
+Sur ton boîtier : à la plus longue focale de ton zoom, trouve la vitesse de sécurité avec le facteur de recadrage de ton capteur, photographie un objet immobile à cette vitesse puis deux crans plus lent, et compare à l'écran, agrandi (BOI-29).
