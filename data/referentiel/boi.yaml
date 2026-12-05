@@ -52,6 +52,7 @@ notions:
       simulator: "Mode auto qui affiche ses choix"
       exercise: "Expliquer trois photos ratées en mode auto"
     situations: [SIT-06, SIT-25]
+    sources: [canon-eos-r50-basic-zone-fr, canon-eos-r50-scene-auto-fr, nikon-z6-mode-dial-fr, canon-eos-r50-scene-mode-fr, canon-eos-r50-portrait-mode-fr, canon-eos-r50-sports-mode-fr, canon-eos-r50-scene-assist-fr, canon-eos-r50-creative-zone-fr, canon-eos-r50-basic-operations-fr, canon-eos-r50-troubleshooting-fr]
     since: v0.1
   - id: BOI-06
     title: "Programme et décalage"
