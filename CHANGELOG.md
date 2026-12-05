@@ -12,6 +12,22 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.0.16] - 2026-12-05
+
+Fiche courte des bases, ligne 1 de la file de la V2 : le mode P et le décalage de programme. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
+
+### Ajouté
+
+- Fiche BOI-06 (programme et décalage) : ce que fait P ; P n'est pas le mode automatique ; le décalage de programme (EOS R50 et Z 6) ; pourquoi décaler ; quand ça clignote. Section « Simulateur » : TutoPhoto n'a pas de mode P, le mode A montre les couples d'un décalage (f/8 à 1/100 s jusqu'à f/2.8 à 1/800 s), calcul compris. L'exercice : Dennis à f/8 puis à f/2.8 en mode A, puis le décalage sur son propre boîtier ; valeurs calculées avec les formules du simulateur et relues dans le site construit. BOI-06 compte désormais comme couverte (29 notions).
+- `data/sources.yaml` : Canon, manuel de l'EOS R50, « P : Programme d'exposition automatique ».
+
+### Modifié
+
+- `data/referentiel/boi.yaml` : les sources de BOI-06 ; `data/sources.yaml` : le libellé de la page « Sélecteur de mode » du Z 6, relue pour la fiche.
+- `docs/etat-des-travaux.md`, `docs/propositions.md` : l'état et les choix de la version.
+
+Essais : `scripts/validate.py`, `scripts/coverage.py`, `npm run build`, `scripts/changelog.py check` et `scripts/check_public.py --commits all` sans problème ; la CI joue « routine (pages) ». Aucun agent.
+
 ## [1.0.15] - 2026-12-05
 
 Fiche courte des bases, ligne 1 de la file de la V2 : profondeur et premiers plans. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
@@ -3683,6 +3699,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.0.16]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.15...v1.0.16
 [1.0.15]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.14...v1.0.15
 [1.0.14]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.13...v1.0.14
 [1.0.13]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.12...v1.0.13

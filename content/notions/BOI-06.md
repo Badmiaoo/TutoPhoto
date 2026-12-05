@@ -1,0 +1,22 @@
+# BOI-06 · Programme et décalage
+
+## Explication
+
+- **Ce que fait P.** En mode P, l'appareil règle lui-même la vitesse d'obturation et l'ouverture selon la luminosité du sujet ; P signifie « Program » ([Canon, manuel de l'EOS R50, « P : Programme d'exposition automatique »](https://cam.start.canon/fr/C011/manual/html/UG-03_CustomShooting_0020.html), lu le 5 décembre 2026). Chez Nikon, c'est « Auto programmé », que le manuel du Z 6 recommande pour les instantanés et quand tu n'as pas le temps de modifier les réglages ([Nikon, manuel en ligne Z 7/Z 6, « Sélecteur de mode »](https://onlinemanual.nikonimglib.com/z7_z6/fr/06_shooting_controls_01.html), relu le 5 décembre 2026).
+- **P n'est pas le mode automatique.** Le mode « Scène intelligente auto » de l'EOS R50 règle aussi la zone autofocus, le mode de mesure et bien d'autres fonctions, et limite celles que tu peux changer. En P, l'appareil ne règle que la vitesse et l'ouverture : la zone autofocus, le mode de mesure et le reste sont à toi (Canon, même page).
+- **Le décalage de programme.** Tu peux changer le couple vitesse et ouverture choisi par l'appareil en gardant la même exposition. Sur l'EOS R50, enfonce le déclencheur à mi-course, puis tourne la molette jusqu'à la vitesse ou l'ouverture voulue ; le décalage s'annule tout seul à la fin du délai de mesure, quand l'affichage de l'exposition s'éteint, et il ne marche pas avec le flash (Canon, même page). Sur le Z 6, c'est la molette de commande principale ; un indicateur s'affiche tant que le décalage est actif ; pour revenir au couple de départ, tourne la molette jusqu'à ce qu'il disparaisse, change de mode ou éteins l'appareil (Nikon, même page).
+- **Pourquoi décaler.** La même exposition ne donne pas la même image : l'ouverture décide de la profondeur de champ, la vitesse du flou de mouvement (voir EXP-07). Vers un plus petit nombre f, le fond devient plus flou et la vitesse plus rapide ; vers un plus grand, la zone nette s'allonge et la vitesse ralentit (voir NET-01).
+- **Quand ça clignote.** Si la vitesse « 30" » et le plus petit nombre f clignotent, la photo sera sous-exposée : monte la sensibilité ISO ou utilise un flash. Si « 1/4000 » et le plus grand nombre f clignotent, elle sera surexposée : baisse l'ISO ou mets un filtre à densité neutre (Canon, même page ; valeurs de l'EOS R50).
+
+## Simulateur
+
+TutoPhoto n'a pas de mode P : sa fenêtre « Exposition » propose M, A et S, avec les noms du Nikon Z 6. Le mode A y montre ce que fait un décalage : tu changes l'ouverture, l'appareil choisit la vitesse qui garde la même exposition (voir BOI-07). Dans le parc, à ISO 100 et sans correction : f/8 à 1/100 s, f/5.6 à 1/200 s, f/4 à 1/400 s, f/2.8 à 1/800 s ; l'indicateur reste à −0,2 IL. La vue de dessus montre la zone nette.
+
+Calcul. Ouvrir d'un cran fait entrer deux fois plus de lumière, une pose deux fois plus courte en fait entrer deux fois moins (voir EXP-07). TutoPhoto calcule avec les valeurs exactes des crans : f/2.8 vaut 2 puissance 1,5, soit 2,83, et le cran « 1/800 » dure 1/813 s. La scène vaut 12,5 IL ; f/8 à 1/100 s (1/102 s exactement) donne log₂(8² × 102) = 12,67 IL, et chaque couple de la liste aussi : la photo reçoit 1/6 d'IL de moins que l'exposition correcte, arrondi à −0,2 IL. Les crans vont par tiers d'IL et la scène tombe entre deux d'entre eux : l'appareil prend celui qui assombrit.
+
+## Exercice
+
+La fiche du référentiel demande, en P, d'obtenir un fond flou.
+
+- **Dans TutoPhoto.** Recharge la page. Dans la fenêtre « Exposition », choisis « A : Auto à priorité ouverture » ; laisse ISO 100, la focale de 50 mm et le boîtier de départ, le Nikon Z 6. Au bouton de mise au point, choisis « AF-S : AF ponctuel » et « AF point sélectif », puis touche le visage de Dennis dans le viseur : il est immobile. À f/8, l'appareil prend 1/100 s ; la vue de dessus montre une zone nette d'environ 4,1 m à 16,6 m. Déclenche. Passe à f/2.8 : il prend 1/800 s, et la zone nette se réduit à environ 5,4 m à 8,4 m. Déclenche, et compare le fond derrière Dennis sur les deux photos.
+- **Avec ton boîtier.** En P, vise un sujet à quelques mètres devant un fond lointain et enfonce le déclencheur à mi-course : note le couple proposé. Tourne la molette vers un plus petit nombre f, jusqu'au plus petit de ton objectif ; la vitesse monte d'autant. Déclenche, puis fais une photo sans décalage et compare-les à l'écran, agrandies. Sur l'EOS R50, si l'affichage de l'exposition s'est éteint, le décalage est annulé : recommence à mi-course.
