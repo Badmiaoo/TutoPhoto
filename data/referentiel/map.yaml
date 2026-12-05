@@ -242,7 +242,7 @@ notions:
       simulator: "Boîtier virtuel : joystick, pavé tactile, touche de retour au centre"
       exercise: "Suivre un sujet qui change de place dans le cadre en déplaçant le collimateur"
     situations: [SIT-01, SIT-08]
-    sources: [canon-r5-af-method]
+    sources: [canon-r5-af-method, nikon-z6-focus-fr, canon-eos-r50-af-area-fr, canon-eos-r50-touch-drag-af-fr, nikon-z6-sub-selector-fr]
     since: v0.2
   - id: MAP-20
     title: "Collimateur selon l'orientation"
