@@ -117,6 +117,7 @@ notions:
       simulator: "M avec posemètre et ISO auto en option"
       exercise: "Série d'un concert à lumière changeante"
     situations: [SIT-17, SIT-19, SIT-30]
+    sources: [nikon-z6-mode-dial-fr, canon-eos-r50-m-fr]
     since: v0.1
   - id: BOI-10
     title: "Poses B et T"

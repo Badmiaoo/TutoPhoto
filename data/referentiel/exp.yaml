@@ -73,6 +73,7 @@ notions:
       simulator: "Exposition verrouillée, couples équivalents à parcourir"
       exercise: "Fond flou, mouvement figé puis filé, à exposition égale"
     situations: [SIT-06, SIT-12]
+    sources: [wikipedia-exposure-value, nikon-z6-mode-dial-fr]
     since: v0.1
   - id: EXP-08
     title: "Bruit numérique"
