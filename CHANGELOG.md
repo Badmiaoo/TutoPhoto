@@ -12,6 +12,22 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.0.15] - 2026-12-05
+
+Fiche courte des bases, ligne 1 de la file de la V2 : profondeur et premiers plans. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
+
+### Ajouté
+
+- Fiche CMP-06 (profondeur et premiers plans) : une photo est plate ; des plans successifs ; un peu de côté ; le flou sépare les plans ; tout net, du premier plan au fond. Section « Simulateur » : la vue de dessus déplace l'appareil, et le groupe, vu de côté, s'étage en profondeur. L'exercice, sur Dennis à 35 mm : de face à f/2.8, de côté à f/2.8 (Percy flou au premier plan), de côté à f/16 (tout net) ; valeurs calculées et mesurées dans le site construit. Ses situations ne sont pas rédigées : CMP-06 n'est pas comptée couverte.
+- `data/sources.yaml` : Canon Asie, « Compositions Exuding a Sense of Dimensionality and Depth », « Master Your f/2.8 Zoom Lens (2): Creating Depth & Dimensionality » et « f/16: Achieving Sharp Depictions of Landscapes from Foreground to Background ».
+
+### Modifié
+
+- `data/referentiel/cmp.yaml` : les sources de CMP-06.
+- `docs/etat-des-travaux.md`, `docs/propositions.md` : l'état et les choix de la version.
+
+Essais : `scripts/validate.py`, `scripts/coverage.py`, `npm run build`, `scripts/changelog.py check` et `scripts/check_public.py --commits all` sans problème ; la CI joue « routine (pages) ». Aucun agent.
+
 ## [1.0.14] - 2026-12-05
 
 Fiche courte des bases, ligne 1 de la file de la V2 : choisir son sujet. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
@@ -3667,6 +3683,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.0.15]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.14...v1.0.15
 [1.0.14]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.13...v1.0.14
 [1.0.13]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.12...v1.0.13
 [1.0.12]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.11...v1.0.12

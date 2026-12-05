@@ -1683,3 +1683,7 @@ Choix de la version 1.0.13 (fiches des bases) :
 Choix de la version 1.0.14 (fiches des bases) :
 1. CMP-13 (choisir son sujet) avant CMP-06 : niveau N1 (CMP-06 est N2), ses sources se lisent (Nikon USA, Canon Asie), et le parc offre plusieurs sujets depuis la place de départ.
 2. CMP-13 est une activité (`activity: true`) : sa section « Activité » fait du parc du simulateur la scène à plusieurs sujets, sans page d'activité propre ; la fiche propose donc « Ouvrir le simulateur ».
+
+Choix de la version 1.0.15 (fiches des bases) :
+1. CMP-06 (profondeur et premiers plans) après CMP-13 : la dernière notion de composition de la file, ses sources se lisent (Canon Asie), et la vue de dessus du parc permet de créer un premier plan en se déplaçant.
+2. CMP-06 : le sujet de l'exercice est Dennis, immobile, et non Sophia, dont la pose est animée et change la distance de mise au point d'un essai à l'autre ; le premier plan est Percy, vu de côté.
