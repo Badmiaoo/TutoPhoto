@@ -87,8 +87,7 @@ notions:
       simulator: "Sources identifiées ; bandes de scintillement selon la vitesse"
       exercise: "Intérieur éclairé aux LED sans bandes"
     situations: [SIT-07, SIT-19]
-    todo:
-      - "Sourcer les affirmations à la rédaction de la fiche (audit A du 7 novembre 2026)."
+    sources: [canon-snapshot-camera-basics-white-balance, canon-eos-r50-white-balance-fr, canon-snapshot-night-cityscapes-functions, canon-snapshot-nightscape-colours, canon-snapshot-4-ways-colours, sony-a7iv-anti-flicker, canon-eos-r50-anti-flicker-fr]
     since: v0.1
   - id: LUM-09
     title: "Flash : portée et chute"
