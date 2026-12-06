@@ -115,6 +115,7 @@ notions:
       simulator: "Zoom et rotation pendant la pose"
       exercise: "Zoom pendant la pose sur des lumières de ville"
     situations: [SIT-17]
+    sources: [wikipedia-intentional-camera-movement, wikipedia-zoom-burst, canon-snapshot-zoom-burst-stars, canon-snapshot-spinning-radial-blur]
     since: v0.1
   - id: MVT-12
     title: "Trépied et appuis"
