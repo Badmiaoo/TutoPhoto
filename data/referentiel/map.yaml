@@ -229,6 +229,7 @@ notions:
       simulator: "Série automatique au pas réglable"
       exercise: "Couvrir une fleur de l'avant à l'arrière en un minimum de vues"
     situations: [SIT-11, SIT-22]
+    sources: [canon-eos-r50-focus-bracketing-fr, nikon-z6-focus-shift-fr, sony-a6000-help-guide-fr, wikipedia-focus-stacking]
     since: v0.1
   - id: MAP-19
     title: "Déplacer son collimateur : joystick, écran tactile, retour au centre"

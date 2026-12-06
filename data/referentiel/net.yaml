@@ -84,6 +84,7 @@ notions:
       simulator: "Série et fusion dans l'outil"
       exercise: "Macro nette de bout en bout"
     situations: [SIT-11, SIT-22]
+    sources: [wikipedia-focus-stacking, canon-eos-r50-focus-bracketing-fr, nikon-z6-focus-shift-fr]
     since: v0.1
   - id: NET-09
     title: "Aperçu de profondeur de champ"

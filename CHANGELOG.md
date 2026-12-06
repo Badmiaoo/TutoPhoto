@@ -12,6 +12,23 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.0.114] - 2026-12-06
+
+Fiches courtes des bases, ligne 1 de la file de la V2 : le bracketing et l'empilement de mise au point, deux notions N3 de la mise au point et de la netteté. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
+
+### Ajouté
+
+- Fiche MAP-18 (bracketing de mise au point) : la série de photos où le boîtier avance la mise au point du plus près au plus loin ; les réglages de l'EOS R50 (nombre de photos, palier qui suit l'ouverture, lissage de l'exposition), ses conditions (trépied, autofocus, f/5.6 à f/11, pas de flash) ; le décalage de mise au point du Nikon Z 6, et l'absence de la fonction sur l'A6000. Pas de section « Simulateur ». Exercice : une fleur couverte en un minimum de vues, paliers 2 et 6 comparés.
+- Fiche NET-08 (empilement de mise au point) : fusionner les photos d'une série pour dépasser la profondeur de champ d'une seule, plutôt que fermer jusqu'à la diffraction (Wikipedia) ; la fusion dans l'EOS R50 (JPEG, recadrage, cas d'échec), l'aperçu du Z 6 ; la fusion sur ordinateur, hors du périmètre. Pas de section « Simulateur ». Exercice : une macro en une photo à f/8, une à f/22 et une fusion, comparées.
+- `data/sources.yaml` : trois entrées (la page « Bracketing de mise au point » de l'EOS R50, la page « Prise vue avec décal mise au point » du Z 6, Wikipedia « Focus stacking »).
+
+### Modifié
+
+- `data/referentiel/map.yaml` et `data/referentiel/net.yaml` : les sources de MAP-18 et de NET-08.
+- `data/sources.yaml` : les sommaires du manuel de l'A6000, relus pour MAP-18.
+
+Essais : `scripts/validate.py`, `npm run build`, `scripts/changelog.py check` et `scripts/check_public.py --commits all` sans problème ; les citations des fiches et des entrées comparées au texte des pages lues (la copie d'écran du palier de l'EOS R50 lue comme une image ; Wikipedia en texte brut). La CI joue « routine (pages) ». Aucun agent.
+
 ## [1.0.113] - 2026-12-06
 
 Fiches courtes des bases, ligne 1 de la file de la V2 : la première notion N3 de la mise au point et de la netteté, le réglage précis de l'AF. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
@@ -5247,6 +5264,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.0.114]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.113...v1.0.114
 [1.0.113]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.112...v1.0.113
 [1.0.112]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.111...v1.0.112
 [1.0.111]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.110...v1.0.111
