@@ -1882,3 +1882,6 @@ Choix de la version 1.0.72 (fiches des bases) :
 
 Choix de la version 1.0.73 (fiches des bases) :
 1. CMP-09 (équilibre et poids visuel) seule, sans section « Simulateur » : le référentiel prévoyait des zones d'attention annotées, que le simulateur n'a pas. L'exercice du référentiel (rééquilibrer une composition) se fait avec son boîtier, par la méthode des quarts de Hirokazu Nagane (Canon Asie) ; dire que la grille « 6x4 » de Canon dessine les quarts est une déduction de TutoPhoto (six et quatre cases : une ligne au milieu dans chaque sens).
+
+Choix de la version 1.0.74 (fiches des bases) :
+1. CMP-11 (échelle) seule, sans section « Simulateur » : le référentiel prévoyait des scènes avec un personnage lointain, et le simulateur n'a qu'un parc, sans grand paysage. L'exercice du référentiel (intégrer un randonneur pour donner l'échelle) se fait avec son boîtier, avec une personne ou soi-même au retardateur ; la source du référentiel manquait, la fiche s'appuie sur Canon Asie (Ryosuke Takahashi, 2018 ; Takeshi Akaogi, 2016 ; Haruka Yamamoto, 2023) et Nikon États-Unis (Erik Johnson, 2025).

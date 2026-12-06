@@ -12,6 +12,21 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.0.74] - 2026-12-06
+
+Fiches courtes des bases, ligne 1 de la file de la V2 : une notion N2 de la composition, l'échelle. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
+
+### Ajouté
+
+- Fiche CMP-11 (échelle) : rendre la grandeur d'un grand sujet ; une personne comme point de comparaison, devant un bâtiment ou dans un paysage ; petit dans un grand décor, au grand-angle et au milieu du cadre ; placer le repère sans qu'il cache le sujet, et ne pas lui laisser le premier plan. Pas de section « Simulateur » : il n'a pas de grand paysage, seulement un parc. Exercice avec son boîtier : un grand sujet sans repère, puis avec une personne ou soi-même au retardateur, petite dans le décor, puis trop grosse.
+- `data/sources.yaml` : quatre entrées (Canon Asie SNAPSHOT, Ryosuke Takahashi, « Pro Tips for Improving Your Street-level Architecture Shots » ; Takeshi Akaogi, « Architectural Photography #3: Effective Composition Techniques » ; Haruka Yamamoto, « Wide-Angle Lens Techniques: Composing Dynamic Portraits at 28mm » ; Nikon États-Unis, Erik Johnson, « Capturing the Mysterious Beauty of a Fogbound Landscape »).
+
+### Modifié
+
+- `data/referentiel/cmp.yaml` : les sources de CMP-11.
+
+Essais : `scripts/validate.py`, `npm run build`, `scripts/changelog.py check` et `scripts/check_public.py --commits all` sans problème ; les citations des libellés comparées au texte des pages lues. La CI joue « routine (pages) ». Aucun agent.
+
 ## [1.0.73] - 2026-12-06
 
 Fiches courtes des bases, ligne 1 de la file de la V2 : une notion N2 de la composition, l'équilibre et le poids visuel. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
@@ -4601,6 +4616,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.0.74]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.73...v1.0.74
 [1.0.73]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.72...v1.0.73
 [1.0.72]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.71...v1.0.72
 [1.0.71]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.70...v1.0.71
