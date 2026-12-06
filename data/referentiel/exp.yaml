@@ -105,6 +105,7 @@ notions:
       simulator: "Objectifs d'intention mesurés par le moteur"
       exercise: "Silhouette nette sur un ciel coloré"
     situations: [SIT-03, SIT-10]
+    sources: [canon-snapshot-lesson-3-exposure-compensation, canon-snapshot-camera-basics-4-exposure-compensation, nikon-usa-silhouette, canon-eos-r50-auto-lighting-optimizer-fr]
     since: v0.1
   - id: EXP-11
     title: "Régler sans posemètre"
