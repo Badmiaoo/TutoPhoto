@@ -12,6 +12,21 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.0.86] - 2026-12-06
+
+Fiches courtes des bases, ligne 1 de la file de la V2 : une notion N2 du boîtier, les traitements internes. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
+
+### Ajouté
+
+- Fiche BOI-18 (traitements internes) : ce que le boîtier calcule pour un JPEG, et ce qui reste à refaire en RAW (traitement RAW du Z f, logiciel de Canon) ; la réduction du bruit en ISO élevée chez Canon, Nikon et Sony ; la correction de la luminosité (Canon), le D-Lighting actif (Nikon) et l'Opti Dyna (Sony), et le bruit qu'ils peuvent ajouter. Pas de section « Simulateur » : il ne fait aucun de ces traitements. Exercice : régler son boîtier pour un contre-jour en JPEG, sans puis avec la correction des ombres.
+- `data/sources.yaml` : quatre entrées (Nikon, D-Lighting actif, réduction du bruit ISO et traitement RAW du Z f ; Sony, réduction du bruit en ISO élevée de l'α6000 ; en français).
+
+### Modifié
+
+- `data/referentiel/boi.yaml` : les sources de BOI-18 ; `data/sources.yaml` : cinq entrées du manuel de l'EOS R50 et de l'α6000, relues.
+
+Essais : `scripts/validate.py`, `npm run build`, `scripts/changelog.py check` et `scripts/check_public.py --commits all` sans problème ; les citations des entrées comparées au texte des pages lues. La CI joue « routine (pages) ». Aucun agent.
+
 ## [1.0.85] - 2026-12-06
 
 Fiches courtes des bases, ligne 1 de la file de la V2 : une notion N2 de l'optique, les aberrations, les reflets et le pare-soleil. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
@@ -4788,6 +4803,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.0.86]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.85...v1.0.86
 [1.0.85]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.84...v1.0.85
 [1.0.84]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.83...v1.0.84
 [1.0.83]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.82...v1.0.83
