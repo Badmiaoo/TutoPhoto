@@ -1978,3 +1978,6 @@ Choix de la version 1.0.104 (fiches des bases) :
 
 Choix de la version 1.0.105 (fiches des bases) :
 1. PLA-04 (météo pour la photo) seule, sans section « Simulateur » : le référentiel prévoyait des scénarios de prévision à interpréter, que le simulateur n'a pas (une seule lumière de ciel couvert). Les nuages viennent de la NOAA (Corfidi), le brouillard de Météo-France et de l'IRM, le vent et les cas pratiques de Canon Asie (SNAPSHOT) ; ce que le temps fait aux réglages reste dans LUM-05. L'exercice du référentiel est gardé ; sa grille de décision est une déduction de TutoPhoto, dite comme telle.
+
+Choix de la version 1.0.106 (fiches des bases) :
+1. PLA-03 (la Lune) seule, sans section « Simulateur » : le référentiel prévoyait un calculateur lunaire, que le simulateur n'a pas (ni Lune ni nuit). Les phases et les heures viennent de Wikipedia « Lunar phase », de SunCalc et de l'Observatoire naval des États-Unis ; l'exposition, de la table des indices de lumination de Wikipedia et de Canon Asie (SNAPSHOT) ; la taille de la Lune sur le capteur, le déplacement de la Lune pendant la pose et l'écart entre la règle « Looney 11 » et la table sont des calculs de TutoPhoto, dits comme tels. L'exercice du référentiel est gardé, avec des réponses pour Paris en septembre 2027.

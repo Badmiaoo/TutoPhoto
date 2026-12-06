@@ -12,6 +12,22 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.0.106] - 2026-12-06
+
+Fiches courtes des bases, ligne 1 de la file de la V2 : une notion N2 de la planification, la Lune. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
+
+### Ajouté
+
+- Fiche PLA-03 (la Lune) : les phases et leur cycle, les heures de lever et de coucher selon la phase, la Lune qui gêne les étoiles, la lumière de lune qui éclaire un paysage (au moins un quartier, lumière rasante avant son coucher), l'exposition de la Lune elle-même (table des indices de lumination, règle « Looney 11 » de Canon, l'écart entre les deux calculé), sa taille sur un capteur APS-C (calcul de TutoPhoto). Exercice : choisir, à Paris en septembre 2027 (SunCalc, contre-vérifié par l'Observatoire naval des États-Unis), une nuit pour les étoiles, puis une pour la Lune.
+- `data/sources.yaml` : sept entrées (Wikipedia « Lunar phase » et « Moon », le service des phases de la Lune de l'Observatoire naval, quatre articles de Canon Asie, SNAPSHOT).
+
+### Modifié
+
+- `data/sources.yaml` : SunCalc, le service « Complete Sun and Moon Data for One Day », Wikipedia « Exposure value », « Exposure Tips and Gears for Moon Photography », « Essential Apps to take Outdoor Photography to the Next Level » et les caractéristiques de l'EOS R50 relus.
+- `data/referentiel/pla.yaml` : les sources de PLA-03.
+
+Essais : `scripts/validate.py`, `npm run build`, `scripts/changelog.py check` et `scripts/check_public.py --commits all` sans problème ; les citations des entrées comparées au texte des pages lues (seules différences : les modèles de Wikipedia, comme une note entre « The Moon, » et « altitude », vérifiés dans le texte brut). La CI joue « routine (pages) ». Aucun agent.
+
 ## [1.0.105] - 2026-12-06
 
 Fiches courtes des bases, ligne 1 de la file de la V2 : une notion N2 de la planification, la météo pour la photo. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
@@ -5121,6 +5137,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.0.106]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.105...v1.0.106
 [1.0.105]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.104...v1.0.105
 [1.0.104]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.103...v1.0.104
 [1.0.103]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.102...v1.0.103
