@@ -23,7 +23,7 @@ notions:
       simulator: "Boussole solaire sur une carte"
       exercise: "Choisir l'heure où une façade sera éclairée"
     situations: [SIT-03, SIT-16]
-    sources: [suncalc]
+    sources: [suncalc, usno-celnav, wikipedia-sun-path, canon-snapshot-buildings-4-tips, canon-snapshot-sunrise-sunset-street]
     since: v0.1
   - id: PLA-03
     title: "La Lune"

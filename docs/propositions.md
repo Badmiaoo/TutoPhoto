@@ -1972,3 +1972,6 @@ Choix de la version 1.0.102 (fiches des bases) :
 
 Choix de la version 1.0.103 (fiches des bases) :
 1. LUM-08 (lumières artificielles) seule, en synthèse qui renvoie à COU-03, BOI-31 et BOI-14, sans section « Simulateur » : ni lampe, ni balance des blancs, ni scintillement dans le simulateur. Trois articles de Canon Asie (SNAPSHOT) et des sources déjà citées. Les articles « Cosplay Photography Techniques (2) » et « (3) », lus, parlent de flashes et de leur placement, pas des lumières artificielles : non retenus. L'exercice prévu (« Intérieur éclairé aux LED sans bandes ») est gardé ; la comparaison à 1/60 s teste ce que dit Canon (des inégalités à une vitesse rapide), sans promettre de résultat.
+
+Choix de la version 1.0.104 (fiches des bases) :
+1. PLA-02 (position du soleil) seule, sans section « Simulateur » : le simulateur n'a qu'une lumière de ciel couvert, sans soleil. SunCalc (déjà cité), l'Observatoire naval des États-Unis pour la contre-vérification, Wikipedia « Sun path » et deux articles de Canon Asie (SNAPSHOT). La hauteur du soleil à midi, la longueur des ombres et la règle de la façade éclairée (azimut à moins de 90 degrés de son orientation) sont des calculs de TutoPhoto, dits comme tels. L'exercice prévu (« Choisir l'heure où une façade sera éclairée ») est gardé, avec des réponses pour Paris.
