@@ -1900,3 +1900,6 @@ Choix de la version 1.0.78 (fiches des bases) :
 
 Choix de la version 1.0.79 (fiches des bases) :
 1. BOI-26 (télécommande et intervallomètre) seule, sans section « Simulateur » : le référentiel prévoyait un intervallomètre simulé, que le simulateur n'a pas (il a un retardateur). L'exercice du référentiel (planifier une série d'étoiles à empiler) devient une série d'une heure de jour et de nuit, puis un test sur son boîtier : les manuels lus ne parlent ni d'étoiles ni d'empilement.
+
+Choix de la version 1.0.80 (fiches des bases) :
+1. BOI-32 (pré-capture) seule, sans section « Simulateur » : le référentiel prévoyait un envol d'oiseau en temps réel, que le simulateur n'a pas (ni mi-course ni pré-capture). Les manuels lus décrivent la pré-capture du Nikon Z f ; l'EOS R50, le Z 6 et l'A6000 n'en ont pas. L'exercice du référentiel (capter l'envol en réglant la durée) devient un calcul des vues gardées et un essai sur un geste qui part sans prévenir, avec ou sans pré-capture.

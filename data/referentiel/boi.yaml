@@ -374,7 +374,7 @@ notions:
       simulator: "Envol d'oiseau joué en temps réel, images d'avant l'appui récupérées"
       exercise: "Capter l'envol en réglant la durée de pré-capture"
     situations: [SIT-08, SIT-38]
-    sources: [nikon-zf-prerelease]
+    sources: [nikon-zf-prerelease, nikon-zf-prerelease-fr, nikon-zf-release-mode-fr, canon-eos-r50-drive-fr, nikon-z6-release-mode-fr, sony-a6000-drive-fr]
     since: v0.2
   - id: BOI-33
     title: "Exposition multiple"
