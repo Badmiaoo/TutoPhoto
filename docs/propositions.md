@@ -1855,3 +1855,6 @@ Choix de la version 1.0.63 (fiches des bases) :
 
 Choix de la version 1.0.64 (fiches des bases) :
 1. BOI-31 (réduction du scintillement) seule, sans section « Simulateur » : le simulateur n'a ni lampe qui scintille ni cette fonction. Les LED tiennent au guide de l'α7 IV. L'exercice du référentiel (une série homogène sous un éclairage qui scintille) devient un cas à corriger, un gymnase éclairé aux LED, puis un essai chez soi. La page du Z f est remplacée par celle du Z 6 en français, qui dit la même chose.
+
+Choix de la version 1.0.65 (fiches des bases) :
+1. BOI-15 (réglages de stabilisation) seule, sans section « Simulateur » : l'appareil du simulateur ne bouge pas pendant la pose et n'a pas de réglage de stabilisation. L'exercice du référentiel (choisir le mode pour un filé) garde son cas, un cycliste au 1/30 s, avec les réponses du Z 6 et du RF-S 55-210 mm ; le guide de l'α7 IV lu ne dit rien du filé, la fiche le dit. Le gain en IL de la stabilisation reste dans MVT-04.
