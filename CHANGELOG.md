@@ -12,6 +12,26 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.0.71] - 2026-12-06
+
+Fiches courtes des bases, ligne 1 de la file de la V2 : une notion N2 du boîtier, les poses B et T. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
+
+### Ajouté
+
+- Fiche BOI-10 (poses B et T) : poser au-delà de 30 s en mode M ; la pose B, le déclencheur tenu, et la pose T, un appui pour ouvrir et un pour fermer ; le réglage sur le Z 6, l'EOS R50 (« BULB », la télécommande BR-E1) et l'A6000 ; le trépied, le bruit, la réduction du bruit qui dure autant que la pose sur l'A6000, la batterie, le soleil ; doubler la durée, c'est un cran. Pas de section « Simulateur » : il n'a pas de pose B. Exercice : une scène de nuit à 30 s, puis 60 s en pose B et 120 s en pose T ou à la télécommande, avec son boîtier.
+- `data/sources.yaml` : deux entrées (manuel de l'EOS R50, « Expositions longues (Pose longue) » ; manuel de l'A6000, « BULB »).
+
+### Modifié
+
+- `data/referentiel/boi.yaml` : les sources et les noms par marque de BOI-10.
+- `data/sources.yaml` : libellés du manuel du Z 6 (« Poses longues (mode M) ») et de Wikipedia « Shutter speed » complétés.
+
+### Retiré
+
+- `data/sources.yaml` : l'entrée du manuel du Nikon Z 8 sur les poses longues, remplacée par celui du Z 6, boîtier de référence.
+
+Essais : `scripts/validate.py`, `npm run build`, `scripts/changelog.py check` et `scripts/check_public.py --commits all` sans problème ; les citations des libellés comparées au texte des pages lues. La CI joue « routine (pages) ». Aucun agent.
+
 ## [1.0.70] - 2026-12-06
 
 Fiches courtes des bases, ligne 1 de la file de la V2 : une notion N2 du mouvement et de l'exposition, le flou de mouvement créatif. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
@@ -4550,6 +4570,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.0.71]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.70...v1.0.71
 [1.0.70]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.69...v1.0.70
 [1.0.69]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.68...v1.0.69
 [1.0.68]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.67...v1.0.68
