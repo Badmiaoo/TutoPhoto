@@ -47,3 +47,10 @@ e89680d9a29f06d6fb2013739952854173101ace message lien vers une ressource privée
 # le commit e89680d, puis retiré de la version courante ; il désigne un document privé. Tolérance inscrite dans la
 # version 0.3.84, la première qui lit les lignes ajoutées par chaque commit (constat LIC-01 de l'audit).
 e89680d9a29f06d6fb2013739952854173101ace ajout lien vers une ressource privée
+
+# Signalé à Julien le 6 décembre 2026 (session de la version 1.0.102, et pull request 236) : un faux positif, pas une
+# fuite. Le commit c6adf9f, poussé sur la branche fiche-opt-11 (pull request 235, fermée), écrit dans un libellé de
+# data/sources.yaml le numéro de dossier public d'un mode d'emploi de Canon (gdlp01.c-wss.com), que le contrôle prend
+# pour un numéro de téléphone. Les outils de Claude ne peuvent ni réécrire ni supprimer cette branche, que la CI
+# récupère avec tout l'historique ; la version 1.0.102 a été refaite sur la branche fiche-opt-11-macro sans ce commit.
+c6adf9f2eb750a008f21978cae7b81ef9a64c207 ajout numéro de téléphone

@@ -114,6 +114,7 @@ notions:
       simulator: "Scène macro au grandissement réglable"
       exercise: "Cadrer un insecte serré sans le perdre de la zone nette"
     situations: [SIT-22]
+    sources: [canon-snapshot-magnification-ratio, wikipedia-macro-photography, canon-eos-r50-specifications-fr, canon-rf-s18-45-specifications, canon-snapshot-special-lenses-composition, wikipedia-circle-of-confusion, canon-snapshot-tiny-frog, canon-eos-r50-manual-focus-fr, canon-snapshot-macro-low-light, canon-snapshot-lens-faq-1-closest-focusing]
     since: v0.1
   - id: OPT-12
     title: "Filtres"

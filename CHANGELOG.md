@@ -12,6 +12,28 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.0.102] - 2026-12-06
+
+Fiches courtes des bases, ligne 1 de la file de la V2 : deux notions N2, la macro et la distance minimale de mise au point. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
+
+### Ajouté
+
+- Fiche OPT-11 (macro) : le rapport de grandissement et ce qu'il laisse dans le cadre (environ 14 cm de large à 0.16x avec l'objectif du kit de l'EOS R50), la distance de travail, une profondeur de champ de quelques millimètres (calcul de TutoPhoto), la mise au point en avançant l'appareil, le bougé. Exercice : mesurer son grandissement avec une règle, puis comparer f/6.3 et f/11.
+- Fiche MAP-14 (distance minimale et limiteur) : la distance minimale, mesurée depuis le capteur, quelques valeurs des objectifs de Canon, le limiteur et ses trois plages sur le RF100mm Macro. Exercice : trouver sa distance minimale, choisir la plage du limiteur.
+- `data/sources.yaml` : sept entrées (six articles de Canon Asie, SNAPSHOT ; le mode d'emploi du RF100mm F2.8 L MACRO IS USM).
+
+### Modifié
+
+- `data/sources.yaml` : Wikipedia (« Macro photography », « Circle of confusion »), les fiches techniques du RF-S18-45mm, du RF-S55-210mm et du RF50mm, et le mode d'emploi du RF-S55-210mm, relus.
+- `data/referentiel/opt.yaml` et `map.yaml` : les sources d'OPT-11 et de MAP-14 ; la tâche de MAP-14 retirée, et sa ligne de `docs/questions-ouvertes.md`.
+- `scripts/check_public_historique.txt` : une tolérance pour un faux positif, un numéro de dossier de Canon pris pour un numéro de téléphone dans un commit d'une branche fermée (pull request 235) ; la version est refaite sur une branche neuve.
+
+### Retiré
+
+- `data/sources.yaml` : l'entrée du limiteur du RX10 IV de Sony, que plus aucune notion ne cite.
+
+Essais : `scripts/validate.py`, `npm run build`, `scripts/changelog.py check` et `scripts/check_public.py --commits all` sans problème ; les citations des nouvelles entrées comparées au texte des pages lues. La CI joue « routine (pages) ». Aucun agent.
+
 ## [1.0.101] - 2026-12-06
 
 Fiches courtes des bases, ligne 1 de la file de la V2 : une notion N2 du mouvement, les traînées lumineuses et le light painting. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
@@ -5051,6 +5073,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.0.102]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.101...v1.0.102
 [1.0.101]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.100...v1.0.101
 [1.0.100]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.99...v1.0.100
 [1.0.99]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.98...v1.0.99
