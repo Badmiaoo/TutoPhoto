@@ -9,7 +9,7 @@
 
 ## Simulateur
 
-L'objectif du simulateur est un zoom de 18 à 200 mm qui ouvre à f/1.4 à toutes les focales : il n'existe pas, c'est un choix de TutoPhoto, dit dans la fenêtre « Boîtier de référence ». Son ouverture ne change donc pas quand tu zoomes. Pour voir ce que ferait un zoom à ouverture variable, l'exercice change l'ouverture à la main.
+L'objectif du simulateur est un zoom de 18 à 200 mm qui ouvre à f/1.4 à toutes les focales : il n'existe pas, c'est un choix de TutoPhoto, dit dans la fenêtre « Boîtier simulé ». Son ouverture ne change donc pas quand tu zoomes. Pour voir ce que ferait un zoom à ouverture variable, l'exercice change l'ouverture à la main.
 
 ## Exercice
 
@@ -20,4 +20,4 @@ Comprendre pourquoi l'exposition bouge quand on zoome en M.
 - **Rattrape l'exposition** par la vitesse : quatre crans plus lents, 1/160 s. L'indicateur revient à « M · +0,2 IL ». Le zoom peu lumineux t'oblige à poser plus longtemps, avec plus de risque de bougé (MVT-02), ou à monter les ISO.
 - **Sur ton boîtier.** Lis l'inscription de ton objectif. En mode M, ISO fixe, mets l'ouverture maximale à la focale la plus courte, puis zoome en regardant le nombre f et l'indicateur d'exposition. Recommence à f/8 : note si le nombre f et l'indicateur bougent encore.
 
-Les calculs, avec les formules du simulateur (EXP-03). En indices de tiers d'IL, f/3.5 vaut 8, f/5.6 vaut 12, 1/400 s vaut 41, 1/160 s vaut 37, ISO 100 vaut 0 ; la scène du parc vaut 12,5 IL. À f/3.5 et 1/400 s : (8 + 41 − 0 − 12) ÷ 3 = 12,33 IL, soit 12,5 − 12,33 = +0,17, affiché +0,2 IL. À f/5.6 : (12 + 41 − 12) ÷ 3 = 13,67 IL, soit −1,17, affiché −1,2 IL. À f/5.6 et 1/160 s : (12 + 37 − 12) ÷ 3 = 12,33 IL, +0,2 IL. Mesuré dans le site construit (Chromium), boîtier Nikon Z 6 : « M · +0,2 IL », « M · −1,2 IL », « M · +0,2 IL ».
+Les calculs, avec les formules du simulateur (EXP-03). En indices de tiers d'IL, f/3.5 vaut 8, f/5.6 vaut 12, 1/400 s vaut 41, 1/160 s vaut 37, ISO 100 vaut 0 ; la scène du parc vaut 12,5 IL. À f/3.5 et 1/400 s : (8 + 41 − 0 − 12) ÷ 3 = 12,33 IL, soit 12,5 − 12,33 = +0,17, affiché +0,2 IL. À f/5.6 : (12 + 41 − 12) ÷ 3 = 13,67 IL, soit −1,17, affiché −1,2 IL. À f/5.6 et 1/160 s : (12 + 37 − 12) ÷ 3 = 12,33 IL, +0,2 IL. Mesuré dans le site construit (Chromium), avec l'ancien boîtier plein format : « M · +0,2 IL », « M · −1,2 IL », « M · +0,2 IL » ; l'exposition ne dépend pas du capteur.

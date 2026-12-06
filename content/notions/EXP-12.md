@@ -22,7 +22,7 @@
 
 Le simulateur n'a ni RAW ni développement : sa photo est l'image finale, et une photo trop claire y reste trop claire. Il montre les deux autres moitiés de la méthode : le bruit qui baisse quand la lumière augmente, et le bord droit de l'histogramme.
 
-Fenêtre « Boîtier de référence » : EOS R50 ; fenêtre « Exposition » : mode A, « Contrôle de la sensibilité auto. » désactivé, f/8, ISO 100, focale 18 mm. Clique au milieu du bas du viseur, sur le sol (le bulletin donne une mise au point à 4,3 m). Fais une photo par correction ; sur l'écran de revue, le bouton « Infos » mène à l'affichage « hautes lumières », qui donne la part de pixels à la valeur maximale ; le bulletin donne le bruit au point visé. Mesuré le 6 décembre 2026 dans le site :
+Fenêtre « Exposition » : mode A, « Contrôle de la sensibilité auto. » désactivé, f/8, ISO 100, focale 18 mm. Clique au milieu du bas du viseur, sur le sol (le bulletin donne une mise au point à 4,3 m). Fais une photo par correction ; sur l'écran de revue, le bouton « Infos » mène à l'affichage « hautes lumières », qui donne la part de pixels à la valeur maximale ; le bulletin donne le bruit au point visé. Mesuré le 6 décembre 2026 dans le site :
 - **0** : 1/100 s, 0,3 % de pixels à la valeur maximale ; rapport signal/bruit 94:1 ;
 - **+0,3 IL** : 1/80 s, 0,7 % ; 106:1 ;
 - **+0,7 IL** : 1/60 s, 1,9 % ; 119:1 ;

@@ -12,7 +12,7 @@
 
 ## Simulateur
 
-TutoPhoto n'a pas la jauge de lumière captée que prévoit la fiche du référentiel. Ce qui en tient lieu : la ligne de l'ISO de l'indicateur d'équilibre, en haut à gauche du viseur, qui donne le rapport signal sur bruit au point visé (par exemple « ISO 100 · bruit excellent (signal/bruit 176:1) »). Sur un téléphone, l'indicateur est replié au départ : touche le petit triangle pour l'ouvrir.
+TutoPhoto n'a pas la jauge de lumière captée que prévoit la fiche du référentiel. Ce qui en tient lieu : la ligne de l'ISO de l'indicateur d'équilibre, en haut à gauche du viseur, qui donne le rapport signal sur bruit au point visé (par exemple « ISO 100 · bruit excellent (signal/bruit 105:1) »). Sur un téléphone, l'indicateur est replié au départ : touche le petit triangle pour l'ouvrir.
 
 Le simulateur suit la distinction de cette fiche. La lumière captée y dépend de l'ouverture, de la vitesse et de la lumière du parc ; l'ISO change la luminosité de l'image, pas le nombre d'électrons qu'un photosite reçoit, et le bruit est calculé à partir de mesures de capteurs réels (EXP-06). L'indicateur d'exposition, à droite de la réglette, donne l'écart à l'exposition correcte (« M · −0,2 IL ») : il parle de luminosité, ISO compris.
 

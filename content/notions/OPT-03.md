@@ -22,15 +22,15 @@ L'exposition ne change pas : f/2.5 laisse passer 2,56 fois plus de lumière par 
 
 ## Simulateur
 
-- **Un APS-C, un plein format calculé.** Avec le boîtier « Canon EOS R50 » (APS-C, 1,6), le plein format n'est pas à l'écran : sa zone nette se calcule avec la même formule que le simulateur (NET-01), et un flou acceptable de 43,3 ÷ 1500 ≈ 0,029 mm, la diagonale d'un 36 × 24 mm divisée par 1500 (TutoPhoto).
+- **Un APS-C, un plein format calculé.** Le boîtier simulé a le capteur APS-C de l'EOS R50 (coefficient 1,6) ; le plein format n'est pas à l'écran : sa zone nette se calcule avec la même formule que le simulateur (NET-01), et un flou acceptable de 43,3 ÷ 1500 ≈ 0,029 mm, la diagonale d'un 36 × 24 mm divisée par 1500 (TutoPhoto).
 - **Toutes les ouvertures à toutes les focales.** Le simulateur offre de f/1.4 à f/22 à chaque focale ; un vrai objectif s'arrête à sa plus grande ouverture (OPT-05).
 - **Sophia bouge.** Si la distance affichée sous le viseur dépasse 10 m, tu as touché le fond : touche Sophia de nouveau.
 
 ## Exercice
 
-Reproduire sur l'EOS R50 une photo faite au plein format : Sophia à 6,7 m, 85 mm, f/4, 1/1600 s, ISO 400 ; sa zone nette, calculée, va d'environ 6,1 à 7,5 m.
+Reproduire sur l'APS-C de l'EOS R50, celui du simulateur, une photo faite au plein format : Sophia à 6,7 m, 85 mm, f/4, 1/1600 s, ISO 400 ; sa zone nette, calculée, va d'environ 6,1 à 7,5 m.
 
-- **Prépare.** Boîtier « Canon EOS R50 », mode M, ISO auto coupé ; sur la vue de dessus, « Retour au départ ».
+- **Prépare.** Mode M, ISO auto coupé ; sur la vue de dessus, « Retour au départ ».
 - **La focale seule.** Focale de 50 mm, la plus proche de 85 ÷ 1,6 = 53 mm (elle cadre comme 80 mm en plein format) ; f/4, 1/1600 s, ISO 400. En AF-S, touche Sophia au milieu du viseur : la zone nette va d'environ 5,6 à 8,2 m, nettement plus profonde que l'original.
 - **Les trois réglages.** Passe à f/2.5 et ISO 160, sans toucher la vitesse ; touche Sophia : l'indicateur d'exposition reste à « M · −0,2 IL », et la zone nette va d'environ 6,0 à 7,6 m, presque celle de l'original.
 - **Questions.** Pourquoi baisser les ISO en ouvrant ? Et si l'original était à ISO 100, f/4, 1/400 s ?

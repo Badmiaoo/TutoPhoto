@@ -26,7 +26,7 @@ Pour remplir : entourer ce qui convient, ou effacer le reste ; écrire les répo
 | TutoPhoto déjà ouvert sur cet appareil | oui / non / ne sait pas |
 | Accord du testeur (sans accord, pas de grille) | oui |
 
-TutoPhoto déjà ouvert : le simulateur garde la plupart des réglages d'une visite à l'autre, seules les molettes revenant à f/8, 1/100 s, ISO 100 et 50 mm (fiche EXP-04, « Simulateur »), et il garde le défi choisi ; les recettes supposent le boîtier de départ (Nikon Z 6) et la focale de 50 mm (fiche de SIT-05, « Recette »). La grille ne remet rien à zéro : elle le note.
+TutoPhoto déjà ouvert : le simulateur garde la plupart des réglages d'une visite à l'autre, seules les molettes revenant à f/8, 1/100 s, ISO 100 et 50 mm (fiche EXP-04, « Simulateur »), et il garde le défi choisi ; les recettes supposent la focale de 50 mm (fiche de SIT-05, « Recette »). La grille ne remet rien à zéro : elle le note.
 
 ## 1. Avant (5 minutes) : trois questions, sans aide
 

@@ -25,13 +25,13 @@ Le simulateur calcule le bruit photonique et le bruit de lecture à partir de me
 
 But : à luminosité finale égale, comparer le bruit de deux réglages.
 
-En mode M, décoche « Activé » sous « Contrôle de la sensibilité auto. » (voir MES-10) et laisse la correction d'exposition à « ±0,0 IL ». Règle f/8, 1/100 s, ISO 100 : l'indicateur affiche « M · −0,2 IL ». Au bouton de mise au point, garde « AF-S : AF ponctuel » et « AF point sélectif », puis touche le sol de feuilles en bas au milieu du cadre, à l'écart des personnages : le point visé reste immobile. Lis le rapport signal sur bruit sur la ligne de l'ISO de l'indicateur d'équilibre, en haut à gauche du viseur ; sur un téléphone, touche le petit triangle pour l'ouvrir.
+En mode M, décoche « Activé » sous « Contrôle de la sensibilité auto. » (voir MES-10) et laisse la correction d'exposition à « ±0,0 IL ». Règle f/8, 1/100 s, ISO 100 et la focale à 35 mm : l'indicateur affiche « M · −0,2 IL ». Au bouton de mise au point, garde « AF-S : AF ponctuel » et « AF point sélectif », puis touche le sol de feuilles en bas au milieu du cadre, à l'écart des personnages : le point visé reste immobile. Lis le rapport signal sur bruit sur la ligne de l'ISO de l'indicateur d'équilibre, en haut à gauche du viseur ; sur un téléphone, touche le petit triangle pour l'ouvrir.
 
 Passe ensuite à 1/1600 s et ISO 1600, sans rien toucher d'autre. L'indicateur affiche toujours −0,2 IL : la photo aura la même luminosité. De combien le rapport signal sur bruit change-t-il ?
 
 Réponse :
 - de 1/100 s à 1/1600 s, la pose est 16 fois plus courte (4 IL, 2 puissance 4 = 16) : le capteur reçoit 16 fois moins de photons ;
 - le rapport signal sur bruit valant √N, il est divisé par √16 = 4 ;
-- mesuré le 5 décembre 2026 dans le site construit, avec le boîtier de départ (Nikon Z 6) : environ 198:1, puis 50:1. Avec l'EOS R50 : environ 67:1, puis 15 à 17:1. Le calcul ne compte que le bruit photonique ; le bruit de lecture, qui s'y ajoute et pèse un peu plus quand la lumière captée baisse, explique un écart un peu plus grand que 4. Les chiffres changent avec le point touché ; le rapport reste proche de 4.
+- mesuré le 6 décembre 2026 dans le site construit, le sol touché à 6,4 m : environ 54:1, puis 12:1. Le calcul ne compte que le bruit photonique ; le bruit de lecture, qui s'y ajoute et pèse un peu plus quand la lumière captée baisse, explique un écart un peu plus grand que 4. Les chiffres changent avec le point touché ; le rapport reste proche de 4.
 
 À luminosité égale, la photo la moins bruitée est celle qui a capté le plus de lumière.

@@ -18,7 +18,7 @@
 
 Portrait de Sophia au 24 mm et au 105 mm, à cadrage presque égal, en se déplaçant.
 
-- **Prépare.** Boîtier « Canon EOS R50 », mode A, f/4, AF-C, AF zone automatique, détection des visages et des yeux. Sur la vue de dessus, touche « Retour au départ » : Sophia est à environ 6,5 m.
+- **Prépare.** Mode A, f/4, AF-C, AF zone automatique, détection des visages et des yeux. Sur la vue de dessus, touche « Retour au départ » : Sophia est à environ 6,5 m.
 - **Au 105 mm**, depuis le départ, ramène Sophia au milieu du cadre en glissant dans le viseur, puis déclenche. Elle remplit le cadre de la tête aux hanches ; derrière elle, quelques troncs, très flous.
 - **Au 24 mm**, touche Sophia sur la carte : l'appareil va au plus près, à environ 1,6 m d'elle. Ramène-la au milieu du cadre et déclenche. Sa tête a presque la même taille ; derrière elle, tout le parc, ses arbres et ses bâtiments, nettement moins flous.
 - **Compare** les deux photos à l'écran de revue. Sophia a presque la même taille ; le fond, lui, a changé : au 105 mm, il est grand et réduit à une petite portion du parc ; au 24 mm, petit et large. Le point de vue a changé, pas seulement l'objectif.

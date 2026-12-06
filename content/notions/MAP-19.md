@@ -13,22 +13,22 @@ Toucher le viseur place le point de mise au point à l'endroit touché, comme un
 
 ## Exercice
 
-Dans le simulateur : le sujet change de place dans le cadre, le point doit le suivre. Recharge d'abord la page : l'appareil revient dans sa direction de départ, le point au centre du cadre, et les molettes (ouverture, vitesse, ISO, focale) à leur valeur de départ. Puis, avec le boîtier de départ (Nikon Z 6), sans défi (« Aucun défi : entraînement libre » dans la fenêtre « Défis »), choisis le mode A à f/1.4, ISO 100 avec l'ISO auto activé et la correction d'exposition à « ±0,0 IL », la focale à 35 mm, « AF-C » et « AF point sélectif », vue par vue ; dans la fenêtre « Aperçu », la grille « Tiers (3 × 3) ». Cadre horizontal : une fenêtre plus large que haute, ou le téléphone tenu à l'horizontale.
+Dans le simulateur : le sujet change de place dans le cadre, le point doit le suivre. Recharge d'abord la page : l'appareil revient dans sa direction de départ, le point au centre du cadre, et les molettes (ouverture, vitesse, ISO, focale) à leur valeur de départ. Puis, sans défi (« Aucun défi : entraînement libre » dans la fenêtre « Défis »), choisis le mode A à f/1.4, ISO 100 avec l'ISO auto activé et la correction d'exposition à « ±0,0 IL », la focale à 24 mm, « AF-C » et « AF point sélectif », vue par vue ; dans la fenêtre « Aperçu », la grille « Tiers (3 × 3) ». Cadre horizontal : une fenêtre plus large que haute, ou le téléphone tenu à l'horizontale.
 
-- **Le point au centre.** Il tombe dans le trou entre Sophia, la femme au haut blanc, et Fabienne, qui porte Percy : le bandeau indique « AF-C · Point · 26,7 m », le fond. Quand le bras de Sophia passe sous le point, il passe à 6,7 m : en AF-C, l'appareil fait le point sur ce qui est sous le point, quoi que ce soit.
-- **Le point sur le sujet.** Dennis, l'homme en costume, ne bouge pas ; il est sur la ligne verticale gauche de la grille. Touche sa veste : 6,3 m, zone nette de 5,2 m à 8,0 m.
-- **Recadrer sans déplacer le point.** Fais glisser le viseur jusqu'à ce que Dennis soit sur la ligne verticale droite. Le point est resté sur la ligne gauche, sur le fond : le bandeau indique 500,0 m. Déclenche : le bulletin donne une zone nette de 28,4 m à l'infini ; Dennis, à 6,3 m, est flou.
-- **Déplacer le point.** Touche la veste de Dennis, sur la ligne droite : 6,3 m. Déclenche : zone nette de 5,2 m à 8,0 m, Dennis est net.
-- **Recentrer.** Touche le milieu du cadre : le point revient au centre, et le bandeau donne ce qui s'y trouve (le fond, 27,0 m, mesuré dans cette direction).
+- **Le point au centre.** Il tombe dans le trou entre Sophia, la femme au haut blanc, et Fabienne, qui porte Percy : le bandeau indique « AF-C · Point · 26,7 m », le fond. Quand le bras de Sophia passe sous le point, il passe à 6,6 m, et à 12,4 m quand le promeneur y passe : en AF-C, l'appareil fait le point sur ce qui est sous le point, quoi que ce soit.
+- **Le point sur le sujet.** Dennis, l'homme en costume, ne bouge pas ; il est sur la ligne verticale gauche de la grille. Touche sa veste : 6,4 m, zone nette de 5,0 m à 8,8 m.
+- **Recadrer sans déplacer le point.** Fais glisser le viseur jusqu'à ce que Dennis soit sur la ligne verticale droite. Le point est resté sur la ligne gauche, sur le fond : le bandeau indique plusieurs dizaines de mètres (55,4 m dans notre essai). Déclenche : le bulletin donne une zone nette qui commence à 16 m environ et va à l'infini ; Dennis, à 6,4 m, est flou.
+- **Déplacer le point.** Touche la veste de Dennis, sur la ligne droite : 6,4 m. Déclenche : zone nette de 5,0 m à 8,8 m, Dennis est net.
+- **Recentrer.** Touche le milieu du cadre : le point revient au centre, et le bandeau donne ce qui s'y trouve.
 
 Sur ton boîtier : trouve comment déplacer le collimateur sans quitter le viseur (sur l'EOS R50, active « Toucher/dépl. AF » ; sur le Z 6, le sélecteur secondaire), et comment le remettre au centre (sur l'EOS R50, la touche MENU après la touche de sélection du collimateur AF ; sur le Z 6, le centre du sélecteur secondaire si le réglage f2 le lui donne). Photographie un ami qui se place à gauche, puis au centre, puis à droite du cadre, en déplaçant le collimateur sur son œil à chaque fois, sans recadrer.
 
-Calculs, avec la formule de la zone nette de NET-01 (q = c × N × (S − f) ÷ f², limites S ÷ (1 + q) et S ÷ (1 − q), sans limite arrière quand q atteint 1), pour le Z 6 (flou acceptable c = diagonale du capteur ÷ 1500 = 43,13 ÷ 1500 = 0,02875 mm, comme le simulateur), f = 35 mm et N = 1,414 (f/1.4) :
-- à 6,3 m : q = 0,02875 × 1,414 × 6 265 ÷ 1 225 = 0,208, zone nette de 5,22 m à 7,95 m ;
-- à 26,7 m : q = 0,885, de 14,2 m à 232 m ; le simulateur affiche 233,5 m : loin, la limite arrière bouge vite, et une distance de 26,715 m, que le bandeau affiche 26,7 m, la donne ;
-- à 500 m : q = 16,6, de 28,4 m à l'infini.
+Calculs, avec la formule de la zone nette de NET-01 (q = c × N × (S − f) ÷ f², limites S ÷ (1 + q) et S ÷ (1 − q), sans limite arrière quand q atteint 1), pour le capteur de TutoPhoto (flou acceptable c = diagonale du capteur ÷ 1500 = 26,82 ÷ 1500 = 0,0179 mm, comme le simulateur), f = 24 mm et N = 1,414 (f/1.4) :
+- à 6,4 m : q = 0,0179 × 1,414 × 6 376 ÷ 576 = 0,280, zone nette de 5,00 m à 8,89 m ;
+- à 26,7 m : q = 1,17, plus que 1, de 12,3 m à l'infini ;
+- à 55,4 m : q = 2,43, de 16,1 m à l'infini.
 
-Mesuré dans le site construit (Chromium, fenêtre de 1280 × 800 px), l'appareil dans sa direction de départ : point central à 26,7 m (zone nette de 14,2 m à 233,5 m), ou 6,7 m sur le bras de Sophia ; veste de Dennis à 6,3 m (de 5,2 m à 8,0 m). Après le recadrage : point sur le fond à 500,0 m (de 28,4 m à l'infini) ; veste de Dennis à 6,3 m (de 5,2 m à 8,0 m) ; centre du cadre à 27,0 m.
+Mesuré dans le site construit (Chromium, fenêtre de 1280 × 800 px) le 6 décembre 2026, l'appareil dans sa direction de départ : point central à 26,7 m (zone nette de 12,3 m à l'infini), 6,6 m sur le bras de Sophia, 12,4 m sur le promeneur ; veste de Dennis, sur la ligne gauche, à 6,4 m (de 5,0 m à 8,8 m). Après le recadrage, l'appareil tourné de 0,34 rad vers la gauche, Dennis sur la ligne droite : point sur le fond à 55,4 m (de 16,1 m à l'infini).
 
 ## Situation réelle
 

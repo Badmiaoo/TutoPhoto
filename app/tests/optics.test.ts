@@ -69,7 +69,7 @@ test("flou acceptable : diagonale du capteur / 1500, soit 0,0288 mm pour le Z 6"
 
 test("aux limites de la zone nette, le cercle de confusion vaut le flou acceptable", () => {
   // Par définition des limites : c(proche) = c(lointaine) = flou acceptable, c < flou acceptable entre les deux.
-  // Toutes les focales, toutes les ouvertures, mises au point de 1 à 30 m, pour les trois boîtiers.
+  // Toutes les focales, toutes les ouvertures, mises au point de 1 à 30 m, pour le boîtier simulé et l'exemple plein format.
   for (const body of [BODY, FULL_FRAME_EXAMPLE]) {
     const blur = blurLimitMm(body.sensorWidthMm, body.sensorHeightMm);
     for (const focal of FOCAL_LENGTHS) {
@@ -185,7 +185,7 @@ test("cercle de confusion : (f / N) × f / (S − f) pour un point à l'infini, 
 
 test("la photo et l'aperçu du viseur floutent les limites de la zone nette du flou acceptable, ni plus ni moins", () => {
   // Formule commune (cocAtInfinityMm, cocAt) et zone nette du bulletin (sharpZone) : aux limites proche et lointaine,
-  // le cercle de confusion vaut le flou acceptable, pour les trois boîtiers, toutes les focales et des ouvertures de
+  // le cercle de confusion vaut le flou acceptable, pour le boîtier simulé et l'exemple plein format, toutes les focales et des ouvertures de
   // f/1.4 à f/22.
   for (const body of [BODY, FULL_FRAME_EXAMPLE]) {
     const blur = blurLimitMm(body.sensorWidthMm, body.sensorHeightMm);
