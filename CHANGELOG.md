@@ -12,6 +12,21 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.0.118] - 2026-12-06
+
+Fiches courtes des bases, ligne 1 de la file de la V2 : le zoom pendant la pose et le mouvement volontaire, notion N3 du mouvement. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
+
+### Ajouté
+
+- Fiche MVT-11 (zoom pendant la pose et mouvement volontaire) : déplacer, zoomer ou tourner l'appareil pendant la pose (Wikipedia, « Intentional camera movement » et « Zoom burst ») ; la rotation à 1/8 s de Kazuo Nakahara et le zoom sur les étoiles de Yuta Nakamura (Canon Asie, SNAPSHOT) ; l'exposition d'une pose lente de jour. Section « Simulateur » : il ne bouge ni ne zoome pendant la pose, mais son indicateur donne l'excès de lumière au parc à f/22 (+0,5 IL à 1/8 s, +2,5 IL à 1/2 s), mesuré dans le site construit. Exercice : la vitesse lente au simulateur, puis tourner, zoomer sur des lumières de ville à l'heure bleue et déplacer l'appareil avec ton boîtier.
+- `data/sources.yaml` : quatre entrées (Wikipedia « Intentional camera movement » et « Zoom burst », deux articles SNAPSHOT).
+
+### Modifié
+
+- `data/referentiel/mvt.yaml` : les sources de MVT-11.
+
+Essais : `scripts/validate.py`, `npm run build`, `scripts/changelog.py check` et `scripts/check_public.py --commits all` sans problème ; les citations des nouvelles entrées comparées au texte des pages lues (texte brut des révisions de Wikipedia) ; l'indicateur d'exposition lu dans le site construit, dans Chromium. La CI joue « routine (pages) ». Aucun agent.
+
 ## [1.0.117] - 2026-12-06
 
 Fiches courtes des bases, ligne 1 de la file de la V2 : les étoiles ponctuelles ou filées, notion N3 du mouvement. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
@@ -5312,6 +5327,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.0.118]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.117...v1.0.118
 [1.0.117]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.116...v1.0.117
 [1.0.116]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.115...v1.0.116
 [1.0.115]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.114...v1.0.115

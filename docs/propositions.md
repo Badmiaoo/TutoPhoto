@@ -2015,3 +2015,6 @@ Choix de la version 1.0.116 (fiches des bases) :
 
 Choix de la version 1.0.117 (fiches des bases) :
 1. MVT-09 (étoiles ponctuelles ou filées) seule, sans section « Simulateur » : il n'a ni nuit ni étoiles. L'exercice du référentiel (pose maximale au 14 mm puis au 50 mm) est gardé, sur le papier avec l'EOS R50 à f/2.8 ; les traînées en pixels sont un calcul de TutoPhoto, dit dans la fiche. Que la télécommande BR-E1 enchaîne des poses reste inconnu (« Je ne sais pas ») : son mode d'emploi n'est pas lu.
+
+Choix de la version 1.0.118 (fiches des bases) :
+1. MVT-11 (zoom pendant la pose et mouvement volontaire) seule, avec une section « Simulateur » qui ne montre que l'exposition : il ne bouge ni ne zoome pendant la pose, mais son indicateur donne la vitesse la plus lente sans filtre au parc (1/13 s à f/22) et l'excès à 1/8 s et à 1/2 s ; l'effet des filtres est un calcul de TutoPhoto. L'exercice du référentiel (zoom pendant la pose sur des lumières de ville) est gardé pour le boîtier, avec la rotation de Nakahara et un déplacement vertical.
