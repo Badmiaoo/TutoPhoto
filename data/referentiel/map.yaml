@@ -219,7 +219,7 @@ notions:
       simulator: "Objectif décalé à diagnostiquer sur une mire"
       exercise: "Diagnostiquer et corriger un décalage"
     situations: [SIT-01]
-    sources: [nikon-zr-af-finetune, nikon-z6-af-fine-tune-fr]
+    sources: [canon-usa-af-microadjustment, wikipedia-autofocus, nikon-z6-af-fine-tune-fr, nikon-zr-af-finetune, sony-a6000-af-micro-adj-fr, canon-eos-r50-af-menu-fr, canon-eos-r50-shooting-menu-list-fr, canon-eos-r50-setup-menu-list-fr]
     since: v0.1
   - id: MAP-18
     title: "Bracketing de mise au point"

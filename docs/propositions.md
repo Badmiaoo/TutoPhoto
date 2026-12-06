@@ -2000,3 +2000,6 @@ Choix de la version 1.0.111 (fiches des bases) :
 
 Choix de la version 1.0.112 (fiches des bases) :
 1. MES-13 (système de zones) seule, sans section « Simulateur » : le simulateur n'a pas l'échelle de zones prévue par le référentiel, et sa mesure, une valeur de toute la scène, ne permet pas d'y placer un ton. Source primaire : l'entretien d'Ansel Adams à la Bancroft Library, dont le manuscrit interdit les citations sans autorisation ; la fiche le résume. La règle « zone = 5 plus l'écart de l'indicateur en mesure spot » est une déduction de TutoPhoto, dite comme telle ; la variante sans neige (un drap blanc au soleil) est un choix de TutoPhoto.
+
+Choix de la version 1.0.113 (fiches des bases) :
+1. MAP-17 (réglage précis de l'AF) seule, sans section « Simulateur » : le simulateur n'a pas l'objectif décalé prévu par le référentiel (son autofocus fait le point exactement). L'exercice (un mètre ruban et une carte, sur trépied, cinq photos à pleine ouverture) est une mise en place de TutoPhoto, dite dans la fiche ; les pages lues ne donnent que le trépied, les conditions réelles et la vérification à la lecture. Que le capteur d'autofocus séparé d'un reflex explique le besoin du réglage est une lecture de TutoPhoto, dite comme telle.
