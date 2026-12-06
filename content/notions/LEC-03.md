@@ -35,12 +35,12 @@ Quatre photos à associer à leur courant ou à leur procédé. Pour chacune, ou
 - **Photo C** : [Wikipedia, « The Tetons and the Snake River », révision du 20 octobre 2026](https://en.wikipedia.org/w/index.php?title=The_Tetons_and_the_Snake_River&oldid=1381200293) (source secondaire, lu le 6 décembre 2026).
 - **Photo D** : la vue de Niépce, page citée dans la frise.
 - **Les choix** : héliographie, daguerréotype, pictorialisme, photographie pure.
-- **Deux questions de réglage.** Sur la photo A, une rue de Paris, presque personne : pourquoi ? Sur la photo C, tout est net, du premier plan aux montagnes : quel réglage le permet ?
+- **Deux questions de réglage.** Sur la photo A, une rue de Paris, presque personne : pourquoi ? Sur la photo C, regarde si la rivière au premier plan et les montagnes sont nettes : quel réglage donne une photo nette d'un bout à l'autre ?
 
 Réponses :
 - **A, daguerréotype** : Louis Daguerre, 1838 (ou peut-être 1837). La rue devait être pleine de monde et de chevaux, mais la pose durait quatre à cinq minutes : seules deux personnes immobiles sont restées sur l'image, un cireur de chaussures et son client (certains y voient plutôt une pompe à eau). Elle passe pour la plus ancienne photo conservée où figure un être humain. Ce qui bouge pendant une pose longue disparaît ou se brouille : MVT-07 (page de la photo A).
 - **B, pictorialisme** : Edward Steichen, 1904, une forêt au bord d'un étang et la Lune qui se lève entre les arbres ; les gommes posées à la main donnent au tirage plus d'une couleur (page de la photo B).
-- **C, photographie pure** : Ansel Adams, 1942, en noir et blanc, la Snake River dans le parc national de Grand Teton (page de la photo C). Adams est de ceux qui ont fondé le groupe f/64 et pratiqué la photographie pure (« Group f/64 », « Straight photography ») ; une petite ouverture donne une grande profondeur de champ (NET-01).
+- **C, photographie pure** : Ansel Adams, 1942, en noir et blanc, la Snake River dans le parc national de Grand Teton (page de la photo C). Adams est de ceux qui ont fondé le groupe f/64 et pratiqué la photographie pure (« Group f/64 », « Straight photography ») ; le réglage, c'est une petite ouverture, celle qui a donné son nom au groupe : elle donne une grande profondeur de champ (NET-01). La page de la photo ne dit pas quelle ouverture Adams a prise.
 - **D, héliographie** : Niépce, 1827, une pose de plusieurs heures, peut-être de plusieurs jours.
 
 ## Situation réelle
