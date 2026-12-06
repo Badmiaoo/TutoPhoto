@@ -1894,3 +1894,6 @@ Choix de la version 1.0.76 (fiches des bases) :
 
 Choix de la version 1.0.77 (fiches des bases) :
 1. BOI-13 (mémoire tampon et cartes) seule, sans section « Simulateur » : le référentiel prévoyait un tampon qui se remplit et se vide, que le simulateur n'a pas (ses rafales s'arrêtent à 20 vues). L'exercice du référentiel (format et rafale pour cinq secondes d'action) se calcule avec les nombres du manuel de l'EOS R50 et se vérifie avec son boîtier ; la cadence après le remplissage n'est pas chiffrée par Canon, la fiche le dit. Le temps d'écriture d'un RAW selon la classe de la carte est un calcul de TutoPhoto, donné comme un plafond, d'après la vitesse minimale de la classe.
+
+Choix de la version 1.0.78 (fiches des bases) :
+1. BOI-19 (réduction du bruit en pose longue) seule, sans section « Simulateur » : le référentiel prévoyait une attente simulée et une comparaison avec et sans, que le simulateur n'a pas (pas de traitement, 30 s au plus). L'exercice du référentiel (décider pour une série d'étoiles) devient une série quelconque de poses longues de nuit, les manuels lus ne parlant pas des étoiles ; l'attente se calcule avec la durée maximale que donne Canon, puis se mesure avec son boîtier.
