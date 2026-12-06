@@ -12,6 +12,22 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.0.77] - 2026-12-06
+
+Fiches courtes des bases, ligne 1 de la file de la V2 : une notion N2 du boîtier, la mémoire tampon et les cartes. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
+
+### Ajouté
+
+- Fiche BOI-13 (mémoire tampon et cartes) : la mémoire tampon et ce qui se passe quand elle est pleine (« BUSY » sur l'EOS R50) ; la rafale maximum selon le format (EOS R50, Z 6) et où la lire ; l'écriture sur la carte ; la classe d'une carte SD. Pas de section « Simulateur » : il fait des rafales mais ne simule pas la mémoire tampon. Exercice avec son boîtier : le format et la rafale pour cinq secondes d'action, calculés avec les nombres de Canon, puis mesurés.
+- `data/sources.yaml` : cinq entrées (Canon, cartes compatibles de l'EOS R50 ; Nikon, capacité des cartes mémoire du Z 6 ; Sony, carte mémoire et enregistrement lent de l'A6000 ; SD Association, classes de vitesse).
+
+### Modifié
+
+- `data/referentiel/boi.yaml` : les sources de BOI-13.
+- `data/sources.yaml` : les entrées des pages de l'EOS R50 (qualité d'image, mode d'acquisition, caractéristiques techniques) et du Z 6 (mode de déclenchement) complétées.
+
+Essais : `scripts/validate.py`, `npm run build`, `scripts/changelog.py check` et `scripts/check_public.py --commits all` sans problème ; les citations des libellés et de la fiche comparées au texte des pages lues. La CI joue « routine (pages) ». Aucun agent.
+
 ## [1.0.76] - 2026-12-06
 
 Fiches courtes des bases, ligne 1 de la file de la V2 : deux notions N2 du boîtier, personnaliser les commandes et les modes personnalisés. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
@@ -4649,6 +4665,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.0.77]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.76...v1.0.77
 [1.0.76]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.75...v1.0.76
 [1.0.75]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.74...v1.0.75
 [1.0.74]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.73...v1.0.74
