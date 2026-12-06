@@ -2849,13 +2849,16 @@ async function runProfile(browser, name, base, say, report) {
       name: "défis",
       simulator: true,
       photo: true,
-      start: (s0) => ({ autoIso: false, previewDepthOfField: false, iso: s0.iso + 18, shutter: s0.shutter + 16 }),
+      // Au 35 mm depuis la version 1.0.125 : au 50 mm, le cadre vertical de l'APS-C (profil Android) ne fait que
+      // 6,5 × 14,9 / 50 ≈ 1,9 m de large au groupe, et Dennis, à 1 m de l'axe, en sortait (« manqués : Dennis », CI
+      // de la version 1.0.125) ; au 35 mm, 2,8 m.
+      start: (s0) => ({ autoIso: false, previewDepthOfField: false, iso: s0.iso + 18, shutter: s0.shutter + 16, focalIndex: s0.focalIndex - 1 }),
       run: async () => {
         // Défis (SIT-05, SIT-01), zone automatique avec détection des yeux : mise au point sur l'œil de Sophia, vers
-        // 6,6 m. À f/8 et 50 mm, zone nette d'environ 4 m à 17 m : le groupe y est (SIT-05 réussi). À f/22, la distance
-        // hyperfocale vaut 2500 / (22 × 0,02875) ≈ 4 m : mise au point à 6,6 m, la zone nette va jusqu'à l'infini et le
-        // fond photo est net (SIT-01 à reprendre), quel que soit le cadrage (vertical sur le profil Android, où la
-        // poubelle sort du cadre).
+        // 6,6 m. À f/8 et 35 mm, zone nette d'environ 3,7 m à 28 m (flou acceptable de l'APS-C, 0,0179 mm) : le groupe
+        // y est (SIT-05 réussi). À f/22, la distance hyperfocale vaut 35² / (22 × 0,0179) ≈ 3,1 m : mise au point à
+        // 6,6 m, la zone nette va jusqu'à l'infini et le fond photo est net (SIT-01 à reprendre), quel que soit le
+        // cadrage (vertical sur le profil Android, où la poubelle sort du cadre).
         const challengeShot = async (id, during = null, first = null) => {
           await page.click("#challenge-button");
           await page.check(`#challenge-dialog input[name="challenge"][value="${id}"]`);
