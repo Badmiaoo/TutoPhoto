@@ -1921,3 +1921,6 @@ Choix de la version 1.0.85 (fiches des bases) :
 
 Choix de la version 1.0.86 (fiches des bases) :
 1. BOI-18 (traitements internes) seule, sans section « Simulateur » : le référentiel prévoyait des options avec un avant/après, que le simulateur n'a pas (son grain est un bruit brut, sans réduction). La fiche s'appuie sur les manuels de l'EOS R50, du Nikon Z f et du Sony α6000, et sur Wikipedia, « Raw image format » ; elle renvoie aux fiches des corrections de l'objectif (OPT-07, OPT-08, OPT-09, NET-04) plutôt que de les répéter. Dire que le menu Lecture de l'EOS R50 n'a pas de traitement RAW vient de la liste de ce menu dans le manuel. L'exercice du référentiel se fait avec son boîtier.
+
+Choix de la version 1.0.87 (fiches des bases) :
+1. OPT-10 (piqué) seule, sans section « Simulateur » : le référentiel prévoyait des profils d'objectifs au piqué variable, que le simulateur n'a pas (son objectif fictif a le même piqué partout, sans diffraction). La fiche s'appuie sur trois articles de Canon Asie, une page de Nikon États-Unis sur les courbes FTM et le manuel de l'EOS R50 ; l'ouverture la plus nette citée vient d'un seul essai, de deux 50 mm, et la fiche le dit. Le conseil de juger le piqué sur un sujet plat est une déduction de TutoPhoto, dite comme telle. L'exercice du référentiel se fait avec son boîtier, au centre et dans un coin.

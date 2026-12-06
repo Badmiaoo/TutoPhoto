@@ -12,6 +12,21 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.0.87] - 2026-12-06
+
+Fiches courtes des bases, ligne 1 de la file de la V2 : une notion N2 d'optique, le piqué. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
+
+### Ajouté
+
+- Fiche OPT-10 (piqué) : lire une courbe FTM, du centre vers les bords ; la douceur de la pleine ouverture, l'ouverture la plus nette d'un essai de Canon (f/5.6 et f/8), la perte par diffraction ; ne pas confondre piqué et profondeur de champ ; l'optimiseur d'objectif de l'EOS R50. Pas de section « Simulateur » : son objectif fictif a le même piqué partout. Exercice : trouver l'ouverture la plus nette de son objectif, au centre et dans un coin.
+- `data/sources.yaml` : trois entrées (Canon Asie, optimiseur d'objectif et essai de deux 50 mm ; Nikon États-Unis, courbes FTM).
+
+### Modifié
+
+- `data/referentiel/opt.yaml` : les sources d'OPT-10 ; `data/sources.yaml` : deux entrées relues (Canon Asie, « f/8 » ; manuel de l'EOS R50, correction des aberrations).
+
+Essais : `scripts/validate.py`, `npm run build`, `scripts/changelog.py check` et `scripts/check_public.py --commits all` sans problème ; les citations des entrées comparées au texte des pages lues. La CI joue « routine (pages) ». Aucun agent.
+
 ## [1.0.86] - 2026-12-06
 
 Fiches courtes des bases, ligne 1 de la file de la V2 : une notion N2 du boîtier, les traitements internes. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
@@ -4803,6 +4818,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.0.87]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.86...v1.0.87
 [1.0.86]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.85...v1.0.86
 [1.0.85]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.84...v1.0.85
 [1.0.84]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.83...v1.0.84
