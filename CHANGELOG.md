@@ -12,6 +12,23 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.0.124] - 2026-12-06
+
+Fiches courtes des bases, ligne 1 de la file de la V2 : bascule et décentrement, point sans parallaxe, les deux dernières notions N3 de l'optique dans le périmètre. Toutes les notions du périmètre ont désormais une fiche : la ligne 1 de la file est finie. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
+
+### Ajouté
+
+- Fiche OPT-13 (bascule et décentrement) : pourquoi les verticales penchent, le décentrement et la bascule (Canon Asie, deux articles SNAPSHOT ; Wikipedia, « Tilt–shift photography »), comment garder des verticales droites sans objectif à décentrement (appareil droit, puis « Recadrer »), l'effet miniature de l'EOS R50 (manuel). Pas de section « Simulateur » : ni décentrement, ni bascule, ni bâtiment dans le parc. Exercice : la distance pour un bâtiment de 10 m à 18 mm, calculée, puis trois photos.
+- Fiche OPT-17 (point sans parallaxe) : la parallaxe, le centre de la pupille d'entrée, comment le trouver (PanoTools ; Wikipedia, « Entrance pupil »), le mode Photo panoramique de l'EOS R50 (manuel). Section « Simulateur » : l'appareil tourne autour de son point sans parallaxe, la vue de dessus montre la parallaxe. Exercice : voir la parallaxe dans le simulateur (calculée : environ 12°), puis la chercher sur trépied.
+- `data/sources.yaml` : sept entrées (deux articles SNAPSHOT, deux pages du manuel de l'EOS R50, PanoTools, deux révisions de Wikipedia).
+
+### Modifié
+
+- `data/referentiel/opt.yaml` : les sources d'OPT-13 et d'OPT-17 ; hugin-nopar (manuel de Hugin, derrière un contrôle anti-robots) n'est plus citée que par le domaine.
+- `data/sources.yaml` : le menu Lecture de l'EOS R50 relu pour OPT-13.
+
+Essais : `scripts/validate.py`, `npm run build` (177 fiches), `scripts/changelog.py check` et `scripts/check_public.py --commits all` sans problème ; les citations des fiches et des entrées comparées au texte des pages lues ; dans le site construit, la rotation et le déplacement de l'appareil regardés en copies d'écran. La CI joue « routine (pages) ». Aucun agent.
+
 ## [1.0.123] - 2026-12-06
 
 Fiches courtes des bases, ligne 1 de la file de la V2 : multiplicateurs, bagues allonge et bonnettes, notion N3 de l'optique. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
@@ -5416,6 +5433,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.0.124]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.123...v1.0.124
 [1.0.123]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.122...v1.0.123
 [1.0.122]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.121...v1.0.122
 [1.0.121]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.120...v1.0.121

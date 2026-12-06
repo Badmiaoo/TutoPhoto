@@ -2033,3 +2033,7 @@ Choix de la version 1.0.122 (fiches des bases) :
 
 Choix de la version 1.0.123 (fiches des bases) :
 1. OPT-14 (multiplicateurs, bagues allonge et bonnettes) seule, sans section « Simulateur » (le simulateur n'a aucun de ces accessoires) ; l'exercice du référentiel, choisir entre multiplicateur, bonnette et recadrage, se fait sur le papier, pour trois photos, avec la bague en plus ; la source cic-closeup (Cambridge in Colour), illisible derrière un contrôle anti-robots, est remplacée par Wikipedia, « Extension tube » et « Close-up lens ».
+
+Choix de la version 1.0.124 (fiches des bases) :
+1. OPT-13 et OPT-17 en une version, deux fiches courtes. OPT-13 sans section « Simulateur » ; l'exercice du référentiel (un bâtiment aux verticales parallèles) se fait avec un objectif ordinaire, appareil droit puis recadrage, calcul à l'appui, et l'effet miniature de l'EOS R50 remplace la bascule. OPT-17 avec une section « Simulateur » sans la rotule du référentiel : l'appareil du simulateur tourne autour de son point sans parallaxe, et la vue de dessus montre la parallaxe ; la source hugin-nopar, illisible derrière un contrôle anti-robots, est remplacée par la page « No-parallax point » du wiki de PanoTools et par Wikipedia.
+2. La ligne 1 de la file est finie : la suivante que rien n'arrête est la ligne 3, en commençant par le boîtier unique APS-C (la ligne 2, le Sujet 40, attend l'essai T21).
