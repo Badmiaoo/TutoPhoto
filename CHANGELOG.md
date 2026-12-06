@@ -12,6 +12,21 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.0.89] - 2026-12-06
+
+Fiches courtes des bases, ligne 1 de la file de la V2 : une notion N2 de la lumière, le flash de débouchage. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
+
+### Ajouté
+
+- Fiche LUM-13 (flash de débouchage) : pourquoi la correction d'exposition ne suffit pas à contre-jour ; l'exposition fait le fond, la correction au flash fait le sujet ; doser l'éclair ; les limites en plein jour (vitesse de synchronisation, portée du flash intégré, lumière dure). Pas de section « Simulateur » : il n'a pas de flash. Exercice : déboucher un visage à contre-jour, avec son boîtier.
+- `data/sources.yaml` : cinq entrées (Canon Asie, trois articles sur le flash intégré ; manuels du Z 6 et de l'α6000 en français, correction du flash).
+
+### Modifié
+
+- `data/referentiel/lum.yaml` : les sources de LUM-13 ; `data/sources.yaml` : cinq entrées relues (manuel de l'EOS R50 : flash intégré, réglages du flash, caractéristiques techniques ; modes de flash du Z 6 et de l'α6000).
+
+Essais : `scripts/validate.py`, `npm run build`, `scripts/changelog.py check` et `scripts/check_public.py --commits all` sans problème ; les citations des entrées comparées au texte des pages lues. La CI joue « routine (pages) ». Aucun agent.
+
 ## [1.0.88] - 2026-12-06
 
 Fiches courtes des bases, ligne 1 de la file de la V2 : une notion N2 du boîtier, l'entretien et le capteur. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
@@ -4833,6 +4848,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.0.89]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.88...v1.0.89
 [1.0.88]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.87...v1.0.88
 [1.0.87]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.86...v1.0.87
 [1.0.86]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.85...v1.0.86

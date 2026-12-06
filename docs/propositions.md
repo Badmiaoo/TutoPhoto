@@ -1927,3 +1927,6 @@ Choix de la version 1.0.87 (fiches des bases) :
 
 Choix de la version 1.0.88 (fiches des bases) :
 1. BOI-24 (entretien et capteur) seule, sans section « Simulateur » : le référentiel prévoyait des poussières visibles à f/16 sur un ciel, que le simulateur n'a pas. La fiche s'appuie sur la leçon de Canon Asie sur le nettoyage du capteur et sur les manuels de l'EOS R50, du Nikon Z f et du Sony α6000 ; dire que l'EOS R50 n'a pas de nettoyage du capteur dans son menu vient de la liste de son menu Configuration. La correction par logiciel est seulement nommée (retouche hors du périmètre). L'exercice du référentiel, diagnostiquer des taches sur une série, se fait avec son boîtier, par le test du ciel de Canon.
+
+Choix de la version 1.0.89 (fiches des bases) :
+1. LUM-13 (flash de débouchage) seule, sans section « Simulateur » : le référentiel prévoyait un dosage entre flash et ambiance, que le simulateur n'a pas (pas de flash). La fiche s'appuie sur trois articles de Teppei Kohno pour Canon Asie et sur les manuels de l'EOS R50, du Z 6 et de l'α6000 ; l'exercice se fait à contre-jour plutôt que face au plein soleil, le cas que décrivent les sources ; la portée du flash intégré (environ 1 m à f/5.6 et 100 ISO) est un calcul de TutoPhoto, d'après le nombre guide.
