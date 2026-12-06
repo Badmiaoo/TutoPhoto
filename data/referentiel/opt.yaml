@@ -137,6 +137,7 @@ notions:
       simulator: "Décentrement et bascule de l'objectif virtuel, plan de netteté inclinable"
       exercise: "Bâtiment aux verticales parallèles"
     situations: [SIT-16, SIT-32]
+    sources: [wikipedia-tilt-shift-photography, canon-asia-shift-function-tilt-shift, canon-asia-tilt-function-tilt-shift, canon-eos-r50-creative-filters-fr, canon-eos-r50-playback-menu-fr]
     since: v0.1
   - id: OPT-14
     title: "Multiplicateurs, bagues allonge et bonnettes"
@@ -178,5 +179,5 @@ notions:
       simulator: "Rotule panoramique en 3D, axe de rotation réglable"
       exercise: "Régler l'axe pour assembler un panorama avec un premier plan proche"
     situations: [SIT-30]
-    sources: [hugin-nopar]
+    sources: [panotools-no-parallax-point, wikipedia-entrance-pupil, canon-eos-r50-panorama-fr]
     since: v0.2
