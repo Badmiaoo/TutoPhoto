@@ -1924,3 +1924,6 @@ Choix de la version 1.0.86 (fiches des bases) :
 
 Choix de la version 1.0.87 (fiches des bases) :
 1. OPT-10 (piqué) seule, sans section « Simulateur » : le référentiel prévoyait des profils d'objectifs au piqué variable, que le simulateur n'a pas (son objectif fictif a le même piqué partout, sans diffraction). La fiche s'appuie sur trois articles de Canon Asie, une page de Nikon États-Unis sur les courbes FTM et le manuel de l'EOS R50 ; l'ouverture la plus nette citée vient d'un seul essai, de deux 50 mm, et la fiche le dit. Le conseil de juger le piqué sur un sujet plat est une déduction de TutoPhoto, dite comme telle. L'exercice du référentiel se fait avec son boîtier, au centre et dans un coin.
+
+Choix de la version 1.0.88 (fiches des bases) :
+1. BOI-24 (entretien et capteur) seule, sans section « Simulateur » : le référentiel prévoyait des poussières visibles à f/16 sur un ciel, que le simulateur n'a pas. La fiche s'appuie sur la leçon de Canon Asie sur le nettoyage du capteur et sur les manuels de l'EOS R50, du Nikon Z f et du Sony α6000 ; dire que l'EOS R50 n'a pas de nettoyage du capteur dans son menu vient de la liste de son menu Configuration. La correction par logiciel est seulement nommée (retouche hors du périmètre). L'exercice du référentiel, diagnostiquer des taches sur une série, se fait avec son boîtier, par le test du ciel de Canon.

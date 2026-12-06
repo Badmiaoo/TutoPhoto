@@ -12,6 +12,21 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.0.88] - 2026-12-06
+
+Fiches courtes des bases, ligne 1 de la file de la V2 : une notion N2 du boîtier, l'entretien et le capteur. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
+
+### Ajouté
+
+- Fiche BOI-24 (entretien et capteur) : d'où viennent les taches du capteur et comment les reconnaître ; le nettoyage par vibration (Z f), la soufflette (EOS R50, α6000), ne jamais toucher le capteur ; moins de poussière au changement d'objectif ; les données d'effacement des poussières ; nettoyer objectif et écran ; la condensation. Pas de section « Simulateur » : il n'a pas de poussière. Exercice : le test du ciel de Canon, avec son boîtier.
+- `data/sources.yaml` : sept entrées (Canon Asie, nettoyage du capteur ; manuel de l'EOS R50, menu Configuration et données d'effacement des poussières ; manuel du Z f, entretien et photo de correction poussière ; manuel de l'α6000, mode nettoyage et nettoyage ; en français pour les manuels).
+
+### Modifié
+
+- `data/referentiel/boi.yaml` : les sources de BOI-24 ; `data/sources.yaml` : une entrée relue (manuel de l'EOS R50, précautions d'utilisation).
+
+Essais : `scripts/validate.py`, `npm run build`, `scripts/changelog.py check` et `scripts/check_public.py --commits all` sans problème ; les citations des entrées comparées au texte des pages lues. La CI joue « routine (pages) ». Aucun agent.
+
 ## [1.0.87] - 2026-12-06
 
 Fiches courtes des bases, ligne 1 de la file de la V2 : une notion N2 d'optique, le piqué. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
@@ -4818,6 +4833,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.0.88]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.87...v1.0.88
 [1.0.87]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.86...v1.0.87
 [1.0.86]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.85...v1.0.86
 [1.0.85]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.84...v1.0.85
