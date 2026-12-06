@@ -184,6 +184,7 @@ notions:
       simulator: "Tampon qui se remplit et se vide"
       exercise: "Choisir format et rafale pour cinq secondes d'action"
     situations: [SIT-07, SIT-08, SIT-38]
+    sources: [nikon-z6-release-mode-fr, canon-eos-r50-image-quality-fr, canon-eos-r50-drive-fr, canon-eos-r50-specifications-fr, nikon-z6-card-capacity-fr, sony-a6000-memory-card-fr, sony-a6000-slow-recording-fr, sd-association-speed-class, canon-eos-r50-compatible-cards-fr]
     since: v0.1
   - id: BOI-14
     title: "Types d'obturateur"
