@@ -1837,3 +1837,6 @@ Choix de la version 1.0.57 (fiches des bases) :
 
 Choix de la version 1.0.58 (fiches des bases) :
 1. MAP-21 (retouche manuelle en AF) seule, sans section « Simulateur » : le simulateur n'a pas de bague de mise au point. L'exercice du référentiel (reprendre un point accroché sur un grillage) se fait sur son boîtier ; les pages lues de Canon et de Sony ne disent pas comment l'autofocus repart après une retouche : la fiche demande de le vérifier.
+
+Choix de la version 1.0.59 (fiches des bases) :
+1. MAP-20 (collimateur selon l'orientation) seule, sans section « Simulateur » : le simulateur n'a pas ce réglage. Le boîtier simulé, l'EOS R50, ne l'a pas non plus (son menu AF), ni l'A6000 (sommaire du manuel) : l'exercice du référentiel (enchaîner sans replacer le collimateur) vaut pour un boîtier qui l'a, comme le Z 6 ou l'EOS R5 ; sur les autres, la fiche fait replacer le collimateur après chaque rotation.

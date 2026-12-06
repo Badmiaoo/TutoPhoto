@@ -12,6 +12,21 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.0.59] - 2026-12-06
+
+Fiches courtes des bases, ligne 1 de la file de la V2 : une notion N2 de la mise au point, le collimateur selon l'orientation. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
+
+### Ajouté
+
+- Fiche MAP-20 (collimateur selon l'orientation) : un collimateur retenu pour le cadrage horizontal et pour chaque sens du cadrage vertical, d'après le réglage a6 du Nikon Z 6 et « Collim. AF lié orientation » de l'EOS R5 ; le menu AF de l'EOS R50 et le sommaire du manuel de l'A6000 n'ont pas ce réglage. Sans section « Simulateur » : le simulateur ne l'a pas. Exercice sur son boîtier : enchaîner des portraits en horizontal et en vertical.
+- `data/sources.yaml` : deux entrées (personnalisation des fonctions AF de l'EOS R5 en français, réglage a6 du Z 6).
+
+### Modifié
+
+- `data/referentiel/map.yaml` : les sources de MAP-20 (la page anglaise de l'EOS R5 reste citée par d'autres notions).
+- `data/sources.yaml` : les libellés du menu AF de l'EOS R50 et du manuel de l'A6000 complétés.
+- `docs/etat-des-travaux.md`, `docs/propositions.md` : l'état, le choix.
+
 ## [1.0.58] - 2026-12-06
 
 Fiches courtes des bases, ligne 1 de la file de la V2 : une notion N2 de la mise au point, la retouche manuelle en AF. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
@@ -4367,6 +4382,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.0.59]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.58...v1.0.59
 [1.0.58]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.57...v1.0.58
 [1.0.57]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.56...v1.0.57
 [1.0.56]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.55...v1.0.56
