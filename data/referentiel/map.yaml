@@ -269,5 +269,5 @@ notions:
       simulator: "Menu des options du collimateur, effet sur la vitesse de déplacement"
       exercise: "Configurer le collimateur pour passer d'un bord à l'autre en un geste"
     situations: [SIT-08, SIT-38]
-    sources: [nikon-z8-focus-points-used, nikon-z8-focus-point-wrap-around, canon-r5ii-af-area]
+    sources: [nikon-z6-a5-fr, nikon-z6-a9-fr, nikon-z6-f2-fr, canon-eos-r50-af-menu-fr, canon-eos-r50-custom-functions-list-fr, canon-eos-r50-af-area-fr, canon-eos-r50-custom-buttons-fr, sony-a6000-help-guide-fr, sony-a6000-focus-area-fr, nikon-z8-focus-points-used, nikon-z8-focus-point-wrap-around, canon-r5ii-af-area]
     since: v0.2
