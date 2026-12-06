@@ -12,6 +12,20 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.0.49] - 2026-12-06
+
+Fiches courtes des bases, ligne 1 de la file de la V2 : une notion N2 de la netteté, l'hyperfocale. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
+
+### Ajouté
+
+- Fiche NET-03 (hyperfocale) : ses deux définitions, sa formule, ce qui la fait varier, un exemple au 18 mm à f/8 sur l'EOS R50 (2,3 m). Section « Simulateur » : l'indicateur d'équilibre et la vue de dessus donnent la zone nette, le fond est à 500 m. Exercice dans le simulateur : net de 1,5 m à l'infini, point sur le fond (2,3 m – ∞) puis sur le sol vers 3,9 m (1,4 m – ∞), puis f/5.6 (1,8 m – ∞), mesurés dans le site construit.
+- `data/sources.yaml` : Wikipedia, « Hyperfocal distance » ; Canon Asie, SNAPSHOT, l'article sur f/8.
+
+### Modifié
+
+- `data/referentiel/net.yaml` : les sources de NET-03, sa tâche « Sourcer les affirmations » retirée.
+- `docs/etat-des-travaux.md`, `docs/propositions.md` : l'état et le choix.
+
 ## [1.0.48] - 2026-12-06
 
 Fiches courtes des bases, ligne 1 de la file de la V2 : une notion N2 de l'exposition, le bracketing. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
@@ -4218,6 +4232,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.0.49]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.48...v1.0.49
 [1.0.48]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.47...v1.0.48
 [1.0.47]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.46...v1.0.47
 [1.0.46]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.45...v1.0.46
