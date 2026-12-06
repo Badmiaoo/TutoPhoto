@@ -1852,3 +1852,6 @@ Choix de la version 1.0.62 (fiches des bases) :
 
 Choix de la version 1.0.63 (fiches des bases) :
 1. BOI-34 (zone d'image, recadrage APS-C, zoom numérique) seule, sans section « Simulateur » : le simulateur n'a ni zone d'image ni zoom numérique. L'exercice du référentiel (recadrer dans le boîtier ou au développement, pour un oiseau lointain) garde son cas, avec le téléconvertisseur de l'EOS R50, sans traiter la retouche ; il commence par un calcul de champ et de pixels et finit par un essai chez soi. Les pixels d'où vient l'image au téléconvertisseur (6 millions à 2x) sont un calcul, Canon ne les donne pas.
+
+Choix de la version 1.0.64 (fiches des bases) :
+1. BOI-31 (réduction du scintillement) seule, sans section « Simulateur » : le simulateur n'a ni lampe qui scintille ni cette fonction. Les LED tiennent au guide de l'α7 IV. L'exercice du référentiel (une série homogène sous un éclairage qui scintille) devient un cas à corriger, un gymnase éclairé aux LED, puis un essai chez soi. La page du Z f est remplacée par celle du Z 6 en français, qui dit la même chose.
