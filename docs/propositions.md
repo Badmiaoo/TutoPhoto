@@ -1822,3 +1822,6 @@ Choix de la version 1.0.52 (fiches des bases) :
 
 Choix de la version 1.0.53 (fiches des bases) :
 1. MAP-10 (suivi du sujet) seule, sans section « Simulateur » : le simulateur ne suit que les visages, sans obstacle ni réglage de sensibilité. L'exercice du référentiel (un cycliste qui passe derrière un poteau) se fait sur son boîtier, avec le réglage a3 du Z 6 sur 5 puis sur 1.
+
+Choix de la version 1.0.54 (fiches des bases) :
+1. MES-12 (mesure spot liée au collimateur) seule, sans section « Simulateur » : le simulateur n'a pas de mode de mesure. L'option de Fujifilm vient du manuel du X-S20, un hybride, au lieu du compact X100T. Comme la mesure spot de l'EOS R50 et de l'A6000 reste au centre, l'exercice du référentiel (un visage décentré, sans mémoriser) commence par un essai qui dit si sa mesure spot suit le collimateur, et se fait avec mémorisation sur ces deux boîtiers.

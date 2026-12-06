@@ -12,6 +12,21 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.0.54] - 2026-12-06
+
+Fiches courtes des bases, ligne 1 de la file de la V2 : une notion N2 de l'exposition, la mesure spot liée au collimateur. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
+
+### Ajouté
+
+- Fiche MES-12 (mesure spot liée au collimateur) : la mesure spot du Nikon Z 6 centrée sur le point AF sélectionné, celle de l'EOS R50 et de l'A6000 au centre, le réglage « Spot Metering Point » de l'α7 IV et « INTERLOCK SPOT AE & FOCUS AREA » du Fujifilm X-S20. Sans section « Simulateur » : le simulateur n'a pas de mode de mesure. Exercice sur son boîtier : vérifier si sa mesure spot suit le collimateur, puis exposer un visage décentré à contre-jour.
+- `data/sources.yaml` : trois pages du manuel du Fujifilm X-S20.
+
+### Modifié
+
+- `data/referentiel/mes.yaml` : les sources de MES-12 ; sa tâche sur l'option de Fujifilm est retirée, traitée par le manuel du X-S20.
+- `data/sources.yaml` : cinq libellés complétés (α7 IV, mesure du Z 6, caractéristiques et mesure de l'EOS R50, mesure de l'A6000) ; la note de l'entrée du X100T, dont la page se lit maintenant, gardée pour `docs/architecture.md`.
+- `docs/etat-des-travaux.md`, `docs/propositions.md`, `docs/questions-ouvertes.md` : l'état, le choix, la question de MES-12 close.
+
 ## [1.0.53] - 2026-12-06
 
 Fiches courtes des bases, ligne 1 de la file de la V2 : une notion N2 de la mise au point, le suivi du sujet. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
@@ -4291,6 +4306,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.0.54]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.53...v1.0.54
 [1.0.53]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.52...v1.0.53
 [1.0.52]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.51...v1.0.52
 [1.0.51]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.50...v1.0.51
