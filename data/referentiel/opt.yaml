@@ -126,8 +126,8 @@ notions:
     notes:
       - "Angle de Brewster = arctan(n), compté depuis la perpendiculaire à la surface : verre n ≈ 1,5 donne 56,3° ; eau n ≈ 1,33 donne 53,1° (calcul refait le 7 novembre 2026). Depuis la surface : 90 − 56,3 = 33,7° pour le verre et 90 − 53,1 = 36,9° pour l'eau, d'où « environ 35° », dans la plage « about 30 to 40° » de wikipedia-polarizing-filter (calcul refait le 22 novembre 2026)."
     todo:
-      - "Doubler par une source primaire la polarisation du ciel, maximale à 90° du soleil, et l'angle des reflets : la seule source est une révision de Wikipedia, source secondaire."
-    sources: [wikipedia-polarizing-filter]
+      - "Sourcer l'angle des reflets (environ 35° au-dessus de la surface, sans effet de face) par une source primaire : la seule source est une révision de Wikipedia, source secondaire ; la fiche n'en parle pas. La polarisation du ciel, maximale à 90° du soleil, est doublée par Canon (canon-snapshot-polarizing-filter-sky, lu le 6 décembre 2026)."
+    sources: [canon-snapshot-polarizing-filter-sky, canon-snapshot-lens-faq-nd-filter, canon-snapshot-lens-filters-techniques, canon-eos-r50-p-fr, wikipedia-polarizing-filter]
     since: v0.1
   - id: OPT-13
     title: "Bascule et décentrement"
