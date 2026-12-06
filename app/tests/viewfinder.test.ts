@@ -6,7 +6,8 @@
 // mesure toujours leur dessin dans la page.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { BODIES, findBody } from "../src/camera/bodies";
+import { BODY } from "../src/camera/bodies";
+import { FULL_FRAME_EXAMPLE } from "./fullFrameExample";
 import { FOCAL_LENGTHS } from "../src/camera/exposure";
 import { fieldOfView } from "../src/camera/optics";
 import { GRIDS, cameraFov, frameFor, gridLines, isGridKind } from "../src/camera/viewfinder";
@@ -26,7 +27,7 @@ const CANVASES: readonly [number, number][] = [
 ];
 
 test("cadre : le plus grand aux proportions du capteur qui tient dans le canevas, centré", () => {
-  for (const body of BODIES) {
+  for (const body of [BODY, FULL_FRAME_EXAMPLE]) {
     const ratio = body.sensorWidthMm / body.sensorHeightMm;
     for (const [w, h] of CANVASES) {
       const frame = frameFor(w, h, body);
@@ -43,7 +44,7 @@ test("cadre : le plus grand aux proportions du capteur qui tient dans le canevas
 });
 
 test("exemple : canevas de 1280 × 800, Z 6 : cadre horizontal de 800 × 35,9 / 23,9 ≈ 1201,7 px de large", () => {
-  const frame = frameFor(1280, 800, findBody("nikon"));
+  const frame = frameFor(1280, 800, FULL_FRAME_EXAMPLE);
   assert.equal(frame.portrait, false);
   assert.equal(frame.height, 800);
   assertClose(frame.width, (800 * 35.9) / 23.9, 1e-9, "largeur");
@@ -52,7 +53,7 @@ test("exemple : canevas de 1280 × 800, Z 6 : cadre horizontal de 800 × 35,9 / 
 });
 
 test("champ de vue : le cadre montre le champ du grand côté du capteur ; le canevas, plus grand, voit un peu plus", () => {
-  for (const body of BODIES) {
+  for (const body of [BODY, FULL_FRAME_EXAMPLE]) {
     for (const focal of FOCAL_LENGTHS) {
       const sensorFov = fieldOfView(body.sensorWidthMm, focal);
       for (const [w, h] of CANVASES) {

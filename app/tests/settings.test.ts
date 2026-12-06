@@ -55,7 +55,6 @@ function assertInitial(settings: Readonly<Settings>, what: string): void {
   assert.deepEqual(
     rest,
     {
-      brand: "nikon",
       exposureMode: "M",
       compensation: 0,
       autoIso: true,
@@ -100,7 +99,6 @@ const CASES: Record<SettingKey, [accepted: unknown[], refused: unknown[]]> = {
   shutter: [[0, 35, 51], [-1, 52, 35.5, "35"]],
   iso: [[0, 18], [-1, 19, "0"]],
   focalIndex: [[0, 4, 9], [-1, 10, 4.5]],
-  brand: [["nikon", "sony", "canon"], ["pentax", "fujifilm", "Nikon", "", null, 1]],
   exposureMode: [["M", "A", "S"], ["P", "m", "", undefined]],
   compensation: [[-15, -1, 0, 1, 15], [-16, 16, 1.5, "3", null, true]],
   autoIso: [[true, false], ["true", 1, 0, null]],
@@ -139,11 +137,10 @@ test("écriture refusée : réglage inconnu ou valeur refusée, une exception et
   store.subscribe(() => calls++);
   assert.throws(() => store.set({ clRate: 6 }), /Valeur refusée pour le réglage clRate : 6/);
   // Une valeur valide avant une valeur refusée, dans la même écriture : rien n'est pris.
-  assert.throws(() => store.set({ brand: "canon", compensation: 1.5 }), /compensation : 1.5/);
+  assert.throws(() => store.set({ clRate: 4, compensation: 1.5 }), /compensation : 1.5/);
   assert.throws(() => store.set({ lang: "en" } as unknown as Partial<Settings>), /Réglage inconnu : lang/);
   assert.equal(store.all(), before);
   assert.deepEqual(store.all(), initialSettings());
-  assert.equal(store.get("brand"), "nikon");
   assert.equal(calls, 0);
   assert.deepEqual(memory.writes, []);
 });
@@ -156,7 +153,6 @@ test("aller et retour avec la mémoire : mêmes clés, mêmes champs, dans le m�
     shutter: 51,
     iso: 18,
     focalIndex: 9,
-    brand: "canon",
     exposureMode: "A",
     compensation: -2,
     autoIso: false,
@@ -177,10 +173,11 @@ test("aller et retour avec la mémoire : mêmes clés, mêmes champs, dans le m�
     reviewDisplay: "highlights",
   };
   store.set(chosen);
-  // Les chaînes qu'écrivaient saveBody, savePreview (ui/cameraPanel.ts) et next (ui/reviewInfo.ts) à la version 0.4.8.
+  // Les chaînes qu'écrivaient saveBody, savePreview (ui/cameraPanel.ts) et next (ui/reviewInfo.ts) à la version 0.4.8,
+  // sans le champ « brand » depuis la version 1.0.125 (un seul boîtier).
   assert.equal(
     memory.getItem(BOX),
-    '{"brand":"canon","focusMode":"continuous","areaMode":"wideL","detection":"animal","release":"cl","clRate":4,"timerDelay":5,"exposureMode":"A","compensation":-2,"autoIso":false,"maxIso":12,"minShutter":33}',
+    '{"focusMode":"continuous","areaMode":"wideL","detection":"animal","release":"cl","clRate":4,"timerDelay":5,"exposureMode":"A","compensation":-2,"autoIso":false,"maxIso":12,"minShutter":33}',
   );
   assert.equal(memory.getItem(PREVIEW), '{"all":false,"brightness":false,"noise":true,"depthOfField":false,"balance":false,"grid":"thirdsDiagonals"}');
   assert.equal(memory.getItem(REVIEW), '{"display":"highlights"}');
@@ -206,7 +203,6 @@ test("écriture : une clé en entier quand l'un de ses réglages change ; rien a
   const memory = new MemoryStorage({ [BOX]: '{"brand":"pentax","clRate":4}' });
   const store = new SettingsStore(memory);
   assert.deepEqual(memory.writes, []);
-  assert.equal(store.get("brand"), "nikon");
   assert.equal(store.get("clRate"), 4);
   store.set({ aperture: 3, focalIndex: 8 });
   assert.deepEqual(memory.writes, []);
@@ -216,30 +212,30 @@ test("écriture : une clé en entier quand l'un de ses réglages change ; rien a
   assert.deepEqual(memory.writes, [PREVIEW]);
   store.set({ release: "cl", clRate: 5 });
   assert.deepEqual(memory.writes, [PREVIEW, BOX]);
-  // La clé s'écrit en entier : la marque refusée est remplacée par la valeur de départ, comme saveBody le faisait.
+  // La clé s'écrit en entier, avec les seuls champs de la table : la marque, que la version 1.0.125 ne lit plus, disparaît.
   assert.equal(
     memory.getItem(BOX),
-    '{"brand":"nikon","focusMode":"single","areaMode":"point","detection":"faceEye","release":"cl","clRate":5,"timerDelay":10,"exposureMode":"M","compensation":0,"autoIso":true,"maxIso":18,"minShutter":30}',
+    '{"focusMode":"single","areaMode":"point","detection":"faceEye","release":"cl","clRate":5,"timerDelay":10,"exposureMode":"M","compensation":0,"autoIso":true,"maxIso":18,"minShutter":30}',
   );
-  store.set({ reviewDisplay: "histograms", grid: "thirds", brand: "sony" });
+  store.set({ reviewDisplay: "histograms", grid: "thirds", focusMode: "continuous" });
   assert.deepEqual(memory.writes, [PREVIEW, BOX, BOX, PREVIEW, REVIEW]);
 });
 
 test("relecture de la mémoire écrite avant le magasin : formats des versions 0.3.13 à 0.4.8", () => {
   const read = (items: Record<string, string>) => readSettings(new MemoryStorage(items));
-  // Version 0.4.8 (et depuis 0.3.80) : douze champs ; ici, après le choix du Sony A6000.
+  // Version 0.4.8 (et de 0.3.80 à 1.0.124) : douze champs ; ici, après le choix du Sony A6000. La marque est ignorée
+  // depuis la version 1.0.125 (un seul boîtier), comme « format » avant elle.
   const v048 = read({
     [BOX]: '{"brand":"sony","focusMode":"single","areaMode":"point","detection":"faceEye","release":"single","clRate":3,"timerDelay":10,"exposureMode":"M","compensation":0,"autoIso":true,"maxIso":18,"minShutter":30}',
   });
-  assertInitial({ ...v048, brand: "nikon" }, "0.4.8");
-  assert.equal(v048.brand, "sony");
+  assertInitial(v048, "0.4.8");
   // Versions 0.3.36 à 0.3.79 : treize champs, dont « format », ignoré : le boîtier de la marque.
   const v0379 = read({
     [BOX]: '{"brand":"canon","format":"ff","focusMode":"continuous","areaMode":"auto","detection":"face","release":"timer","clRate":5,"timerDelay":2,"exposureMode":"S","compensation":3,"autoIso":false,"maxIso":9,"minShutter":45}',
   });
   assert.deepEqual(
-    [v0379.brand, v0379.focusMode, v0379.areaMode, v0379.detection, v0379.release, v0379.clRate, v0379.timerDelay],
-    ["canon", "continuous", "auto", "face", "timer", 5, 2],
+    [v0379.focusMode, v0379.areaMode, v0379.detection, v0379.release, v0379.clRate, v0379.timerDelay],
+    ["continuous", "auto", "face", "timer", 5, 2],
   );
   assert.deepEqual([v0379.exposureMode, v0379.compensation, v0379.autoIso, v0379.maxIso, v0379.minShutter], ["S", 3, false, 9, 45]);
   // Version 0.3.13 : la marque et le format seulement ; le reste garde sa valeur de départ.
@@ -247,15 +243,15 @@ test("relecture de la mémoire écrite avant le magasin : formats des versions 0
   assertInitial(v0313, "0.3.13");
   // Version 0.3.26 (AF-S ou AF-C, MAP-04) : trois champs ; versions 0.3.27 et 0.3.28 (modes de zone, MAP-05) : quatre.
   const v0326 = read({ [BOX]: '{"brand":"canon","format":"ff","focusMode":"continuous"}' });
-  assertInitial({ ...v0326, brand: "nikon", focusMode: "single" }, "0.3.26");
-  assert.deepEqual([v0326.brand, v0326.focusMode], ["canon", "continuous"]);
+  assertInitial({ ...v0326, focusMode: "single" }, "0.3.26");
+  assert.equal(v0326.focusMode, "continuous");
   const v0328 = read({ [BOX]: '{"brand":"sony","format":"ff","focusMode":"single","areaMode":"wideS"}' });
-  assertInitial({ ...v0328, brand: "nikon", areaMode: "point" }, "0.3.28");
-  assert.deepEqual([v0328.brand, v0328.areaMode], ["sony", "wideS"]);
+  assertInitial({ ...v0328, areaMode: "point" }, "0.3.28");
+  assert.equal(v0328.areaMode, "wideS");
   // Versions 0.3.29 à 0.3.32 (détection des yeux et zone automatique, MAP-09) : cinq champs.
   const map09 = read({ [BOX]: '{"brand":"sony","format":"apsc","focusMode":"single","areaMode":"auto","detection":"off"}' });
-  assertInitial({ ...map09, brand: "nikon", areaMode: "point", detection: "faceEye" }, "MAP-09");
-  assert.deepEqual([map09.brand, map09.areaMode, map09.detection], ["sony", "auto", "off"]);
+  assertInitial({ ...map09, areaMode: "point", detection: "faceEye" }, "MAP-09");
+  assert.deepEqual([map09.areaMode, map09.detection], ["auto", "off"]);
   // Versions 0.3.33 à 0.3.35 (modes de déclenchement, BOI-12) : huit champs.
   const v0335 = read({ [BOX]: '{"brand":"nikon","format":"apsc","focusMode":"continuous","areaMode":"wideL","detection":"animal","release":"chx","clRate":1,"timerDelay":20}' });
   assertInitial({ ...v0335, focusMode: "single", areaMode: "point", detection: "faceEye", release: "single", clRate: 3, timerDelay: 10 }, "0.3.35");
@@ -288,14 +284,14 @@ test("relecture : champ par champ, une valeur refusée ou une clé illisible lai
   assertInitial(refused, "valeurs refusées");
   // Une valeur refusée ne touche pas ses voisines.
   const mixed = read({ [BOX]: '{"brand":"canon","clRate":9,"timerDelay":20}', [PREVIEW]: '{"noise":false,"grid":"golden"}' });
-  assert.deepEqual([mixed.brand, mixed.clRate, mixed.timerDelay, mixed.previewNoise, mixed.grid], ["canon", 3, 20, false, "none"]);
+  assert.deepEqual([mixed.clRate, mixed.timerDelay, mixed.previewNoise, mixed.grid], [3, 20, false, "none"]);
   // Un objet que JavaScript ne sait pas convertir en texte, pour le mode de zone : la version 0.4.8 levait une exception
   // à sa validation (hasOwnProperty, « Cannot convert object to primitive value »), et les neuf champs suivants gardaient
   // leur valeur de départ ; ils sont lus (relecture de la version 0.4.9, R2).
   const object = read({ [BOX]: '{"brand":"sony","areaMode":{"toString":1},"release":"cl","clRate":5,"exposureMode":"S","compensation":4}' });
   assert.deepEqual(
-    [object.brand, object.areaMode, object.release, object.clRate, object.exposureMode, object.compensation],
-    ["sony", "point", "cl", 5, "S", 4],
+    [object.areaMode, object.release, object.clRate, object.exposureMode, object.compensation],
+    ["point", "cl", 5, "S", 4],
   );
   // JSON illisible dans une clé : ses réglages gardent leur valeur de départ, les autres clés sont lues.
   const broken = read({ [BOX]: '{"brand":', [PREVIEW]: '{"grid":"thirds"}', [REVIEW]: '{"display":"highlights"' });
@@ -318,39 +314,39 @@ test("mémoire indisponible : les réglages changent quand même, pour la page e
     const store = new SettingsStore(storage);
     const seen: SettingKey[][] = [];
     store.subscribe((changed) => seen.push([...changed]));
-    store.set({ brand: "sony", previewAll: false });
-    assert.equal(store.get("brand"), "sony");
+    store.set({ focusMode: "continuous", previewAll: false });
+    assert.equal(store.get("focusMode"), "continuous");
     assert.equal(store.get("previewAll"), false);
-    assert.deepEqual(seen, [["brand", "previewAll"]]);
+    assert.deepEqual(seen, [["focusMode", "previewAll"]]);
   }
 });
 
 test("abonnement : une fois par écriture qui change quelque chose, avec les réglages changés", () => {
   const store = new SettingsStore(null);
   const first = store.all();
-  const seen: { changed: SettingKey[]; brand: string }[] = [];
-  const unsubscribe = store.subscribe((changed) => seen.push({ changed: [...changed].sort(), brand: store.get("brand") }));
-  store.set({ brand: "canon", iso: 3 });
-  store.set({ brand: "canon" });
+  const seen: { changed: SettingKey[]; release: string }[] = [];
+  const unsubscribe = store.subscribe((changed) => seen.push({ changed: [...changed].sort(), release: store.get("release") }));
+  store.set({ release: "cl", iso: 3 });
+  store.set({ release: "cl" });
   store.set({});
   store.set({ focusMode: "continuous" });
   assert.deepEqual(seen, [
-    { changed: ["brand", "iso"], brand: "canon" },
-    { changed: ["focusMode"], brand: "canon" },
+    { changed: ["iso", "release"], release: "cl" },
+    { changed: ["focusMode"], release: "cl" },
   ]);
   // L'objet lu avant reste celui d'avant : chaque changement crée un nouvel objet, figé.
-  assert.equal(first.brand, "nikon");
+  assert.equal(first.release, "single");
   assert.ok(Object.isFrozen(first) && Object.isFrozen(store.all()));
   assert.notEqual(store.all(), first);
   unsubscribe();
-  store.set({ brand: "sony" });
+  store.set({ release: "timer" });
   assert.equal(seen.length, 2);
   // Un abonné qui se désabonne pendant la notification n'empêche pas les suivants d'être prévenus.
   let later = 0;
   const off = store.subscribe(() => off());
   store.subscribe(() => later++);
-  store.set({ brand: "nikon" });
-  store.set({ brand: "canon" });
+  store.set({ release: "ch" });
+  store.set({ release: "chx" });
   assert.equal(later, 2);
 });
 

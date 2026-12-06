@@ -100,7 +100,7 @@ test("réglages courants : la photo suit ce que retient l'appareil, avec le boî
   // ISO 100, s = 40,5, et l'appareil prend 1/400 s (s = 41) ; avec +1 IL, s = 49,5 − 3 − 9 = 37,5, d'où 1/200 s
   // (s = 38, le cran qui assombrit), et la légende « A · f/4 · 1/200 s · ISO 100 (auto) · corr. +1,0 IL · 50 mm ». La
   // vitesse choisie, celle de départ (1/100 s), n'est pas celle que retient l'appareil.
-  const s = settings({ exposureMode: "A", autoIso: true, aperture: aperture("4"), iso: iso("100"), compensation: 3, brand: "canon", focalIndex: FOCAL_LENGTHS.indexOf(50) });
+  const s = settings({ exposureMode: "A", autoIso: true, aperture: aperture("4"), iso: iso("100"), compensation: 3, focalIndex: FOCAL_LENGTHS.indexOf(50) });
   assert.equal(s.shutter, shutterIndexOf("1/100"));
   const current = currentSettings(s, FRAME, PARK_EV100);
   assert.equal(current.summary, "A · f/4 · 1/200 s · ISO 100 (auto) · corr. +1,0 IL · 50 mm");

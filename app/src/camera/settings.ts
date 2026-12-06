@@ -9,20 +9,20 @@
 //
 // Mémoire du navigateur : les clés, les champs et les valeurs qu'écrivaient ui/cameraPanel.ts et ui/reviewInfo.ts
 // avant ce module (version 0.4.8), pour que les réglages déjà mémorisés restent :
-// - « tutophoto.boitier » : brand, focusMode, areaMode, detection, release, clRate, timerDelay, exposureMode,
-//   compensation, autoIso, maxIso, minShutter ;
+// - « tutophoto.boitier » : focusMode, areaMode, detection, release, clRate, timerDelay, exposureMode,
+//   compensation, autoIso, maxIso, minShutter (et brand jusqu'à la version 1.0.124) ;
 // - « tutophoto.apercu » : all, brightness, noise, depthOfField, balance, grid ;
 // - « tutophoto.revue » : display.
 // Comme avant : quand l'un de ses réglages change, une clé s'écrit en entier, ses champs dans cet ordre ; rien ne
 // s'écrit au chargement. À la lecture, chaque champ est validé seul : absent, inconnu ou d'un autre type, il laisse la
 // valeur de départ ; une clé absente ou illisible (JSON invalide), ou une mémoire indisponible, les laisse toutes. Un
 // champ que la table ne connaît pas est ignoré, comme « format », que les versions 0.3.13 à 0.3.79 écrivaient avec la
-// marque (le boîtier se choisissait alors par sa marque et son format) : le boîtier de la marque est retenu.
+// marque, et « brand », qui choisissait le boîtier jusqu'à la version 1.0.124 : il n'y a plus qu'un boîtier
+// (camera/bodies.ts).
 // Non mémorisées, comme avant : les molettes (ouverture, vitesse, ISO, focale), remises à leur valeur de départ à
 // chaque chargement. Le défi choisi (« tutophoto.defi ») n'est pas un réglage du boîtier : il reste dans
 // ui/challenges.ts, avec le paramètre « ?defi= » de l'adresse.
 
-import { BODIES, type Brand } from "./bodies";
 import { DEFAULT_FOCAL_INDEX, DEFAULT_SETTINGS, FOCAL_LENGTHS, SCALES, shutterIndexOf } from "./exposure";
 import { COMPENSATION_RANGE, type ExposureMode } from "./exposureModes";
 import type { Detection } from "./faces";
@@ -76,7 +76,6 @@ export interface Settings {
   iso: number;
   focalIndex: number;
   // « tutophoto.boitier ».
-  brand: Brand;
   exposureMode: ExposureMode;
   /** Correction d'exposition, en tiers d'IL. */
   compensation: number;
@@ -134,8 +133,6 @@ export const SETTINGS: { readonly [K in SettingKey]: Spec<Settings[K]> } = {
   shutter: { initial: DEFAULT_SETTINGS.shutter, valid: index(0, SCALES.shutter - 1) },
   iso: { initial: DEFAULT_SETTINGS.iso, valid: index(0, SCALES.iso - 1) },
   focalIndex: { initial: DEFAULT_FOCAL_INDEX, valid: index(0, FOCAL_LENGTHS.length - 1) },
-  // Un boîtier par marque (camera/bodies.ts) : une marque sans boîtier n'est pas permise.
-  brand: { initial: "nikon", valid: oneOf(BODIES.map((body) => body.brand)) },
   exposureMode: { initial: "M", valid: oneOf(Object.keys(EXPOSURE_MODES)) },
   // La correction d'exposition ne se remet pas à zéro à l'extinction du Z 6 [nikon-z6-exposure-compensation] : elle
   // est mémorisée.
@@ -171,7 +168,6 @@ export const STORAGE: readonly { readonly key: string; readonly fields: readonly
   {
     key: "tutophoto.boitier",
     fields: [
-      ["brand", "brand"],
       ["focusMode", "focusMode"],
       ["areaMode", "areaMode"],
       ["detection", "detection"],

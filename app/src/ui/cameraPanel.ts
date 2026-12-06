@@ -16,7 +16,7 @@
 import type { Engine } from "@babylonjs/core/Engines/engine";
 import type { Scene } from "@babylonjs/core/scene";
 import type { UniversalCamera } from "@babylonjs/core/Cameras/universalCamera";
-import { findBody } from "../camera/bodies";
+import { BODY } from "../camera/bodies";
 import { FOCAL_LENGTHS, SCALES, apertureValue, isoLabel, isoValue } from "../camera/exposure";
 import type { ResolvedExposure } from "../camera/exposureModes";
 import type { ViewfinderNoise } from "../camera/noise";
@@ -46,7 +46,6 @@ const REFRESH: Record<SettingKey, "panel" | "release" | "focus" | "none"> = {
   shutter: "panel",
   iso: "panel",
   focalIndex: "panel",
-  brand: "panel",
   exposureMode: "panel",
   compensation: "panel",
   autoIso: "panel",
@@ -144,7 +143,7 @@ export class CameraPanel {
     for (const button of el.panel.querySelectorAll<HTMLButtonElement>("button[data-dial]")) {
       button.addEventListener("click", () => this.step(button.dataset.dial as Dial, Number(button.dataset.step)));
     }
-    this.bodyDialog = new BodyDialog({ button: el.bodyButton, dialog: el.bodyDialog }, settings);
+    this.bodyDialog = new BodyDialog({ button: el.bodyButton, dialog: el.bodyDialog });
     this.preview = new PreviewDialog({ button: el.previewButton, dialog: el.previewDialog, badge: el.previewBadge }, settings);
     settings.subscribe((changed) => this.settingsChanged(changed));
     engine.onResizeObservable.add(() => this.applyView());
@@ -286,7 +285,7 @@ export class CameraPanel {
   }
 
   private body() {
-    return findBody(this.settings.get("brand"));
+    return BODY;
   }
 
   /** « + » augmente la valeur affichée : nombre f, durée de pose, ISO, focale. */

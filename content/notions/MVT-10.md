@@ -9,7 +9,7 @@
 
 ## Simulateur
 
-- **La rafale.** Les cadences sont celles du Nikon Z 6 quel que soit le boîtier choisi : Continu L de 1 à 5 vues par seconde, Continu H à 5,5, Continu H (étendu) à 12. Chaque vue est calculée à son instant ; l'écran de revue fait défiler la série, avec l'écart de chaque vue au début de la rafale (« +0,18 s »). Limite de TutoPhoto : 20 vues par rafale (BOI-12).
+- **La rafale.** Les cadences sont celles du Nikon Z 6, dont TutoPhoto garde encore les noms et les réglages : Continu L de 1 à 5 vues par seconde, Continu H à 5,5, Continu H (étendu) à 12. Chaque vue est calculée à son instant ; l'écran de revue fait défiler la série, avec l'écart de chaque vue au début de la rafale (« +0,18 s »). Limite de TutoPhoto : 20 vues par rafale (BOI-12).
 - **Pas de retard au déclenchement.** Dans TutoPhoto, la vue est prise à l'instant même de l'appui, et le déclencheur n'a pas de mi-course : en AF-C, la mise au point est refaite à chaque vue, sans délai. C'est un choix du simulateur, plus simple que le réel, non sourcé. La mémoire tampon n'est pas simulée.
 - **Le chien.** Il fait l'aller-retour à 3,5 m/s, de profil, à environ 9 m de la position de départ, de 5 m à gauche à 5 m à droite du milieu de son trajet. Il repasse donc au même endroit, dans le même sens, toutes les 5,7 s environ (aller et retour, 20 m, à 3,5 m/s). Son passage est prévisible : c'est ce qui permet d'anticiper.
 
@@ -17,7 +17,7 @@
 
 La fiche du référentiel propose de capter le ballon au contact du pied ; la scène du parc n'a pas de ballon : l'exercice prend le chien.
 
-- **Préparer.** Boîtier « Canon EOS R50 », réglages de départ, « Retour au départ » sur la vue de dessus, focale 50 mm. Mode S, 1/1250 s, ISO auto ; AF-C, AF zone automatique, « Détection des animaux » (MAP-04, MAP-05, MAP-09) ; déclenchement « Continu H (5,5 vps) ». Ne tourne pas l'appareil. L'indicateur affiche « S · −0,2 IL », f/2.2 à ISO 100, et, chien visé, « chien : net, traînée sous la limite (1,0 px sur la photo) ». À 1/1000 s, la vitesse de la recette de SIT-06, écrite pour le Z 6, l'EOS R50, aux photosites plus serrés (22,3 mm pour 6000 pixels, contre 35,9 mm pour 6048 au Z 6), laisse une traînée de 1,3 px, au-delà de la limite de 1,2 px : d'où 1/1250 s (MVT-01).
+- **Préparer.** Réglages de départ, « Retour au départ » sur la vue de dessus, focale 50 mm. Mode S, 1/1250 s, ISO auto ; AF-C, AF zone automatique, « Détection des animaux » (MAP-04, MAP-05, MAP-09) ; déclenchement « Continu H (5,5 vps) ». Ne tourne pas l'appareil. L'indicateur affiche « S · −0,2 IL », f/2.2 à ISO 100, et, chien visé, « chien : net, traînée sous la limite (1,0 px sur la photo) ». À 1/1000 s, la traînée est de 1,3 px, au-delà de la limite de 1,2 px : d'où 1/1250 s, la vitesse de la recette de SIT-06 (MVT-01).
 - **Observer.** Regarde le chien passer deux ou trois fois. Le groupe le cache par moments ; repère l'endroit où il passe dégagé, entre l'homme en costume et Sophia. L'instant voulu : sa tête dans cet espace libre.
 - **Vue par vue.** Mets le déclenchement sur « Vue par vue » et fais une seule photo, au moment où tu le vois dans l'espace. Regarde où il est sur la photo.
 - **En rafale.** Reviens à « Continu H (5,5 vps) ». Garde le doigt sur « Déclencher » de juste avant qu'il n'arrive dans l'espace jusqu'à ce qu'il en sorte (un simple clic ne prend qu'une vue). Fais défiler la série et garde la meilleure vue. Puis recommence en « Continu H (étendu) (12 vps) » : plus de vues, plus serrées, plus de tri.

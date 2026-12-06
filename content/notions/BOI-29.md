@@ -20,9 +20,9 @@ Après chaque photo, l'écran de revue la montre entière, avec une légende : r
 
 La fiche du référentiel propose de trier cinq photos nettes ou floues, en lecture, sans ordinateur. Dans TutoPhoto, trois photos suffisent ; avec ton boîtier, fais-en cinq.
 
-- **Dans TutoPhoto, prépare.** Recharge la page. Dans la fenêtre « Exposition », choisis « A : Auto à priorité ouverture » et règle f/2.8 ; laisse ISO 100, la focale de 50 mm et le Nikon Z 6. Au départ, la mise au point est en « AF-S : AF ponctuel » et « AF point sélectif ».
-- **Photo 1.** Touche le visage de Dennis, l'homme en costume gris, dans le viseur : la mise au point se verrouille à 6,3 m, et la vue de dessus donne une zone nette de 5,2 m à 7,9 m. Déclenche.
-- **Photo 2.** Touche la poubelle, à droite : la mise au point se verrouille à 10,1 m, zone nette de 7,6 m à 15,1 m ; Dennis, à 6,3 m, en sort. Déclenche.
-- **Photo 3.** Garde ce verrou et passe à f/8 : la zone nette va de 5,3 m à 141,3 m ; Dennis y entre. Déclenche.
-- **Trie.** Après chaque photo, avant de lire la légende, touche le visage de Dennis sur la photo et regarde-le à 100 % : net ou flou ? Puis lis la légende et le bulletin pour vérifier. Calculs de la zone nette : voir NET-01.
+- **Dans TutoPhoto, prépare.** Recharge la page. Dans la fenêtre « Exposition », choisis « A : Auto à priorité ouverture » et règle f/2.8 ; laisse ISO 100 et passe la focale à 35 mm. Au départ, la mise au point est en « AF-S : AF ponctuel » et « AF point sélectif ».
+- **Photo 1.** Touche le visage de Dennis, l'homme en costume gris, dans le viseur : la mise au point se verrouille à 6,3 m, et la vue de dessus donne une zone nette de 5,0 m à 8,5 m. Déclenche.
+- **Photo 2.** Touche la poubelle, à droite : la mise au point se verrouille à 10,1 m, zone nette de 7,2 m à 17,4 m ; Dennis, à 6,3 m, en sort. Déclenche.
+- **Photo 3.** Garde ce verrou et passe à f/8 : la zone nette va de 4,7 m à l'infini ; Dennis y entre. Déclenche.
+- **Trie.** Après chaque photo, avant de lire la légende, touche le visage de Dennis sur la photo et regarde-le à 100 % : net ou flou ? Puis lis la légende et le bulletin pour vérifier. Calculs de la zone nette : voir NET-01 ; chiffres mesurés le 6 décembre 2026 dans le site construit.
 - **Avec ton boîtier.** Vise un sujet à quelques mètres devant un fond lointain. Fais cinq photos : certaines avec la mise au point sur le sujet, d'autres sur le fond. En lecture, agrandis sur le sujet de la première, puis passe aux autres au même endroit (la molette principale sur le Z 6) : range chaque photo en nette ou floue. Puis affiche l'histogramme d'une photo (touche INFO sur l'EOS R50 ; commande DISP sur le Z 6, si la page « Histogramme RVB » est cochée dans « Options de visualisation », au menu Visualisation).

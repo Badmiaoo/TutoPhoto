@@ -112,11 +112,11 @@
 //   paramètre ?defi= est retiré de l'adresse une fois mémorisé, et après « Aucun défi » puis un rechargement, le
 //   bouton dit « Défis » (constat COD-03, version 0.3.72) ;
 // - mémoire des réglages (magasin de réglages, constat ARC-02, version 0.4.9) : des réglages mémorisés, changés dans
-//   les fenêtres avant ce chargement pour le défi SIT-06 (Sony A6000, mode A, correction +0,7 IL, ISO auto coupé,
+//   les fenêtres avant ce chargement pour le défi SIT-06 (mode A, correction +0,7 IL, ISO auto coupé,
 //   plafond ISO 1600, vitesse minimale 1/60 s, Continu L à 4 vues par seconde, retardateur de 5 s, AF-S, zone large (L),
 //   détection des animaux, bruit et profondeur de champ du viseur coupés, grille des tiers, histogrammes à l'écran de
 //   revue), sont écrits dans tutophoto.boitier, tutophoto.apercu et tutophoto.revue avec les champs d'avant le magasin,
-//   dans le même ordre, puis relus au chargement (fenêtres, boutons du boîtier, de la mise au point et du
+//   sans la marque depuis la version 1.0.125 (un seul boîtier), dans le même ordre, puis relus au chargement (fenêtres, boutons du boîtier, de la mise au point et du
 //   déclenchement, bouton « Infos ») ; pendant le chargement, rien n'est écrit dans ces trois clés (écritures comptées
 //   par un script posé avant lui) ;
 // - l'activité LUM-02 (activites/LUM-02/) : la fiche y mène ; l'exemple « Grande fenêtre » (120 cm à 200 cm) donne une
@@ -216,9 +216,8 @@
 //   l'appareil, de plus de 0,01 rad : ses commandes sont rattachées après le calcul (relecture de la version 0.3.63) ;
 // - collimateurs (MAP-06), en AF-C et point sélectif : un toucher en haut à droite du cadre (à 99 % de sa largeur et
 //   1 % de sa hauteur) ramène le point dans la zone couverte par l'autofocus, au plus près du point touché, et cette
-//   zone mesure 90 % × 90 % du cadre avec le Nikon Z 6 et avec le Sony A6000 (celle du Z 6, faute de pourcentage
-//   sourcé), 90 % × 100 % avec le Canon EOS R50, grand et petit côtés échangés en cadre vertical ; avec l'EOS R50,
-//   elle passe à 100 % × 100 % en zone automatique, où un toucher en haut à droite reste où il est touché, et revient
+//   zone mesure 90 % × 100 % du cadre avec le Canon EOS R50, seul boîtier depuis la version 1.0.125, grand et petit
+//   côtés échangés en cadre vertical ; elle passe à 100 % × 100 % en zone automatique, où un toucher en haut à droite reste où il est touché, et revient
 //   à 90 % × 100 % en point sélectif, le point ramené dedans (version 0.3.80) ;
 // - en fin de profil (constat INT-06 de l'audit, version 0.3.64) : aucun problème affiché à la fin du parcours, la
 //   ligne de diagnostic étant relue avant le rechargement du simulateur pour le défi SIT-06, qui l'efface, et après
@@ -1188,7 +1187,6 @@ const LAYOUT_STEPS = [
   ["zone automatique", () => document.querySelector('input[name="areaMode"][value="auto"]').click()],
   ["Continu H (étendu)", () => document.querySelector('input[name="release"][value="chx"]').click()],
   ["retardateur", () => document.querySelector('input[name="release"][value="timer"]').click()],
-  ["Canon EOS R50", () => document.querySelector('input[name="brand"][value="canon"]').click()],
   [
     "mode A avec une correction",
     () => {
@@ -1231,7 +1229,6 @@ const LAYOUT_STEPS = [
       select.value = "0";
       select.dispatchEvent(new Event("change"));
       document.querySelector('input[name="exposureMode"][value="M"]').click();
-      document.querySelector('input[name="brand"][value="nikon"]').click();
       document.querySelector('input[name="release"][value="single"]').click();
       document.querySelector('input[name="areaMode"][value="point"]').click();
       document.querySelector('input[name="focusMode"][value="single"]').click();
@@ -1285,8 +1282,8 @@ async function checkPhoneLayout(browser, base, check) {
     }
     const changes = (key) => states.filter((s, i) => i > 0 && s[key] !== states[i - 1][key]).map((s) => `${s.step} : ${s[key]}`);
     const mains = states.map((s) => s.main);
-    // Le cadre suit les proportions du capteur : avec l'EOS R50 (22,3 × 14,9 mm, rapport 1,497 ; Z 6 : 1,502), il change
-    // d'un pixel au plus. On vérifie qu'il garde son sens et son grand côté, à 1,5 px près.
+    // Le cadre suit les proportions du capteur, qui ne changent plus depuis la version 1.0.125 (un seul boîtier). On
+    // vérifie qu'il garde son sens et son grand côté, à 1,5 px près.
     const shapes = new Set(states.map((s) => (s.frameW >= s.frameH ? "horizontal" : "vertical")));
     const longs = states.map((s) => Math.max(s.frameW, s.frameH));
     const frameMoved = shapes.size > 1 || Math.max(...longs) - Math.min(...longs) > 1.5;
@@ -1972,7 +1969,7 @@ async function runProfile(browser, name, base, say, report) {
         check("mise au point : AF-S et point sélectif par défaut (Z 6)", /^AF-S · Point · /.test(afDefault), afDefault);
 
         // Le rendu est à la densité de l'écran, plafonnée à 2 (version 0.3.53 : pixels calculés = pixels CSS ×
-        // min(densité, 2)), et le cadre a les proportions du capteur (Nikon Z 6 : 35,9 / 23,9).
+        // min(densité, 2)), et le cadre a les proportions du capteur (Canon EOS R50 : 22,3 / 14,9).
         await page.waitForTimeout(500);
         const geometry = await page.evaluate(() => {
           const c = document.getElementById("scene");
@@ -1984,7 +1981,7 @@ async function runProfile(browser, name, base, say, report) {
           Math.abs(geometry.rw - geometry.cw * Math.min(geometry.dpr, 2)) <= 2 && Math.abs(geometry.rh - geometry.ch * Math.min(geometry.dpr, 2)) <= 2,
           `${geometry.rw}×${geometry.rh} rendu, ${geometry.cw}×${geometry.ch} affiché, densité ${geometry.dpr}, plafond 2`,
         );
-        check("cadre aux proportions du capteur", Math.abs(geometry.ratio - 35.9 / 23.9) < 0.02, `rapport ${geometry.ratio.toFixed(3)}, attendu ${(35.9 / 23.9).toFixed(3)}`);
+        check("cadre aux proportions du capteur", Math.abs(geometry.ratio - 22.3 / 14.9) < 0.02, `rapport ${geometry.ratio.toFixed(3)}, attendu ${(22.3 / 14.9).toFixed(3)}`);
 
         const viewfinder = await page.evaluate(() => ({ h: document.getElementById("scene").clientHeight, vh: window.innerHeight }));
         check("viseur assez grand", viewfinder.h >= 0.35 * viewfinder.vh, `${viewfinder.h} px de haut, fenêtre de ${viewfinder.vh} px`);
@@ -2094,7 +2091,7 @@ async function runProfile(browser, name, base, say, report) {
         // (DOME_RADIUS, app/src/scene.ts) : c = A × f × (D − S) / (D × (S − f)),
         // A = f / N [wikipedia-circle-of-confusion], N = √2 (apertureValue, app/src/camera/exposure.ts), S la distance de
         // mise au point de la légende (verrouillée par le toucher du sol, plus haut), ramené à la photo de 1500 px de grand
-        // côté (PHOTO_LONG_SIDE, app/src/camera/optics.ts) pour les 35,9 mm du Z 6 (app/src/camera/bodies.ts). Seuil : de
+        // côté (PHOTO_LONG_SIDE, app/src/camera/optics.ts) pour les 22,3 mm de l'EOS R50 (app/src/camera/bodies.ts). Seuil : de
         // 85 à 115 %. Essai de cette séquence pour la version 0.4.8 (CHANGELOG.md), photo arrêtée de force après 64, 97 ou
         // 256 rendus, mise au point à 5,8 m : de 98,6 à 99,2 % du flou attendu ; avec l'ancien ordre, 49,9 % à 64 rendus
         // et 60,7 % à 97.
@@ -2137,7 +2134,7 @@ async function runProfile(browser, name, base, say, report) {
           const focusMatch = /(?:mise au point|verrouillée) à (\d+,\d) m/.exec(wide.caption);
           const focusM = focusMatch ? Number(focusMatch[1].replace(",", ".")) : NaN;
           const f = 135;
-          const expected = ((((f / Math.SQRT2) * f * (500 - focusM)) / (500 * (focusM * 1000 - f))) * 1500) / 35.9;
+          const expected = ((((f / Math.SQRT2) * f * (500 - focusM)) / (500 * (focusM * 1000 - f))) * 1500) / 22.3;
           const measured = blurDiameter(reference, wide, margin);
           const ratio = measured / expected;
           const renders = /(\d+(?:\/\d+)?) rendus, calculée en ([\d,]+) s/.exec(wide.caption);
@@ -2157,7 +2154,10 @@ async function runProfile(browser, name, base, say, report) {
       id: "bruit",
       name: "bruit du viseur et de l'indicateur",
       simulator: true,
-      start: () => ({ autoIso: false }),
+      // Au 18 mm depuis la version 1.0.125 : le capteur APS-C du boîtier unique cadre plus serré que celui du Z 6, et au
+      // 50 mm la tête de Sophia, animée, et celle du promeneur entraient dans le quart haut du viseur, que frameNoise
+      // compare d'une image à l'autre (« aperçu coupé : pas de bruit » à 1,65, essai de la version 1.0.125).
+      start: (s0) => ({ autoIso: false, focalIndex: s0.focalIndex - 4 }),
       run: async () => {
         // Point de mise au point sur le sol, immobile, en bas du cadre, pour comparer le bruit à deux ISO.
         // Le premier toucher du viseur dit aussi comment la page le reçoit : en pointerdown de type « touch » sur les
@@ -2502,7 +2502,7 @@ async function runProfile(browser, name, base, say, report) {
         // de la loupe et une zone de la photo entière sont réduites à 12 × 4 cases, et l'écart est la moyenne, sur les
         // cases, de la différence de luminance en valeur absolue (niveaux de 0 à 255). L'écart est pris avec la zone
         // touchée, puis avec la zone du centre. La place d'une zone dans la photo entière vient de la taille de l'image
-        // complète du Nikon Z 6 (24,5 millions de pixels, capteur de 35,9 × 23,9 mm : sensorPixels,
+        // complète du Canon EOS R50 (24,2 millions de pixels, capteur de 22,3 × 14,9 mm : sensorPixels,
         // app/src/camera/bodies.ts) et de celle de la fenêtre, qui est à 100 % ; calcul de magnify
         // (app/src/ui/shutter.ts). Cette taille est écrite ici en dur. Avec un autre boîtier par défaut, la zone serait
         // fausse et le contrôle réussirait encore : la relecture de la version 0.3.62 l'a mesuré, hors de la routine,
@@ -2595,10 +2595,10 @@ async function runProfile(browser, name, base, say, report) {
           const gap = (a, b) => a.reduce((sum, value, i) => sum + Math.abs(value - b[i]), 0) / a.length;
           const loupe = await load(document.getElementById("review-image").src);
           const photo = await load(document.getElementById("review-save").href);
-          const long = Math.sqrt((24.5e6 * 35.9) / 23.9);
+          const long = Math.sqrt((24.2e6 * 22.3) / 14.9);
           const portrait = photo.naturalHeight > photo.naturalWidth;
-          const fullWidth = Math.round(portrait ? 24.5e6 / long : long);
-          const fullHeight = Math.round(portrait ? long : 24.5e6 / long);
+          const fullWidth = Math.round(portrait ? 24.2e6 / long : long);
+          const fullHeight = Math.round(portrait ? long : 24.2e6 / long);
           const width = loupe.naturalWidth;
           const height = loupe.naturalHeight;
           // Fenêtre centrée sur le point, ramenée dans l'image complète, puis rapportée à la photo entière.
@@ -2988,7 +2988,7 @@ async function runProfile(browser, name, base, say, report) {
         const dogAt = dogText ? lockedMetres(dogText) : NaN;
         check("détection des animaux : œil ou visage du chien", Boolean(dogText) && dogAt > 8 && dogAt < 12, dogText ?? (await afText()));
         // À 1/4000 s, le chien (3,5 m/s à 9 m, 50 mm) laisse 50 × 3,5 × 0,00025 / 9 ≈ 0,005 mm, sous la limite,
-        // soit 0,005 × 1500 / 35,9 ≈ 0,2 px sur la photo.
+        // soit 0,005 × 1500 / 22,3 ≈ 0,3 px sur la photo.
         const dogMotion = await balanceLine("balance-motion", /chien\u00a0: /);
         const dogPixels = /\((\d+(?:,\d)?) px sur la photo\)/.exec(dogMotion ?? "");
         check(
@@ -3110,7 +3110,10 @@ async function runProfile(browser, name, base, say, report) {
       simulator: true,
       // AF-C en zone automatique, d'où la fenêtre « Mise au point » remet AF-S et point sélectif, comme à la fin de
       // l'étape « suivi du chien » dans le parcours d'une seule traite.
-      start: (s0) => ({ autoIso: false, previewDepthOfField: false, iso: s0.iso + 18, shutter: s0.shutter + 16, focusMode: "continuous", areaMode: "auto" }),
+      // Au 35 mm depuis la version 1.0.125 : au 50 mm, le capteur APS-C du boîtier unique coupe le groupe aux genoux, et le
+      // bas du cadre tombait sur les jambes de Sophia, pas sur le sol (zone L à 6,5 m, point sélectif à 6,6 m, essai de
+      // la version 1.0.125).
+      start: (s0) => ({ autoIso: false, previewDepthOfField: false, iso: s0.iso + 18, shutter: s0.shutter + 16, focusMode: "continuous", areaMode: "auto", focalIndex: s0.focalIndex - 1 }),
       run: async () => {
         // Mise au point. Le bas du cadre montre le sol, proche ; relever l'appareil y amène le sol lointain ou le
         // fond. Les personnages bougent : en AF-C, on attend que la distance change, au plus 15 s.
@@ -3257,43 +3260,19 @@ async function runProfile(browser, name, base, say, report) {
       simulator: true,
       start: (s0) => ({ autoIso: false, previewDepthOfField: false, iso: s0.iso + 18, shutter: s0.shutter + 16 }),
       run: async () => {
-        // Collimateurs (MAP-06) : la couverture de l'AF du Z 6 est d'environ 90 % du cadre en largeur et en
-        // hauteur. Un toucher dans le coin haut droit du cadre (l'indicateur d'équilibre occupe le coin haut gauche)
-        // ramène le point au bord de la zone couverte, à 5 % des bords.
+        // Collimateurs (MAP-06) : la couverture de l'AF du boîtier simulé, le Canon EOS R50 : « Positions
+        // sélectionnables pour le collimateur AF », « Horizontal : environ 90 %, vertical : environ 100 % » (manuel en
+        // français, « Caractéristiques techniques »). Un toucher dans le coin haut droit du cadre (l'indicateur
+        // d'équilibre occupe le coin haut gauche), en (99 % ; 1 %), est ramené au bord de la zone couverte. En cadre
+        // vertical (profil Android), grand et petit côtés du capteur sont échangés. Un seul boîtier depuis la version
+        // 1.0.125 (le Nikon Z 6 et le Sony A6000 avaient 90 % × 90 %).
         await setAf("continuous", "point");
         // Le cadre est mesuré ici, pas repris de plus haut : sa taille peut changer avec le mode AF. Sur le profil
         // iPhone, avec une police plus large que celle de la machine de Claude (DejaVu Sans, celle de la CI), l'aide
-        // de la mise au point prend une ligne de plus en AF-S et le viseur perd 16 pixels de haut ; le cadre mesuré en
-        // AF-S donnait alors « repère à 98,0 % × 5,3 %, zone couverte 96,1 % × 96,0 % » (premier passage de la routine
-        // dans la CI, 12 novembre 2026, reproduit ensuite avec cette police).
+        // de la mise au point prend une ligne de plus en AF-S et le viseur perd 16 pixels de haut (premier passage de
+        // la routine dans la CI, 12 novembre 2026, reproduit ensuite avec cette police).
         await page.waitForTimeout(500);
-        const pointBox = await page.locator("#frame").boundingBox();
-        await g.tap(pointBox.x + 0.99 * pointBox.width, pointBox.y + 0.01 * pointBox.height);
-        await page.waitForTimeout(500);
-        const coverage = await page.locator("#af-coverage").boundingBox();
-        const marker = await page.locator("#focus-marker").boundingBox();
-        const at = (box) => ({
-          x: (box.x + box.width / 2 - pointBox.x) / pointBox.width,
-          y: (box.y + box.height / 2 - pointBox.y) / pointBox.height,
-        });
-        const markerAt = marker ? at(marker) : { x: NaN, y: NaN };
-        const coverageShare = coverage ? { x: coverage.width / pointBox.width, y: coverage.height / pointBox.height } : { x: NaN, y: NaN };
-        check(
-          "collimateurs : point ramené dans la zone couverte (90 %)",
-          Math.abs(markerAt.x - 0.95) < 0.01 && Math.abs(markerAt.y - 0.05) < 0.01 && Math.abs(coverageShare.x - 0.9) < 0.01 && Math.abs(coverageShare.y - 0.9) < 0.01,
-          `repère à ${(markerAt.x * 100).toFixed(1)} % × ${(markerAt.y * 100).toFixed(1)} % du cadre ; zone couverte ${(coverageShare.x * 100).toFixed(1)} % × ${(coverageShare.y * 100).toFixed(1)} %`,
-        );
-        if (outDir) await page.screenshot({ path: path.join(outDir, `${name}-collimateurs.png`), timeout: 120000 });
-        // Couverture par boîtier : un toucher en (99 % ; 1 %) du cadre est ramené au bord de la zone couverte. En cadre
-        // vertical (profil Android), grand et petit côtés du capteur sont échangés.
-        // Un boîtier par marque depuis la version 0.3.80 : la fenêtre n'a plus de choix du format.
-        const setBody = async (brand) => {
-          await page.click("#body-button");
-          await page.check(`#body-dialog input[name="brand"][value="${brand}"]`);
-          await page.click("#body-close");
-        };
-        const checkBodyCoverage = async (brand, label, long, short) => {
-          await setBody(brand);
+        const checkBodyCoverage = async (label, long, short) => {
           const box = await page.locator("#frame").boundingBox();
           await g.tap(box.x + 0.99 * box.width, box.y + 0.01 * box.height);
           await page.waitForTimeout(500);
@@ -3313,9 +3292,8 @@ async function runProfile(browser, name, base, say, report) {
             `cadre ${vertical ? "vertical" : "horizontal"} ; repère à ${(got.x * 100).toFixed(1)} % × ${(got.y * 100).toFixed(1)} % ; zone couverte ${(share.x * 100).toFixed(1)} % × ${(share.y * 100).toFixed(1)} %`,
           );
         };
-        // Canon EOS R50 : « Positions sélectionnables pour le collimateur AF », « Horizontal : environ 90 %, vertical :
-        // environ 100 % » (manuel en français, « Caractéristiques techniques »).
-        await checkBodyCoverage("canon", "collimateurs : couverture du Canon EOS R50 (90 % × 100 %)", 0.9, 1);
+        await checkBodyCoverage("collimateurs : point ramené dans la zone couverte du Canon EOS R50 (90 % × 100 %)", 0.9, 1);
+        if (outDir) await page.screenshot({ path: path.join(outDir, `${name}-collimateurs.png`), timeout: 120000 });
         // EOS R50 en zone automatique : « sélection automatique », « Horizontal : environ 100 %, vertical : environ
         // 100 % » (même page). La zone tracée suit le mode de zone : 100 % × 100 % en zone automatique, puis de nouveau
         // 90 % × 100 % en point sélectif, sans autre geste que le changement de mode (version 0.3.80). Le point la suit
@@ -3371,10 +3349,6 @@ async function runProfile(browser, name, base, say, report) {
         );
         await setAf("continuous", "auto", "faceEye");
         await setAf("continuous", "point");
-        // Sony A6000 : « 179 phase detection points (covering almost the entire image) », sans pourcentage (page de
-        // Sony) : il garde la couverture du Z 6.
-        await checkBodyCoverage("sony", "collimateurs : couverture du Sony A6000 (celle du Z 6, 90 % × 90 %)", 0.9, 0.9);
-        await setBody("nikon");
         const centreBox = await page.locator("#frame").boundingBox();
         await g.tap(centreBox.x + centreBox.width / 2, centreBox.y + centreBox.height / 2);
       },
@@ -3524,7 +3498,6 @@ async function runProfile(browser, name, base, say, report) {
             const box = document.querySelector(selector);
             if (box.checked !== checked) box.click();
           };
-          radio("body-dialog", "brand", "sony");
           radio("exposure-dialog", "exposureMode", "A");
           choose("exposure-dialog", "compensation", "2");
           // Plafond et vitesse minimale avant de couper l'ISO auto, qui grise leurs listes.
@@ -3594,23 +3567,23 @@ async function runProfile(browser, name, base, say, report) {
             Object.keys(saved("tutophoto.revue")).join(","),
           ];
           const written =
-            fields[0] === "brand,focusMode,areaMode,detection,release,clRate,timerDelay,exposureMode,compensation,autoIso,maxIso,minShutter" &&
+            fields[0] === "focusMode,areaMode,detection,release,clRate,timerDelay,exposureMode,compensation,autoIso,maxIso,minShutter" &&
             fields[1] === "all,brightness,noise,depthOfField,balance,grid" &&
             fields[2] === "display" &&
-            JSON.stringify([box.brand, box.focusMode, box.areaMode, box.detection, box.release, box.clRate, box.timerDelay]) ===
-              JSON.stringify(["sony", "single", "wideL", "animal", "cl", 4, 5]) &&
+            JSON.stringify([box.focusMode, box.areaMode, box.detection, box.release, box.clRate, box.timerDelay]) ===
+              JSON.stringify(["single", "wideL", "animal", "cl", 4, 5]) &&
             JSON.stringify([box.exposureMode, box.compensation, box.autoIso, box.maxIso, box.minShutter]) === JSON.stringify(["A", 2, false, 12, 33]) &&
             JSON.stringify([preview.all, preview.noise, preview.depthOfField, preview.grid]) === JSON.stringify([true, false, false, "thirds"]) &&
             saved("tutophoto.revue").display === "histograms";
           check(
-            "mémoire des réglages : écrite avec les champs d'avant le magasin, relue au chargement, pas récrite (ARC-02)",
+            "mémoire des réglages : écrite avec les champs d'avant le magasin (sans la marque depuis 1.0.125), relue au chargement, pas récrite (ARC-02)",
             written &&
               Array.isArray(memoryWrites) &&
               memoryWrites.length === 0 &&
               JSON.stringify(memoryAfter.storage) === JSON.stringify(memoryBefore.storage) &&
               memoryAfter.inputs === memoryBefore.inputs &&
               memoryAfter.buttons === memoryBefore.buttons &&
-              /^Sony A6000 \| AF-S · Zone L \| Continu L · 4 vps/.test(memoryAfter.buttons),
+              /^Canon EOS R50 \| AF-S · Zone L \| Continu L · 4 vps/.test(memoryAfter.buttons),
             `champs : ${fields.join(" ; ")} ; boutons avant : ${memoryBefore.buttons} ; après : ${memoryAfter.buttons} ; fenêtres ${memoryAfter.inputs === memoryBefore.inputs ? "identiques" : `avant : ${memoryBefore.inputs} ; après : ${memoryAfter.inputs}`} ; écritures pendant le chargement : ${memoryWrites === null ? "non comptées" : memoryWrites.join(", ") || "aucune"} ; mémoire ${JSON.stringify(memoryAfter.storage) === JSON.stringify(memoryBefore.storage) ? "inchangée" : `changée : ${JSON.stringify(memoryAfter.storage)}`}`,
           );
         }

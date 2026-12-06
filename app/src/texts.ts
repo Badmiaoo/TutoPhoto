@@ -52,19 +52,19 @@ const messages = {
   meterUnit: "IL",
   // Dans la fenêtre « Exposition » et l'infobulle du bouton de l'indicateur (constat INT-09 de l'audit, version 0.4.7).
   meterHelp: "Indicateur d'exposition : 0 pour une exposition correcte, plus pour une photo plus claire, moins pour une photo plus sombre.",
-  bodyTitle: "Boîtier de référence",
-  brand: "Marque",
-  // Dans la note des capteurs de la fenêtre « Boîtier de référence » : « Nikon Z 6, plein format de 35,9 × 23,9 mm ».
+  bodyTitle: "Boîtier simulé",
+  // Dans la note du capteur de la fenêtre « Boîtier simulé » : « Canon EOS R50, APS-C de 22,3 × 14,9 mm ».
   // Trait d'union insécable (\u2011) dans « APS-C » : « APS- » puis « C » se coupaient (iPhone SE émulé).
-  fullFrame: "plein format",
   apsc: "APS\u2011C",
-  sensor: "Capteurs",
-  // Décision D3 de Julien (15 novembre 2026, docs/historique.md) : « Les noms des modes et des menus restent ceux du
-  // Nikon Z 6 ». La première phrase dit ce que change le boîtier (camera/bodies.ts : taille et définition du capteur,
-  // capacité des photosites et bruit de lecture ; couverture de l'autofocus quand elle est sourcée, sinon celle du Z 6,
-  // ui/panel/view.ts). Espaces insécables (\u00a0) dans « Z 6 », pour qu'il ne se coupe pas en fin de ligne.
+  sensor: "Capteur",
+  // Un seul boîtier simulé, avec le capteur APS-C du Canon EOS R50 (règle de Julien du 5 décembre 2026, version
+  // 1.0.125 ; camera/bodies.ts : taille et définition du capteur, capacité des photosites et bruit de lecture,
+  // couverture de l'autofocus). Les noms, les cadences et les réglages de départ restent ceux du manuel du Nikon Z 6
+  // (décision D3 de Julien, 15 novembre 2026, docs/historique.md) jusqu'aux noms de Canon (docs/propositions.md,
+  // version 1.0.125). Espaces insécables (\u00a0) dans « Z 6 » et « EOS R50 », pour qu'ils ne se coupent pas en fin de
+  // ligne.
   bodyNote:
-    "Le boîtier choisi ne change que le capteur (taille, définition, bruit) et la zone couverte par l'autofocus, quand elle est connue (sinon, celle du Z\u00a06). Les noms des modes et des menus restent ceux du Nikon Z\u00a06.",
+    "TutoPhoto simule un seul boîtier, un hybride à capteur APS\u2011C, celui du Canon EOS\u00a0R50 : taille et définition du capteur, bruit, zone couverte par l'autofocus. Les noms des modes et des menus, les cadences de la rafale et les réglages de départ restent ceux du manuel du Nikon Z\u00a06, en attendant les noms de Canon.",
   shutterButton: "Déclencher",
   computing: "Calcul de la photo…",
   computingLoupe: "Calcul de la loupe…",
@@ -313,11 +313,12 @@ const messages = {
   // Diffraction (constat PHY-11 de l'audit) [wikipedia-airy-disk]
   // (https://en.wikipedia.org/w/index.php?title=Airy_disk&oldid=1369075623) : diamètre du premier anneau sombre
   // 2,44 × λ × N ; à f/22 (N = 22,63), 23 µm à 420 nm (le violet, longueur d'onde visible la plus courte d'après
-  // l'article) et 31 µm à 560 nm (moyenne des longueurs d'onde visibles) ; photosite du Z 6 : 35,9 mm / 6066 ≈ 5,9 µm.
+  // l'article) et 31 µm à 560 nm (moyenne des longueurs d'onde visibles) ; photosite du capteur : 22,3 mm / 6018 ≈ 3,7 µm
+  // (camera/bodies.ts, sensorPixels), d'où 23 / 3,7 ≈ 6,2 et 31 / 3,7 ≈ 8,4 photosites.
   // Calcul dans docs/camera-physique.md, « Photo calculée », limites. Espaces insécables (\u00a0) dans « Z 6 » et entre
   // les nombres et leur unité : « du Z » / « 6 » (Pixel 7 émulé) et « (31 » / « µm » (iPhone 14 émulé) se coupaient.
   lensNote:
-    "Objectif virtuel : zoom de 18 à 200\u00a0mm ouvrant à f/1.4 sur toute la plage. Il n'existe pas ; il sert à couvrir les trois situations. Diffraction non simulée : à f/22, un point lumineux s'étale en une tache d'au moins 23\u00a0µm de diamètre (31\u00a0µm pour la longueur d'onde moyenne de la lumière visible), la largeur de 4 à 5 photosites du Nikon Z\u00a06 ; TutoPhoto ne la dessine pas : ici, fermer le diaphragme ne fait perdre aucun piqué par diffraction.",
+    "Objectif virtuel : zoom de 18 à 200\u00a0mm ouvrant à f/1.4 sur toute la plage. Il n'existe pas ; il sert à couvrir les trois situations. Diffraction non simulée : à f/22, un point lumineux s'étale en une tache d'au moins 23\u00a0µm de diamètre (31\u00a0µm pour la longueur d'onde moyenne de la lumière visible), la largeur de 6 à 8 photosites du capteur ; TutoPhoto ne la dessine pas : ici, fermer le diaphragme ne fait perdre aucun piqué par diffraction.",
   sceneLabel: "Viseur : un parc en automne. Faire glisser pour tourner l'appareil.",
   loading: "Chargement de la scène…",
   loadingProgress: "{done} / {total} Mio reçus · {s} s",

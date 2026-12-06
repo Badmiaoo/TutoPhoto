@@ -13,19 +13,19 @@ Trois des moyens de la fiche sont dans TutoPhoto : la focale (boutons « Focale 
 
 ## Exercice
 
-Un portrait de Sophia, la femme au haut blanc, au milieu du groupe : d'abord chargé, puis simplifié. Avec le boîtier de départ (Nikon Z 6), choisis le mode A, ISO 100 avec l'ISO auto activé et la correction d'exposition à « ±0,0 IL » ; garde « AF-S » et « AF point sélectif ». Touche « Retour au départ » sur la vue de dessus et, si tu as tourné l'appareil, fais glisser le viseur jusqu'à revoir le groupe au milieu du cadre. Pour chaque photo, touche le visage de Sophia pour faire le point, vérifie que le bandeau sous le viseur indique « verrouillée à » environ 6,5 m, parcours les bords du cadre, puis déclenche.
+Un portrait de Sophia, la femme au haut blanc, au milieu du groupe : d'abord chargé, puis simplifié. Choisis le mode A, ISO 100 avec l'ISO auto activé et la correction d'exposition à « ±0,0 IL » ; garde « AF-S » et « AF point sélectif ». Touche « Retour au départ » sur la vue de dessus et, si tu as tourné l'appareil, fais glisser le viseur jusqu'à revoir le groupe au milieu du cadre. Pour chaque photo, touche le visage de Sophia pour faire le point, vérifie que le bandeau sous le viseur indique « verrouillée à » environ 6,5 m, parcours les bords du cadre, puis déclenche.
 
-- **Chargé.** Cadre horizontal, 24 mm, f/8. Le cadre montre le banc à gauche, des poubelles à droite, les voisins de Sophia, parfois le promeneur, et les arbres du parc ; la zone nette va de 1,8 m à l'infini : tout est net, tout dispute l'attention à Sophia.
-- **Ouvrir seulement.** Même cadre, f/1.4. La zone nette se resserre (de 4,5 m à 12,4 m), mais le fond reste presque aussi lisible : au grand-angle, ouvrir ne suffit pas.
-- **Serrer.** Cadre vertical (sur un téléphone, tiens-le debout ; sur un ordinateur, rétrécis la fenêtre du navigateur jusqu'à ce que le viseur soit plus haut que large), 200 mm, f/8. Sophia remplit le cadre, de la tête aux cuisses ; les arbres derrière elle ne sont plus que des taches sombres et douces, et ses voisins sont sortis du cadre.
+- **Chargé.** Cadre horizontal, 18 mm, f/8. Le cadre montre le banc à gauche, des poubelles à droite, les voisins de Sophia, parfois le promeneur, et les arbres du parc ; la zone nette va de 1,7 m à l'infini : tout est net, tout dispute l'attention à Sophia.
+- **Ouvrir seulement.** Même cadre, f/1.4. La zone nette se resserre (de 4,3 m à 13,4 m), mais le fond reste presque aussi lisible : au grand-angle, ouvrir ne suffit pas.
+- **Serrer.** Cadre vertical (sur un téléphone, tiens-le debout ; sur un ordinateur, rétrécis la fenêtre du navigateur jusqu'à ce que le viseur soit plus haut que large), 135 mm, f/8. Sophia remplit le cadre, de la tête aux cuisses ; les arbres derrière elle ne sont plus que des taches sombres et douces, et ses voisins sont sortis du cadre.
 - **Compare** les trois photos à l'écran de revue : sur laquelle le regard va-t-il droit à Sophia ?
 
-Calculs, pour le Z 6 (capteur de 35,9 × 23,9 mm, flou acceptable de 0,029 mm, celui de NET-06), avec la formule de l'explication :
-- à 24 mm et f/8, mise au point à 6,6 m : 24 × 24 ÷ (8 × 6 576) = 0,011 mm, 0,4 fois le flou acceptable : le fond est net. Le cadre fait 6,6 × 35,9 ÷ 24 = 9,9 m de large à la distance de Sophia (formule de CMP-01) ;
-- à 24 mm et f/1.4 : 24 × 24 ÷ (1,4 × 6 576) = 0,063 mm, 2,2 fois le flou acceptable, soit 0,2 % de la largeur du cadre : un flou à peine visible ;
-- à 200 mm et f/8, mise au point à 6,5 m : 200 × 200 ÷ (8 × 6 300) = 0,79 mm, 27 fois le flou acceptable, 3,3 % de la largeur du cadre vertical (23,9 mm). Le cadre fait 6,5 × 23,9 ÷ 200 = 0,78 m de large et 6,5 × 35,9 ÷ 200 = 1,17 m de haut ; la zone nette, calculée comme le fait le simulateur, va de 6,3 m à 6,7 m.
+Calculs, pour le capteur de 22,3 × 14,9 mm (flou acceptable de 0,018 mm, la diagonale divisée par 1500, comme le simulateur), avec la formule de l'explication :
+- à 18 mm et f/8, mise au point à 6,6 m : 18 × 18 ÷ (8 × 6 582) = 0,006 mm, 0,3 fois le flou acceptable : le fond est net. Le cadre fait 6,6 × 22,3 ÷ 18 = 8,2 m de large à la distance de Sophia (formule de CMP-01) ;
+- à 18 mm et f/1.4 (1,41 exactement dans le simulateur) : 18 × 18 ÷ (1,41 × 6 582) = 0,035 mm, 1,9 fois le flou acceptable, soit 0,2 % de la largeur du cadre : un flou à peine visible ;
+- à 135 mm et f/8, mise au point à 6,5 m : 135 × 135 ÷ (8 × 6 365) = 0,36 mm, 20 fois le flou acceptable, 2,4 % de la largeur du cadre vertical (14,9 mm). Le cadre fait 6,5 × 14,9 ÷ 135 = 0,72 m de large et 6,5 × 22,3 ÷ 135 = 1,07 m de haut ; la zone nette, calculée comme le fait le simulateur, va de 6,2 m à 6,8 m.
 
-Mesuré dans le site construit (Chromium), l'appareil dans sa direction de départ : à 24 mm, verrouillée à 6,6 m, zone nette de 1,8 m à l'infini à f/8 et de 4,5 m à 12,4 m à f/1.4, le banc et les poubelles nets dans les deux cas, les arbres à peine adoucis à f/1.4 ; à 200 mm en vertical, verrouillée à 6,5 m sur le visage, les troncs derrière Sophia flous.
+Mesuré dans le site construit (Chromium) le 6 décembre 2026, l'appareil dans sa direction de départ : à 18 mm, verrouillée à 6,6 m, zone nette de 1,7 m à l'infini à f/8 et de 4,3 m à 13,4 m à f/1.4, le banc et les poubelles dans le cadre ; à 135 mm en vertical, Sophia de la tête aux cuisses, ses voisins hors du cadre (vu aussi pour CMP-01).
 
 ## Situation réelle
 
