@@ -1876,3 +1876,6 @@ Choix de la version 1.0.70 (fiches des bases) :
 
 Choix de la version 1.0.71 (fiches des bases) :
 1. BOI-10 (poses B et T) seule, sans section « Simulateur » (il n'a pas de pose B). L'exercice du référentiel (trois bouquets de feu d'artifice en une pose) demande une méthode que les manuels lus ne décrivent pas ; il est remplacé par une série de nuit à 30, 60 et 120 s, à sensibilité et ouverture fixes, qui montre la pose B, la pose T et le compte en crans. La source du Z 8 est remplacée par les manuels du Z 6, de l'EOS R50 et de l'A6000.
+
+Choix de la version 1.0.72 (fiches des bases) :
+1. MVT-07 (pose longue de jour) seule ; en cours.
