@@ -94,6 +94,7 @@ notions:
       simulator: "Soleil près du cadre, pare-soleil activable"
       exercise: "Contre-jour sans voile"
     situations: [SIT-03]
+    sources: [wikipedia-chromatic-aberration, canon-asia-lens-aberration-correction-faq, canon-eos-r50-lens-aberration-correction-fr, sony-a6000-chromatic-aberration-compensation-fr, nikon-zf-manual-contents-fr, canon-asia-lens-faq-ghosting-flaring, wikipedia-lens-flare, wikipedia-lens-hood, canon-eos-r50-bulb-fr]
     since: v0.1
   - id: OPT-10
     title: "Piqué"

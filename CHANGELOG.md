@@ -12,6 +12,21 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.0.85] - 2026-12-06
+
+Fiches courtes des bases, ligne 1 de la file de la V2 : une notion N2 de l'optique, les aberrations, les reflets et le pare-soleil. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
+
+### Ajouté
+
+- Fiche OPT-09 (aberrations, reflets, pare-soleil) : l'aberration chromatique, axiale ou latérale, ses franges au bord des contrastes, sa correction dans le boîtier chez Canon et Sony ; le voile et les images fantômes face au soleil, ce qui les favorise, le pare-soleil, la main ou un pas de côté pour les éviter, ou les garder comme effet ; la mise en garde de Canon sur le soleil. Pas de section « Simulateur » : il ne dessine ni franges ni reflets. Exercice : un contre-jour sans voile, puis des franges correction coupée et remise, avec son boîtier.
+- `data/sources.yaml` : six entrées (Wikipedia, « Chromatic aberration », « Lens flare » et « Lens hood » ; Canon Asie, « Lens FAQ #4 » ; Sony, compensation de l'aberration chromatique de l'α6000, en français ; Nikon, table des matières du manuel du Z f, en français).
+
+### Modifié
+
+- `data/referentiel/opt.yaml` : les sources d'OPT-09 ; `data/sources.yaml` : les entrées du manuel de l'EOS R50 (correction des aberrations, pose longue) et de l'article de Canon Asie sur la correction des aberrations, relues.
+
+Essais : `scripts/validate.py`, `npm run build`, `scripts/changelog.py check` et `scripts/check_public.py --commits all` sans problème ; les citations des entrées comparées au texte des pages lues. La CI joue « routine (pages) ». Aucun agent.
+
 ## [1.0.84] - 2026-12-06
 
 Fiches courtes des bases, ligne 1 de la file de la V2 : une notion N2 de l'optique, les distorsions. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
@@ -4773,6 +4788,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.0.85]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.84...v1.0.85
 [1.0.84]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.83...v1.0.84
 [1.0.83]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.82...v1.0.83
 [1.0.82]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.81...v1.0.82
