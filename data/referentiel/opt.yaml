@@ -64,7 +64,7 @@ notions:
       simulator: "Zoomer depuis un même point ne change pas la perspective ; se déplacer la change"
       exercise: "Portrait au 24 et au 85 mm à cadrage égal, en se déplaçant ; montrer aussi qu'un recadrage du grand-angle donne la même géométrie que le télé (le flou diffère)"
     situations: [SIT-16, SIT-V2-02]
-    sources: [petapixel-perspective, pl-lens-compression]
+    sources: [wikipedia-perspective-distortion, bryan-2012-perspective-faces, canon-asia-lens-basics-perspective]
     since: v0.1
   - id: OPT-07
     title: "Distorsions"
