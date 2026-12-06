@@ -111,6 +111,7 @@ notions:
       simulator: "Scènes avec un personnage lointain"
       exercise: "Intégrer un randonneur pour donner l'échelle"
     situations: [SIT-10]
+    sources: [canon-asia-street-level-architecture, canon-asia-architecture-composition, canon-asia-wide-angle-portraits-28mm, nikon-usa-fogbound-landscape]
     since: v0.1
   - id: CMP-12
     title: "Enfreindre les règles"
