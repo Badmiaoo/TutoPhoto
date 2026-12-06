@@ -12,6 +12,21 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.0.50] - 2026-12-06
+
+Fiches courtes des bases, ligne 1 de la file de la V2 : une notion N2 de l'exposition, la plage dynamique. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
+
+### Ajouté
+
+- Fiche EXP-09 (plage dynamique) : celle d'une scène et celle d'un capteur, l'écrêtage lu à l'histogramme, ce que l'ISO y change, les aides de l'EOS R50, du Z 6 et de l'A6000. Section « Simulateur » : la plage de l'EOS R50 calculée à partir des mesures du simulateur (13,0 IL à ISO 100, 9,8 IL à ISO 1600), la part de pixels écrêtés et le bruit au sol de −3 à +3 IL, mesurés dans le site construit. Exercice sur son boîtier : une fenêtre vue de l'intérieur, choisir quoi sacrifier.
+- `data/sources.yaml` : les pages « Priorité hautes lumières » de l'EOS R50 et « Opti Dyna (DRO) » de l'A6000.
+
+### Modifié
+
+- `data/referentiel/exp.yaml` : les sources d'EXP-09.
+- `data/sources.yaml` : Wikipedia « Dynamic range », les pages du mode HDR et de l'histogramme de l'EOS R50 et le menu i du Z 6 relus.
+- `docs/etat-des-travaux.md`, `docs/propositions.md` : l'état et le choix.
+
 ## [1.0.49] - 2026-12-06
 
 Fiches courtes des bases, ligne 1 de la file de la V2 : une notion N2 de la netteté, l'hyperfocale. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
@@ -4232,6 +4247,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.0.50]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.49...v1.0.50
 [1.0.49]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.48...v1.0.49
 [1.0.48]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.47...v1.0.48
 [1.0.47]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.46...v1.0.47

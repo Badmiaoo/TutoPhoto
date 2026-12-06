@@ -1810,3 +1810,6 @@ Choix de la version 1.0.48 (fiches des bases) :
 
 Choix de la version 1.0.49 (fiches des bases) :
 1. NET-03 (hyperfocale) seule, avec une section « Simulateur » et l'exercice du référentiel (net de 1,5 m à l'infini) fait dans le simulateur, sur l'EOS R50 au 18 mm, à f/8 : le simulateur n'ayant pas de mise au point manuelle à une distance donnée, le point se fait sur le sol en bas du viseur (vers 3,9 m, au-delà de l'hyperfocale de 2,3 m) et non à l'hyperfocale exacte.
+
+Choix de la version 1.0.50 (fiches des bases) :
+1. EXP-09 (plage dynamique) seule, avec une section « Simulateur » : la plage de l'EOS R50 calculée à partir des mesures du simulateur, en prenant le bruit de lecture pour bas de la plage (convention non sourcée pour la photo, dite dans la fiche), et la part de pixels écrêtés mesurée de −3 à +3 IL. Le parc n'a pas de contre-jour : l'exercice du référentiel (choisir quoi sacrifier dans un contre-jour, déjà fait par LUM-06) devient, sur son boîtier, une fenêtre vue de l'intérieur, l'exemple du manuel du Z 6, puis l'essai de l'aide du boîtier.
