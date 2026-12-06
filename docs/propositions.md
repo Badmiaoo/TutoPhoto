@@ -1933,3 +1933,6 @@ Choix de la version 1.0.89 (fiches des bases) :
 
 Choix de la version 1.0.90 (fiches des bases) :
 1. LUM-10 (flash TTL ou manuel) seule, sans section « Simulateur » : le référentiel prévoyait des modes de flash et la mémorisation de la puissance dans le boîtier virtuel, qui n'a pas de flash. La fiche s'appuie sur deux articles de Canon Asie (« Start Flash Photography in 9 Steps! », « What is E-TTL II Flash Metering? ») et sur les manuels de l'EOS R50, du Z 6 et de l'α6000 ; la source en anglais du Nikon ZR, que plus rien ne citait, est remplacée par la page « Mémorisation FV » du Z 6 en français. L'effet de la distance en flash manuel est une déduction de TutoPhoto (fiche LUM-09), et le calcul de l'exercice suppose que « Maximale » soit la pleine puissance, ce que le manuel ne dit pas.
+
+Choix de la version 1.0.91 (fiches des bases) :
+1. LUM-14 (flash indirect) seule, sans section « Simulateur » : le référentiel prévoyait une tête de flash orientable dans une pièce en 3D, que le simulateur n'a pas (pas de flash). La fiche s'appuie sur cinq articles de Canon Asie et sur le manuel de l'EOS R50. L'exercice compare plafond, mur et panneau réflecteur du flash (la « carte de rebond » du référentiel n'est pas dans les sources lues), et ajoute une surface colorée ; le conseil de viser un mur sous un plafond haut est une déduction de TutoPhoto.
