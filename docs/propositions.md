@@ -1918,3 +1918,6 @@ Choix de la version 1.0.84 (fiches des bases) :
 
 Choix de la version 1.0.85 (fiches des bases) :
 1. OPT-09 (aberrations, reflets, pare-soleil) seule, sans section « Simulateur » : le référentiel prévoyait un soleil près du cadre et un pare-soleil activable, que le simulateur n'a pas (ciel couvert, sans soleil). La fiche s'appuie sur Wikipedia (« Chromatic aberration », « Lens flare », « Lens hood »), sur deux articles de Canon Asie et sur les manuels de l'EOS R50 et du Sony α6000 ; pour Nikon, elle dit seulement que la table des matières du Z f n'a pas de rubrique pour l'aberration chromatique. L'exercice du référentiel se fait avec son boîtier, avec en plus la recherche de franges.
+
+Choix de la version 1.0.86 (fiches des bases) :
+1. BOI-18 (traitements internes) seule, sans section « Simulateur » : le référentiel prévoyait des options avec un avant/après, que le simulateur n'a pas (son grain est un bruit brut, sans réduction). La fiche s'appuie sur les manuels de l'EOS R50, du Nikon Z f et du Sony α6000, et sur Wikipedia, « Raw image format » ; elle renvoie aux fiches des corrections de l'objectif (OPT-07, OPT-08, OPT-09, NET-04) plutôt que de les répéter. Dire que le menu Lecture de l'EOS R50 n'a pas de traitement RAW vient de la liste de ce menu dans le manuel. L'exercice du référentiel se fait avec son boîtier.

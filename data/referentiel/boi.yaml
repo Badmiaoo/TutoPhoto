@@ -234,6 +234,7 @@ notions:
       simulator: "Options avec avant/après"
       exercise: "Configurer le boîtier pour un contre-jour en JPEG"
     situations: [SIT-03, SIT-20]
+    sources: [wikipedia-raw-image-format, canon-eos-r50-lens-aberration-correction-fr, nikon-zf-raw-processing-fr, canon-eos-r50-playback-menu-fr, canon-eos-r50-image-quality-fr, canon-eos-r50-high-iso-nr-fr, nikon-zf-high-iso-nr-fr, sony-a6000-high-iso-nr-fr, canon-eos-r50-auto-lighting-optimizer-fr, nikon-zf-active-d-lighting-fr, sony-a6000-dro-fr]
     since: v0.1
   - id: BOI-19
     title: "Réduction du bruit en pose longue"
