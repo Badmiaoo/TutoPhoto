@@ -12,6 +12,26 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.0.100] - 2026-12-06
+
+Fiches courtes des bases, ligne 1 de la file de la V2 : une notion N2 de l'optique, les étoiles de soleil. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
+
+### Ajouté
+
+- Fiche OPT-16 (étoiles de soleil) : fermer le diaphragme allonge les branches ; leur nombre vient des lamelles (pair : autant ; impair : le double) ; réussir l'étoile au soleil et de nuit ; la mise en garde sur le soleil. Exercice adapté : photographier une lampe à la plus grande et à la plus petite ouverture, compter les branches et vérifier la règle avec les caractéristiques de son objectif.
+- `data/sources.yaml` : trois entrées (Canon Asie, SNAPSHOT, « Guide to Creating a Starburst Effect with the Sun » et « How to Make Christmas Lights Sparkle in Your Photos » ; Wikipedia, « Diffraction spike »).
+
+### Modifié
+
+- `data/sources.yaml` : l'entrée « Expositions longues (Pose longue) » de l'EOS R50 relue pour la mise en garde sur le soleil.
+- `data/referentiel/opt.yaml` : les sources d'OPT-16.
+
+### Retiré
+
+- `data/sources.yaml` : l'entrée B&H Explora d'OPT-16, que plus aucune notion ne cite (sa page refuse les robots : non lue).
+
+Essais : `scripts/validate.py`, `npm run build`, `scripts/changelog.py check` et `scripts/check_public.py --commits all` sans problème ; les citations des entrées comparées au texte des pages lues. La CI joue « routine (pages) ». Aucun agent.
+
 ## [1.0.99] - 2026-12-06
 
 Fiches courtes des bases, ligne 1 de la file de la V2 : une notion N2 de la couleur, la lumière mixte. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
@@ -5015,6 +5035,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.0.100]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.99...v1.0.100
 [1.0.99]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.98...v1.0.99
 [1.0.98]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.97...v1.0.98
 [1.0.97]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.96...v1.0.97

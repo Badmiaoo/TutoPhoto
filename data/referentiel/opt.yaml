@@ -166,7 +166,7 @@ notions:
       simulator: "Soleil ou lampadaire rendu selon l'ouverture et le nombre de lamelles du profil d'objectif"
       exercise: "Obtenir une étoile à 14 branches avec un objectif à 7 lamelles"
     situations: [SIT-10, SIT-17]
-    sources: [bh-sunstars]
+    sources: [canon-snapshot-starburst-sun, canon-snapshot-christmas-lights-sparkle, wikipedia-diffraction-spike, canon-eos-r50-bulb-fr]
     notes:
       - "7 lamelles, nombre impair : 2 × 7 = 14 branches."
     since: v0.2
