@@ -72,7 +72,6 @@ _Ce qui reste ouvert dans la simulation et dans les contenus : limites connues, 
   - MES-13 : ajouter une source primaire (Wikipedia est secondaire).
   - BOI-04 : à la rédaction de la fiche, sourcer que l'appareil tenu sans inclinaison vers le haut garde les verticales droites (notion clé de SIT-16 depuis la version 0.4.0 ; la révision de « Perspective control » de Wikipedia, source secondaire, lie le défaut au plan du film non parallèle aux lignes qui doivent rester parallèles) ; dire si le niveau électronique des boîtiers de référence montre aussi l'inclinaison vers l'avant ou l'arrière.
   - BOI-28 : source ancienne, à compléter par une source récente.
-  - BOI-31 : sourcer le cas des LED (SIT-07, gymnase éclairé aux LED) ; les pages citées ne nomment que les tubes fluorescents et les lampes à vapeur de mercure.
   - MAP-14 : sourcer le limiteur de mise au point d'un objectif de reflex ou d'hybride ; la seule source décrit l'interrupteur d'un appareil que Sony ne range pas parmi ses boîtiers à objectif interchangeable (RX10 IV).
   - OPT-12 : doubler par une source primaire la polarisation du ciel, maximale à 90° du soleil, et l'angle des reflets ; la seule source est une révision de Wikipedia, source secondaire.
   - LUM-04 : sourcer la qualité de la lumière à ces heures à la rédaction ; le calcul des horaires relève de PLA-01.

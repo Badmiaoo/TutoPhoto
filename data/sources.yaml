@@ -315,16 +315,11 @@ sources:
     label: "Nikon Z50II, manuel en ligne en français, « Caractéristiques techniques » : « Pixels effectifs 20,9 millions », « Capteur CMOS 23,5 × 15,7 mm (format Nikon DX) » (lu le 22 novembre 2026)"
     url: "https://onlinemanual.nikonimglib.com/z50II/fr/15-08.html"
     read: 2026-11-22
-  - id: nikon-zf-flicker
-    group: "Constructeurs : manuels et pages techniques"
-    label: "Nikon Z f, Reference Guide, Photo Flicker Reduction"
-    url: "https://onlinemanual.nikonimglib.com/zf/en/psm_photo_flicker_reduction_132.html"
-    read: 2026-11-22
   - id: nikon-d6-flicker
     group: "Constructeurs : manuels et pages techniques"
-    label: "Nikon D6, Reference Guide, Flicker reduction (déclenchement calé sur le scintillement)"
+    label: "Nikon D6, Reference Guide, Flicker reduction (déclenchement calé sur le scintillement) ; relu le 6 décembre 2026 pour la fiche BOI-31 : « Reduce the effects of flicker from such light sources as fluorescent or mercury-vapor lamps during viewfinder photography. » ; parmi les restrictions, « during live view photography » ; « Take a test shot and view the results before taking additional photographs. »"
     url: "https://onlinemanual.nikonimglib.com/d6/en/16_menu_guide_03_21.html"
-    read: 2026-11-22
+    read: 2026-12-06
   - id: nikon-zf-flash-modes
     group: "Constructeurs : manuels et pages techniques"
     label: "Nikon Z f, Reference Guide, Flash Modes (Red-eye reduction) ; relu le 5 décembre 2026 pour la fiche LUM-17 : « Use for portraits. The flash unit or camera red-eye reduction lamp will light before the flash fires, reducing “red-eye”. » ; « The desired results may not be achieved if the subject or camera moves before the shutter is released (this setting is not recommended with moving subjects or in other situations requiring a quick shutter response). »"
@@ -2530,6 +2525,16 @@ sources:
     label: "Canon, manuel de l'EOS R50 en français, Zone de création : « Les modes de la zone de création vous donnent la liberté de photographier de différentes façons en réglant la vitesse d'obturation, la valeur d'ouverture, l'exposition de votre choix et davantage. » ; modes P, Tv, Av, M (lu le 5 décembre 2026 pour la fiche BOI-05)"
     url: "https://cam.start.canon/fr/C011/manual/html/UG-03_CustomShooting_0010.html"
     read: 2026-12-05
+  - id: canon-eos-r50-anti-flicker-fr
+    group: "Constructeurs : manuels et pages techniques"
+    label: "Canon, manuel de l'EOS R50 en français, Prise de vue anti-scintillement (lu le 6 décembre 2026 pour la fiche BOI-31) : « Si vous photographiez à une vitesse d'obturation rapide sous une source lumineuse scintillante comme des lampes fluorescentes, l'exposition et les couleurs peuvent apparaître inégales lors de la prise de vue en continu en raison d'une exposition verticale inégale. » ; réglage [PdV anti-scintill] de l'onglet Prise de vue, sur [Act.] ; « l'inertie au déclenchement de l'obturateur peut devenir plus longue » ; « Le scintillement à une fréquence autre que 100 Hz ou 120 Hz ne peut pas être détecté. » ; « Pour éviter une teinte de couleur inégale, photographiez en mode M ou Tv à une vitesse d'obturation fixe. » ; « Si le sujet est devant un fond sombre ou en présence d'une lumière vive dans l'image, le scintillement peut ne pas être correctement détecté. » ; « Il est recommandé de faire des prises de vue de test au préalable. » ; « Le scintillement n'est pas réduit dans les modes de la zone élémentaire. »"
+    url: "https://cam.start.canon/fr/C011/manual/html/UG-05_Shooting-1_0140.html"
+    read: 2026-12-06
+  - id: nikon-z6-flicker-reduction-fr
+    group: "Constructeurs : manuels et pages techniques"
+    label: "Nikon, manuel en ligne Z 7/Z 6 en français, Photo avec réduction scintillement (menu Prise de vue photo ; apostrophes typographiques dans la page ; lu le 6 décembre 2026 pour la fiche BOI-31) : « Lorsque Activée est sélectionné, l'appareil photo détecte le meilleur moment pour réduire l'effet de bande, les zones de surexposition ou de sous-exposition ou (pour les photos prises en modes de déclenchement continu) la coloration irrégulière provoquée par le scintillement de sources lumineuses comme les lampes fluorescentes ou à vapeur de mercure » ; « La fonction de réduction du scintillement est capable de détecter le scintillement à 100 et 120 Hz (associés respectivement à des alimentations secteur de 50 et 60 Hz). » ; « Le scintillement ne sera pas détecté à des vitesses d'obturation plus lentes que 1/100 s » ; ni quand « la photographie silencieuse » est activée"
+    url: "https://onlinemanual.nikonimglib.com/z7_z6/fr/09_menu_guide_03_19.html"
+    read: 2026-12-06
   - id: canon-eos-r50-shutter-mode-fr
     group: "Constructeurs : manuels et pages techniques"
     label: "Canon, manuel de l'EOS R50 en français, Mode d'obturation : « Vous pouvez choisir la méthode de déclenchement de l'obturateur. » ; option [1 rideau élec.], « L'obturateur électronique est utilisé pour le premier rideau et l'obturateur mécanique pour le deuxième rideau. » ; parmi les précautions du réglage [Électronique], « Les images des sujets se déplaçant rapidement peuvent sembler déformées. » et « Des bandes de lumières peuvent s'afficher et les images capturées peuvent être affectées par un effet de bande claire et sombre si vous photographiez avec l'obturateur électronique pendant le déclenchement du flash d'autres appareils photo ou sous un éclairage fluorescent ou d'autres sources lumineuses scintillantes. » ; la page ne nomme pas les LED (lu le 23 novembre 2026) ; relu le 6 décembre 2026 pour la fiche BOI-14 : deux choix, [1 rideau élec.] et [Électronique] ; « Le réglage de la vitesse d'obturation maximale peut être plus élevé que pour le premier rideau électronique. » ; « Les zones d'image floues peuvent être incomplètes lorsque vous photographiez près de l'ouverture maximale à une vitesse d'obturation élevée, selon les conditions de prise de vue. » ; « Fn obturateur silencieux » réglé sur [Act.] met le mode d'obturation sur [Électronique] (paraphrase : une icône coupe la phrase dans le texte de la page)"
@@ -2552,7 +2557,7 @@ sources:
     read: 2026-12-06
   - id: sony-a7iv-anti-flicker
     group: "Constructeurs : manuels et pages techniques"
-    label: "Sony α7 IV (ILCE-7M4), guide d'aide, Anti-flicker Set. (lu le 6 décembre 2026 pour la fiche BOI-14) : « To reduce the impact of flickering from artificial light sources (such as fluorescent or LED light), the camera can time the shooting of images to moments when flickering will have less of an impact, or you can set the shutter speed more finely than usual. » ; « Reduces the appearance of band-like light and dark shading on the image by finely adjusting the shutter speed according to the flickering frequency. »"
+    label: "Sony α7 IV (ILCE-7M4), guide d'aide, Anti-flicker Set. (lu le 6 décembre 2026 pour la fiche BOI-14) : « To reduce the impact of flickering from artificial light sources (such as fluorescent or LED light), the camera can time the shooting of images to moments when flickering will have less of an impact, or you can set the shutter speed more finely than usual. » ; « Reduces the appearance of band-like light and dark shading on the image by finely adjusting the shutter speed according to the flickering frequency. » ; relu le 6 décembre 2026 pour la fiche BOI-31 : « This function reduces differences in exposure and color tone between the upper and lower area of an image during continuous shooting under artificial light sources. » ; Anti-flicker Shoot., « Detects flickering and reduces its impact when the frequency of the light source is 100 Hz or 120 Hz while shooting still images. Flicker is detected by pressing the shutter button halfway down. » ; « we recommend that you shoot in the [Shutter Priority] or [Manual Exposure] mode with a fixed shutter speed » ; « the shutter release lag may increase slightly. In the continuous shooting mode, the shooting speed may slow down or the interval between shots may become irregular. » ; « We recommend that you take test shots beforehand. » ; non disponible quand « [Shutter Type] is set to [Electronic Shutter] »"
     url: "https://helpguide.sony.net/ilc/2110/v1/en/contents/TP1000659392.html"
     read: 2026-12-06
   - id: nikon-z6-shutter-type-fr
