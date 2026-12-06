@@ -12,6 +12,23 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.0.98] - 2026-12-06
+
+Fiches courtes des bases, ligne 1 de la file de la V2 : les deux dernières notions N2 de la composition, la couleur et le noir et blanc. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
+
+### Ajouté
+
+- Fiche COU-07 (couleur et composition) : la couleur attire l'œil, la plus forte doit être sur le sujet ; le cercle chromatique, les complémentaires et les couleurs voisines ; une couleur dominante, et son risque de monotonie ; la couleur et l'émotion. Exercice du référentiel, avec son boîtier : isoler une couleur, en trois photos.
+- Fiche COU-08 (penser en noir et blanc) : les gris, les lignes, les formes et les textures ; deux couleurs de même clarté donnent des gris proches ; les effets de filtre de l'EOS R50 et du Z 6 ; RAW + JPEG ; le bruit plus visible. Exercice du référentiel, avec son boîtier : faire ressortir un ciel, en cinq effets de filtre.
+- `data/sources.yaml` : huit entrées (six articles de Canon Asie, SNAPSHOT ; Wikipedia, « Photographic filter » et « Color scheme »).
+
+### Modifié
+
+- `data/sources.yaml` : l'entrée « Personnalisation du style d'image » de l'EOS R50 relue et complétée (l'effet de filtre Aucun, le Vert).
+- `data/referentiel/cou.yaml` : les sources de COU-07 et de COU-08.
+
+Essais : `scripts/validate.py`, `npm run build`, `scripts/changelog.py check` et `scripts/check_public.py --commits all` sans problème ; les citations des entrées comparées au texte des pages lues. La CI joue « routine (pages) ». Aucun agent.
+
 ## [1.0.97] - 2026-12-06
 
 Fiches courtes des bases, ligne 1 de la file de la V2 : une notion N2 de l'exposition, le capteur. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
@@ -4982,6 +4999,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.0.98]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.97...v1.0.98
 [1.0.97]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.96...v1.0.97
 [1.0.96]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.95...v1.0.96
 [1.0.95]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.94...v1.0.95

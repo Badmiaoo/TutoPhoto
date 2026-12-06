@@ -1954,3 +1954,6 @@ Choix de la version 1.0.96 (fiches des bases) :
 
 Choix de la version 1.0.97 (fiches des bases) :
 1. EXP-13 (le capteur) seule, avec une section « Simulateur » courte (le bruit du simulateur suit la matrice de Bayer : à la loupe à 50 %, celui du vert vaut de 71 à 74 % de celui du rouge) ; le capteur agrandi du référentiel n'existe pas. Cambridge in Colour, source prévue, refuse les robots : remplacée par quatre articles de Canon Asie (SNAPSHOT) et des sources déjà citées ; le manuel de l'EOS R50 ne donne pas la profondeur de ses RAW, la fiche le dit. Exercice du référentiel, avec ton boîtier : −2 IL puis +2 IL au logiciel, RAW et JPEG comparés à la photo bien exposée.
+
+Choix de la version 1.0.98 (fiches des bases) :
+1. COU-07 (couleur et composition) et COU-08 (penser en noir et blanc) dans une même version, sans section « Simulateur » : ni cercle chromatique ni noir et blanc dans le simulateur. Six articles de Canon Asie (SNAPSHOT), Wikipedia (« Color scheme », « Photographic filter ») et le manuel de l'EOS R50 ; les phrases de Wikipedia marquées « citation needed » ne sont pas reprises. Dans COU-08, que deux couleurs de même clarté donnent des gris proches est dit comme une déduction de TutoPhoto. Exercices du référentiel gardés : isoler une couleur ; faire ressortir un ciel avec les effets de filtre du boîtier.

@@ -73,6 +73,7 @@ notions:
       simulator: "Cercle chromatique superposé à l'image"
       exercise: "Cadrer pour isoler une couleur"
     situations: [SIT-15]
+    sources: [canon-snapshot-abstract-colour, canon-snapshot-bw-quick-study, canon-snapshot-colour-accents, wikipedia-color-scheme, canon-snapshot-nightscape-secondary-colour]
     since: v0.1
   - id: COU-08
     title: "Penser en noir et blanc"
@@ -82,6 +83,7 @@ notions:
       simulator: "Conversion avec filtres virtuels"
       exercise: "Faire ressortir un ciel en noir et blanc"
     situations: [SIT-14, SIT-15]
+    sources: [canon-snapshot-bw-filters, canon-snapshot-magic-monochrome, canon-snapshot-bw-quick-study, wikipedia-photographic-filter, canon-eos-r50-picture-style-settings-fr, nikon-z6-metering-fr]
     since: v0.1
   - id: COU-09
     title: "Couleur sous l'eau"
