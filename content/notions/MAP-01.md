@@ -14,16 +14,16 @@ TutoPhoto n'a pas de bague de mise au point : en AF-S, toucher le viseur fait le
 
 ## Exercice
 
-Faire le point sur trois sujets à des distances différentes, et voir le plan se déplacer. Avec le boîtier de départ (Nikon Z 6) et la focale à 50 mm, choisis le mode A à f/1.4, ISO 100 avec l'ISO auto activé et la correction d'exposition à « ±0,0 IL » ; en AF-S, AF point sélectif. Touche « Retour au départ » sur la vue de dessus et, si tu as tourné l'appareil, fais glisser le viseur jusqu'à revoir le groupe au milieu du cadre.
+Faire le point sur trois sujets à des distances différentes, et voir le plan se déplacer. Avec la focale à 35 mm, choisis le mode A à f/1.4, ISO 100 avec l'ISO auto activé et la correction d'exposition à « ±0,0 IL » ; en AF-S, AF point sélectif. Touche « Retour au départ » sur la vue de dessus et, si tu as tourné l'appareil, fais glisser le viseur jusqu'à revoir le groupe au milieu du cadre.
 
-- **Le groupe.** Touche l'œil de Sophia, la femme au haut blanc : « verrouillée à 6,5 m » (ou 6,6 m), zone nette de 5,9 m à 7,3 m. L'homme en costume, à gauche, et la femme qui porte un enfant, à droite, sont nets eux aussi : ils sont dans le même plan, loin du point touché.
-- **La poubelle.** Touche la poubelle grise, à droite : environ 10,1 m (10,1 à 10,3 m selon l'endroit touché), zone de 8,7 m à 12,1 m. Le groupe devient flou ; la zone s'étend de 1,4 m devant le point et de 2,0 m derrière.
-- **Le fond.** Touche le haut des arbres : « verrouillée à 500,0 m », zone de 54,8 m à l'infini. Tout le parc devant toi est flou.
+- **Le groupe.** Touche l'œil de Sophia, la femme au haut blanc : « verrouillée à 6,5 m » (ou 6,6 m), zone nette de 5,8 m à 7,6 m environ. L'homme en costume, à gauche, et la femme qui porte un enfant, à droite, sont nets eux aussi : ils sont dans le même plan, loin du point touché.
+- **La poubelle.** Touche la poubelle grise, à droite : environ 10,1 m (10,1 à 10,3 m selon l'endroit touché), zone de 8,4 m à 12,8 m. Le groupe devient flou ; la zone s'étend de 1,7 m devant le point et de 2,7 m derrière.
+- **Le fond.** Touche le haut des arbres : « verrouillée à 500,0 m », zone de 44,2 m à l'infini. Tout le parc devant toi est flou.
 
-Calculs (formule de NET-01) : flou acceptable du Z 6, 43,1 / 1500 = 0,0287 mm ; N = 1,414 (f/1.4 exact) ; q = 0,0287 × 1,414 × (S − 50) / 50².
-- S = 6500 mm : q = 0,105 ; zone de 6,5 / 1,105 = 5,9 m à 6,5 / 0,895 = 7,3 m.
-- S = 10 100 mm : q = 0,163 ; zone de 10,1 / 1,163 = 8,7 m à 10,1 / 0,837 = 12,1 m.
-- S = 500 m : q = 8,1, plus grand que 1 : la limite lointaine est l'infini ; la limite proche, 500 / 9,1 = 54,8 m.
+Calculs (formule de NET-01) : flou acceptable du capteur de TutoPhoto, 26,8 / 1500 = 0,0179 mm ; N = 1,414 (f/1.4 exact) ; q = 0,0179 × 1,414 × (S − 35) / 35² ; chiffres mesurés le 6 décembre 2026 dans le site construit.
+- S = 6550 mm (affiché 6,5 m) : q = 0,135 ; zone de 6,55 / 1,135 = 5,8 m à 6,55 / 0,865 = 7,6 m.
+- S = 10 100 mm : q = 0,208 ; zone de 10,1 / 1,208 = 8,4 m à 10,1 / 0,792 = 12,8 m.
+- S = 500 m : q = 10,3, plus grand que 1 : la limite lointaine est l'infini ; la limite proche, 500 / 11,3 = 44,2 m.
 
 ## Situation réelle
 

@@ -30,7 +30,7 @@ Limite : le fond du parc est une photo à 360° de 8192 pixels de tour ; au 18 m
 
 ## Exercice
 
-**Dans TutoPhoto.** Choisis l'EOS R50 (fenêtre « Boîtier de référence »), le 50 mm, le mode A (BOI-07) à f/22, l'appareil dans son orientation de départ.
+**Dans TutoPhoto.** Choisis le 50 mm, le mode A (BOI-07) à f/22, l'appareil dans son orientation de départ.
 - Photo 1 : point sur le visage de Dennis, l'homme en costume, à gauche. Le bulletin donne « Zone nette : 3,1 m – ∞ ».
 - « Revenir au viseur », puis photo 2 : point sur les arbres du fond (un clic dans le haut du viseur). Zone nette : 6,1 m – ∞. Dennis, à 6,3 m d'après la légende de la photo 1, y est encore, de peu.
 - Compare son visage sur les deux photos entières : vois-tu une différence ? Puis touche ses cheveux sur chacune pour les voir à 100 %.

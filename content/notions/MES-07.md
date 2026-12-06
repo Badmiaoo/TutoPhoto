@@ -18,7 +18,7 @@ Dans la photo de TutoPhoto, tout ce qui dépasse le blanc est ramené à la vale
 
 Choix de TutoPhoto, non sourcés :
 - le seuil : une couche à 255, la valeur maximale d'une photo en 8 bits par couche ; il s'appuie sur la phrase de Nikon pour le seuil 255 de la vidéo ;
-- le clignotement, décrit par Sony, est appliqué quel que soit le boîtier choisi, et son rythme n'est écrit nulle part ; le manuel du Z 6 ne dit pas comment sa page « Hautes lumières » marque les zones ;
+- le clignotement, décrit par Sony, est celui de TutoPhoto, et son rythme n'est écrit nulle part ; le manuel du Z 6 ne dit pas comment sa page « Hautes lumières » marque les zones ;
 - un affichage à part, comme la page « Hautes lumières » du Z 6, alors que l'A7 III montre l'alerte avec les histogrammes.
 
 Non simulé : l'alerte des zones sous-exposées de Sony ; les zébrures à la prise de vue ; le réglage « Options de visualisation » du Z 6.

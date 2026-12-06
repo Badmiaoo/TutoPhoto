@@ -24,7 +24,7 @@
 
 L'appareil de TutoPhoto ne tourne pas pendant la pose : le filé n'y est pas simulé. Il montre l'inverse : le sujet qui bouge traîne sur la photo, le fond ne file pas (MVT-01).
 
-- **Le chien au 1/30 s.** Boîtier « Canon EOS R50 », focale 50 mm, mode S, 1/30 s, ISO auto ; AF-C, AF zone automatique, « Détection des animaux ». Ne tourne pas l'appareil. Quand le chien passe, l'indicateur affiche « chien : traînée de 34,1 fois la limite (41 px sur la photo) » ; à 1/1250 s, « chien : net, traînée sous la limite (1,0 px sur la photo) ». Mesuré dans le site construit, dans Chromium.
+- **Le chien au 1/30 s.** Focale 50 mm, mode S, 1/30 s, ISO auto ; AF-C, AF zone automatique, « Détection des animaux ». Ne tourne pas l'appareil. Quand le chien passe, l'indicateur affiche « chien : traînée de 34,1 fois la limite (41 px sur la photo) » ; à 1/1250 s, « chien : net, traînée sous la limite (1,0 px sur la photo) ». Mesuré dans le site construit, dans Chromium.
 - **Le calcul.** La traînée sur le capteur vaut focale × vitesse du sujet × durée de pose ÷ distance : 50 × 3,5 × 1/30 ÷ 9 ≈ 0,65 mm à 9 m, soit 0,65 × 1500 ÷ 22,3 ≈ 44 px sur la photo de 1500 px de large ; un peu plus loin, le chien en donne 41.
 - **Ce que donnerait le filé.** Si tu tournais l'appareil exactement au rythme du chien, c'est le fond qui se déplacerait d'autant dans l'image, et le chien resterait net. Pour une rotation pure, un point fixe se déplace dans l'image d'environ focale × angle tourné, quelle que soit sa distance : environ 40 à 44 px de fond étiré ici. C'est un calcul de TutoPhoto, pas une mesure ni une source.
 

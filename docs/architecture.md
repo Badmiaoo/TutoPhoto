@@ -21,7 +21,7 @@
 - `camera/`, sans rendu : des modules qui se chargent aussi sans navigateur ; les tests rapides en chargent neuf, tous sauf `faces.ts`.
   - `exposure.ts` (83) : échelles par tiers de diaphragme, écart d'exposition, pour la luminosité de scène qu'on lui donne (depuis la version 0.4.22, la scène la porte).
   - `exposureModes.ts` (132) : modes M, A et S, correction d'exposition, ISO auto, pour la luminosité de scène qu'on lui donne.
-  - `bodies.ts` (107) : les trois boîtiers de référence (capteur, bruit, couverture de l'autofocus).
+  - `bodies.ts` : le boîtier simulé, un seul depuis la version 1.0.125, avec le capteur APS-C de l'EOS R50 (capteur, bruit, couverture de l'autofocus).
   - `settings.ts` (337) : le magasin de réglages (constat ARC-02, version 0.4.9). Une table où chaque réglage du boîtier et de ses aides a sa valeur de départ, sa validation et, s'il est mémorisé, sa place dans la mémoire du navigateur (`tutophoto.boitier`, `tutophoto.apercu`, `tutophoto.revue`, avec les champs d'avant la version 0.4.9) ; une lecture (`get`, `all`), une écriture (`set`) et un abonnement (`subscribe`). La classe reçoit la mémoire, que seule `browserStorage()`, appelée par `main.ts`, lit dans `window.localStorage` : le module ne touche ni à la page ni au rendu.
   - `viewfinder.ts` (105) : cadre aux proportions du capteur, champ de vue de la caméra 3D, lignes des grilles de cadrage.
   - `optics.ts` (421) : champ de vue, zone nette, cercle de confusion, position et traînée sur le capteur, distance du sol, fenêtre d'une projection, format de la photo et carré de pixels lu au point visé, plan des rendus de la photo.

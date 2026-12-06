@@ -10,16 +10,16 @@
 
 ## Simulateur
 
-- **Trois capteurs, des hybrides.** La fenêtre « Boîtier de référence » (bouton « Nikon Z 6 » au départ) propose le Nikon Z 6, plein format de 35,9 × 23,9 mm, le Sony A6000, APS-C de 23,5 × 15,6 mm, et le Canon EOS R50, APS-C de 22,3 × 14,9 mm. Le boîtier ne change que le capteur et la zone couverte par l'autofocus ; tous se visent comme un hybride, TutoPhoto n'a pas de viseur optique. L'objectif est un zoom de 18 à 200 mm ouvrant à f/1.4, qui n'existe pas : un choix de TutoPhoto, dit dans la même fenêtre.
-- **Le champ de vue.** TutoPhoto le calcule par la formule 2 × arctan(côté du capteur ÷ (2 × focale)) ([Wikipedia, « Angle of view »](https://en.wikipedia.org/w/index.php?title=Angle_of_view_%28photography%29&oldid=1382676604), source secondaire, relue le 5 décembre 2026) : à la même focale, le capteur APS-C cadre plus serré.
+- **Un capteur APS-C, un hybride.** TutoPhoto simule un seul boîtier, avec le capteur APS-C de l'EOS R50, 22,3 × 14,9 mm (fenêtre « Boîtier simulé », bouton « Canon EOS R50 ») ; il se vise comme un hybride, TutoPhoto n'a pas de viseur optique. L'objectif est un zoom de 18 à 200 mm ouvrant à f/1.4, qui n'existe pas : un choix de TutoPhoto, dit dans la même fenêtre.
+- **Le champ de vue.** TutoPhoto le calcule par la formule 2 × arctan(côté du capteur ÷ (2 × focale)) ([Wikipedia, « Angle of view »](https://en.wikipedia.org/w/index.php?title=Angle_of_view_%28photography%29&oldid=1382676604), source secondaire, relue le 5 décembre 2026) : à la même focale, le capteur APS-C cadre plus serré qu'un plein format.
 
 ## Exercice
 
-« Le même cadre avec deux capteurs », dans TutoPhoto.
+« Le même cadre avec deux capteurs », dans TutoPhoto et par le calcul.
 
-- **Prépare.** Recharge la page. Dans la fenêtre « Boîtier de référence », choisis « Nikon Z 6 » ; laisse la focale de 50 mm. Regarde ce qui touche les bords du viseur.
-- **Change de capteur.** Choisis « Canon EOS R50 », sans toucher à la focale : le cadre se resserre, les personnages paraissent plus grands. Le calcul, sur le grand côté : 2 × arctan(35,9 ÷ 100) ≈ 39,5° pour le Z 6, 2 × arctan(22,3 ÷ 100) ≈ 25,1° pour l'EOS R50.
-- **Retrouve ce cadre en plein format.** Reviens au « Nikon Z 6 » et monte la focale de deux crans, à 85 mm : 2 × arctan(35,9 ÷ 170) ≈ 23,8°, presque le cadre de l'EOS R50 à 50 mm, un peu plus serré. Les 80 mm du calcul de Canon ne sont pas dans les crans de TutoPhoto (18, 24, 28, 35, 50, 70, 85, 105, 135 et 200 mm).
+- **Prépare.** Recharge la page ; laisse la focale de 50 mm. Regarde ce qui touche les bords du viseur.
+- **Élargis le cadre.** Descends d'un cran, à 35 mm : le cadre s'élargit, les personnages paraissent plus petits. Le calcul, sur le grand côté du capteur de l'EOS R50 : 2 × arctan(22,3 ÷ 100) ≈ 25,1° à 50 mm, 2 × arctan(22,3 ÷ 70) ≈ 35,3° à 35 mm.
+- **Compare au plein format.** Sur un plein format de 36 mm de large, le même 50 mm cadrerait 2 × arctan(36 ÷ 100) ≈ 39,6°, plus large encore que le 35 mm de l'EOS R50 ; pour retrouver ses 25,1° à 50 mm, il faudrait sur le plein format environ 80 mm, 50 × 1,6 comme le calcule Canon : 2 × arctan(36 ÷ 160) ≈ 25,4°. Calculs de TutoPhoto.
 - **Avec ton boîtier.** Dans les caractéristiques techniques de son manuel, lis la famille (reflex ou non), la taille du capteur, la monture et le poids. Si ton capteur est plus petit qu'un plein format, divise 36 mm par son grand côté, puis multiplie par ce coefficient la focale de ton objectif : tu sais à quelle focale d'un plein format il correspond.
 
 ## Situation réelle

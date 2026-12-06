@@ -15,18 +15,19 @@ Sans visage ni œil détecté, TutoPhoto fait le point sur le point le plus proc
 
 ## Exercice
 
-Trois photos ratées en zone automatique, et leur correction. Avec le boîtier de départ (Nikon Z 6), sans défi (« Aucun défi : entraînement libre » dans la fenêtre « Défis »), choisis le mode A à f/1.4, ISO 100 avec l'ISO auto activé et la correction d'exposition à « ±0,0 IL », la focale à 35 mm, « AF-C » et « AF zone automatique », vue par vue. Touche « Retour au départ » sur la vue de dessus et, si tu as tourné l'appareil, fais glisser le viseur jusqu'à revoir le groupe au milieu du cadre. Le groupe (Dennis, l'homme en costume ; Sophia ; Fabienne, qui porte Percy) est à environ 6,5 m.
+Trois photos ratées en zone automatique, et leur correction. Sans défi (« Aucun défi : entraînement libre » dans la fenêtre « Défis »), choisis le mode A à f/1.4, ISO 100 avec l'ISO auto activé et la correction d'exposition à « ±0,0 IL », la focale à 24 mm, « AF-C » et « AF zone automatique », vue par vue. Touche « Retour au départ » sur la vue de dessus et, si tu as tourné l'appareil, fais glisser le viseur jusqu'à revoir le groupe au milieu du cadre. Le groupe (Dennis, l'homme en costume ; Sophia ; Fabienne, qui porte Percy) est à environ 6,5 m.
 
-- **Le sol au lieu du groupe.** Détection « Désactivée ». Le repère tombe sur le sol en bas du cadre en pointillés, et le bandeau indique « sujet le plus proche · 4,4 m ». Déclenche : le bulletin donne une zone nette de 3,8 m à 5,1 m, le groupe est hors de la zone nette. Correction : touche la veste de Dennis ; le bandeau passe à « point touché · 6,5 m », la zone nette va de 5,3 m à 8,2 m, et le groupe y est. Dennis ne bouge pas ; Sophia, elle, bouge, et un toucher entre ses bras ou ses jambes peut tomber sur le fond (9,6 m et 12,6 m, mesurés).
-- **Le chien au lieu du groupe.** Détection « Détection des animaux ». Quand le chien passe et que son œil est vu, le repère ambre le suit, vers 9 m ; sinon, il retombe sur le sol à 4,4 m. Déclenche quand le repère est sur le chien : zone nette de 7,0 m à 12,9 m environ, le groupe est hors de la zone nette. Correction : « Détection visage/yeux activée » ; le repère se pose sur l'œil de Sophia, vers 6,5 m, et la zone nette va de 5,4 m à 8,4 m.
-- **Le groupe au lieu du chien.** Tu veux maintenant le chien, et la détection est restée sur « Détection visage/yeux activée » : quand le chien passe, le repère reste sur l'œil de Sophia, et le chien, vers 9 m, est au-delà de la zone nette (8,4 m). Correction : « Détection des animaux », et déclenche quand le repère ambre est sur l'œil du chien.
+- **Le sol au lieu du groupe.** Détection « Désactivée ». Le repère tombe sur le sol en bas du cadre en pointillés, et le bandeau indique « sujet le plus proche · 4,3 m ». Déclenche : le bulletin donne une zone nette de 3,6 m à 5,3 m, le groupe est hors de la zone nette. Correction : touche la veste de Dennis ; le bandeau passe à « point touché · 6,5 m », la zone nette va de 5,0 m à 9,0 m, et le groupe y est. Dennis ne bouge pas ; Sophia, elle, bouge, et un toucher entre ses bras ou ses jambes peut tomber sur le fond (9,6 m et 12,6 m, mesurés).
+- **Le chien au lieu du groupe.** Détection « Détection des animaux ». Quand le chien passe et que son œil est vu, le repère ambre le suit, vers 9 m ; sinon, il retombe sur le sol à 4,3 m. Déclenche quand le repère est sur le chien : zone nette de 6,4 m à 14,9 m environ ; le groupe, vers 6,3 à 6,6 m, est tout près de la limite proche, et le chien prend la place du sujet. Correction : « Détection visage/yeux activée » ; le repère se pose sur un œil du groupe, vers 6,3 m, et la zone nette va de 4,9 m à 8,7 m.
+- **Le groupe au lieu du chien.** Tu veux maintenant le chien, et la détection est restée sur « Détection visage/yeux activée » : quand le chien passe, le repère reste sur l'œil de Sophia, et le chien, vers 9 m, est au-delà de la zone nette (8,7 m). Correction : « Détection des animaux », et déclenche quand le repère ambre est sur l'œil du chien.
 
-Calculs, avec la formule de la zone nette de NET-01 (q = c × N × (S − f) ÷ f², limites S ÷ (1 + q) et S ÷ (1 − q)), pour le Z 6 (flou acceptable c = 0,029 mm), f = 35 mm et N = 1,41 (f/1.4) :
-- mise au point à 4,4 m : q = 0,029 × 1,41 × 4 365 ÷ 1 225 = 0,146, zone nette de 3,84 m à 5,15 m ; le simulateur affiche 5,1 m, sa distance mesurée étant un peu plus courte que les 4,4 m affichés ;
-- à 6,5 m : q = 0,216, de 5,34 m à 8,30 m ;
-- à 9,0 m : q = 0,300, de 6,92 m à 12,86 m.
+Calculs, avec la formule de la zone nette de NET-01 (q = c × N × (S − f) ÷ f², limites S ÷ (1 + q) et S ÷ (1 − q)), pour le capteur de TutoPhoto (flou acceptable c = 0,0179 mm), f = 24 mm et N = 1,41 (f/1.4) :
+- mise au point à 4,3 m : q = 0,0179 × 1,41 × 4 276 ÷ 576 = 0,188, zone nette de 3,62 m à 5,29 m ;
+- à 6,3 m : q = 0,276, de 4,94 m à 8,70 m ;
+- à 6,5 m : q = 0,285, de 5,06 m à 9,09 m ; le simulateur affiche 5,0 m – 9,0 m, sa distance mesurée étant un peu plus courte que les 6,5 m affichés ;
+- à 9,0 m : q = 0,395, de 6,45 m à 14,88 m.
 
-Mesuré dans le site construit (Chromium), l'appareil dans sa direction de départ : sol à 4,4 m (zone nette de 3,8 m à 5,1 m) ; veste de Dennis à 6,5 m (de 5,3 m à 8,2 m) ; œil du chien à 9,0 m (de 6,9 m à 12,8 m, ou de 7,0 m à 12,9 m selon l'instant) ; œil de Sophia à 6,5 ou 6,6 m (de 5,4 m à 8,3 ou 8,4 m).
+Mesuré dans le site construit (Chromium) le 6 décembre 2026, l'appareil dans sa direction de départ : sol à 4,3 m (zone nette de 3,6 m à 5,3 m) ; veste de Dennis à 6,5 m (de 5,0 m à 9,0 m) ; œil du chien à 9,0 m (de 6,4 m à 14,7 m, ou de 6,5 m à 14,9 m selon l'instant) ; un œil du groupe à 6,3 m (de 4,9 m à 8,7 m).
 
 ## Situation réelle
 

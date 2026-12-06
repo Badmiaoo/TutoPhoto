@@ -18,7 +18,7 @@ Le fond du parc (arbres, ciel) est une photo à 360°, placée à 500 m : un poi
 
 ## Exercice
 
-Un paysage net de 1,5 m à l'infini. Dans le simulateur, choisis l'EOS R50 (fenêtre « Boîtier de référence »), le 18 mm, le mode A (BOI-07) à f/8 ; l'appareil dans son orientation de départ.
+Un paysage net de 1,5 m à l'infini. Dans le simulateur, choisis le 18 mm, le mode A (BOI-07) à f/8 ; l'appareil dans son orientation de départ.
 
 - Calcule d'abord l'hyperfocale (Explication) : 2,3 m ; sa moitié : 1,1 m.
 - Fais le point sur les arbres du fond (un clic dans le haut du viseur) : l'indicateur affiche « 2,3 m – ∞ ». Tout ce qui est plus près que 2,3 m est flou : l'objectif de 1,5 m n'est pas atteint.

@@ -6,7 +6,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { Matrix, Vector3 } from "@babylonjs/core/Maths/math.vector";
-import { findBody } from "../src/camera/bodies";
+import { FULL_FRAME_EXAMPLE } from "./fullFrameExample";
 import {
   AIM_SAMPLE_SIDE,
   CHALLENGES,
@@ -25,7 +25,7 @@ import { GREEN, noiseParameters, noiseSigma, type NoiseParameters } from "../src
 import { PHOTO_LONG_SIDE, blurLimitMm, photoSize, sharpZone } from "../src/camera/optics";
 import { assertClose } from "./approx";
 
-const z6 = findBody("nikon");
+const z6 = FULL_FRAME_EXAMPLE;
 const BLUR_Z6 = blurLimitMm(z6.sensorWidthMm, z6.sensorHeightMm);
 /** Rayon de la sphère du fond de la scène du parc (scene.ts, DOME_RADIUS), que l'appelant donne à judgeChallenge. */
 const BACKDROP_M = 500;

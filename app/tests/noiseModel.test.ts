@@ -6,7 +6,8 @@
 // le bruit qu'en gros (contrôle final de la version 0.3.87, F8 et F9).
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { BODIES, findBody } from "../src/camera/bodies";
+import { BODY } from "../src/camera/bodies";
+import { FULL_FRAME_EXAMPLE } from "./fullFrameExample";
 import { SCALES, isoValue } from "../src/camera/exposure";
 import {
   GREEN,
@@ -26,12 +27,12 @@ import {
 import { PHOTO_LONG_SIDE, photoSize } from "../src/camera/optics";
 import { assertClose } from "./approx";
 
-const z6 = findBody("nikon");
+const z6 = FULL_FRAME_EXAMPLE;
 const RED: Channel = 0;
 const BLUE: Channel = 2;
 
 test("bruit de lecture : la mesure à chaque ISO mesuré, la première en deçà, la dernière au-delà", () => {
-  for (const body of BODIES) {
+  for (const body of [BODY, FULL_FRAME_EXAMPLE]) {
     // À un ISO mesuré, l'interpolation redonne la mesure à l'arrondi du calcul près (2^(log₂ rn_A + log₂(rn_B / rn_A))).
     for (const [iso, rn] of body.readNoise) assertClose(readNoiseAt(body, iso), rn, 1e-12 * rn, `${body.model}, ISO ${iso}`);
     assert.equal(readNoiseAt(body, 50), body.readNoise[0][1], `${body.model}, ISO 50`);
@@ -42,7 +43,7 @@ test("bruit de lecture : la mesure à chaque ISO mesuré, la première en deçà
 test("bruit de lecture entre deux mesures : interpolé en log₂(ISO) et log₂(électrons)", () => {
   // À la moyenne géométrique de deux ISO mesurés, le bruit vaut la moyenne géométrique des deux mesures ; au quart du
   // chemin en log₂(ISO), il vaut rn_A^(3/4) × rn_B^(1/4).
-  for (const body of BODIES) {
+  for (const body of [BODY, FULL_FRAME_EXAMPLE]) {
     for (let k = 1; k < body.readNoise.length; k++) {
       const [isoA, rnA] = body.readNoise[k - 1];
       const [isoB, rnB] = body.readNoise[k];
@@ -54,7 +55,7 @@ test("bruit de lecture entre deux mesures : interpolé en log₂(ISO) et log₂(
 });
 
 test("paramètres : électrons à saturation, carré du bruit de lecture, photosites par canal (Bayer : ¼, ½, ¼)", () => {
-  for (const body of BODIES) {
+  for (const body of [BODY, FULL_FRAME_EXAMPLE]) {
     for (let i = 0; i < SCALES.iso; i++) {
       const iso = isoValue(i);
       const p = noiseParameters(body, iso, 1500 * 1000);
@@ -99,7 +100,7 @@ test("écart type : √(n + σ_r²) / (e_sat × √(k × part)), n = max(v, 0) �
 });
 
 test("rapport signal sur bruit : v / σ ; limité par le bruit photonique, il suit √(v × e_sat × k × part)", () => {
-  for (const body of BODIES) {
+  for (const body of [BODY, FULL_FRAME_EXAMPLE]) {
     for (const iso of [100, 800, 6400]) {
       const p = noiseParameters(body, iso, 1500 * 1000);
       for (const v of [0.01, 0.18, 0.9]) {

@@ -15,7 +15,7 @@
 - **Nikon** : menu Prise de vue photo, « Correction de la diffraction », sur « Activée » ([Nikon, manuel en ligne du Z 7/Z 6, « Correction de la diffraction »](https://onlinemanual.nikonimglib.com/z7_z6/fr/09_menu_guide_03_17.html), lu le 6 décembre 2026).
 - Chez d'autres marques, cherche dans le manuel de ton boîtier.
 
-Le simulateur ne dessine pas la diffraction : fermer jusqu'à f/22 n'y fait perdre aucun piqué. La fenêtre « Boîtier de référence » le dit.
+Le simulateur ne dessine pas la diffraction : fermer jusqu'à f/22 n'y fait perdre aucun piqué. La fenêtre « Boîtier simulé » le dit.
 
 ## Exercice
 

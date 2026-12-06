@@ -11,7 +11,7 @@
 
 ## Simulateur
 
-- **Les noms du Nikon Z 6.** TutoPhoto affiche les noms du manuel du Z 6, quel que soit le boîtier choisi : « A : Auto à priorité ouverture » et « S : Auto à priorité vitesse » dans la fenêtre « Exposition », « AF-S : AF ponctuel », « AF point sélectif », « Vue par vue ». La fenêtre « Boîtier de référence » le dit : le boîtier choisi ne change que le capteur et la zone couverte par l'autofocus ; les noms des modes et des menus restent ceux du Z 6. C'est un choix de TutoPhoto ; il n'a pas de mode de mesure.
+- **Les noms du Nikon Z 6.** TutoPhoto affiche les noms du manuel du Z 6 : « A : Auto à priorité ouverture » et « S : Auto à priorité vitesse » dans la fenêtre « Exposition », « AF-S : AF ponctuel », « AF point sélectif », « Vue par vue ». La fenêtre « Boîtier simulé » le dit : le boîtier a le capteur de l'EOS R50, mais les noms des modes et des menus restent pour l'instant ceux du Z 6. C'est un choix de TutoPhoto ; il n'a pas de mode de mesure.
 
 ## Exercice
 

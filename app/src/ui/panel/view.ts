@@ -14,29 +14,16 @@
 import type { Engine } from "@babylonjs/core/Engines/engine";
 import type { UniversalCamera } from "@babylonjs/core/Cameras/universalCamera";
 import { Camera } from "@babylonjs/core/Cameras/camera";
-import { findBody } from "../../camera/bodies";
+import { BODY } from "../../camera/bodies";
 import { FOCAL_LENGTHS } from "../../camera/exposure";
 import { cameraFov, frameFor, gridLines, type Frame } from "../../camera/viewfinder";
 import type { FocusArea, Rect } from "../../camera/autofocus";
 import type { SettingsStore } from "../../camera/settings";
 import type { ViewfinderLoupe } from "./loupe";
 
-/**
- * Couverture de l'autofocus (MAP-06) : environ 90 % du cadre en largeur et en hauteur, au centre. Nikon, pour
- * le Z 6 : « 273 focus points*, enabling broad coverage of approximately 90% of the imaging area both
- * horizontally and vertically », avec « * With FX (36x24) format and single-point AF » (communiqué du
- * 23 août 2018) [nikon-z6-launch-2018] ; même chiffre dans le communiqué du 15 août 2019 [nikon-z6-eisa-2019]
- * et sur la page du produit [nikon-z6-product]. Appliquée à tous les modes de zone du Z 6. Chaque boîtier a sa
- * couverture quand elle est sourcée (camera/bodies.ts, afCoverage, depuis la version 0.3.43) : le Canon EOS R50,
- * 90 % sur le grand côté et 100 % sur le petit pour le collimateur choisi, 100 % sur les deux en zone automatique
- * (afCoverageAuto, version 0.3.80) ; le Sony A6000, dont la page ne donne pas de pourcentage, garde celle du Z 6,
- * ce qui n'est pas sourcé pour lui. La disposition des points n'est pas dans ces sources : le point se place
- * partout dans la zone couverte, sans grille.
- *   https://www.nikon.com/news/2018/0823_mirrorless_01.htm
- *   https://www.nikon.com/news/2019/0815_award_01.htm
- *   https://imaging.nikon.com/imaging/lineup/mirrorless/z_6/
- */
-export const AF_COVERAGE = { horizontal: 0.9, vertical: 0.9 };
+// Couverture de l'autofocus (MAP-06) : celle du boîtier (camera/bodies.ts, afCoverage), 90 % sur le grand côté et
+// 100 % sur le petit pour le collimateur choisi, 100 % sur les deux en zone automatique (afCoverageAuto). La
+// disposition des points n'est pas dans les sources : le point se place partout dans la zone couverte, sans grille.
 
 /**
  * Côté des zones larges, en fraction du grand côté du cadre : zones carrées. Le manuel du Z 6 dit seulement
@@ -221,12 +208,11 @@ export class ViewfinderView {
 
   /**
    * Marges de la zone couverte par l'autofocus, en fractions du cadre (x en largeur, y en hauteur) : couverture du
-   * boîtier, celle de sa zone automatique quand sa fiche en donne une à part, ou celle du Z 6 quand elle n'est pas
-   * sourcée ; grand et petit côtés échangés en cadrage vertical.
+   * boîtier, ou celle de sa zone automatique ; grand et petit côtés échangés en cadrage vertical.
    */
   private afMargins(): { x: number; y: number } {
     const body = this.body();
-    const coverage = (this.settings.get("areaMode") === "auto" ? body.afCoverageAuto : undefined) ?? body.afCoverage ?? AF_COVERAGE;
+    const coverage = (this.settings.get("areaMode") === "auto" ? body.afCoverageAuto : undefined) ?? body.afCoverage;
     const portrait = this.frameValue?.portrait ?? false;
     const across = portrait ? coverage.vertical : coverage.horizontal;
     const down = portrait ? coverage.horizontal : coverage.vertical;
@@ -336,6 +322,6 @@ export class ViewfinderView {
   }
 
   private body() {
-    return findBody(this.settings.get("brand"));
+    return BODY;
   }
 }

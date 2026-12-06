@@ -12,6 +12,23 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.0.125] - 2026-12-06
+
+Nouveautés du simulateur, ligne 3 de la file de la V2 : un seul boîtier simulé, avec le capteur APS-C de l'EOS R50. Première des deux versions de cette nouveauté ; les noms de Canon, et le choix de ceux de Nikon ou de Sony, viendront à la 1.0.126. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
+
+### Modifié
+
+- Simulateur : un seul boîtier, avec le capteur APS-C du Canon EOS R50 (22,3 × 14,9 mm, bruit, couverture de l'autofocus). La fenêtre « Boîtier de référence » devient « Boîtier simulé », sans choix ; elle dit que les noms, les cadences et les réglages de départ restent ceux du Nikon Z 6 en attendant ceux de Canon. La note de l'objectif compte la diffraction en photosites de ce capteur. La mémoire du navigateur ne garde plus la marque.
+- Fiches et recettes qui s'appuyaient sur le Z 6 : chiffres recalculés pour l'APS-C et mesurés dans le site construit ; focales passées au cran qui cadre à peu près pareil ; SIT-06 à 1/1250 s, l'exemple de SIT-05 au 70 mm, MAP-08 au 18 mm ; BOI-28, OPT-01 et OPT-02 sans comparaison de boîtiers à l'écran, le plein format calculé.
+- Tests rapides : un seul boîtier ; l'exemple plein format des calculs gardé dans `app/tests/fullFrameExample.ts`. Routine : la couverture de l'autofocus de l'EOS R50 ; les étapes « bruit » au 18 mm, « AF-S, zone L et AF-C » et « défis » au 35 mm, pour retrouver le sol, un haut de viseur immobile et, en cadre vertical, tout le groupe de SIT-05.
+- Documentation : `docs/propositions.md` (découpage, focales), `docs/tests-a-faire-faire.md` (T19, T20, T21, T26 et T27 sans choix du boîtier), `docs/camera-physique.md`, `docs/architecture.md`, `docs/questions-ouvertes.md`.
+
+### Retiré
+
+- Les boîtiers Nikon Z 6 (plein format) et Sony A6000 du simulateur.
+
+Essais : `npm test` (130 tests), `scripts/validate.py`, `npm run build` (177 fiches), `scripts/changelog.py check` et `scripts/check_public.py --commits all` sans problème ; la routine sur le profil ordinateur : 19 étapes sur 21 réussies du premier coup, les deux autres après le changement de focale ; dans la CI, l'étape « défis » du profil Android a manqué Dennis en cadre vertical au 50 mm, réussie au 35 mm, en local puis dans la CI ; les exercices repris mesurés dans le site construit (Chromium, rendu logiciel), dont la recette de SIT-06 réussie à 1/1250 s. La CI joue la routine sur les quatre profils et « routine (pages) ».
+
 ## [1.0.124] - 2026-12-06
 
 Fiches courtes des bases, ligne 1 de la file de la V2 : bascule et décentrement, point sans parallaxe, les deux dernières notions N3 de l'optique dans le périmètre. Toutes les notions du périmètre ont désormais une fiche : la ligne 1 de la file est finie. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
@@ -5433,6 +5450,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.0.125]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.124...v1.0.125
 [1.0.124]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.123...v1.0.124
 [1.0.123]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.122...v1.0.123
 [1.0.122]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.121...v1.0.122

@@ -7,7 +7,8 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { Matrix, Vector3 } from "@babylonjs/core/Maths/math.vector";
-import { BODIES, findBody } from "../src/camera/bodies";
+import { BODY } from "../src/camera/bodies";
+import { FULL_FRAME_EXAMPLE } from "./fullFrameExample";
 import { FOCAL_LENGTHS, SCALES, apertureValue } from "../src/camera/exposure";
 import {
   MAX_SAMPLES,
@@ -46,7 +47,7 @@ import {
 } from "../src/camera/optics";
 import { assertClose } from "./approx";
 
-const z6 = findBody("nikon");
+const z6 = FULL_FRAME_EXAMPLE;
 
 /**
  * Cercle de confusion, en mm, d'un point à la distance S₂ quand la mise au point est à S₁ (en mètres) :
@@ -59,7 +60,7 @@ function circleOfConfusion(focalMm: number, aperture: number, focusM: number, po
 }
 
 test("flou acceptable : diagonale du capteur / 1500, soit 0,0288 mm pour le Z 6", () => {
-  for (const body of BODIES) {
+  for (const body of [BODY, FULL_FRAME_EXAMPLE]) {
     assertClose(blurLimitMm(body.sensorWidthMm, body.sensorHeightMm), Math.hypot(body.sensorWidthMm, body.sensorHeightMm) / 1500, 1e-15, body.model);
   }
   // √(35,9² + 23,9²) = 43,13 mm ; docs/camera-physique.md écrit 0,02875 mm.
@@ -68,8 +69,8 @@ test("flou acceptable : diagonale du capteur / 1500, soit 0,0288 mm pour le Z 6"
 
 test("aux limites de la zone nette, le cercle de confusion vaut le flou acceptable", () => {
   // Par définition des limites : c(proche) = c(lointaine) = flou acceptable, c < flou acceptable entre les deux.
-  // Toutes les focales, toutes les ouvertures, mises au point de 1 à 30 m, pour les trois boîtiers.
-  for (const body of BODIES) {
+  // Toutes les focales, toutes les ouvertures, mises au point de 1 à 30 m, pour le boîtier simulé et l'exemple plein format.
+  for (const body of [BODY, FULL_FRAME_EXAMPLE]) {
     const blur = blurLimitMm(body.sensorWidthMm, body.sensorHeightMm);
     for (const focal of FOCAL_LENGTHS) {
       for (let a = 0; a < SCALES.aperture; a++) {
@@ -153,7 +154,7 @@ test("champ de vue : 2 × atan(côté / (2 × focale))", () => {
 });
 
 test("demi-champ : côté / (2 × focale), écrit une fois pour le champ de vue et la vue de dessus", () => {
-  for (const body of BODIES) {
+  for (const body of [BODY, FULL_FRAME_EXAMPLE]) {
     for (const side of [body.sensorWidthMm, body.sensorHeightMm]) {
       for (const focal of FOCAL_LENGTHS) {
         assert.equal(halfFieldTangent(side, focal), side / (2 * focal));
@@ -184,9 +185,9 @@ test("cercle de confusion : (f / N) × f / (S − f) pour un point à l'infini, 
 
 test("la photo et l'aperçu du viseur floutent les limites de la zone nette du flou acceptable, ni plus ni moins", () => {
   // Formule commune (cocAtInfinityMm, cocAt) et zone nette du bulletin (sharpZone) : aux limites proche et lointaine,
-  // le cercle de confusion vaut le flou acceptable, pour les trois boîtiers, toutes les focales et des ouvertures de
+  // le cercle de confusion vaut le flou acceptable, pour le boîtier simulé et l'exemple plein format, toutes les focales et des ouvertures de
   // f/1.4 à f/22.
-  for (const body of BODIES) {
+  for (const body of [BODY, FULL_FRAME_EXAMPLE]) {
     const blur = blurLimitMm(body.sensorWidthMm, body.sensorHeightMm);
     for (const focal of FOCAL_LENGTHS) {
       for (const a of [0, 3, 9, 15, 21, 24]) {
@@ -277,7 +278,7 @@ test("format de la photo : 1500 px de grand côté, petit côté aux proportions
   // A6000 : 1500 × 15,6 / 23,5 ≈ 995,7 ; EOS R50 : 1500 × 14,9 / 22,3 ≈ 1002,2.
   assert.deepEqual(photoSize(23.5, 15.6, PHOTO_LONG_SIDE, false), { width: 1500, height: 996 });
   assert.deepEqual(photoSize(22.3, 14.9, PHOTO_LONG_SIDE, false), { width: 1500, height: 1002 });
-  for (const body of BODIES) {
+  for (const body of [BODY, FULL_FRAME_EXAMPLE]) {
     const size = photoSize(body.sensorWidthMm, body.sensorHeightMm, 6000, false);
     assert.equal(size.width, 6000, body.model);
     assert.ok(Math.abs(size.height - (6000 * body.sensorHeightMm) / body.sensorWidthMm) <= 0.5, body.model);

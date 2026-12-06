@@ -7,7 +7,7 @@
 // l'appareil choisit ce que le mode lui laisse, et tout le reste (viseur, bruit, profondeur de champ, photo) suit ses
 // réglages.
 
-import { findBody, type Body } from "../../camera/bodies";
+import { BODY, type Body } from "../../camera/bodies";
 import {
   FOCAL_LENGTHS,
   apertureLabel,
@@ -136,7 +136,7 @@ export function currentSettings(s: Settings, frame: Frame, sceneEv100: number): 
   const resolved = resolvedExposure(s, sceneEv100);
   const label = (dial: Dial) => dialLabel(dial, resolved.settings, s.focalIndex);
   return {
-    body: findBody(s.brand),
+    body: BODY,
     focalMm: FOCAL_LENGTHS[s.focalIndex],
     aperture: apertureValue(resolved.settings.aperture),
     shutterSeconds: shutterSeconds(resolved.settings.shutter),

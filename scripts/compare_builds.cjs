@@ -17,7 +17,8 @@
 // plafond de 5 s) ; Math.random à graine fixe, remise avant chaque déclenchement ; tampon de dessin conservé pour lire
 // le viseur. Le parcours (55 relevés depuis la version 0.4.22, 45 avant) : chargement, aperçu du bruit coupé (le bruit
 // tire de nouvelles valeurs à chaque image : les pixels ne se comparent que sans lui), les quatre molettes, les modes
-// A, S et M avec la correction, l'ISO auto, son plafond et sa vitesse minimale, les trois boîtiers, l'aperçu coupé en
+// A, S et M avec la correction, l'ISO auto, son plafond et sa vitesse minimale, la fenêtre du boîtier (les trois
+// boîtiers jusqu'à la version 1.0.124 ; un seul depuis), l'aperçu coupé en
 // entier puis effet par effet, les cinq grilles, neuf réglages de mise au point, les cinq modes de déclenchement, un
 // toucher du viseur, la loupe à ses crans, un toucher sous la loupe, une fenêtre plus haute que large, puis deux photos
 // (point sélectif ; zone automatique, AF-C, détection des yeux) avec leur écran de revue, et, depuis la version 0.4.22
@@ -221,10 +222,9 @@ async function record(root, out) {
       await page.selectOption('#exposure-dialog select[name="compensation"]', "0");
     });
     await snapshot("mode M, plafond et vitesse minimale");
-    for (const brand of ["sony", "canon", "nikon"]) {
-      await openClose("body-button", "body-dialog", () => page.check(`#body-dialog input[value="${brand}"]`));
-      await snapshot(`boîtier ${brand}`);
-    }
+    // Un seul boîtier depuis la version 1.0.125 : la fenêtre s'ouvre et se ferme, sans choix.
+    await openClose("body-button", "body-dialog", () => undefined);
+    await snapshot("boîtier");
     await openClose("preview-button", "preview-dialog", () => page.uncheck('#preview-dialog input[value="all"]'));
     await snapshot("aperçu coupé");
     await openClose("preview-button", "preview-dialog", async () => {

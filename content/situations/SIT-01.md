@@ -6,8 +6,8 @@ Extérieur, en journée : le parc par ciel couvert. Le sujet est Sophia, au mili
 
 ## Recette
 
-Le solveur de situations viendra en V2 ; cette recette est écrite à la main, avec le boîtier de TutoPhoto (Nikon Z 6, 50 mm).
-- **Mode A, f/2** : on choisit l'ouverture pour la profondeur de champ (BOI-07). Au 50 mm, mise au point à 6,6 m, la zone nette va de 5,7 m à 7,8 m : la poubelle (10,5 m), le chien (9 m) et le promeneur (12,5 m), derrière elle, en sortent (NET-01).
+Le solveur de situations viendra en V2 ; cette recette est écrite à la main, avec le boîtier de TutoPhoto (capteur APS-C de l'EOS R50, 50 mm).
+- **Mode A, f/2** : on choisit l'ouverture pour la profondeur de champ (BOI-07). Au 50 mm, mise au point à 6,6 m, la zone nette va de 6,0 m à 7,3 m : la poubelle (10,5 m), le chien (9 m) et le promeneur (12,5 m), derrière elle, en sortent (NET-01).
 - **AF-S, AF zone automatique, « Détection visage/yeux activée »** : l'appareil fait le point sur l'œil (MAP-04, MAP-09). En point sélectif, il faut viser l'œil soi-même (MAP-06).
 - **ISO auto** : à f/2 et ISO 100, l'appareil prend environ 1/1600 s.
 - **Lumière** : par ciel couvert, tout le ciel nuageux est la source ; bien plus grande que Sophia, elle donne une lumière douce, aux ombres peu marquées (LUM-02). Rien à régler : la scène n'a que cette lumière, celle de la photo à 360° du parc, prise par ciel couvert ([Poly Haven, « Autumn Hockey HDRI »](https://polyhaven.com/a/autumn_hockey), lu le 20 novembre 2026). Dans TutoPhoto, les ombres au sol sont floues, d'un réglage choisi à vue, et ne sont pas calculées depuis ce ciel.

@@ -13,7 +13,7 @@
 // Pour un photosite, à la sensibilité S :
 // - électrons à saturation : e_sat = capacité × 100 / S, la loi de la colonne « Saturation (e-) » de la page du bruit
 //   de lecture de William J. Claff, que le code de la page calcule fwc / 2^(isoEv − loEv), soit fwc × 100 / ISO pour
-//   les trois boîtiers d'ISO 100 à 6400 [photonstophotos-read-noise] (capacités : camera/bodies.ts) ;
+//   le boîtier d'ISO 100 à 6400 [photonstophotos-read-noise] (capacité : camera/bodies.ts) ;
 // - électrons reçus : n = v × e_sat, v étant la valeur rapportée à la saturation (exposition comprise) ;
 // - écart type : √(n + σ_r²), σ_r le bruit de lecture mesuré à cet ISO (interpolé en log-log). Le bruit photonique
 //   vaut √n : « Photon Noise in electrons is equal to the square root of the signal in electrons »
@@ -72,7 +72,7 @@ export function readNoiseAt(body: Body, iso: number): number {
   const points = body.readNoise;
   if (iso <= points[0][0]) return points[0][1];
   const last = points[points.length - 1];
-  // Au-delà de la dernière mesure, on garde la dernière valeur (les trois boîtiers ont des mesures jusqu'à ISO 6400,
+  // Au-delà de la dernière mesure, on garde la dernière valeur (le boîtier a des mesures jusqu'à ISO 6400,
   // le haut de l'échelle de TutoPhoto, toutes dans la plage analogique de la page : camera/bodies.ts).
   if (iso >= last[0]) return last[1];
   for (let i = 1; i < points.length; i++) {

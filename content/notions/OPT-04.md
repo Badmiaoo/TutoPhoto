@@ -11,13 +11,13 @@
 ## Simulateur
 
 - **Un seul zoom.** L'objectif du simulateur est un zoom fictif de 18 à 200 mm, ouvrant à f/1.4 partout (OPT-05). Ni focale fixe, ni macro, ni fisheye.
-- **Il couvre plusieurs familles.** Sur l'EOS R50, la focale standard est vers 27 mm, le cran de 28 mm : les crans de 18 et 24 mm sont plus courts, ceux de 35 à 200 mm plus longs. Sur le Nikon Z 6, plein format, elle est vers 43 mm, entre les crans de 35 et 50 mm.
+- **Il couvre plusieurs familles.** Sur l'EOS R50, la focale standard est vers 27 mm, le cran de 28 mm : les crans de 18 et 24 mm sont plus courts, ceux de 35 à 200 mm plus longs. Sur un plein format comme le Nikon Z 6, elle serait vers 43 mm, entre les crans de 35 et 50 mm.
 
 ## Exercice
 
 Choisir deux objectifs pour un voyage.
 
-- **Dans le simulateur.** Boîtier « Canon EOS R50 », réglages de départ, « Retour au départ » sur la vue de dessus. À 18 mm, le viseur montre tout le groupe, le chien, le banc, les poubelles, le promeneur et les arbres du parc. À 200 mm, sans bouger, il ne montre plus que le buste de Sophia, sans sa tête : le cadre est plus de dix fois plus étroit.
+- **Dans le simulateur.** Réglages de départ, « Retour au départ » sur la vue de dessus. À 18 mm, le viseur montre tout le groupe, le chien, le banc, les poubelles, le promeneur et les arbres du parc. À 200 mm, sans bouger, il ne montre plus que le buste de Sophia, sans sa tête : le cadre est plus de dix fois plus étroit.
 - **Le voyage.** Une ville aux rues étroites, avec des églises sombres à l'intérieur, puis des oiseaux, de loin. Ton boîtier est celui dont part Nikon School, un Nikon d'entrée de gamme avec son zoom de kit ; ton choix porte sur sa liste : fisheye 10,5 mm, zoom 10-24 mm, zoom 16-85 mm f/3.5-5.6, zoom 70-300 mm f/4.5-5.6, zoom 18-300 mm, un objectif Micro. Garde-en deux, et écris pour chaque partie du voyage la famille dont tu as besoin.
 - **Une réponse possible.** Les rues étroites et les intérieurs demandent un grand-angle, puisqu'on ne peut pas reculer ; les oiseaux, un téléobjectif, qui montre plus grande une petite partie de la scène. Le 16-85 mm et le 70-300 mm, la paire que conseille Nikon School, couvrent les deux : 16 mm entre dans sa plage des grands-angles, 100 à 300 mm dans celle des téléobjectifs. Les églises sombres pousseraient vers un objectif lumineux, f/2.8 à f/1.4 (OPT-05) ; ces deux zooms ouvrent au mieux à f/3.5 et f/4.5 : il faudra une vitesse plus lente ou plus d'ISO. Le fisheye et l'objectif Micro répondent à d'autres problèmes : l'image déformée, le très gros plan.
 - **Sur ton boîtier.** Lis l'inscription de ton objectif : une focale ou deux (fixe ou zoom), l'ouverture maximale, une mention « Macro » ou « Micro ». Calcule la diagonale de ton capteur, à partir des dimensions du manuel : c'est ta focale standard. Range ton objectif dans une ou plusieurs familles.
