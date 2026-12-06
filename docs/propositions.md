@@ -1960,3 +1960,6 @@ Choix de la version 1.0.98 (fiches des bases) :
 
 Choix de la version 1.0.99 (fiches des bases) :
 1. COU-03 (lumière mixte) seule, sans section « Simulateur » : ni balance des blancs ni lampe dans le simulateur. Quelle source neutraliser n'est dit par aucune source lue : la fiche propose, comme déduction de TutoPhoto, la lumière qui éclaire le sujet, et la mesure du blanc à la place du sujet. Sources : Nikon États-Unis (« Setting White Balance »), Canon Asie (SNAPSHOT) et le manuel de l'EOS R50.
+
+Choix de la version 1.0.100 (fiches des bases) :
+1. OPT-16 (étoiles de soleil) seule, sans section « Simulateur » : ni soleil, ni lampe, ni lamelles dans le simulateur. La source du référentiel (B&H Explora) refuse les robots : la fiche s'appuie sur deux articles de Canon Asie (SNAPSHOT) et Wikipedia (« Diffraction spike »), qui donne la cause (la diffraction sur les bords des lamelles) ; l'explication de Canon par la lumière qui fuit entre les lamelles n'est pas reprise. Exercice adapté : obtenir 14 branches suppose un objectif à 7 lamelles ; la fiche fait compter les branches d'une lampe de nuit et vérifier la règle avec les caractéristiques de son propre objectif. S'exercer de nuit ou avec le soleil à moitié caché est une déduction de TutoPhoto, dite comme telle.
