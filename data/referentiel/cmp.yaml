@@ -91,6 +91,7 @@ notions:
       simulator: "Zones d'attention annotées"
       exercise: "Rééquilibrer une composition"
     situations: [SIT-23]
+    sources: [canon-asia-quadrant-technique, canon-asia-centre-symmetrical, canon-asia-main-secondary-subjects]
     since: v0.1
   - id: CMP-10
     title: "Direction et espace"
