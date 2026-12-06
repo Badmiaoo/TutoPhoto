@@ -6,7 +6,7 @@
 
 **Les trois facteurs** (même source) :
 - **ta vue** : à 25 cm, la distance de lecture la plus proche qui reste confortable, une bonne vue sépare 5 paires de lignes par millimètre, soit un flou de 0,2 mm sur l'image finale ;
-- **la distance de vue** : on peut souvent supposer qu'un tirage plus grand que 8 × 10 pouces (environ 20 × 25 cm) sera regardé de plus loin, et tolère plus de flou ; mais regardé à 25 cm, il en demande moins ;
+- **la distance de vue** : on peut souvent supposer qu'un tirage plus grand que 8 × 10 pouces (environ 20 × 25 cm) sera regardé de plus loin, et peut tolérer plus de flou ; mais regardé à 25 cm, il en demande moins ;
 - **l'agrandissement**, du capteur à l'image finale : « If the original image will be given greater enlargement, or viewed at a closer distance, then a smaller CoC will be required. »
 
 **Le calcul.** Flou acceptable sur le capteur, en mm = (distance de vue en cm / 25) / (résolution voulue, en paires de lignes par mm à 25 cm) / agrandissement / 2. L'exemple de Wikipedia : vu à 50 cm, à 5 paires de lignes par mm, agrandi 8 fois, (50 / 25) / 5 / 8 / 2 = 0,025 mm.
@@ -22,9 +22,9 @@
 
 ## Simulateur
 
-L'écran de revue montre la photo entière, de 1500 pixels de large, réduite à la place disponible ; sur un téléphone, à la largeur de l'écran. Touche la photo : TutoPhoto calcule une fenêtre à 100 %, un pixel de la page pour un photosite du capteur, environ 6000 pixels de large sur l'EOS R50 (fiche BOI-29). « Photo entière » revient en arrière.
+L'écran de revue montre la photo entière, de 1500 pixels sur son grand côté, réduite à la place disponible ; sur un téléphone, à la largeur de l'écran. Touche la photo : TutoPhoto calcule une fenêtre à 100 %, un pixel de la page pour un photosite du capteur, environ 6000 pixels sur le grand côté avec l'EOS R50 (fiche BOI-29). « Photo entière » revient en arrière.
 
-La zone nette du bulletin et de l'indicateur d'équilibre suit la valeur usuelle, la diagonale du capteur / 1500 : un point à sa limite a un flou de 1,2 pixel sur la photo entière, et de 4,8 pixels à 100 % (calcul de TutoPhoto : 0,0179 mm × 1500 / 22,3 et 0,0179 mm × 6018 / 22,3 ; le simulateur tire la largeur de 6018 pixels des 24,2 millions de pixels effectifs). « Net » dans le bulletin veut donc dire net sur la photo entière, pas à 100 %.
+La zone nette du bulletin et de l'indicateur d'équilibre suit la valeur usuelle, la diagonale du capteur / 1500 : un point à sa limite a un flou de 1,2 pixel sur la photo entière, et de 4,8 pixels à 100 % (calcul de TutoPhoto : 0,0179 mm × 1500 / 22,3 et 0,0179 mm × 6018 / 22,3 ; le simulateur tire le grand côté de 6018 pixels des 24,2 millions de pixels effectifs). « Net » dans le bulletin veut donc dire net sur la photo entière, pas à 100 %.
 
 Limite : le fond du parc est une photo à 360° de 8192 pixels de tour ; au 18 mm, elle n'a qu'environ 1450 pixels sur la largeur du cadre (calcul de TutoPhoto : 63,6° de champ sur 360°). À 100 %, les arbres du fond restent doux quelle que soit la mise au point. Compare plutôt les personnages.
 
@@ -32,9 +32,9 @@ Limite : le fond du parc est une photo à 360° de 8192 pixels de tour ; au 18 m
 
 **Dans TutoPhoto.** Choisis l'EOS R50 (fenêtre « Boîtier de référence »), le 50 mm, le mode A (BOI-07) à f/22, l'appareil dans son orientation de départ.
 - Photo 1 : point sur le visage de Dennis, l'homme en costume, à gauche. Le bulletin donne « Zone nette : 3,1 m – ∞ ».
-- « Revenir au viseur », puis photo 2 : point sur les arbres du fond (un clic dans le haut du viseur). Zone nette : 6,1 m – ∞. Dennis, à 6,3 m d'après la photo 1, y est encore, de peu.
+- « Revenir au viseur », puis photo 2 : point sur les arbres du fond (un clic dans le haut du viseur). Zone nette : 6,1 m – ∞. Dennis, à 6,3 m d'après la légende de la photo 1, y est encore, de peu.
 - Compare son visage sur les deux photos entières : vois-tu une différence ? Puis touche ses cheveux sur chacune pour les voir à 100 %.
-- Le calcul, pour vérifier : sur la photo 2, son flou vaut 0,0173 mm, soit 1,16 pixel sur la photo entière, juste sous la limite de 1,20, mais 4,7 pixels à 100 % (calcul de TutoPhoto, formule de la fiche NET-01, avec f/22,6, la valeur exacte de f/22). Dans mon essai du 6 décembre 2026 dans le site, le visage paraît le même sur les deux photos entières ; à 100 %, les mèches de cheveux sont nettes sur la photo 1, adoucies sur la photo 2.
+- Le calcul, pour vérifier : sur la photo 2, son flou vaut 0,0173 mm, soit 1,16 pixel sur la photo entière, juste sous la limite de 1,20, mais 4,7 pixels à 100 % (calcul de TutoPhoto, formule de la fiche NET-01, avec f/22,6, la valeur exacte de f/22). Essai du 6 décembre 2026 dans le site : le visage paraît le même sur les deux photos entières ; à 100 %, les mèches de cheveux sont nettes sur la photo 1, adoucies sur la photo 2.
 
 **Avec ton boîtier : régler pour un tirage de 60 cm vu de près.** Un paysage avec un premier plan, au 18 mm, à f/8, sur trépied ou sur un appui.
 - Photo 1 : point sur un objet à environ 2,3 m, l'hyperfocale usuelle (fiche NET-03).
