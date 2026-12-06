@@ -12,6 +12,21 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.0.66] - 2026-12-06
+
+Fiches courtes des bases, ligne 1 de la file de la V2 : une notion N2 du mouvement, le filé. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
+
+### Ajouté
+
+- Fiche MVT-06 (filé) : le principe, le choix de la vitesse (partir du 1/30 ou du 1/20 s selon Nikon ; commencer rapide puis ralentir selon Canon), le geste, la focale, la distance et le fond, la mise au point et la stabilisation ; une section « Simulateur » qui montre l'inverse du filé (le chien au 1/30 s, appareil fixe : 41 px de traînée, mesurée dans le site construit) ; l'exercice du cycliste, avec ton boîtier.
+- `data/sources.yaml` : deux entrées (Canon Asie SNAPSHOT, « Camera FAQ #14 » ; Nikon États-Unis, « 10 Tips for Better Camera Panning »).
+
+### Modifié
+
+- `data/referentiel/mvt.yaml` : les sources de MVT-06.
+
+Essais : `scripts/validate.py`, `npm run build`, `scripts/changelog.py check` et `scripts/check_public.py --commits all` sans problème ; la traînée du chien au 1/30 s et au 1/1250 s mesurée dans le site construit (Chromium). La CI joue « routine (pages) ». Aucun agent.
+
 ## [1.0.65] - 2026-12-06
 
 Fiches courtes des bases, ligne 1 de la file de la V2 : une notion N2 du boîtier, les réglages de stabilisation. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
@@ -4472,6 +4487,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.0.66]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.65...v1.0.66
 [1.0.65]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.64...v1.0.65
 [1.0.64]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.63...v1.0.64
 [1.0.63]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.62...v1.0.63
