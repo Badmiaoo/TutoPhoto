@@ -95,8 +95,7 @@ notions:
       simulator: "Ciel qui tourne selon la focale et le temps de pose"
       exercise: "Pose maximale au 14 mm, puis au 50 mm"
     situations: [SIT-20]
-    todo:
-      - "Sourcer les affirmations à la rédaction de la fiche (audit A du 7 novembre 2026)."
+    sources: [wikipedia-earths-rotation, canon-snapshot-star-trails-polaris, wikipedia-star-trail, wikipedia-astrophotography, canon-snapshot-astrophotography-avoid, canon-eos-r50-specifications-fr, canon-snapshot-astrophotography-eos-r, canon-eos-r50-bulb-fr, canon-eos-r50-remote-fr, nikon-z6-interval-timer-fr]
     since: v0.1
   - id: MVT-10
     title: "L'instant décisif"
