@@ -1909,3 +1909,6 @@ Choix de la version 1.0.81 (fiches des bases) :
 
 Choix de la version 1.0.82 (fiches des bases) :
 1. BOI-33 (exposition multiple) seule, sans section « Simulateur » : le référentiel prévoyait une superposition de vues des scènes, que le simulateur n'a pas. La fiche s'appuie sur la « Surimpression » du manuel du Nikon Z f, en français, qui remplace la page anglaise du ZR. L'exercice du référentiel (une Lune détaillée dans un paysage de crépuscule), qu'aucune source lue ne décrit, devient une prévision de la luminosité selon le mode (calcul de TutoPhoto), un choix du mode et un essai sur son boîtier.
+
+Choix de la version 1.0.83 (fiches des bases) :
+1. OPT-08 (vignetage) seule, sans section « Simulateur » : le référentiel prévoyait un vignetage selon l'ouverture et le profil d'objectif, que le simulateur ne dessine pas. La fiche s'appuie sur les manuels de l'EOS R50, du Nikon Z f et du Sony α6000 et sur un article de Canon Asie ; l'exercice du référentiel (choisir l'ouverture pour un ciel uniforme) se fait avec son boîtier, correction coupée puis remise. Que fermer le diaphragme rende le vignetage moins visible est une déduction de TutoPhoto, dite dans la fiche, que l'exercice fait vérifier.
