@@ -85,7 +85,7 @@ notions:
       simulator: "Séquence de nuit accumulée, sans trou entre les images ; tracé lumineux dessiné pendant la pose"
       exercise: "Traînées continues sans brûler les lampadaires"
     situations: [SIT-17]
-    sources: [tabellion-2023]
+    sources: [tabellion-2023, canon-snapshot-light-trails-standard-technique, canon-snapshot-how-to-shoot-light-trails, canon-snapshot-camera-faq-10-nightscape-shutter, canon-snapshot-light-painting-torch-glow-sticks, canon-snapshot-light-painting-eos-r, wikipedia-light-painting, canon-eos-r50-bulb-fr]
     since: v0.1
   - id: MVT-09
     title: "Étoiles ponctuelles ou filées"
