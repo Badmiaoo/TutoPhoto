@@ -12,6 +12,22 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.0.95] - 2026-12-06
+
+Fiches courtes des bases, ligne 1 de la file de la V2 : une notion N2 de la lumière, les réflecteurs et les diffuseurs. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
+
+### Ajouté
+
+- Fiche LUM-16 (réflecteurs et diffuseurs) : renvoyer le contre-jour sur le visage avant de corriger l'exposition ; le réflecteur du côté sombre et le reflet dans les yeux ; un mur blanc devant le sujet, pas derrière ; un carton d'aluminium ; la couleur de la surface ; le diffuseur, tissu ou plastique translucide, devant la source. Pas de section « Simulateur » : il n'a ni réflecteur ni diffuseur. Exercice : un visage à contre-jour sans rien, avec un carton blanc, avec un carton d'aluminium, puis avec une correction positive ; un drap fin au soleil.
+- `data/sources.yaml` : quatre entrées (Canon Asie : les reflets dans les yeux, les techniques de modèles professionnels, les accessoires à fabriquer, le matériel d'éclairage du cosplay).
+
+### Modifié
+
+- `data/sources.yaml` : l'entrée « How to play with lighting » (Canon Asie) relue et complétée.
+- `data/referentiel/lum.yaml` : les sources de LUM-16.
+
+Essais : `scripts/validate.py`, `npm run build`, `scripts/changelog.py check` et `scripts/check_public.py --commits all` sans problème ; les citations des entrées comparées au texte des pages lues. La CI joue « routine (pages) ». Aucun agent.
+
 ## [1.0.94] - 2026-12-06
 
 Fiches courtes des bases, ligne 1 de la file de la V2 : une notion N2 de l'optique, les filtres. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
@@ -4930,6 +4946,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.0.95]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.94...v1.0.95
 [1.0.94]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.93...v1.0.94
 [1.0.93]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.92...v1.0.93
 [1.0.92]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.91...v1.0.92
