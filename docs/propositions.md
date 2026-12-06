@@ -1831,3 +1831,6 @@ Choix de la version 1.0.55 (fiches des bases) :
 
 Choix de la version 1.0.56 (fiches des bases) :
 1. MAP-16 (mise au point par zone) seule, avec une section « Simulateur » : sans bague dans le simulateur, le point verrouillé en AF-S tient lieu de point fait à l'avance. Aucune source lue ne donne le nom en français : la fiche garde le titre du référentiel, dit que c'est une traduction de TutoPhoto, et cite « zone focusing » (Wikipedia) et « prefocusing » (Fujifilm). L'exercice du référentiel (zone de 2 à 5 m) se fait sur l'EOS R50 au 24 mm, l'appareil penché vers le sol pour toucher un point à 2,9 m.
+
+Choix de la version 1.0.57 (fiches des bases) :
+1. NET-09 (aperçu de profondeur de champ) seule, avec une section « Simulateur » : la case « Profondeur de champ (approchée) » de la fenêtre « Aperçu » tient lieu de touche d'aperçu ; coupée, le viseur est net partout, un choix du simulateur non sourcé, dit dans la fiche. Le parc n'a pas de sujet de macro : l'exercice du référentiel (choisir l'ouverture d'une macro) devient le choix de l'ouverture d'un portrait (SIT-01), mesuré dans le site.

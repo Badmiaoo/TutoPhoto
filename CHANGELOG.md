@@ -12,6 +12,21 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.0.57] - 2026-12-06
+
+Fiches courtes des bases, ligne 1 de la file de la V2 : une notion N2 de la netteté, l'aperçu de profondeur de champ. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
+
+### Ajouté
+
+- Fiche NET-09 (aperçu de profondeur de champ) : fermer le diaphragme à l'ouverture choisie pour juger la zone nette, d'après une page d'assistance de Canon (reflex) et Wikipedia ; sur l'EOS R50, « Afficher simulation » et la fonction « Contrôle profondeur de champ » à attribuer à une touche ; sur le Nikon Z 6, la fonction « Aperçu » du réglage f2. Section « Simulateur » : la case « Profondeur de champ (approchée) » de la fenêtre « Aperçu ». Exercice dans le simulateur, à la place de la macro du référentiel : l'ouverture d'un portrait (EOS R50, 50 mm ; f/2 : 6,0 m – 7,2 m, défi SIT-01 réussi ; f/11 : 4,3 m – 13,8 m, à reprendre si le promeneur est dans le cadre), chiffres mesurés dans le site construit.
+- `data/sources.yaml` : deux entrées (Nikon Z 6, réglage f2 en français ; Wikipedia, « Single-lens reflex camera »).
+
+### Modifié
+
+- `data/referentiel/net.yaml` : les sources de NET-09.
+- `data/sources.yaml` : les libellés de la page de Canon sur l'EOS 7D Mark II, de « Simulation de l'affichage » et de « Personnaliser les touches » de l'EOS R50 complétés.
+- `docs/etat-des-travaux.md`, `docs/propositions.md` : l'état, le choix.
+
 ## [1.0.56] - 2026-12-06
 
 Fiches courtes des bases, ligne 1 de la file de la V2 : une notion N2 de la mise au point, la mise au point par zone. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
@@ -4337,6 +4352,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.0.57]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.56...v1.0.57
 [1.0.56]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.55...v1.0.56
 [1.0.55]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.54...v1.0.55
 [1.0.54]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.53...v1.0.54

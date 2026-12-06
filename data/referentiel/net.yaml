@@ -93,5 +93,5 @@ notions:
       simulator: "Touche d'aperçu : vue à pleine ouverture, puis à l'ouverture de prise de vue"
       exercise: "Choisir l'ouverture d'une macro en s'aidant de l'aperçu"
     situations: [SIT-11, SIT-22]
-    sources: [canon-dof-preview]
+    sources: [canon-dof-preview, wikipedia-single-lens-reflex-camera, canon-eos-r50-display-simulation-fr, canon-eos-r50-custom-buttons-fr, nikon-z6-f2-fr]
     since: v0.2
