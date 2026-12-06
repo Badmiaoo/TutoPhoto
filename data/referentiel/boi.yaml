@@ -414,6 +414,7 @@ notions:
       simulator: "Menu des emplacements"
       exercise: "Configurer une sauvegarde en temps réel pour un événement"
     situations: [SIT-25, SIT-37]
+    sources: [nikon-zf-card-insertion-fr, nikon-zf-primary-slot-fr, nikon-zf-secondary-slot-fr, canon-eos-r50-card-insertion-fr]
     notes:
       - "Issue de la scission de BOI-21 en v0.2."
     since: v0.2
