@@ -104,6 +104,7 @@ notions:
       simulator: "Profils d'objectifs au piqué variable"
       exercise: "Trouver l'ouverture la plus nette d'un objectif"
     situations: [SIT-11]
+    sources: [nikon-usa-mtf-chart, canon-asia-digital-lens-optimizer, canon-asia-rf50-vs-ef50, canon-asia-f8-hyperfocal, canon-eos-r50-lens-aberration-correction-fr]
     since: v0.1
   - id: OPT-11
     title: "Macro"
