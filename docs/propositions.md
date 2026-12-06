@@ -1906,3 +1906,6 @@ Choix de la version 1.0.80 (fiches des bases) :
 
 Choix de la version 1.0.81 (fiches des bases) :
 1. BOI-36 (doubles emplacements de carte) seule, sans section « Simulateur » : le référentiel prévoyait un menu des emplacements, que le simulateur n'a pas (il n'a pas de carte). La fiche s'appuie sur le manuel du Nikon Z f, qui a deux logements ; l'exercice du référentiel (configurer une sauvegarde pour un événement) devient un choix du rôle de la seconde carte selon trois sorties, un calcul de place et un essai sur son boîtier s'il a deux logements.
+
+Choix de la version 1.0.82 (fiches des bases) :
+1. BOI-33 (exposition multiple) seule, sans section « Simulateur » : le référentiel prévoyait une superposition de vues des scènes, que le simulateur n'a pas. La fiche s'appuie sur la « Surimpression » du manuel du Nikon Z f, en français, qui remplace la page anglaise du ZR. L'exercice du référentiel (une Lune détaillée dans un paysage de crépuscule), qu'aucune source lue ne décrit, devient une prévision de la luminosité selon le mode (calcul de TutoPhoto), un choix du mode et un essai sur son boîtier.
