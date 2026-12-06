@@ -12,6 +12,21 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.0.108] - 2026-12-06
+
+Fiches courtes des bases, ligne 1 de la file de la V2 : une notion N2 de la lecture d'images, la culture photographique. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
+
+### Ajouté
+
+- Fiche LEC-03 (culture photographique) : pourquoi regarder les photos des autres (GOTO AKI), huit genres (Canon Asie), quatre courants et ce qu'ils règlent (pictorialisme, photographie pure, groupe f/64 et sa petite ouverture, photographie humaniste), une frise de 1827 aux années 1990 avec des liens vers les œuvres. Exercice : associer quatre photos (Niépce, Daguerre, Steichen, Adams) à leur courant ou procédé, et expliquer deux réglages. La notion est couverte : 40 notions sur 191.
+- `data/sources.yaml` : onze entrées (deux articles de Canon Asie, SNAPSHOT ; neuf pages de Wikipedia).
+
+### Modifié
+
+- `data/referentiel/lec.yaml` : les sources de LEC-03.
+
+Essais : `scripts/validate.py`, `npm run build`, `scripts/changelog.py check` et `scripts/check_public.py --commits all` sans problème ; les citations des entrées comparées au texte des pages lues (seule différence : le nom « f/64 », écrit par un modèle de Wikipedia, vérifié dans le texte brut). La CI joue « routine (pages) ». Aucun agent.
+
 ## [1.0.107] - 2026-12-06
 
 Fiches courtes des bases, ligne 1 de la file de la V2 : une notion N2 de la planification, le ciel nocturne. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
@@ -5153,6 +5168,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.0.108]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.107...v1.0.108
 [1.0.107]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.106...v1.0.107
 [1.0.106]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.105...v1.0.106
 [1.0.105]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.104...v1.0.105

@@ -34,6 +34,7 @@ notions:
       exercise: "Associer des photos à leur courant"
     situations: []
     practice_outside: "Visite d'une exposition"
+    sources: [canon-snapshot-goto-aki-changing-careers, canon-snapshot-photography-style, wikipedia-pictorialism, wikipedia-straight-photography, wikipedia-group-f64, wikipedia-humanist-photography, wikipedia-history-of-photography, wikipedia-view-from-window-le-gras, wikipedia-boulevard-du-temple, wikipedia-the-pond-moonlight, wikipedia-tetons-snake-river]
     since: v0.1
   - id: LEC-04
     title: "Progresser par projets"
