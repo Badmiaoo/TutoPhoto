@@ -12,6 +12,26 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.0.122] - 2026-12-06
+
+Fiches courtes des bases, ligne 1 de la file de la V2 : les équivalences entre formats, notion N3 de l'optique. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
+
+### Ajouté
+
+- Fiche OPT-03 (équivalences entre formats) : focale, nombre f et ISO à convertir pour la même image sur un APS-C (Wikipedia, « Image sensor format ») ; pourquoi le plein format floute davantage, le photographe se plaçant plus près (Canon Asie, SNAPSHOT) ; le bruit suit la lumière totale ; les limites, ISO 100 de l'EOS R50 et ouverture de l'objectif. Section « Simulateur » ; exercice : reproduire sur l'EOS R50 une photo plein format de Sophia, valeurs calculées et mesurées dans le site construit. OPT-03 est couverte : 43 notions sur 191.
+- `data/sources.yaml` : une entrée (article SNAPSHOT « Full-Frame vs APS-C Camera »).
+
+### Modifié
+
+- `data/referentiel/opt.yaml` : les sources d'OPT-03.
+- `data/sources.yaml` : deux entrées relues pour OPT-03 (Wikipedia, « Image sensor format » ; caractéristiques de l'EOS R50).
+
+### Retiré
+
+- La tâche « Sourcer les affirmations » d'OPT-03, dans le référentiel et dans `docs/questions-ouvertes.md` (la ligne garde MES-04).
+
+Essais : `scripts/validate.py`, `npm run build`, `scripts/changelog.py check` et `scripts/check_public.py --commits all` sans problème ; les citations des entrées comparées au texte des pages lues. La CI joue « routine (pages) ». Aucun agent.
+
 ## [1.0.121] - 2026-12-06
 
 Fiches courtes des bases, ligne 1 de la file de la V2 : enfreindre les règles, notion N3 de la composition. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
@@ -5376,6 +5396,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.0.122]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.121...v1.0.122
 [1.0.121]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.120...v1.0.121
 [1.0.120]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.119...v1.0.120
 [1.0.119]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.118...v1.0.119
