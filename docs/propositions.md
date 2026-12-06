@@ -1885,3 +1885,6 @@ Choix de la version 1.0.73 (fiches des bases) :
 
 Choix de la version 1.0.74 (fiches des bases) :
 1. CMP-11 (échelle) seule, sans section « Simulateur » : le référentiel prévoyait des scènes avec un personnage lointain, et le simulateur n'a qu'un parc, sans grand paysage. L'exercice du référentiel (intégrer un randonneur pour donner l'échelle) se fait avec son boîtier, avec une personne ou soi-même au retardateur ; la source du référentiel manquait, la fiche s'appuie sur Canon Asie (Ryosuke Takahashi, 2018 ; Takeshi Akaogi, 2016 ; Haruka Yamamoto, 2023) et Nikon États-Unis (Erik Johnson, 2025).
+
+Choix de la version 1.0.75 (fiches des bases) :
+1. CMP-08 (cadre dans le cadre, motifs) seule, sans section « Simulateur » : le référentiel prévoyait des scènes riches en motifs, et le parc n'a ni porte, ni fenêtre, ni motif à cadrer de près. L'exercice du référentiel (trouver une rupture de motif) se fait avec son boîtier, précédé d'un cadre dans le cadre ; la source du référentiel manquait, la fiche s'appuie sur Canon Asie (2019, 2020 ; Yuya Maekado, 2025 ; Haruka Yamamoto, 2023 ; Tatsuya Tanaka, 2019) et Nikon États-Unis (2012).

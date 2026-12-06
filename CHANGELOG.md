@@ -12,6 +12,22 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.0.75] - 2026-12-06
+
+Fiches courtes des bases, ligne 1 de la file de la V2 : une notion N2 de la composition, le cadre dans le cadre et les motifs. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
+
+### Ajouté
+
+- Fiche CMP-08 (cadre dans le cadre, motifs) : un cadre devant ou derrière le sujet, où le trouver, un cadre sans trou et un sujet plus clair que lui, un cadre flou au premier plan ; les motifs et leur rythme ; la rupture de motif, point fort pour le regard. Pas de section « Simulateur » : le parc n'a ni porte, ni fenêtre, ni motif à cadrer de près. Exercice avec son boîtier : un sujet seul puis dans un cadre, un cadre flou, un motif, une rupture.
+- `data/sources.yaml` : cinq entrées de Canon Asie SNAPSHOT (« Interesting Composition Techniques to Up Your Photography Aesthetic » ; « Creative Ways to Frame Your Travel Photos » ; Yuya Maekado, « 4 Ways to Balance Autumn Foliage with Architecture » ; Haruka Yamamoto, « Easy Pretty Portraits: 3 Quick & Convenient Camera Techniques » ; Tatsuya Tanaka, « Professional Composition Techniques (2) »).
+
+### Modifié
+
+- `data/referentiel/cmp.yaml` : les sources de CMP-08.
+- `data/sources.yaml` : l'entrée de Nikon États-Unis « 5 Easy Composition Guidelines » complétée (motifs et rupture de motif).
+
+Essais : `scripts/validate.py`, `npm run build`, `scripts/changelog.py check` et `scripts/check_public.py --commits all` sans problème ; les citations des libellés comparées au texte des pages lues. La CI joue « routine (pages) ». Aucun agent.
+
 ## [1.0.74] - 2026-12-06
 
 Fiches courtes des bases, ligne 1 de la file de la V2 : une notion N2 de la composition, l'échelle. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
@@ -4616,6 +4632,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.0.75]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.74...v1.0.75
 [1.0.74]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.73...v1.0.74
 [1.0.73]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.72...v1.0.73
 [1.0.72]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.71...v1.0.72

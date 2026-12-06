@@ -82,6 +82,7 @@ notions:
       simulator: "Scènes riches en motifs"
       exercise: "Trouver une rupture de motif"
     situations: [SIT-15, SIT-16]
+    sources: [canon-asia-frame-within-frame, canon-asia-framing-travel, canon-asia-autumn-foliage-architecture, canon-asia-easy-pretty-portraits, canon-asia-pattern-rhythm, nikon-usa-composition-guidelines]
     since: v0.1
   - id: CMP-09
     title: "Équilibre et poids visuel"
