@@ -1849,3 +1849,6 @@ Choix de la version 1.0.61 (fiches des bases) :
 
 Choix de la version 1.0.62 (fiches des bases) :
 1. BOI-14 (types d'obturateur) seule, sans section « Simulateur » : le simulateur n'a pas de choix d'obturateur. Les bandes sous LED tiennent à deux sources : le guide de l'α7 IV range les LED parmi les éclairages qui scintillent, les manuels de l'EOS R50 et du Z 6 disent qu'un éclairage qui scintille fait des bandes avec l'obturateur électronique. L'exercice du référentiel (concert, gymnase, église) garde ses trois cas, avec la lumière de chacun dite, et ajoute un essai chez soi.
+
+Choix de la version 1.0.63 (fiches des bases) :
+1. BOI-34 (zone d'image, recadrage APS-C, zoom numérique) seule, sans section « Simulateur » : le simulateur n'a ni zone d'image ni zoom numérique. L'exercice du référentiel (recadrer dans le boîtier ou au développement, pour un oiseau lointain) garde son cas, avec le téléconvertisseur de l'EOS R50, sans traiter la retouche ; il commence par un calcul de champ et de pixels et finit par un essai chez soi. Les pixels d'où vient l'image au téléconvertisseur (6 millions à 2x) sont un calcul, Canon ne les donne pas.
