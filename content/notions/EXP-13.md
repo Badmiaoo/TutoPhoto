@@ -12,7 +12,7 @@ Le calcul, pour comparer : 14 bits donnent 16 384 nuances par couche, 8 bits 256
 
 ## Simulateur
 
-Le simulateur n'enregistre ni RAW ni JPEG et ne montre pas les photosites. Il se sert de la matrice de Bayer pour le bruit (voir EXP-08) : le vert a la moitié des photosites, le rouge et le bleu un quart chacun. À ISO élevé, mets la loupe à 50 % : le bruit est coloré, et celui du vert vaut environ 71 % de celui du rouge (1 ÷ √2 : deux fois plus de photosites verts, mesuré par la routine de test du site). Le dématriçage n'est pas simulé : à la loupe à 100 %, chaque couleur garde le bruit d'un photosite seul (choix de TutoPhoto, faute de source sur le dématriçage de chaque boîtier).
+Le simulateur n'enregistre ni RAW ni JPEG et ne montre pas les photosites. Il se sert de la matrice de Bayer pour le bruit (voir EXP-08) : le vert a la moitié des photosites, le rouge et le bleu un quart chacun. À ISO élevé, mets la loupe à 50 % : le bruit est coloré, et celui du vert vaut de 71 à 74 % de celui du rouge, mesuré par la routine de test du site (le calcul : deux fois plus de photosites verts, 1 ÷ √2 = 0,71). Le dématriçage n'est pas simulé : à la loupe à 100 %, chaque couleur garde le bruit d'un photosite seul (choix de TutoPhoto, faute de source sur le dématriçage de chaque boîtier).
 
 ## Exercice
 
