@@ -74,6 +74,7 @@ notions:
       simulator: "Profils d'objectifs, correction activable"
       exercise: "Dire si une ligne courbe vient de l'objectif ou du point de vue"
     situations: [SIT-16, SIT-32]
+    sources: [wikipedia-distortion-optics, canon-eos-r50-lens-aberration-correction-fr, nikon-zf-auto-distortion-control-fr, canon-asia-lens-aberration-correction-faq, wikipedia-perspective-distortion, sony-a6000-distortion-compensation-fr]
     since: v0.1
   - id: OPT-08
     title: "Vignetage"

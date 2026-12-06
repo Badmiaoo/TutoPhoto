@@ -12,6 +12,21 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.0.84] - 2026-12-06
+
+Fiches courtes des bases, ligne 1 de la file de la V2 : une notion N2 de l'optique, les distorsions. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
+
+### Ajouté
+
+- Fiche OPT-07 (distorsions) : la distorsion de l'objectif, en barillet ou en coussinet, qui courbe les lignes droites, surtout aux focales extrêmes et près des bords ; la déformation due au point de vue, appareil penché, où les lignes restent droites mais convergent ; la correction dans le boîtier chez Canon, Nikon et Sony, son léger recadrage, ce qu'elle ne fait pas. Pas de section « Simulateur » : il ne dessine pas la distorsion. Exercice : dire si une ligne courbe vient de l'objectif ou du point de vue, avec son boîtier.
+- `data/sources.yaml` : trois entrées (Wikipedia, « Distortion (optics) » ; Nikon, contrôle automatique de la distorsion du Z f ; Sony, compensation de la distorsion de l'α6000, en français).
+
+### Modifié
+
+- `data/referentiel/opt.yaml` : les sources d'OPT-07 ; `data/sources.yaml` : les entrées du manuel de l'EOS R50 et de l'article de Canon Asie sur la correction des aberrations, et celle de Wikipedia, « Perspective distortion », relues pour les distorsions.
+
+Essais : `scripts/validate.py`, `npm run build`, `scripts/changelog.py check` et `scripts/check_public.py --commits all` sans problème ; les citations de la fiche et des entrées comparées au texte des pages lues. La CI joue « routine (pages) ». Aucun agent.
+
 ## [1.0.83] - 2026-12-06
 
 Fiches courtes des bases, ligne 1 de la file de la V2 : une notion N2 de l'optique, le vignetage. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
@@ -4758,6 +4773,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.0.84]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.83...v1.0.84
 [1.0.83]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.82...v1.0.83
 [1.0.82]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.81...v1.0.82
 [1.0.81]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.80...v1.0.81

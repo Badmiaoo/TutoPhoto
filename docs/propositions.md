@@ -1912,3 +1912,6 @@ Choix de la version 1.0.82 (fiches des bases) :
 
 Choix de la version 1.0.83 (fiches des bases) :
 1. OPT-08 (vignetage) seule, sans section « Simulateur » : le référentiel prévoyait un vignetage selon l'ouverture et le profil d'objectif, que le simulateur ne dessine pas. La fiche s'appuie sur les manuels de l'EOS R50, du Nikon Z f et du Sony α6000 et sur un article de Canon Asie ; l'exercice du référentiel (choisir l'ouverture pour un ciel uniforme) se fait avec son boîtier, correction coupée puis remise. Que fermer le diaphragme rende le vignetage moins visible est une déduction de TutoPhoto, dite dans la fiche, que l'exercice fait vérifier.
+
+Choix de la version 1.0.84 (fiches des bases) :
+1. OPT-07 (distorsions) seule, sans section « Simulateur » : le référentiel prévoyait des profils d'objectifs et une correction activable, que le simulateur n'a pas (son image garde les lignes droites). La fiche s'appuie sur Wikipedia, « Distortion (optics) », pour distinguer la distorsion de l'objectif, qui courbe les lignes, de la perspective, qui ne les courbe pas, et sur les manuels de l'EOS R50, du Nikon Z f et du Sony α6000 et l'article de Canon Asie pour la correction ; l'exercice du référentiel se fait avec son boîtier. Tenir l'appareil droit pour garder des verticales parallèles est une déduction de TutoPhoto, dite dans la fiche.
