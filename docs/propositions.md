@@ -1840,3 +1840,6 @@ Choix de la version 1.0.58 (fiches des bases) :
 
 Choix de la version 1.0.59 (fiches des bases) :
 1. MAP-20 (collimateur selon l'orientation) seule, sans section « Simulateur » : le simulateur n'a pas ce réglage. Le boîtier simulé, l'EOS R50, ne l'a pas non plus (son menu AF), ni l'A6000 (sommaire du manuel) : l'exercice du référentiel (enchaîner sans replacer le collimateur) vaut pour un boîtier qui l'a, comme le Z 6 ou l'EOS R5 ; sur les autres, la fiche fait replacer le collimateur après chaque rotation.
+
+Choix de la version 1.0.60 (fiches des bases) :
+1. MAP-15 (mise au point dans le noir et à l'infini) seule, sans section « Simulateur » : le simulateur n'a ni scène de nuit ni bague. L'exercice du référentiel (des étoiles ponctuelles et nettes) devient une étoile ou une lumière lointaine nette à la loupe, plus un essai de la lampe d'assistance AF dans une pièce sombre : les pages lues ne disent rien de la forme des étoiles selon la durée de pose.

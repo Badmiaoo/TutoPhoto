@@ -202,7 +202,7 @@ notions:
       simulator: "Ciel étoilé où l'infini se règle à la loupe"
       exercise: "Obtenir des étoiles ponctuelles et nettes"
     situations: [SIT-20, SIT-31, SIT-33]
-    sources: [sony-a7iii-infinity]
+    sources: [sony-a7iii-infinity, canon-eos-r50-af-area-fr, canon-eos-r50-af-assist-fr, nikon-z6-focus-fr, nikon-z6-a12-fr, sony-a6000-af-illuminator-fr, canon-eos-r50-manual-focus-fr]
     since: v0.1
   - id: MAP-16
     title: "Mise au point par zone"
