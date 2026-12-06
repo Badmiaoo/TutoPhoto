@@ -12,6 +12,21 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.0.72] - 2026-12-06
+
+Fiches courtes des bases, ligne 1 de la file de la V2 : une notion N2 de l'exposition et du mouvement, la pose longue de jour. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
+
+### Ajouté
+
+- Fiche MVT-07 (pose longue de jour) : pourquoi baisser la sensibilité ne suffit pas en plein jour ; le filtre ND, ses crans et son facteur (ND2, ND8, ND64, ND400, ND1000) ; chaque cran double la durée de pose ; trépied lesté, mise au point avant de visser le filtre, télécommande ou retardateur, pose B au-delà de 30 s. Section « Simulateur » : sans filtre, le parc ne permet pas plus lent que 1/13 s à f/22 et ISO 100 ; à 30 s, l'indicateur affiche +8,5 IL, qu'un ND400 compenserait. Exercice : poser 30 s en plein jour avec son boîtier, après le calcul du filtre.
+- `data/sources.yaml` : deux entrées (Canon Asie, Aki Goto, pose de 60 s au ND400 ; Nikon États-Unis, Taku Kumabe, « The Joy of Long Exposure Photography »).
+
+### Modifié
+
+- `data/referentiel/mvt.yaml` : les sources de MVT-07.
+
+Essais : `scripts/validate.py`, `npm run build`, `scripts/changelog.py check` et `scripts/check_public.py --commits all` sans problème ; les citations des libellés comparées au texte des pages lues ; les valeurs de la section « Simulateur » mesurées dans le site construit, dans Chromium (modes M et S, f/22, 1/13 s, 1/10 s et 30 s). La CI joue « routine (pages) ». Aucun agent.
+
 ## [1.0.71] - 2026-12-06
 
 Fiches courtes des bases, ligne 1 de la file de la V2 : une notion N2 du boîtier, les poses B et T. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
@@ -4570,6 +4585,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.0.72]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.71...v1.0.72
 [1.0.71]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.70...v1.0.71
 [1.0.70]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.69...v1.0.70
 [1.0.69]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.68...v1.0.69
