@@ -12,6 +12,21 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.0.58] - 2026-12-06
+
+Fiches courtes des bases, ligne 1 de la file de la V2 : une notion N2 de la mise au point, la retouche manuelle en AF. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
+
+### Ajouté
+
+- Fiche MAP-21 (retouche manuelle en AF) : corriger à la bague, déclencheur tenu à mi-course, le point que l'autofocus vient de faire, d'après « Map manuelle avec objectif » de l'EOS R50, le réglage a13 du Nikon Z 6 (et la réserve du ZR sur les objectifs compatibles) et le mode « Direct MFocus » de l'A6000. Sans section « Simulateur » : le simulateur n'a pas de bague. Exercice sur son boîtier : un sujet derrière un grillage ou des branches.
+- `data/sources.yaml` : trois entrées (personnalisation des fonctions AF de l'EOS R50, réglage a13 du Z 6, DMF de l'A6000).
+
+### Modifié
+
+- `data/referentiel/map.yaml` : les sources de MAP-21.
+- `data/sources.yaml` : les libellés du réglage a13 du ZR et du menu AF de l'EOS R50 complétés.
+- `docs/etat-des-travaux.md`, `docs/propositions.md` : l'état, le choix.
+
 ## [1.0.57] - 2026-12-06
 
 Fiches courtes des bases, ligne 1 de la file de la V2 : une notion N2 de la netteté, l'aperçu de profondeur de champ. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
@@ -4352,6 +4367,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.0.58]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.57...v1.0.58
 [1.0.57]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.56...v1.0.57
 [1.0.56]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.55...v1.0.56
 [1.0.55]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.54...v1.0.55

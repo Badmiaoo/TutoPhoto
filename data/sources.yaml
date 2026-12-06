@@ -257,9 +257,24 @@ sources:
     url: "https://id.canon/id/support/8204084200"
   - id: nikon-zr-mf-ring
     group: "Constructeurs : manuels et pages techniques"
-    label: "Nikon ZR, Reference Guide, a13: Manual focus ring in AF mode, avec les objectifs compatibles seulement (« This item is available with compatible lenses only. » ; lu le 22 novembre 2026)"
+    label: "Nikon ZR, Reference Guide, a13: Manual focus ring in AF mode, avec les objectifs compatibles seulement (« This item is available with compatible lenses only. » ; lu le 22 novembre 2026) ; relu le 6 décembre 2026 pour la fiche MAP-21 : « Choose whether the lens focus ring can be used for manual focus in autofocus mode. »"
     url: "https://onlinemanual.nikonimglib.com/zr/en/09-05-14.html"
-    read: 2026-11-22
+    read: 2026-12-06
+  - id: nikon-z6-a13-fr
+    group: "Constructeurs : manuels et pages techniques"
+    label: "Nikon, manuel en ligne Z 7/Z 6 en français, a13 : Bague MAP manuelle mode AF : « Choisissez si la bague de mise au point de l'objectif peut être utilisée pour la mise au point manuelle en mode autofocus. » ; « Activer : vous pouvez annuler l'autofocus en tournant la bague de mise au point de l'objectif tout en appuyant à mi-course sur le déclencheur (autofocus à priorité manuelle). Pour effectuer à nouveau la mise au point à l'aide de l'autofocus, relâchez le déclencheur, puis appuyez à nouveau dessus à mi-course. » ; « Désactiver : la bague de mise au point de l'objectif ne permet pas d'effectuer la mise au point manuellement lorsque le mode autofocus est sélectionné. » (apostrophes typographiques dans la page ; lu le 6 décembre 2026 pour la fiche MAP-21)"
+    url: "https://onlinemanual.nikonimglib.com/z7_z6/fr/09_menu_guide_05_a13.html"
+    read: 2026-12-06
+  - id: canon-eos-r50-af-custom-fr
+    group: "Constructeurs : manuels et pages techniques"
+    label: "Canon, manuel de l'EOS R50 en français, Personnalisation des fonctions AF : « Mise au point manuelle électronique avec objectif », « Pour les objectifs pourvus de la mise au point manuelle électronique, vous pouvez spécifier comment le réglage de la mise au point manuelle est utilisé avec Autofocus One-Shot. » ; « Désactiver après One-Shot », « Après l'opération autofocus, le réglage de la mise au point manuelle est désactivé. » ; « One-Shot→activé », « Vous pouvez manuellement régler la mise au point après l'opération autofocus si vous maintenez enfoncé le déclencheur à mi-course. » ; « One-Shot→activé (agrandir) », « Vous pouvez agrandir la zone nette et régler la mise au point manuellement en tournant la bague de mise au point de l'objectif. » ; « Désactivée en mode AF », « Le réglage de la mise au point manuelle est désactivé lorsque le sélecteur de mode de mise au point de l'appareil photo ou l'objectif est réglé sur [AF]. » ; « Pour en savoir plus sur les spécifications de la mise au point manuelle de votre objectif, consultez son mode d'emploi. » (lu le 6 décembre 2026 pour la fiche MAP-21)"
+    url: "https://cam.start.canon/fr/C011/manual/html/UG-06_AF-Drive_0110.html"
+    read: 2026-12-06
+  - id: sony-a6000-dmf-fr
+    group: "Constructeurs : manuels et pages techniques"
+    label: "Sony, Manuel d'aide ILCE-6000 (α6000) en français, Mise au point manuelle directe (DMF) : « Vous pouvez réaliser des réglages fins manuellement une fois la mise au point verrouillée. Vous pouvez rapidement faire la mise au point sur un sujet au lieu d'utiliser la mise au point manuelle depuis le début. Ceci se révèle pratique pour la prise de vue macro, par exemple. » ; « [Mode mise au point] → [Direct MFocus] » ; « Enfoncez le déclencheur jusqu'à mi-course pour effectuer la mise au point automatiquement. » ; « Maintenez le déclencheur enfoncé à mi-course et tournez la bague de mise au point pour obtenir une image plus nette. » ; « Lorsque vous tournez la bague de mise au point, la distance de mise au point s'affiche à l'écran. » (apostrophes typographiques par endroits dans la page ; lu le 6 décembre 2026 pour la fiche MAP-21)"
+    url: "https://helpguide.sony.net/mig/Z001924A11/FR/contents/TP0000227225.html"
+    read: 2026-12-06
   - id: nikon-zr-multiple-exposure
     group: "Constructeurs : manuels et pages techniques"
     label: "Nikon ZR, Reference Guide, Multiple exposure (2 à 10 vues NEF, modes Add, Average, Lighten, Darken)"
@@ -1507,7 +1522,7 @@ sources:
     read: 2026-12-06
   - id: canon-eos-r50-af-menu-fr
     group: "Constructeurs : manuels et pages techniques"
-    label: "Canon, manuel de l'EOS R50 en français, Menus de l'onglet : AF (photos) : AF1, « Opération AF », « Zone AF », « AF servo suivi zone entière », « Sujet à détecter », « Détection œil », « Mode m.a.p. » ; AF2, « Aperçu AF », « Faisceau d'assistance AF » ; AF3, « Paramètres Toucher/dépl. AF », « Paramètres de repères MF », « Guide Mise au point », « AF Servo vidéo » ; AF4, « Map manuelle avec objectif », « Bague mise au point/commande » ; aucun réglage de priorité au déclenchement ou à la mise au point, ce que tire la fiche MAP-12 (lu le 6 décembre 2026) ; relu le 6 décembre 2026 pour la fiche MAP-10 : aucun réglage de la réactivité du suivi"
+    label: "Canon, manuel de l'EOS R50 en français, Menus de l'onglet : AF (photos) : AF1, « Opération AF », « Zone AF », « AF servo suivi zone entière », « Sujet à détecter », « Détection œil », « Mode m.a.p. » ; AF2, « Aperçu AF », « Faisceau d'assistance AF » ; AF3, « Paramètres Toucher/dépl. AF », « Paramètres de repères MF », « Guide Mise au point », « AF Servo vidéo » ; AF4, « Map manuelle avec objectif », « Bague mise au point/commande » ; aucun réglage de priorité au déclenchement ou à la mise au point, ce que tire la fiche MAP-12 (lu le 6 décembre 2026) ; relu le 6 décembre 2026 pour la fiche MAP-10 : aucun réglage de la réactivité du suivi ; relu le 6 décembre 2026 pour la fiche MAP-21 : AF4, « Map manuelle avec objectif »"
     url: "https://cam.start.canon/fr/C011/manual/html/UG-06_AF-Drive_0020.html"
     read: 2026-12-06
   - id: canon-eos-r50-af-area-fr
