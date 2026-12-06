@@ -12,6 +12,22 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.0.105] - 2026-12-06
+
+Fiches courtes des bases, ligne 1 de la file de la V2 : une notion N2 de la planification, la météo pour la photo. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
+
+### Ajouté
+
+- Fiche PLA-04 (météo pour la photo) : les nuages qui colorent un lever ou un coucher (moyens et élevés plutôt que bas), la brume sèche qui ternit les couleurs, le brouillard (définition, formation, lieux, saison, prévision difficile), le vent (reflets, pose longue), la visibilité. Exercice : décider de sortir ou non pour un lever de soleil, avec une grille déduite des sources et dite comme telle.
+- `data/sources.yaml` : sept entrées (Météo-France, l'Institut royal météorologique de Belgique, un article du Storm Prediction Center de la NOAA, quatre articles de Canon Asie, SNAPSHOT).
+
+### Modifié
+
+- `data/sources.yaml` : « Capturing Drifting Clouds with a 60 sec Exposure » relu (le vent en pose longue).
+- `data/referentiel/pla.yaml` : les sources de PLA-04.
+
+Essais : `scripts/validate.py`, `npm run build`, `scripts/changelog.py check` et `scripts/check_public.py --commits all` sans problème ; les citations des nouvelles entrées comparées au texte des pages lues (une seule différence, une balise avant un point chez Météo-France, vérifiée dans le HTML). La CI joue « routine (pages) ». Aucun agent.
+
 ## [1.0.104] - 2026-12-06
 
 Fiches courtes des bases, ligne 1 de la file de la V2 : une notion N2 de la planification, la position du soleil. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
@@ -5105,6 +5121,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.0.105]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.104...v1.0.105
 [1.0.104]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.103...v1.0.104
 [1.0.103]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.102...v1.0.103
 [1.0.102]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.101...v1.0.102

@@ -43,6 +43,7 @@ notions:
       simulator: "Scénarios de prévision à interpréter"
       exercise: "Décider de sortir ou non pour un lever de soleil"
     situations: [SIT-10, SIT-14, SIT-33, SIT-41]
+    sources: [canon-snapshot-essential-apps-outdoor, noaa-corfidi-sunset-colors, canon-snapshot-landscape-5-things, meteofrance-brouillard, irm-brouillard, canon-snapshot-mountains-clouds-eos-r, canon-snapshot-f28-zoom-low-light-landscape, canon-asia-60-sec-clouds]
     since: v0.1
   - id: PLA-05
     title: "Ciel nocturne"

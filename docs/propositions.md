@@ -1975,3 +1975,6 @@ Choix de la version 1.0.103 (fiches des bases) :
 
 Choix de la version 1.0.104 (fiches des bases) :
 1. PLA-02 (position du soleil) seule, sans section « Simulateur » : le simulateur n'a qu'une lumière de ciel couvert, sans soleil. SunCalc (déjà cité), l'Observatoire naval des États-Unis pour la contre-vérification, Wikipedia « Sun path » et deux articles de Canon Asie (SNAPSHOT). La hauteur du soleil à midi, la longueur des ombres et la règle de la façade éclairée (azimut à moins de 90 degrés de son orientation) sont des calculs de TutoPhoto, dits comme tels. L'exercice prévu (« Choisir l'heure où une façade sera éclairée ») est gardé, avec des réponses pour Paris.
+
+Choix de la version 1.0.105 (fiches des bases) :
+1. PLA-04 (météo pour la photo) seule, sans section « Simulateur » : le référentiel prévoyait des scénarios de prévision à interpréter, que le simulateur n'a pas (une seule lumière de ciel couvert). Les nuages viennent de la NOAA (Corfidi), le brouillard de Météo-France et de l'IRM, le vent et les cas pratiques de Canon Asie (SNAPSHOT) ; ce que le temps fait aux réglages reste dans LUM-05. L'exercice du référentiel est gardé ; sa grille de décision est une déduction de TutoPhoto, dite comme telle.
