@@ -2009,3 +2009,6 @@ Choix de la version 1.0.114 (fiches des bases) :
 
 Choix de la version 1.0.115 (fiches des bases) :
 1. MAP-22 (options des collimateurs) seule, sans section « Simulateur » : le simulateur n'a ni touches, ni joystick, ni le menu prévu par le référentiel. Sources : le Z 6 (a5, a9, f2) et l'EOS R50 en français d'abord, le Z 8 et l'EOS R5 Mark II, déjà au référentiel, pour la position enregistrée, que ni l'EOS R50 ni le Z 6 n'ont. L'exercice du référentiel est gardé ; sur l'EOS R50, qui ne boucle pas, le geste d'un bord à l'autre est le tapotement sur l'écran (déduction de TutoPhoto, dite dans la fiche).
+
+Choix de la version 1.0.116 (fiches des bases) :
+1. NET-02 (netteté perçue) seule, avec une section « Simulateur » : il n'a pas de vignette, mais la photo entière et la vue à 100 % suffisent à montrer l'effet de l'agrandissement. L'exercice du simulateur (Dennis à f/22, point sur lui puis sur les arbres) est un choix de TutoPhoto, joué dans le site ; l'exercice du référentiel (un tirage grand format) est gardé pour le boîtier, avec un tirage de 60 cm de large et la formule de Wikipedia, calcul de TutoPhoto dit dans la fiche.

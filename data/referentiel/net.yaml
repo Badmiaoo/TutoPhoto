@@ -23,8 +23,7 @@ notions:
       simulator: "Même image en vignette, plein écran et à 100 %"
       exercise: "Régler pour un tirage grand format"
     situations: [SIT-11]
-    todo:
-      - "Sourcer les affirmations à la rédaction de la fiche (audit A du 7 novembre 2026)."
+    sources: [wikipedia-circle-of-confusion, wikipedia-hyperfocal-distance, canon-eos-r50-magnified-view-fr, canon-eos-r50-specifications-fr]
     since: v0.1
   - id: NET-03
     title: "Hyperfocale"

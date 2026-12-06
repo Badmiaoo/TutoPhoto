@@ -12,6 +12,22 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.0.116] - 2026-12-06
+
+Fiches courtes des bases, ligne 1 de la file de la V2 : la netteté perçue, notion N3 de la netteté. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
+
+### Ajouté
+
+- Fiche NET-02 (netteté perçue) : le flou acceptable dépend de la vue, de la distance de vue et de l'agrandissement (Wikipedia, « Circle of confusion »), sa formule et la valeur usuelle ; un écran de faible définition cache le flou ; le calcul pour un tirage de 60 cm de large vu à 1 m et à 25 cm. Section « Simulateur » : photo entière et vue à 100 %, le flou acceptable de la zone nette (1,2 pixel sur la photo entière, 4,8 à 100 %) et la limite du fond du parc. Exercice : Dennis à f/22, point sur lui puis sur les arbres, comparé entier et à 100 % ; avec ton boîtier, l'hyperfocale d'un tirage de 60 cm vu de près.
+
+### Modifié
+
+- `data/referentiel/net.yaml` : les sources de NET-02, sa tâche « Sourcer les affirmations » retirée ; `docs/questions-ouvertes.md`, NET-02 retirée de la ligne correspondante.
+- `data/sources.yaml` : Wikipedia « Circle of confusion » relue pour NET-02.
+- `docs/defauts-connus.md` : le fond du parc, trop peu défini pour la vue à 100 %.
+
+Essais : `scripts/validate.py`, `npm run build`, `scripts/changelog.py check` et `scripts/check_public.py --commits all` sans problème ; les citations de la fiche et de l'entrée comparées au texte brut de la révision lue ; l'exercice du simulateur joué dans le site construit (Chromium, rendu logiciel). La CI joue « routine (pages) ». Aucun agent.
+
 ## [1.0.115] - 2026-12-06
 
 Fiches courtes des bases, ligne 1 de la file de la V2 : les options des collimateurs, notion N3 de la mise au point. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
@@ -5280,6 +5296,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.0.116]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.115...v1.0.116
 [1.0.115]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.114...v1.0.115
 [1.0.114]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.113...v1.0.114
 [1.0.113]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.112...v1.0.113
