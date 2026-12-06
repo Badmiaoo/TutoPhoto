@@ -12,6 +12,21 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.0.60] - 2026-12-06
+
+Fiches courtes des bases, ligne 1 de la file de la V2 : une notion N2 de la mise au point, la mise au point dans le noir et à l'infini. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
+
+### Ajouté
+
+- Fiche MAP-15 (mise au point dans le noir et à l'infini) : la lampe d'assistance AF pour un sujet proche (« Faisceau d'assistance AF » de l'EOS R50, réglages a12 et a11 du Nikon Z 6, « Illuminateur AF » de l'A6000), la mise au point manuelle à la loupe pour un sujet lointain, vérifiée à l'écran (conseil du guide de l'α7 III). Sans section « Simulateur » : le simulateur n'a ni scène de nuit ni bague. Exercice sur son boîtier : un objet dans une pièce sombre, puis une étoile ou une lumière lointaine.
+- `data/sources.yaml` : trois entrées (faisceau d'assistance AF de l'EOS R50, réglage a12 du Z 6, illuminateur AF de l'A6000).
+
+### Modifié
+
+- `data/referentiel/map.yaml` : les sources de MAP-15.
+- `data/sources.yaml` : les libellés de la page de l'α7 III (le conseil sur l'infini, cité mot pour mot), de la zone autofocus et de la mise au point manuelle de l'EOS R50, de la mise au point du Z 6 et de la mise au point manuelle de l'A6000 complétés.
+- `docs/etat-des-travaux.md`, `docs/propositions.md` : l'état, le choix.
+
 ## [1.0.59] - 2026-12-06
 
 Fiches courtes des bases, ligne 1 de la file de la V2 : une notion N2 de la mise au point, le collimateur selon l'orientation. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
@@ -4382,6 +4397,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.0.60]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.59...v1.0.60
 [1.0.59]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.58...v1.0.59
 [1.0.58]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.57...v1.0.58
 [1.0.57]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.56...v1.0.57
