@@ -12,6 +12,22 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.0.112] - 2026-12-06
+
+Fiches courtes des bases, ligne 1 de la file de la V2 : la troisième notion N3 dans le périmètre, le système de zones. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
+
+### Ajouté
+
+- Fiche MES-13 (système de zones) : onze zones de 0 à X, un IL d'écart entre deux zones, la zone V pour le gris moyen que rend toute mesure ; choisir l'élément qui compte, le mesurer au spot, le placer sur une zone, et laisser tomber les autres ; les repères d'Adams (neige avec texture en zone VIII, ses ombres au soleil en zone VI) ; au numérique, exposer pour les hautes lumières. Source primaire : l'entretien d'Ansel Adams publié par la Bancroft Library (1978), résumé sans citation, comme le demande le manuscrit. Pas de section « Simulateur » : la mesure du simulateur donne la même valeur sur tous les tons. Exercice : placer de la neige (ou un drap blanc au soleil) en zone VIII puis VII, lire à l'indicateur où tombent les ombres, comparer à la mesure évaluative.
+- `data/sources.yaml` : une entrée (« Conversations with Ansel Adams », Bancroft Library).
+
+### Modifié
+
+- `data/referentiel/mes.yaml` : les sources de MES-13 ; sa tâche « Ajouter une source primaire » est retirée, comme sa ligne de `docs/questions-ouvertes.md`.
+- `data/sources.yaml` : Wikipedia, « Zone System », et l'article de Sekonic sur la mesure, relus pour MES-13.
+
+Essais : `scripts/validate.py`, `npm run build`, `scripts/changelog.py check` et `scripts/check_public.py --commits all` sans problème ; les citations de la fiche et des entrées comparées au texte des pages lues (Wikipedia en texte brut, avec le modèle « Zone System table »). La CI joue « routine (pages) ». Aucun agent.
+
 ## [1.0.111] - 2026-12-06
 
 Fiches courtes des bases, ligne 1 de la file de la V2 : la deuxième notion N3 dans le périmètre, la mesure incidente. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
@@ -5215,6 +5231,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.0.112]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.111...v1.0.112
 [1.0.111]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.110...v1.0.111
 [1.0.110]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.109...v1.0.110
 [1.0.109]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.108...v1.0.109
