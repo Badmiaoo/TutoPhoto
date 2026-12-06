@@ -141,6 +141,7 @@ notions:
       simulator: "Dosage entre flash et ambiance"
       exercise: "Déboucher les yeux d'un portrait en plein soleil"
     situations: [SIT-02, SIT-03]
+    sources: [canon-snapshot-flash-backlight, canon-snapshot-flash-too-bright, canon-snapshot-flash-daylight-sync, canon-eos-r50-builtin-flash-fr, canon-eos-r50-flash-settings-fr, canon-eos-r50-specifications-fr, nikon-z6-flash-modes-fr, nikon-z6-flash-compensation-fr, sony-a6000-flash-mode-fr, sony-a6000-flash-compensation-fr]
     since: v0.1
   - id: LUM-14
     title: "Flash indirect"
