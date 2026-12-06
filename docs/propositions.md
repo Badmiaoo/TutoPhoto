@@ -2012,3 +2012,6 @@ Choix de la version 1.0.115 (fiches des bases) :
 
 Choix de la version 1.0.116 (fiches des bases) :
 1. NET-02 (netteté perçue) seule, avec une section « Simulateur » : il n'a pas de vignette, mais la photo entière et la vue à 100 % suffisent à montrer l'effet de l'agrandissement. L'exercice du simulateur (Dennis à f/22, point sur lui puis sur les arbres) est un choix de TutoPhoto, joué dans le site ; l'exercice du référentiel (un tirage grand format) est gardé pour le boîtier, avec un tirage de 60 cm de large et la formule de Wikipedia, calcul de TutoPhoto dit dans la fiche.
+
+Choix de la version 1.0.117 (fiches des bases) :
+1. MVT-09 (étoiles ponctuelles ou filées) seule, sans section « Simulateur » : il n'a ni nuit ni étoiles. L'exercice du référentiel (pose maximale au 14 mm puis au 50 mm) est gardé, sur le papier avec l'EOS R50 à f/2.8 ; les traînées en pixels sont un calcul de TutoPhoto, dit dans la fiche. Que la télécommande BR-E1 enchaîne des poses reste inconnu (« Je ne sais pas ») : son mode d'emploi n'est pas lu.

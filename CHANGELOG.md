@@ -12,6 +12,22 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.0.117] - 2026-12-06
+
+Fiches courtes des bases, ligne 1 de la file de la V2 : les étoiles ponctuelles ou filées, notion N3 du mouvement. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
+
+### Ajouté
+
+- Fiche MVT-09 (étoiles ponctuelles ou filées) : le ciel tourne d'environ 15 degrés par heure (Wikipedia, « Earth's rotation ») ; les règles des 500 et NPF (Wikipedia, « Astrophotography ») et leurs limites, calculées pour l'EOS R50 (environ 6 et 4 pixels de traînée à 100 %) ; les étoiles filées en une pose B ou en série de poses empilées (Wikipedia, « Star trail » ; Canon Asie, SNAPSHOT, Michiko Kaneko et Shigemi Numazawa) ; ce que permet l'EOS R50 (pose B à la BR-E1, ni intervallomètre ni prise filaire). Pas de section « Simulateur » : il n'a ni nuit ni étoiles. Exercice : la pose la plus longue au 14 mm puis au 50 mm, puis des essais par une nuit claire.
+- `data/sources.yaml` : cinq entrées (Wikipedia « Astrophotography », « Star trail » et « Earth's rotation », deux articles SNAPSHOT).
+
+### Modifié
+
+- `data/referentiel/mvt.yaml` : les sources de MVT-09, sa tâche « Sourcer les affirmations » retirée ; `docs/questions-ouvertes.md`, MVT-09 retirée de la ligne correspondante.
+- `data/sources.yaml` : cinq entrées relues pour MVT-09 (caractéristiques, pose longue et télécommande de l'EOS R50, intervallomètre du Z 6, article de Mahmood Alsawaf).
+
+Essais : `scripts/validate.py`, `npm run build`, `scripts/changelog.py check` et `scripts/check_public.py --commits all` sans problème ; les citations des nouvelles entrées comparées au texte des pages lues (texte brut des révisions de Wikipedia). La CI joue « routine (pages) ». Aucun agent.
+
 ## [1.0.116] - 2026-12-06
 
 Fiches courtes des bases, ligne 1 de la file de la V2 : la netteté perçue, notion N3 de la netteté. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
@@ -5296,6 +5312,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.0.117]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.116...v1.0.117
 [1.0.116]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.115...v1.0.116
 [1.0.115]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.114...v1.0.115
 [1.0.114]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.113...v1.0.114
