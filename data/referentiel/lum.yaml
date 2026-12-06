@@ -118,8 +118,7 @@ notions:
       simulator: "Bande noire au-delà de la vitesse de synchro avec un obturateur à rideaux ; pas de bande avec un obturateur central"
       exercise: "Débouchage au flash en plein soleil à grande ouverture"
     situations: [SIT-02]
-    todo:
-      - "Sourcer les affirmations à la rédaction de la fiche (audit A du 7 novembre 2026)."
+    sources: [canon-snapshot-external-flash-2, canon-snapshot-2-light-daylight, canon-snapshot-flash-daylight-sync, canon-eos-r50-specifications-fr, nikon-z6-flash-modes-fr, canon-eos-r50-flash-settings-fr, canon-snapshot-speedlite-el-10, canon-snapshot-hss-freezing, canon-eos-r50-speedlite-fr, canon-eos-r50-builtin-flash-fr]
     since: v0.1
   - id: LUM-12
     title: "Rideaux et synchro lente"
