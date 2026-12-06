@@ -26,6 +26,7 @@ Fiches courtes des bases, ligne 1 de la file de la V2 : deux notions N2, la macr
 
 - `data/sources.yaml` : Wikipedia (« Macro photography », « Circle of confusion »), les fiches techniques du RF-S18-45mm, du RF-S55-210mm et du RF50mm, et le mode d'emploi du RF-S55-210mm, relus.
 - `data/referentiel/opt.yaml` et `map.yaml` : les sources d'OPT-11 et de MAP-14 ; la tâche de MAP-14 retirée, et sa ligne de `docs/questions-ouvertes.md`.
+- `scripts/check_public_historique.txt` : une tolérance pour un faux positif, un numéro de dossier de Canon pris pour un numéro de téléphone dans un commit d'une branche fermée (pull request 235) ; la version est refaite sur une branche neuve.
 
 ### Retiré
 
