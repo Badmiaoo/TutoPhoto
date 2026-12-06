@@ -12,6 +12,22 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.0.94] - 2026-12-06
+
+Fiches courtes des bases, ligne 1 de la file de la V2 : une notion N2 de l'optique, les filtres. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
+
+### Ajouté
+
+- Fiche OPT-12 (filtres) : le diamètre du filetage ; le filtre gris neutre (ND), pour une vitesse lente ou une grande ouverture en plein soleil, et le conseil de l'EOS R50 quand la photo sera surexposée ; le filtre dégradé ; le polarisant, plus fort à 90° du soleil, presque sans effet à contre-jour, la bague à tourner, les reflets de l'eau, le ciel inégal au grand-angle, la vitesse qui ralentit. Pas de section « Simulateur » : il n'a pas de filtre. Exercice : repérer l'horizon à 90° du soleil, puis le ciel, le contre-jour et les reflets avec un polarisant.
+- `data/sources.yaml` : trois entrées (Canon Asie : le polarisant et le ciel, « Lens FAQ #5 » sur le ND, deux techniques de filtres).
+
+### Modifié
+
+- `data/sources.yaml` : l'entrée du manuel de l'EOS R50 sur le mode P relue et complétée.
+- `data/referentiel/opt.yaml` : les sources d'OPT-12 ; sa tâche ne garde que l'angle des reflets, la polarisation du ciel étant sourcée par Canon ; `docs/questions-ouvertes.md` aussi.
+
+Essais : `scripts/validate.py`, `npm run build`, `scripts/changelog.py check` et `scripts/check_public.py --commits all` sans problème ; les citations des entrées et de la fiche comparées au texte des pages lues. La CI joue « routine (pages) ». Aucun agent.
+
 ## [1.0.93] - 2026-12-06
 
 Fiches courtes des bases, ligne 1 de la file de la V2 : une notion N2 de la lumière, les rideaux et la synchro lente. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
@@ -4914,6 +4930,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.0.94]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.93...v1.0.94
 [1.0.93]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.92...v1.0.93
 [1.0.92]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.91...v1.0.92
 [1.0.91]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.90...v1.0.91
