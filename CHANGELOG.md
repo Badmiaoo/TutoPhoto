@@ -12,6 +12,21 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.0.70] - 2026-12-06
+
+Fiches courtes des bases, ligne 1 de la file de la V2 : une notion N2 du mouvement et de l'exposition, le flou de mouvement créatif. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
+
+### Ajouté
+
+- Fiche MVT-05 (flou de mouvement créatif) : la vitesse lente pour montrer le mouvement, le sujet flou et le fond net ; les réglages de départ de Canon (priorité à la vitesse, 1/10 s, ISO auto, mise au point faite d'avance) ; l'eau soyeuse, de 1/10 s à main levée à plusieurs secondes sur trépied ; le bougé ; l'ouverture qui clignote en plein jour et le filtre ND. Section « Simulateur » : le promeneur au 1/13 s, avec la traînée calculée et mesurée, et l'ouverture qui clignote au 1/10 s. Exercice : le promeneur au 1/13 s et au 1/1250 s, puis une rivière avec son boîtier.
+- `data/sources.yaml` : deux entrées (Canon Asie SNAPSHOT, « Camera Settings to Use for Awesome Slow Shutter Shots! » ; Nikon États-Unis, « Understanding Shutter Speed: Capturing Time in Photography »).
+
+### Modifié
+
+- `data/referentiel/mvt.yaml` : les sources de MVT-05.
+
+Essais : `scripts/validate.py`, `npm run build`, `scripts/changelog.py check` et `scripts/check_public.py --commits all` sans problème ; les citations des libellés comparées au texte des pages lues ; les mesures de l'indicateur et la photo au 1/13 s prises dans le site construit (Chromium). La CI joue « routine (pages) ». Aucun agent.
+
 ## [1.0.69] - 2026-12-06
 
 Fiches courtes des bases, ligne 1 de la file de la V2 : une notion N2 de l'optique et de la composition, la perspective. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
@@ -4535,6 +4550,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.0.70]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.69...v1.0.70
 [1.0.69]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.68...v1.0.69
 [1.0.68]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.67...v1.0.68
 [1.0.67]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.66...v1.0.67
