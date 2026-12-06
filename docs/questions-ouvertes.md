@@ -75,7 +75,6 @@ _Ce qui reste ouvert dans la simulation et dans les contenus : limites connues, 
   - BOI-28 : source ancienne, à compléter par une source récente.
   - BOI-31 : sourcer le cas des LED (SIT-07, gymnase éclairé aux LED) ; les pages citées ne nomment que les tubes fluorescents et les lampes à vapeur de mercure.
   - MAP-14 : sourcer le limiteur de mise au point d'un objectif de reflex ou d'hybride ; la seule source décrit l'interrupteur d'un appareil que Sony ne range pas parmi ses boîtiers à objectif interchangeable (RX10 IV).
-  - MAP-16 : sourcer le nom de la technique à la rédaction de la fiche ; aucun des manuels lus n'emploie « mise au point par zone ».
   - OPT-12 : doubler par une source primaire la polarisation du ciel, maximale à 90° du soleil, et l'angle des reflets ; la seule source est une révision de Wikipedia, source secondaire.
   - LUM-04 : sourcer la qualité de la lumière à ces heures à la rédaction ; le calcul des horaires relève de PLA-01.
   - LUM-12 : sourcer la traînée devant le sujet en synchro sur le premier rideau ; les pages des modes de flash lues dans les manuels du Nikon Z 6, du Canon EOS R50 et du Sony A6000 ne décrivent que la traînée de la synchro sur le second rideau (version 0.4.6).

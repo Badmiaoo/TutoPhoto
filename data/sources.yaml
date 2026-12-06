@@ -102,6 +102,11 @@ sources:
     group: "Physique, rendu et technique"
     label: "Jiang et al., DEFOM-Stereo, matériel supplémentaire CVPR 2025"
     url: "https://openaccess.thecvf.com/content/CVPR2025/supplemental/Jiang_DEFOM-Stereo_Depth_Foundation_CVPR_2025_supplemental.pdf"
+  - id: fujifilm-when-to-prefocus
+    group: "Cours et pédagogie"
+    label: "Fujifilm, Learning Centre, « When to Prefocus » (publié le 30 mars 2021, mis à jour le 15 avril 2024 d'après les métadonnées de la page, sans auteur nommé ; lu le 6 décembre 2026 pour la fiche MAP-16) : « Street photographers […] prefocus at a distance and use depth-of-field to ensure the objects just in front and just behind this distance are acceptably sharp. » ; « by focusing manually at distance of 10ft with a 23mm lens and setting an aperture of F8, everything from 6.5ft to 16.5ft will be acceptably sharp. All this without the need to autofocus, so you can enjoy the fastest response time your camera has to offer. » ; « The blue area either side of the focus distance indicator is the zone of acceptable sharpness given by the current depth-of-field. » ; « the phrase ‘acceptably sharp’ is subjective » ; « If you’re a fan of back-button focusing, then you can use this as a way of prefocusing with AF. »"
+    url: "https://www.fujifilm-x.com/en-gb/learning-centre/when-to-prefocus/"
+    read: 2026-12-06
   - id: fujifilm-teleconverters
     group: "Physique, rendu et technique"
     label: "Fujifilm X, Getting the most from teleconverters (17 février 2022, mis à jour le 15 avril 2024)"
@@ -2051,9 +2056,14 @@ sources:
     read: 2026-12-05
   - id: wikipedia-depth-of-field
     group: "Physique, rendu et technique"
-    label: "Wikipedia, Depth of field (révision 1383569728, source secondaire) : « The depth of field (DOF) is the distance between the nearest and the farthest objects that are in acceptably sharp focus in an image captured with a camera. » ; « The points in focus […] project points onto the image plane […], but points at different distances […] project blurred images, or circles of confusion. » (légende de l'illustration) ; « There is a gradual reduction of clarity in objects as they move away from the POF » (plane of focus) ; « The DOF beyond the subject is always greater than the DOF in front of the subject. » (lue le 5 décembre 2026 pour la fiche MAP-01)"
+    label: "Wikipedia, Depth of field (révision 1383569728, source secondaire) : « The depth of field (DOF) is the distance between the nearest and the farthest objects that are in acceptably sharp focus in an image captured with a camera. » ; « The points in focus […] project points onto the image plane […], but points at different distances […] project blurred images, or circles of confusion. » (légende de l'illustration) ; « There is a gradual reduction of clarity in objects as they move away from the POF » (plane of focus) ; « The DOF beyond the subject is always greater than the DOF in front of the subject. » (lue le 5 décembre 2026 pour la fiche MAP-01) ; relue le 6 décembre 2026 pour la fiche MAP-16 : « Photographers can use the lens scales to work backwards from the desired depth of field to find the necessary focus distance and aperture. » ; « For given near and far DOF limits DN and DF, the required f-number is smallest when focus is set to » s = 2 DN DF / (DN + DF), « the harmonic mean of the near and far distances. »"
     url: "https://en.wikipedia.org/w/index.php?title=Depth_of_field&oldid=1383569728"
-    read: 2026-12-05
+    read: 2026-12-06
+  - id: wikipedia-rangefinder-camera
+    group: "Physique, rendu et technique"
+    label: "Wikipedia, Rangefinder camera (révision 1387325895 du 23 novembre 2026, source secondaire ; lue le 6 décembre 2026 pour la fiche MAP-16) : « the through-the-lens view allows the viewfinder to directly display the depth of field for a given aperture, which is not possible with a rangefinder design. To compensate for this, rangefinder users often use zone focusing, which is especially applicable to the rapid-fire approach to street photography. »"
+    url: "https://en.wikipedia.org/w/index.php?title=Rangefinder_camera&oldid=1387325895"
+    read: 2026-12-06
   - id: wikipedia-horizon
     group: "Physique, rendu et technique"
     label: "Wikipedia, Horizon (révision 1387966832, source secondaire), en dessin en perspective : « the horizon line (also referred to as \"eye-level\") […] is an imaginary horizontal line across the scene. The line may be above, level with, or below the center of the drawing, corresponding to looking down, straight at, or up to the drawn scene. » (lue le 5 décembre 2026 pour la fiche CMP-04)"

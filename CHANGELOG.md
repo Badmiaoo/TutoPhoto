@@ -12,6 +12,22 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.0.56] - 2026-12-06
+
+Fiches courtes des bases, ligne 1 de la file de la V2 : une notion N2 de la mise au point, la mise au point par zone. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
+
+### Ajouté
+
+- Fiche MAP-16 (mise au point par zone) : régler à l'avance la distance et l'ouverture pour qu'une zone nette couvre l'endroit où passera le sujet, d'après le Learning Centre de Fujifilm ; le nom anglais, « zone focusing », d'après Wikipedia ; le calcul à l'envers (point à la moyenne harmonique des limites). Exercice dans le simulateur (EOS R50, 24 mm, f/5, point à 2,9 m : 2,0 m – 5,3 m), chiffres mesurés dans le site construit.
+- `data/sources.yaml` : deux entrées (Fujifilm, « When to Prefocus » ; Wikipedia, « Rangefinder camera »).
+
+### Modifié
+
+- `data/referentiel/map.yaml` : les sources de MAP-16, à la place de sa tâche sur le nom de la technique.
+- `data/sources.yaml` : le libellé de « Depth of field » complété.
+- `docs/questions-ouvertes.md` : la ligne de MAP-16 retirée.
+- `docs/etat-des-travaux.md`, `docs/propositions.md` : l'état, le choix.
+
 ## [1.0.55] - 2026-12-06
 
 Fiches courtes des bases, ligne 1 de la file de la V2 : une notion N2 de la mise au point, le découplage AF. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
@@ -4321,6 +4337,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.0.56]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.55...v1.0.56
 [1.0.55]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.54...v1.0.55
 [1.0.54]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.53...v1.0.54
 [1.0.53]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.52...v1.0.53
