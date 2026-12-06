@@ -12,6 +12,22 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.0.69] - 2026-12-06
+
+Fiches courtes des bases, ligne 1 de la file de la V2 : une notion N2 de l'optique et de la composition, la perspective. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
+
+### Ajouté
+
+- Fiche OPT-06 (perspective) : elle dépend de l'endroit d'où l'on photographie, pas de la focale ; étirer ou tasser les distances ; le calcul de la taille du fond par rapport au sujet ; le visage pris de près (nez plus grand, oreilles plus petites) ; les focales de portrait, ramenées à l'APS-C de Canon. Section « Simulateur » : la vue de dessus déplace l'appareil ; le fond photo à 360°, qui ne change pas de perspective, est dit comme une approximation. Exercice : Sophia au 105 mm à 6,5 m puis au 24 mm à 1,6 m, presque à la même taille, le fond changé ; puis avec son boîtier.
+- `data/sources.yaml` : deux entrées (Canon Asie SNAPSHOT, « Lens Basics #5: Perspective » ; Bryan, Perona et Adolphs, PLoS ONE, 2012).
+
+### Modifié
+
+- `data/referentiel/opt.yaml` : les sources d'OPT-06, les pages lues à la place de PetaPixel et de Photography Life, que leur protection anti-robots empêche de lire.
+- `data/sources.yaml` : l'entrée de Wikipedia, « Perspective distortion », relue pour la fiche.
+
+Essais : `scripts/validate.py`, `npm run build`, `scripts/changelog.py check` et `scripts/check_public.py --commits all` sans problème ; les citations des libellés comparées au texte des pages lues ; les deux photos de l'exercice prises dans le site construit (Chromium). La CI joue « routine (pages) ». Aucun agent.
+
 ## [1.0.68] - 2026-12-06
 
 Fiches courtes des bases, ligne 1 de la file de la V2 : une notion N2 de la netteté, la diffraction. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
@@ -4519,6 +4535,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.0.69]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.68...v1.0.69
 [1.0.68]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.67...v1.0.68
 [1.0.67]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.66...v1.0.67
 [1.0.66]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.65...v1.0.66

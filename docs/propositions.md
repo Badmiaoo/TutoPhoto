@@ -1867,3 +1867,6 @@ Choix de la version 1.0.67 (fiches des bases) :
 
 Choix de la version 1.0.68 (fiches des bases) :
 1. NET-04 (diffraction) seule, sans section « Simulateur » : le simulateur ne dessine pas la diffraction (fenêtre « Boîtier de référence »). L'exercice du référentiel (trouver le compromis entre profondeur et piqué) se fait avec son boîtier, de f/8 à f/22. L'explication de « Learning about Aperture » (une « irregular reflection » autour des lames) n'est pas reprise ; la fiche s'en tient aux essais et aux conseils de Canon.
+
+Choix de la version 1.0.69 (fiches des bases) :
+1. OPT-06 (perspective) seule, avec une section « Simulateur » : la vue de dessus déplace l'appareil. L'exercice du référentiel (portrait au 24 et au 85 mm à cadrage égal) prend le 105 mm : l'appareil va de 6,5 m (départ) à 1,6 m de Sophia (au plus près), et 24 × 6,5 ÷ 1,6 ≈ 98 mm ; le 105 mm donne presque le même cadrage. Le fond photo à 360°, à 500 m, est dit comme une approximation. Le recadrage du grand-angle se fait avec son boîtier (renvoi à OPT-01). Les sources de PetaPixel et de Photography Life, illisibles derrière leur protection anti-robots, sont remplacées par Wikipedia, Canon Asie et Bryan et al. (2012).
