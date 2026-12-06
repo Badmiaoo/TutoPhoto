@@ -1807,3 +1807,6 @@ Choix de la version 1.0.47 (fiches des bases) :
 
 Choix de la version 1.0.48 (fiches des bases) :
 1. MES-08 (bracketing d'exposition) seule, avec une section « Simulateur » : sans bracketing dans le simulateur, la série se fait à la main par la correction en mode A. L'exercice du référentiel (couvrir un coucher de soleil en un minimum de vues) n'est permis par aucune page lue ; l'exercice écrit fait prévoir l'ordre et les vitesses d'une série de trois vues à 1 IL d'écart. La source du Z50II en anglais est remplacée par les manuels des trois boîtiers de référence.
+
+Choix de la version 1.0.49 (fiches des bases) :
+1. NET-03 (hyperfocale) seule, avec une section « Simulateur » et l'exercice du référentiel (net de 1,5 m à l'infini) fait dans le simulateur, sur l'EOS R50 au 18 mm, à f/8 : le simulateur n'ayant pas de mise au point manuelle à une distance donnée, le point se fait sur le sol en bas du viseur (vers 3,9 m, au-delà de l'hyperfocale de 2,3 m) et non à l'hyperfocale exacte.

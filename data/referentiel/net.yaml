@@ -34,8 +34,7 @@ notions:
       simulator: "Calcul et visualisation, comparés à un point sur l'infini"
       exercise: "Paysage net de 1,5 m à l'infini"
     situations: [SIT-11, SIT-15]
-    todo:
-      - "Sourcer les affirmations à la rédaction de la fiche (audit A du 7 novembre 2026)."
+    sources: [wikipedia-hyperfocal-distance, canon-asia-f8-hyperfocal, wikipedia-circle-of-confusion]
     since: v0.1
   - id: NET-04
     title: "Diffraction"
