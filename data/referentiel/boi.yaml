@@ -296,6 +296,7 @@ notions:
       simulator: "Poussières qui apparaissent à f/16 sur un ciel"
       exercise: "Diagnostiquer des taches sur une série"
     situations: [SIT-10, SIT-13, SIT-40]
+    sources: [canon-asia-lesson-17-sensor-cleaning, canon-eos-r50-precautions-fr, canon-eos-r50-setup-menu-list-fr, canon-eos-r50-dust-delete-data-fr, nikon-zf-caring-fr, nikon-zf-dust-off-fr, sony-a6000-cleaning-mode-fr, sony-a6000-cleaning-fr]
     since: v0.1
   - id: BOI-25
     title: "Check-up avant de partir"
