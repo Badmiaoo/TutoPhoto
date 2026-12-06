@@ -65,6 +65,7 @@ notions:
       simulator: "Rotation de l'appareil pendant la pose, sujet suivi"
       exercise: "Filé d'un cycliste au 1/30 s"
     situations: [SIT-09]
+    sources: [canon-asia-panning-faq, nikonusa-panning-tips]
     since: v0.1
   - id: MVT-07
     title: "Pose longue de jour"

@@ -1858,3 +1858,6 @@ Choix de la version 1.0.64 (fiches des bases) :
 
 Choix de la version 1.0.65 (fiches des bases) :
 1. BOI-15 (réglages de stabilisation) seule, sans section « Simulateur » : l'appareil du simulateur ne bouge pas pendant la pose et n'a pas de réglage de stabilisation. L'exercice du référentiel (choisir le mode pour un filé) garde son cas, un cycliste au 1/30 s, avec les réponses du Z 6 et du RF-S 55-210 mm ; le guide de l'α7 IV lu ne dit rien du filé, la fiche le dit. Le gain en IL de la stabilisation reste dans MVT-04.
+
+Choix de la version 1.0.66 (fiches des bases) :
+1. MVT-06 (filé) seule, avec une section « Simulateur » qui ne simule pas le filé (l'appareil ne tourne pas pendant la pose) mais en montre l'inverse : le chien au 1/30 s traîne de 41 px, le fond ne file pas. Le déplacement du fond d'un filé réussi (40 à 44 px) est un calcul de TutoPhoto, dit comme tel. L'exercice du référentiel, un cycliste au 1/30 s, se fait avec son boîtier ; il part du 1/250 s, la plus rapide des vitesses des exemples de Canon, qui conseille de commencer rapide.
