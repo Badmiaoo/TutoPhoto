@@ -180,7 +180,7 @@ notions:
       simulator: "Taux de photos nettes et moments ratés selon le réglage"
       exercise: "Choisir pour un mariage, puis pour un oiseau en vol"
     situations: [SIT-08, SIT-25, SIT-37]
-    sources: [nikon-z6-a1-fr, nikon-z6-a2-fr]
+    sources: [nikon-z6-a1-fr, nikon-z6-a2-fr, nikon-z6-defaults-fr, canon-eos-r50-af-menu-fr, canon-eos-r50-af-operation-fr, canon-eos-r50-af-area-fr, sony-a6000-focus-mode-fr, nikonusa-better-sports-photography]
     since: v0.1
   - id: MAP-14
     title: "Distance minimale et limiteur"

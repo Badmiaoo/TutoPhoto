@@ -12,6 +12,21 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.0.52] - 2026-12-06
+
+Fiches courtes des bases, ligne 1 de la file de la V2 : une notion N2 de la mise au point, la priorité au déclenchement ou à la mise au point. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
+
+### Ajouté
+
+- Fiche MAP-12 (priorité au déclenchement ou à la mise au point) : les deux options du Nikon Z 6 et leurs réglages par défaut, l'AF Servo de l'EOS R50 qui photographie « même lorsque les sujets sont flous », l'A6000 dont le manuel n'en dit rien, les conseils de Nikon États-Unis pour le sport. Sans section « Simulateur » : l'autofocus du simulateur trouve toujours le point. Exercice sur son boîtier : une surface unie en AF ponctuel puis continu, puis un choix pour un match de rugby.
+- `data/sources.yaml` : les menus AF de l'EOS R50, l'article « Better Sports Photography » de Nikon États-Unis.
+
+### Modifié
+
+- `data/referentiel/map.yaml` : les sources de MAP-12.
+- `data/sources.yaml` : six libellés complétés (pages a1, a2 et réglages par défaut du Z 6, opération et zone autofocus de l'EOS R50, mode de mise au point de l'A6000).
+- `docs/etat-des-travaux.md`, `docs/propositions.md` : l'état et le choix.
+
 ## [1.0.51] - 2026-12-06
 
 Fiches courtes des bases, ligne 1 de la file de la V2 : une notion N2 de l'exposition, l'exposition voulue. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
@@ -4261,6 +4276,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.0.52]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.51...v1.0.52
 [1.0.51]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.50...v1.0.51
 [1.0.50]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.49...v1.0.50
 [1.0.49]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.48...v1.0.49
