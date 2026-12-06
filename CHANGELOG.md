@@ -12,6 +12,22 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.0.93] - 2026-12-06
+
+Fiches courtes des bases, ligne 1 de la file de la V2 : une notion N2 de la lumière, les rideaux et la synchro lente. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
+
+### Ajouté
+
+- Fiche LUM-12 (rideaux et synchro lente) : le fond noir au flash le soir, et la synchro lente qui rend le sujet et le fond ; le trépied ; le premier et le second rideau, la traînée devant ou derrière le sujet ; le moment du déclenchement ; les réglages de l'EOS R50 (second rideau à 1/30 s ou plus lent), du Z 6 et de l'α6000. Pas de section « Simulateur » : il n'a pas de flash. Exercice : un portrait au crépuscule sans et avec synchro lente, puis un ami qui traverse le cadre une lampe à la main, en premier puis en second rideau.
+- `data/sources.yaml` : une entrée (Canon Asie, « Built-in Flash Techniques #5 », sur le second rideau).
+
+### Modifié
+
+- `data/sources.yaml` : cinq entrées relues et complétées (deux articles de Canon Asie ; manuels de l'EOS R50, du Z 6 et de l'α6000, pages des modes de flash).
+- `data/referentiel/lum.yaml` : les sources de LUM-12, et sa tâche sur la traînée devant le sujet retirée ; `docs/questions-ouvertes.md` aussi.
+
+Essais : `scripts/validate.py`, `npm run build`, `scripts/changelog.py check` et `scripts/check_public.py --commits all` sans problème ; les citations des entrées et de la fiche comparées au texte des pages lues. La CI joue « routine (pages) ». Aucun agent.
+
 ## [1.0.92] - 2026-12-06
 
 Fiches courtes des bases, ligne 1 de la file de la V2 : une notion N2 de la lumière, la synchronisation. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
@@ -4898,6 +4914,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.0.93]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.92...v1.0.93
 [1.0.92]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.91...v1.0.92
 [1.0.91]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.90...v1.0.91
 [1.0.90]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.89...v1.0.90

@@ -75,7 +75,6 @@ _Ce qui reste ouvert dans la simulation et dans les contenus : limites connues, 
   - MAP-14 : sourcer le limiteur de mise au point d'un objectif de reflex ou d'hybride ; la seule source décrit l'interrupteur d'un appareil que Sony ne range pas parmi ses boîtiers à objectif interchangeable (RX10 IV).
   - OPT-12 : doubler par une source primaire la polarisation du ciel, maximale à 90° du soleil, et l'angle des reflets ; la seule source est une révision de Wikipedia, source secondaire.
   - LUM-04 : sourcer la qualité de la lumière à ces heures à la rédaction ; le calcul des horaires relève de PLA-01.
-  - LUM-12 : sourcer la traînée devant le sujet en synchro sur le premier rideau ; les pages des modes de flash lues dans les manuels du Nikon Z 6, du Canon EOS R50 et du Sony A6000 ne décrivent que la traînée de la synchro sur le second rideau (version 0.4.6).
   - COU-05 : remplacer Canon Print Studio Pro, source indirecte, par une source directe (audit A).
   - COU-09 : sourcer la pratique de la balance des blancs sous l'eau à la rédaction.
   - PLA-07 : écrire le contenu juridique pays par pays, à partir des textes officiels ; aucun chiffre ni article inventé.
