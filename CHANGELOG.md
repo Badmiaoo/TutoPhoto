@@ -12,6 +12,22 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.0.115] - 2026-12-06
+
+Fiches courtes des bases, ligne 1 de la file de la V2 : les options des collimateurs, notion N3 de la mise au point. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
+
+### Ajouté
+
+- Fiche MAP-22 (options des collimateurs) : garder un point sur deux et faire boucler le point AF d'un bord à l'autre sur le Nikon Z 6 (réglages a5 et a9), le point AF central sur une commande (f2) ; l'EOS R50 n'a ni l'un ni l'autre, mais le tapotement sur l'écran et « Régler le coll. AF au centre » sur une touche ; l'A6000 n'en dit rien ; le Nikon Z 8 et l'EOS R5 Mark II, avec la position enregistrée. Pas de section « Simulateur ». Exercice : passer d'un bord à l'autre en un geste, et revenir au centre d'une touche.
+- `data/sources.yaml` : trois entrées (les réglages a5 et a9 du Z 6, la liste des fonctions personnalisées de l'EOS R50).
+
+### Modifié
+
+- `data/referentiel/map.yaml` : les sources de MAP-22.
+- `data/sources.yaml` : neuf entrées relues pour MAP-22 (menus AF, zone AF et personnalisation des touches de l'EOS R50, réglage f2 du Z 6, sommaires et zone de mise au point de l'A6000, réglages a4 et a10 du Z 8, zone AF de l'EOS R5 Mark II).
+
+Essais : `scripts/validate.py`, `npm run build`, `scripts/changelog.py check` et `scripts/check_public.py --commits all` sans problème ; les citations de la fiche et des entrées comparées au texte des pages lues. La CI joue « routine (pages) ». Aucun agent.
+
 ## [1.0.114] - 2026-12-06
 
 Fiches courtes des bases, ligne 1 de la file de la V2 : le bracketing et l'empilement de mise au point, deux notions N3 de la mise au point et de la netteté. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
@@ -5264,6 +5280,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.0.115]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.114...v1.0.115
 [1.0.114]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.113...v1.0.114
 [1.0.113]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.112...v1.0.113
 [1.0.112]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.111...v1.0.112
