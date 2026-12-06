@@ -45,4 +45,5 @@ notions:
       simulator: "Activité interactive : défis hebdomadaires tirés du catalogue de situations"
       exercise: "Série de cinq images sur un thème"
     situations: all
+    sources: [canon-snapshot-self-imposed-challenges, canon-snapshot-macro-portraits-story, canon-snapshot-different-creatives, canon-snapshot-conceptual-3-stories, canon-eos-r50-image-review-fr, canon-eos-r50-display-simulation-fr]
     since: v0.1

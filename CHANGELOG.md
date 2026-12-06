@@ -12,6 +12,22 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.0.109] - 2026-12-06
+
+Fiches courtes des bases, ligne 1 de la file de la V2 : la dernière notion N2 dans le périmètre, progresser par projets. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
+
+### Ajouté
+
+- Fiche LEC-04 (progresser par projets) : trois contraintes pour sortir de ses habitudes (une seule focale, cadrer sans viseur ni écran, sans revue ni simulation de l'exposition, avec les réglages de l'EOS R50), ce qui fait tenir une série (même lumière, fond simple, images alignées et vérifiées ensemble), la régularité (un projet par semaine). Activité : six semaines de défis tirés du catalogue de situations. Exercice : une série de cinq images sur un thème. La notion est couverte : 41 notions sur 191. Toutes les notions N1 et N2 dans le périmètre ont une fiche.
+- `data/sources.yaml` : cinq entrées (quatre articles de Canon Asie, SNAPSHOT ; la page « Revue images » du manuel de l'EOS R50).
+
+### Modifié
+
+- `data/referentiel/lec.yaml` : les sources de LEC-04.
+- La file de travail : les notions N3 dans le périmètre viennent ensuite, l'exposition d'abord (`docs/propositions.md`).
+
+Essais : `scripts/validate.py`, `npm run build`, `scripts/changelog.py check` et `scripts/check_public.py --commits all` sans problème ; les citations des entrées comparées au texte des pages lues. La CI joue « routine (pages) ». Aucun agent.
+
 ## [1.0.108] - 2026-12-06
 
 Fiches courtes des bases, ligne 1 de la file de la V2 : une notion N2 de la lecture d'images, la culture photographique. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
@@ -5168,6 +5184,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.0.109]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.108...v1.0.109
 [1.0.108]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.107...v1.0.108
 [1.0.107]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.106...v1.0.107
 [1.0.106]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.105...v1.0.106

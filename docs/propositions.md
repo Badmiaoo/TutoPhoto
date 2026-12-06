@@ -1987,3 +1987,7 @@ Choix de la version 1.0.107 (fiches des bases) :
 
 Choix de la version 1.0.108 (fiches des bases) :
 1. LEC-03 (culture photographique) seule, avec une section « Activité » faite d'une frise écrite, avec des liens vers des pages de Wikipedia qui montrent les œuvres : le référentiel prévoyait une frise interactive, que le site n'a pas. Les genres viennent d'un article de Canon Asie (huit profils, une liste parmi d'autres) ; les courants et les dates, de Wikipedia. L'exercice du référentiel (associer des photos à leur courant) est gardé, avec quatre photos dont les pages de Wikipedia donnent la réponse, et deux questions de réglage (pose longue, petite ouverture) qui relient l'histoire au boîtier.
+
+Choix de la version 1.0.109 (fiches des bases) :
+1. LEC-04 (progresser par projets) seule, avec une section « Activité » écrite : six semaines de défis, chacun une situation du catalogue et une contrainte d'un article de Canon Asie ; le choix des situations et des contraintes est celui de TutoPhoto, et la fiche le dit. Le référentiel prévoyait des défis interactifs, que le site n'a pas. L'exercice du référentiel (une série de cinq images sur un thème) est gardé.
+2. Après LEC-04, toutes les notions N1 et N2 dans le périmètre ont une fiche. Viennent les N3 dans le périmètre, dans cet ordre : l'exposition (EXP-12, MES-11, MES-13), la mise au point et la netteté (MAP-17, MAP-18, MAP-22, NET-02, NET-08), puis MVT-09, MVT-11, LUM-15, COU-06, CMP-12, OPT-03, OPT-14, OPT-13 et OPT-17. LUM-18 et COU-09 (sous l'eau) et le domaine RET restent hors périmètre.
