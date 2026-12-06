@@ -12,6 +12,25 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.0.64] - 2026-12-06
+
+Fiches courtes des bases, ligne 1 de la file de la V2 : une notion N2 du boîtier, la réduction du scintillement. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
+
+### Ajouté
+
+- Fiche BOI-31 (réduction du scintillement) : les bandes et l'exposition ou la couleur inégales en rafale, le réglage de l'EOS R50, du Z 6 et de l'α7 IV, ce qu'il coûte (déclenchement et rafale plus lents), quand il n'agit pas (obturateur électronique, plus lent que 1/100 s sur le Z 6, fond sombre), en visée par le viseur seulement sur un reflex (D6). Sans section « Simulateur » : le simulateur n'a ni lampe qui scintille ni cette fonction. Exercice : une série homogène dans un gymnase éclairé aux LED, puis un essai chez soi.
+- `data/sources.yaml` : deux entrées (« Prise de vue anti-scintillement » de l'EOS R50, « Photo avec réduction scintillement » du Z 6 en français).
+
+### Modifié
+
+- `data/referentiel/boi.yaml` : les sources de BOI-31 ; sa tâche sur les LED retirée, le guide de l'α7 IV les nomme.
+- `data/sources.yaml` : les libellés du guide de l'α7 IV et du manuel du D6 complétés.
+- `docs/questions-ouvertes.md` : la ligne de BOI-31 retirée.
+
+### Retiré
+
+- `data/sources.yaml` : la page « Photo Flicker Reduction » du Z f, que plus aucune notion ne cite.
+
 ## [1.0.63] - 2026-12-06
 
 Fiches courtes des bases, ligne 1 de la file de la V2 : une notion N2 du boîtier, la zone d'image, le recadrage APS-C et le zoom numérique. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
@@ -4439,6 +4458,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.0.64]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.63...v1.0.64
 [1.0.63]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.62...v1.0.63
 [1.0.62]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.61...v1.0.62
 [1.0.61]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.60...v1.0.61

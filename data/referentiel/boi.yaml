@@ -347,9 +347,7 @@ notions:
       simulator: "Gymnase aux lampes qui scintillent : série avec et sans la fonction"
       exercise: "Obtenir une série homogène sous un éclairage qui scintille"
     situations: [SIT-07, SIT-19]
-    todo:
-      - "Sourcer le cas des LED : SIT-07 se passe dans un gymnase éclairé aux LED, et les deux pages citées ne nomment que les tubes fluorescents et les lampes à vapeur de mercure (« fluorescent or mercury-vapor lamps », relu le 22 novembre 2026)."
-    sources: [nikon-zf-flicker, nikon-d6-flicker]
+    sources: [canon-eos-r50-anti-flicker-fr, nikon-z6-flicker-reduction-fr, sony-a7iv-anti-flicker, nikon-d6-flicker]
     since: v0.2
   - id: BOI-32
     title: "Pré-capture"
