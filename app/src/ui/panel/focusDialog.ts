@@ -63,13 +63,13 @@ export class FocusDialog {
     const tr = t;
     const { focusMode, areaMode, detection } = this.settings.all();
     const single = focusMode === "single";
-    const short = single ? "AF-S" : "AF-C";
+    const short = tr(single ? "afSingleShort" : "afContinuousShort");
     const areaShort = tr(AREA_KEYS[areaMode].short);
     const afText = `${short} · ${areaShort}`;
     this.el.button.textContent = afText;
     this.el.button.title = tr("afTitle");
     // Nom accessible : le texte affiché d'abord (constat INT-15 de l'audit, version 0.4.7 ; avant, « Mise au point :
-    // AF-S : AF ponctuel, AF point sélectif » pour le texte « AF-S · Point »).
+    // AF-S : AF ponctuel, AF point sélectif » pour le texte « AF-S · Point », noms du Z 6 jusqu'à la version 1.0.125).
     const afName = tr("afButtonName")
       .replace("{mode}", tr(single ? "afSingleName" : "afContinuousName"))
       .replace("{area}", tr(AREA_KEYS[areaMode].label));
@@ -103,14 +103,15 @@ export class FocusDialog {
     if (!af) return;
     const locked = af.locked();
     const meters = af.distance().toFixed(1);
-    const distance = `${meters.replace(".", ",")} m`;
+    // Espace insécable avant l'unité : « 6,2 » et « m » se coupaient en fin de ligne (écran de 320 px, version 1.0.126).
+    const distance = `${meters.replace(".", ",")}\u00a0m`;
     // Zone automatique : ce sur quoi l'appareil a fait le point (œil, visage, sujet le plus proche, point touché).
     const target = areaMode === "auto" ? af.target() : null;
     const what = target ? `${tr(TARGET_KEYS[target.kind])} · ` : "";
     const text = `${short} · ${areaShort} · ${what}${locked ? `${tr("lockedAt")} ` : ""}${distance}`;
     if (this.el.badge.textContent !== text) this.el.badge.textContent = text;
     this.el.marker.classList.toggle("locked", locked);
-    // Visage ou œil détecté : repère ambre, comme sur le Z 6 ; vert une fois la distance verrouillée en AF-S.
+    // Visage ou œil détecté : repère ambre, comme sur le Z 6 ; vert une fois la distance verrouillée en One-Shot.
     this.el.marker.classList.toggle("detected", !locked && (target?.kind === "eye" || target?.kind === "face"));
   }
 }

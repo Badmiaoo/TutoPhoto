@@ -1,19 +1,20 @@
-// Bouton et fenêtre « Mode de déclenchement » (BOI-12 ; sortis de ui/cameraPanel.ts à la version 0.4.21 : Sujet 52 du
-// plan de corrections, refonte 7 du rapport d'architecture, constat ARC-02 de l'audit). Vue par vue, rafales Continu L,
-// Continu H et Continu H (étendu), retardateur ; la cadence de Continu L et le délai du retardateur se choisissent dans
-// la fenêtre. Ce que fait le déclencheur de chaque mode : ui/shutter.ts.
+// Bouton et fenêtre « Mode d'acquisition » (BOI-12 ; sortis de ui/cameraPanel.ts à la version 0.4.21 : Sujet 52 du
+// plan de corrections, refonte 7 du rapport d'architecture, constat ARC-02 de l'audit). Les modes de l'EOS R50 depuis
+// la version 1.0.126 (camera/settings.ts) : vue par vue, trois rafales à cadence fixe, retardateur, dont le délai se
+// choisit dans la fenêtre. Ce que fait le déclencheur de chaque mode : ui/shutter.ts.
 // Les textes fixes de la fenêtre sont posés par l'attribut data-texte de la page (ui/pageTexts.ts) ; ceux qui disent une
 // cadence, ici.
 
-import {
-  CL_RATES,
-  RELEASE_FPS,
-  TIMER_DELAYS,
-  type ReleaseKind,
-  type SettingsStore,
-} from "../../camera/settings";
-import { t } from "../../texts";
+import { RELEASE_FPS, TIMER_DELAYS, type ReleaseKind, type SettingsStore } from "../../camera/settings";
+import { t, type MessageKey } from "../../texts";
 import { openDialog } from "../dialogs";
+
+/** Rafales : nom du manuel, dans la fenêtre, et forme courte de TutoPhoto, sur le bouton. */
+const BURSTS: Record<"cl" | "ch" | "chx", { label: MessageKey; short: MessageKey }> = {
+  cl: { label: "releaseCL", short: "releaseCLShort" },
+  ch: { label: "releaseCH", short: "releaseCHShort" },
+  chx: { label: "releaseCHX", short: "releaseCHXShort" },
+};
 
 export interface ReleaseElements {
   button: HTMLButtonElement;
@@ -31,34 +32,30 @@ export class ReleaseDialog {
     for (const input of el.dialog.querySelectorAll<HTMLInputElement | HTMLSelectElement>("input[type=radio], select")) {
       input.addEventListener("change", () => {
         if (input.name === "release") settings.set({ release: input.value as ReleaseKind });
-        if (input.name === "clRate") settings.set({ clRate: Number(input.value) });
         if (input.name === "timerDelay") settings.set({ timerDelay: Number(input.value) });
       });
     }
   }
 
-  /** Bouton et fenêtre : le mode choisi et sa cadence, les choix cochés, les listes. */
+  /** Bouton et fenêtre : le mode choisi et sa cadence, les choix cochés, la liste des délais. */
   update(): void {
     const tr = t;
-    const { release, clRate, timerDelay } = this.settings.all();
+    const { release, timerDelay } = this.settings.all();
     const fpsText = (fps: number) => `${String(fps).replace(".", ",")} ${tr("releaseFpsShort")}`;
-    const labels: Record<ReleaseKind, string> = {
-      single: tr("releaseSingle"),
-      cl: `${tr("releaseCL")} · ${fpsText(clRate)}`,
-      ch: `${tr("releaseCH")} · ${fpsText(RELEASE_FPS.ch)}`,
-      chx: `${tr("releaseCHX")} · ${fpsText(RELEASE_FPS.chx)}`,
-      timer: `${tr("releaseTimer")} · ${timerDelay} s`,
-    };
-    this.el.button.textContent = labels[release];
+    this.el.button.textContent =
+      release === "single"
+        ? tr("releaseSingle")
+        : release === "timer"
+          ? `${tr("releaseTimer")} · ${timerDelay} s`
+          : `${tr(BURSTS[release].short)} · ${fpsText(RELEASE_FPS[release])}`;
     this.el.button.title = tr("releaseTitle");
     const dialog = this.el.dialog;
-    // Deux choix composent leur nom avec la cadence du mode, qu'une clé de l'attribut data-texte ne donne pas.
-    dialog.querySelector("#release-ch-label")!.textContent = `${tr("releaseCH")} (${fpsText(RELEASE_FPS.ch)})`;
-    dialog.querySelector("#release-chx-label")!.textContent = `${tr("releaseCHX")} (${fpsText(RELEASE_FPS.chx)})`;
+    // Les rafales composent leur nom avec leur cadence, qu'une clé de l'attribut data-texte ne donne pas.
+    for (const kind of ["cl", "ch", "chx"] as const) {
+      dialog.querySelector(`#release-${kind}-label`)!.textContent = `${tr(BURSTS[kind].label)} (${fpsText(RELEASE_FPS[kind])})`;
+    }
     for (const input of dialog.querySelectorAll<HTMLInputElement>("input[type=radio]")) input.checked = input.value === release;
-    const rate = dialog.querySelector<HTMLSelectElement>("select[name=clRate]")!;
     const delay = dialog.querySelector<HTMLSelectElement>("select[name=timerDelay]")!;
-    rate.replaceChildren(...CL_RATES.map((r) => new Option(fpsText(r), String(r), false, r === clRate)));
     delay.replaceChildren(...TIMER_DELAYS.map((d) => new Option(`${d} s`, String(d), false, d === timerDelay)));
   }
 }

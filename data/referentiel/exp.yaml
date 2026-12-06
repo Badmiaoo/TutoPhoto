@@ -55,7 +55,7 @@ notions:
       simulator: "Rideau animé, durée visualisée"
       exercise: "Compenser le passage de f/4 à f/8 par la vitesse"
     situations: all
-    sources: [wikipedia-shutter-speed, nikon-z6-mode-dial-fr]
+    sources: [wikipedia-shutter-speed, nikon-z6-mode-dial-fr, canon-eos-r50-specifications-fr]
     since: v0.1
   - id: EXP-06
     title: "ISO"

@@ -55,7 +55,6 @@ const REFRESH: Record<SettingKey, "panel" | "release" | "focus" | "none"> = {
   areaMode: "focus",
   detection: "focus",
   release: "release",
-  clRate: "release",
   timerDelay: "release",
   previewAll: "panel",
   previewBrightness: "panel",

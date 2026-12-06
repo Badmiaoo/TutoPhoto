@@ -113,10 +113,10 @@
 //   bouton dit « Défis » (constat COD-03, version 0.3.72) ;
 // - mémoire des réglages (magasin de réglages, constat ARC-02, version 0.4.9) : des réglages mémorisés, changés dans
 //   les fenêtres avant ce chargement pour le défi SIT-06 (mode A, correction +0,7 IL, ISO auto coupé,
-//   plafond ISO 1600, vitesse minimale 1/60 s, Continu L à 4 vues par seconde, retardateur de 5 s, AF-S, zone large (L),
+//   plafond ISO 1600, vitesse minimale 1/60 s, rafale à faible vitesse, retardateur de 2 s, One-Shot, « Élargir zone AF : autour »,
 //   détection des animaux, bruit et profondeur de champ du viseur coupés, grille des tiers, histogrammes à l'écran de
 //   revue), sont écrits dans tutophoto.boitier, tutophoto.apercu et tutophoto.revue avec les champs d'avant le magasin,
-//   sans la marque depuis la version 1.0.125 (un seul boîtier), dans le même ordre, puis relus au chargement (fenêtres, boutons du boîtier, de la mise au point et du
+//   sans la marque depuis la version 1.0.125 (un seul boîtier) ni la cadence de Continu L depuis la version 1.0.126, dans le même ordre, puis relus au chargement (fenêtres, boutons du boîtier, de la mise au point et du
 //   déclenchement, bouton « Infos ») ; pendant le chargement, rien n'est écrit dans ces trois clés (écritures comptées
 //   par un script posé avant lui) ;
 // - l'activité LUM-02 (activites/LUM-02/) : la fiche y mène ; l'exemple « Grande fenêtre » (120 cm à 200 cm) donne une
@@ -191,8 +191,8 @@
 // - avec --photo, défis, en AF-C, zone automatique et détection des yeux : à f/8, le défi SIT-05 (photo de groupe)
 //   est réussi, et la ligne « bruit » de son bulletin, mesurée à l'œil visé, se relit sur la photo (Sujet 50, version
 //   0.4.20) ; à f/22, le défi SIT-01 est à reprendre, le fond restant net, et le bulletin renvoie à NET-01 ;
-// - avec --photo, rafale (BOI-12) : en Continu L à 5 vues par seconde, déclencheur tenu jusqu'à deux vues au
-//   moins, espacées de 0,2 s sur l'horloge de la scène, que l'écran de revue fait défiler ; indicateur d'équilibre
+// - avec --photo, rafale (BOI-12) : en rafale à faible vitesse, 3 vues par seconde, déclencheur tenu jusqu'à deux vues au
+//   moins, espacées de 1/3 s sur l'horloge de la scène, que l'écran de revue fait défiler ; indicateur d'équilibre
 //   coupé, en AF-C, zone automatique et détection des yeux, chacune des deux premières vues a sa ligne « bruit »,
 //   mesurée à l'œil de son instant, que l'animation de Sophia déplace : la légende de chacune nomme l'œil, les deux
 //   points visés diffèrent, la valeur de chacune se relit sur sa photo, et les deux valeurs diffèrent (Sujet 50,
@@ -1185,7 +1185,7 @@ async function checkFloatRender(browser, contextOptions, base, check, webgl1) {
 const LAYOUT_STEPS = [
   ["AF-C", () => document.querySelector('input[name="focusMode"][value="continuous"]').click()],
   ["zone automatique", () => document.querySelector('input[name="areaMode"][value="auto"]').click()],
-  ["Continu H (étendu)", () => document.querySelector('input[name="release"][value="chx"]').click()],
+  ["rafale rapide +", () => document.querySelector('input[name="release"][value="chx"]').click()],
   ["retardateur", () => document.querySelector('input[name="release"][value="timer"]').click()],
   [
     "mode A avec une correction",
@@ -1198,9 +1198,9 @@ const LAYOUT_STEPS = [
   ],
   ["défi SIT-05", () => document.querySelector('input[name="challenge"][value="SIT-05"]').click()],
   // Libellés du déclencheur pendant une rafale et un compte à rebours, posés à la main : au plus 20 vues par rafale
-  // (MAX_BURST, ui/shutter.ts) et 20 s de retardateur (TIMER_DELAYS, camera/settings.ts).
+  // (MAX_BURST, ui/shutter.ts) et 10 s de retardateur (TIMER_DELAYS, camera/settings.ts ; 20 s jusqu'à la version 1.0.125).
   ["libellé d'une rafale", () => (document.getElementById("shutter-button").textContent = "Rafale\u00a0: 20 vues")],
-  ["libellé d'un compte à rebours", () => (document.getElementById("shutter-button").textContent = "Retardateur\u00a0: 20 s")],
+  ["libellé d'un compte à rebours", () => (document.getElementById("shutter-button").textContent = "Retardateur\u00a0: 10 s")],
   [
     "aperçu coupé",
     () => {
@@ -1581,7 +1581,7 @@ async function runProfile(browser, name, base, say, report) {
   const meterText = () => page.evaluate(() => document.getElementById("meter-value").textContent);
   // Distance de l'indicateur de mise au point, en mètres (vue de dessus).
   const badgeMetres = async () => {
-    const m = /(\d+[,.]\d) m$/.exec(await page.evaluate(() => document.getElementById("af-badge").textContent));
+    const m = /(\d+[,.]\d)\sm$/.exec(await page.evaluate(() => document.getElementById("af-badge").textContent));
     return m ? Number(m[1].replace(",", ".")) : NaN;
   };
   // Attend que la distance affichée en AF-C vérifie la condition (le rendu logiciel peut être lent) ; au plus 30 s.
@@ -1590,7 +1590,7 @@ async function runProfile(browser, name, base, say, report) {
     page
       .waitForFunction(
         ([mode, value]) => {
-          const m = /^AF-C · Auto · .* (\d+[,.]\d) m$/.exec(document.getElementById("af-badge").textContent);
+          const m = /^Servo · Zone complète · .* (\d+[,.]\d)\sm$/.exec(document.getElementById("af-badge").textContent);
           if (!m) return false;
           const d = Number(m[1].replace(",", "."));
           return mode === "group" ? d < 9 : mode === "farther" ? d > value + 3 : Math.abs(d - value) < 0.3;
@@ -1743,7 +1743,7 @@ async function runProfile(browser, name, base, say, report) {
   // Mise au point : texte de l'indicateur, distance qu'il donne, fenêtre « Mise au point », attente d'un texte.
   const afText = () => page.evaluate(() => document.getElementById("af-badge").textContent);
   const lockedMetres = (text) => {
-    const m = /(\d+[,.]\d) m/.exec(text);
+    const m = /(\d+[,.]\d)\sm/.exec(text);
     return m ? Number(m[1].replace(",", ".")) : NaN;
   };
   const setAf = async (mode, area, detection) => {
@@ -1966,7 +1966,7 @@ async function runProfile(browser, name, base, say, report) {
         // version 0.3.64), sur une page neuve : « mise au point : retour à AF-S et point sélectif », dans l'étape « AF-S,
         // zone L et AF-C », relit un réglage que la routine vient de faire dans la fenêtre « Mise au point ».
         const afDefault = await page.evaluate(() => document.getElementById("af-badge").textContent);
-        check("mise au point : AF-S et point sélectif par défaut (Z 6)", /^AF-S · Point · /.test(afDefault), afDefault);
+        check("mise au point : One-Shot et 1 collimateur par défaut (réglages de départ du Z 6)", /^One-Shot · 1 collimateur · /.test(afDefault), afDefault);
 
         // Le rendu est à la densité de l'écran, plafonnée à 2 (version 0.3.53 : pixels calculés = pixels CSS ×
         // min(densité, 2)), et le cadre a les proportions du capteur (Canon EOS R50 : 22,3 / 14,9).
@@ -2212,7 +2212,7 @@ async function runProfile(browser, name, base, say, report) {
         await setExposure({ mode: "A" });
         const aBright = await dialState("shutter");
         check(
-          "mode A : vitesse au-delà de 1/4000 s, qui clignote",
+          "mode Av : vitesse au-delà de 1/4000 s, qui clignote",
           aBright.value === "1/4000 s" && aBright.flashing && aBright.disabled && /\(auto\)/.test(aBright.name),
           `${aBright.name} ${aBright.value}${aBright.flashing ? ", clignote" : ""}${aBright.disabled ? ", molette grisée" : ""}`,
         );
@@ -2221,7 +2221,7 @@ async function runProfile(browser, name, base, say, report) {
         const a8 = await dialState("shutter");
         await clicks('[data-dial="aperture"][data-step="-1"]', 6);
         const a4 = await dialState("shutter");
-        check("mode A : la vitesse suit l'ouverture", a8.value === "1/100 s" && a4.value === "1/400 s" && !a4.flashing, `f/8 : ${a8.value} ; f/4 : ${a4.value}`);
+        check("mode Av : la vitesse suit l'ouverture", a8.value === "1/100 s" && a4.value === "1/400 s" && !a4.flashing, `f/8 : ${a8.value} ; f/4 : ${a4.value}`);
         await clicks('[data-dial="aperture"][data-step="1"]', 6);
         // S à 1/4000 s, ISO 100 : ouverture −1,5, plus grande que f/1.4 : elle clignote (pas assez de lumière). Avec
         // l'ISO auto, ISO 125 et f/1.4.
@@ -2231,7 +2231,7 @@ async function runProfile(browser, name, base, say, report) {
         const sAuto = await dialState("aperture");
         const sIso = await dialState("iso");
         check(
-          "mode S : ouverture à f/1.4 qui clignote, puis ISO auto",
+          "mode Tv : ouverture à f/1.4 qui clignote, puis ISO auto",
           sDark.value === "f/1.4" && sDark.flashing && !sAuto.flashing && sIso.name === "ISO auto" && sIso.value === "125",
           `${sDark.value}${sDark.flashing ? " clignote" : ""} ; ISO auto : ${sAuto.value}, ${sIso.name} ${sIso.value}`,
         );
@@ -2880,7 +2880,7 @@ async function runProfile(browser, name, base, say, report) {
         await page.check('#af-dialog input[name="detection"][value="faceEye"]');
         await page.click("#af-close");
         await page
-          .waitForFunction(() => /^AF-C · Auto · œil · /.test(document.getElementById("af-badge").textContent), null, { timeout: 30000 })
+          .waitForFunction(() => /^Servo · Zone complète · œil · /.test(document.getElementById("af-badge").textContent), null, { timeout: 30000 })
           .catch(() => undefined);
         let groupNoise = null;
         let groupAim = null;
@@ -2919,7 +2919,7 @@ async function runProfile(browser, name, base, say, report) {
         const aimGap = groupAim ? Math.hypot(aimX - groupAim.x, aimY - groupAim.y) : NaN;
         check(
           "bulletin, zone automatique : bruit mesuré à l'œil visé, au repère du viseur, sa valeur relue sur la photo",
-          groupNoise !== null && noiseLine.test(groupNoise.text) && noiseOnPhoto(groupNoise) && / · Auto · œil · /.test(groupAim?.caption ?? "") && aimGap < 0.03,
+          groupNoise !== null && noiseLine.test(groupNoise.text) && noiseOnPhoto(groupNoise) && / · Zone complète · œil · /.test(groupAim?.caption ?? "") && aimGap < 0.03,
           `${groupNoise ? noiseDetail(groupNoise) : "bulletin non lu"} ; repère du viseur au point ${groupAim ? `${groupAim.x.toFixed(4)},${groupAim.y.toFixed(4)}` : "-"} (écart ${Number.isFinite(aimGap) ? aimGap.toFixed(4) : "-"}) ; légende : ${(groupAim?.caption ?? "").slice(0, 90)}`,
         );
         await clicks('[data-dial="aperture"][data-step="1"]', 9);
@@ -2973,13 +2973,13 @@ async function runProfile(browser, name, base, say, report) {
       run: async () => {
         // Zone automatique, vue de départ : le groupe est à environ 6,5 m.
         await setAf("continuous", "auto", "faceEye");
-        const eyeText = (await waitBadge(/^AF-C · Auto · œil · \d+,\d m$/, 30000)) ?? (await afText());
+        const eyeText = (await waitBadge(/^Servo · Zone complète · œil · \d+,\d\sm$/, 30000)) ?? (await afText());
         const eyeAt = lockedMetres(eyeText);
         const amber = await page.evaluate(() => document.getElementById("focus-marker").classList.contains("detected"));
         check("zone automatique : œil détecté dans le groupe", /œil/.test(eyeText) && amber && eyeAt > 5.5 && eyeAt < 7.5, `${eyeText}${amber ? ", repère ambre" : ""}`);
         if (outDir) await page.screenshot({ path: path.join(outDir, `${name}-zone-auto.png`), timeout: 120000 });
         await setAf("continuous", "auto", "off");
-        const nearestText = (await waitBadge(/^AF-C · Auto · sujet le plus proche · /, 30000)) ?? (await afText());
+        const nearestText = (await waitBadge(/^Servo · Zone complète · sujet le plus proche · /, 30000)) ?? (await afText());
         check(
           "zone automatique sans détection : sujet le plus proche",
           /sujet le plus proche/.test(nearestText) && lockedMetres(nearestText) < eyeAt,
@@ -2987,7 +2987,7 @@ async function runProfile(browser, name, base, say, report) {
         );
         await setAf("continuous", "auto", "animal");
         // Le chien court entre x = −5 et 5 m, à 9 m de l'appareil, de profil.
-        const dogText = await waitBadge(/^AF-C · Auto · (œil|visage) · /, 30000);
+        const dogText = await waitBadge(/^Servo · Zone complète · (œil|visage) · /, 30000);
         const dogAt = dogText ? lockedMetres(dogText) : NaN;
         check("détection des animaux : œil ou visage du chien", Boolean(dogText) && dogAt > 8 && dogAt < 12, dogText ?? (await afText()));
         // À 1/4000 s, le chien (3,5 m/s à 9 m, 50 mm) laisse 50 × 3,5 × 0,00025 / 9 ≈ 0,005 mm, sous la limite,
@@ -3124,7 +3124,7 @@ async function runProfile(browser, name, base, say, report) {
         // AF-S et point sélectif sont le dernier réglage que la routine a fait dans la fenêtre « Mise au point » : ce
         // contrôle prouve que la fenêtre remet ce mode, pas le réglage de départ, contrôlé après le chargement (INT-05).
         const startText = await afText();
-        check("mise au point : retour à AF-S et point sélectif", /^AF-S · Point · /.test(startText), startText);
+        check("mise au point : retour à One-Shot et 1 collimateur", /^One-Shot · 1 collimateur · /.test(startText), startText);
         const frameBox = await page.locator("#frame").boundingBox();
         const tapLow = async (previous) => {
           await g.tap(frameBox.x + frameBox.width / 2, frameBox.y + 0.92 * frameBox.height);
@@ -3142,13 +3142,13 @@ async function runProfile(browser, name, base, say, report) {
         };
         const pointText = await tapLow(startText);
         const pointAt = lockedMetres(pointText);
-        check("AF-S : toucher le viseur verrouille la distance", /^AF-S · Point · verrouillée à /.test(pointText), pointText);
+        check("One-Shot : toucher le viseur verrouille la distance", /^One-Shot · 1 collimateur · verrouillée à /.test(pointText), pointText);
         await setAf("single", "wideL");
         const lockedText = await tapLow(await afText());
         const lockedAt = lockedMetres(lockedText);
         check(
-          "zone large (L) : sujet le plus proche de la zone",
-          /^AF-S · Zone L · verrouillée à /.test(lockedText) && lockedAt < pointAt - 0.1,
+          "« Élargir zone AF : autour » : sujet le plus proche de la zone",
+          /^One-Shot · Élargir autour · verrouillée à /.test(lockedText) && lockedAt < pointAt - 0.1,
           `${lockedText} ; point sélectif : ${pointText}`,
         );
         const cx = frameBox.x + frameBox.width / 2;
@@ -3222,7 +3222,7 @@ async function runProfile(browser, name, base, say, report) {
           }
           await g.up();
           const caption = await page.evaluate(() => document.getElementById("review-caption").textContent);
-          const m = /AF-S · Zone L · mise au point verrouillée à (\d+[,.]\d) m/.exec(caption);
+          const m = /One-Shot · Élargir autour · mise au point verrouillée à (\d+[,.]\d) m/.exec(caption);
           check("AF-S : la photo garde la distance verrouillée", Boolean(m) && Number(m[1].replace(",", ".")) === lockedAt, caption);
           await page.click("#review-back");
           await page.waitForTimeout(1500);
@@ -3240,7 +3240,7 @@ async function runProfile(browser, name, base, say, report) {
           .waitForFunction(
             (locked) => {
               const text = document.getElementById("af-badge").textContent;
-              const m = /^AF-C · Zone L · (\d+[,.]\d) m/.exec(text);
+              const m = /^Servo · Élargir autour · (\d+[,.]\d)\sm/.exec(text);
               // Seuil de 0,2 m (deux pas d'affichage). Depuis la version 0.3.34, la zone large est rognée à la zone couverte
               // par l'autofocus : la distance verrouillée vaut 5,8 m au lieu de 5,4 m, et l'écart avec la mesure en AF-C
               // après avoir relevé l'appareil (6,2 à 6,5 m dans les routines) n'est plus que de 0,5 à 0,7 m.
@@ -3380,14 +3380,14 @@ async function runProfile(browser, name, base, say, report) {
         const topCollapsed = !(await page.locator("#top-view-map").isVisible());
         // L'œil détecté avant l'appui, comme dans l'étape « défis ».
         await page
-          .waitForFunction(() => /^AF-C · Auto · œil · /.test(document.getElementById("af-badge").textContent), null, { timeout: 30000 })
+          .waitForFunction(() => /^Servo · Zone complète · œil · /.test(document.getElementById("af-badge").textContent), null, { timeout: 30000 })
           .catch(() => undefined);
-        // Rafale : Continu L à 5 vues par seconde. En rendu logiciel, l'horloge de la scène avance moins vite que
+        // Rafale : « Prise de vue en rafale à faible vitesse », 3 vues par seconde (EOS R50, version 1.0.126 ; Continu L
+        // du Z 6 à 5 vues par seconde avant). En rendu logiciel, l'horloge de la scène avance moins vite que
         // le temps réel (100 ms au plus par image) : le déclencheur est relâché quand le bouton annonce au moins
         // deux vues, et non au bout d'une durée fixe (une seconde ne suffisait pas sur les profils mobiles).
         await page.click("#release-button");
         await page.check('#release-dialog input[name="release"][value="cl"]');
-        await page.selectOption('#release-dialog select[name="clRate"]', "5");
         await page.click("#release-close");
         const shutterBox = await page.locator("#shutter-button").boundingBox();
         await g.down(shutterBox.x + shutterBox.width / 2, shutterBox.y + shutterBox.height / 2);
@@ -3396,13 +3396,13 @@ async function runProfile(browser, name, base, say, report) {
         await page.waitForFunction(() => !document.getElementById("review").hidden && !document.getElementById("review-series").hidden, null, { timeout: 300000 });
         const first = await page.evaluate(() => ({ count: document.getElementById("review-count").textContent, caption: document.getElementById("review-caption").textContent }));
         const firstNoise = await bulletinNoise();
-        const eyeCaption = / · AF-C · Auto · œil · /;
+        const eyeCaption = / · Servo · Zone complète · œil · /;
         await page.click("#review-next");
         const second = await page.evaluate(() => document.getElementById("review-caption").textContent);
         const secondNoise = await bulletinNoise();
         check(
-          "rafale : série de vues espacées de 0,2 s",
-          /^Vue 1\/[2-9]\d* · \+0,00 s · /.test(first.caption) && /^Vue 2\/\d+ · \+0,20 s · /.test(second),
+          "rafale : série de vues espacées de 1/3 s",
+          /^Vue 1\/[2-9]\d* · \+0,00 s · /.test(first.caption) && /^Vue 2\/\d+ · \+0,33 s · /.test(second),
           `${first.count} ; ${first.caption.slice(0, 60)} | ${second.slice(0, 60)}`,
         );
         // Une ligne « bruit » par vue, mesurée sur sa photo, l'indicateur d'équilibre coupé (Sujet 50, version 0.4.20) :
@@ -3509,8 +3509,7 @@ async function runProfile(browser, name, base, say, report) {
           choose("exposure-dialog", "minShutter", "33");
           tick("#exposure-dialog input[name=autoIso]", false);
           radio("release-dialog", "release", "cl");
-          choose("release-dialog", "clRate", "4");
-          choose("release-dialog", "timerDelay", "5");
+          choose("release-dialog", "timerDelay", "2");
           radio("af-dialog", "focusMode", "single");
           // La détection ne se choisit qu'en zone automatique.
           radio("af-dialog", "areaMode", "auto");
@@ -3570,23 +3569,23 @@ async function runProfile(browser, name, base, say, report) {
             Object.keys(saved("tutophoto.revue")).join(","),
           ];
           const written =
-            fields[0] === "focusMode,areaMode,detection,release,clRate,timerDelay,exposureMode,compensation,autoIso,maxIso,minShutter" &&
+            fields[0] === "focusMode,areaMode,detection,release,timerDelay,exposureMode,compensation,autoIso,maxIso,minShutter" &&
             fields[1] === "all,brightness,noise,depthOfField,balance,grid" &&
             fields[2] === "display" &&
-            JSON.stringify([box.focusMode, box.areaMode, box.detection, box.release, box.clRate, box.timerDelay]) ===
-              JSON.stringify(["single", "wideL", "animal", "cl", 4, 5]) &&
+            JSON.stringify([box.focusMode, box.areaMode, box.detection, box.release, box.timerDelay]) ===
+              JSON.stringify(["single", "wideL", "animal", "cl", 2]) &&
             JSON.stringify([box.exposureMode, box.compensation, box.autoIso, box.maxIso, box.minShutter]) === JSON.stringify(["A", 2, false, 12, 33]) &&
             JSON.stringify([preview.all, preview.noise, preview.depthOfField, preview.grid]) === JSON.stringify([true, false, false, "thirds"]) &&
             saved("tutophoto.revue").display === "histograms";
           check(
-            "mémoire des réglages : écrite avec les champs d'avant le magasin (sans la marque depuis 1.0.125), relue au chargement, pas récrite (ARC-02)",
+            "mémoire des réglages : écrite avec les champs d'avant le magasin (sans la marque depuis 1.0.125, ni la cadence de Continu L depuis 1.0.126), relue au chargement, pas récrite (ARC-02)",
             written &&
               Array.isArray(memoryWrites) &&
               memoryWrites.length === 0 &&
               JSON.stringify(memoryAfter.storage) === JSON.stringify(memoryBefore.storage) &&
               memoryAfter.inputs === memoryBefore.inputs &&
               memoryAfter.buttons === memoryBefore.buttons &&
-              /^Canon EOS R50 \| AF-S · Zone L \| Continu L · 4 vps/.test(memoryAfter.buttons),
+              /^Canon EOS R50 \| One-Shot · Élargir autour \| Rafale lente · 3 vps/.test(memoryAfter.buttons),
             `champs : ${fields.join(" ; ")} ; boutons avant : ${memoryBefore.buttons} ; après : ${memoryAfter.buttons} ; fenêtres ${memoryAfter.inputs === memoryBefore.inputs ? "identiques" : `avant : ${memoryBefore.inputs} ; après : ${memoryAfter.inputs}`} ; écritures pendant le chargement : ${memoryWrites === null ? "non comptées" : memoryWrites.join(", ") || "aucune"} ; mémoire ${JSON.stringify(memoryAfter.storage) === JSON.stringify(memoryBefore.storage) ? "inchangée" : `changée : ${JSON.stringify(memoryAfter.storage)}`}`,
           );
         }

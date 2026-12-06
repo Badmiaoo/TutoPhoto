@@ -8,7 +8,7 @@ Avec l'ISO auto, la sensibilité se règle seule pour obtenir une exposition opt
 
 ## Simulateur
 
-Dans la fenêtre « Exposition », mode M. Décoche « Activé » sous « Contrôle de la sensibilité auto. » : les molettes « Ouverture », « Vitesse » et « ISO » sont alors toutes à toi. Coché, la molette s'appelle « ISO auto » et montre la sensibilité retenue. La lumière du parc ne change pas : en M sans ISO auto, toutes tes photos ont la même exposition.
+Dans la fenêtre « Exposition », mode M. Décoche « AUTO » sous « Sensibilité ISO » : les molettes « Ouverture », « Vitesse » et « ISO » sont alors toutes à toi. Coché, la molette s'appelle « ISO auto » et montre la sensibilité retenue. La lumière du parc ne change pas : en M sans ISO auto, toutes tes photos ont la même exposition.
 
 ## Exercice
 

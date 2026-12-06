@@ -12,6 +12,20 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.0.126] - 2026-12-06
+
+Nouveautés du simulateur, ligne 3 de la file de la V2 : les noms du Canon EOS R50, le boîtier dont TutoPhoto simule le capteur. Le choix des noms de Nikon ou de Sony viendra à la 1.0.127. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
+
+### Modifié
+
+- Simulateur : les noms du manuel de l'EOS R50 à la place de ceux du Nikon Z 6 : « M : Exposition manuelle », « Av : Priorité à l'ouverture », « Tv : Priorité à l'obturation » (l'indicateur dit « Av · … ») ; « Opération AF » (« Autofocus One-Shot », « AF Servo ») ; « Zone AF » (« 1 collimateur AF », « Élargir zone AF », « Élargir zone AF : autour », « AF zone complète ») ; « Sujet à détecter » ; « Sensibilité ISO » (« AUTO », « Max. pour Auto ») ; « Mode d'acquisition ». Les fenêtres disent ce que TutoPhoto simplifie, et ce qu'il garde du Z 6 (réglages de départ, vitesse minimale de l'ISO auto).
+- Mode d'acquisition : les cadences de l'EOS R50 avec « 1 rideau élec. » (3, 7,6 et 12 vues par seconde, sans réglage de cadence) et ses retardateurs de 10 et 2 s ; « Max. pour Auto » part de ISO 400.
+- Fiches et recettes qui citaient les noms du Z 6 pour le simulateur ; MVT-10, BOI-12, MAP-04 et SIT-06 à 7,6 vues par seconde (écarts de +0,13 et +0,26 s mesurés dans le site construit) ; BOI-27 dit les noms affichés.
+- Routine et tests rapides : les nouveaux libellés, la rafale à faible vitesse (vues espacées de 1/3 s), la mémoire sans la cadence de Continu L.
+- Documentation : `docs/propositions.md` (découpage et choix), `docs/tests-a-faire-faire.md` (libellés des essais), `docs/camera-physique.md`.
+
+Essais : à compléter.
+
 ## [1.0.125] - 2026-12-06
 
 Nouveautés du simulateur, ligne 3 de la file de la V2 : un seul boîtier simulé, avec le capteur APS-C de l'EOS R50. Première des deux versions de cette nouveauté ; les noms de Canon, et le choix de ceux de Nikon ou de Sony, viendront à la 1.0.126. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
@@ -5450,6 +5464,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.0.126]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.125...v1.0.126
 [1.0.125]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.124...v1.0.125
 [1.0.124]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.123...v1.0.124
 [1.0.123]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.122...v1.0.123

@@ -8,7 +8,7 @@ La même exposition ne donne pas pour autant la même image : l'ouverture décid
 
 ## Simulateur
 
-TutoPhoto n'a pas de mode P. En mode M sans ISO auto, l'indicateur d'exposition garde le même chiffre si tu ouvres d'un tiers de cran pour chaque tiers de vitesse plus rapide : les molettes « Ouverture » et « Vitesse » vont toutes deux par tiers. En mode A, l'appareil fait ce compte pour toi : change l'ouverture, il change la vitesse. La vue de dessus et le viseur montrent la zone nette ; le bulletin de la photo donne la traînée des sujets en mouvement (voir MVT-01).
+TutoPhoto n'a pas de mode P. En mode M sans ISO auto, l'indicateur d'exposition garde le même chiffre si tu ouvres d'un tiers de cran pour chaque tiers de vitesse plus rapide : les molettes « Ouverture » et « Vitesse » vont toutes deux par tiers. En mode Av, l'appareil fait ce compte pour toi : change l'ouverture, il change la vitesse. La vue de dessus et le viseur montrent la zone nette ; le bulletin de la photo donne la traînée des sujets en mouvement (voir MVT-01).
 
 ## Exercice
 

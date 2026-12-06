@@ -62,7 +62,6 @@ function assertInitial(settings: Readonly<Settings>, what: string): void {
       areaMode: "point",
       detection: "faceEye",
       release: "single",
-      clRate: 3,
       timerDelay: 10,
       previewAll: true,
       previewBrightness: true,
@@ -102,15 +101,14 @@ const CASES: Record<SettingKey, [accepted: unknown[], refused: unknown[]]> = {
   exposureMode: [["M", "A", "S"], ["P", "m", "", undefined]],
   compensation: [[-15, -1, 0, 1, 15], [-16, 16, 1.5, "3", null, true]],
   autoIso: [[true, false], ["true", 1, 0, null]],
-  maxIso: [[3, 12, 18], [2, 19, 0, 12.5, "12"]],
+  maxIso: [[6, 12, 18], [5, 3, 19, 0, 12.5, "12"]],
   minShutter: [[0, 30, 51], [-1, 52, 30.5, "30"]],
   focusMode: [["single", "continuous"], ["manual", "Single", "AF-S"]],
   // ["auto"] : un tableau, que la version 0.4.8 acceptait (hasOwnProperty le convertit en « auto ») et gardait tel quel.
   areaMode: [["point", "wideS", "wideL", "auto"], ["Auto", "wide", ["auto"], "toString"]],
   detection: [["faceEye", "face", "animal", "off"], ["eye", "", "Off"]],
   release: [["single", "cl", "ch", "chx", "timer"], ["burst", "CL", ""]],
-  clRate: [[1, 2, 3, 4, 5], [0, 6, 2.5, "3"]],
-  timerDelay: [[2, 5, 10, 20], [0, 3, 15, "10"]],
+  timerDelay: [[2, 10], [0, 3, 5, 20, "10"]],
   previewAll: [[true, false], ["false", 0]],
   previewBrightness: [[true, false], [null, 1]],
   previewNoise: [[true, false], ["true"]],
@@ -135,9 +133,11 @@ test("écriture refusée : réglage inconnu ou valeur refusée, une exception et
   const before = store.all();
   let calls = 0;
   store.subscribe(() => calls++);
-  assert.throws(() => store.set({ clRate: 6 }), /Valeur refusée pour le réglage clRate : 6/);
+  assert.throws(() => store.set({ timerDelay: 5 }), /Valeur refusée pour le réglage timerDelay : 5/);
   // Une valeur valide avant une valeur refusée, dans la même écriture : rien n'est pris.
-  assert.throws(() => store.set({ clRate: 4, compensation: 1.5 }), /compensation : 1.5/);
+  assert.throws(() => store.set({ timerDelay: 2, compensation: 1.5 }), /compensation : 1.5/);
+  // La cadence de Continu L du Nikon Z 6 n'est plus un réglage depuis la version 1.0.126.
+  assert.throws(() => store.set({ clRate: 4 } as unknown as Partial<Settings>), /Réglage inconnu : clRate/);
   assert.throws(() => store.set({ lang: "en" } as unknown as Partial<Settings>), /Réglage inconnu : lang/);
   assert.equal(store.all(), before);
   assert.deepEqual(store.all(), initialSettings());
@@ -162,8 +162,7 @@ test("aller et retour avec la mémoire : mêmes clés, mêmes champs, dans le m�
     areaMode: "wideL",
     detection: "animal",
     release: "cl",
-    clRate: 4,
-    timerDelay: 5,
+    timerDelay: 2,
     previewAll: false,
     previewBrightness: false,
     previewNoise: true,
@@ -174,10 +173,10 @@ test("aller et retour avec la mémoire : mêmes clés, mêmes champs, dans le m�
   };
   store.set(chosen);
   // Les chaînes qu'écrivaient saveBody, savePreview (ui/cameraPanel.ts) et next (ui/reviewInfo.ts) à la version 0.4.8,
-  // sans le champ « brand » depuis la version 1.0.125 (un seul boîtier).
+  // sans le champ « brand » depuis la version 1.0.125 (un seul boîtier), ni « clRate » depuis la version 1.0.126.
   assert.equal(
     memory.getItem(BOX),
-    '{"focusMode":"continuous","areaMode":"wideL","detection":"animal","release":"cl","clRate":4,"timerDelay":5,"exposureMode":"A","compensation":-2,"autoIso":false,"maxIso":12,"minShutter":33}',
+    '{"focusMode":"continuous","areaMode":"wideL","detection":"animal","release":"cl","timerDelay":2,"exposureMode":"A","compensation":-2,"autoIso":false,"maxIso":12,"minShutter":33}',
   );
   assert.equal(memory.getItem(PREVIEW), '{"all":false,"brightness":false,"noise":true,"depthOfField":false,"balance":false,"grid":"thirdsDiagonals"}');
   assert.equal(memory.getItem(REVIEW), '{"display":"highlights"}');
@@ -200,22 +199,23 @@ test("aller et retour avec la mémoire : mêmes clés, mêmes champs, dans le m�
 
 test("écriture : une clé en entier quand l'un de ses réglages change ; rien au chargement, pour les molettes ou sans changement", () => {
   // Une mémoire au contenu en partie refusé n'est pas récrite au chargement : elle reste telle quelle.
-  const memory = new MemoryStorage({ [BOX]: '{"brand":"pentax","clRate":4}' });
+  const memory = new MemoryStorage({ [BOX]: '{"brand":"pentax","clRate":4,"timerDelay":2}' });
   const store = new SettingsStore(memory);
   assert.deepEqual(memory.writes, []);
-  assert.equal(store.get("clRate"), 4);
+  assert.equal(store.get("timerDelay"), 2);
   store.set({ aperture: 3, focalIndex: 8 });
   assert.deepEqual(memory.writes, []);
   store.set({ previewNoise: false });
   assert.deepEqual(memory.writes, [PREVIEW]);
-  store.set({ previewNoise: false, clRate: 4 });
+  store.set({ previewNoise: false, timerDelay: 2 });
   assert.deepEqual(memory.writes, [PREVIEW]);
-  store.set({ release: "cl", clRate: 5 });
+  store.set({ release: "cl", timerDelay: 10 });
   assert.deepEqual(memory.writes, [PREVIEW, BOX]);
-  // La clé s'écrit en entier, avec les seuls champs de la table : la marque, que la version 1.0.125 ne lit plus, disparaît.
+  // La clé s'écrit en entier, avec les seuls champs de la table : la marque, que la version 1.0.125 ne lit plus, et la
+  // cadence de Continu L, que la version 1.0.126 ne lit plus, disparaissent.
   assert.equal(
     memory.getItem(BOX),
-    '{"focusMode":"single","areaMode":"point","detection":"faceEye","release":"cl","clRate":5,"timerDelay":10,"exposureMode":"M","compensation":0,"autoIso":true,"maxIso":18,"minShutter":30}',
+    '{"focusMode":"single","areaMode":"point","detection":"faceEye","release":"cl","timerDelay":10,"exposureMode":"M","compensation":0,"autoIso":true,"maxIso":18,"minShutter":30}',
   );
   store.set({ reviewDisplay: "histograms", grid: "thirds", focusMode: "continuous" });
   assert.deepEqual(memory.writes, [PREVIEW, BOX, BOX, PREVIEW, REVIEW]);
@@ -234,10 +234,12 @@ test("relecture de la mémoire écrite avant le magasin : formats des versions 0
     [BOX]: '{"brand":"canon","format":"ff","focusMode":"continuous","areaMode":"auto","detection":"face","release":"timer","clRate":5,"timerDelay":2,"exposureMode":"S","compensation":3,"autoIso":false,"maxIso":9,"minShutter":45}',
   });
   assert.deepEqual(
-    [v0379.focusMode, v0379.areaMode, v0379.detection, v0379.release, v0379.clRate, v0379.timerDelay],
-    ["continuous", "auto", "face", "timer", 5, 2],
+    [v0379.focusMode, v0379.areaMode, v0379.detection, v0379.release, v0379.timerDelay],
+    ["continuous", "auto", "face", "timer", 2],
   );
   assert.deepEqual([v0379.exposureMode, v0379.compensation, v0379.autoIso, v0379.maxIso, v0379.minShutter], ["S", 3, false, 9, 45]);
+  // « Max. pour Auto » commence à ISO 400 depuis la version 1.0.126 (EOS R50) : ISO 200 ou 320, permis avant, ne l'est plus.
+  assert.equal(read({ [BOX]: '{"maxIso":3}' }).maxIso, initialSettings().maxIso);
   // Version 0.3.13 : la marque et le format seulement ; le reste garde sa valeur de départ.
   const v0313 = read({ [BOX]: '{"brand":"nikon","format":"apsc"}' });
   assertInitial(v0313, "0.3.13");
@@ -252,10 +254,11 @@ test("relecture de la mémoire écrite avant le magasin : formats des versions 0
   const map09 = read({ [BOX]: '{"brand":"sony","format":"apsc","focusMode":"single","areaMode":"auto","detection":"off"}' });
   assertInitial({ ...map09, areaMode: "point", detection: "faceEye" }, "MAP-09");
   assert.deepEqual([map09.areaMode, map09.detection], ["auto", "off"]);
-  // Versions 0.3.33 à 0.3.35 (modes de déclenchement, BOI-12) : huit champs.
+  // Versions 0.3.33 à 0.3.35 (modes de déclenchement, BOI-12) : huit champs. Le retardateur de 20 s du Z 6 n'est plus
+  // permis depuis la version 1.0.126 (EOS R50 : 10 ou 2 s), ni la cadence de Continu L.
   const v0335 = read({ [BOX]: '{"brand":"nikon","format":"apsc","focusMode":"continuous","areaMode":"wideL","detection":"animal","release":"chx","clRate":1,"timerDelay":20}' });
-  assertInitial({ ...v0335, focusMode: "single", areaMode: "point", detection: "faceEye", release: "single", clRate: 3, timerDelay: 10 }, "0.3.35");
-  assert.deepEqual([v0335.release, v0335.clRate, v0335.timerDelay], ["chx", 1, 20]);
+  assertInitial({ ...v0335, focusMode: "single", areaMode: "point", detection: "faceEye", release: "single" }, "0.3.35");
+  assert.deepEqual([v0335.release, v0335.timerDelay], ["chx", 10]);
   // Aperçu des versions 0.3.16 à 0.3.21 : trois interrupteurs ; 0.3.22 à 0.3.30 : quatre (profondeur de champ) ; 0.3.31
   // à 0.3.55 : cinq (indicateur d'équilibre) ; depuis la version 0.3.56, avec la grille.
   const v0316 = read({ [PREVIEW]: '{"all":false,"brightness":true,"noise":false}' });
@@ -283,15 +286,15 @@ test("relecture : champ par champ, une valeur refusée ou une clé illisible lai
   });
   assertInitial(refused, "valeurs refusées");
   // Une valeur refusée ne touche pas ses voisines.
-  const mixed = read({ [BOX]: '{"brand":"canon","clRate":9,"timerDelay":20}', [PREVIEW]: '{"noise":false,"grid":"golden"}' });
-  assert.deepEqual([mixed.clRate, mixed.timerDelay, mixed.previewNoise, mixed.grid], [3, 20, false, "none"]);
+  const mixed = read({ [BOX]: '{"brand":"canon","release":"burst","timerDelay":2}', [PREVIEW]: '{"noise":false,"grid":"golden"}' });
+  assert.deepEqual([mixed.release, mixed.timerDelay, mixed.previewNoise, mixed.grid], ["single", 2, false, "none"]);
   // Un objet que JavaScript ne sait pas convertir en texte, pour le mode de zone : la version 0.4.8 levait une exception
   // à sa validation (hasOwnProperty, « Cannot convert object to primitive value »), et les neuf champs suivants gardaient
   // leur valeur de départ ; ils sont lus (relecture de la version 0.4.9, R2).
   const object = read({ [BOX]: '{"brand":"sony","areaMode":{"toString":1},"release":"cl","clRate":5,"exposureMode":"S","compensation":4}' });
   assert.deepEqual(
-    [object.areaMode, object.release, object.clRate, object.exposureMode, object.compensation],
-    ["point", "cl", 5, "S", 4],
+    [object.areaMode, object.release, object.exposureMode, object.compensation],
+    ["point", "cl", "S", 4],
   );
   // JSON illisible dans une clé : ses réglages gardent leur valeur de départ, les autres clés sont lues.
   const broken = read({ [BOX]: '{"brand":', [PREVIEW]: '{"grid":"thirds"}', [REVIEW]: '{"display":"highlights"' });
@@ -350,11 +353,11 @@ test("abonnement : une fois par écriture qui change quelque chose, avec les ré
   assert.equal(later, 2);
 });
 
-test("mode de déclenchement : vues par seconde et délai, d'après le mode choisi", () => {
-  const base = { release: "single", clRate: 4, timerDelay: 5 } as const;
-  assert.deepEqual(releaseMode(base), { kind: "single", fps: 1, delay: 5 });
-  assert.deepEqual(releaseMode({ ...base, release: "cl" }), { kind: "cl", fps: 4, delay: 5 });
-  assert.deepEqual(releaseMode({ ...base, release: "ch" }), { kind: "ch", fps: 5.5, delay: 5 });
-  assert.deepEqual(releaseMode({ ...base, release: "chx" }), { kind: "chx", fps: 12, delay: 5 });
-  assert.deepEqual(releaseMode({ ...base, release: "timer" }), { kind: "timer", fps: 1, delay: 5 });
+test("mode d'acquisition : vues par seconde et délai, d'après le mode choisi (EOS R50, « 1 rideau élec. »)", () => {
+  const base = { release: "single", timerDelay: 2 } as const;
+  assert.deepEqual(releaseMode(base), { kind: "single", fps: 1, delay: 2 });
+  assert.deepEqual(releaseMode({ ...base, release: "cl" }), { kind: "cl", fps: 3, delay: 2 });
+  assert.deepEqual(releaseMode({ ...base, release: "ch" }), { kind: "ch", fps: 7.6, delay: 2 });
+  assert.deepEqual(releaseMode({ ...base, release: "chx" }), { kind: "chx", fps: 12, delay: 2 });
+  assert.deepEqual(releaseMode({ ...base, release: "timer" }), { kind: "timer", fps: 1, delay: 2 });
 });

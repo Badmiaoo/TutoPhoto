@@ -24,7 +24,7 @@
 
 Le simulateur ne bouge ni ne zoome pendant la pose : l'appareil reste immobile pendant la photo, et le bougé n'est pas simulé. Il sert à préparer l'exposition d'une pose lente de jour. Mode M, ISO auto coupé, ISO 100, f/22, dans le parc (12,5 IL), mesuré dans le site construit, dans Chromium :
 - au 1/13 s, l'indicateur affiche « M · −0,2 IL » (fiche MVT-07) ;
-- au 1/8 s, la vitesse de Nakahara, « M · +0,5 IL » ; en mode S, à 1/8 s, l'ouverture clignote : « le sujet est trop clair ; la photo sera surexposée » ;
+- au 1/8 s, la vitesse de Nakahara, « M · +0,5 IL » ; en mode Tv, à 1/8 s, l'ouverture clignote : « le sujet est trop clair ; la photo sera surexposée » ;
 - au 1/2 s, la plus lente des poses courantes, « M · +2,5 IL ».
 
 Le calcul, de TutoPhoto : f/22 vaut 2 puissance 4,5 ≈ 22,6 dans le simulateur ; à 1/2 s, les réglages valent log2(22,6² ÷ 0,5) = 10 IL, soit 12,5 − 10 = 2,5 IL de trop. Un polariseur, environ 2 crans, laisse +0,5 IL ; un ND8 (log2 8 = 3 crans), −0,5 IL. Le simulateur n'a pas de filtre : il ne montre pas ce dernier pas.

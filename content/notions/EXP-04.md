@@ -12,9 +12,9 @@ L'ouverture compte aussi pour la profondeur de champ (même source) : voir NET-0
 
 Si tu n'as rien changé, l'ISO auto est activé, comme sur le Z 6 : l'appareil rattrape tes réglages en changeant la sensibilité. Le simulateur garde la plupart de tes choix d'une visite à l'autre ; seules les molettes reviennent à f/8, 1/100 s, ISO 100 et 50 mm.
 
-L'indicateur d'exposition, c'est la réglette graduée de −3 à +3 et le bouton à sa droite, qui écrit le mode et l'écart (par exemple « M · −0,2 IL »). Touche ce bouton : la fenêtre « Exposition » s'ouvre. Pour voir l'effet de chaque réglage seul, décoche « Activé » sous « Contrôle de la sensibilité auto. » (voir MES-10).
+L'indicateur d'exposition, c'est la réglette graduée de −3 à +3 et le bouton à sa droite, qui écrit le mode et l'écart (par exemple « M · −0,2 IL »). Touche ce bouton : la fenêtre « Exposition » s'ouvre. Pour voir l'effet de chaque réglage seul, décoche « AUTO » sous « Sensibilité ISO » (voir MES-10).
 
-La molette « Ouverture » va de f/1.4 à f/22 par tiers de cran. L'indicateur d'exposition et l'aperçu du viseur montrent tout de suite l'effet sur l'exposition, la vue de dessus et le viseur l'effet sur la zone nette. En mode A, c'est toi qui choisis l'ouverture et l'appareil règle la vitesse ; en mode S, l'appareil la choisit.
+La molette « Ouverture » va de f/1.4 à f/22 par tiers de cran. L'indicateur d'exposition et l'aperçu du viseur montrent tout de suite l'effet sur l'exposition, la vue de dessus et le viseur l'effet sur la zone nette. En mode Av, c'est toi qui choisis l'ouverture et l'appareil règle la vitesse ; en mode Tv, l'appareil la choisit.
 
 ## Exercice
 

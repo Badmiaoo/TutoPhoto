@@ -32,6 +32,6 @@ Tu peux la retrouver à partir de tes réglages. L'indicateur d'exposition, à d
 
 Réponses, d'après la table de l'explication : la scène sous la pleine lune (de −3 à −2), le salon (intérieur de maison, de 5 à 7), la rue (8), le parc (12), la neige (16). De 12 à 16, il y a quatre crans : 2⁴ = 16 fois plus de lumière.
 
-**Dans le simulateur.** Ouvre la fenêtre « Exposition » en touchant le bouton de l'indicateur, choisis « M : Manuel », décoche « Activé » sous « Contrôle de la sensibilité auto. » et règle la correction à « ±0,0 IL ». À f/8 et ISO 100, cherche la vitesse qui amène l'indicateur au plus près de zéro, puis déduis-en la lumière du parc.
+**Dans le simulateur.** Ouvre la fenêtre « Exposition » en touchant le bouton de l'indicateur, choisis « M : Exposition manuelle », décoche « AUTO » sous « Sensibilité ISO » et règle la correction à « ±0,0 IL ». À f/8 et ISO 100, cherche la vitesse qui amène l'indicateur au plus près de zéro, puis déduis-en la lumière du parc.
 
 Réponse : à 1/100 s, l'indicateur affiche −0,2 IL ; à 1/80 s, +0,2 IL ; aucune vitesse ne donne 0 pile. L'indice de tes réglages vaut log₂(8² × 100) ≈ 12,6 à 1/100 s, et log₂(8² × 80) ≈ 12,3 à 1/80 s : la scène est entre les deux. Le simulateur, qui calcule avec les valeurs exactes des crans, la met à 12,5 : entre « couvert épais » (12) et « couvert lumineux » (13) dans la table.

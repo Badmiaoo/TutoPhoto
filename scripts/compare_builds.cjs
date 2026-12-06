@@ -263,7 +263,7 @@ async function record(root, out) {
       await snapshot(`mise au point ${mode} ${area}${detection ? ` ${detection}` : ""}`);
     }
     for (const [release, select, value] of [
-      ["cl", "clRate", "5"],
+      ["cl", null, null],
       ["ch", null, null],
       ["chx", null, null],
       ["timer", "timerDelay", "2"],

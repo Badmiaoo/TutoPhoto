@@ -59,54 +59,62 @@ const messages = {
   sensor: "Capteur",
   // Un seul boîtier simulé, avec le capteur APS-C du Canon EOS R50 (règle de Julien du 5 décembre 2026, version
   // 1.0.125 ; camera/bodies.ts : taille et définition du capteur, capacité des photosites et bruit de lecture,
-  // couverture de l'autofocus). Les noms, les cadences et les réglages de départ restent ceux du manuel du Nikon Z 6
-  // (décision D3 de Julien, 15 novembre 2026, docs/historique.md) jusqu'aux noms de Canon (docs/propositions.md,
-  // version 1.0.125). Espaces insécables (\u00a0) dans « Z 6 » et « EOS R50 », pour qu'ils ne se coupent pas en fin de
-  // ligne.
+  // couverture de l'autofocus). Depuis la version 1.0.126, les noms des modes et des menus et les cadences de la rafale
+  // sont ceux de son manuel (data/sources.yaml, entrées canon-eos-r50-…) ; les réglages de départ et la vitesse
+  // minimale de l'ISO auto, que ce manuel ne décrit pas, restent ceux du Nikon Z 6 (décision D3 de Julien, 15 novembre
+  // 2026, docs/historique.md ; docs/propositions.md, version 1.0.126). Espaces insécables (\u00a0) dans « Z 6 » et
+  // « EOS R50 », pour qu'ils ne se coupent pas en fin de ligne.
   bodyNote:
-    "TutoPhoto simule un seul boîtier, un hybride à capteur APS\u2011C, celui du Canon EOS\u00a0R50 : taille et définition du capteur, bruit, zone couverte par l'autofocus. Les noms des modes et des menus, les cadences de la rafale et les réglages de départ restent ceux du manuel du Nikon Z\u00a06, en attendant les noms de Canon.",
+    "TutoPhoto simule un seul boîtier, un hybride à capteur APS\u2011C, celui du Canon EOS\u00a0R50 : taille et définition du capteur, bruit, zone couverte par l'autofocus, noms des modes et des menus, cadences de la rafale. Les réglages de départ, et la vitesse minimale de l'ISO auto, que le manuel de l'EOS\u00a0R50 ne décrit pas, viennent du manuel du Nikon Z\u00a06. Ce que TutoPhoto simplifie est dit dans chaque fenêtre.",
   shutterButton: "Déclencher",
   computing: "Calcul de la photo…",
   computingLoupe: "Calcul de la loupe…",
   reviewBack: "Revenir au viseur",
   save: "Enregistrer la photo",
-  focusHint: "AF-C : touche le viseur pour choisir le point de mise au point ; la mise au point le suit.",
+  focusHint: "AF Servo : touche le viseur pour choisir le point de mise au point ; la mise au point le suit.",
   renders: "rendus",
   computedIn: "calculée en",
   focusedAt: "mise au point à",
   focusLockedAt: "mise au point verrouillée à",
   lockedAt: "verrouillée à",
   afTitle: "Mise au point",
-  afMode: "Mode de mise au point",
-  afSingle: "AF-S : AF ponctuel",
-  afContinuous: "AF-C : AF continu",
-  // Nom accessible du bouton de la mise au point : le texte affiché (« AF-S · Point »), puis ce qu'il ouvre et les
+  // Noms du manuel de l'EOS R50 [canon-eos-r50-af-operation-fr], [canon-eos-r50-af-area-fr] (version 1.0.126 ; ceux
+  // du Nikon Z 6 avant). Les formes courtes (« One-Shot », « Servo », « 1 collimateur »…), pour le bouton et la pastille
+  // du viseur, sont de TutoPhoto ; le manuel écrit aussi « AF One-Shot ».
+  afMode: "Opération AF",
+  afSingle: "Autofocus One-Shot",
+  afContinuous: "AF Servo",
+  afSingleShort: "One-Shot",
+  afContinuousShort: "Servo",
+  // Nom accessible du bouton de la mise au point : le texte affiché (« One-Shot · 1 collimateur »), puis ce qu'il ouvre et les
   // réglages en toutes lettres (constat INT-15 de l'audit, version 0.4.7 ; critère « Label in Name » du WCAG 2.2,
   // [wcag-22-label-in-name]).
   afButtonName: "mise au point, {mode}, {area}",
-  afSingleName: "AF ponctuel",
-  afContinuousName: "AF continu",
-  areaMode: "Mode de zone AF",
-  areaPoint: "AF point sélectif",
-  areaWideS: "AF zone large (S)",
-  areaWideL: "AF zone large (L)",
-  areaPointShort: "Point",
-  areaWideSShort: "Zone S",
-  areaWideLShort: "Zone L",
-  areaAuto: "AF zone automatique",
-  areaAutoShort: "Auto",
-  detectionLegend: "Détect. visage-yeux AF zone auto",
-  detFaceEye: "Détection visage/yeux activée",
-  detFace: "Détection des visages activée",
-  detAnimal: "Détection des animaux",
-  detOff: "Désactivée",
+  afSingleName: "Autofocus One-Shot",
+  afContinuousName: "AF Servo",
+  areaMode: "Zone AF",
+  areaPoint: "1 collimateur AF",
+  areaWideS: "Élargir zone AF",
+  areaWideL: "Élargir zone AF : autour",
+  areaPointShort: "1 collimateur",
+  areaWideSShort: "Élargir",
+  areaWideLShort: "Élargir autour",
+  areaAuto: "AF zone complète",
+  areaAutoShort: "Zone complète",
+  // « Sujet à détecter » et « Détection œil » sont deux réglages de l'EOS R50 [canon-eos-r50-af-area-fr] ; TutoPhoto
+  // les réunit dans une liste. Non simulés : « Auto » et « Véhicules ».
+  detectionLegend: "Sujet à détecter",
+  detFaceEye: "Personnes, avec la détection œil",
+  detFace: "Personnes, sans la détection œil",
+  detAnimal: "Animaux",
+  detOff: "Aucun",
   targetEye: "œil",
   targetFace: "visage",
   targetNearest: "sujet le plus proche",
   targetPoint: "point touché",
   afHelp:
-    "AF-S : toucher le viseur fait le point et verrouille la distance jusqu'au toucher suivant. AF-C : la mise au point suit le point choisi jusqu'au déclenchement. En zone large, l'appareil fait le point sur le sujet le plus proche de la zone, comme le Nikon Z 6 ; le manuel ne donne pas la taille des zones, choisie pour TutoPhoto. En zone automatique, il fait le point sur un œil ou un visage détecté, celui que tu touches, puis le suit ; sans visage, sur le sujet le plus proche. Les seuils de détection sont choisis pour TutoPhoto. Termes du manuel du Z 6.",
-  focusHintSingle: "AF-S : touche le viseur pour faire le point ; la distance reste verrouillée jusqu'au toucher suivant.",
+    "Autofocus One-Shot : toucher le viseur fait le point et verrouille la distance jusqu'au toucher suivant. AF Servo : la mise au point suit le point choisi jusqu'au déclenchement. Avec « Élargir zone AF », TutoPhoto fait le point sur le sujet le plus proche dans la zone ; le manuel de l'EOS\u00a0R50 ne dit pas comment l'appareil y choisit, et ne donne pas la taille des zones, choisie pour TutoPhoto. En AF zone complète, l'appareil fait le point sur un œil ou un visage détecté, celui que tu touches, puis le suit ; sans visage, sur le sujet le plus proche. Simplifications de TutoPhoto : le sujet à détecter ne compte qu'en AF zone complète, les seuils de détection sont choisis pour TutoPhoto, et « Aucun » vise le sujet le plus proche. Noms du manuel de l'EOS\u00a0R50.",
+  focusHintSingle: "One-Shot : touche le viseur pour faire le point ; la distance reste verrouillée jusqu'au toucher suivant.",
   photoError: "La photo n'a pas pu être calculée.",
   loupeError: "La loupe n'a pas pu être calculée ; ta photo n'est pas perdue : « Photo entière » la remontre.",
   photoContextLost: "L'affichage 3D est interrompu ; attends qu'il reprenne, ou recharge la page.",
@@ -120,9 +128,10 @@ const messages = {
   previewBrightness: "Luminosité (exposition)",
   previewNoise: "Bruit numérique",
   // Noms français des réglages, lus le 20 novembre 2026 : https://helpguide.sony.net/ilc/1720/v1/fr/contents/TP0001629952.html
-  // et https://onlinemanual.nikonimglib.com/z7_z6/fr/09_menu_guide_05_d08.html (data/sources.yaml).
+  // et https://onlinemanual.nikonimglib.com/z7_z6/fr/09_menu_guide_05_d08.html ; celui de l'EOS R50, lu le 6 décembre
+  // 2026 : https://cam.start.canon/fr/C011/manual/html/UG-05_Shooting-1_0380.html (data/sources.yaml).
   previewNote:
-    "Coupé, le viseur reste correctement exposé, sans bruit et net partout, quels que soient les réglages : il faut lire l'indicateur d'exposition et anticiper. Le Sony A7 III (« Affichage Live View ») et le Nikon Z 6 (réglage d8, « Appliquer réglages à visée écran ») proposent ce choix pour la luminosité. La photo garde toujours tous les effets.",
+    "Coupé, le viseur reste correctement exposé, sans bruit et net partout, quels que soient les réglages : il faut lire l'indicateur d'exposition et anticiper. L'EOS\u00a0R50 (« Afficher simulation »), le Sony A7 III (« Affichage Live View ») et le Nikon Z 6 (réglage d8, « Appliquer réglages à visée écran ») proposent ce choix pour la luminosité. La photo garde toujours tous les effets.",
   previewOff: "Aperçu coupé",
   previewBrightnessShort: "luminosité",
   previewNoiseShort: "bruit",
@@ -137,14 +146,18 @@ const messages = {
   gridTwentyFour: "Vingt-quatre cases (6 × 4)",
   gridThirdsDiagonals: "Tiers et diagonales",
   gridNote:
-    "La grille aide à cadrer ; TutoPhoto ne la dessine pas sur la photo. Ce sont les mêmes grilles pour tous les boîtiers, celles que les manuels lus nomment ou montrent. Tiers : « Grille règle des tiers » de Sony (nom français lu dans le guide de l'A7 III) et « 3x3 » de Canon. Seize cases : affichage « Framing grid » du Nikon D5600, d'après une illustration de Nikon. Vingt-quatre cases et diagonales : « 6x4 » et « 3x3+diag » de Canon (manuels des EOS 850D et EOS R6). Le manuel du Nikon Z 6 dit seulement qu'un quadrillage s'affiche, sans le décrire.",
-  releaseTitle: "Mode de déclenchement",
+    "La grille aide à cadrer ; TutoPhoto ne la dessine pas sur la photo. Ce sont les grilles que les manuels lus nomment ou montrent. Tiers : « Grille règle des tiers » de Sony (nom français lu dans le guide de l'A7 III) et « 3x3 » de Canon. Seize cases : affichage « Framing grid » du Nikon D5600, d'après une illustration de Nikon. Vingt-quatre cases et diagonales : « 6x4 » et « 3x3+diag » de Canon (manuels des EOS 850D et EOS R6). Le manuel du Nikon Z 6 dit seulement qu'un quadrillage s'affiche, sans le décrire.",
+  // Noms du manuel de l'EOS R50 [canon-eos-r50-drive-fr] (version 1.0.126 ; ceux du Nikon Z 6 avant). Les formes
+  // courtes, pour le bouton, sont de TutoPhoto (le boîtier montre des icônes).
+  releaseTitle: "Mode d'acquisition",
   releaseSingle: "Vue par vue",
-  releaseCL: "Continu L",
-  releaseCH: "Continu H",
-  releaseCHX: "Continu H (étendu)",
+  releaseCL: "Prise de vue en rafale à faible vitesse",
+  releaseCH: "Prise de vue en continu à vitesse élevée",
+  releaseCHX: "Prise de vue en continu à vitesse élevée +",
+  releaseCLShort: "Rafale lente",
+  releaseCHShort: "Rafale rapide",
+  releaseCHXShort: "Rafale rapide +",
   releaseTimer: "Retardateur",
-  releaseClRate: "Cadence en Continu L",
   releaseDelay: "Délai du retardateur",
   challengesTitle: "Défis",
   challengeShort: "Défi",
@@ -201,38 +214,49 @@ const messages = {
   // Nom accessible du bouton de l'indicateur : son texte (« M · −0,2 IL »), puis ce qu'il ouvre (constat INT-15 de
   // l'audit, version 0.4.7).
   exposureButtonName: "mode d'exposition, correction d'exposition et ISO auto",
-  exposureModeLegend: "Sélecteur de mode",
-  modeM: "M : Manuel",
-  modeA: "A : Auto à priorité ouverture",
-  modeS: "S : Auto à priorité vitesse",
+  // Noms du manuel de l'EOS R50 (version 1.0.126 ; ceux du Nikon Z 6 avant) : modes [canon-eos-r50-m-fr],
+  // [canon-eos-r50-av-fr], [canon-eos-r50-tv-fr], molette de sélection des modes [canon-eos-r50-av-fr], ISO
+  // [canon-eos-r50-iso-fr] (« [AUTO] », « Max. pour Auto »). La vitesse minimale de l'ISO auto n'est pas sur la page
+  // des réglages de sensibilité ISO de l'EOS R50, qui ne décrit que « Max. pour Auto » : TutoPhoto garde ce réglage du
+  // Nikon Z 6, sous un nom de TutoPhoto.
+  exposureModeLegend: "Molette de sélection des modes",
+  modeM: "M : Exposition manuelle",
+  modeA: "Av : Priorité à l'ouverture",
+  modeS: "Tv : Priorité à l'obturation",
+  modeMShort: "M",
+  modeAShort: "Av",
+  modeSShort: "Tv",
   compensation: "Correction d'exposition",
   compensationShort: "corr.",
-  autoIsoLegend: "Contrôle de la sensibilité auto.",
-  autoIsoOn: "Activé",
-  maxIso: "Sensibilité maximale",
-  minShutter: "Vitesse d'obturation minimale (mode A)",
+  autoIsoLegend: "Sensibilité ISO",
+  autoIsoOn: "AUTO",
+  maxIso: "Max. pour Auto",
+  minShutter: "Vitesse minimale de l'ISO auto (Av), réglage du Nikon Z 6",
   isoAuto: "ISO auto",
   isoChosen: "valeur choisie",
   setByCamera: "auto",
-  // Les mots du manuel du Nikon Z 6 [nikon-z6-indicators-fr] : quand « les indicateurs d'exposition et l'affichage de
-  // la vitesse d'obturation ou de l'ouverture clignotent », « Le sujet est trop clair ; la photo sera surexposée. » ou
-  // « Le sujet est trop sombre ; la photo sera sous-exposée. ». Écrits dans la fenêtre « Exposition » tant que la
-  // valeur clignote, et plus seulement dans une infobulle (constat INT-09 de l'audit, version 0.4.7).
-  tooBright: "le sujet est trop clair ; la photo sera surexposée",
-  tooDark: "le sujet est trop sombre ; la photo sera sous-exposée",
-  limitShutter: "La vitesse clignote avec l'indicateur d'exposition",
-  limitAperture: "L'ouverture clignote avec l'indicateur d'exposition",
+  // Les mots du manuel de l'EOS R50 (version 1.0.126 ; ceux du Nikon Z 6 avant) : en Av, « Si la vitesse
+  // d'obturation de « 30" » clignote, la photo sera sous-exposée. », « Si la vitesse d'obturation de « 1/4000 »
+  // clignote, la photo sera surexposée. » [canon-eos-r50-av-fr] ; en Tv, « Si la valeur d'ouverture la plus basse
+  // clignote, la photo sera sous-exposée. », « Si la valeur d'ouverture la plus élevée clignote, la photo sera
+  // surexposée. » [canon-eos-r50-tv-fr]. Écrits dans la fenêtre « Exposition » tant que la valeur clignote (constat
+  // INT-09 de l'audit, version 0.4.7). L'aiguille de l'indicateur clignote aussi : une aide de TutoPhoto.
+  tooBright: "la photo sera surexposée",
+  tooDark: "la photo sera sous-exposée",
+  limitShutter: "La vitesse d'obturation clignote",
+  limitAperture: "La valeur d'ouverture clignote",
   // Limite de TutoPhoto (constat PHY-12 de l'audit) : la scène vaut 12,5 IL où que l'on vise (scene.ts, PARK.ev100,
   // depuis la version 0.4.22 ; SCENE_EV100, camera/exposure.ts, avant). Phrase provisoire, à retirer avec la mesure de
   // la lumière ; la phrase de la fiche MES-04, complétée sur le mode de mesure. Espaces insécables (\u00a0) dans
   // « Z 6 », « ISO 100 », « 12,5 IL » et « mode P » : « Z 6 » se coupait en fin de ligne dans lensNote, et « le mode »
   // / « P » dans cette note (Pixel 7 émulé).
   exposureNote:
-    "D'après le manuel du Nikon Z\u00a06. En A et en S, l'appareil choisit la vitesse ou l'ouverture ; hors de ses limites, elle clignote avec l'indicateur. En M, la correction ne déplace que l'indicateur, sauf avec l'ISO auto, qui en tient compte. L'ISO auto va de ISO\u00a0100 à la sensibilité maximale ; en A, il ne monte que si la vitesse passerait sous la vitesse minimale. Limite de TutoPhoto : sa mesure de la lumière donne la même valeur où que tu vises (toute la scène vaut 12,5\u00a0IL), et tu ne peux pas choisir de mode de mesure. Non simulés : le mode\u00a0P, l'option « Automatique » de la vitesse minimale, les poses longues.",
+    "D'après le manuel de l'EOS\u00a0R50. En Av et en Tv, l'appareil choisit la vitesse ou l'ouverture ; hors de ses limites, elle clignote. Avec l'ISO auto, la correction d'exposition s'applique aussi en M ; sans lui, en M, TutoPhoto ne déplace que l'indicateur, comme le Nikon Z\u00a06. L'ISO auto va de ISO\u00a0100 à « Max. pour Auto » ; en Av, TutoPhoto ne le fait monter que si la vitesse passerait sous la vitesse minimale, un réglage du Nikon Z\u00a06 que le manuel de l'EOS\u00a0R50 ne décrit pas. Limite de TutoPhoto : sa mesure de la lumière donne la même valeur où que tu vises (toute la scène vaut 12,5\u00a0IL), et tu ne peux pas choisir de mode de mesure. Non simulés : le mode\u00a0P, la pose longue (BULB).",
   releaseFpsShort: "vps",
-  // Réglages par défaut du Z 6, page « Defaults » [nikon-z6-defaults] : « CL mode shooting speed 3 fps », « Self-timer delay 10 s ».
+  // Cadences du manuel de l'EOS R50 [canon-eos-r50-drive-fr], avec le mode d'obturation « 1 rideau élec. » ; les
+  // 20 vues au plus sont une limite de TutoPhoto (ui/shutter.ts, MAX_BURST).
   releaseNote:
-    "Termes et cadences du manuel du Nikon Z 6 (12 vues par seconde en Continu H (étendu) pour le JPEG). En rafale, maintiens le déclencheur appuyé : une vue par intervalle, jamais plus vite que la durée de pose ; en AF-C, la mise au point est refaite à chaque vue, en AF-S elle reste celle de la première. TutoPhoto calcule au plus 20 vues par rafale, pour le temps de calcul ; le Z 6 en accepte jusqu'à 200 (réglage d2). Réglages par défaut du Z 6 : 3 vues par seconde en Continu L, 10 s pour le retardateur.",
+    "Modes et cadences du manuel de l'EOS\u00a0R50, avec le mode d'obturation « 1 rideau élec. » : environ 3,0, 7,6 et 12 photos par seconde au maximum (12 à 1/1000 s ou plus rapide, entre autres conditions) ; l'obturateur électronique, plus rapide, n'est pas simulé, ni le retardateur en continu. En rafale, maintiens le déclencheur appuyé : une vue par intervalle, jamais plus vite que la durée de pose ; en AF Servo, la mise au point est refaite à chaque vue, en One-Shot elle reste celle de la première. TutoPhoto calcule au plus 20 vues par rafale, pour le temps de calcul.",
   burstCount: "Rafale :",
   burstFrame: "vue",
   burstFrames: "vues",

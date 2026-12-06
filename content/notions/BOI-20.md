@@ -15,7 +15,7 @@ Le simulateur n'a ni touches ni molettes à personnaliser : l'exercice se fait a
 
 Changer de collimateur et d'ISO sans quitter le viseur.
 
-- **Essaie d'abord sans rien changer.** L'œil au viseur, en AF point sélectif, déplace le collimateur d'un coin du cadre à l'autre (MAP-19), puis passe de 100 à 800 ISO. Note ce qui t'oblige à quitter le viseur ou à chercher une touche.
+- **Essaie d'abord sans rien changer.** L'œil au viseur, en 1 collimateur AF, déplace le collimateur d'un coin du cadre à l'autre (MAP-19), puis passe de 100 à 800 ISO. Note ce qui t'oblige à quitter le viseur ou à chercher une touche.
 - **Attribue ce qui manque.** Par exemple, sur l'EOS R50, « Régler le coll. AF au centre » sur la touche bas, qui n'a pas de fonction au départ, et la sensibilité ISO sur la bague de commande, si ton objectif en a une ; sur le Z 6, « Sélectionner point AF central » au centre du sélecteur secondaire ; sur l'A6000, regarde ce que propose « Réglag. touche perso » pour la touche personnalisée.
 - **Refais l'essai.** Même parcours, l'œil au viseur : le collimateur dans un coin, retour au centre, 100 puis 800 ISO. Est-ce plus rapide ? Garde le réglage seulement s'il t'aide.
 - **Note tes changements** sur une fiche dans ton sac, avec la façon de revenir au réglage de départ.

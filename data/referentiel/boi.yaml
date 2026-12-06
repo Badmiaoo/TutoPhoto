@@ -72,7 +72,7 @@ notions:
       simulator: "Alerte de vitesse trop lente"
       exercise: "Portrait fond flou sans bougé"
     situations: [SIT-01, SIT-11, SIT-13]
-    sources: [nikon-z6-mode-dial, nikon-z6-mode-dial-fr, nikon-z6-indicators, nikon-z6-indicators-fr, sony-a6000-aperture-priority-fr, canon-eos-r50-av-fr]
+    sources: [nikon-z6-mode-dial, nikon-z6-mode-dial-fr, nikon-z6-indicators, nikon-z6-indicators-fr, sony-a6000-aperture-priority-fr, canon-eos-r50-av-fr, canon-eos-r50-specifications-fr]
     terms:
       - brand: nikon
         body: "Nikon Z 6"
@@ -173,7 +173,7 @@ notions:
         sources: [sony-a6000-drive-fr]
       - brand: canon
         body: "Canon EOS R50"
-        names: ["mode d'acquisition", "Vue par vue", "Prise de vue en continu à vitesse élevée", "Retardateur : 10 secondes"]
+        names: ["mode d'acquisition", "Vue par vue", "Prise de vue en continu à vitesse élevée +", "Prise de vue en continu à vitesse élevée", "Prise de vue en rafale à faible vitesse", "Retardateur : 10 secondes", "Retardateur : 2 secondes"]
         sources: [canon-eos-r50-drive-fr]
     since: v0.1
   - id: BOI-13

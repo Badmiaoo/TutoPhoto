@@ -28,7 +28,7 @@ Comment une mesure multizone reconnaît une scène de neige, et de combien elle 
 
 ## Exercice
 
-La fiche du référentiel propose de corriger cinq scènes piégeuses dans le simulateur ; TutoPhoto ne les a pas, l'exercice se fait sur le papier. Pour chaque scène, l'appareil est en mode A, sans correction, avec sa mesure multizone sauf en scène 5 : va-t-il sous-exposer ou surexposer, et dans quel sens corriger ?
+La fiche du référentiel propose de corriger cinq scènes piégeuses dans le simulateur ; TutoPhoto ne les a pas, l'exercice se fait sur le papier. Pour chaque scène, l'appareil est en mode Av, sans correction, avec sa mesure multizone sauf en scène 5 : va-t-il sous-exposer ou surexposer, et dans quel sens corriger ?
 - Scène 1 : un champ de neige au soleil remplit le cadre.
 - Scène 2 : un cheval noir remplit le cadre.
 - Scène 3 : un cheval blanc remplit le cadre.

@@ -103,7 +103,7 @@ test("réglages courants : la photo suit ce que retient l'appareil, avec le boî
   const s = settings({ exposureMode: "A", autoIso: true, aperture: aperture("4"), iso: iso("100"), compensation: 3, focalIndex: FOCAL_LENGTHS.indexOf(50) });
   assert.equal(s.shutter, shutterIndexOf("1/100"));
   const current = currentSettings(s, FRAME, PARK_EV100);
-  assert.equal(current.summary, "A · f/4 · 1/200 s · ISO 100 (auto) · corr. +1,0 IL · 50 mm");
+  assert.equal(current.summary, "Av · f/4 · 1/200 s · ISO 100 (auto) · corr. +1,0 IL · 50 mm");
   assert.deepEqual(current.labels, { aperture: "f/4", shutter: "1/200 s", iso: "ISO 100", focal: "50 mm" });
   assert.equal(current.shutterSeconds, shutterSeconds(shutterIndexOf("1/200")));
   assert.equal(current.aperture, apertureValue(aperture("4")));
@@ -114,7 +114,7 @@ test("réglages courants : la photo suit ce que retient l'appareil, avec le boî
   assert.equal(current.focalMm, 50);
   assert.equal(current.frame, FRAME);
   const plain = currentSettings({ ...s, compensation: 0 }, FRAME, PARK_EV100);
-  assert.equal(plain.summary, "A · f/4 · 1/400 s · ISO 100 (auto) · 50 mm");
+  assert.equal(plain.summary, "Av · f/4 · 1/400 s · ISO 100 (auto) · 50 mm");
   assert.equal(plain.labels.shutter, "1/400 s");
 });
 
@@ -133,7 +133,7 @@ test("réglages courants : en S, l'ouverture que retient l'appareil ; en M avec 
     focalIndex: FOCAL_LENGTHS.indexOf(50),
   });
   const inS = currentSettings(shutterPriority, FRAME, PARK_EV100);
-  assert.equal(inS.summary, "S · f/4 · 1/400 s · ISO 100 · 50 mm");
+  assert.equal(inS.summary, "Tv · f/4 · 1/400 s · ISO 100 · 50 mm");
   assert.equal(inS.labels.aperture, "f/4");
   assert.equal(inS.aperture, apertureValue(aperture("4")));
   // En M à f/8 (a = 15) et 1/400 s, ISO auto : i = 6,5, d'où ISO 400 (i = 6), l'ISO choisi étant ISO 100.

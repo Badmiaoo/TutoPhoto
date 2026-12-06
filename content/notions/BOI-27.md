@@ -11,7 +11,7 @@
 
 ## Simulateur
 
-- **Les noms du Nikon Z 6.** TutoPhoto affiche les noms du manuel du Z 6 : « A : Auto à priorité ouverture » et « S : Auto à priorité vitesse » dans la fenêtre « Exposition », « AF-S : AF ponctuel », « AF point sélectif », « Vue par vue ». La fenêtre « Boîtier simulé » le dit : le boîtier a le capteur de l'EOS R50, mais les noms des modes et des menus restent pour l'instant ceux du Z 6. C'est un choix de TutoPhoto ; il n'a pas de mode de mesure.
+- **Les noms du Canon EOS R50.** Depuis la version 1.0.126, TutoPhoto affiche les noms du manuel de l'EOS R50, le boîtier dont il simule le capteur : « Av : Priorité à l'ouverture » et « Tv : Priorité à l'obturation » dans la fenêtre « Exposition », « Autofocus One-Shot » et « AF Servo », « 1 collimateur AF » et « AF zone complète » dans la fenêtre « Mise au point », « Prise de vue en continu à vitesse élevée » dans celle du mode d'acquisition. Les formes courtes des boutons (« One-Shot · 1 collimateur », « Rafale rapide · 7,6 vps ») sont de TutoPhoto. Il n'a pas de mode de mesure. Les noms de Nikon ou de Sony, au choix, viendront dans une version suivante.
 
 ## Exercice
 
@@ -19,7 +19,7 @@
 
 - **Cherche.** Dans le manuel de ton boîtier, papier ou en ligne, trouve le nom exact de cinq réglages : la priorité à l'ouverture, la priorité à la vitesse, la mise au point d'un sujet en mouvement, la mesure sur toute l'image, la prise de vue en rafale. Note aussi où chacun se règle : molette, touche ou menu.
 - **Vérifie sur le boîtier.** Règle chacun des cinq, puis remets tes réglages habituels.
-- **Traduis dans TutoPhoto.** Dans la fenêtre « Exposition », choisis « A : Auto à priorité ouverture » ; avec le bouton de la mise au point (« AF-S · Point » au départ), choisis « AF-C : AF continu » ; avec celui du déclenchement (« Vue par vue »), choisis « Continu H ». Pour chacun, dis le nom de ta marque. La mesure sur toute l'image n'est pas dans TutoPhoto.
+- **Traduis dans TutoPhoto.** Dans la fenêtre « Exposition », choisis « Av : Priorité à l'ouverture » ; avec le bouton de la mise au point (« One-Shot · 1 collimateur » au départ), choisis « AF Servo » ; avec celui du mode d'acquisition (« Vue par vue »), choisis « Prise de vue en continu à vitesse élevée ». Ce sont les noms de Canon : pour chacun, dis le nom de ta marque. La mesure sur toute l'image n'est pas dans TutoPhoto.
 - **Corrigé pour un Canon EOS R50.** Av, AF Servo, Prise de vue en continu à vitesse élevée, et Mesure évaluative pour le cinquième.
 
 ## Situation réelle

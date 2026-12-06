@@ -8,8 +8,8 @@ Chez Sony et chez Canon, le mode porte un autre nom. Le Manuel d'aide en frança
 
 ## Simulateur
 
-Dans la fenêtre « Exposition », mode S. La molette « Ouverture (auto) » est grisée et montre l'ouverture choisie ; elle clignote hors des limites de l'objectif virtuel (f/1.4 à f/22). Avec l'ISO auto, la sensibilité change quand l'ouverture ne suffit plus.
+Dans la fenêtre « Exposition », mode Tv. La molette « Ouverture (auto) » est grisée et montre l'ouverture choisie ; elle clignote hors des limites de l'objectif virtuel (f/1.4 à f/22). Avec l'ISO auto, la sensibilité change quand l'ouverture ne suffit plus.
 
 ## Exercice
 
-La fiche du référentiel demande de figer un enfant qui court en fin de journée ; dans le parc, c'est le chien. Avec la focale à 50 mm, en mode S à 1/1250 s, AF-C, AF zone automatique et « Détection des animaux », réussis le défi SIT-06. Puis passe à 1/4000 s, sans ISO auto et à ISO 100 : l'ouverture clignote à f/1.4, la photo est sous-exposée (l'indicateur passe à −0,5 IL) ; active l'ISO auto et recommence. À 1/1000 s, le chien laisse une traînée au-delà de la limite : voir MES-10.
+La fiche du référentiel demande de figer un enfant qui court en fin de journée ; dans le parc, c'est le chien. Avec la focale à 50 mm, en mode Tv à 1/1250 s, AF Servo, AF zone complète et « Animaux », réussis le défi SIT-06. Puis passe à 1/4000 s, sans ISO auto et à ISO 100 : l'ouverture clignote à f/1.4, la photo est sous-exposée (l'indicateur passe à −0,5 IL) ; active l'ISO auto et recommence. À 1/1000 s, le chien laisse une traînée au-delà de la limite : voir MES-10.

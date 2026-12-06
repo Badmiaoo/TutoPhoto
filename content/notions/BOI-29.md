@@ -10,7 +10,7 @@
 
 ## Simulateur
 
-Après chaque photo, l'écran de revue la montre entière, avec une légende : réglages, boîtier, mode AF et distance de mise au point (« mise au point verrouillée à … m » en AF-S).
+Après chaque photo, l'écran de revue la montre entière, avec une légende : réglages, boîtier, mode AF et distance de mise au point (« mise au point verrouillée à … m » en AF One-Shot).
 
 - **La loupe.** Touche la photo : TutoPhoto calcule une fenêtre à 100 % centrée sur le point touché, un pixel de la photo pour un pixel de la page. Touche-la de nouveau pour te déplacer ; « Photo entière » revient à la photo réduite.
 - **Infos.** Le bouton « Infos » passe de la photo seule aux histogrammes, puis aux hautes lumières (MES-06, MES-07) ; avec la loupe, ils portent sur la partie affichée, comme sur le Z 6.
@@ -20,7 +20,7 @@ Après chaque photo, l'écran de revue la montre entière, avec une légende : r
 
 La fiche du référentiel propose de trier cinq photos nettes ou floues, en lecture, sans ordinateur. Dans TutoPhoto, trois photos suffisent ; avec ton boîtier, fais-en cinq.
 
-- **Dans TutoPhoto, prépare.** Recharge la page. Dans la fenêtre « Exposition », choisis « A : Auto à priorité ouverture » et règle f/2.8 ; laisse ISO 100 et passe la focale à 35 mm. Au départ, la mise au point est en « AF-S : AF ponctuel » et « AF point sélectif ».
+- **Dans TutoPhoto, prépare.** Recharge la page. Dans la fenêtre « Exposition », choisis « Av : Priorité à l'ouverture » et règle f/2.8 ; laisse ISO 100 et passe la focale à 35 mm. Au départ, la mise au point est en « Autofocus One-Shot » et « 1 collimateur AF ».
 - **Photo 1.** Touche le visage de Dennis, l'homme en costume gris, dans le viseur : la mise au point se verrouille à 6,3 m, et la vue de dessus donne une zone nette de 5,0 m à 8,5 m. Déclenche.
 - **Photo 2.** Touche la poubelle, à droite : la mise au point se verrouille à 10,1 m, zone nette de 7,2 m à 17,4 m ; Dennis, à 6,3 m, en sort. Déclenche.
 - **Photo 3.** Garde ce verrou et passe à f/8 : la zone nette va de 4,7 m à l'infini ; Dennis y entre. Déclenche.

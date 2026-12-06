@@ -11,7 +11,7 @@ Les obstacles : Nikon dit que l'appareil peut perdre les sujets qui « se dépla
 
 La sensibilité du suivi : sur le Z 6, le réglage a3, « Suivi MAP avec Lock-On », règle la réactivité « lorsqu'un objet passe entre le sujet et l'appareil photo en mode de mise au point AF-C », de 5 (Différée) à 1 (Rapide). « Plus la valeur est élevée, plus la réponse est lente et moins vous risquez de perdre la mise au point sur votre sujet d'origine. Plus la valeur est basse, plus la réponse est rapide et plus vous risquez de déplacer la mise au point sur des objets traversant le champ. » En AF zone automatique, 2 et 1 valent 3 ([Nikon, « a3 : Suivi MAP avec Lock-On »](https://onlinemanual.nikonimglib.com/z7_z6/fr/09_menu_guide_05_a03.html), relu le 6 décembre 2026). Les menus AF de l'EOS R50 n'ont pas de réglage de ce genre ([Canon, « Menus de l'onglet : AF (photos) »](https://cam.start.canon/fr/C011/manual/html/UG-06_AF-Drive_0020.html), relu le 6 décembre 2026). Pour l'A6000, je n'ai trouvé dans la liste des pages de son [manuel d'aide](https://helpguide.sony.net/mig/Z001924A11/FR/index.html) (relue le 6 décembre 2026) qu'un réglage pour les films, « Durée Suivi AF (film) » : pour les photos, je ne sais pas.
 
-**Dans TutoPhoto.** Le simulateur ne suit que les visages et les yeux, en AF zone automatique (fiche MAP-09), sans réglage de sensibilité : cette fiche se travaille avec ton boîtier.
+**Dans TutoPhoto.** Le simulateur ne suit que les visages et les yeux, en AF zone complète (fiche MAP-09), sans réglage de sensibilité : cette fiche se travaille avec ton boîtier.
 
 ## Exercice
 

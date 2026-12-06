@@ -21,9 +21,9 @@
 Une personne en vêtements noirs devant un mur blanc, qui remplit presque tout le cadre ; au soleil, éclairée de face, ou à l'ombre d'un ciel couvert. Sensibilité fixe, sans ISO auto : en mode M, l'ISO auto règle lui-même l'exposition standard (manuel de l'EOS R50, « M : Exposition manuelle »).
 - **Photo 1, la cellule** : mode A, mesure évaluative (matricielle chez Nikon, Multi chez Sony), sans correction, depuis ta place.
 - **Photo 2, la carte grise** : mode M. Fais tenir la carte devant la personne, dans sa lumière ; au soleil, verticale, tournée à mi-chemin entre le soleil et toi. En mesure spot, vise la carte et règle ouverture et vitesse pour mettre l'indicateur à 0 ; au soleil, ajoute le demi-IL de Kodak : ton boîtier avance sans doute par tiers, fais une photo à +1/3 et une à +2/3 (cet arrondi est un choix de TutoPhoto). Puis cadre la personne et déclenche sans toucher aux réglages. Sans carte et par beau soleil, prends la règle du f/16 (EXP-11).
-- **Photo 3, la contre-épreuve** : si la personne peut passer un vêtement blanc, refais une photo en mode A comme la photo 1, et une en mode M avec les réglages de la photo 2.
+- **Photo 3, la contre-épreuve** : si la personne peut passer un vêtement blanc, refais une photo en mode Av comme la photo 1, et une en mode M avec les réglages de la photo 2.
 
 Compare à l'écran, avec l'histogramme (MES-06). Ce que tu dois voir, d'après les sources :
 - **Photo 1** : la cellule voit surtout du blanc ; elle tire le mur vers le gris, comme le chat blanc de Sekonic. De combien ? Aucune page lue ne le dit pour cette scène ; la mesure multizone peut corriger en partie (MES-01).
 - **Photo 2** : le mur reste clair, les vêtements restent sombres.
-- **Photo 3** : en mode A, la mesure change avec le vêtement ; les réglages de la photo 2 restent bons, puisque la lumière, elle, n'a pas changé.
+- **Photo 3** : en mode Av, la mesure change avec le vêtement ; les réglages de la photo 2 restent bons, puisque la lumière, elle, n'a pas changé.

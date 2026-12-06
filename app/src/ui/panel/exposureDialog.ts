@@ -10,7 +10,7 @@ import { COMPENSATION_RANGE, type ExposureMode, type ResolvedExposure } from "..
 import { MAX_ISO_FIRST, type SettingsStore } from "../../camera/settings";
 import { t } from "../../texts";
 import { openDialog } from "../dialogs";
-import { chosenExposure, compensationText, dialLabel, limitSentence } from "./state";
+import { chosenExposure, compensationText, dialLabel, limitSentence, modeShort } from "./state";
 
 /** Écart maximal affiché par la cellule, en IL. */
 const METER_RANGE = 3;
@@ -53,7 +53,7 @@ export class ExposureDialog {
     const sign = indicator > 0.05 ? "+" : indicator < -0.05 ? "−" : "";
     const amount = Math.abs(indicator).toFixed(1);
     const correction = s.compensation !== 0 ? ` · ${tr("compensationShort")} ${compensationText(s.compensation)}` : "";
-    const meterText = `${s.exposureMode} · ${sign}${amount.replace(".", ",")} ${tr("meterUnit")}${correction}`;
+    const meterText = `${modeShort(s.exposureMode)} · ${sign}${amount.replace(".", ",")} ${tr("meterUnit")}${correction}`;
     this.el.meterValue.textContent = meterText;
     this.el.meterValue.classList.toggle("flashing", resolved.flashing !== null);
     // Nom accessible : le texte affiché, puis ce que le bouton ouvre (constat INT-15 de l'audit, version 0.4.7) ; avant,
