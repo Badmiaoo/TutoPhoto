@@ -95,6 +95,7 @@ notions:
       simulator: "Scène HDR, capteur limité, zones écrêtées signalées"
       exercise: "Choisir quoi sacrifier dans un contre-jour"
     situations: [SIT-03, SIT-10, SIT-32]
+    sources: [wikipedia-dynamic-range, canon-eos-r50-hdr-mode-fr, canon-eos-r50-playback-info-fr, dpreview-iso-invariance, canon-eos-r50-highlight-tone-priority-fr, nikon-z6-metering-fr, sony-a6000-dro-fr, photonstophotos-read-noise]
     since: v0.1
   - id: EXP-10
     title: "Exposition voulue"
