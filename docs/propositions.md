@@ -2027,3 +2027,6 @@ Choix de la version 1.0.120 (fiches des bases) :
 
 Choix de la version 1.0.121 (fiches des bases) :
 1. CMP-12 (enfreindre les règles) seule, avec une section « Activité » écrite (pas de page d'activité) : l'exercice du collimateur central et d'une seule focale d'Okajima (Canon Asie), au lieu des comparaisons commentées du référentiel ; la focale de 24 mm proposée et le repère « une règle enfreinte exprès se justifie en une phrase » sont des choix de TutoPhoto, dits dans la fiche.
+
+Choix de la version 1.0.122 (fiches des bases) :
+1. OPT-03 (équivalences entre formats) seule, avec une section « Simulateur » sur le seul EOS R50 au lieu des « deux boîtiers côte à côte » du référentiel : le plein format de l'exercice est calculé (flou acceptable 43,3 ÷ 1500), pour que l'exercice survive au boîtier unique ; les limites (ISO 100 minimum, ouverture de l'objectif) sont des déductions de TutoPhoto, dites dans la fiche.

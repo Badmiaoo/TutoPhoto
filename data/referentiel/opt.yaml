@@ -33,8 +33,7 @@ notions:
       simulator: "Deux boîtiers côte à côte"
       exercise: "Reproduire sur APS-C une photo plein format"
     situations: [SIT-01]
-    todo:
-      - "Sourcer les affirmations à la rédaction de la fiche (audit A du 7 novembre 2026)."
+    sources: [wikipedia-image-sensor-format, canon-snapshot-full-frame-vs-aps-c, canon-eos-r50-specifications-fr]
     since: v0.1
   - id: OPT-04
     title: "Familles d'objectifs"
