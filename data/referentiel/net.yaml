@@ -55,6 +55,7 @@ notions:
       simulator: "Sources floues rendues selon l'ouverture et le diaphragme"
       exercise: "Obtenir des boules de lumière rondes"
     situations: [SIT-17, SIT-27, SIT-34]
+    sources: [canon-asia-bokeh-circles-faq, canon-asia-aperture-blades-faq, nikonusa-bokeh-beginners]
     since: v0.1
   - id: NET-06
     title: "Distance sujet-fond"
