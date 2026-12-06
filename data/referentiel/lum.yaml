@@ -108,7 +108,7 @@ notions:
       simulator: "Modes de flash du boîtier virtuel, mémorisation de la puissance"
       exercise: "Flash discret sur un portrait en intérieur"
     situations: [SIT-25, SIT-34]
-    sources: [nikon-zr-fv-lock]
+    sources: [canon-snapshot-flash-9-steps, canon-snapshot-ettl-ii, canon-snapshot-flash-too-bright, canon-eos-r50-flash-settings-fr, canon-eos-r50-builtin-flash-fr, canon-eos-r50-specifications-fr, nikon-z6-flash-control-mode-fr, nikon-z6-fv-lock-fr, sony-a6000-help-guide-fr, sony-a6000-flash-compensation-fr]
     since: v0.1
   - id: LUM-11
     title: "Synchronisation"

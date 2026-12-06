@@ -12,6 +12,25 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.0.90] - 2026-12-06
+
+Fiches courtes des bases, ligne 1 de la file de la V2 : une notion N2 de la lumière, le flash TTL ou manuel. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
+
+### Ajouté
+
+- Fiche LUM-10 (flash TTL ou manuel) : le TTL dose l'éclair par un pré-éclair mesuré à travers l'objectif ; le manuel garde la puissance choisie, et la distance compte ; ce qui trompe le TTL ; mémoriser la puissance du flash avant de recadrer (EOS R50, Z 6 ; rien de tel dans le manuel de l'α6000). Pas de section « Simulateur » : il n'a pas de flash. Exercice : un portrait au flash discret chez soi, en TTL, avec mémorisation, puis en manuel à deux distances.
+- `data/sources.yaml` : quatre entrées (Canon Asie, deux articles sur le flash ; manuel du Z 6 en français, mode de contrôle du flash et mémorisation FV).
+
+### Modifié
+
+- `data/referentiel/lum.yaml` : les sources de LUM-10 ; `data/sources.yaml` : cinq entrées relues (manuel de l'EOS R50 : flash intégré, réglages du flash, caractéristiques techniques ; manuel de l'α6000 : sommaires, correction du flash).
+
+### Retiré
+
+- `data/sources.yaml` : l'entrée du Nikon ZR en anglais sur la mémorisation FV, remplacée par celle du Z 6 en français.
+
+Essais : `scripts/validate.py`, `npm run build`, `scripts/changelog.py check` et `scripts/check_public.py --commits all` sans problème ; les citations des entrées comparées au texte des pages lues. La CI joue « routine (pages) ». Aucun agent.
+
 ## [1.0.89] - 2026-12-06
 
 Fiches courtes des bases, ligne 1 de la file de la V2 : une notion N2 de la lumière, le flash de débouchage. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
@@ -4848,6 +4867,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.0.90]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.89...v1.0.90
 [1.0.89]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.88...v1.0.89
 [1.0.88]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.87...v1.0.88
 [1.0.87]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.86...v1.0.87
