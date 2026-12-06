@@ -12,6 +12,22 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.0.111] - 2026-12-06
+
+Fiches courtes des bases, ligne 1 de la file de la V2 : la deuxième notion N3 dans le périmètre, la mesure incidente. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
+
+### Ajouté
+
+- Fiche MES-11 (mesure incidente) : un posemètre à main mesure la lumière qui tombe sur le sujet, pas celle qu'il renvoie, et garde les tons clairs et sombres ; il se tient à la place du sujet, le dôme vers l'appareil, dans la même lumière ; ses limites (le sujet lointain, le soleil couchant) ; sans posemètre, la carte grise mesurée au spot, d'après la notice de Kodak rapportée par Wikipedia. Pas de section « Simulateur » : la mesure du simulateur vaut pour toute la scène, ce que la fiche dit comme une déduction. Exercice : une personne en noir devant un mur blanc, mesure de la cellule contre mesure sur une carte grise, puis la contre-épreuve en blanc.
+- `data/sources.yaml` : deux entrées (deux articles de Sekonic, dont un de Jim Zuckerman).
+
+### Modifié
+
+- `data/referentiel/mes.yaml` : les sources de MES-11.
+- `data/sources.yaml` : Wikipedia, « Light meter », relue pour MES-11.
+
+Essais : `scripts/validate.py`, `npm run build`, `scripts/changelog.py check` et `scripts/check_public.py --commits all` sans problème ; les citations des entrées comparées au texte des pages lues, celles du manuel de l'EOS R50 relues dans ses pages. La CI joue « routine (pages) ». Aucun agent.
+
 ## [1.0.110] - 2026-12-06
 
 Fiches courtes des bases, ligne 1 de la file de la V2 : la première notion N3 dans le périmètre, exposer à droite. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
@@ -5199,6 +5215,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.0.111]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.110...v1.0.111
 [1.0.110]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.109...v1.0.110
 [1.0.109]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.108...v1.0.109
 [1.0.108]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.107...v1.0.108

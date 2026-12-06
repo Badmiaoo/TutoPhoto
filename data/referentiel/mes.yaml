@@ -116,6 +116,7 @@ notions:
       simulator: "Posemètre à main virtuel, valeur incidente notée dans la scène"
       exercise: "Exposer une personne en noir sur fond blanc"
     situations: [SIT-02, SIT-04]
+    sources: [wikipedia-light-meter, sekonic-benefits-light-metering, sekonic-common-metering-mistakes, canon-eos-r50-m-fr, canon-eos-r50-metering-fr]
     since: v0.1
   - id: MES-12
     title: "Mesure spot liée au collimateur"
