@@ -1816,3 +1816,6 @@ Choix de la version 1.0.50 (fiches des bases) :
 
 Choix de la version 1.0.51 (fiches des bases) :
 1. EXP-10 (exposition voulue) seule, avec une section « Simulateur » (la correction de −1 à +1 IL mesurée dans le site, la scène n'ayant qu'une lumière et une mesure uniforme). Le parc n'a ni coucher de soleil ni sujet blanc ou noir : l'exercice du référentiel (silhouette sur un ciel coloré) se fait sur son boîtier, complété d'un sujet blanc et d'un sujet noir, d'après la leçon 3 de Canon.
+
+Choix de la version 1.0.52 (fiches des bases) :
+1. MAP-12 (priorité au déclenchement ou à la mise au point) seule, sans section « Simulateur » : l'autofocus du simulateur ne rate jamais. Aucune page lue ne conseille un réglage pour un mariage ou un oiseau en vol : l'exercice du référentiel est remplacé par un essai sur une surface unie (d'après la liste de Canon des conditions difficiles pour l'autofocus) et par un choix pour le rugby, d'après Nikon États-Unis.
