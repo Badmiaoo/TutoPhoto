@@ -1,0 +1,21 @@
+# BOI-11 · Modes personnalisés
+
+## Explication
+
+- **L'idée.** Tu enregistres une configuration que tu utilises souvent, puis tu la retrouves d'un geste, par une position du sélecteur de mode ([Nikon, manuel en ligne Z 7/Z 6, « Sélecteur de mode »](https://onlinemanual.nikonimglib.com/z7_z6/fr/06_shooting_controls_01.html), relu le 6 décembre 2026). Une configuration par situation : une pour l'action, une pour le paysage.
+- **Sur le Nikon Z 6 : U1, U2 et U3.** Mets le sélecteur sur le mode voulu, règle l'appareil, puis menu Configuration, « Enregistrer réglages utilisateur », et choisis U1, U2 ou U3. Sont enregistrés les menus Prise de vue photo et vidéo, les réglages personnalisés, le mode, la vitesse (modes S et M), l'ouverture (modes A et M), le décalage du programme, la correction d'exposition et la correction du flash. Le mode de déclenchement, lui, n'est pas enregistré, ni quelques options de menu, comme la zone d'image. Le sélecteur sur U1, U2 ou U3 rappelle les derniers réglages enregistrés à cette position ; « Réinitialiser régl. utilisateur » remet une position à ses valeurs par défaut, en mode P (Nikon).
+- **Sur le Sony A6000 : MR.** MENU, « Réglages de prise de vue », « Mémoire », puis un numéro : jusqu'à 3 configurations, avec le mode, l'ouverture, la vitesse et les réglages de prise de vue ; le décalage du programme ne s'enregistre pas ([Sony, manuel d'aide de l'A6000, « Mémoire »](https://helpguide.sony.net/mig/Z001924A11/FR/contents/TP0000227017.html), lu le 6 décembre 2026). Pour les rappeler, mets le sélecteur de mode sur MR et choisis le numéro avec la molette de commande. Les réglages rappelés remplacent ceux que tu avais : vérifie les indications à l'écran avant de déclencher ([Sony, manuel d'aide de l'A6000, « Rappel de mémoire »](https://helpguide.sony.net/mig/Z001924A11/FR/contents/TP0000227136.html), lu le 6 décembre 2026). Pour changer une configuration, enregistre-la de nouveau sous le même numéro (Sony, « Mémoire »).
+- **Sur le Canon EOS R50 : le mode C, pour la vidéo seulement.** Il enregistre les réglages du mode vidéo ([Canon, manuel de l'EOS R50, « Mode de prise de vue personnalisée (Mode C) »](https://cam.start.canon/fr/C011/manual/html/UG-09_Set-up_0250.html), lu le 6 décembre 2026), et le mode vidéo ne prend pas de photos ([Canon, manuel de l'EOS R50, « Enregistrement vidéo »](https://cam.start.canon/fr/C011/manual/html/UG-05_Shooting-2_0030.html), lu le 6 décembre 2026). Pour les photos, l'EOS R50 n'a donc pas de mode personnalisé (déduction de TutoPhoto, d'après ces deux pages) ; « Mon menu » regroupe au moins les réglages que tu changes souvent (BOI-20).
+- **Une configuration se tient à jour.** Quand tu remets le sélecteur sur U1, le Z 6 reprend les derniers réglages enregistrés à cette position (Nikon) : un réglage changé sans l'enregistrer ne reste donc pas (lecture de TutoPhoto). Le mode C de l'EOS R50 a une option « Mise à jour auto » qui, active, garde les changements faits pendant la prise de vue (Canon).
+
+Le simulateur n'a pas de mode personnalisé : l'exercice se fait avec ton boîtier.
+
+## Exercice
+
+Créer une configuration action et une configuration paysage.
+
+- **Action**, d'après la recette de la situation SIT-06 (un enfant ou un chien qui court) : mode S à 1/1000 s (BOI-08), AF-C (MAP-04), zone AF automatique avec la détection des sujets (MAP-05, MAP-09). Enregistre-la sous U1, ou sous le numéro 1 de « Mémoire ».
+- **Paysage**, d'après l'exercice de la fiche de l'hyperfocale (NET-03) : mode A à f/8 (BOI-07) ; pour faire le point à l'endroit choisi, AF ponctuel et un seul collimateur (MAP-04, MAP-06 ; choix de TutoPhoto). Enregistre-la sous U2, ou sous le numéro 2.
+- **Rappelle-les.** Passe de l'une à l'autre au sélecteur de mode, et vérifie à l'écran le mode, la vitesse ou l'ouverture, le mode AF. Sur le Z 6, règle la rafale à la main pour l'action (BOI-12) : le mode de déclenchement n'est pas enregistré.
+- **Change un réglage** dans la configuration action, 1/2000 s au lieu de 1/1000 s, tourne le sélecteur sur un autre mode, puis reviens : quelle vitesse retrouves-tu ? Pour garder 1/2000 s, enregistre de nouveau.
+- **Sur l'EOS R50**, sans mode personnalisé pour les photos : note les deux configurations sur une fiche dans ton sac, et mets dans « Mon menu » les réglages de menu que tu changes en passant de l'une à l'autre.

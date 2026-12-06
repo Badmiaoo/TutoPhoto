@@ -12,6 +12,23 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.0.76] - 2026-12-06
+
+Fiches courtes des bases, ligne 1 de la file de la V2 : deux notions N2 du boîtier, personnaliser les commandes et les modes personnalisés. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
+
+### Ajouté
+
+- Fiche BOI-20 (personnaliser les commandes) : attribuer une fonction à une touche, sur l'EOS R50 (« Personnaliser les touches », bague de commande), le Z 6 (réglage f2) et l'A6000 (« Réglag. touche perso ») ; le menu rapide et « Mon menu » ; noter ce qu'on change. Exercice avec son boîtier : changer de collimateur et d'ISO sans quitter le viseur, avant et après une touche attribuée.
+- Fiche BOI-11 (modes personnalisés) : U1 à U3 du Z 6, ce qu'ils gardent et ce qu'ils oublient (le mode de déclenchement) ; « Mémoire » et MR de l'A6000 ; le mode C de l'EOS R50, pour la vidéo seulement. Exercice avec son boîtier : une configuration action (recette de SIT-06) et une paysage (exercice de NET-03). Pas de section « Simulateur » dans les deux fiches : il n'a ni touches à attribuer ni mode personnalisé.
+- `data/sources.yaml` : neuf entrées des manuels de l'EOS R50 (contrôles rapides, Mon menu, mode C, enregistrement vidéo), du Z 6 (réglage f1) et de l'A6000 (touches personnalisées, bouton Fn, Mémoire, Rappel de mémoire).
+
+### Modifié
+
+- `data/referentiel/boi.yaml` : les sources de BOI-20 et de BOI-11.
+- `data/sources.yaml` : les entrées des pages de l'EOS R50 (fonctions personnalisées) et du Z 6 (réglage f2, sélecteur de mode, commande ISO) complétées.
+
+Essais : `scripts/validate.py`, `npm run build`, `scripts/changelog.py check` et `scripts/check_public.py --commits all` sans problème ; les citations des libellés et des fiches comparées au texte des pages lues. La CI joue « routine (pages) ». Aucun agent.
+
 ## [1.0.75] - 2026-12-06
 
 Fiches courtes des bases, ligne 1 de la file de la V2 : une notion N2 de la composition, le cadre dans le cadre et les motifs. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
@@ -4632,6 +4649,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.0.76]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.75...v1.0.76
 [1.0.75]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.74...v1.0.75
 [1.0.74]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.73...v1.0.74
 [1.0.73]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.72...v1.0.73

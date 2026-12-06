@@ -151,7 +151,7 @@ notions:
       simulator: "Sauvegarde et rappel de configurations"
       exercise: "Créer une configuration action et une paysage"
     situations: [SIT-06, SIT-10]
-    sources: [nikon-z6-mode-dial-fr]
+    sources: [nikon-z6-mode-dial-fr, sony-a6000-memory-fr, sony-a6000-memory-recall-fr, canon-eos-r50-mode-c-fr, canon-eos-r50-movie-recording-fr, canon-eos-r50-my-menu-fr]
     since: v0.1
   - id: BOI-12
     title: "Modes d'entraînement"
@@ -252,6 +252,7 @@ notions:
       simulator: "Assignation des touches du boîtier virtuel"
       exercise: "Changer de collimateur et d'ISO sans quitter le viseur"
     situations: [SIT-06, SIT-15]
+    sources: [canon-eos-r50-custom-buttons-fr, nikon-z6-f2-fr, nikon-z6-iso-button-fr, sony-a6000-custom-key-fr, canon-eos-r50-quick-control-custom-fr, nikon-z6-f1-fr, sony-a6000-fn-button-fr, canon-eos-r50-my-menu-fr]
     since: v0.1
   - id: BOI-21
     title: "Formater sa carte"
