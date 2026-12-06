@@ -12,6 +12,21 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.0.55] - 2026-12-06
+
+Fiches courtes des bases, ligne 1 de la file de la V2 : une notion N2 de la mise au point, le découplage AF. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
+
+### Ajouté
+
+- Fiche MAP-11 (découplage AF) : la mise au point confiée à une touche sous le pouce, par le réglage a7 et la commande AF-ON du Nikon Z 6, « Personnaliser les touches » de l'EOS R50, « AF par déclenc. » et « AF activé » de l'A6000 ; ce que ça change, d'après un article de Canon SNAPSHOT et un de Nikon États-Unis. Sans section « Simulateur » : le simulateur n'a pas de touche AF-ON. Exercice sur son boîtier : un sujet fixe puis un sujet mobile, en AF continu, sans changer de mode.
+- `data/sources.yaml` : cinq entrées (personnalisation des touches de l'EOS R50, deux pages du manuel de l'A6000, les deux articles).
+
+### Modifié
+
+- `data/referentiel/map.yaml` : les sources de MAP-11.
+- `data/sources.yaml` : trois libellés du Z 6 complétés (a7, commandes, mise au point).
+- `docs/etat-des-travaux.md`, `docs/propositions.md` : l'état, le choix.
+
 ## [1.0.54] - 2026-12-06
 
 Fiches courtes des bases, ligne 1 de la file de la V2 : une notion N2 de l'exposition, la mesure spot liée au collimateur. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
@@ -4306,6 +4321,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.0.55]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.54...v1.0.55
 [1.0.54]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.53...v1.0.54
 [1.0.53]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.52...v1.0.53
 [1.0.52]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.51...v1.0.52
