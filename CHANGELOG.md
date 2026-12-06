@@ -12,6 +12,22 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.0.101] - 2026-12-06
+
+Fiches courtes des bases, ligne 1 de la file de la V2 : une notion N2 du mouvement, les traînées lumineuses et le light painting. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
+
+### Ajouté
+
+- Fiche MVT-08 (traînées lumineuses et light painting) : le matériel, la durée selon le trafic (10 à 20 s, 60 s ou plus quand il est faible), ISO 100 et f/11, le point de vue ; dessiner avec une lampe tournée vers l'appareil, éclairer la scène. Exercice adapté : comparer des traînées de 4, 15 et 30 s, et des lampadaires encore lisibles.
+- `data/sources.yaml` : cinq entrées (Canon Asie, SNAPSHOT, « How to Shoot Light Trails », « [Part 1] Standard Technique Using Light Trails », « Camera FAQ #10 » et « Tips to Create Light Painting Photos with Torch and Glow Sticks » ; Wikipedia, « Light painting »).
+
+### Modifié
+
+- `data/sources.yaml` : l'article SNAPSHOT sur le light painting avec l'EOS R et la page « Expositions longues (Pose longue) » de l'EOS R50, relus.
+- `data/referentiel/mvt.yaml` : les sources de MVT-08.
+
+Essais : `scripts/validate.py`, `npm run build`, `scripts/changelog.py check` et `scripts/check_public.py --commits all` sans problème ; les citations des entrées comparées au texte des pages lues. La CI joue « routine (pages) ». Aucun agent.
+
 ## [1.0.100] - 2026-12-06
 
 Fiches courtes des bases, ligne 1 de la file de la V2 : une notion N2 de l'optique, les étoiles de soleil. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
@@ -5035,6 +5051,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.0.101]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.100...v1.0.101
 [1.0.100]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.99...v1.0.100
 [1.0.99]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.98...v1.0.99
 [1.0.98]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.97...v1.0.98
