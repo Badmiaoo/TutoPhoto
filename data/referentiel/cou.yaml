@@ -63,8 +63,7 @@ notions:
       simulator: "Activité interactive, le rendu dépendant de l'écran de chacun"
       exercise: "Choisir l'espace pour le web et pour un tirage"
     situations: [SIT-10]
-    todo:
-      - "Sourcer les affirmations à la rédaction de la fiche (audit A du 7 novembre 2026)."
+    sources: [canon-eos-r50-color-space-fr, nikon-z6-color-space-fr, sony-a6000-color-space-fr, wikipedia-srgb, wikipedia-adobe-rgb, wikipedia-dci-p3, canon-snapshot-fine-art-printing-2, canon-snapshot-fine-art-printing-3, canon-snapshot-fine-art-printing-5]
     since: v0.1
   - id: COU-07
     title: "Couleur et composition"
