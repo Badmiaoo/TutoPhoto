@@ -12,6 +12,25 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.0.82] - 2026-12-06
+
+Fiches courtes des bases, ligne 1 de la file de la V2 : une notion N2 du boîtier, l'exposition multiple. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
+
+### Ajouté
+
+- Fiche BOI-33 (exposition multiple) : la « Surimpression » du Nikon Z f et du Z 6, de deux à dix vues ; les quatre modes de superposition (ajouter, moyenne, lumières, assombrir) ; la superposition affichée pour composer ; le JPEG enregistré, les pièges ; l'EOS R50 n'a pas la fonction. Pas de section « Simulateur » : il ne fait pas de surimpression. Exercice : prévoir la luminosité selon le mode, choisir le mode, essayer sur son boîtier.
+- `data/sources.yaml` : une entrée (Nikon, surimpression du Z f, en français).
+
+### Modifié
+
+- `data/referentiel/boi.yaml` : les sources et l'explication de BOI-33 (le Z f à la place du ZR) ; `data/sources.yaml` : les entrées de la surimpression du Z 6 et de la liste de l'onglet de prise de photos de l'EOS R50, relues.
+
+### Retiré
+
+- `data/sources.yaml` : l'entrée de la surimpression du Nikon ZR, en anglais, remplacée par celle du Z f, en français.
+
+Essais : `scripts/validate.py`, `npm run build`, `scripts/changelog.py check` et `scripts/check_public.py --commits all` sans problème ; les citations de la fiche et des entrées comparées au texte des pages lues. La CI joue « routine (pages) ». Aucun agent.
+
 ## [1.0.81] - 2026-12-06
 
 Fiches courtes des bases, ligne 1 de la file de la V2 : une notion N2 du boîtier, les doubles emplacements de carte. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
@@ -4724,6 +4743,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.0.82]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.81...v1.0.82
 [1.0.81]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.80...v1.0.81
 [1.0.80]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.79...v1.0.80
 [1.0.79]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.78...v1.0.79

@@ -285,11 +285,11 @@ sources:
     label: "Sony, Manuel d'aide ILCE-6000 (α6000) en français, Mise au point manuelle directe (DMF) : « Vous pouvez réaliser des réglages fins manuellement une fois la mise au point verrouillée. Vous pouvez rapidement faire la mise au point sur un sujet au lieu d'utiliser la mise au point manuelle depuis le début. Ceci se révèle pratique pour la prise de vue macro, par exemple. » ; « [Mode mise au point] → [Direct MFocus] » ; « Enfoncez le déclencheur jusqu'à mi-course pour effectuer la mise au point automatiquement. » ; « Maintenez le déclencheur enfoncé à mi-course et tournez la bague de mise au point pour obtenir une image plus nette. » ; « Lorsque vous tournez la bague de mise au point, la distance de mise au point s'affiche à l'écran. » (apostrophes typographiques par endroits dans la page ; lu le 6 décembre 2026 pour la fiche MAP-21)"
     url: "https://helpguide.sony.net/mig/Z001924A11/FR/contents/TP0000227225.html"
     read: 2026-12-06
-  - id: nikon-zr-multiple-exposure
+  - id: nikon-zf-multiple-exposure-fr
     group: "Constructeurs : manuels et pages techniques"
-    label: "Nikon ZR, Reference Guide, Multiple exposure (2 à 10 vues NEF, modes Add, Average, Lighten, Darken)"
-    url: "https://onlinemanual.nikonimglib.com/zr/en/09-03-29.html"
-    read: 2026-11-22
+    label: "Nikon, manuel en ligne du Z f en français, menu Prise de vue photo, Surimpression : « Enregistrez deux à dix vues NEF (RAW) sur une seule photo. » ; « Mode de surimpression » (« Activé (série) », « Activé (une seule photo) », « Désactivé »), « Nombre de prises de vues », « Mode de superposition » (« Ajouter » : « les vues sont superposées sans modification ; le gain n’est pas réglé » ; « Moyenne » : « Le gain de chaque vue est égal à 1 divisé par le nombre total de vues prises » ; « Lumières » ; « Assombrir »), « Enreg. photos individuelles (RAW) », « Prise de vue avec superposition », « Sélec. 1ère exposition (RAW) » ; « Les surimpressions sont enregistrées au format JPEG quelle que soit l’option sélectionnée comme qualité d’image. » ; arrêt après environ 40 secondes sans opération (environ 90 secondes dans les menus) ou à la mise en veille ; bruit possible ; réglages et infos photo de la première vue ; incompatible entre autres avec le mode automatique, le bracketing et l’intervallomètre (lu le 6 décembre 2026 pour la fiche BOI-33)"
+    url: "https://onlinemanual.nikonimglib.com/zf/fr/psm_multiple_exposure_150.html"
+    read: 2026-12-06
   - id: nikon-zr-fv-lock
     group: "Constructeurs : manuels et pages techniques"
     label: "Nikon ZR, Reference Guide, FV lock"
@@ -1697,9 +1697,9 @@ sources:
     read: 2026-11-22
   - id: nikon-z6-multiple-exposure-fr
     group: "Constructeurs : manuels et pages techniques"
-    label: "Nikon, manuel en ligne Z 7/Z 6 en français, menu Prise de vue photo, Surimpression : « Enregistrez deux à dix vues NEF (RAW) sur une seule photo. » ; modes de superposition « Ajouter », « Moyenne », « Lumières » et « Assombrir » (lu le 22 novembre 2026)"
+    label: "Nikon, manuel en ligne Z 7/Z 6 en français, menu Prise de vue photo, Surimpression : « Enregistrez deux à dix vues NEF (RAW) sur une seule photo. » ; modes de superposition « Ajouter », « Moyenne », « Lumières » et « Assombrir » (lu le 22 novembre 2026 ; relu le 6 décembre 2026 pour la fiche BOI-33)"
     url: "https://onlinemanual.nikonimglib.com/z7_z6/fr/09_menu_guide_03_28.html"
-    read: 2026-11-22
+    read: 2026-12-06
   - id: sony-a6000-metering-fr
     group: "Constructeurs : manuels et pages techniques"
     label: "Sony, Manuel d'aide ILCE-6000 (α6000) en français, Mode de mesure : « Multi » (réglage par défaut, « mesure Multi »), « Centre » (« mesure Pondération centrale ») et « Spot » (« mesure Spot ») (lu le 22 novembre 2026) ; ce qu'en tire la fiche MES-03 : Multi, « Mesure l'intensité lumineuse dans chaque zone après avoir divisé la surface totale en plusieurs surfaces et détermine l'exposition appropriée de l'ensemble de l'écran (mesure Multi). » ; Spot, « Cette fonction est utile lorsque le sujet est à contre-jour, ou que le sujet et l'arrière-plan présentent un contraste important. » (apostrophes typographiques dans la page ; relu le 29 novembre 2026) ; relu le 5 décembre 2026 pour la fiche BOI-27 ; relu le 5 décembre 2026 pour la fiche MES-02 : « Sélectionne le mode de mesure qui détermine la partie de l'écran à mesurer pour déterminer l’exposition. » ; « MENU → (Réglages de prise de vue) → [Mode de mesure] » ; relu le 6 décembre 2026 pour la fiche MES-12 : « Spot : Mesure uniquement la zone centrale (mesure Spot). »"
@@ -1927,7 +1927,7 @@ sources:
     read: 2026-12-06
   - id: canon-eos-r50-shooting-menu-list-fr
     group: "Constructeurs : manuels et pages techniques"
-    label: "Canon, manuel de l'EOS R50 en français, Prise de photos, liste « Menus de l'onglet : Prise de photos » : de « Qualité d'image » à « Performance d'affichage », dont « Bracketing de mise au point », « Réduction du bruit pour les expositions longues », « Prise de vue avec le déclenchement tactile » ; aucune fonction d'intervallomètre dans la liste (lecture de TutoPhoto ; lu le 6 décembre 2026 pour la fiche BOI-26)"
+    label: "Canon, manuel de l'EOS R50 en français, Prise de photos, liste « Menus de l'onglet : Prise de photos » : de « Qualité d'image » à « Performance d'affichage », dont « Bracketing de mise au point », « Réduction du bruit pour les expositions longues », « Prise de vue avec le déclenchement tactile » ; aucune fonction d'intervallomètre dans la liste (lecture de TutoPhoto ; lu le 6 décembre 2026 pour la fiche BOI-26) ; aucune exposition multiple ni surimpression non plus (relu le 6 décembre 2026 pour la fiche BOI-33)"
     url: "https://cam.start.canon/fr/C011/manual/html/UG-05_Shooting-1_0010.html"
     read: 2026-12-06
   - id: nikon-z6-interval-timer-fr
