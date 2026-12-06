@@ -160,7 +160,7 @@ notions:
       simulator: "Sujet mobile qui passe derrière un obstacle"
       exercise: "Garder la netteté sur un cycliste qui passe derrière un poteau"
     situations: [SIT-07, SIT-09, SIT-38]
-    sources: [nikon-z6-a3-fr]
+    sources: [nikon-z6-a3-fr, nikon-z6-focus-fr, nikon-z6-camera-controls-fr, canon-eos-r50-af-area-fr, canon-eos-r50-af-menu-fr, sony-a6000-lock-on-af-fr, sony-a6000-lock-on-af-use-fr, sony-a6000-help-guide-fr]
     since: v0.1
   - id: MAP-11
     title: "Découplage AF"
