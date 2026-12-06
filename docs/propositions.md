@@ -2024,3 +2024,6 @@ Choix de la version 1.0.119 (fiches des bases) :
 
 Choix de la version 1.0.120 (fiches des bases) :
 1. COU-06 (espaces couleur et écrans) seule, avec une section « Activité » écrite (pas de page d'activité) : la même photo sur plusieurs écrans, puis l'outil de calibrage du système, d'après un article de Canon de 2017. Le repère « une photo en Adobe RVB montrée sur le Web risque d'y paraître terne » est une déduction de TutoPhoto, dite dans la fiche ; ce que le réglage change à un fichier RAW n'est pas dans les pages lues : « je ne sais pas ».
+
+Choix de la version 1.0.121 (fiches des bases) :
+1. CMP-12 (enfreindre les règles) seule, avec une section « Activité » écrite (pas de page d'activité) : l'exercice du collimateur central et d'une seule focale d'Okajima (Canon Asie), au lieu des comparaisons commentées du référentiel ; la focale de 24 mm proposée et le repère « une règle enfreinte exprès se justifie en une phrase » sont des choix de TutoPhoto, dits dans la fiche.

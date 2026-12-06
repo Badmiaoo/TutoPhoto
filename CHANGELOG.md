@@ -12,6 +12,22 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.0.121] - 2026-12-06
+
+Fiches courtes des bases, ligne 1 de la file de la V2 : enfreindre les règles, notion N3 de la composition. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
+
+### Ajouté
+
+- Fiche CMP-12 (enfreindre les règles) : une règle de composition est un point de départ (Nikon USA) ; trois exceptions sourcées, l'horizon au milieu pour un reflet, le sujet au centre sur un fond simple (Canon Asie, SNAPSHOT, Tatsuya Tanaka et Kazuyuki Okajima), le sujet tourné vers le bord (hypothèse non testée de Palmer et collègues). Une section « Activité » (une heure avec le seul collimateur central et une seule focale, d'après Okajima), une section « Situation réelle » ; exercice : justifier quatre compositions hors règles, puis une de ses photos. CMP-12 est couverte : 42 notions sur 191.
+- `data/sources.yaml` : une entrée (article SNAPSHOT d'Okajima).
+
+### Modifié
+
+- `data/referentiel/cmp.yaml` : les sources de CMP-12.
+- `data/sources.yaml` : trois entrées relues pour CMP-12 (Nikon USA, Canon Asie, Palmer et collègues).
+
+Essais : `scripts/validate.py`, `npm run build`, `scripts/changelog.py check` et `scripts/check_public.py --commits all` sans problème ; les citations des entrées comparées au texte des pages lues. La CI joue « routine (pages) ». Aucun agent.
+
 ## [1.0.120] - 2026-12-06
 
 Fiches courtes des bases, ligne 1 de la file de la V2 : les espaces couleur et les écrans, notion N3 de la couleur. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
@@ -5360,6 +5376,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.0.121]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.120...v1.0.121
 [1.0.120]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.119...v1.0.120
 [1.0.119]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.118...v1.0.119
 [1.0.118]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.117...v1.0.118

@@ -123,6 +123,7 @@ notions:
       simulator: "Activité interactive : comparaisons commentées"
       exercise: "Justifier une composition hors règles"
     situations: all
+    sources: [nikon-usa-composition-guidelines, canon-asia-centre-symmetrical, canon-asia-rediscovering-centre, palmer-gardner-wickens-2008]
     since: v0.1
   - id: CMP-13
     title: "Choisir son sujet"
