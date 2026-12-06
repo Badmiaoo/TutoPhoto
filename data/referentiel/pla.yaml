@@ -33,7 +33,7 @@ notions:
       simulator: "Calculateur lunaire"
       exercise: "Choisir une nuit pour les étoiles, puis une pour la Lune"
     situations: [SIT-20, SIT-31]
-    sources: [suncalc]
+    sources: [wikipedia-lunar-phase, canon-snapshot-moon-photography, suncalc, usno-rs-oneday, usno-moon-phases, canon-snapshot-lighthouse-moonlight-stars, canon-snapshot-moon-milky-way-sea, canon-snapshot-snowy-mountain-moonlight, wikipedia-exposure-value, wikipedia-moon, canon-eos-r50-specifications-fr, canon-snapshot-larger-moon, canon-snapshot-essential-apps-outdoor]
     since: v0.1
   - id: PLA-04
     title: "Météo pour la photo"
