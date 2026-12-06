@@ -167,6 +167,7 @@ notions:
       simulator: "Réflecteur positionnable en 3D"
       exercise: "Déboucher un visage en contre-jour"
     situations: [SIT-03, SIT-V2-07]
+    sources: [canon-snapshot-backlight-window, canon-snapshot-flash-backlight, canon-snapshot-lighting-patterns, canon-snapshot-catchlights, canon-snapshot-flattering-models, canon-snapshot-diy-essentials, canon-snapshot-play-with-lighting, canon-snapshot-cosplay-lighting-gear]
     since: v0.1
   - id: LUM-17
     title: "Yeux rouges"
