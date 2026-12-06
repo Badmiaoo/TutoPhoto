@@ -2018,3 +2018,6 @@ Choix de la version 1.0.117 (fiches des bases) :
 
 Choix de la version 1.0.118 (fiches des bases) :
 1. MVT-11 (zoom pendant la pose et mouvement volontaire) seule, avec une section « Simulateur » qui ne montre que l'exposition : il ne bouge ni ne zoome pendant la pose, mais son indicateur donne la vitesse la plus lente sans filtre au parc (1/13 s à f/22) et l'excès à 1/8 s et à 1/2 s ; l'effet des filtres est un calcul de TutoPhoto. L'exercice du référentiel (zoom pendant la pose sur des lumières de ville) est gardé pour le boîtier, avec la rotation de Nakahara et un déplacement vertical.
+
+Choix de la version 1.0.119 (fiches des bases) :
+1. LUM-15 (flash déporté et studio) seule, sans section « Simulateur » : il n'a ni flash ni studio. L'exercice du référentiel (reproduire un éclairage donné) se fait avec une lampe, qui montre ses ombres avant la photo, puis au flash déporté pour le Rembrandt : la lampe est un choix de TutoPhoto, dit dans la fiche. Les flashes et émetteurs compatibles avec l'EOS R50 ne sont pas listés par son manuel (« Je ne sais pas »).
