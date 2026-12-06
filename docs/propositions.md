@@ -1813,3 +1813,6 @@ Choix de la version 1.0.49 (fiches des bases) :
 
 Choix de la version 1.0.50 (fiches des bases) :
 1. EXP-09 (plage dynamique) seule, avec une section « Simulateur » : la plage de l'EOS R50 calculée à partir des mesures du simulateur, en prenant le bruit de lecture pour bas de la plage (convention non sourcée pour la photo, dite dans la fiche), et la part de pixels écrêtés mesurée de −3 à +3 IL. Le parc n'a pas de contre-jour : l'exercice du référentiel (choisir quoi sacrifier dans un contre-jour, déjà fait par LUM-06) devient, sur son boîtier, une fenêtre vue de l'intérieur, l'exemple du manuel du Z 6, puis l'essai de l'aide du boîtier.
+
+Choix de la version 1.0.51 (fiches des bases) :
+1. EXP-10 (exposition voulue) seule, avec une section « Simulateur » (la correction de −1 à +1 IL mesurée dans le site, la scène n'ayant qu'une lumière et une mesure uniforme). Le parc n'a ni coucher de soleil ni sujet blanc ou noir : l'exercice du référentiel (silhouette sur un ciel coloré) se fait sur son boîtier, complété d'un sujet blanc et d'un sujet noir, d'après la leçon 3 de Canon.

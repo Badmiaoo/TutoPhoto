@@ -12,6 +12,20 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.0.51] - 2026-12-06
+
+Fiches courtes des bases, ligne 1 de la file de la V2 : une notion N2 de l'exposition, l'exposition voulue. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
+
+### Ajouté
+
+- Fiche EXP-10 (exposition voulue) : pas de valeur juste de correction, un repère choisi avant de corriger, les sujets blancs et noirs, l'intention avant la règle, le prix d'une exposition voulue. Section « Simulateur » : en A à f/8, ISO 100, la correction −1, 0, +1 IL donne 1/200, 1/100, 1/50 s, moins de 0,1 %, 0,2 %, 2,8 % de pixels à la valeur maximale, mesurés dans le site construit ; la traînée du chien double à +1 IL. Exercice sur son boîtier : une silhouette sur un ciel coloré, un sujet blanc, un sujet noir.
+- `data/sources.yaml` : Canon Asie, SNAPSHOT, « Lesson 3 » et « Camera Basics #4 », sur la correction d'exposition.
+
+### Modifié
+
+- `data/referentiel/exp.yaml` : les sources d'EXP-10.
+- `docs/etat-des-travaux.md`, `docs/propositions.md` : l'état et le choix.
+
 ## [1.0.50] - 2026-12-06
 
 Fiches courtes des bases, ligne 1 de la file de la V2 : une notion N2 de l'exposition, la plage dynamique. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
@@ -4247,6 +4261,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.0.51]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.50...v1.0.51
 [1.0.50]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.49...v1.0.50
 [1.0.49]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.48...v1.0.49
 [1.0.48]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.47...v1.0.48
