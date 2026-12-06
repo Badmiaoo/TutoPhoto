@@ -55,7 +55,7 @@ notions:
       simulator: "Poses longues reconstruites en moyennant des séquences sans trou entre les images, ou avec un flou interpolé entre elles"
       exercise: "Rivière soyeuse, rochers nets"
     situations: [SIT-12, SIT-24, SIT-40]
-    sources: [tabellion-2023]
+    sources: [tabellion-2023, canon-asia-slow-shutter-settings, nikonusa-understanding-shutter-speed]
     since: v0.1
   - id: MVT-06
     title: "Filé"
