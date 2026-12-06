@@ -1948,3 +1948,6 @@ Choix de la version 1.0.94 (fiches des bases) :
 
 Choix de la version 1.0.95 (fiches des bases) :
 1. LUM-16 (réflecteurs et diffuseurs) seule, sans section « Simulateur » : le référentiel prévoyait un réflecteur positionnable en 3D, que le simulateur n'a pas (une seule lumière de ciel couvert). Huit articles de Canon Asie (SNAPSHOT), dont quatre déjà cités ; aucune source lue ne compare les réflecteurs argentés, blancs et dorés : la fiche dit seulement que la surface ajoute sa couleur et conseille le blanc ou l'aluminium. Le diffuseur tenu entre le soleil et le visage est une déduction de TutoPhoto, dite comme telle. Exercice du référentiel gardé (déboucher un visage à contre-jour), avec un carton blanc et un carton d'aluminium, puis un drap fin au soleil.
+
+Choix de la version 1.0.96 (fiches des bases) :
+1. CMP-14 (diriger une personne) seule, sans section « Simulateur » : le référentiel prévoyait un personnage posable en 3D, que le simulateur n'a pas. Cinq articles de Canon Asie (SNAPSHOT), dont deux déjà cités ; deux d'entre eux, sur les mains et les expressions, sont écrits pour l'autoportrait : la fiche le dit. L'article sur la pose vise en partie un modèle féminin (pose en K) : la fiche n'en garde que les repères généraux. Exercice du référentiel gardé : trois portraits, chacun sans puis avec consignes.

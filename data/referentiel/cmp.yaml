@@ -143,4 +143,5 @@ notions:
       simulator: "Personnage posable en 3D"
       exercise: "Choisir et justifier la pose de trois portraits"
     situations: [SIT-01, SIT-04, SIT-05]
+    sources: [canon-snapshot-posing-directing, canon-snapshot-flattering-models, canon-snapshot-posing-hands, canon-snapshot-catchlights, canon-snapshot-attractive-expressions]
     since: v0.2
