@@ -1873,3 +1873,6 @@ Choix de la version 1.0.69 (fiches des bases) :
 
 Choix de la version 1.0.70 (fiches des bases) :
 1. MVT-05 (flou de mouvement créatif) seule, avec une section « Simulateur » : le promeneur, qui marche à 1,25 m/s, traîne au 1/13 s au 35 mm, le fond reste net. Le 1/13 s remplace le 1/10 s de départ de Canon, parce qu'au 1/10 s le parc (12,5 IL) dépasse f/22 et l'ouverture clignote ; la fiche le montre comme le cas du filtre ND, que le simulateur n'a pas. L'exercice du référentiel (rivière soyeuse, rochers nets) se fait avec son boîtier, au 1/10 s à main levée puis 1 s sur trépied, d'après Canon et Nikon. La source du référentiel (Tabellion et al., 2023, sur la pose longue calculée) reste, pour le simulateur prévu ; la fiche s'appuie sur Canon Asie et Nikon États-Unis.
+
+Choix de la version 1.0.71 (fiches des bases) :
+1. BOI-10 (poses B et T) seule, sans section « Simulateur » (il n'a pas de pose B). L'exercice du référentiel (trois bouquets de feu d'artifice en une pose) demande une méthode que les manuels lus ne décrivent pas ; il est remplacé par une série de nuit à 30, 60 et 120 s, à sensibilité et ouverture fixes, qui montre la pose B, la pose T et le compte en crans. La source du Z 8 est remplacée par les manuels du Z 6, de l'EOS R50 et de l'A6000.
