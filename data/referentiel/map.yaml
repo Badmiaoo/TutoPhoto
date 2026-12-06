@@ -261,7 +261,7 @@ notions:
       simulator: "Bague de mise au point active après l'accroche de l'AF"
       exercise: "Reprendre à la main une mise au point accrochée sur le grillage"
     situations: [SIT-22, SIT-26]
-    sources: [nikon-zr-mf-ring]
+    sources: [canon-eos-r50-af-custom-fr, canon-eos-r50-af-menu-fr, nikon-z6-a13-fr, nikon-zr-mf-ring, sony-a6000-dmf-fr]
     since: v0.2
   - id: MAP-22
     title: "Options des collimateurs : nombre de points, bouclage, position mémorisée"

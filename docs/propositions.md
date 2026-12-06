@@ -1834,3 +1834,6 @@ Choix de la version 1.0.56 (fiches des bases) :
 
 Choix de la version 1.0.57 (fiches des bases) :
 1. NET-09 (aperçu de profondeur de champ) seule, avec une section « Simulateur » : la case « Profondeur de champ (approchée) » de la fenêtre « Aperçu » tient lieu de touche d'aperçu ; coupée, le viseur est net partout, un choix du simulateur non sourcé, dit dans la fiche. Le parc n'a pas de sujet de macro : l'exercice du référentiel (choisir l'ouverture d'une macro) devient le choix de l'ouverture d'un portrait (SIT-01), mesuré dans le site.
+
+Choix de la version 1.0.58 (fiches des bases) :
+1. MAP-21 (retouche manuelle en AF) seule, sans section « Simulateur » : le simulateur n'a pas de bague de mise au point. L'exercice du référentiel (reprendre un point accroché sur un grillage) se fait sur son boîtier ; les pages lues de Canon et de Sony ne disent pas comment l'autofocus repart après une retouche : la fiche demande de le vérifier.
