@@ -1897,3 +1897,6 @@ Choix de la version 1.0.77 (fiches des bases) :
 
 Choix de la version 1.0.78 (fiches des bases) :
 1. BOI-19 (réduction du bruit en pose longue) seule, sans section « Simulateur » : le référentiel prévoyait une attente simulée et une comparaison avec et sans, que le simulateur n'a pas (pas de traitement, 30 s au plus). L'exercice du référentiel (décider pour une série d'étoiles) devient une série quelconque de poses longues de nuit, les manuels lus ne parlant pas des étoiles ; l'attente se calcule avec la durée maximale que donne Canon, puis se mesure avec son boîtier.
+
+Choix de la version 1.0.79 (fiches des bases) :
+1. BOI-26 (télécommande et intervallomètre) seule, sans section « Simulateur » : le référentiel prévoyait un intervallomètre simulé, que le simulateur n'a pas (il a un retardateur). L'exercice du référentiel (planifier une série d'étoiles à empiler) devient une série d'une heure de jour et de nuit, puis un test sur son boîtier : les manuels lus ne parlent ni d'étoiles ni d'empilement.

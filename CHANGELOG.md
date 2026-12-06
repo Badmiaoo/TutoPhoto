@@ -12,6 +12,21 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.0.79] - 2026-12-06
+
+Fiches courtes des bases, ligne 1 de la file de la V2 : une notion N2 du boîtier, la télécommande et l'intervallomètre. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
+
+### Ajouté
+
+- Fiche BOI-26 (télécommande et intervallomètre) : déclencher sans toucher l'appareil (retardateur, télécommande BR-E1 de l'EOS R50, smartphone avec l'A6000) ; l'intervallomètre du Z 6, ses réglages et ses pièges ; tous les boîtiers n'en ont pas. Pas de section « Simulateur » : il a un retardateur, mais ni télécommande ni intervallomètre. Exercice avec son boîtier : planifier une heure de série de jour et de nuit (avec la réduction du bruit en pose longue), puis la tester.
+- `data/sources.yaml` : cinq entrées (Canon, télécommande, connexion de la télécommande et liste du menu de prise de vue de l'EOS R50 ; Nikon, intervallomètre du Z 6 ; Sony, commande à distance de l'A6000 par smartphone).
+
+### Modifié
+
+- `data/referentiel/boi.yaml` : les sources de BOI-26 ; `data/sources.yaml` : l'entrée du retardateur de l'EOS R50 relue.
+
+Essais : `scripts/validate.py`, `npm run build`, `scripts/changelog.py check` et `scripts/check_public.py --commits all` sans problème ; les citations de la fiche comparées au texte des pages lues. La CI joue « routine (pages) ». Aucun agent.
+
 ## [1.0.78] - 2026-12-06
 
 Fiches courtes des bases, ligne 1 de la file de la V2 : une notion N2 du boîtier, la réduction du bruit en pose longue. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
@@ -4679,6 +4694,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.0.79]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.78...v1.0.79
 [1.0.78]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.77...v1.0.78
 [1.0.77]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.76...v1.0.77
 [1.0.76]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.75...v1.0.76

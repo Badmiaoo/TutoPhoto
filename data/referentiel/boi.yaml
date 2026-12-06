@@ -314,6 +314,7 @@ notions:
       simulator: "Intervallomètre qui produit une série"
       exercise: "Planifier une série d'étoiles à empiler"
     situations: [SIT-12, SIT-20, SIT-33]
+    sources: [canon-eos-r50-self-timer-fr, canon-eos-r50-remote-fr, canon-eos-r50-wireless-remote-pairing-fr, sony-a6000-smartphone-remote-fr, nikon-z6-interval-timer-fr, canon-eos-r50-shooting-menu-list-fr]
     since: v0.1
   - id: BOI-27
     title: "Le vocabulaire de sa marque"
