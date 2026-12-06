@@ -12,6 +12,21 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.0.110] - 2026-12-06
+
+Fiches courtes des bases, ligne 1 de la file de la V2 : la première notion N3 dans le périmètre, exposer à droite. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
+
+### Ajouté
+
+- Fiche EXP-12 (exposer à droite) : donner au capteur le plus de lumière possible à l'ISO de base sans écrêter, en RAW, puis assombrir au développement ; de la lumière et non de l'ISO ; s'arrêter au bord droit de l'histogramme, sauf pour des hautes lumières sans importance ; les limites (histogramme calculé sur le JPEG, correction parfois négative, scène trop contrastée pour une photo). Simulateur : de 0 à +1 IL, le bruit au point visé passe de 94:1 à 134:1 et la part écrêtée de 0,3 à 2,8 % ; à ISO 200, même luminosité, mais 95:1. Exercice : exposer à droite une scène peu contrastée et comparer les ombres au développement. La notion attend la fiche d'une de ses situations.
+- `data/sources.yaml` : trois entrées (Wikipedia, « Exposing to the right » ; deux articles de Canon Asie, SNAPSHOT).
+
+### Modifié
+
+- `data/referentiel/exp.yaml` : les sources d'EXP-12.
+
+Essais : `scripts/validate.py`, `npm run build`, `scripts/changelog.py check` et `scripts/check_public.py --commits all` sans problème ; les citations des entrées comparées au texte des pages lues ; les mesures de la section « Simulateur » faites dans le site construit (Chromium, rendu logiciel). La CI joue « routine (pages) ». Aucun agent.
+
 ## [1.0.109] - 2026-12-06
 
 Fiches courtes des bases, ligne 1 de la file de la V2 : la dernière notion N2 dans le périmètre, progresser par projets. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
@@ -5184,6 +5199,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.0.110]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.109...v1.0.110
 [1.0.109]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.108...v1.0.109
 [1.0.108]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.107...v1.0.108
 [1.0.107]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.106...v1.0.107

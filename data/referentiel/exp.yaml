@@ -125,6 +125,7 @@ notions:
       simulator: "Histogrammes RAW et JPEG, développement après la prise"
       exercise: "Gagner en propreté sur une scène peu contrastée"
     situations: [SIT-14, SIT-17]
+    sources: [wikipedia-exposing-to-the-right, canon-snapshot-understanding-dynamic-range, canon-snapshot-cats-outdoor, canon-eos-r50-playback-info-fr, canon-eos-r50-playback-menu-fr, nikon-z6-photo-information-fr, sony-a6000-playback-display-fr]
     since: v0.1
   - id: EXP-13
     title: "Le capteur : photosites, matrice de Bayer, profondeur de bits"
