@@ -125,9 +125,7 @@ notions:
       simulator: "Cercle de mesure qui suit le collimateur, option activable"
       exercise: "Exposer en spot un visage décentré en contre-jour, sans mémorisation"
     situations: [SIT-03, SIT-19]
-    sources: [sony-a7iv-spot-point, fujifilm-x100t-photometry]
-    todo:
-      - "Chercher l'option de Fujifilm dans le manuel d'un hybride de la marque avant d'écrire la fiche : fujifilm-x100t-photometry vient d'un compact à objectif fixe. Hôte à faire ajouter : docs/etat-des-travaux.md, « Ce que Julien seul peut faire »."
+    sources: [nikon-z6-metering-fr, canon-eos-r50-specifications-fr, canon-eos-r50-metering-fr, sony-a6000-metering-fr, sony-a7iv-spot-point, fujifilm-xs20-attach-lens, fujifilm-xs20-photometry, fujifilm-xs20-af-mf-setting]
     since: v0.2
   - id: MES-13
     title: "Système de zones"
