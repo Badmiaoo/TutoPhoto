@@ -1951,3 +1951,6 @@ Choix de la version 1.0.95 (fiches des bases) :
 
 Choix de la version 1.0.96 (fiches des bases) :
 1. CMP-14 (diriger une personne) seule, sans section « Simulateur » : le référentiel prévoyait un personnage posable en 3D, que le simulateur n'a pas. Cinq articles de Canon Asie (SNAPSHOT), dont deux déjà cités ; deux d'entre eux, sur les mains et les expressions, sont écrits pour l'autoportrait : la fiche le dit. L'article sur la pose vise en partie un modèle féminin (pose en K) : la fiche n'en garde que les repères généraux. Exercice du référentiel gardé : trois portraits, chacun sans puis avec consignes.
+
+Choix de la version 1.0.97 (fiches des bases) :
+1. EXP-13 (le capteur) seule, avec une section « Simulateur » courte (le bruit du simulateur suit la matrice de Bayer : à la loupe à 50 %, celui du vert vaut de 71 à 74 % de celui du rouge) ; le capteur agrandi du référentiel n'existe pas. Cambridge in Colour, source prévue, refuse les robots : remplacée par quatre articles de Canon Asie (SNAPSHOT) et des sources déjà citées ; le manuel de l'EOS R50 ne donne pas la profondeur de ses RAW, la fiche le dit. Exercice du référentiel, avec ton boîtier : −2 IL puis +2 IL au logiciel, RAW et JPEG comparés à la photo bien exposée.

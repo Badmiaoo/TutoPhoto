@@ -134,7 +134,7 @@ notions:
       simulator: "Capteur agrandi : photosites, filtres colorés, dématriçage, nombre de niveaux"
       exercise: "Prédire quelle image supporte le mieux un éclaircissement de 2 IL : RAW ou JPEG"
     situations: [SIT-10, SIT-17]
-    sources: [cic-sensors, cic-bit-depth, nikon-d6-raw-bit-depth]
+    sources: [canon-snapshot-what-is-digic, wikipedia-bayer-filter, canon-snapshot-neural-network-processing, canon-snapshot-bit-depth, wikipedia-raw-image-format, nikon-z6-nef-recording-fr, canon-snapshot-camera-faq-5-raw-retouch, canon-eos-r50-specifications-fr]
     since: v0.2
   - id: EXP-14
     title: "L'œil et l'appareil"
