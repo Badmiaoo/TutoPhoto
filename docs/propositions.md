@@ -1984,3 +1984,6 @@ Choix de la version 1.0.106 (fiches des bases) :
 
 Choix de la version 1.0.107 (fiches des bases) :
 1. PLA-05 (ciel nocturne) seule, sans section « Simulateur » : le référentiel prévoyait un même ciel à plusieurs niveaux de pollution lumineuse, que le simulateur n'a pas (ni nuit ni étoiles). L'obscurité du ciel vient de deux articles de Canon Asie (SNAPSHOT), de SunCalc et de Wikipedia (« Bortle scale », « Skyglow ») ; la hauteur du centre de la Voie lactée à Paris, sa position nuit par nuit et la pose la plus longue sur l'EOS R50 sont des calculs de TutoPhoto, dits comme tels. L'exercice du référentiel (choisir un lieu pour la Voie lactée) est gardé, avec trois sites fictifs et des nuits de 2027 à Paris.
+
+Choix de la version 1.0.108 (fiches des bases) :
+1. LEC-03 (culture photographique) seule, avec une section « Activité » faite d'une frise écrite, avec des liens vers des pages de Wikipedia qui montrent les œuvres : le référentiel prévoyait une frise interactive, que le site n'a pas. Les genres viennent d'un article de Canon Asie (huit profils, une liste parmi d'autres) ; les courants et les dates, de Wikipedia. L'exercice du référentiel (associer des photos à leur courant) est gardé, avec quatre photos dont les pages de Wikipedia donnent la réponse, et deux questions de réglage (pose longue, petite ouverture) qui relient l'histoire au boîtier.
