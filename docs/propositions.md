@@ -1997,3 +1997,6 @@ Choix de la version 1.0.110 (fiches des bases) :
 
 Choix de la version 1.0.111 (fiches des bases) :
 1. MES-11 (mesure incidente) seule, sans section « Simulateur » : le simulateur n'a ni posemètre à main ni carte grise ; la fiche dit que sa mesure, une valeur de toute la scène, se comporte comme une mesure incidente, et que c'est une déduction de TutoPhoto. L'exercice du référentiel (une personne en noir sur fond blanc) se fait avec le boîtier et une carte grise mesurée au spot, ou la règle du f/16 ; l'arrondi du demi-IL de Kodak en +1/3 et +2/3 est un choix de TutoPhoto, dit dans la fiche.
+
+Choix de la version 1.0.112 (fiches des bases) :
+1. MES-13 (système de zones) seule, sans section « Simulateur » : le simulateur n'a pas l'échelle de zones prévue par le référentiel, et sa mesure, une valeur de toute la scène, ne permet pas d'y placer un ton. Source primaire : l'entretien d'Ansel Adams à la Bancroft Library, dont le manuscrit interdit les citations sans autorisation ; la fiche le résume. La règle « zone = 5 plus l'écart de l'indicateur en mesure spot » est une déduction de TutoPhoto, dite comme telle ; la variante sans neige (un drap blanc au soleil) est un choix de TutoPhoto.

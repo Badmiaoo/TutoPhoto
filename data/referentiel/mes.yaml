@@ -136,7 +136,5 @@ notions:
       simulator: "Échelle de zones superposée à l'image, mesure spot sur un ton choisi"
       exercise: "Exposer une scène de neige en plaçant la neige sur une zone choisie, puis vérifier où tombent les ombres"
     situations: [SIT-10, SIT-13]
-    sources: [wikipedia-zone-system]
-    todo:
-      - "Ajouter une source primaire (Wikipedia est secondaire)."
+    sources: [wikipedia-zone-system, bancroft-conversations-ansel-adams, sekonic-benefits-light-metering, canon-eos-r50-m-fr]
     since: v0.2

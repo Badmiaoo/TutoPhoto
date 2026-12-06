@@ -69,7 +69,6 @@ _Ce qui reste ouvert dans la simulation et dans les contenus : limites connues, 
 - Sources et vérifications à compléter, d'après les champs `todo` du référentiel :
 
   - MES-04, NET-02, MVT-09, OPT-03, COU-06 : sourcer les affirmations à la rédaction de la fiche (audit A du 7 novembre 2026). Pour MES-04, la fiche est rédigée (version 0.3.39), mais l'exercice du référentiel (« Rendre la neige blanche ») n'y est pas, la scène de parc n'ayant pas de neige : ce que la cellule fait de la neige reste à sourcer quand SIT-03 ou SIT-13 seront écrites.
-  - MES-13 : ajouter une source primaire (Wikipedia est secondaire).
   - BOI-04 : à la rédaction de la fiche, sourcer que l'appareil tenu sans inclinaison vers le haut garde les verticales droites (notion clé de SIT-16 depuis la version 0.4.0 ; la révision de « Perspective control » de Wikipedia, source secondaire, lie le défaut au plan du film non parallèle aux lignes qui doivent rester parallèles) ; dire si le niveau électronique des boîtiers de référence montre aussi l'inclinaison vers l'avant ou l'arrière.
   - BOI-28 : source ancienne, à compléter par une source récente.
   - OPT-12 : sourcer par une source primaire l'angle des reflets (environ 35° au-dessus de la surface, sans effet de face) ; la seule source est une révision de Wikipedia, source secondaire. La polarisation du ciel, maximale à 90° du soleil, est doublée par Canon.
