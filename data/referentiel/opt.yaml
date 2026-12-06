@@ -146,7 +146,7 @@ notions:
       simulator: "Multiplicateur : focale et ouverture effective multipliées, distance minimale inchangée. Bagues : mise au point plus proche, infini perdu, ouverture effective réduite. Bonnettes : dioptries au choix"
       exercise: "Choisir entre multiplicateur, bonnette et recadrage"
     situations: [SIT-08, SIT-22]
-    sources: [fujifilm-teleconverters, cic-closeup]
+    sources: [fujifilm-teleconverters, canon-asia-extender-rf14x, wikipedia-teleconverter, wikipedia-extension-tube, wikipedia-close-up-lens, canon-rf-s18-45-specifications]
     since: v0.1
   - id: OPT-15
     title: "Choisir son objectif"

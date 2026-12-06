@@ -12,6 +12,26 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.0.123] - 2026-12-06
+
+Fiches courtes des bases, ligne 1 de la file de la V2 : multiplicateurs, bagues allonge et bonnettes, notion N3 de l'optique. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
+
+### Ajouté
+
+- Fiche OPT-14 (multiplicateurs, bagues allonge et bonnettes) : ce que chacun apporte et coûte (Fujifilm ; Wikipedia, « Teleconverter », « Extension tube », « Close-up lens ») ; les objectifs Canon qui acceptent l'Extender RF 1.4x, sans l'objectif du kit (Canon Asie) ; le recadrage comparé. Pas de section « Simulateur » : le simulateur n'a aucun de ces accessoires. Exercice : choisir pour trois photos (un oiseau, une fleur, un sommet), réponses calculées. OPT-14 attend la fiche de SIT-08 ou de SIT-22.
+- `data/sources.yaml` : quatre entrées (Extender RF 1.4x de Canon Asie ; Wikipedia, « Teleconverter », « Extension tube », « Close-up lens »).
+
+### Modifié
+
+- `data/referentiel/opt.yaml` : les sources d'OPT-14.
+- `data/sources.yaml` : deux entrées relues pour OPT-14 (article de Fujifilm ; caractéristiques du RF-S18-45mm).
+
+### Retiré
+
+- `data/sources.yaml` : l'entrée cic-closeup (Cambridge in Colour), illisible (page de contrôle anti-robots) et plus citée par aucune notion.
+
+Essais : `scripts/validate.py`, `npm run build`, `scripts/changelog.py check` et `scripts/check_public.py --commits all` sans problème ; les citations des entrées comparées au texte des pages lues (deux fragments écrits avec un modèle de Wikipedia, dits dans les libellés). La CI joue « routine (pages) ». Aucun agent.
+
 ## [1.0.122] - 2026-12-06
 
 Fiches courtes des bases, ligne 1 de la file de la V2 : les équivalences entre formats, notion N3 de l'optique. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
@@ -5396,6 +5416,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.0.123]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.122...v1.0.123
 [1.0.122]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.121...v1.0.122
 [1.0.121]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.120...v1.0.121
 [1.0.120]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.119...v1.0.120

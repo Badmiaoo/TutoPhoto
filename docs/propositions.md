@@ -2030,3 +2030,6 @@ Choix de la version 1.0.121 (fiches des bases) :
 
 Choix de la version 1.0.122 (fiches des bases) :
 1. OPT-03 (équivalences entre formats) seule, avec une section « Simulateur » sur le seul EOS R50 au lieu des « deux boîtiers côte à côte » du référentiel : le plein format de l'exercice est calculé (flou acceptable 43,3 ÷ 1500), pour que l'exercice survive au boîtier unique ; les limites (ISO 100 minimum, ouverture de l'objectif) sont des déductions de TutoPhoto, dites dans la fiche.
+
+Choix de la version 1.0.123 (fiches des bases) :
+1. OPT-14 (multiplicateurs, bagues allonge et bonnettes) seule, sans section « Simulateur » (le simulateur n'a aucun de ces accessoires) ; l'exercice du référentiel, choisir entre multiplicateur, bonnette et recadrage, se fait sur le papier, pour trois photos, avec la bague en plus ; la source cic-closeup (Cambridge in Colour), illisible derrière un contrôle anti-robots, est remplacée par Wikipedia, « Extension tube » et « Close-up lens ».
