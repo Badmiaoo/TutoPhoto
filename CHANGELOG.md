@@ -12,6 +12,22 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.0.103] - 2026-12-06
+
+Fiches courtes des bases, ligne 1 de la file de la V2 : une notion N2 de la lumière, les lumières artificielles. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
+
+### Ajouté
+
+- Fiche LUM-08 (lumières artificielles) : une synthèse qui renvoie à COU-03 (lumière mixte), BOI-31 (scintillement) et BOI-14 ; la couleur des lampes (repères de Canon en kelvins), pas de blanc juste la nuit, le scintillement, le peu de lumière la nuit. Exercice : un intérieur éclairé aux LED, quatre balances, puis des rafales à 1/1000 s et 1/60 s avec et sans réduction du scintillement.
+- `data/sources.yaml` : trois articles de Canon Asie (SNAPSHOT).
+
+### Modifié
+
+- `data/sources.yaml` : les manuels de l'EOS R50 (balance des blancs, anti-scintillement), le guide de l'α7 IV et un article de SNAPSHOT, relus.
+- `data/referentiel/lum.yaml` : les sources de LUM-08 ; sa tâche retirée, et sa mention dans `docs/questions-ouvertes.md`.
+
+Essais : `scripts/validate.py`, `npm run build`, `scripts/changelog.py check` et `scripts/check_public.py --commits all` sans problème ; les citations des nouvelles entrées comparées au texte des pages lues. La CI joue « routine (pages) ». Aucun agent.
+
 ## [1.0.102] - 2026-12-06
 
 Fiches courtes des bases, ligne 1 de la file de la V2 : deux notions N2, la macro et la distance minimale de mise au point. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
@@ -5073,6 +5089,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.0.103]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.102...v1.0.103
 [1.0.102]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.101...v1.0.102
 [1.0.101]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.100...v1.0.101
 [1.0.100]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.99...v1.0.100
