@@ -1843,3 +1843,6 @@ Choix de la version 1.0.59 (fiches des bases) :
 
 Choix de la version 1.0.60 (fiches des bases) :
 1. MAP-15 (mise au point dans le noir et à l'infini) seule, sans section « Simulateur » : le simulateur n'a ni scène de nuit ni bague. L'exercice du référentiel (des étoiles ponctuelles et nettes) devient une étoile ou une lumière lointaine nette à la loupe, plus un essai de la lampe d'assistance AF dans une pièce sombre : les pages lues ne disent rien de la forme des étoiles selon la durée de pose.
+
+Choix de la version 1.0.61 (fiches des bases) :
+1. MAP-03 (comment l'AF voit) seule, sans section « Simulateur » : l'autofocus du simulateur ne rate jamais. L'exercice du référentiel (faire accrocher l'AF dans une scène sombre) est celui de MAP-15 ; il devient une surface unie, un contour et des lignes horizontales, les cas que listent les manuels de l'EOS R50 et du Z 6. Le cas des rayures n'est cité que du Z 6 : la phrase de l'EOS R50 (« contraste uniquement dans le sens horizontal ») ne dit pas clairement l'orientation des lignes.

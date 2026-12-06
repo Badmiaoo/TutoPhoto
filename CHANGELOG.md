@@ -12,6 +12,20 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.0.61] - 2026-12-06
+
+Fiches courtes des bases, ligne 1 de la file de la V2 : une notion N2 de la mise au point, comment l'autofocus voit. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
+
+### Ajouté
+
+- Fiche MAP-03 (comment l'AF voit) : la détection de contraste et la détection de phase (deux articles de Canon Asie, SNAPSHOT), les sujets qui font échouer l'autofocus (manuels de l'EOS R50 et du Nikon Z 6), viser un contour ou passer en manuel. Sans section « Simulateur » : l'autofocus du simulateur ne rate jamais. Exercice sur son boîtier : une surface unie, un contour, des lignes horizontales.
+- `data/sources.yaml` : deux entrées (articles SNAPSHOT sur le Dual Pixel CMOS AF et la détection de phase).
+
+### Modifié
+
+- `data/referentiel/map.yaml` : les sources de MAP-03, sa tâche « Sourcer les affirmations » retirée, comme sa mention dans `docs/questions-ouvertes.md`.
+- `data/sources.yaml` : les libellés de la zone autofocus de l'EOS R50 et de la mise au point du Z 6 complétés.
+
 ## [1.0.60] - 2026-12-06
 
 Fiches courtes des bases, ligne 1 de la file de la V2 : une notion N2 de la mise au point, la mise au point dans le noir et à l'infini. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
@@ -4397,6 +4411,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.0.61]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.60...v1.0.61
 [1.0.60]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.59...v1.0.60
 [1.0.59]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.58...v1.0.59
 [1.0.58]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.57...v1.0.58
