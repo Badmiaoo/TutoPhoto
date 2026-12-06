@@ -12,6 +12,22 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.0.113] - 2026-12-06
+
+Fiches courtes des bases, ligne 1 de la file de la V2 : la première notion N3 de la mise au point et de la netteté, le réglage précis de l'AF. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
+
+### Ajouté
+
+- Fiche MAP-17 (réglage précis de l'AF) : corriger un objectif qui fait le point toujours un peu devant ou derrière ; surtout sur reflex, dont le capteur d'autofocus est séparé (Wikipedia), le réglage de Canon ne valant que pour la visée par le viseur et le mode rapide de l'écran ; ce qu'en ont le Nikon Z 6 et le ZR, l'A6000 (seulement avec un objectif à monture A sur adaptateur), un reflex Canon, et l'absence du réglage dans les menus de l'EOS R50 ; le sens de la correction, le même chez les trois marques. Pas de section « Simulateur » : l'autofocus du simulateur fait le point exactement. Exercice : un mètre ruban et une carte sur trépied, cinq photos à pleine ouverture, puis la correction si le boîtier l'a.
+- `data/sources.yaml` : trois entrées (la page de Canon États-Unis sur l'« AF Microadjustment », le « Microréglage AF » de l'A6000, Wikipedia « Autofocus »).
+
+### Modifié
+
+- `data/referentiel/map.yaml` : les sources de MAP-17.
+- `data/sources.yaml` : les pages du Z 6 et du ZR sur le réglage précis de l'AF, et trois listes de menus de l'EOS R50, relues pour MAP-17.
+
+Essais : `scripts/validate.py`, `npm run build`, `scripts/changelog.py check` et `scripts/check_public.py --commits all` sans problème ; les citations de la fiche et des entrées comparées au texte des pages lues (la page de Canon, rendue par un navigateur, avec ses icônes de sens lues comme des images ; Wikipedia en texte brut). La CI joue « routine (pages) ». Aucun agent.
+
 ## [1.0.112] - 2026-12-06
 
 Fiches courtes des bases, ligne 1 de la file de la V2 : la troisième notion N3 dans le périmètre, le système de zones. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
@@ -5231,6 +5247,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.0.113]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.112...v1.0.113
 [1.0.112]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.111...v1.0.112
 [1.0.111]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.110...v1.0.111
 [1.0.110]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.109...v1.0.110

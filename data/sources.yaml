@@ -184,9 +184,9 @@ sources:
     read: 2026-11-14
   - id: nikon-zr-af-finetune
     group: "Constructeurs : manuels et pages techniques"
-    label: "Nikon ZR, Reference Guide, AF Fine-Tuning Options"
+    label: "Nikon ZR, Reference Guide, AF Fine-Tuning Options ; relu le 6 décembre 2026 pour la fiche MAP-17 : « Use only as required. » ; « The larger the fine-tuning value, the farther the focal point is from the lens; the smaller the value, the closer the focal point. » ; « The camera can store values for up to 40 lens types. » ; « If a zoom lens is attached, you can choose separate fine-tuning values for maximum angle (WIDE) and maximum zoom (TELE). »"
     url: "https://onlinemanual.nikonimglib.com/zr/en/09-06-12.html"
-    read: 2026-11-14
+    read: 2026-12-06
   - id: nikon-zfc-d7
     group: "Constructeurs : manuels et pages techniques"
     label: "Nikon Z fc, d7 Apply settings to live view"
@@ -271,6 +271,21 @@ sources:
     group: "Constructeurs : manuels et pages techniques"
     label: "Canon, manuel de l'EOS R50 en français, Personnalisation des fonctions AF : « Mise au point manuelle électronique avec objectif », « Pour les objectifs pourvus de la mise au point manuelle électronique, vous pouvez spécifier comment le réglage de la mise au point manuelle est utilisé avec Autofocus One-Shot. » ; « Désactiver après One-Shot », « Après l'opération autofocus, le réglage de la mise au point manuelle est désactivé. » ; « One-Shot→activé », « Vous pouvez manuellement régler la mise au point après l'opération autofocus si vous maintenez enfoncé le déclencheur à mi-course. » ; « One-Shot→activé (agrandir) », « Vous pouvez agrandir la zone nette et régler la mise au point manuellement en tournant la bague de mise au point de l'objectif. » ; « Désactivée en mode AF », « Le réglage de la mise au point manuelle est désactivé lorsque le sélecteur de mode de mise au point de l'appareil photo ou l'objectif est réglé sur [AF]. » ; « Pour en savoir plus sur les spécifications de la mise au point manuelle de votre objectif, consultez son mode d'emploi. » (lu le 6 décembre 2026 pour la fiche MAP-21)"
     url: "https://cam.start.canon/fr/C011/manual/html/UG-06_AF-Drive_0110.html"
+    read: 2026-12-06
+  - id: sony-a6000-af-micro-adj-fr
+    group: "Constructeurs : manuels et pages techniques"
+    label: "Sony, Manuel d'aide ILCE-6000 (α6000) en français, Microréglage AF (lu le 6 décembre 2026 pour la fiche MAP-17) : « Vous permet d'ajuster et d'enregistrer une position mise au point automatique pour chaque objectif, lors de l'utilisation d'un objectif à monture A avec l'adaptateur pour monture d'objectif LA-EA2 ou LA-EA4 (vendus séparément). » ; « Vous pouvez sélectionner une valeur comprise entre –20 et +20. Sélectionnez une valeur positive pour éloigner du produit la position mise au point automatiquement. Sélectionnez une valeur négative pour rapprocher du produit la position mise au point automatiquement. » ; « Nous vous recommandons de régler la position sous les conditions réelles de prise de vue. » ; jusqu'à 30 objectifs (apostrophes typographiques dans la page)"
+    url: "https://helpguide.sony.net/mig/Z001924A11/FR/contents/TP0000227178.html"
+    read: 2026-12-06
+  - id: canon-usa-af-microadjustment
+    group: "Constructeurs : manuels et pages techniques"
+    label: "Canon États-Unis, base de connaissances, « Fine Adjustment of AF's Point of Focus », 23 juillet 2024, produit associé EOS-1D C (page rendue par un navigateur ; lue le 6 décembre 2026 pour la fiche MAP-17) : « Fine adjustment of the AF's point of focus is possible for viewfinder shooting and in Live View shooting's [Quick mode]. This is called “AF Microadjustment”. Normally, this adjustment is not required. Do this adjustment only if necessary. Note that performing AF Microadjustment may prevent correct focusing from being achieved. » ; « The adjustable range is ±20 steps. » ; « You can register the adjustment for up to 40 lenses. » ; « If you use a zoom lens, make the adjustment for the wide-angle (W) and telephoto (T) ends. » ; « Setting it toward » (icône « – » et un personnage) « will shift the point of focus in front of the standard point of focus. », « Setting it toward » (icône « + » et une montagne) « will shift the point of focus to the rear of the standard point of focus. » ; « When the resulting picture is focused in front of the targeted point, adjust toward the » (icône « + ») ; « Take a picture and play back the image to check the adjustment result. » ; « The AF's point of focus will vary slightly depending on the subject conditions, brightness, zoom position, and other shooting conditions. » ; « It is best to make the adjustment at the actual location where you will shoot. » ; « Using a tripod when making the adjustment is recommended. » ; « The adjustment amount of one step varies depending on the maximum aperture of the lens. » ; « AF adjustment is not possible for Live View shooting's [Live mode] and [u Live mode] (contrast AF). » (apostrophes typographiques dans la page)"
+    url: "https://support.usa.canon.com/kb/s/article/ART136230"
+    read: 2026-12-06
+  - id: wikipedia-autofocus
+    group: "Physique, rendu et technique"
+    label: "Wikipedia, Autofocus (révision 1381362280 du 21 octobre 2026, source secondaire ; lue le 6 décembre 2026 pour la fiche MAP-17, texte brut par action=raw) : la détection de phase des reflex « uses a beam splitter (implemented as a small semi-transparent area of the main reflex mirror, coupled with a small secondary mirror) to direct light to an AF sensor at the bottom of the camera » ; l'écart des deux images dit « whether the object is in front focus or back focus position » ; « Recent developments towards mirrorless cameras seek to integrate the phase-detection AF sensors into the image sensor itself. »"
+    url: "https://en.wikipedia.org/w/index.php?title=Autofocus&oldid=1381362280"
     read: 2026-12-06
   - id: sony-a6000-dmf-fr
     group: "Constructeurs : manuels et pages techniques"
@@ -1604,7 +1619,7 @@ sources:
     read: 2026-12-06
   - id: canon-eos-r50-af-menu-fr
     group: "Constructeurs : manuels et pages techniques"
-    label: "Canon, manuel de l'EOS R50 en français, Menus de l'onglet : AF (photos) : AF1, « Opération AF », « Zone AF », « AF servo suivi zone entière », « Sujet à détecter », « Détection œil », « Mode m.a.p. » ; AF2, « Aperçu AF », « Faisceau d'assistance AF » ; AF3, « Paramètres Toucher/dépl. AF », « Paramètres de repères MF », « Guide Mise au point », « AF Servo vidéo » ; AF4, « Map manuelle avec objectif », « Bague mise au point/commande » ; aucun réglage de priorité au déclenchement ou à la mise au point, ce que tire la fiche MAP-12 (lu le 6 décembre 2026) ; relu le 6 décembre 2026 pour la fiche MAP-10 : aucun réglage de la réactivité du suivi ; relu le 6 décembre 2026 pour la fiche MAP-21 : AF4, « Map manuelle avec objectif » ; relu le 6 décembre 2026 pour la fiche MAP-20 : aucun collimateur lié à l'orientation"
+    label: "Canon, manuel de l'EOS R50 en français, Menus de l'onglet : AF (photos) : AF1, « Opération AF », « Zone AF », « AF servo suivi zone entière », « Sujet à détecter », « Détection œil », « Mode m.a.p. » ; AF2, « Aperçu AF », « Faisceau d'assistance AF » ; AF3, « Paramètres Toucher/dépl. AF », « Paramètres de repères MF », « Guide Mise au point », « AF Servo vidéo » ; AF4, « Map manuelle avec objectif », « Bague mise au point/commande » ; aucun réglage de priorité au déclenchement ou à la mise au point, ce que tire la fiche MAP-12 (lu le 6 décembre 2026) ; relu le 6 décembre 2026 pour la fiche MAP-10 : aucun réglage de la réactivité du suivi ; relu le 6 décembre 2026 pour la fiche MAP-21 : AF4, « Map manuelle avec objectif » ; relu le 6 décembre 2026 pour la fiche MAP-20 : aucun collimateur lié à l'orientation ; relu le 6 décembre 2026 pour la fiche MAP-17 : aucun réglage précis ni micro-ajustement de l'autofocus dans les onglets AF1 à AF4 (lecture de TutoPhoto)"
     url: "https://cam.start.canon/fr/C011/manual/html/UG-06_AF-Drive_0020.html"
     read: 2026-12-06
   - id: canon-eos-r50-af-area-fr
@@ -1694,9 +1709,9 @@ sources:
     read: 2026-12-06
   - id: nikon-z6-af-fine-tune-fr
     group: "Constructeurs : manuels et pages techniques"
-    label: "Nikon, manuel en ligne Z 7/Z 6 en français, menu Configuration, Réglage précis de l'AF : « Vous pouvez affiner le réglage de la mise au point pour 30 types d'objectifs. » ; une valeur « comprise entre –20 et +20 » par type d'objectif (apostrophes typographiques dans la page ; lu le 22 novembre 2026)"
+    label: "Nikon, manuel en ligne Z 7/Z 6 en français, menu Configuration, Réglage précis de l'AF : « Vous pouvez affiner le réglage de la mise au point pour 30 types d'objectifs. » ; une valeur « comprise entre –20 et +20 » par type d'objectif (apostrophes typographiques dans la page ; lu le 22 novembre 2026) ; relu le 6 décembre 2026 pour la fiche MAP-17 : « N'utilisez cette option que si nécessaire. Nous vous recommandons d'effectuer le réglage précis à une distance de mise au point que vous utilisez souvent ; si vous l'effectuez à une courte distance, par exemple, vous risquez de ne pas le trouver efficace à des distances plus longues. » ; « Une seule valeur peut être enregistrée par type d'objectif. » ; le sens des touches est donné par des icônes dans le texte"
     url: "https://onlinemanual.nikonimglib.com/z7_z6/fr/09_menu_guide_06_13.html"
-    read: 2026-11-22
+    read: 2026-12-06
   - id: nikon-z6-multiple-exposure-fr
     group: "Constructeurs : manuels et pages techniques"
     label: "Nikon, manuel en ligne Z 7/Z 6 en français, menu Prise de vue photo, Surimpression : « Enregistrez deux à dix vues NEF (RAW) sur une seule photo. » ; modes de superposition « Ajouter », « Moyenne », « Lumières » et « Assombrir » (lu le 22 novembre 2026 ; relu le 6 décembre 2026 pour la fiche BOI-33)"
@@ -1954,7 +1969,7 @@ sources:
     read: 2026-12-06
   - id: canon-eos-r50-shooting-menu-list-fr
     group: "Constructeurs : manuels et pages techniques"
-    label: "Canon, manuel de l'EOS R50 en français, Prise de photos, liste « Menus de l'onglet : Prise de photos » : de « Qualité d'image » à « Performance d'affichage », dont « Bracketing de mise au point », « Réduction du bruit pour les expositions longues », « Prise de vue avec le déclenchement tactile » ; aucune fonction d'intervallomètre dans la liste (lecture de TutoPhoto ; lu le 6 décembre 2026 pour la fiche BOI-26) ; aucune exposition multiple ni surimpression non plus (relu le 6 décembre 2026 pour la fiche BOI-33)"
+    label: "Canon, manuel de l'EOS R50 en français, Prise de photos, liste « Menus de l'onglet : Prise de photos » : de « Qualité d'image » à « Performance d'affichage », dont « Bracketing de mise au point », « Réduction du bruit pour les expositions longues », « Prise de vue avec le déclenchement tactile » ; aucune fonction d'intervallomètre dans la liste (lecture de TutoPhoto ; lu le 6 décembre 2026 pour la fiche BOI-26) ; aucune exposition multiple ni surimpression non plus (relu le 6 décembre 2026 pour la fiche BOI-33) ; aucun réglage précis ni micro-ajustement de l'autofocus non plus (relu le 6 décembre 2026 pour la fiche MAP-17)"
     url: "https://cam.start.canon/fr/C011/manual/html/UG-05_Shooting-1_0010.html"
     read: 2026-12-06
   - id: nikon-z6-interval-timer-fr
@@ -3289,7 +3304,7 @@ sources:
     read: 2026-12-06
   - id: canon-eos-r50-setup-menu-list-fr
     group: "Constructeurs : manuels et pages techniques"
-    label: "Canon, manuel de l'EOS R50 en français, Configuration, « Menus de l'onglet : Configuration » : Configuration 1 (« Sélectionner dossier », « N° fichiers », « Formater la carte », « Rotation auto », « Ajt info rotation », « Date/Heure/Zone », « Langue »), Configuration 2 (« Système vidéo », « Guide mode », « Guide fonctions », « Signal sonore », « Volume », « Mode éco »), Configuration 3 (« Affichage écran/viseur », « Luminosité de l'écran », « Luminosité du viseur », « Rég précis teinte coul. viseur », « Agrandissement UI », « Résolution HDMI »), Configuration 4 (« Commande tactile », « Choisir appli de connexion USB », « Gérer le mot de passe », « Afficher le journal »), Configuration 5 (« Réinit. l'appareil », « Mode de pdv perso (mode C) », « Info batterie », « Infos de copyright », « URL manuel/logiciel », « Afficher logo certification », « Firmware ») : aucune ligne de nettoyage du capteur (lecture de TutoPhoto ; lu le 6 décembre 2026 pour la fiche BOI-24)"
+    label: "Canon, manuel de l'EOS R50 en français, Configuration, « Menus de l'onglet : Configuration » : Configuration 1 (« Sélectionner dossier », « N° fichiers », « Formater la carte », « Rotation auto », « Ajt info rotation », « Date/Heure/Zone », « Langue »), Configuration 2 (« Système vidéo », « Guide mode », « Guide fonctions », « Signal sonore », « Volume », « Mode éco »), Configuration 3 (« Affichage écran/viseur », « Luminosité de l'écran », « Luminosité du viseur », « Rég précis teinte coul. viseur », « Agrandissement UI », « Résolution HDMI »), Configuration 4 (« Commande tactile », « Choisir appli de connexion USB », « Gérer le mot de passe », « Afficher le journal »), Configuration 5 (« Réinit. l'appareil », « Mode de pdv perso (mode C) », « Info batterie », « Infos de copyright », « URL manuel/logiciel », « Afficher logo certification », « Firmware ») : aucune ligne de nettoyage du capteur (lecture de TutoPhoto ; lu le 6 décembre 2026 pour la fiche BOI-24) ; aucun réglage précis ni micro-ajustement de l'autofocus (relu le 6 décembre 2026 pour la fiche MAP-17)"
     url: "https://cam.start.canon/fr/C011/manual/html/UG-09_Set-up_0020.html"
     read: 2026-12-06
   - id: canon-eos-r50-dust-delete-data-fr
