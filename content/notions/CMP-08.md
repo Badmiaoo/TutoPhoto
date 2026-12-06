@@ -1,0 +1,23 @@
+# CMP-08 · Cadre dans le cadre, motifs
+
+## Explication
+
+- **Le cadre dans le cadre.** Un élément de la scène entoure le sujet, comme un second cadre dans la photo : il conduit le regard dans l'image et ajoute de la profondeur et du contexte. Ce cadre peut être devant le sujet, ou derrière lui, comme un fond ([Canon Asie, « Interesting Composition Techniques to Up Your Photography Aesthetic », 2020, mis à jour en 2026](https://snapshot.asia.canon/en/article/interesting-composition-techniques-to-up-your-photography-aesthetic), source secondaire, lu le 6 décembre 2026).
+- **Où trouver un cadre.** Partout : des troncs d'arbres, la lumière et l'ombre, des arches, des portes, tout ce qui fait une « fenêtre » à travers laquelle photographier. Le sujet n'a pas à être au milieu de ce cadre : mets-le d'un côté, sur un tiers. Le cadre dit aussi quelque chose du lieu : des arbres denses et leurs feuilles disent l'automne. Et on peut mettre un second cadre dans le premier ([Canon Asie, « Creative Ways to Frame Your Travel Photos », 2019, mis à jour en 2026](https://snapshot.asia.canon/en/article/creative-ways-to-frame-your-travel-photos), source secondaire, lu le 6 décembre 2026 ; les tiers : CMP-02).
+- **Un cadre réussi.** Pour photographier un château à travers des érables, le photographe Yuya Maekado met le bâtiment au milieu du cadre, puis cherche l'endroit d'où les feuilles l'entourent. Le sujet ressort mieux s'il est plus clair que le cadre. Quelques heures plus tard, le soleil trop haut ne tient plus dans le cadre de feuilles : il y voit un trou, et le château lui paraît moins fort ([Canon Asie, « 4 Ways to Balance Autumn Foliage with Architecture », Yuya Maekado, 2025, mis à jour en 2026](https://snapshot.asia.canon/en/article/4-ways-to-balance-autumn-foliage-with-architecture), source secondaire, lu le 6 décembre 2026).
+- **Un cadre flou.** Un objet au premier plan, des fleurs, un mur, une fenêtre, rendu flou par une grande ouverture et l'objectif tout près de lui, peut faire un cadre qui guide le regard vers le visage. Il ne doit pas trop cacher le modèle ([Canon Asie, « Easy Pretty Portraits: 3 Quick & Convenient Camera Techniques », Haruka Yamamoto, 2023, mis à jour en 2026](https://snapshot.asia.canon/en/article/easy-pretty-portraits-3-quick-convenient-camera-techniques), source secondaire, lu le 6 décembre 2026 ; le flou : NET-05).
+- **Les motifs.** Des lignes, des formes ou des couleurs qui se répètent : des arbres alignés au bord d'une route, les briques d'un mur, les dalles d'un trottoir. Regarde de quoi le motif est fait et comment ses éléments s'assemblent. Les mêmes éléments, posés au hasard ou de façon régulière, donnent un rythme différent ([Canon Asie, « Professional Composition Techniques (2): “Pattern & Rhythm” & “S-Curve” », Tatsuya Tanaka, 2019, mis à jour en 2026](https://snapshot.asia.canon/en/article/part-2-professionals-composition-techniques-pattern-038-rhythm-038-s-curve), source secondaire, lu le 6 décembre 2026).
+- **La rupture de motif.** Un cadrage serré sur une caisse de pommes fait un motif de couleur et de forme ; pas besoin de prendre tout le sujet, une partie suffit. Si toutes les pommes sont rouges et qu'une seule est jaune, le motif est rompu, et la pomme jaune devient un point fort pour le regard ([Nikon États-Unis, « 5 Easy Composition Guidelines », Diane Berkenfeld, 2012](https://www.nikonusa.com/learn-and-explore/c/tips-and-techniques/5-easy-composition-guidelines), source secondaire, lu le 6 décembre 2026).
+
+Le simulateur n'a qu'un parc, sans porte, fenêtre ni motif à cadrer de près : l'exercice se fait avec ton boîtier.
+
+## Exercice
+
+Un cadre dans le cadre, puis une rupture de motif.
+
+- **Le sujet seul.** Choisis un sujet : un bâtiment, un banc, une personne. Photographie-le sans rien autour.
+- **Le sujet dans un cadre.** Déplace-toi pour le photographier à travers une porte, une arche, une fenêtre ou des branches, de façon que le cadre l'entoure sans trou. Puis une variante : le sujet d'un côté du cadre, sur un tiers.
+- **Un cadre flou** (avec une personne). Des fleurs ou des feuilles tout près de l'objectif, la plus grande ouverture de ton objectif, le point sur le visage ; vérifie qu'elles ne cachent pas trop la personne.
+- **Un motif.** Cadre serré une répétition : des briques, des dalles, une rangée d'arbres, des fruits à l'étal. Seulement le motif, pas tout le sujet.
+- **Une rupture.** Cherche un élément qui rompt le motif, ou pose-le toi-même : un fruit d'une autre couleur, une dalle différente. Cadre de façon qu'il ressorte.
+- **Compare** les photos à l'écran (BOI-29) : où va ton regard d'abord ? Le sujet ressort-il mieux dans son cadre que seul ?
