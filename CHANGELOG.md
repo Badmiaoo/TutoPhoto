@@ -12,6 +12,26 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.0.97] - 2026-12-06
+
+Fiches courtes des bases, ligne 1 de la file de la V2 : une notion N2 de l'exposition, le capteur. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
+
+### Ajouté
+
+- Fiche EXP-13 (le capteur : photosites, matrice de Bayer, profondeur de bits) : le photosite mesure la lumière, pas la couleur ; une couleur par photosite, deux fois plus de verts ; le dématriçage et ses défauts (fausses couleurs, moiré) ; 256 nuances en 8 bits, 16 384 en 14 bits ; ce que le RAW rattrape et ce qu'il ne rattrape pas. Section « Simulateur » : le bruit suit la matrice de Bayer. Exercice du référentiel, avec son boîtier : −2 IL à la prise, +2 IL au logiciel, RAW et JPEG comparés.
+- `data/sources.yaml` : quatre entrées (Canon Asie : le processeur DIGIC, le traitement par réseau de neurones, la profondeur de bits, la retouche d'un RAW).
+
+### Modifié
+
+- `data/sources.yaml` : les entrées « Bayer filter » (Wikipedia) et « Caractéristiques techniques » de l'EOS R50 relues et complétées.
+- `data/referentiel/exp.yaml` : les sources d'EXP-13.
+
+### Retiré
+
+- `data/sources.yaml` : deux pages de Cambridge in Colour (refusées aux robots, jamais relues) et la page du D6 sur le RAW, que plus rien ne cite.
+
+Essais : `scripts/validate.py`, `npm run build`, `scripts/changelog.py check` et `scripts/check_public.py --commits all` sans problème ; les citations des entrées comparées au texte des pages lues. La CI joue « routine (pages) ». Aucun agent.
+
 ## [1.0.96] - 2026-12-06
 
 Fiches courtes des bases, ligne 1 de la file de la V2 : une notion N2 de la composition, diriger une personne. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
@@ -4962,6 +4982,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.0.97]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.96...v1.0.97
 [1.0.96]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.95...v1.0.96
 [1.0.95]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.94...v1.0.95
 [1.0.94]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.93...v1.0.94
