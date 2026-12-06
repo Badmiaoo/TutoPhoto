@@ -12,6 +12,21 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.0.80] - 2026-12-06
+
+Fiches courtes des bases, ligne 1 de la file de la V2 : une notion N2 du boîtier, la pré-capture. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
+
+### Ajouté
+
+- Fiche BOI-32 (pré-capture) : garder les vues prises à mi-course avant l'appui complet ; les réglages et les pièges sur le Nikon Z f, et ce que la prise de vue haute vitesse + impose ; l'EOS R50, le Z 6 et l'A6000 n'en ont pas. Pas de section « Simulateur » : son déclencheur n'a pas de mi-course. Exercice : compter les vues gardées, puis essayer sur son boîtier, avec ou sans pré-capture.
+- `data/sources.yaml` : deux entrées (Nikon, pré-déclenchement et mode de déclenchement du Z f, en français).
+
+### Modifié
+
+- `data/referentiel/boi.yaml` : les sources de BOI-32 ; `data/sources.yaml` : les entrées des modes de déclenchement de l'EOS R50, du Z 6 et de l'A6000, et de la page en anglais du Z f, relues.
+
+Essais : `scripts/validate.py`, `npm run build`, `scripts/changelog.py check` et `scripts/check_public.py --commits all` sans problème ; les citations de la fiche comparées au texte des pages lues. La CI joue « routine (pages) ». Aucun agent.
+
 ## [1.0.79] - 2026-12-06
 
 Fiches courtes des bases, ligne 1 de la file de la V2 : une notion N2 du boîtier, la télécommande et l'intervallomètre. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
@@ -4694,6 +4709,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.0.80]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.79...v1.0.80
 [1.0.79]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.78...v1.0.79
 [1.0.78]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.77...v1.0.78
 [1.0.77]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.76...v1.0.77
