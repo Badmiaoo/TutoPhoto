@@ -379,7 +379,7 @@ notions:
       simulator: "Zone d'image sélectionnable, définition restante affichée"
       exercise: "Choisir entre recadrage dans le boîtier et recadrage au développement pour un oiseau lointain"
     situations: [SIT-08, SIT-38]
-    sources: [nikon-zf-image-area]
+    sources: [nikon-z6-image-area-fr, nikon-z6-image-size-fr, nikon-zf-image-area, wikipedia-digital-zoom, canon-eos-r50-digital-teleconverter-fr, canon-eos-r50-specifications-fr, sony-a6000-zoom-functions-fr, sony-a6000-zoom-scale-fr, canon-eos-r50-aspect-ratio-fr]
     since: v0.2
   - id: BOI-35
     title: "Connexion au smartphone"
