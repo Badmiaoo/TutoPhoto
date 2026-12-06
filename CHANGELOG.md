@@ -12,6 +12,22 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.0.104] - 2026-12-06
+
+Fiches courtes des bases, ligne 1 de la file de la V2 : une notion N2 de la planification, la position du soleil. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
+
+### Ajouté
+
+- Fiche PLA-02 (position du soleil) : l'azimut et la hauteur, le trajet du soleil selon la saison, ses positions à Paris le 20 mars, le 21 juin et le 21 décembre 2027 (SunCalc, contre-vérifié par l'Observatoire naval des États-Unis), la hauteur à midi et la longueur des ombres (calculs de TutoPhoto), planifier une façade. Exercice : trouver les heures où une façade reçoit le soleil, avec une règle de géométrie dite comme telle.
+- `data/sources.yaml` : quatre entrées (l'outil « celnav » de l'Observatoire naval, Wikipedia « Sun path », deux articles de Canon Asie, SNAPSHOT).
+
+### Modifié
+
+- `data/sources.yaml` : SunCalc relu (position du soleil).
+- `data/referentiel/pla.yaml` : les sources de PLA-02.
+
+Essais : `scripts/validate.py`, `npm run build`, `scripts/changelog.py check` et `scripts/check_public.py --commits all` sans problème ; les citations des nouvelles entrées comparées au texte des pages lues ; les positions de SunCalc comparées à celles de l'Observatoire naval (moins de 0,06 degré d'écart). La CI joue « routine (pages) ». Aucun agent.
+
 ## [1.0.103] - 2026-12-06
 
 Fiches courtes des bases, ligne 1 de la file de la V2 : une notion N2 de la lumière, les lumières artificielles. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
@@ -5089,6 +5105,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.0.104]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.103...v1.0.104
 [1.0.103]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.102...v1.0.103
 [1.0.102]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.101...v1.0.102
 [1.0.101]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.100...v1.0.101
