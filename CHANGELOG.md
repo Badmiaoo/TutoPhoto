@@ -12,6 +12,21 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.0.91] - 2026-12-06
+
+Fiches courtes des bases, ligne 1 de la file de la V2 : une notion N2 de la lumière, le flash indirect. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
+
+### Ajouté
+
+- Fiche LUM-14 (flash indirect) : faire rebondir l'éclair sur le plafond ou un mur pour l'adoucir ; un flash externe à tête orientable ; plafond ou mur, et leurs ombres ; une surface blanche, à 1 à 2 m du flash ; les réglages pour commencer ; le panneau réflecteur et le diffuseur. Pas de section « Simulateur » : il n'a pas de flash. Exercice : un portrait chez soi, flash direct, au plafond, au mur, avec le panneau réflecteur, sur une surface colorée.
+- `data/sources.yaml` : six entrées (Canon Asie, cinq articles sur le flash indirect et le flash externe ; manuel de l'EOS R50, flashes Speedlite).
+
+### Modifié
+
+- `data/referentiel/lum.yaml` : les sources de LUM-14.
+
+Essais : `scripts/validate.py`, `npm run build`, `scripts/changelog.py check` et `scripts/check_public.py --commits all` sans problème ; les citations des entrées comparées au texte des pages lues. La CI joue « routine (pages) ». Aucun agent.
+
 ## [1.0.90] - 2026-12-06
 
 Fiches courtes des bases, ligne 1 de la file de la V2 : une notion N2 de la lumière, le flash TTL ou manuel. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
@@ -4867,6 +4882,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.0.91]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.90...v1.0.91
 [1.0.90]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.89...v1.0.90
 [1.0.89]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.88...v1.0.89
 [1.0.88]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.87...v1.0.88

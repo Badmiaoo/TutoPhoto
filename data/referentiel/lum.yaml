@@ -151,6 +151,7 @@ notions:
       simulator: "Tête de flash orientable dans une pièce en 3D : plafond, mur, carte de rebond"
       exercise: "Comparer plafond, mur et carte de rebond"
     situations: [SIT-25, SIT-V2-05]
+    sources: [canon-snapshot-bounce-flash-tips, canon-snapshot-bounce-flash-part1, canon-snapshot-bounce-flash-part2, canon-snapshot-external-flash-2, canon-snapshot-external-flash-1, canon-eos-r50-speedlite-fr]
     since: v0.1
   - id: LUM-15
     title: "Flash déporté et studio"
