@@ -248,8 +248,9 @@ sources:
     url: "https://vn.canon/vi/support/8202597900"
   - id: canon-dof-preview
     group: "Constructeurs : manuels et pages techniques"
-    label: "Canon, page d'assistance sur la touche d'aperçu de profondeur de champ (EOS 7D Mark II)"
+    label: "Canon Singapour, page d'assistance de l'EOS 7D Mark II, « The lens is not stopped down to the current aperture when the depth-of-field preview button is pressed » (mise à jour le 18 septembre 2014) : « You can press the depth-of-field preview button to stop down the lens to the current aperture setting and check the depth of field (range of acceptable focus). » ; « A higher f/number will make more of the foreground and background fall within acceptable focus. However, the viewfinder will look darker. » ; « While looking at the Live View image, you can change the aperture and press the depth-of-field preview button to see how the depth of field changes. » (lu le 6 décembre 2026 pour la fiche NET-09)"
     url: "https://sg.canon/en/support/8202200200"
+    read: 2026-12-06
   - id: canon-format-card
     group: "Constructeurs : manuels et pages techniques"
     label: "Canon, Formatting a Memory Card, page d'assistance (17 juillet 2018)"
@@ -1294,6 +1295,16 @@ sources:
     label: "Nikon, manuel en ligne Z 7/Z 6, réglage personnalisé f2 Custom Control Assignment, « Framing grid display » : « Press the control to turn the framing grid display on or off. » (lu le 12 novembre 2026)"
     url: "https://onlinemanual.nikonimglib.com/z7_z6/en/09_menu_guide_05_f02.html"
     read: 2026-11-14
+  - id: nikon-z6-f2-fr
+    group: "Constructeurs : manuels et pages techniques"
+    label: "Nikon, manuel en ligne Z 7/Z 6 en français, réglage personnalisé f2, Définition réglages perso., fonction « Aperçu » : « Maintenez appuyée la commande pour avoir un aperçu de la couleur, de l’exposition et de la profondeur de champ. » (lu le 6 décembre 2026 pour la fiche NET-09)"
+    url: "https://onlinemanual.nikonimglib.com/z7_z6/fr/09_menu_guide_05_f02.html"
+    read: 2026-12-06
+  - id: wikipedia-single-lens-reflex-camera
+    group: "Physique, rendu et technique"
+    label: "Wikipedia, Single-lens reflex camera (révision 1381586153, source secondaire) : « The depth of field may be seen by stopping down to the attached lens aperture, which is possible on most SLR cameras except for the least expensive models. » (lu le 6 décembre 2026 pour la fiche NET-09)"
+    url: "https://en.wikipedia.org/w/index.php?title=Single-lens_reflex_camera&oldid=1381586153"
+    read: 2026-12-06
   - id: nikon-z6-d9-fr
     group: "Constructeurs : manuels et pages techniques"
     label: "Nikon, manuel en ligne Z 7/Z 6 en français, d9 : Affichage du quadrillage : « Choisissez Activé pour afficher un quadrillage de référence lors du cadrage des images. » (lu le 12 novembre 2026)"
@@ -1731,9 +1742,9 @@ sources:
     read: 2026-12-05
   - id: canon-eos-r50-display-simulation-fr
     group: "Constructeurs : manuels et pages techniques"
-    label: "Canon, manuel de l'EOS R50 en français, Simulation de l'affichage : « Avec la simulation de l'affichage, l'affichage de la luminosité des images et la profondeur de champ correspond plus précisément à la luminosité réelle (exposition) des photos obtenues. » ; réglage « Afficher simulation » du menu Prise de vue, options « Exposition+DOF », « Exposition », « Expo seulement pdt DOF » et « Désac. » ; « Exposition » : « La luminosité des images telle qu'affichée correspond précisément à la luminosité réelle (exposition) des photos obtenues. Si vous réglez la correction d'exposition, la luminosité de l'image changera en conséquence. » ; « Désac. » : « L'image s'affiche à une luminosité standard pour être facilement visible. Même si vous avez réglé la correction d'exposition, l'image est affichée avec une luminosité standard. » ; « La profondeur de champ affichée n'est fournie qu'à titre indicatif. » (lu le 5 décembre 2026 pour la fiche BOI-03)"
+    label: "Canon, manuel de l'EOS R50 en français, Simulation de l'affichage : « Avec la simulation de l'affichage, l'affichage de la luminosité des images et la profondeur de champ correspond plus précisément à la luminosité réelle (exposition) des photos obtenues. » ; réglage « Afficher simulation » du menu Prise de vue, options « Exposition+DOF », « Exposition », « Expo seulement pdt DOF » et « Désac. » ; « Exposition » : « La luminosité des images telle qu'affichée correspond précisément à la luminosité réelle (exposition) des photos obtenues. Si vous réglez la correction d'exposition, la luminosité de l'image changera en conséquence. » ; « Désac. » : « L'image s'affiche à une luminosité standard pour être facilement visible. Même si vous avez réglé la correction d'exposition, l'image est affichée avec une luminosité standard. » ; « La profondeur de champ affichée n'est fournie qu'à titre indicatif. » (lu le 5 décembre 2026 pour la fiche BOI-03) ; relu le 6 décembre 2026 pour la fiche NET-09 : « Exposition+DOF » : « La luminosité des images et la profondeur de champ telles qu'affichées correspondent précisément à la luminosité réelle (exposition) des photos obtenues. » ; « De même, les modifications apportées à la valeur d'ouverture affecteront la profondeur de champ. » ; « Expo seulement pdt DOF » : « Ce n'est que lorsque vous maintenez enfoncée la touche attribuée au contrôle de profondeur de champ que la luminosité de l'image ressemble à la luminosité réelle (exposition) de la photo obtenue et que vous pouvez vérifier la profondeur de champ » ; « Pour une indication plus précise de la profondeur de champ, appuyez sur la touche attribuée au contrôle de profondeur de champ »"
     url: "https://cam.start.canon/fr/C011/manual/html/UG-05_Shooting-1_0380.html"
-    read: 2026-12-05
+    read: 2026-12-06
   - id: canon-eos-r50-ovf-simulation-fr
     group: "Constructeurs : manuels et pages techniques"
     label: "Canon, manuel de l'EOS R50 en français, Simulation du viseur optique : « Un affichage d'aspect naturel dans le viseur ou sur l'écran, ressemblant à l'affichage depuis un viseur optique, est disponible pour la prise de photos. Veuillez noter que les images affichées avec cette fonction réglée sur [Act.] peuvent différer des résultats de la prise de vue réelle. » ; réglage « Aide aff.sim.vis.opt. » ; « Si vous réglez cette fonction sur [Act.], [Prise de vue : Afficher simulation] se règle sur [Désac.]. » (lu le 5 décembre 2026 pour la fiche BOI-03)"
@@ -2236,7 +2247,7 @@ sources:
     read: 2026-12-06
   - id: canon-eos-r50-custom-buttons-fr
     group: "Constructeurs : manuels et pages techniques"
-    label: "Canon, manuel de l'EOS R50 en français, Éléments de réglage des fonctions personnalisées, C.Fn2, Personnaliser les touches : « Vous pouvez attribuer les fonctions fréquemment utilisées aux touches de l'appareil photo que vous trouvez faciles à utiliser. » ; tableau « Fonctions disponibles pour la personnalisation » : « Activation mesure et AF » par défaut sur le déclencheur enfoncé à mi-course, disponible pour la touche de mémorisation d'exposition et le bouton de l'objectif ; « Activation mesure » disponible pour le déclencheur enfoncé à mi-course ; pas de touche AF-ON dans les colonnes du tableau ; « Les réglages [[…]: Personnaliser les touches ] ne sont pas effacés même si vous sélectionnez [[…]: Réinitialiser toutes C.Fn ]. Pour effacer les réglages, sélectionnez [[…]: Effacer réglages personnalisés ]. » (« […] » remplace l'icône de l'onglet des fonctions personnalisées ; les noms des touches ne sont que dans l'attribut alt des icônes ; lu le 6 décembre 2026)"
+    label: "Canon, manuel de l'EOS R50 en français, Éléments de réglage des fonctions personnalisées, C.Fn2, Personnaliser les touches : « Vous pouvez attribuer les fonctions fréquemment utilisées aux touches de l'appareil photo que vous trouvez faciles à utiliser. » ; tableau « Fonctions disponibles pour la personnalisation » : « Activation mesure et AF » par défaut sur le déclencheur enfoncé à mi-course, disponible pour la touche de mémorisation d'exposition et le bouton de l'objectif ; « Activation mesure » disponible pour le déclencheur enfoncé à mi-course ; pas de touche AF-ON dans les colonnes du tableau ; « Les réglages [[…]: Personnaliser les touches ] ne sont pas effacés même si vous sélectionnez [[…]: Réinitialiser toutes C.Fn ]. Pour effacer les réglages, sélectionnez [[…]: Effacer réglages personnalisés ]. » (« […] » remplace l'icône de l'onglet des fonctions personnalisées ; les noms des touches ne sont que dans l'attribut alt des icônes ; lu le 6 décembre 2026 ; relu le même jour pour la fiche NET-09 : « Contrôle profondeur de champ » par défaut sur aucune touche, disponible pour la touche vidéo, la touche ISO, les touches haut, gauche, droite et bas et le bouton de l'objectif, et, renvoi 1, « Ne peut pas être attribué comme fonction disponible lors de l'enregistrement vidéo. »)"
     url: "https://cam.start.canon/fr/C011/manual/html/UG-10_Custom_0030.html"
     read: 2026-12-06
   - id: sony-a6000-af-w-shutter-fr
