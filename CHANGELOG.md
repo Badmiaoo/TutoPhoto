@@ -12,6 +12,23 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.0.68] - 2026-12-06
+
+Fiches courtes des bases, ligne 1 de la file de la V2 : une notion N2 de la netteté, la diffraction. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
+
+### Ajouté
+
+- Fiche NET-04 (diffraction) : pourquoi fermer trop fait perdre du piqué, ce qu'en montrent les essais de Canon (f/8 contre f/22, f/11 contre f/16), le compromis (f/8 à f/11 en général, f/16 pour un premier plan tout proche), la correction de la diffraction dans les menus Canon et Nikon. Sans section « Simulateur » : la diffraction n'y est pas dessinée, ce que la fiche dit. Exercice avec son boîtier : la même scène de f/8 à f/22, agrandie, puis avec la correction.
+- `data/sources.yaml` : cinq entrées (Canon Asie SNAPSHOT, « Lens Basics #4: Deep Focus », « Learning about Aperture » et « Camera FAQ: What Does In-Camera Lens Aberration Correction Do? » ; manuel de l'EOS R50, « Correction des aberrations de l'objectif » ; manuel du Nikon Z 6, « Correction de la diffraction »).
+
+### Modifié
+
+- `data/referentiel/net.yaml` : les sources de NET-04, sa tâche « Sourcer les affirmations » retirée.
+- `data/sources.yaml` : l'entrée du guide f/16 de Canon, relue pour la fiche.
+- `docs/questions-ouvertes.md` : NET-04 retirée de la liste des notions à sourcer, avec NET-03, MVT-02 et COU-01, dont les fiches sourcées n'avaient plus cette tâche.
+
+Essais : `scripts/validate.py`, `npm run build`, `scripts/changelog.py check` et `scripts/check_public.py --commits all` sans problème ; les citations des libellés comparées au texte des pages lues. La CI joue « routine (pages) ». Aucun agent.
+
 ## [1.0.67] - 2026-12-06
 
 Fiches courtes des bases, ligne 1 de la file de la V2 : une notion N2 de la netteté, le bokeh. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
@@ -4502,6 +4519,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.0.68]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.67...v1.0.68
 [1.0.67]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.66...v1.0.67
 [1.0.66]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.65...v1.0.66
 [1.0.65]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.64...v1.0.65

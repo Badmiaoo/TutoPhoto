@@ -44,8 +44,7 @@ notions:
       simulator: "Flou de diffraction selon l'ouverture"
       exercise: "Trouver le compromis entre profondeur et piqué"
     situations: [SIT-11, SIT-22]
-    todo:
-      - "Sourcer les affirmations à la rédaction de la fiche (audit A du 7 novembre 2026)."
+    sources: [canon-asia-lens-basics-deep-focus, canon-asia-lesson-3-aperture, canon-asia-lens-aberration-correction-faq, canon-asia-f16-deep-focus, canon-eos-r50-lens-aberration-correction-fr, nikon-z6-diffraction-fr]
     since: v0.1
   - id: NET-05
     title: "Bokeh"
