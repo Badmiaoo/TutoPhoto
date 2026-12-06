@@ -12,6 +12,22 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.0.107] - 2026-12-06
+
+Fiches courtes des bases, ligne 1 de la file de la V2 : une notion N2 de la planification, le ciel nocturne. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
+
+### Ajouté
+
+- Fiche PLA-05 (ciel nocturne) : ce qui éclaircit le ciel de nuit (soleil, Lune, nuages, villes), la nuit noire et son absence à Paris autour du solstice, l'échelle de Bortle, la distance aux villes (loi de Walker), le centre de la Voie lactée, bas au sud depuis la France (calcul de TutoPhoto), les réglages en bref (règle des 500 avec le facteur de recadrage de l'EOS R50). Exercice : choisir un lieu et une nuit pour le centre de la Voie lactée, à Paris en 2027.
+- `data/sources.yaml` : six entrées (deux articles de Canon Asie, SNAPSHOT ; Wikipedia « Bortle scale », « Skyglow » et « Galactic Center » ; la formule du temps sidéral de l'Observatoire naval des États-Unis).
+
+### Modifié
+
+- `data/sources.yaml` : SunCalc, les phases de la Lune de l'Observatoire naval, Wikipedia « Exposure value », trois articles de SNAPSHOT et les caractéristiques de l'EOS R50 relus.
+- `data/referentiel/pla.yaml` : les sources de PLA-05 ; sa tâche « Sourcer les affirmations » retirée, comme sa mention dans `docs/questions-ouvertes.md`.
+
+Essais : `scripts/validate.py`, `npm run build`, `scripts/changelog.py check` et `scripts/check_public.py --commits all` sans problème ; les citations des entrées comparées au texte des pages lues (seules différences : une balise de saut de ligne et les modèles de Wikipedia, vérifiés dans le texte brut) ; le temps sidéral calculé comparé au service de l'Observatoire naval (écart inférieur à la seconde). La CI joue « routine (pages) ». Aucun agent.
+
 ## [1.0.106] - 2026-12-06
 
 Fiches courtes des bases, ligne 1 de la file de la V2 : une notion N2 de la planification, la Lune. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
@@ -5137,6 +5153,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.0.107]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.106...v1.0.107
 [1.0.106]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.105...v1.0.106
 [1.0.105]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.104...v1.0.105
 [1.0.104]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.103...v1.0.104

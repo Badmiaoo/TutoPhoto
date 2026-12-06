@@ -53,8 +53,7 @@ notions:
       simulator: "Même ciel à plusieurs niveaux de pollution lumineuse"
       exercise: "Choisir un lieu pour la Voie lactée"
     situations: [SIT-20]
-    todo:
-      - "Sourcer les affirmations à la rédaction de la fiche (audit A du 7 novembre 2026)."
+    sources: [canon-snapshot-astrophotography-tips, canon-snapshot-astrophotography-avoid, suncalc, wikipedia-bortle-scale, wikipedia-skyglow, canon-snapshot-lighthouse-moonlight-stars, wikipedia-galactic-center, canon-snapshot-essential-apps-outdoor, canon-snapshot-moon-milky-way-sea, canon-eos-r50-specifications-fr, wikipedia-exposure-value, usno-moon-phases, usno-sidereal-time]
     since: v0.1
   - id: PLA-06
     title: "Repérage"
