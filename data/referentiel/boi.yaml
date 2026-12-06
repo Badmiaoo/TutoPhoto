@@ -128,7 +128,20 @@ notions:
       simulator: "Poses B et T chronométrées"
       exercise: "Trois bouquets de feu d'artifice en une pose"
     situations: [SIT-20, SIT-21, SIT-33]
-    sources: [nikon-z8-time]
+    sources: [nikon-z6-mode-dial-fr, canon-eos-r50-bulb-fr, sony-a6000-bulb-fr, wikipedia-shutter-speed]
+    terms:
+      - brand: nikon
+        body: "Nikon Z 6"
+        names: ["Pose B", "Pose T", "Bulb", "Time"]
+        sources: [nikon-z6-mode-dial-fr]
+      - brand: sony
+        body: "Sony A6000"
+        names: ["BULB"]
+        sources: [sony-a6000-bulb-fr]
+      - brand: canon
+        body: "Canon EOS R50"
+        names: ["Pose longue", "BULB"]
+        sources: [canon-eos-r50-bulb-fr]
     since: v0.1
   - id: BOI-11
     title: "Modes personnalisés"
