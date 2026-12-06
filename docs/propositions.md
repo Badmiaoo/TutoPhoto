@@ -1861,3 +1861,6 @@ Choix de la version 1.0.65 (fiches des bases) :
 
 Choix de la version 1.0.66 (fiches des bases) :
 1. MVT-06 (filé) seule, avec une section « Simulateur » qui ne simule pas le filé (l'appareil ne tourne pas pendant la pose) mais en montre l'inverse : le chien au 1/30 s traîne de 41 px, le fond ne file pas. Le déplacement du fond d'un filé réussi (40 à 44 px) est un calcul de TutoPhoto, dit comme tel. L'exercice du référentiel, un cycliste au 1/30 s, se fait avec son boîtier ; il part du 1/250 s, la plus rapide des vitesses des exemples de Canon, qui conseille de commencer rapide.
+
+Choix de la version 1.0.67 (fiches des bases) :
+1. NET-05 (bokeh) seule, sans section « Simulateur » : la scène du parc n'a pas de point lumineux, et le flou du simulateur ne reproduit pas la forme des lames. Les étoiles des points lumineux à petite ouverture ne sont pas reprises : la page de Canon lue inverse, dans son résumé, la règle du nombre de branches qu'elle donne plus haut. L'exercice du référentiel (boules de lumière rondes) se fait avec son boîtier, en fermant ensuite à f/8 et f/16 pour voir les polygones.

@@ -12,6 +12,21 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.0.67] - 2026-12-06
+
+Fiches courtes des bases, ligne 1 de la file de la V2 : une notion N2 de la netteté, le bokeh. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
+
+### Ajouté
+
+- Fiche NET-05 (bokeh) : le mot, les boules de lumière (un point lumineux très flou ; où les trouver, comment les agrandir), les lames du diaphragme (rondes à pleine ouverture, polygonales en fermant, diaphragme circulaire). Sans section « Simulateur » : la scène n'a pas de point lumineux. Exercice : des boules rondes à pleine ouverture avec ton boîtier, puis à f/8 et f/16.
+- `data/sources.yaml` : trois entrées (Canon Asie SNAPSHOT, « Lens FAQ #8 » et « Lens FAQ: What Are Aperture Blades? » ; Nikon États-Unis, « Bokeh for Beginners »).
+
+### Modifié
+
+- `data/referentiel/net.yaml` : les sources de NET-05.
+
+Essais : `scripts/validate.py`, `npm run build`, `scripts/changelog.py check` et `scripts/check_public.py --commits all` sans problème ; les citations des libellés comparées au texte des pages lues. La CI joue « routine (pages) ». Aucun agent.
+
 ## [1.0.66] - 2026-12-06
 
 Fiches courtes des bases, ligne 1 de la file de la V2 : une notion N2 du mouvement, le filé. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
@@ -4487,6 +4502,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.0.67]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.66...v1.0.67
 [1.0.66]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.65...v1.0.66
 [1.0.65]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.64...v1.0.65
 [1.0.64]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.63...v1.0.64
