@@ -12,6 +12,20 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.0.62] - 2026-12-06
+
+Fiches courtes des bases, ligne 1 de la file de la V2 : une notion N2 du boîtier, les types d'obturateur. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
+
+### Ajouté
+
+- Fiche BOI-14 (types d'obturateur) : mécanique, premier rideau électronique et électronique, où les régler sur l'EOS R50, le Z 6 et l'α7 IV, ce que gagne l'électronique (silence, vitesses rapides) et ce qu'il coûte (déformation, bandes sous une lumière qui scintille, dont les LED, pas de flash). Sans section « Simulateur » : le simulateur n'a pas de choix d'obturateur. Exercice : choisir l'obturateur pour une église, un gymnase et un concert, puis un essai chez soi.
+- `data/sources.yaml` : cinq entrées (article SNAPSHOT de Canon Asie sur les modes d'obturation, Learning Centre de Fujifilm, deux pages du guide de l'α7 IV, réglage d5 du Z 6).
+
+### Modifié
+
+- `data/referentiel/boi.yaml` : les sources de BOI-14, sa tâche sur les bandes sous LED retirée (le guide de l'α7 IV range les LED parmi les éclairages qui scintillent), comme sa ligne dans `docs/questions-ouvertes.md`.
+- `data/sources.yaml` : les libellés du mode d'obturation de l'EOS R50 et du mode silencieux du Z 6 complétés.
+
 ## [1.0.61] - 2026-12-06
 
 Fiches courtes des bases, ligne 1 de la file de la V2 : une notion N2 de la mise au point, comment l'autofocus voit. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
@@ -4411,6 +4425,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.0.62]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.61...v1.0.62
 [1.0.61]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.60...v1.0.61
 [1.0.60]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.59...v1.0.60
 [1.0.59]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.58...v1.0.59
