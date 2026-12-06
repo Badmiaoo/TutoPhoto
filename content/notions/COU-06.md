@@ -1,0 +1,34 @@
+# COU-06 · Espaces couleur et écrans
+
+## Explication
+
+**Un espace couleur, c'est une gamme.** Canon appelle « espace colorimétrique » la variété des couleurs qu'on peut reproduire ([Canon, manuel de l'EOS R50, « Espace colorimétrique »](https://cam.start.canon/fr/C011/manual/html/UG-05_Shooting-1_0180.html), lu le 6 décembre 2026) ; pour Sony, c'est aussi le système qui associe les couleurs à des nombres ([Sony, guide d'aide de l'α6000, « Espace colorim. (image fixe) »](https://helpguide.sony.net/mig/Z001924A11/FR/contents/TP0000226962.html), lu le 6 décembre 2026). Ton boîtier en propose deux, à choisir dans un menu : « Espace couleur » sur l'EOS R50, « Espace colorimétrique » sur le Nikon Z 6, « Espace colorim. » sur l'α6000.
+
+**Les trois que tu croiseras.**
+- **sRVB** (sRGB en anglais) : l'espace standard du Web, et celui qu'on suppose en général pour une image sans profil de couleur intégré ([Wikipedia, « sRGB », révision 1378992844](https://en.wikipedia.org/w/index.php?title=SRGB&oldid=1378992844), source secondaire, relue le 6 décembre 2026). Canon le recommande pour la prise de vue normale (« Espace colorimétrique », Canon), Nikon pour une impression et un affichage standard ([Nikon, manuel du Z 6, « Espace colorimétrique »](https://onlinemanual.nikonimglib.com/z7_z6/fr/09_menu_guide_03_12.html), lu le 6 décembre 2026). C'est le réglage par défaut de l'α6000 (« Espace colorim. », Sony).
+- **Adobe RVB** : une gamme plus étendue, surtout dans les cyans et les verts ([Wikipedia, « Adobe RGB color space », révision 1368541165](https://en.wikipedia.org/w/index.php?title=Adobe_RGB_color_space&oldid=1368541165), source secondaire, lue le 6 décembre 2026). Canon et Nikon le destinent surtout à l'impression commerciale et aux usages professionnels.
+- **Display P3** : une variante créée par Apple pour les écrans à gamme étendue ; sa gamme est environ 25 % plus grande que celle du sRVB en surface ([Wikipedia, « DCI-P3 », révision 1371954843](https://en.wikipedia.org/w/index.php?title=DCI-P3&oldid=1371954843), source secondaire, lue le 6 décembre 2026). Ce n'est pas un choix de l'EOS R50, du Z 6 ni de l'α6000 : leurs pages n'en proposent que deux, sRVB et Adobe RVB.
+
+**Pourquoi les couleurs changent d'un écran à l'autre.** Appareils, écrans et imprimantes ont chacun leur profil de couleur, et ces profils ne concordent pas toujours ; d'après cet article, le fichier qui sort du boîtier porte un profil (Adobe RGB ou sRGB) qui aide l'ordinateur à afficher ou imprimer les couleurs les plus proches possible ([Canon Asie, SNAPSHOT, « Introduction to Fine Art Printing – Part 3: Colour Profiles and Rendering Intents »](https://snapshot.asia.canon/en/article/introduction-to-fine-art-printing-part-3-colour-profiles-and-rendering-intents), 8 juin 2017, lu le 6 décembre 2026). Le piège de l'Adobe RVB : pour des couleurs justes, il faut des logiciels, des écrans et des imprimantes qui gèrent les couleurs (« Espace colorimétrique », Nikon) ; ailleurs, Sony prévient que les images s'affichent avec une saturation faible (« Espace colorim. », Sony). Et le manuel de l'EOS R50, à propos de l'Adobe RVB, précise que le profil ICC n'est pas ajouté (« Espace colorimétrique », Canon). TutoPhoto en tire ce repère, sans source qui le dise ainsi : une photo en Adobe RVB montrée sur le Web risque d'y paraître terne.
+
+**Le calibrage de l'écran.** Pour juger les couleurs avant un tirage, Canon conseille de calibrer son écran : le laisser chauffer 30 minutes, le régler à sa résolution native, le faire sous un éclairage maîtrisé ; les outils de Windows et de macOS sont un bon début, mais ils reposent sur ta propre perception, subjective ; un colorimètre, un capteur qui mesure les couleurs de l'écran, est vivement recommandé ([Canon Asie, SNAPSHOT, « Introduction to Fine Art Printing – Part 5: Calibrating Your Monitor »](https://snapshot.asia.canon/en/article/introduction-to-fine-art-printing-part-5-calibrating-your-monitor), 19 juillet 2017, lu le 6 décembre 2026).
+
+**Et le RAW ?** Pour des tirages d'art, Canon conseille l'Adobe RVB avec le RAW, qui garde toute l'information du capteur ([Canon Asie, SNAPSHOT, « Introduction to Fine Art Printing – Part 2 »](https://snapshot.asia.canon/en/article/introduction-to-fine-art-printing-part-2), 4 mai 2017, lu le 6 décembre 2026). Nikon prévient que l'espace choisi sur l'appareil risque d'être écrasé à l'ouverture dans un logiciel tiers (« Espace colorimétrique », Nikon). Ce que change ce réglage dans le fichier RAW lui-même : je ne sais pas, les pages lues ne le disent pas.
+
+**Dans TutoPhoto.** Le simulateur n'a pas de réglage d'espace couleur, et sa photo s'affiche sur ton écran, avec ses couleurs à lui : cette notion se travaille avec ton boîtier et tes écrans.
+
+## Activité
+
+La même photo sur plusieurs écrans. Prends une photo très colorée en JPEG, en sRVB : des fleurs, un ciel bleu, un vêtement rouge vif. Regarde-la, à la même heure et dans la même pièce, sur l'écran de ton boîtier, sur ton téléphone et sur ton ordinateur. Note pour chaque écran : plus clair ou plus sombre, plus chaud ou plus froid, plus ou moins saturé ? Il n'y a pas de bonne réponse ici ; l'explication donne une raison des écarts : chaque appareil a son profil.
+
+Puis, sur l'ordinateur, essaie l'outil de calibrage du système : dans l'article de Canon, « Colour Calibration » dans les paramètres d'affichage avancés de Windows 10, et « Calibrate » dans l'onglet couleur des préférences d'affichage de macOS. L'article date de 2017 : les menus de ton système peuvent avoir changé. Regarde de nouveau ta photo : qu'est-ce qui a bougé ?
+
+## Exercice
+
+Choisir l'espace pour le Web et pour un tirage. Pour chaque cas, choisis sRVB ou Adobe RVB, puis lis la réponse.
+
+- **Des photos de vacances pour un site ou un réseau social.** Réponse : sRVB, l'espace standard du Web, celui qu'on suppose pour une image sans profil.
+- **Des tirages commandés tels quels, sans retouche, à une borne ou à un laboratoire dont tu ne connais pas la chaîne.** Réponse : sRVB. Sony le conseille quand tu veux imprimer sans modifications, et Canon pour la prise de vue normale ; l'Adobe RVB demande une chaîne qui gère les couleurs, ce que tu ne sais pas ici.
+- **Un tirage d'art, avec un logiciel de retouche, un écran calibré compatible Adobe RVB et une imprimante qui gère les couleurs.** Réponse : Adobe RVB, de préférence avec le RAW, comme le conseille Canon pour ce cas.
+
+Sur ton boîtier, trouve le réglage : sur l'EOS R50, onglet de prise de vue, « Espace couleur ». Dans les modes de la zone élémentaire, l'EOS R50 le règle automatiquement en sRVB (« Espace colorimétrique », Canon) : choisis un mode qui n'en fait pas partie, comme Av (BOI-05). Prends une photo dans chaque espace et regarde les noms des fichiers : en Adobe RVB, ils commencent par « _ » sur l'EOS R50, par « _DSC » sur l'α6000. Remets ensuite sRVB.

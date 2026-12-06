@@ -2021,3 +2021,6 @@ Choix de la version 1.0.118 (fiches des bases) :
 
 Choix de la version 1.0.119 (fiches des bases) :
 1. LUM-15 (flash déporté et studio) seule, sans section « Simulateur » : il n'a ni flash ni studio. L'exercice du référentiel (reproduire un éclairage donné) se fait avec une lampe, qui montre ses ombres avant la photo, puis au flash déporté pour le Rembrandt : la lampe est un choix de TutoPhoto, dit dans la fiche. Les flashes et émetteurs compatibles avec l'EOS R50 ne sont pas listés par son manuel (« Je ne sais pas »).
+
+Choix de la version 1.0.120 (fiches des bases) :
+1. COU-06 (espaces couleur et écrans) seule, avec une section « Activité » écrite (pas de page d'activité) : la même photo sur plusieurs écrans, puis l'outil de calibrage du système, d'après un article de Canon de 2017. Le repère « une photo en Adobe RVB montrée sur le Web risque d'y paraître terne » est une déduction de TutoPhoto, dite dans la fiche ; ce que le réglage change à un fichier RAW n'est pas dans les pages lues : « je ne sais pas ».

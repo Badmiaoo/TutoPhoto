@@ -1514,9 +1514,9 @@ sources:
     read: 2026-11-14
   - id: wikipedia-srgb
     group: "Physique, rendu et technique"
-    label: "Wikipedia, sRGB, section « Primaries » : matrice du sRGB linéaire vers XYZ, dont la ligne Y vaut 0,2126 ; 0,7152 ; 0,0722, « these 4-digit coefficients should be considered exact » (révision 1378992844 du 7 octobre 2026, source secondaire, lue le 12 novembre 2026, relue le 22 novembre 2026 pour la fiche MES-06). TutoPhoto applique ces coefficients aux valeurs encodées de la photo pour son histogramme de luminance : c'est son choix, pas celui de la norme."
+    label: "Wikipedia, sRGB, section « Primaries » : matrice du sRGB linéaire vers XYZ, dont la ligne Y vaut 0,2126 ; 0,7152 ; 0,0722, « these 4-digit coefficients should be considered exact » (révision 1378992844 du 7 octobre 2026, source secondaire, lue le 12 novembre 2026, relue le 22 novembre 2026 pour la fiche MES-06). TutoPhoto applique ces coefficients aux valeurs encodées de la photo pour son histogramme de luminance : c'est son choix, pas celui de la norme. ; relu le 6 décembre 2026 pour la fiche COU-06 : sRGB « is the current standard colorspace for the web, and it is usually the assumed colorspace for images that do not have an embedded color profile »"
     url: "https://en.wikipedia.org/w/index.php?title=SRGB&oldid=1378992844"
-    read: 2026-11-22
+    read: 2026-12-06
   - id: sony-a6000-aperture-priority-fr
     group: "Constructeurs : manuels et pages techniques"
     label: "Sony, Manuel d'aide ILCE-6000 (α6000) en français, Priorité ouvert. : le sélecteur de mode sur A, « Priorité ouvert. » ; « La vitesse d'obturation est réglée automatiquement pour obtenir l'exposition adaptée. » (apostrophes typographiques dans la page ; lu le 20 novembre 2026) ; relu le 5 décembre 2026 pour la fiche BOI-27"
@@ -3706,4 +3706,44 @@ sources:
     group: "Physique, rendu et technique"
     label: "Wikipedia, Focus stacking (révision 1386648062 du 19 novembre 2026, source secondaire ; lue le 6 décembre 2026 pour les fiches MAP-18 et NET-08, texte brut par action=raw) : une technique « which combines multiple images taken at different focus distances to give a resulting image with a greater depth of field (DOF) than any of the individual source images » ; « In-focus regions of each image may be detected automatically, for example via edge detection or Fourier analysis, or selected manually. » ; en macro, fermer le diaphragme au-delà d'un certain point « causes blurring due to diffraction » et « also reduces the luminosity of the image » ; « Focus stacking allows the depth of field of images taken at the sharpest aperture to be effectively increased. » ; logiciels, dont Adobe Photoshop et Affinity Photo (section marquée « More citations needed » ; balisage du wiki retiré)"
     url: "https://en.wikipedia.org/w/index.php?title=Focus_stacking&oldid=1386648062"
+    read: 2026-12-06
+  - id: canon-eos-r50-color-space-fr
+    group: "Constructeurs : manuels et pages techniques"
+    label: "Canon, manuel de l'EOS R50 en français, « Espace colorimétrique » (lu le 6 décembre 2026 pour la fiche COU-06) : « La variété des couleurs reproductibles s'appelle l'« espace colorimétrique ». Pour la prise de vue normale, sRVB est recommandé. » ; « Dans les modes de la zone élémentaire, [sRVB] est automatiquement défini. » ; menu « [: Espace couleur] » (icône d'onglet, alt « Prise de vue ») ; « Sélectionnez [sRVB] ou [Adobe RVB] » ; Adobe RVB : « Cet espace colorimétrique est principalement utilisé pour l'impression commerciale et d'autres applications professionnelles. Recommandé lorsque vous utilisez un appareil comme un moniteur compatible Adobe RVB ou une imprimante compatible DCF 2.0 (Exif 2.21 ou ultérieur). » ; remarque : « Les noms de fichier de photos prises dans l'espace colorimétrique Adobe RVB commencent par « _ ». » et « Le profil ICC n'est pas ajouté. » ; la page ne dit pas ce que le réglage change à un fichier RAW"
+    url: "https://cam.start.canon/fr/C011/manual/html/UG-05_Shooting-1_0180.html"
+    read: 2026-12-06
+  - id: nikon-z6-color-space-fr
+    group: "Constructeurs : manuels et pages techniques"
+    label: "Nikon, manuel en ligne Z 7/Z 6 en français, menu Prise de vue photo, « Espace colorimétrique » (lu le 6 décembre 2026 pour la fiche COU-06) : « L'espace colorimétrique détermine la gamme de couleurs disponible pour la reproduction des couleurs. sRVB est recommandé pour une impression et un affichage standard, Adobe RVB, qui bénéficie d'une gamme de couleurs plus étendue, est recommandé pour les publications professionnelles et l'impression commerciale. » ; « Pour obtenir une reproduction précise des couleurs, les photos prises en Adobe RVB requièrent des applications, écrans et imprimantes prenant en charge la gestion des couleurs. » ; « L'espace colorimétrique sélectionné risque d'être écrasé lorsque vous ouvrez les photos dans un logiciel tiers. »"
+    url: "https://onlinemanual.nikonimglib.com/z7_z6/fr/09_menu_guide_03_12.html"
+    read: 2026-12-06
+  - id: sony-a6000-color-space-fr
+    group: "Constructeurs : manuels et pages techniques"
+    label: "Sony, Manuel d'aide ILCE-6000 (α6000) en français, « Espace colorim. (image fixe) » (lu le 6 décembre 2026 pour la fiche COU-06) : « Le spectre de reproduction des couleurs, ou le système de représentation des couleurs dans lequel les couleurs sont associées à des nombres est appelé « espace colorimétrique ». » ; sRVB (réglage par défaut) : « Utilisez [sRVB] dans les prises de vue normales, par exemple lorsque vous souhaitez imprimer des images sans modifications. » ; AdobeRVB : « Cet espace colorimétrique possède une grande gamme de reproduction de couleurs. », « Le nom de fichier de ces images commence par « _DSC ». » ; note : « Lors de l'affichage sur le produit ou sur des périphériques non compatible Adobe RVB d'images enregistrées avec [AdobeRVB], les images s'affichent avec une saturation faible. »"
+    url: "https://helpguide.sony.net/mig/Z001924A11/FR/contents/TP0000226962.html"
+    read: 2026-12-06
+  - id: canon-snapshot-fine-art-printing-2
+    group: "Cours et pédagogie"
+    label: "Canon Asie, SNAPSHOT, « Introduction to Fine Art Printing – Part 2 », Snapshot, publié le 4 mai 2017 (« datePublished ») ; article, source secondaire (lu le 6 décembre 2026 pour la fiche COU-06) : « the world at large adheres to a common sRGB standard » pour les écrans et le partage en ligne ; « For the purpose of fine-art printing where colour accuracy is of the utmost importance, it is advisable to set the in-camera colour space to Adobe RGB via the camera's menu system. » ; le RAW « retains all the information captured by the camera's sensor ». Seule cette partie claire est citée : l'article dit aussi qu'un écran est « typically a 16-bit RGB device » et donne l'Adobe RGB « approximately 35% more than sRGB », sans source, non repris"
+    url: "https://snapshot.asia.canon/en/article/introduction-to-fine-art-printing-part-2"
+    read: 2026-12-06
+  - id: canon-snapshot-fine-art-printing-3
+    group: "Cours et pédagogie"
+    label: "Canon Asie, SNAPSHOT, « Introduction to Fine Art Printing – Part 3: Colour Profiles and Rendering Intents », Snapshot, publié le 8 juin 2017 (« datePublished ») ; article, source secondaire (lu le 6 décembre 2026 pour la fiche COU-06) : « All cameras, displays and printers have their own unique colour profiles – and they do not always match. » ; « the image leaving your camera has an embedded colour profile (e.g. Adobe RGB or sRGB) that helps your computer put up the closest possible colour image it can display or print » ; puis les quatre modes de rendu (Perceptual, Absolute, Saturation, Relative Colorimetric), non repris dans la fiche"
+    url: "https://snapshot.asia.canon/en/article/introduction-to-fine-art-printing-part-3-colour-profiles-and-rendering-intents"
+    read: 2026-12-06
+  - id: canon-snapshot-fine-art-printing-5
+    group: "Cours et pédagogie"
+    label: "Canon Asie, SNAPSHOT, « Introduction to Fine Art Printing – Part 5: Calibrating Your Monitor », Snapshot, publié le 19 juillet 2017 (« datePublished ») ; article, source secondaire (lu le 6 décembre 2026 pour la fiche COU-06) : « Let your monitor warm up for 30 minutes before calibration. » ; « Set your screen resolution to its native screen resolution. » ; « Calibrate your screen in a controlled lighting environment » ; Windows 10 : Settings, System, Display, Advanced Display Settings, Colour Calibration ; Mac OS : System Preferences, Display, Colour, Calibrate ; les outils du système, « a good first step », ne sont pas tout à fait justes, « as you are reliant on your own colour perception to make corrections » ; « The use of colorimeter hardware for screen calibration is, therefore, highly recommended. »"
+    url: "https://snapshot.asia.canon/en/article/introduction-to-fine-art-printing-part-5-calibrating-your-monitor"
+    read: 2026-12-06
+  - id: wikipedia-adobe-rgb
+    group: "Physique, rendu et technique"
+    label: "Wikipedia, Adobe RGB color space (révision 1368541165 du 9 août 2026, la révision du jour ; source secondaire, lue le 6 décembre 2026 pour la fiche COU-06, texte brut par action=raw) : un espace créé par Adobe en 1998, « designed to encompass most of the colors achievable on CMYK color printers » ; « improving upon the gamut of the sRGB color space, primarily in cyan-green hues »"
+    url: "https://en.wikipedia.org/w/index.php?title=Adobe_RGB_color_space&oldid=1368541165"
+    read: 2026-12-06
+  - id: wikipedia-dci-p3
+    group: "Physique, rendu et technique"
+    label: "Wikipedia, DCI-P3 (révision 1371954843 du 29 août 2026, la révision du jour ; source secondaire, lue le 6 décembre 2026 pour la fiche COU-06, texte brut par action=raw) : « Display P3 is a variant developed by Apple Inc. for wide-gamut displays. » (espace insécable entre Display et P3 dans le texte brut) ; section « P3-D65 (Display P3) » : point blanc D65 ; « Display P3's gamut is approximately 50% larger than sRGB in volume and 25% in surface. »"
+    url: "https://en.wikipedia.org/w/index.php?title=DCI-P3&oldid=1371954843"
     read: 2026-12-06

@@ -12,6 +12,23 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.0.120] - 2026-12-06
+
+Fiches courtes des bases, ligne 1 de la file de la V2 : les espaces couleur et les écrans, notion N3 de la couleur. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
+
+### Ajouté
+
+- Fiche COU-06 (espaces couleur et écrans) : sRVB, Adobe RVB et Display P3 ; le réglage sur l'EOS R50, le Z 6 et l'α6000 (manuels) ; pourquoi les couleurs changent d'un écran à l'autre, et l'Adobe RVB terne hors gestion des couleurs ; le calibrage de l'écran (Canon Asie, SNAPSHOT, série « Introduction to Fine Art Printing ») ; Wikipedia pour les gammes. Une section « Activité » (la même photo sur plusieurs écrans, puis l'outil de calibrage du système) ; exercice : choisir l'espace pour le Web et pour un tirage.
+- `data/sources.yaml` : huit entrées (trois manuels, trois articles SNAPSHOT, deux articles de Wikipedia).
+
+### Modifié
+
+- `data/referentiel/cou.yaml` : les sources de COU-06 ; la tâche « Sourcer les affirmations » retirée.
+- `data/sources.yaml` : l'entrée « sRGB » de Wikipedia, relue pour COU-06.
+- `docs/questions-ouvertes.md` : COU-06 retirée de la liste à sourcer.
+
+Essais : `scripts/validate.py`, `npm run build`, `scripts/changelog.py check` et `scripts/check_public.py --commits all` sans problème ; les citations des nouvelles entrées comparées au texte des pages lues. La CI joue « routine (pages) ». Aucun agent.
+
 ## [1.0.119] - 2026-12-06
 
 Fiches courtes des bases, ligne 1 de la file de la V2 : le flash déporté et le studio, notion N3 de la lumière. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
@@ -5343,6 +5360,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.0.120]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.119...v1.0.120
 [1.0.119]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.118...v1.0.119
 [1.0.118]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.117...v1.0.118
 [1.0.117]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.116...v1.0.117
