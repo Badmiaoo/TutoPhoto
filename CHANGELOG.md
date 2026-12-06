@@ -12,6 +12,20 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.0.78] - 2026-12-06
+
+Fiches courtes des bases, ligne 1 de la file de la V2 : une notion N2 du boîtier, la réduction du bruit en pose longue. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
+
+### Ajouté
+
+- Fiche BOI-19 (réduction du bruit en pose longue) : ce qu'elle réduit, l'attente après la pose (EOS R50, Z 6, A6000), où la régler (« Désac. », « Auto », « Act. » sur l'EOS R50), et le compromis entre qualité et rythme. Pas de section « Simulateur » : il n'a pas ce traitement. Exercice avec son boîtier : décider pour une série de vingt poses de 30 s, puis mesurer l'attente et comparer deux photos.
+
+### Modifié
+
+- `data/sources.yaml` : les entrées des pages de la réduction du bruit en pose longue de l'EOS R50, du Z 6 et de l'A6000 relues et complétées.
+
+Essais : `scripts/validate.py`, `npm run build`, `scripts/changelog.py check` et `scripts/check_public.py --commits all` sans problème ; les citations de la fiche comparées au texte des pages lues. La CI joue « routine (pages) ». Aucun agent.
+
 ## [1.0.77] - 2026-12-06
 
 Fiches courtes des bases, ligne 1 de la file de la V2 : une notion N2 du boîtier, la mémoire tampon et les cartes. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
@@ -4665,6 +4679,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.0.78]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.77...v1.0.78
 [1.0.77]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.76...v1.0.77
 [1.0.76]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.75...v1.0.76
 [1.0.75]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.74...v1.0.75
