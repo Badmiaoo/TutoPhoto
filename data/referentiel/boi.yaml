@@ -180,9 +180,7 @@ notions:
       simulator: "Obturateur électronique qui déforme et crée des bandes"
       exercise: "Choisir l'obturateur pour un concert, un gymnase, une église"
     situations: [SIT-07, SIT-18, SIT-19, SIT-37, SIT-39]
-    sources: [nikon-z6-silent-mode-fr, canon-eos-r50-shutter-mode-fr]
-    todo:
-      - "Sourcer les bandes sous LED : les pages lues des manuels du Nikon Z 6 (« Mode silencieux ») et du Canon EOS R50 (« Mode d'obturation ») ne nomment pas les LED ; elles parlent de l'éclairage fluorescent, à vapeur de mercure ou de sodium, et d'éclairages intermittents ou scintillants."
+    sources: [nikon-z6-silent-mode-fr, canon-eos-r50-shutter-mode-fr, nikon-z6-shutter-type-fr, canon-asia-shutter-modes, fujifilm-electronic-vs-mechanical-shutter, sony-a7iv-shutter-type, sony-a7iv-anti-flicker]
     since: v0.1
   - id: BOI-15
     title: "Réglages de stabilisation"
