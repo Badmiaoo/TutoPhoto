@@ -279,11 +279,6 @@ sources:
     label: "Nikon Z 8, Reference Guide, a10: Focus Point Wrap-Around : « focus-point selection will “wrap around” from top to bottom, bottom to top, right to left, and left to right » (lu le 22 novembre 2026)"
     url: "https://onlinemanual.nikonimglib.com/z8/en/csma_focus_point_wrap-around_213.html"
     read: 2026-11-22
-  - id: nikon-z50ii-bracketing
-    group: "Constructeurs : manuels et pages techniques"
-    label: "Nikon Z50II, Reference Guide, Auto bracketing (exposition, flash, balance des blancs, ADL)"
-    url: "https://onlinemanual.nikonimglib.com/z50II/en/09-03-28.html"
-    read: 2026-11-14
   - id: nikon-z50ii-specifications
     group: "Constructeurs : manuels et pages techniques"
     label: "Nikon Z50II, manuel en ligne en français, « Caractéristiques techniques » : « Pixels effectifs 20,9 millions », « Capteur CMOS 23,5 × 15,7 mm (format Nikon DX) » (lu le 22 novembre 2026)"
@@ -1979,6 +1974,26 @@ sources:
     label: "Canon, manuel de l'EOS R50 en français, Verrouillage de l'exposition (Mémorisation d'exposition) : « Vous pouvez verrouiller l'exposition lorsque vous souhaitez régler la mise au point et l'exposition séparément ou si vous prenez plusieurs photos avec le même réglage d'exposition. Appuyez sur la touche […] pour mémoriser l'exposition, puis recomposez et prenez la photo. » ; « Elle convient pour photographier des sujets en contre-jour, etc. » (les crochets remplacent l'icône de la touche ; lu le 23 novembre 2026) ; relu le 5 décembre 2026 pour la fiche MAP-08 : étapes « Enfoncez le déclencheur à mi-course. », « Appuyez sur la touche […]. », « Recomposez l'image et prenez la photo. » ; relu le 5 décembre 2026 pour la fiche MES-05 : « Effectuez la mise au point sur le sujet. » ; une icône « s'affiche dans le coin inférieur gauche de l'écran pour indiquer que l'exposition est verrouillée » ; « Pour annuler la mémorisation d'exposition, appuyez sur la touche » ; « La mémorisation d'exposition n'est pas possible avec les poses longues. » ; tableau « Effet de la mémorisation d'exposition » : mesure évaluative, « L'exposition centrée sur le collimateur AF net est verrouillée. » (sélection automatique), « L'exposition centrée sur le collimateur AF sélectionné est verrouillée. » (sélection manuelle) ; mesures sélective, spot et moyenne à prépondérance centrale, « L'exposition à prépondérance centrale est verrouillée. »"
     url: "https://cam.start.canon/fr/C011/manual/html/UG-05_Shooting-1_0080.html"
     read: 2026-12-05
+  - id: canon-eos-r50-aeb-fr
+    group: "Constructeurs : manuels et pages techniques"
+    label: "Canon, manuel de l'EOS R50 en français, Bracketing d'exposition auto (AEB) : « trois images consécutives sont capturées à différentes expositions dans la plage allant jusqu'à ±3 valeurs que vous avez spécifiée (par paliers d'un tiers de valeur) en réglant automatiquement la vitesse d'obturation, la valeur d'ouverture ou la sensibilité ISO » ; « Corr. expo/AEB » ; « Trois photos sont prises selon le mode d'acquisition spécifiée et dans l'ordre suivant : exposition standard, sous-exposition et surexposition. » ; « Le bracketing d'exposition auto n'est pas annulé automatiquement. » ; en vue par vue, « appuyez à trois reprises sur le déclencheur » ; en rafale, « si vous maintenez enfoncé le déclencheur à fond, trois images sont capturées, l'une après l'autre, avant que l'appareil photo cesse automatiquement de photographier » ; « Vous pouvez régler le bracketing d'exposition auto en association avec la correction d'exposition. » ; pas disponible au flash, en pose longue, en mode HDR, avec la réduction du bruit multivues, le bracketing de mise au point ou les filtres créatifs ; annulé à la mise hors tension (lu le 6 décembre 2026 pour la fiche MES-08)"
+    url: "https://cam.start.canon/fr/C011/manual/html/UG-05_Shooting-1_0060.html"
+    read: 2026-12-06
+  - id: nikon-z6-bracketing-fr
+    group: "Constructeurs : manuels et pages techniques"
+    label: "Nikon, manuel en ligne Z 7/Z 6 en français, Bracketing automatique : « Faites varier l’exposition, l’intensité du flash, la fonction D-Lighting actif ou la balance des blancs à chaque prise de vue, autour (« bracketing ») de la valeur actuelle. Le bracketing peut être utilisé dans les situations où il est difficile d’obtenir les bons réglages et lorsque vous manquez de temps pour vérifier les résultats et ajuster les réglages entre chaque prise de vue, ou pour expérimenter différents réglages sur le même sujet. » ; « Réglage du bracketing auto. », « Bracketing de l’exposition », « Nombre de prises de vues » (0F, +3F, –3F, +2F, –2F, 3F « 0/–0,3/+0,3 », 5F, 7F, 9F), « Incrément » « 0,3 (1/3), 0,7 (2/3), 1, 2 ou 3 IL » ; « pour les incréments d’exposition égaux ou supérieurs à 2 IL, le nombre maximal de prises de vues est de 5 » ; « Les modifications apportées à l’exposition s’ajoutent à celles effectuées avec la correction d’exposition. » ; « En modes de déclenchement continu, la prise de vue s’arrête dès que le nombre de prises de vues indiqué dans le programme de bracketing est atteint. » ; l’appareil fait varier « la vitesse d’obturation et l’ouverture (mode P), l’ouverture (mode S) ou la vitesse d’obturation (modes A et M) », et la sensibilité avec le contrôle de la sensibilité auto. (lu le 6 décembre 2026 pour la fiche MES-08)"
+    url: "https://onlinemanual.nikonimglib.com/z7_z6/fr/09_menu_guide_03_27.html"
+    read: 2026-12-06
+  - id: sony-a6000-bracket-fr
+    group: "Constructeurs : manuels et pages techniques"
+    label: "Sony, Manuel d'aide ILCE-6000 (α6000) en français, Bracket continu : « Prend plusieurs images tout en décalant automatiquement l’exposition de standard à plus sombre, puis à plus claire. Maintenez le déclencheur enfoncé jusqu’à la fin de l’enregistrement en bracketing. » ; « MENU → (Réglages de prise de vue) → [Entraînement] → [Bracket continu] » ; « 3 images 0,3EV (réglage par défaut) », 3 ou 5 images à 0,3, 0,5 et 0,7 EV, 3 images à 1,0, 2,0 et 3,0 EV ; « Lorsque [ISO AUTO] est sélectionné en mode [Exposition manuelle], l'exposition est modifiée en ajustant la valeur ISO. Si un autre réglage que [ISO AUTO] est sélectionné, l'exposition est modifiée en ajustant la vitesse d'obturation. » ; « Lorsque vous réglez l’exposition, elle est décalée à partir de la valeur corrigée. » (les noms entre crochets sont ceux des icônes ; lu le 6 décembre 2026 pour la fiche MES-08)"
+    url: "https://helpguide.sony.net/mig/Z001924A11/FR/contents/TP0000227040.html"
+    read: 2026-12-06
+  - id: sony-a6000-bracket-order-fr
+    group: "Constructeurs : manuels et pages techniques"
+    label: "Sony, Manuel d'aide ILCE-6000 (α6000) en français, Ordre Bracket. : « Vous pouvez définir l'ordre des niveaux d'exposition et de balance des blancs pour la prise de vue en bracketing. » ; « 0→－→＋ (réglage par défaut) » ; « －→0→＋ » ; menu Réglages personnalis. (lu le 6 décembre 2026 pour la fiche MES-08)"
+    url: "https://helpguide.sony.net/mig/Z001924A11/FR/contents/TP0000227045.html"
+    read: 2026-12-06
   - id: wikipedia-scheimpflug-principle
     group: "Physique, rendu et technique"
     label: "Wikipedia, Scheimpflug principle (révision 1376929725, source secondaire) : « Normally, the lens and image (film or sensor) planes of a camera are parallel, and the plane of focus (PoF) is parallel to the lens and image planes. » ; « When the lens and image planes are parallel, the depth of field (DoF) extends between parallel planes on either side of the plane of focus. » ; la fiche MAP-08 en tire, par un calcul de TutoPhoto, qu'un sujet verrouillé à la distance S puis placé à l'angle a de l'axe n'est plus qu'à S × cos(a), comptée le long de l'axe (lue le 5 décembre 2026)"

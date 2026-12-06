@@ -12,6 +12,24 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.0.48] - 2026-12-06
+
+Fiches courtes des bases, ligne 1 de la file de la V2 : une notion N2 de l'exposition, le bracketing. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
+
+### Ajouté
+
+- Fiche MES-08 (bracketing d'exposition) : à quoi il sert, nombre de vues, écart, ordre et réglage sur l'EOS R50, le Z 6 et l'A6000, ce que l'appareil fait varier. Section « Simulateur » : la série faite à la main avec la correction en mode A (1/100 s, 1/200 s, 1/50 s), mesurée dans le site construit. Exercice sur son boîtier : prévoir l'ordre et les vitesses d'une série de trois vues à 1 IL d'écart.
+- `data/sources.yaml` : les pages du bracketing des manuels de l'EOS R50, du Z 6 et de l'A6000 (deux pages).
+
+### Modifié
+
+- `data/referentiel/mes.yaml` : les sources de MES-08.
+- `docs/etat-des-travaux.md`, `docs/propositions.md` : l'état et le choix.
+
+### Retiré
+
+- `data/sources.yaml` : la page du bracketing du Nikon Z50II en anglais, que plus aucune notion ne cite.
+
 ## [1.0.47] - 2026-12-05
 
 Fiches courtes des bases, ligne 1 de la file de la V2 : une notion N2 du boîtier, la mémorisation d'exposition. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
@@ -4200,6 +4218,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.0.48]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.47...v1.0.48
 [1.0.47]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.46...v1.0.47
 [1.0.46]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.45...v1.0.46
 [1.0.45]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.44...v1.0.45
