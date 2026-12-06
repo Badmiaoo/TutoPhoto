@@ -12,6 +12,22 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.0.119] - 2026-12-06
+
+Fiches courtes des bases, ligne 1 de la file de la V2 : le flash déporté et le studio, notion N3 de la lumière. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
+
+### Ajouté
+
+- Fiche LUM-15 (flash déporté et studio) : sortir le flash de l'appareil et le déclencher sans fil (Canon Asie, SNAPSHOT, « Wireless Firing » et « Dramatic Portraits ») ; sur l'EOS R50, les fonctions sans fil dans les réglages du flash externe (manuel) ; les cinq schémas classiques (split, Rembrandt, papillon, large, court) ; une source, deux sources et plus, les modeleurs (série « Cosplay Photography Techniques », parties 2 et 3). Pas de section « Simulateur » : il n'a ni flash ni studio. Exercice : reproduire les cinq schémas avec une lampe, puis le Rembrandt au flash déporté.
+- `data/sources.yaml` : quatre entrées (articles SNAPSHOT).
+
+### Modifié
+
+- `data/referentiel/lum.yaml` : les sources de LUM-15.
+- `data/sources.yaml` : les entrées « 5 Fundamental Lighting Patterns » et « Réglages des fonctions du flash » de l'EOS R50, relues pour LUM-15.
+
+Essais : `scripts/validate.py`, `npm run build`, `scripts/changelog.py check` et `scripts/check_public.py --commits all` sans problème ; les citations des nouvelles entrées comparées au texte des pages lues. La CI joue « routine (pages) ». Aucun agent.
+
 ## [1.0.118] - 2026-12-06
 
 Fiches courtes des bases, ligne 1 de la file de la V2 : le zoom pendant la pose et le mouvement volontaire, notion N3 du mouvement. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
@@ -5327,6 +5343,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.0.119]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.118...v1.0.119
 [1.0.118]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.117...v1.0.118
 [1.0.117]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.116...v1.0.117
 [1.0.116]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.115...v1.0.116

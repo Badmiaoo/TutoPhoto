@@ -157,6 +157,7 @@ notions:
       simulator: "Studio en 3D, sources et modeleurs"
       exercise: "Reproduire un éclairage donné"
     situations: [SIT-V2-01, SIT-V2-04]
+    sources: [canon-snapshot-wireless-firing, canon-snapshot-off-camera-flash-shadows, canon-snapshot-cosplay-fundamentals, canon-snapshot-cosplay-setups, canon-snapshot-lighting-patterns, canon-eos-r50-flash-settings-fr]
     since: v0.1
   - id: LUM-16
     title: "Réflecteurs et diffuseurs"
