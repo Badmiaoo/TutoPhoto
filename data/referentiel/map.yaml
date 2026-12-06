@@ -35,8 +35,7 @@ notions:
       simulator: "AF qui échoue faute de contraste dans la scène"
       exercise: "Faire accrocher l'AF dans une scène sombre"
     situations: [SIT-18, SIT-25]
-    todo:
-      - "Sourcer les affirmations à la rédaction de la fiche (audit A du 7 novembre 2026)."
+    sources: [canon-asia-dual-pixel-cmos-af, canon-asia-phase-detection-af, canon-eos-r50-af-area-fr, nikon-z6-focus-fr]
     since: v0.1
   - id: MAP-04
     title: "AF ponctuel ou continu"
