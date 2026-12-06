@@ -32,6 +32,7 @@ notions:
       simulator: "Fenêtre et ampoule dans la même scène"
       exercise: "Choisir et justifier une balance"
     situations: [SIT-04, SIT-19, SIT-32, SIT-34, SIT-37]
+    sources: [canon-eos-r50-white-balance-fr, nikon-usa-setting-white-balance, canon-snapshot-4-ways-colours]
     since: v0.1
   - id: COU-04
     title: "Balance créative"

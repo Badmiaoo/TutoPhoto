@@ -1957,3 +1957,6 @@ Choix de la version 1.0.97 (fiches des bases) :
 
 Choix de la version 1.0.98 (fiches des bases) :
 1. COU-07 (couleur et composition) et COU-08 (penser en noir et blanc) dans une même version, sans section « Simulateur » : ni cercle chromatique ni noir et blanc dans le simulateur. Six articles de Canon Asie (SNAPSHOT), Wikipedia (« Color scheme », « Photographic filter ») et le manuel de l'EOS R50 ; les phrases de Wikipedia marquées « citation needed » ne sont pas reprises. Dans COU-08, que deux couleurs de même clarté donnent des gris proches est dit comme une déduction de TutoPhoto. Exercices du référentiel gardés : isoler une couleur ; faire ressortir un ciel avec les effets de filtre du boîtier.
+
+Choix de la version 1.0.99 (fiches des bases) :
+1. COU-03 (lumière mixte) seule, sans section « Simulateur » : ni balance des blancs ni lampe dans le simulateur. Quelle source neutraliser n'est dit par aucune source lue : la fiche propose, comme déduction de TutoPhoto, la lumière qui éclaire le sujet, et la mesure du blanc à la place du sujet. Sources : Nikon États-Unis (« Setting White Balance »), Canon Asie (SNAPSHOT) et le manuel de l'EOS R50.

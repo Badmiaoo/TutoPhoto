@@ -12,6 +12,22 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.0.99] - 2026-12-06
+
+Fiches courtes des bases, ligne 1 de la file de la V2 : une notion N2 de la couleur, la lumière mixte. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
+
+### Ajouté
+
+- Fiche COU-03 (lumière mixte) : deux sources, deux températures de couleur ; l'auto à l'aise avec une seule lumière ; reprendre la main par un préréglage ou une mesure sur un blanc posé à la place du sujet ; le RAW ; quelle source neutraliser, un choix proposé par TutoPhoto et dit comme tel. Exercice du référentiel, avec son boîtier : une fenêtre et une lampe, quatre balances, choisir et justifier.
+- `data/sources.yaml` : deux entrées (Nikon États-Unis, « Setting White Balance » ; Canon Asie, SNAPSHOT, « 4 Ways To Capture Colours More Accurately in Photography »).
+
+### Modifié
+
+- `data/sources.yaml` : l'entrée « Balance des blancs » de l'EOS R50 relue et complétée (réglage selon la source, balance personnalisée sous la lumière du lieu).
+- `data/referentiel/cou.yaml` : les sources de COU-03.
+
+Essais : `scripts/validate.py`, `npm run build`, `scripts/changelog.py check` et `scripts/check_public.py --commits all` sans problème ; les citations des entrées comparées au texte des pages lues. La CI joue « routine (pages) ». Aucun agent.
+
 ## [1.0.98] - 2026-12-06
 
 Fiches courtes des bases, ligne 1 de la file de la V2 : les deux dernières notions N2 de la composition, la couleur et le noir et blanc. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
@@ -4999,6 +5015,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.0.99]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.98...v1.0.99
 [1.0.98]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.97...v1.0.98
 [1.0.97]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.96...v1.0.97
 [1.0.96]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.95...v1.0.96
