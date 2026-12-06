@@ -75,6 +75,7 @@ notions:
       simulator: "Filtre ND en crans, temps recalculé"
       exercise: "Poser 30 s en plein jour"
     situations: [SIT-12, SIT-24]
+    sources: [canon-asia-60-sec-clouds, nikonusa-joy-long-exposure, canon-asia-slow-shutter-settings, wikipedia-shutter-speed]
     since: v0.1
   - id: MVT-08
     title: "Traînées lumineuses et light painting"
