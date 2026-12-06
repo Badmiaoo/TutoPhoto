@@ -212,8 +212,7 @@ notions:
       simulator: "Plage nette affichée sur la scène de rue"
       exercise: "Régler une zone nette de 2 à 5 m"
     situations: [SIT-15]
-    todo:
-      - "Sourcer le nom de la technique à la rédaction de la fiche : ni « mise au point par zone » ni « zone focusing » ne sont dans les manuels lus par l'audit (Nikon Z 7/Z 6, Canon EOS R5, Sony ILCE-7M3), où « zone » désigne les modes de zone AF (constat REF-03, 14 novembre 2026)."
+    sources: [fujifilm-when-to-prefocus, wikipedia-rangefinder-camera, wikipedia-depth-of-field]
     since: v0.1
   - id: MAP-17
     title: "Réglage précis de l'AF"

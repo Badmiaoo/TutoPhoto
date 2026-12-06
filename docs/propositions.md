@@ -1828,3 +1828,6 @@ Choix de la version 1.0.54 (fiches des bases) :
 
 Choix de la version 1.0.55 (fiches des bases) :
 1. MAP-11 (découplage AF) seule, sans section « Simulateur » : le simulateur n'a pas de touche AF-ON. Les manuels lus ne nomment pas la technique en français ; la fiche garde le titre du référentiel et cite les noms anglais des articles de Nikon et de Canon. L'exercice du référentiel se fait sur son boîtier.
+
+Choix de la version 1.0.56 (fiches des bases) :
+1. MAP-16 (mise au point par zone) seule, avec une section « Simulateur » : sans bague dans le simulateur, le point verrouillé en AF-S tient lieu de point fait à l'avance. Aucune source lue ne donne le nom en français : la fiche garde le titre du référentiel, dit que c'est une traduction de TutoPhoto, et cite « zone focusing » (Wikipedia) et « prefocusing » (Fujifilm). L'exercice du référentiel (zone de 2 à 5 m) se fait sur l'EOS R50 au 24 mm, l'appareil penché vers le sol pour toucher un point à 2,9 m.
