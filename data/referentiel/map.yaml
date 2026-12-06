@@ -251,7 +251,7 @@ notions:
       simulator: "Rotation du boîtier virtuel, collimateur mémorisé par orientation"
       exercise: "Enchaîner portraits en vertical et en horizontal sans replacer le collimateur"
     situations: [SIT-01, SIT-37]
-    sources: [canon-r5-af-method]
+    sources: [canon-r5-af-custom-fr, nikon-z6-a06-fr, canon-eos-r50-af-menu-fr, sony-a6000-help-guide-fr]
     since: v0.2
   - id: MAP-21
     title: "Retouche manuelle en AF"

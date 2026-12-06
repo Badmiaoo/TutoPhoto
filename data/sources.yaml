@@ -150,6 +150,11 @@ sources:
     label: "Canon EOS R5, Selecting the AF Method"
     url: "https://cam.start.canon/en/C003/manual/html/UG-04_AF-Drive_0050.html"
     read: 2026-11-14
+  - id: canon-r5-af-custom-fr
+    group: "Constructeurs : manuels et pages techniques"
+    label: "Canon, manuel de l'EOS R5 en français, « Personnalisation des fonctions AF » : « Collim. AF lié orientation », « Idem orient. vert./hor. » (« Les mêmes collimateurs AF ou cadres Zone AF sont utilisés à la fois pour la prise de vue verticale et horizontale ») ou « Coll. AF dist.:coll. seul » (trois orientations : horizontal, vertical poignée en haut, vertical poignée en bas) ; « Le réglage peut être effacé si vous changez d'objectifs. »"
+    url: "https://cam.start.canon/fr/C003/manual/html/UG-04_AF-Drive_0110.html"
+    read: 2026-12-06
   - id: canon-r5-custom
     group: "Constructeurs : manuels et pages techniques"
     label: "Canon EOS R5, Custom Functions (pas d'exposition en 1/3 ou 1/2 IL)"
@@ -259,6 +264,11 @@ sources:
     group: "Constructeurs : manuels et pages techniques"
     label: "Nikon ZR, Reference Guide, a13: Manual focus ring in AF mode, avec les objectifs compatibles seulement (« This item is available with compatible lenses only. » ; lu le 22 novembre 2026) ; relu le 6 décembre 2026 pour la fiche MAP-21 : « Choose whether the lens focus ring can be used for manual focus in autofocus mode. »"
     url: "https://onlinemanual.nikonimglib.com/zr/en/09-05-14.html"
+    read: 2026-12-06
+  - id: nikon-z6-a06-fr
+    group: "Constructeurs : manuels et pages techniques"
+    label: "Nikon, manuel en ligne du Z 7/Z 6 en français, réglage personnalisé a6, « Points AF selon l'orientation » : « Choisissez des points AF différents pour la prise de vue horizontale et pour la prise de vue verticale » ; « Non » garde le même point AF, « Oui » permet un point AF pour le cadrage horizontal et pour chacun des deux sens de rotation à 90°"
+    url: "https://onlinemanual.nikonimglib.com/z7_z6/fr/09_menu_guide_05_a06.html"
     read: 2026-12-06
   - id: nikon-z6-a13-fr
     group: "Constructeurs : manuels et pages techniques"
@@ -1522,7 +1532,7 @@ sources:
     read: 2026-12-06
   - id: canon-eos-r50-af-menu-fr
     group: "Constructeurs : manuels et pages techniques"
-    label: "Canon, manuel de l'EOS R50 en français, Menus de l'onglet : AF (photos) : AF1, « Opération AF », « Zone AF », « AF servo suivi zone entière », « Sujet à détecter », « Détection œil », « Mode m.a.p. » ; AF2, « Aperçu AF », « Faisceau d'assistance AF » ; AF3, « Paramètres Toucher/dépl. AF », « Paramètres de repères MF », « Guide Mise au point », « AF Servo vidéo » ; AF4, « Map manuelle avec objectif », « Bague mise au point/commande » ; aucun réglage de priorité au déclenchement ou à la mise au point, ce que tire la fiche MAP-12 (lu le 6 décembre 2026) ; relu le 6 décembre 2026 pour la fiche MAP-10 : aucun réglage de la réactivité du suivi ; relu le 6 décembre 2026 pour la fiche MAP-21 : AF4, « Map manuelle avec objectif »"
+    label: "Canon, manuel de l'EOS R50 en français, Menus de l'onglet : AF (photos) : AF1, « Opération AF », « Zone AF », « AF servo suivi zone entière », « Sujet à détecter », « Détection œil », « Mode m.a.p. » ; AF2, « Aperçu AF », « Faisceau d'assistance AF » ; AF3, « Paramètres Toucher/dépl. AF », « Paramètres de repères MF », « Guide Mise au point », « AF Servo vidéo » ; AF4, « Map manuelle avec objectif », « Bague mise au point/commande » ; aucun réglage de priorité au déclenchement ou à la mise au point, ce que tire la fiche MAP-12 (lu le 6 décembre 2026) ; relu le 6 décembre 2026 pour la fiche MAP-10 : aucun réglage de la réactivité du suivi ; relu le 6 décembre 2026 pour la fiche MAP-21 : AF4, « Map manuelle avec objectif » ; relu le 6 décembre 2026 pour la fiche MAP-20 : aucun collimateur lié à l'orientation"
     url: "https://cam.start.canon/fr/C011/manual/html/UG-06_AF-Drive_0020.html"
     read: 2026-12-06
   - id: canon-eos-r50-af-area-fr
@@ -1560,7 +1570,7 @@ sources:
     read: 2026-11-22
   - id: sony-a6000-help-guide-fr
     group: "Constructeurs : manuels et pages techniques"
-    label: "Sony, Manuel d'aide ILCE-6000 (α6000) en français, accueil (4-534-933-21(1)) : ses deux sommaires (contentslist01 et contentslist02) listent 247 et 59 pages, 306 en tout ; « collimateur » n'est dans aucune, « cadre du télémètre » dans quatre (relevé le 20 novembre 2026) ; relu le 6 décembre 2026 pour la fiche MAP-10 : les sommaires listent « Verrouillage AF », « Utilisation de Verrouillage AF » et, pour le suivi, un seul autre réglage, « Durée Suivi AF (film) »"
+    label: "Sony, Manuel d'aide ILCE-6000 (α6000) en français, accueil (4-534-933-21(1)) : ses deux sommaires (contentslist01 et contentslist02) listent 247 et 59 pages, 306 en tout ; « collimateur » n'est dans aucune, « cadre du télémètre » dans quatre (relevé le 20 novembre 2026) ; relu le 6 décembre 2026 pour la fiche MAP-10 : les sommaires listent « Verrouillage AF », « Utilisation de Verrouillage AF » et, pour le suivi, un seul autre réglage, « Durée Suivi AF (film) » ; relu le 6 décembre 2026 pour la fiche MAP-20 : aucune rubrique d'une zone de mise au point liée à l'orientation, dans « Réglage de la mise au point » ni ailleurs ; la seule « orient. » est « Panorama : orient. »"
     url: "https://helpguide.sony.net/mig/Z001924A11/FR/index.html"
     read: 2026-12-06
   - id: bcn-2020-reflex
