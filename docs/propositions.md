@@ -1879,3 +1879,6 @@ Choix de la version 1.0.71 (fiches des bases) :
 
 Choix de la version 1.0.72 (fiches des bases) :
 1. MVT-07 (pose longue de jour) seule, avec une section « Simulateur » : le simulateur n'a ni filtre ND ni pose au-delà de 30 s (le référentiel prévoyait un filtre ND en crans) ; la section montre la vitesse la plus lente sans filtre (1/13 s à f/22) et l'écart à 30 s (+8,5 IL), et fait le calcul du filtre. L'exercice du référentiel (poser 30 s en plein jour) se fait avec son boîtier ; le calcul par le facteur du filtre est celui de TutoPhoto, tiré du tableau de Nikon et de Wikipedia. La source du référentiel manquait ; la fiche s'appuie sur Canon Asie (Aki Goto, 2015) et Nikon États-Unis (Taku Kumabe, 2023).
+
+Choix de la version 1.0.73 (fiches des bases) :
+1. CMP-09 (équilibre et poids visuel) seule, sans section « Simulateur » : le référentiel prévoyait des zones d'attention annotées, que le simulateur n'a pas. L'exercice du référentiel (rééquilibrer une composition) se fait avec son boîtier, par la méthode des quarts de Hirokazu Nagane (Canon Asie) ; dire que la grille « 6x4 » de Canon dessine les quarts est une déduction de TutoPhoto (six et quatre cases : une ligne au milieu dans chaque sens).

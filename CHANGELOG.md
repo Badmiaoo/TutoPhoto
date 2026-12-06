@@ -12,6 +12,22 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.0.73] - 2026-12-06
+
+Fiches courtes des bases, ligne 1 de la file de la V2 : une notion N2 de la composition, l'équilibre et le poids visuel. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
+
+### Ajouté
+
+- Fiche CMP-09 (équilibre et poids visuel) : le poids visuel ; ce qui pèse, la taille, la couleur, la netteté et la place au centre ; les proportions du sujet dans le cadre ; équilibrer en diagonale par la méthode des quarts, l'ancre dans un quart et le sujet dans le quart opposé ; retirer ce qui gêne ; le centre et la symétrie quand aucune diagonale ne se trouve. Pas de section « Simulateur » : il ne montre pas où va le regard. Exercice avec son boîtier : rééquilibrer une composition, du sujet au centre à la diagonale, puis les proportions et le point sur l'ancre.
+- `data/sources.yaml` : deux entrées (Canon Asie SNAPSHOT, Hirokazu Nagane, « How to Use the Quadrant Technique to Balance Subjects and Scenery » ; Tatsuya Tanaka, « Composition Basics (3): Centre Composition, Symmetrical Composition »).
+
+### Modifié
+
+- `data/referentiel/cmp.yaml` : les sources de CMP-09.
+- `data/sources.yaml` : libellé de « Composition Basics (2) » complété (le tracteur foncé).
+
+Essais : `scripts/validate.py`, `npm run build`, `scripts/changelog.py check` et `scripts/check_public.py --commits all` sans problème ; les citations des libellés comparées au texte des pages lues. La CI joue « routine (pages) ». Aucun agent.
+
 ## [1.0.72] - 2026-12-06
 
 Fiches courtes des bases, ligne 1 de la file de la V2 : une notion N2 de l'exposition et du mouvement, la pose longue de jour. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
@@ -4585,6 +4601,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.0.73]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.72...v1.0.73
 [1.0.72]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.71...v1.0.72
 [1.0.71]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.70...v1.0.71
 [1.0.70]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.69...v1.0.70

@@ -15,7 +15,7 @@ Le simulateur ne montre pas où va le regard : l'exercice se fait avec ton boît
 
 Rééquilibrer une composition, avec la méthode des quarts. Dehors, choisis une scène avec un sujet, une personne, un vélo, un banc, et un élément qui attire l'œil : un arbre en fleurs, un bâtiment, une tache de lumière.
 
-- **Affiche la grille** (BOI-04). Sur un boîtier Canon, la grille « 6x4 » a une ligne au milieu dans chaque sens : elle dessine les quatre quarts. Sinon, imagine-les.
+- **Affiche la grille** (BOI-04). Sur un boîtier Canon, la grille « 6x4 » a une ligne au milieu dans chaque sens, d'après son nom (six cases d'un côté, quatre de l'autre ; déduction de TutoPhoto) : elle dessine les quatre quarts. Sinon, imagine-les.
 - **Première photo, le sujet au centre.** Cadre ton sujet au milieu, sans t'occuper du reste.
 - **Choisis l'ancre.** Qu'est-ce qui t'attire le plus dans la scène ? Ce sera l'ancre.
 - **Deuxième photo, en diagonale.** Déplace-toi, tourne-toi, change de focale, jusqu'à avoir l'ancre dans un quart et le sujet dans le quart opposé. Avant de déclencher, fais le tour des bords du cadre : retire ce qui gêne.
