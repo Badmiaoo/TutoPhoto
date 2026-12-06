@@ -1903,3 +1903,6 @@ Choix de la version 1.0.79 (fiches des bases) :
 
 Choix de la version 1.0.80 (fiches des bases) :
 1. BOI-32 (pré-capture) seule, sans section « Simulateur » : le référentiel prévoyait un envol d'oiseau en temps réel, que le simulateur n'a pas (ni mi-course ni pré-capture). Les manuels lus décrivent la pré-capture du Nikon Z f ; l'EOS R50, le Z 6 et l'A6000 n'en ont pas. L'exercice du référentiel (capter l'envol en réglant la durée) devient un calcul des vues gardées et un essai sur un geste qui part sans prévenir, avec ou sans pré-capture.
+
+Choix de la version 1.0.81 (fiches des bases) :
+1. BOI-36 (doubles emplacements de carte) seule, sans section « Simulateur » : le référentiel prévoyait un menu des emplacements, que le simulateur n'a pas (il n'a pas de carte). La fiche s'appuie sur le manuel du Nikon Z f, qui a deux logements ; l'exercice du référentiel (configurer une sauvegarde pour un événement) devient un choix du rôle de la seconde carte selon trois sorties, un calcul de place et un essai sur son boîtier s'il a deux logements.

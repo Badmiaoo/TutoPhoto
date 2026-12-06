@@ -12,6 +12,21 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.0.81] - 2026-12-06
+
+Fiches courtes des bases, ligne 1 de la file de la V2 : une notion N2 du boîtier, les doubles emplacements de carte. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
+
+### Ajouté
+
+- Fiche BOI-36 (doubles emplacements de carte) : les deux logements du Nikon Z f, le logement principal et le rôle de la seconde carte (débordement, sauvegarde, RAW d'un côté et JPEG de l'autre), les pièges (vues restantes, déclenchement bloqué) ; l'EOS R50 n'a qu'une carte. Pas de section « Simulateur » : il n'a pas de carte mémoire. Exercice : choisir le rôle selon la sortie, compter la place, essayer sur son boîtier.
+- `data/sources.yaml` : trois entrées (Nikon, cartes et logements du Z f, en français).
+
+### Modifié
+
+- `data/referentiel/boi.yaml` : les sources de BOI-36 ; `data/sources.yaml` : l'entrée de l'insertion de la carte de l'EOS R50, relue.
+
+Essais : `scripts/validate.py`, `npm run build`, `scripts/changelog.py check` et `scripts/check_public.py --commits all` sans problème ; les citations de la fiche et des entrées comparées au texte des pages lues. La CI joue « routine (pages) ». Aucun agent.
+
 ## [1.0.80] - 2026-12-06
 
 Fiches courtes des bases, ligne 1 de la file de la V2 : une notion N2 du boîtier, la pré-capture. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
@@ -4709,6 +4724,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.0.81]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.80...v1.0.81
 [1.0.80]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.79...v1.0.80
 [1.0.79]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.78...v1.0.79
 [1.0.78]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.77...v1.0.78
