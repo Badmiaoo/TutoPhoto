@@ -190,6 +190,7 @@ notions:
       simulator: "Modes et effet sur le flou de bougé"
       exercise: "Choisir le mode pour un filé"
     situations: [SIT-09, SIT-18, SIT-35]
+    sources: [canon-eos-r50-is-mode-fr, canon-rfs55-210-instructions, nikon-z6-metering-fr, nikon-z6-specifications-fr, sony-a7iv-steadyshot, sony-a7iv-steadyshot-adjust, sony-a7iv-steadyshot-focal-length]
     since: v0.1
   - id: BOI-16
     title: "RAW, JPEG ou HEIF"

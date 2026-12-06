@@ -12,6 +12,20 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.0.65] - 2026-12-06
+
+Fiches courtes des bases, ligne 1 de la file de la V2 : une notion N2 du boîtier, les réglages de stabilisation. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
+
+### Ajouté
+
+- Fiche BOI-15 (réglages de stabilisation) : stabilisation dans l'objectif ou dans le boîtier, le réglage de l'EOS R50, du Z 6 et de l'α7 IV, le commutateur de l'objectif, le filé (seul le tremblement perpendiculaire au filé est corrigé : Z 6, RF-S 55-210 mm), le trépied, ce qui l'aide (attendre, mi-course, type d'obturateur). Sans section « Simulateur » : l'appareil du simulateur ne bouge pas pendant la pose. Exercice : choisir le réglage pour un filé à main levée, puis sur trépied, et un essai chez soi.
+- `data/sources.yaml` : cinq entrées (« Mode Stabilisé » de l'EOS R50, mode d'emploi du RF-S55-210mm F5-7.1 IS STM, trois pages SteadyShot du guide de l'α7 IV).
+
+### Modifié
+
+- `data/referentiel/boi.yaml` : les sources de BOI-15.
+- `data/sources.yaml` : les libellés du menu i et des caractéristiques techniques du Z 6 complétés.
+
 ## [1.0.64] - 2026-12-06
 
 Fiches courtes des bases, ligne 1 de la file de la V2 : une notion N2 du boîtier, la réduction du scintillement. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
@@ -4458,6 +4472,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.0.65]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.64...v1.0.65
 [1.0.64]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.63...v1.0.64
 [1.0.63]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.62...v1.0.63
 [1.0.62]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.61...v1.0.62
