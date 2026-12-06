@@ -12,6 +12,21 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.0.53] - 2026-12-06
+
+Fiches courtes des bases, ligne 1 de la file de la V2 : une notion N2 de la mise au point, le suivi du sujet. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
+
+### Ajouté
+
+- Fiche MAP-10 (suivi du sujet) : le suivi du sujet en AF zone automatique et le réglage a3 « Suivi MAP avec Lock-On » du Nikon Z 6, « AF servo suivi zone entière » et le suivi au toucher de l'EOS R50, « Verrouillage AF » de l'A6000, et les cas où le suivi perd le sujet. Sans section « Simulateur » : le simulateur ne suit que les visages. Exercice sur son boîtier : un ami qui passe derrière un poteau, a3 sur 5 puis sur 1, puis un choix.
+- `data/sources.yaml` : deux pages du manuel d'aide de l'A6000 sur le « Verrouillage AF ».
+
+### Modifié
+
+- `data/referentiel/map.yaml` : les sources de MAP-10.
+- `data/sources.yaml` : six libellés complétés (a3, mise au point et commandes du Z 6, zone et menus AF de l'EOS R50, sommaire du manuel de l'A6000).
+- `docs/etat-des-travaux.md`, `docs/propositions.md` : l'état et le choix.
+
 ## [1.0.52] - 2026-12-06
 
 Fiches courtes des bases, ligne 1 de la file de la V2 : une notion N2 de la mise au point, la priorité au déclenchement ou à la mise au point. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
@@ -4276,6 +4291,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.0.53]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.52...v1.0.53
 [1.0.52]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.51...v1.0.52
 [1.0.51]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.50...v1.0.51
 [1.0.50]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.49...v1.0.50

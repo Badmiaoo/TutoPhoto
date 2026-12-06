@@ -1819,3 +1819,6 @@ Choix de la version 1.0.51 (fiches des bases) :
 
 Choix de la version 1.0.52 (fiches des bases) :
 1. MAP-12 (priorité au déclenchement ou à la mise au point) seule, sans section « Simulateur » : l'autofocus du simulateur ne rate jamais. Aucune page lue ne conseille un réglage pour un mariage ou un oiseau en vol : l'exercice du référentiel est remplacé par un essai sur une surface unie (d'après la liste de Canon des conditions difficiles pour l'autofocus) et par un choix pour le rugby, d'après Nikon États-Unis.
+
+Choix de la version 1.0.53 (fiches des bases) :
+1. MAP-10 (suivi du sujet) seule, sans section « Simulateur » : le simulateur ne suit que les visages, sans obstacle ni réglage de sensibilité. L'exercice du référentiel (un cycliste qui passe derrière un poteau) se fait sur son boîtier, avec le réglage a3 du Z 6 sur 5 puis sur 1.
