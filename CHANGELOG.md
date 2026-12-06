@@ -12,6 +12,20 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.0.63] - 2026-12-06
+
+Fiches courtes des bases, ligne 1 de la file de la V2 : une notion N2 du boîtier, la zone d'image, le recadrage APS-C et le zoom numérique. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
+
+### Ajouté
+
+- Fiche BOI-34 (zone d'image, recadrage APS-C, zoom numérique) : la zone DX du Z 6 (focale × 1,5, 10,3 millions de pixels au lieu de 24,3), le téléconvertisseur numérique de l'EOS R50 (2x ou 4x, pas en RAW, collimateur fixé au centre), les zooms de l'A6000, le format d'image comme recadrage. Sans section « Simulateur » : le simulateur n'a ni zone d'image ni zoom numérique. Exercice : un calcul de champ et de pixels, le choix pour un oiseau lointain, puis un essai chez soi.
+- `data/sources.yaml` : cinq entrées (zone d'image du Z 6, téléconvertisseur numérique de l'EOS R50, deux pages des zooms de l'A6000, article « Digital zoom » de Wikipedia).
+
+### Modifié
+
+- `data/referentiel/boi.yaml` : les sources de BOI-34.
+- `data/sources.yaml` : les libellés de la zone d'image du Z f, de la taille d'image du Z 6, du format d'image et des caractéristiques de l'EOS R50 complétés.
+
 ## [1.0.62] - 2026-12-06
 
 Fiches courtes des bases, ligne 1 de la file de la V2 : une notion N2 du boîtier, les types d'obturateur. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
@@ -4425,6 +4439,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.0.63]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.62...v1.0.63
 [1.0.62]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.61...v1.0.62
 [1.0.61]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.60...v1.0.61
 [1.0.60]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.59...v1.0.60
