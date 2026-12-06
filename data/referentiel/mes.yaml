@@ -86,7 +86,7 @@ notions:
       simulator: "Série visualisée et fusion simple"
       exercise: "Couvrir un coucher de soleil en un minimum de vues"
     situations: [SIT-10, SIT-18, SIT-32, SIT-41]
-    sources: [nikon-z50ii-bracketing]
+    sources: [nikon-z6-bracketing-fr, canon-eos-r50-aeb-fr, sony-a6000-bracket-fr, sony-a6000-bracket-order-fr]
     since: v0.1
   - id: MES-09
     title: "Posemètre en manuel"

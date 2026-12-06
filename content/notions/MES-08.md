@@ -15,7 +15,7 @@ Sur les trois boîtiers de référence :
 
 TutoPhoto n'a pas de bracketing : tu fais la série à la main, avec la correction d'exposition (MES-04), dans la fenêtre « Exposition ». En mode A, le simulateur change alors la vitesse, comme le Z 6 en bracketing.
 
-Mode A (BOI-07), ISO auto décoché, f/8, ISO 100. Trois photos, à 0, puis −1, puis +1 IL de correction : le simulateur choisit 1/100 s, 1/200 s et 1/50 s. Le calcul : à −1 IL, la photo reçoit deux fois moins de lumière : la vitesse est deux fois plus rapide ; à +1 IL, deux fois plus lente. Compare-les sur l'écran de revue, bouton « Infos », aux histogrammes (MES-06) : la série glisse vers la gauche, puis vers la droite.
+Dans la fenêtre « Exposition » : mode A (BOI-07), « Contrôle de la sensibilité auto. » désactivé ; puis f/8 et ISO 100. Trois photos, à 0, puis −1,0, puis +1,0 IL de correction : le simulateur choisit 1/100 s, 1/200 s et 1/50 s. Le calcul : à −1 IL, la photo reçoit deux fois moins de lumière, la vitesse est deux fois plus rapide ; à +1 IL, deux fois plus lente. Le bulletin donne une exposition de −0,2, −1,2 et +0,8 IL. Sur l'écran de revue, bouton « Infos », les histogrammes (MES-06) glissent vers la gauche à −1 IL, vers la droite à +1 IL ; à +1 IL, la ligne sous les histogrammes compte des pixels à la valeur maximale (mesuré le 6 décembre 2026 dans le site).
 
 Choix de TutoPhoto, non sourcé : la scène du parc vaut 12,5 IL, entre deux crans de vitesse ; à égalité, le simulateur prend la vitesse la plus rapide. La photo à 0 est donc à 1/6 d'IL sous la scène, les deux autres à −1 et +1 IL de celle-là.
 

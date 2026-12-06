@@ -1804,3 +1804,6 @@ Choix de la version 1.0.46 (fiches des bases) :
 
 Choix de la version 1.0.47 (fiches des bases) :
 1. MES-05 (mémorisation d'exposition) seule, sans section « Simulateur » (ni mémorisation ni mode de mesure dans le simulateur) ; l'exercice du référentiel (mesurer sur le visage, recadrer au tiers) se fait sur son boîtier, comparé à une photo sans mémorisation ; l'écart entre les deux n'est pas chiffré, aucune page lue ne le donne.
+
+Choix de la version 1.0.48 (fiches des bases) :
+1. MES-08 (bracketing d'exposition) seule, avec une section « Simulateur » : sans bracketing dans le simulateur, la série se fait à la main par la correction en mode A. L'exercice du référentiel (couvrir un coucher de soleil en un minimum de vues) n'est permis par aucune page lue ; l'exercice écrit fait prévoir l'ordre et les vitesses d'une série de trois vues à 1 IL d'écart. La source du Z50II en anglais est remplacée par les manuels des trois boîtiers de référence.
