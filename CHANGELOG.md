@@ -24,7 +24,7 @@ Nouveautés du simulateur, ligne 3 de la file de la V2 : les noms du Canon EOS R
 - Routine et tests rapides : les nouveaux libellés, la rafale à faible vitesse (vues espacées de 1/3 s), la mémoire sans la cadence de Continu L.
 - Documentation : `docs/propositions.md` (découpage et choix), `docs/tests-a-faire-faire.md` (libellés des essais), `docs/camera-physique.md`.
 
-Essais : à compléter.
+Essais : `npm test` (130 tests), `scripts/validate.py`, `npm run build` (177 fiches), `scripts/changelog.py check` et `scripts/check_public.py --commits all` sans problème ; dans le site construit, les fenêtres et les boutons avec les noms de Canon, sans libellé coupé sur un écran de 320 px, et une rafale à vitesse élevée mesurée à +0,13 et +0,26 s (« Tv · −0,2 IL », f/2.2) ; la routine sur le profil ordinateur, onze étapes touchées, toutes réussies (14 min 30 s). CI du commit c2c0fd9 : routine verte sur les quatre profils (WebGL 1 en 32 min, iPhone en 36, Android en 41, ordinateur en 47) et « routine (pages) » en 33 s ; ces essais n'émulent ni le processeur graphique ni le moteur de Safari.
 
 ## [1.0.125] - 2026-12-06
 
