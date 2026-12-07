@@ -18,7 +18,7 @@
 
 Le même cadrage sur deux formats : l'APS-C à l'écran, le plein format calculé.
 
-- **Prépare.** Mode M, ISO auto coupé, ISO 100, f/2.8, 1/800 s, focale de 50 mm ; sur la vue de dessus, « Retour au départ ». En AF-S, touche Sophia, au milieu du viseur : la distance de mise au point, dans le bandeau sous le viseur, vaut environ 6,5 m. Lis la ligne « zone nette » : environ 5,7 à 7,5 m. Ce cadre est celui d'un 80 mm environ sur un plein format (50 × 1,6).
+- **Prépare.** Mode M, ISO auto coupé, ISO 100, f/2.8, 1/800 s, focale de 50 mm ; sur la vue de dessus, « Retour au départ ». En AF One-Shot, touche Sophia, au milieu du viseur : la distance de mise au point, dans le bandeau sous le viseur, vaut environ 6,5 m. Lis la ligne « zone nette » : environ 5,7 à 7,5 m. Ce cadre est celui d'un 80 mm environ sur un plein format (50 × 1,6).
 - **Le même cadrage en plein format.** Au 85 mm, le cran le plus proche de 80 mm, et à f/2.8, la zone nette d'un plein format à 6,5 m irait de 6,07 à 7,00 m : environ deux fois moins profonde.
 - **Même objectif, petit capteur.** Passe à 85 mm sans changer f/2.8 : le cadre se resserre ; touche Sophia : environ 6,2 à 6,8 m, moins que le plein format au même 85 mm.
 - **Même profondeur sur le grand capteur.** Sur le plein format à 85 mm, f/4.5 (2,8 × 1,6 ≈ 4,5) et ISO 250 (100 × 1,6² ≈ 260) donneraient une zone nette d'environ 5,83 à 7,34 m, proche de celle de l'APS-C à 50 mm et f/2.8, pour la même exposition. Vérifie l'exposition dans le simulateur : à f/4.5, 1/800 s et ISO 250, l'indicateur reste à « M · −0,2 IL ».

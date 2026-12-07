@@ -13,11 +13,11 @@ Un exemple, avec le flou acceptable du simulateur (diagonale du capteur / 1500, 
 
 ## Simulateur
 
-L'indicateur d'équilibre sous le viseur et la vue de dessus donnent la zone nette, la pastille du viseur la distance de mise au point. Le simulateur n'a pas de bague : le point se fait par un toucher sur un objet ou sur le sol. En AF-S (MAP-04), la distance reste verrouillée jusqu'au toucher suivant : les photos suivantes gardent la zone réglée, comme un point fait à l'avance.
+L'indicateur d'équilibre sous le viseur et la vue de dessus donnent la zone nette, la pastille du viseur la distance de mise au point. Le simulateur n'a pas de bague : le point se fait par un toucher sur un objet ou sur le sol. En AF One-Shot (MAP-04), la distance reste verrouillée jusqu'au toucher suivant : les photos suivantes gardent la zone réglée, comme un point fait à l'avance.
 
 ## Exercice
 
-Régler une zone nette de 2 à 5 m. Dans le simulateur, choisis le 24 mm, le mode A (BOI-07), l'AF-S ; l'appareil dans son orientation de départ.
+Régler une zone nette de 2 à 5 m. Dans le simulateur, choisis le 24 mm, le mode Av (BOI-07), l'AF One-Shot ; l'appareil dans son orientation de départ.
 
 - Calcule d'abord (Explication) : point à 2,9 m, f/5.
 - Règle f/5. Fais glisser le viseur vers le bas pour pencher l'appareil vers le sol, d'environ un tiers de la hauteur du viseur, puis touche le sol au milieu, un peu sous le centre, jusqu'à ce que la pastille affiche « verrouillée à 2,9 m » : l'indicateur affiche « 2,0 m – 5,3 m » (la limite lointaine va de 5,1 à 5,3 m selon le point exact). Objectif atteint.

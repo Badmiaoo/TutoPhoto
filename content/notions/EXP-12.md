@@ -22,13 +22,13 @@
 
 Le simulateur n'a ni RAW ni développement : sa photo est l'image finale, et une photo trop claire y reste trop claire. Il montre les deux autres moitiés de la méthode : le bruit qui baisse quand la lumière augmente, et le bord droit de l'histogramme.
 
-Fenêtre « Exposition » : mode A, « Contrôle de la sensibilité auto. » désactivé, f/8, ISO 100, focale 18 mm. Clique au milieu du bas du viseur, sur le sol (le bulletin donne une mise au point à 4,3 m). Fais une photo par correction ; sur l'écran de revue, le bouton « Infos » mène à l'affichage « hautes lumières », qui donne la part de pixels à la valeur maximale ; le bulletin donne le bruit au point visé. Mesuré le 6 décembre 2026 dans le site :
+Fenêtre « Exposition » : mode Av, « AUTO » décoché sous « Sensibilité ISO », f/8, ISO 100, focale 18 mm. Clique au milieu du bas du viseur, sur le sol (le bulletin donne une mise au point à 4,3 m). Fais une photo par correction ; sur l'écran de revue, le bouton « Infos » mène à l'affichage « hautes lumières », qui donne la part de pixels à la valeur maximale ; le bulletin donne le bruit au point visé. Mesuré le 6 décembre 2026 dans le site :
 - **0** : 1/100 s, 0,3 % de pixels à la valeur maximale ; rapport signal/bruit 94:1 ;
 - **+0,3 IL** : 1/80 s, 0,7 % ; 106:1 ;
 - **+0,7 IL** : 1/60 s, 1,9 % ; 119:1 ;
 - **+1 IL** : 1/50 s, 2,8 % ; 134:1.
 
-Puis le même éclaircissement par l'ISO : mode M, f/8, 1/100 s, ISO 200. L'indicateur dit +0,8 IL, comme à +1 IL en mode A, et 2,8 % des pixels sont à la valeur maximale ; mais le rapport signal/bruit reste à 95:1. L'ISO a éclairci l'image sans donner de lumière au capteur. Calcul de TutoPhoto : de 0 à +1 IL, le rapport passe de 94 à 134, soit × 1,43, près de la racine carrée de 2 (1,41) attendue quand le bruit photonique domine (EXP-08).
+Puis le même éclaircissement par l'ISO : mode M, f/8, 1/100 s, ISO 200. L'indicateur dit +0,8 IL, comme à +1 IL en mode Av, et 2,8 % des pixels sont à la valeur maximale ; mais le rapport signal/bruit reste à 95:1. L'ISO a éclairci l'image sans donner de lumière au capteur. Calcul de TutoPhoto : de 0 à +1 IL, le rapport passe de 94 à 134, soit × 1,43, près de la racine carrée de 2 (1,41) attendue quand le bruit photonique domine (EXP-08).
 
 Ce que ça coûte ici : à 1/50 s, le promeneur traîne de 2,4 px, au-delà de la limite du flou acceptable (1,2 px) ; à 1/100 s, il était à 1,2 px. C'est la limite que donne Wikipedia : le flou de mouvement peut interdire la vitesse lente. Une seule photo par réglage : la tienne peut donner des chiffres un peu différents, le promeneur et le chien bougent. Le simulateur ne juge pas si les zones qui débordent comptent : regarde celles qui clignotent, et décide.
 

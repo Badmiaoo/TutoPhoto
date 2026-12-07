@@ -9,16 +9,17 @@
 //
 // Mémoire du navigateur : les clés, les champs et les valeurs qu'écrivaient ui/cameraPanel.ts et ui/reviewInfo.ts
 // avant ce module (version 0.4.8), pour que les réglages déjà mémorisés restent :
-// - « tutophoto.boitier » : focusMode, areaMode, detection, release, clRate, timerDelay, exposureMode,
-//   compensation, autoIso, maxIso, minShutter (et brand jusqu'à la version 1.0.124) ;
+// - « tutophoto.boitier » : focusMode, areaMode, detection, release, timerDelay, exposureMode,
+//   compensation, autoIso, maxIso, minShutter (et brand jusqu'à la version 1.0.124, clRate jusqu'à la version 1.0.125) ;
 // - « tutophoto.apercu » : all, brightness, noise, depthOfField, balance, grid ;
 // - « tutophoto.revue » : display.
 // Comme avant : quand l'un de ses réglages change, une clé s'écrit en entier, ses champs dans cet ordre ; rien ne
 // s'écrit au chargement. À la lecture, chaque champ est validé seul : absent, inconnu ou d'un autre type, il laisse la
 // valeur de départ ; une clé absente ou illisible (JSON invalide), ou une mémoire indisponible, les laisse toutes. Un
 // champ que la table ne connaît pas est ignoré, comme « format », que les versions 0.3.13 à 0.3.79 écrivaient avec la
-// marque, et « brand », qui choisissait le boîtier jusqu'à la version 1.0.124 : il n'y a plus qu'un boîtier
-// (camera/bodies.ts).
+// marque, « brand », qui choisissait le boîtier jusqu'à la version 1.0.124 : il n'y a plus qu'un boîtier
+// (camera/bodies.ts), et « clRate », la cadence de Continu L du Nikon Z 6 jusqu'à la version 1.0.125 : la rafale à
+// faible vitesse de l'EOS R50 a une cadence fixe.
 // Non mémorisées, comme avant : les molettes (ouverture, vitesse, ISO, focale), remises à leur valeur de départ à
 // chaque chargement. Le défi choisi (« tutophoto.defi ») n'est pas un réglage du boîtier : il reste dans
 // ui/challenges.ts, avec le paramètre « ?defi= » de l'adresse.
@@ -39,26 +40,30 @@ const DETECTIONS: Record<Detection, true> = { faceEye: true, face: true, animal:
 const EXPOSURE_MODES: Record<ExposureMode, true> = { M: true, A: true, S: true };
 
 /**
- * Mode de déclenchement (BOI-12), d'après le manuel du Nikon Z 6 (« The Release Mode/Self-Timer Button », lu le
- * 10 novembre 2026) [nikon-z6-release-mode]
- * https://onlinemanual.nikonimglib.com/z7_z6/en/06_shooting_controls_04.html : vue par vue ; Continu L, 1 à 5 vues par
- * seconde ; Continu H, jusqu'à environ 5,5 ; Continu H (étendu), 12 au Z 6 en JPEG ; retardateur de 2, 5, 10 ou 20 s.
+ * Mode d'acquisition (BOI-12), d'après le manuel de l'EOS R50 (« Sélection du mode d'acquisition », lu le 6 décembre
+ * 2026) [canon-eos-r50-drive-fr] https://cam.start.canon/fr/C011/manual/html/UG-06_AF-Drive_0120.html : vue par vue ;
+ * « Prise de vue en rafale à faible vitesse » (cl), « environ 3,0 photos/seconde maximum » ; « Prise de vue en continu
+ * à vitesse élevée » (ch), « environ 7,6 » ; « Prise de vue en continu à vitesse élevée + » (chx), « environ 12 »,
+ * toutes avec le mode d'obturation « 1 rideau élec. » (l'obturateur électronique n'est pas simulé) ; « Retardateur :
+ * 10 secondes » et « Retardateur : 2 secondes » (le retardateur en continu n'est pas simulé). Jusqu'à la version
+ * 1.0.125, les modes du Nikon Z 6 : Continu L de 1 à 5 vues par seconde, Continu H à 5,5, Continu H (étendu) à 12,
+ * retardateur de 2, 5, 10 ou 20 s.
  */
 export const RELEASE_KINDS = ["single", "cl", "ch", "chx", "timer"] as const;
 export type ReleaseKind = (typeof RELEASE_KINDS)[number];
-export const RELEASE_FPS: Readonly<Record<"ch" | "chx", number>> = { ch: 5.5, chx: 12 };
-export const CL_RATES = [1, 2, 3, 4, 5] as const;
-export const TIMER_DELAYS = [2, 5, 10, 20] as const;
+export const RELEASE_FPS: Readonly<Record<"cl" | "ch" | "chx", number>> = { cl: 3, ch: 7.6, chx: 12 };
+export const TIMER_DELAYS = [10, 2] as const;
 
 /** Affichages de l'écran de revue, dans l'ordre où le bouton « Infos » les fait défiler (ui/reviewInfo.ts). */
 export const REVIEW_DISPLAYS = ["photo", "histograms", "highlights"] as const;
 export type ReviewDisplay = (typeof REVIEW_DISPLAYS)[number];
 
 /**
- * Sensibilité maximale de l'ISO auto : de ISO 200, la plus basse que propose ce réglage sur le Z 6 [nikon-z6-iso-button],
- * au haut de l'échelle de TutoPhoto, ISO 6400.
+ * « Max. pour Auto » de l'ISO auto : de ISO 400, le plus bas que propose ce réglage sur l'EOS R50 (« entre 400 et 32000
+ * ISO ») [canon-eos-r50-iso-fr], au haut de l'échelle de TutoPhoto, ISO 6400. De ISO 200, comme le Z 6
+ * [nikon-z6-iso-button], jusqu'à la version 1.0.125.
  */
-export const MAX_ISO_FIRST = 3;
+export const MAX_ISO_FIRST = 6;
 /**
  * Vitesse minimale par défaut. Le Z 6 a « Auto » par défaut [nikon-z6-defaults], selon la focale ; la page ne donne
  * pas la règle ; le manuel du D850 fixe 1/30 s quand « Auto » ne peut pas fonctionner (objectif sans données)
@@ -88,8 +93,6 @@ export interface Settings {
   areaMode: AreaMode;
   detection: Detection;
   release: ReleaseKind;
-  /** Cadence du mode Continu L, en vues par seconde. */
-  clRate: number;
   /** Délai du retardateur, en secondes. */
   timerDelay: number;
   // « tutophoto.apercu » : interrupteurs de l'aperçu dans le viseur et grille de cadrage.
@@ -146,10 +149,9 @@ export const SETTINGS: { readonly [K in SettingKey]: Spec<Settings[K]> } = {
   focusMode: { initial: "single", valid: oneOf(FOCUS_MODES) },
   areaMode: { initial: "point", valid: oneOf(AREA_MODES) },
   detection: { initial: "faceEye", valid: oneOf(Object.keys(DETECTIONS)) },
-  // Réglages par défaut du Z 6 (« Defaults », lu le 10 novembre 2026) [nikon-z6-defaults] : Continu L à 3 vues par
-  // seconde (d1), retardateur de 10 s (c2).
+  // Réglages par défaut du Z 6 (« Defaults », lu le 10 novembre 2026) [nikon-z6-defaults] : vue par vue,
+  // retardateur de 10 s (c2) ; le premier retardateur de la liste de l'EOS R50 [canon-eos-r50-drive-fr].
   release: { initial: "single", valid: oneOf(RELEASE_KINDS) },
-  clRate: { initial: 3, valid: oneOf(CL_RATES) },
   timerDelay: { initial: 10, valid: oneOf(TIMER_DELAYS) },
   // Aperçu dans le viseur en marche par défaut (décision du 9 novembre 2026, ui/panel/previewDialog.ts) ; grille « Aucune » par
   // défaut, comme sur le Z 6 (réglage d9, « Off ») [nikon-z6-defaults] et l'A6000 (« Off (default setting) »)
@@ -172,7 +174,6 @@ export const STORAGE: readonly { readonly key: string; readonly fields: readonly
       ["areaMode", "areaMode"],
       ["detection", "detection"],
       ["release", "release"],
-      ["clRate", "clRate"],
       ["timerDelay", "timerDelay"],
       ["exposureMode", "exposureMode"],
       ["compensation", "compensation"],
@@ -266,9 +267,9 @@ export interface ReleaseMode {
   delay: number;
 }
 
-export function releaseMode(settings: Pick<Settings, "release" | "clRate" | "timerDelay">): ReleaseMode {
+export function releaseMode(settings: Pick<Settings, "release" | "timerDelay">): ReleaseMode {
   const kind = settings.release;
-  const fps = kind === "cl" ? settings.clRate : kind === "ch" || kind === "chx" ? RELEASE_FPS[kind] : 1;
+  const fps = kind === "cl" || kind === "ch" || kind === "chx" ? RELEASE_FPS[kind] : 1;
   return { kind, fps, delay: settings.timerDelay };
 }
 

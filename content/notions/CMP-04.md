@@ -12,7 +12,7 @@ Faire glisser le viseur vers le haut ou vers le bas incline l'appareil et dépla
 
 ## Exercice
 
-Deux versions de la même scène : sol dominant, ciel dominant. Avec la focale à 35 mm et le cadre horizontal (sur un téléphone, tiens-le à l'horizontale), choisis le mode A à f/8, ISO 100 avec l'ISO auto activé et la correction d'exposition à « ±0,0 IL » ; dans la fenêtre « Aperçu », la grille « Tiers (3 × 3) ». Touche « Retour au départ » sur la vue de dessus et, si tu as tourné l'appareil, fais glisser le viseur jusqu'à revoir le groupe au milieu du cadre. Au départ, l'appareil regarde un peu vers le bas, et les yeux du groupe sont à peu près sur la ligne du haut.
+Deux versions de la même scène : sol dominant, ciel dominant. Avec la focale à 35 mm et le cadre horizontal (sur un téléphone, tiens-le à l'horizontale), choisis le mode Av à f/8, ISO 100 avec l'ISO auto activé et la correction d'exposition à « ±0,0 IL » ; dans la fenêtre « Aperçu », la grille « Tiers (3 × 3) ». Touche « Retour au départ » sur la vue de dessus et, si tu as tourné l'appareil, fais glisser le viseur jusqu'à revoir le groupe au milieu du cadre. Au départ, l'appareil regarde un peu vers le bas, et les yeux du groupe sont à peu près sur la ligne du haut.
 
 - **Sol dominant.** Fais glisser le viseur, très peu, jusqu'à poser les yeux du groupe sur la ligne du haut : l'appareil regarde environ 4,1° vers le bas, et les feuilles mortes prennent les deux tiers du cadre. Déclenche.
 - **Ciel dominant.** Fais glisser le viseur dans l'autre sens jusqu'à poser les yeux du groupe sur la ligne du bas : l'appareil regarde environ 4,1° vers le haut ; les arbres et le ciel prennent les deux tiers, et les jambes du groupe sortent du cadre. Déclenche.

@@ -80,7 +80,7 @@ notions:
         sources: [sony-a6000-focus-area-fr]
       - brand: canon
         body: "Canon EOS R50"
-        names: ["Zone AF", "Autofocus spot", "1 collimateur AF", "AF zone complète"]
+        names: ["Zone AF", "Autofocus spot", "1 collimateur AF", "Élargir zone AF", "Élargir zone AF : autour", "AF zone flexible", "AF zone complète"]
         sources: [canon-eos-r50-af-area-fr]
     since: v0.1
   - id: MAP-06

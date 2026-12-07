@@ -15,7 +15,7 @@
 
 ## Exercice
 
-Trois cadrages de la même scène pour trois intentions. Choisis le mode A à f/8, ISO 100 avec l'ISO auto activé et la correction d'exposition à « ±0,0 IL ». Touche « Retour au départ » sur la vue de dessus et, si tu as tourné l'appareil, fais glisser le viseur jusqu'à revoir le groupe au milieu du cadre. Pour chaque photo, touche un visage pour faire le point, parcours les bords du cadre, puis déclenche.
+Trois cadrages de la même scène pour trois intentions. Choisis le mode Av à f/8, ISO 100 avec l'ISO auto activé et la correction d'exposition à « ±0,0 IL ». Touche « Retour au départ » sur la vue de dessus et, si tu as tourné l'appareil, fais glisser le viseur jusqu'à revoir le groupe au milieu du cadre. Pour chaque photo, touche un visage pour faire le point, parcours les bords du cadre, puis déclenche.
 
 - **Montrer le lieu.** Cadre horizontal, focale à 18 mm. Le groupe est petit au milieu ; le banc entre à gauche, des poubelles à droite, les arbres du parc tout autour.
 - **Montrer le groupe.** Cadre horizontal, focale à 50 mm. Le groupe remplit le cadre ; le banc et les poubelles en sont sortis. Au départ, le bord du bas coupe le bas des jambes : pour voir les pieds en entier, fais glisser le viseur pour baisser un peu l'appareil, d'environ 2°. Le chien et le promeneur passent parfois dans le cadre : attends qu'ils en soient sortis, ou garde-les si tu veux montrer la vie du parc.

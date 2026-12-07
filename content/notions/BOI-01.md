@@ -13,11 +13,11 @@
 
 ## Simulateur
 
-TutoPhoto ne dessine pas de boîtier : le panneau sous le viseur tient lieu de commandes, avec les noms du Z 6.
+TutoPhoto ne dessine pas de boîtier : le panneau sous le viseur tient lieu de commandes, avec les noms de l'EOS R50.
 
 - **Les molettes.** « Ouverture », « Vitesse », « ISO » (« ISO auto » tant qu'il est activé) et « Focale », chacune avec ses boutons − et + : un appui, un tiers de cran ; pour la focale, la focale suivante de l'objectif virtuel.
-- **Le sélecteur de mode et la correction.** Le bouton qui montre le mode (« M · −0,2 IL » au départ) ouvre la fenêtre « Exposition » : le mode M, A ou S, la correction d'exposition et l'ISO auto. TutoPhoto n'a ni mode P ni zone élémentaire.
-- **Les autres commandes.** « AF-S · Point » ouvre la mise au point ; « Vue par vue », le mode de déclenchement. « Déclencher » est le déclencheur enfoncé à fond ; en AF-S, toucher le viseur tient lieu de mi-course (BOI-02). Après la photo, l'écran de revue joue le rôle de la lecture, et « Revenir au viseur » celui de la mi-course qui ramène à la prise de vue.
+- **Le sélecteur de mode et la correction.** Le bouton qui montre le mode (« M · −0,2 IL » au départ) ouvre la fenêtre « Exposition » : le mode M, Av ou Tv, la correction d'exposition et l'ISO auto. TutoPhoto n'a ni mode P ni zone élémentaire.
+- **Les autres commandes.** « One-Shot · 1 collimateur » ouvre la mise au point ; « Vue par vue », le mode d'acquisition. « Déclencher » est le déclencheur enfoncé à fond ; en AF One-Shot, toucher le viseur tient lieu de mi-course (BOI-02). Après la photo, l'écran de revue joue le rôle de la lecture, et « Revenir au viseur » celui de la mi-course qui ramène à la prise de vue.
 - **Ce qui manque.** La place des commandes sur le boîtier, les touches et leurs seconds rôles, les menus : ils ne s'apprennent que sur ton boîtier.
 
 ## Exercice
@@ -25,7 +25,7 @@ TutoPhoto ne dessine pas de boîtier : le panneau sous le viseur tient lieu de c
 « Trouve le réglage », chronométré.
 
 - **Sur ton boîtier.** Ouvre à côté de toi la page des pièces de son manuel. Lance un chronomètre et fais, dans l'ordre : mets le mode Av (A sur un Nikon) ; règle f/8 ; mets la correction d'exposition à +1 IL, puis à 0 ; passe en M ; règle 1/250 s, puis f/8 ; règle ISO 400 ; change l'affichage (INFO ou DISP) ; prends une photo, mi-course puis à fond ; affiche-la, agrandis-la ; reviens à la prise de vue d'une mi-course. Note ton temps et les réglages que tu as dû chercher dans la page. Recommence le lendemain, sans la page.
-- **Dans TutoPhoto**, pour l'ordre des gestes. Recharge la page : l'ouverture, la vitesse et l'ISO reviennent à f/8, 1/100 s et ISO 100 ; le mode, la correction et l'ISO auto, TutoPhoto les garde d'une visite à l'autre. Ouvre la fenêtre « Exposition » : choisis « A : Auto à priorité ouverture », une correction de +1,0 IL et « Activé » décoché sous « Contrôle de la sensibilité auto. », puis ferme-la ; règle f/4 : « Vitesse (auto) » affiche 1/200 s. Reviens en M, correction à ±0,0 IL ; règle 1/250 s, f/8, puis ISO 400 : le bouton du mode affiche « M · +0,5 IL ». Le calcul : dans TutoPhoto, toute la scène du parc vaut 12,5 IL à ISO 100, un choix du simulateur, qui ne mesure pas la lumière point par point ; f/8 compte pour 6 IL (8 au carré, 64, soit 2 puissance 6), 1/250 s pour 8 (TutoPhoto compte 1/256 s, soit 2 puissance −8 s), ISO 400 pour −2 : 6 + 8 − 2 = 12, et 12,5 − 12 = +0,5. Déclenche, touche la photo pour la loupe, puis « Revenir au viseur ».
+- **Dans TutoPhoto**, pour l'ordre des gestes. Recharge la page : l'ouverture, la vitesse et l'ISO reviennent à f/8, 1/100 s et ISO 100 ; le mode, la correction et l'ISO auto, TutoPhoto les garde d'une visite à l'autre. Ouvre la fenêtre « Exposition » : choisis « Av : Priorité à l'ouverture », une correction de +1,0 IL et « AUTO » décoché sous « Sensibilité ISO », puis ferme-la ; règle f/4 : « Vitesse (auto) » affiche 1/200 s. Reviens en M, correction à ±0,0 IL ; règle 1/250 s, f/8, puis ISO 400 : le bouton du mode affiche « M · +0,5 IL ». Le calcul : dans TutoPhoto, toute la scène du parc vaut 12,5 IL à ISO 100, un choix du simulateur, qui ne mesure pas la lumière point par point ; f/8 compte pour 6 IL (8 au carré, 64, soit 2 puissance 6), 1/250 s pour 8 (TutoPhoto compte 1/256 s, soit 2 puissance −8 s), ISO 400 pour −2 : 6 + 8 − 2 = 12, et 12,5 − 12 = +0,5. Déclenche, touche la photo pour la loupe, puis « Revenir au viseur ».
 
 ## Situation réelle
 

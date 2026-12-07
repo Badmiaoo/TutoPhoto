@@ -92,12 +92,17 @@ export function dialLabel(dial: Dial, settings: ExposureSettings, focalIndex: nu
   }
 }
 
-/** « A · f/4 · 1/200 s · ISO 100 (auto) · corr. +1,0 IL · 50 mm ». */
+/** Lettre du mode d'exposition affichée, celle de l'EOS R50 : M, Av ou Tv (texts.ts). */
+export function modeShort(mode: Settings["exposureMode"]): string {
+  return t(mode === "A" ? "modeAShort" : mode === "S" ? "modeSShort" : "modeMShort");
+}
+
+/** « Av · f/4 · 1/200 s · ISO 100 (auto) · corr. +1,0 IL · 50 mm ». */
 export function exposureSummary(s: Settings, resolved: ResolvedExposure): string {
   const tr = t;
   const label = (dial: Dial) => dialLabel(dial, resolved.settings, s.focalIndex);
   const iso = `ISO ${label("iso")}${s.autoIso ? ` (${tr("setByCamera")})` : ""}`;
-  const parts = [s.exposureMode, label("aperture"), label("shutter"), iso];
+  const parts = [modeShort(s.exposureMode), label("aperture"), label("shutter"), iso];
   if (s.compensation !== 0) parts.push(`${tr("compensationShort")} ${compensationText(s.compensation)} ${tr("meterUnit")}`);
   parts.push(label("focal"));
   return parts.join(" · ");
@@ -108,7 +113,7 @@ export function limitText(s: Settings, resolved: ResolvedExposure): string {
   return t(resolved.offset - s.compensation / 3 > 0 ? "tooBright" : "tooDark");
 }
 
-/** « La vitesse clignote avec l'indicateur d'exposition : le sujet est trop clair ; la photo sera surexposée. » */
+/** « La vitesse d'obturation clignote : la photo sera surexposée. » */
 export function limitSentence(s: Settings, resolved: ResolvedExposure): string {
   if (!resolved.flashing) return "";
   return `${t(resolved.flashing === "shutter" ? "limitShutter" : "limitAperture")}\u00a0: ${limitText(s, resolved)}.`;

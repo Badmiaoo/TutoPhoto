@@ -11,17 +11,17 @@
 
 ## Simulateur
 
-TutoPhoto garde d'une visite à l'autre, dans la mémoire de ton navigateur, le mode d'exposition, la correction, l'ISO auto, la mise au point (mode et zone), le mode de déclenchement et l'aperçu : comme un boîtier, il peut te rendre les réglages d'hier. Il ne garde ni l'ouverture, ni la vitesse, ni l'ISO, ni la focale, remises à f/8, 1/100 s, ISO 100 et 50 mm à chaque chargement : un choix du simulateur, non sourcé, à ne pas prendre pour le comportement d'un boîtier.
+TutoPhoto garde d'une visite à l'autre, dans la mémoire de ton navigateur, le mode d'exposition, la correction, l'ISO auto, la mise au point (mode et zone), le mode d'acquisition et l'aperçu : comme un boîtier, il peut te rendre les réglages d'hier. Il ne garde ni l'ouverture, ni la vitesse, ni l'ISO, ni la focale, remises à f/8, 1/100 s, ISO 100 et 50 mm à chaque chargement : un choix du simulateur, non sourcé, à ne pas prendre pour le comportement d'un boîtier.
 
-- **Les boutons à lire.** Sous le viseur : l'indicateur d'exposition (au départ « M · −0,2 IL » ; une correction s'y ajoute, « corr. +1,0 »), le libellé de la molette des ISO (« ISO auto » ou « ISO »), le bouton de mise au point (« AF-S · Point » au départ) et celui du déclenchement (« Vue par vue » au départ).
+- **Les boutons à lire.** Sous le viseur : l'indicateur d'exposition (au départ « M · −0,2 IL » ; une correction s'y ajoute, « corr. +1,0 »), le libellé de la molette des ISO (« ISO auto » ou « ISO »), le bouton de mise au point (« One-Shot · 1 collimateur » au départ) et celui du déclenchement (« Vue par vue » au départ).
 
 ## Exercice
 
 « Trouver les réglages oubliés en moins d'une minute », dans TutoPhoto puis avec ton boîtier.
 
-- **Pose les pièges.** Dans la fenêtre « Exposition » : « A : Auto à priorité ouverture », correction +1,0, et décoche « Activé » sous « Contrôle de la sensibilité auto. ». Dans celle de la mise au point : AF-C et zone automatique. Dans celle du déclenchement : « Retardateur », 10 s.
-- **Recharge la page.** C'est le lendemain matin : les pièges sont restés. Les boutons disent « A · … · corr. +1,0 », « ISO » sans « auto », « AF-C · Auto » et « Retardateur · 10 s ».
-- **Chrono.** Remets tout comme au départ en moins d'une minute : « M : Manuel », correction ±0,0, « Activé » coché, « AF-S : AF ponctuel » et « AF point sélectif », « Vue par vue ». L'indicateur redit « M · −0,2 IL », la molette « ISO auto ».
+- **Pose les pièges.** Dans la fenêtre « Exposition » : « Av : Priorité à l'ouverture », correction +1,0, et décoche « AUTO » sous « Sensibilité ISO ». Dans celle de la mise au point : AF Servo et AF zone complète. Dans celle du déclenchement : « Retardateur », 10 s.
+- **Recharge la page.** C'est le lendemain matin : les pièges sont restés. Les boutons disent « Av · … · corr. +1,0 », « ISO » sans « auto », « Servo · Zone complète » et « Retardateur · 10 s ».
+- **Chrono.** Remets tout comme au départ en moins d'une minute : « M : Exposition manuelle », correction ±0,0, « AUTO » coché, « Autofocus One-Shot » et « 1 collimateur AF », « Vue par vue ». L'indicateur redit « M · −0,2 IL », la molette « ISO auto ».
 - **Avec ton boîtier.** Demande à quelqu'un de changer trois réglages sans te dire lesquels (correction, mode de mise au point, retardateur, ISO…), puis retrouve-les à l'écran en moins d'une minute.
 
 ## Situation réelle

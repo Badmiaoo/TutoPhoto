@@ -23,7 +23,7 @@ Choisir le moment pour une scène de ville.
 
 - Choisis une rue ou un monument éclairé le soir, près de chez toi, et cherche les horaires du jour de ta sortie (fiche PLA-01) : début de l'heure dorée, coucher du soleil, heure bleue.
 - Pose l'appareil sur un trépied ou un appui, même cadrage du début à la fin. Règle la balance des blancs sur Lumière du jour, pour que l'appareil ne corrige pas les couleurs d'une photo à l'autre.
-- Fais une photo une heure avant le début de l'heure dorée, une pendant l'heure dorée, une au coucher du soleil, puis une toutes les dix minutes jusqu'à la fin de l'heure bleue. En mode A, laisse l'appareil allonger la pose ; note la vitesse de chaque photo.
+- Fais une photo une heure avant le début de l'heure dorée, une pendant l'heure dorée, une au coucher du soleil, puis une toutes les dix minutes jusqu'à la fin de l'heure bleue. En mode Av, laisse l'appareil allonger la pose ; note la vitesse de chaque photo.
 - Compare-les à l'écran (fiche BOI-29), puis choisis le moment qui sert ta scène.
 
 Ce que tu dois voir, d'après les sources :

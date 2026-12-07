@@ -18,7 +18,7 @@ Le simulateur suit la distinction de cette fiche. La lumière captée y dépend 
 
 ## Exercice
 
-Ouvre la fenêtre « Exposition » en touchant le bouton de l'indicateur (« M · −0,2 IL »), choisis « M : Manuel », décoche « Activé » sous « Contrôle de la sensibilité auto. » et règle la correction à « ±0,0 IL ». Au bouton de mise au point, choisis « AF-S : AF ponctuel » et « AF point sélectif », puis touche un point immobile du sol, au milieu du bas du cadre.
+Ouvre la fenêtre « Exposition » en touchant le bouton de l'indicateur (« M · −0,2 IL »), choisis « M : Exposition manuelle », décoche « AUTO » sous « Sensibilité ISO » et règle la correction à « ±0,0 IL ». Au bouton de mise au point, choisis « Autofocus One-Shot » et « 1 collimateur AF », puis touche un point immobile du sol, au milieu du bas du cadre.
 
 - Règle f/8, 1/100 s et ISO 100 : l'indicateur affiche −0,2 IL. Lis le rapport signal sur bruit.
 - Passe à ISO 1600 sans rien changer d'autre : la photo devient bien plus claire, +3,8 IL, mais la lumière captée est la même. Le rapport signal sur bruit change-t-il beaucoup ?

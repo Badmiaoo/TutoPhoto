@@ -14,8 +14,8 @@ Le simulateur n'a pas de mode personnalisé : l'exercice se fait avec ton boîti
 
 Créer une configuration action et une configuration paysage.
 
-- **Action**, d'après la recette de la situation SIT-06 (un enfant ou un chien qui court) : mode S à 1/1000 s (BOI-08), AF-C (MAP-04), zone AF automatique avec la détection des sujets (MAP-05, MAP-09). Enregistre-la sous U1, ou sous le numéro 1 de « Mémoire ».
-- **Paysage**, d'après l'exercice de la fiche de l'hyperfocale (NET-03) : mode A à f/8 (BOI-07) ; pour faire le point à l'endroit choisi, AF ponctuel et un seul collimateur (MAP-04, MAP-06 ; choix de TutoPhoto). Enregistre-la sous U2, ou sous le numéro 2.
+- **Action**, d'après la recette de la situation SIT-06 (un enfant ou un chien qui court) : mode Tv à 1/1000 s (BOI-08), AF Servo (MAP-04), zone AF automatique avec la détection des sujets (MAP-05, MAP-09). Enregistre-la sous U1, ou sous le numéro 1 de « Mémoire ».
+- **Paysage**, d'après l'exercice de la fiche de l'hyperfocale (NET-03) : mode Av à f/8 (BOI-07) ; pour faire le point à l'endroit choisi, AF ponctuel et un seul collimateur (MAP-04, MAP-06 ; choix de TutoPhoto). Enregistre-la sous U2, ou sous le numéro 2.
 - **Rappelle-les.** Passe de l'une à l'autre au sélecteur de mode, et vérifie à l'écran le mode, la vitesse ou l'ouverture, le mode AF. Sur le Z 6, règle la rafale à la main pour l'action (BOI-12) : le mode de déclenchement n'est pas enregistré.
 - **Change un réglage** dans la configuration action, 1/2000 s au lieu de 1/1000 s, tourne le sélecteur sur un autre mode, puis reviens : quelle vitesse retrouves-tu ? Pour garder 1/2000 s, enregistre de nouveau.
 - **Sur l'EOS R50**, sans mode personnalisé pour les photos : note les deux configurations sur une fiche dans ton sac, et mets dans « Mon menu » les réglages de menu que tu changes en passant de l'une à l'autre.

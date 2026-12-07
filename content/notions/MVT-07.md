@@ -28,8 +28,8 @@ Canon conseille un ND8 pour un premier filtre (de 1/60 s à 1/8 s) ; Aki Goto a 
 
 Le simulateur n'a ni filtre ND ni pose au-delà de 30 s. Il montre pourquoi le filtre est nécessaire, et permet de faire le calcul.
 
-- **Sans filtre, la vitesse la plus lente.** Mode M, ISO auto coupé, ISO 100, f/22, la plus petite ouverture de l'objectif du simulateur. Au 1/13 s, l'indicateur affiche « M · −0,2 IL » : le parc (12,5 IL) ne permet pas plus lent sans surexposer. En mode S, au 1/10 s, l'ouverture clignote déjà.
-- **À 30 s.** Mêmes réglages, 30 s : l'indicateur affiche « M · +8,5 IL ». En mode S à 30 s, l'ouverture clignote avec « le sujet est trop clair ; la photo sera surexposée ». Mesuré dans le site construit, dans Chromium.
+- **Sans filtre, la vitesse la plus lente.** Mode M, ISO auto coupé, ISO 100, f/22, la plus petite ouverture de l'objectif du simulateur. Au 1/13 s, l'indicateur affiche « M · −0,2 IL » : le parc (12,5 IL) ne permet pas plus lent sans surexposer. En mode Tv, au 1/10 s, l'ouverture clignote déjà.
+- **À 30 s.** Mêmes réglages, 30 s : l'indicateur affiche « M · +8,5 IL ». En mode Tv à 30 s, l'ouverture clignote avec « le sujet est trop clair ; la photo sera surexposée ». Mesuré dans le site construit, dans Chromium.
 - **Le calcul.** Le simulateur pose 30 s à 2 puissance 5 = 32 s, et f/22 à 2 puissance 4,5 ≈ 22,6 : les réglages valent log2(22,6² ÷ 32) = 4 IL, soit 12,5 − 4 = 8,5 IL de trop. Un ND400 (log2 400 ≈ 8,6 crans) ramène l'exposition à −0,1 IL environ : correct. Un ND1000 (10 crans) donnerait −1,5 IL : il faudrait poser 2 puissance 1,5 ≈ 2,8 fois plus longtemps, 32 × 2,8 ≈ 90 s, en pose B. Ce calcul est celui de TutoPhoto ; le simulateur ne le montre pas, faute de filtre. À f/22, la diffraction n'est pas dessinée par le simulateur (NET-04).
 
 ## Exercice

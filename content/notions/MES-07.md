@@ -25,7 +25,7 @@ Non simulé : l'alerte des zones sous-exposées de Sony ; les zébrures à la pr
 
 ## Exercice
 
-La fiche du référentiel propose d'exposer au plus clair sans brûler une robe blanche ; dans le parc, c'est le haut blanc de Sophia. En mode A à f/8, avec l'affichage « Infos : hautes lumières » :
+La fiche du référentiel propose d'exposer au plus clair sans brûler une robe blanche ; dans le parc, c'est le haut blanc de Sophia. En mode Av à f/8, avec l'affichage « Infos : hautes lumières » :
 - déclenche sans correction d'exposition : au cadrage de départ, une partie du haut de Sophia clignote déjà ;
 - baisse la correction d'exposition d'un tiers d'IL à la fois, en déclenchant à chaque fois, jusqu'à ce que plus rien ne clignote sur son haut ; touche la photo pour le vérifier à la loupe ;
 - note cette correction : c'est la photo la plus claire qui garde du détail dans ce blanc. Compare-la à la première : qu'as-tu gagné, qu'as-tu perdu ?

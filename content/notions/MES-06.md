@@ -31,7 +31,7 @@ Non simulé : les réglages d'image du boîtier (« Picture Control » sur le Z 
 
 ## Exercice
 
-La fiche du référentiel propose d'associer quatre histogrammes à quatre photos ; l'exercice est adapté au parc. En mode A à f/8, avec l'affichage « Infos : histogrammes » :
+La fiche du référentiel propose d'associer quatre histogrammes à quatre photos ; l'exercice est adapté au parc. En mode Av à f/8, avec l'affichage « Infos : histogrammes » :
 - déclenche sans correction d'exposition, puis avec −2 IL, puis avec +2 IL ; le bulletin indique environ −0,2 IL, −2,2 IL et +1,8 IL ;
 - compare les trois affichages : de quel côté la répartition se déplace-t-elle quand la photo s'assombrit ? Quand elle s'éclaircit ?
 - lis la ligne de texte sous les histogrammes de chaque photo : laquelle n'a aucun pixel à la valeur maximale ? Laquelle en a le plus ?

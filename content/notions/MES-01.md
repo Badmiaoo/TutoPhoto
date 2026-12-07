@@ -12,7 +12,7 @@
 
 ## Exercice
 
-L'appareil est en mode A, sans correction, en mesure pondérée centrale, une moyenne de toute la vue où le centre compte davantage (MES-02) ; le sujet remplit le cadre. Pour chaque scène, prédis : la photo sortira-t-elle à peu près juste, trop sombre ou trop claire ?
+L'appareil est en mode Av, sans correction, en mesure pondérée centrale, une moyenne de toute la vue où le centre compte davantage (MES-02) ; le sujet remplit le cadre. Pour chaque scène, prédis : la photo sortira-t-elle à peu près juste, trop sombre ou trop claire ?
 - Un mur de pierre grise, ni clair ni sombre, remplit le cadre.
 - Une robe de mariée blanche remplit le cadre.
 - Un chat noir sur un canapé noir remplit le cadre.

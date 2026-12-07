@@ -16,7 +16,7 @@ Le viseur du simulateur montre en continu la profondeur de champ de l'ouverture 
 
 ## Exercice
 
-Choisir l'ouverture d'un portrait en s'aidant de l'aperçu. Dans le simulateur, choisis le 50 mm, le mode A (BOI-07), l'AF-C, la zone automatique et la détection des yeux (MAP-04, MAP-05, MAP-09) : le point se fait sur l'œil de Sophia, vers 6,55 m (la pastille affiche 6,5 ou 6,6 m) ; l'appareil dans son orientation de départ.
+Choisir l'ouverture d'un portrait en s'aidant de l'aperçu. Dans le simulateur, choisis le 50 mm, le mode Av (BOI-07), l'AF Servo, l'AF zone complète et « Personnes, avec la détection œil » (MAP-04, MAP-05, MAP-09) : le point se fait sur l'œil de Sophia, vers 6,55 m (la pastille affiche 6,5 ou 6,6 m) ; l'appareil dans son orientation de départ.
 
 - Dans la fenêtre « Aperçu », décoche « Profondeur de champ (approchée) ». Passe de f/2 à f/11 : le viseur ne change pas, le fond du parc et le promeneur, derrière Sophia, restent nets. Tu ne peux pas choisir à l'œil.
 - Recoche la case, comme si tu maintenais la touche d'aperçu. À f/2, le fond et le promeneur sont flous ; l'indicateur affiche « 6,0 m – 7,2 m ». À f/11, ils redeviennent plus nets : « 4,3 m – 13,8 m ».

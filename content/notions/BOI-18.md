@@ -30,7 +30,7 @@ Le simulateur ne fait aucun de ces traitements : son grain (EXP-08) est un bruit
 
 Régler son boîtier pour un contre-jour en JPEG, avec ton boîtier.
 
-- **Prépare** : qualité JPEG seul (BOI-16) ; mode A ou P ; mesure évaluative ou matricielle (MES-02). Un sujet à l'ombre, ou de dos au soleil, devant un ciel clair ; le soleil reste hors du cadre (OPT-09).
+- **Prépare** : qualité JPEG seul (BOI-16) ; mode Av ou P ; mesure évaluative ou matricielle (MES-02). Un sujet à l'ombre, ou de dos au soleil, devant un ciel clair ; le soleil reste hors du cadre (OPT-09).
 - **Photo 1, sans correction** : « Correction auto de luminosité » sur « Désac. » (Canon), « D-Lighting actif » sur Désactivé (Nikon) ou « Opti Dyna » sur OFF (Sony). Règle la correction d'exposition pour que le visage soit bien exposé, même si le ciel blanchit.
 - **Photo 2, avec correction** : même cadrage, même correction d'exposition, la fonction sur Standard (Canon), Automatique (Nikon) ou Auto (Sony).
 - **Juge** à l'écran : les ombres sont-elles plus claires sur la photo 2 ? Le ciel garde-t-il plus de détails ? Agrandis une zone d'ombre : le grain a-t-il augmenté ?

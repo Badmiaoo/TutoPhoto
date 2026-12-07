@@ -15,13 +15,13 @@ Le prix d'une exposition voulue : trop claire, la texture des parties claires di
 
 Limite de TutoPhoto : sa cellule donne la même valeur où que tu vises (la scène de parc vaut 12,5 IL partout), sous une seule lumière, celle d'un ciel couvert, sans neige ni coucher de soleil. La correction n'y rattrape aucune erreur de mesure : elle sert seulement ton intention, éclaircir ou assombrir le parc.
 
-Mesuré le 6 décembre 2026 dans le site, en mode A (fiche BOI-07) à f/8, ISO 100 sans ISO auto, au 18 mm, le point fait sur le sol de feuilles en bas du viseur (vers 3,9 m) :
+Mesuré le 6 décembre 2026 dans le site, en mode Av (fiche BOI-07) à f/8, ISO 100 sans ISO auto, au 18 mm, le point fait sur le sol de feuilles en bas du viseur (vers 3,9 m) :
 
 - **correction −1 IL** : 1/200 s, bulletin à −1,2 IL, moins de 0,1 % de pixels à la valeur maximale (bouton « Infos »), rapport signal sur bruit au sol de 109:1 ;
 - **correction 0** : 1/100 s, bulletin à −0,2 IL, 0,2 % de pixels à la valeur maximale, 155:1 ;
 - **correction +1 IL** : 1/50 s, bulletin à +0,8 IL, 2,8 % de pixels à la valeur maximale (2,9 % lors d'une autre mesure : le promeneur bouge), 219:1.
 
-En mode A, la correction change la vitesse : à +1 IL, la traînée du chien double (de 4,6 à 9,2 pixels). Une exposition voulue se paie parfois ailleurs.
+En mode Av, la correction change la vitesse : à +1 IL, la traînée du chien double (de 4,6 à 9,2 pixels). Une exposition voulue se paie parfois ailleurs.
 
 ## Exercice
 

@@ -26,7 +26,7 @@ Ce que tu dois voir, d'après les sources :
 - **de côté** : un côté du visage éclairé, l'autre dans l'ombre, et du relief ;
 - **avec le voilage** : une lumière plus douce, des ombres moins dures ;
 - **avec le carton** : le côté dans l'ombre plus clair ;
-- **loin de la fenêtre** : moins de lumière ; en mode A, le boîtier allonge le temps de pose, ou monte l'ISO en ISO auto (fiche MES-10).
+- **loin de la fenêtre** : moins de lumière ; en mode Av, le boîtier allonge le temps de pose, ou monte l'ISO en ISO auto (fiche MES-10).
 
 ## Situation réelle
 
