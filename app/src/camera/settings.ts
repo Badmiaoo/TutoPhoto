@@ -59,11 +59,11 @@ export const TIMER_DELAYS = [10, 2] as const;
 
 /**
  * Noms affichés dans le simulateur (version 1.0.127 ; règle de Julien du 5 décembre 2026 : ceux de Canon par défaut,
- * ceux de Nikon ou de Sony au choix) : ceux du manuel de l'EOS R50, ou ceux du manuel du Nikon Z 6 (texts.ts, une table
- * par marque). Seuls les noms changent : le capteur, les cadences, les délais du retardateur et le comportement restent
- * ceux de l'EOS R50. Les noms de Sony viennent à la version suivante (docs/propositions.md, version 1.0.127).
+ * ceux de Nikon ou de Sony au choix) : ceux du manuel de l'EOS R50, ceux du manuel du Nikon Z 6 (version 1.0.127) ou
+ * ceux du manuel du Sony A6000 (version 1.0.128) (texts.ts, une table par marque). Seuls les noms changent : le capteur,
+ * les cadences, les délais du retardateur et le comportement restent ceux de l'EOS R50.
  */
-export const NAME_BRANDS = ["canon", "nikon"] as const;
+export const NAME_BRANDS = ["canon", "nikon", "sony"] as const;
 export type NameBrand = (typeof NAME_BRANDS)[number];
 
 /** Affichages de l'écran de revue, dans l'ordre où le bouton « Infos » les fait défiler (ui/reviewInfo.ts). */

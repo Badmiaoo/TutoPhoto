@@ -12,6 +12,23 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.0.128] - 2026-12-07
+
+Nouveautés du simulateur, ligne 3 de la file de la V2 : les noms du Sony A6000 au choix, après ceux de Canon et du Nikon Z 6. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
+
+### Ajouté
+
+- Simulateur : dans la fenêtre « Boîtier simulé », un troisième choix de noms, Sony (manuel de l'A6000 en français) : « A : Priorité ouvert. », « AF-C : AF continu », « Zone mise au point » (« Spot flexible », « Zone », « Large »), « Sourire/Dét. visage », « Entraînement » (« Prise de vue unique », « Prise de vue en continu : Lo », « Mid », « Hi »), « ISO AUTO Maximum ». Ce qui n'a pas d'équivalent sur l'A6000 garde le nom de l'EOS R50 et le dit (« Élargir zone AF », « Animaux ») ; les notes disent que les cadences, les délais du retardateur et la zone de l'autofocus restent ceux de l'EOS R50.
+- Sources : quatre pages du manuel de l'A6000 (sélecteur de mode, rafale, ISO, clignotement) ; sept entrées relues.
+
+### Modifié
+
+- Fiche BOI-27 : la section « Simulateur » et l'exercice disent les noms de Sony ; l'explication ajoute le mode M et les trois rafales de l'A6000.
+- Routine (étape « memoire ») : les noms de Sony choisis, affichés et mémorisés, entre ceux du Z 6 et ceux de Canon ; tests rapides des textes de Sony.
+- Documentation : `docs/propositions.md` (correspondances des zones et de la détection).
+
+Essais : `npm test` (132 tests), `scripts/validate.py`, `npm run build` (177 fiches), `scripts/changelog.py check` et `scripts/check_public.py --commits all` sans problème ; citations Sony de la fiche et des sources comparées au texte des pages lues ; dans le site construit (ordinateur et écran de 320 px), les noms de Sony sur les boutons, la pastille (« AF-C · Large · œil · 6,5 m »), l'indicateur (« A · −0,2 IL ») et dans les fenêtres, sans débordement ni erreur de la console ; la routine sur le profil ordinateur, six étapes (dont « memoire »), sans échec. La routine de la CI joue les quatre profils et « routine (pages) » ; ni le processeur graphique ni le moteur de Safari ne sont émulés.
+
 ## [1.0.127] - 2026-12-07
 
 Nouveautés du simulateur, ligne 3 de la file de la V2 : le choix des noms affichés, ceux de Canon par défaut, ceux du Nikon Z 6 au choix. Ceux de Sony viendront à la 1.0.128. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
@@ -5480,6 +5497,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.0.128]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.127...v1.0.128
 [1.0.127]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.126...v1.0.127
 [1.0.126]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.125...v1.0.126
 [1.0.125]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.124...v1.0.125

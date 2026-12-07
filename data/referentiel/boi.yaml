@@ -326,7 +326,7 @@ notions:
       simulator: "Bascule de vocabulaire dans tout l'outil"
       exercise: "Retrouver cinq réglages clés dans son propre manuel"
     situations: all
-    sources: [canon-eos-r50-av-fr, canon-eos-r50-tv-fr, canon-eos-r50-m-fr, canon-eos-r50-af-operation-fr, canon-eos-r50-af-area-fr, canon-eos-r50-metering-fr, canon-eos-r50-drive-fr, nikon-z6-mode-dial-fr, nikon-z6-focus-fr, nikon-z6-metering-fr, nikon-z6-release-mode-fr, sony-a6000-aperture-priority-fr, sony-a6000-shutter-priority-fr, sony-a6000-focus-mode-fr, sony-a6000-focus-area-fr, sony-a6000-metering-fr, sony-a6000-drive-fr, canon-r5-af-method, canon-r5ii-af-area]
+    sources: [canon-eos-r50-av-fr, canon-eos-r50-tv-fr, canon-eos-r50-m-fr, canon-eos-r50-af-operation-fr, canon-eos-r50-af-area-fr, canon-eos-r50-metering-fr, canon-eos-r50-drive-fr, nikon-z6-mode-dial-fr, nikon-z6-focus-fr, nikon-z6-metering-fr, nikon-z6-release-mode-fr, sony-a6000-aperture-priority-fr, sony-a6000-shutter-priority-fr, sony-a6000-focus-mode-fr, sony-a6000-focus-area-fr, sony-a6000-metering-fr, sony-a6000-drive-fr, sony-a6000-mode-dial-fr, sony-a6000-continuous-fr, sony-a6000-iso-fr, canon-r5-af-method, canon-r5ii-af-area]
     since: v0.1
   - id: BOI-28
     title: "Choisir son appareil : familles et formats"

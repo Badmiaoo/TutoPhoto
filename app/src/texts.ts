@@ -1,8 +1,9 @@
 // Textes de l'interface du simulateur, en français, chaque texte sous une clé stable : la table messages, avec les noms
 // du manuel du Canon EOS R50, affichés par défaut ; et, depuis la version 1.0.127, la table nikonNames, qui remplace les
 // noms des modes et des menus par ceux du manuel du Nikon Z 6 quand ils sont choisis dans la fenêtre « Boîtier simulé »
-// (camera/settings.ts, réglage names ; règle de Julien du 5 décembre 2026). Seuls les noms changent : les notes de la
-// table Nikon disent que les cadences, les délais du retardateur et le comportement restent ceux de l'EOS R50.
+// (camera/settings.ts, réglage names ; règle de Julien du 5 décembre 2026) ; depuis la version 1.0.128, la table
+// sonyNames, avec ceux du manuel du Sony A6000. Seuls les noms changent : les notes des tables Nikon et Sony disent que
+// les cadences, les délais du retardateur et le comportement restent ceux de l'EOS R50.
 
 import type { NameBrand } from "./camera/settings";
 import { frenchSpaces } from "./frenchSpaces";
@@ -58,11 +59,12 @@ const messages = {
   // Dans la fenêtre « Exposition » et l'infobulle du bouton de l'indicateur (constat INT-09 de l'audit, version 0.4.7).
   meterHelp: "Indicateur d'exposition : 0 pour une exposition correcte, plus pour une photo plus claire, moins pour une photo plus sombre.",
   bodyTitle: "Boîtier simulé",
-  // Choix des noms affichés (version 1.0.127) : ceux de Canon par défaut, ceux de Nikon au choix (règle de Julien du
-  // 5 décembre 2026) ; les noms de Sony viennent à la version suivante (docs/propositions.md, version 1.0.127).
+  // Choix des noms affichés : ceux de Canon par défaut, ceux de Nikon (version 1.0.127) ou de Sony (version 1.0.128) au
+  // choix (règle de Julien du 5 décembre 2026).
   namesLegend: "Noms des modes et des menus",
   namesCanon: "Canon, ceux du manuel de l'EOS\u00a0R50",
   namesNikon: "Nikon, ceux du manuel du Z\u00a06",
+  namesSony: "Sony, ceux du manuel de l'A6000",
   namesNote:
     "Seuls les noms changent : le capteur, les cadences de la rafale, les délais du retardateur, la zone couverte par l'autofocus et le comportement restent ceux de l'EOS\u00a0R50 dans TutoPhoto. Les noms des trois grandes marques sont comparés dans la fiche BOI-27.",
   // Dans la note du capteur de la fenêtre « Boîtier simulé » : « Canon EOS R50, APS-C de 22,3 × 14,9 mm ».
@@ -474,13 +476,90 @@ const nikonNames = {
     "Noms du manuel du Nikon Z\u00a06. En A et en S, l'appareil choisit la vitesse ou l'ouverture ; hors de ses limites, elle clignote. Avec l'ISO auto, la correction d'exposition s'applique aussi en M ; sans lui, en M, elle ne déplace que l'indicateur. L'ISO auto va de ISO\u00a0100 à la sensibilité maximale, que TutoPhoto propose de ISO\u00a0400 à 6400, comme le réglage « Max. pour Auto » de l'EOS\u00a0R50 ; en A, il ne monte que si la vitesse passerait sous la vitesse d'obturation minimale. Limite de TutoPhoto : sa mesure de la lumière donne la même valeur où que tu vises (toute la scène vaut 12,5\u00a0IL), et tu ne peux pas choisir de mode de mesure. Non simulés : le mode\u00a0P, l'option « Automatique » de la vitesse minimale, les poses longues.",
 } satisfies Partial<Record<MessageKey, string>>;
 
+/**
+ * Noms du manuel du Sony A6000 en français (version 1.0.128), lus le 7 décembre 2026 : sélecteur de mode
+ * [sony-a6000-mode-dial-fr] (« A (Priorité ouvert.) », « S (Priorité vitesse) », « M (Exposition manuelle) ») ;
+ * « Mode mise au point » [sony-a6000-focus-mode-fr] (« AF ponctuel », « AF continu » ; icônes « AF-S » et « AF-C ») ;
+ * « Zone mise au point » [sony-a6000-focus-area-fr] (« Large », « Zone », « Centre », « Spot flexible ») ;
+ * « Sourire/Dét. visage » [sony-a6000-face-detection-fr] (« OFF », « ON ») et « AF sur les yeux », une fonction de touche
+ * [sony-a6000-eye-af-fr] ; « Entraînement » [sony-a6000-drive-fr] (« Prise de vue unique », « Prise d. v. en continu »,
+ * « Retardateur ») et ses trois cadences [sony-a6000-continuous-fr] (« Prise de vue en continu : Hi », « Mid », « Lo » :
+ * environ 11, 6 et 2,5 images par seconde) ; « ISO », « ISO AUTO », « ISO AUTO Maximum » [sony-a6000-iso-fr] ;
+ * clignotement [sony-a6000-shutter-priority-fr], [sony-a6000-aperture-priority-fr], [sony-a6000-blinking-fr] (« Le
+ * sujet est trop lumineux ou trop sombre pour effectuer la prise de vue avec les réglages actuels »),
+ *   https://helpguide.sony.net/mig/Z001924A11/FR/contents/TP0000378612.html
+ * Correspondances de TutoPhoto, dites dans les notes : « Spot flexible » pour le collimateur choisi, « Zone » (neuf zones
+ * de mise au point dans le manuel) pour la plus grande des deux zones larges, « Large » pour la zone automatique ; la
+ * petite zone large, sans équivalent, garde le nom de l'EOS R50, comme « Animaux » (le manuel de l'A6000 ne décrit pas
+ * de détection des animaux). Les formes courtes (« Continu Hi »…) sont de TutoPhoto. Les cadences, les délais et la zone
+ * couverte par l'autofocus restent ceux de l'EOS R50 (camera/settings.ts).
+ */
+const sonyNames = {
+  bodyNote:
+    "TutoPhoto simule un seul boîtier, un hybride à capteur APS\u2011C, celui du Canon EOS\u00a0R50 : taille et définition du capteur, bruit, zone couverte par l'autofocus, cadences de la rafale. Les noms des modes et des menus sont ici ceux du manuel du Sony A6000, au choix ci-dessous ; un réglage sans équivalent sur l'A6000 garde le nom de l'EOS\u00a0R50, et la fenêtre le dit. Les réglages de départ, et la vitesse minimale de l'ISO auto, que le manuel de l'EOS\u00a0R50 ne décrit pas, viennent du manuel du Nikon Z\u00a06. Ce que TutoPhoto simplifie est dit dans chaque fenêtre.",
+  focusHint: "AF-C : touche le viseur pour choisir le point de mise au point ; la mise au point le suit.",
+  focusHintSingle: "AF-S : touche le viseur pour faire le point ; la distance reste verrouillée jusqu'au toucher suivant.",
+  afMode: "Mode mise au point",
+  afSingle: "AF-S : AF ponctuel",
+  afContinuous: "AF-C : AF continu",
+  afSingleShort: "AF-S",
+  afContinuousShort: "AF-C",
+  afSingleName: "AF ponctuel",
+  afContinuousName: "AF continu",
+  areaMode: "Zone mise au point",
+  areaPoint: "Spot flexible",
+  areaWideS: "Élargir zone AF (nom de l'EOS\u00a0R50, sans équivalent sur l'A6000)",
+  areaWideL: "Zone",
+  areaPointShort: "Spot flexible",
+  areaWideSShort: "Élargir",
+  areaWideLShort: "Zone",
+  areaAuto: "Large",
+  areaAutoShort: "Large",
+  detectionLegend: "Sourire/Dét. visage",
+  detFaceEye: "ON, avec « AF sur les yeux »",
+  detFace: "ON",
+  detAnimal: "Animaux (nom de l'EOS\u00a0R50, sans équivalent sur l'A6000)",
+  detOff: "OFF",
+  afHelp:
+    "AF-S : toucher le viseur fait le point et verrouille la distance jusqu'au toucher suivant. AF-C : la mise au point suit le point choisi jusqu'au déclenchement. En « Zone », et avec « Élargir zone AF », TutoPhoto fait le point sur le sujet le plus proche dans la zone ; la taille des zones est choisie pour TutoPhoto. En « Large », l'appareil fait le point sur un œil ou un visage détecté, celui que tu touches, puis le suit ; sans visage, sur le sujet le plus proche. Correspondances de TutoPhoto : « Spot flexible » pour le collimateur que tu places, « Zone » pour la plus grande des deux zones ; la plus petite, « Élargir zone AF », et « Animaux » gardent les noms de l'EOS\u00a0R50 : l'A6000 n'en a pas d'équivalent, et son manuel ne décrit pas de détection des animaux. Sur l'A6000, « AF sur les yeux » est une fonction attribuée à une touche, que l'on tient appuyée ; TutoPhoto la tient pour active avec le choix « ON, avec AF sur les yeux », aussi en AF-C, comme l'EOS\u00a0R50. Non simulés : « Centre », « AF automatique », la détection de sourire. Simplifications de TutoPhoto : la détection ne compte qu'en « Large », ses seuils sont choisis pour TutoPhoto, et « OFF » vise le sujet le plus proche. Noms du manuel du Sony A6000 ; la zone couverte par l'autofocus reste celle de l'EOS\u00a0R50.",
+  releaseTitle: "Entraînement",
+  releaseSingle: "Prise de vue unique",
+  releaseCL: "Prise de vue en continu : Lo",
+  releaseCH: "Prise de vue en continu : Mid",
+  releaseCHX: "Prise de vue en continu : Hi",
+  releaseCLShort: "Continu Lo",
+  releaseCHShort: "Continu Mid",
+  releaseCHXShort: "Continu Hi",
+  releaseNote:
+    "Noms du manuel du Sony A6000 ; cadences de l'EOS\u00a0R50, pas celles de l'A6000 (environ 2,5, 6 et 11 images par seconde) : environ 3,0, 7,6 et 12 photos par seconde au maximum en Lo, Mid et Hi, avec le mode d'obturation « 1 rideau élec. » de l'EOS\u00a0R50 (12 à 1/1000 s ou plus rapide, entre autres conditions) ; délais du retardateur de 10 et 2 s, les mêmes sur les deux boîtiers. Non simulés : « Retardateur (Cont.) » et les brackets. En rafale, maintiens le déclencheur appuyé : une vue par intervalle, jamais plus vite que la durée de pose ; en AF-C, la mise au point est refaite à chaque vue, en AF-S elle reste celle de la première. TutoPhoto calcule au plus 20 vues par rafale, pour le temps de calcul.",
+  exposureModeLegend: "Sélecteur de mode",
+  modeM: "M : Exposition manuelle",
+  modeA: "A : Priorité ouvert.",
+  modeS: "S : Priorité vitesse",
+  modeMShort: "M",
+  modeAShort: "A",
+  modeSShort: "S",
+  autoIsoLegend: "ISO",
+  autoIsoOn: "ISO AUTO",
+  maxIso: "ISO AUTO Maximum",
+  minShutter: "Vitesse minimale de l'ISO auto (mode A), réglage du Nikon Z 6",
+  tooBright: "le sujet est trop lumineux pour les réglages actuels ; la photo sera surexposée",
+  tooDark: "le sujet est trop sombre pour les réglages actuels ; la photo sera sous-exposée",
+  exposureNote:
+    "Noms du manuel du Sony A6000. En A et en S, l'appareil choisit la vitesse ou l'ouverture ; hors de ses limites, elle clignote. Avec l'ISO auto, la correction d'exposition s'applique aussi en M ; sans lui, en M, TutoPhoto ne déplace que l'indicateur, comme le Nikon Z\u00a06. L'ISO auto va de ISO\u00a0100 à « ISO AUTO Maximum », que TutoPhoto propose de ISO\u00a0400 à 6400, comme le réglage « Max. pour Auto » de l'EOS\u00a0R50 ; « ISO AUTO Minimum » n'est pas proposé. En A, l'ISO auto ne monte que si la vitesse passerait sous la vitesse minimale, un réglage du Nikon Z\u00a06 que le manuel de l'A6000 ne décrit pas. Limite de TutoPhoto : sa mesure de la lumière donne la même valeur où que tu vises (toute la scène vaut 12,5\u00a0IL), et tu ne peux pas choisir de mode de mesure. Non simulés : le mode\u00a0P, la pose longue (BULB).",
+} satisfies Partial<Record<MessageKey, string>>;
+
 export { frenchSpaces };
 
 const spacedTable = (table: Partial<Record<MessageKey, string>>) =>
   Object.fromEntries(Object.entries(table).map(([key, text]) => [key, frenchSpaces(text)])) as Partial<Record<MessageKey, string>>;
 const spaced = spacedTable(messages) as Record<MessageKey, string>;
 /** Noms propres à une marque, qui remplacent ceux de la table messages (Canon). */
-const BRAND_NAMES: Record<NameBrand, Partial<Record<MessageKey, string>>> = { canon: {}, nikon: spacedTable(nikonNames) };
+const BRAND_NAMES: Record<NameBrand, Partial<Record<MessageKey, string>>> = {
+  canon: {},
+  nikon: spacedTable(nikonNames),
+  sony: spacedTable(sonyNames),
+};
 
 /** Marque dont les noms sont affichés ; posée par setNameBrand, d'après le réglage names (main.ts). */
 let nameBrand: NameBrand = "canon";

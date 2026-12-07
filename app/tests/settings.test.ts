@@ -110,8 +110,7 @@ const CASES: Record<SettingKey, [accepted: unknown[], refused: unknown[]]> = {
   detection: [["faceEye", "face", "animal", "off"], ["eye", "", "Off"]],
   release: [["single", "cl", "ch", "chx", "timer"], ["burst", "CL", ""]],
   timerDelay: [[2, 10], [0, 3, 5, 20, "10"]],
-  // Les noms de Sony viennent à la version suivante (docs/propositions.md, version 1.0.127).
-  names: [["canon", "nikon"], ["sony", "Nikon", "", null, "pentax"]],
+  names: [["canon", "nikon", "sony"], ["Sony", "Nikon", "", null, "pentax"]],
   previewAll: [[true, false], ["false", 0]],
   previewBrightness: [[true, false], [null, 1]],
   previewNoise: [[true, false], ["true"]],
@@ -249,6 +248,7 @@ test("relecture de la mémoire écrite avant le magasin : formats des versions 0
   // qu'elle soit ; seul le champ « noms » les choisit.
   for (const brand of ["nikon", "sony", "canon"]) assert.equal(read({ [BOX]: `{"brand":"${brand}"}` }).names, "canon", brand);
   assert.equal(read({ [BOX]: '{"brand":"canon","noms":"nikon"}' }).names, "nikon");
+  assert.equal(read({ [BOX]: '{"brand":"nikon","noms":"sony"}' }).names, "sony");
   // Version 0.3.13 : la marque et le format seulement ; le reste garde sa valeur de départ.
   const v0313 = read({ [BOX]: '{"brand":"nikon","format":"apsc"}' });
   assertInitial(v0313, "0.3.13");

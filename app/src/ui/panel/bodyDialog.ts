@@ -3,8 +3,8 @@
 // APS-C du Canon EOS R50 (camera/bodies.ts ; règle de Julien du 5 décembre 2026, version 1.0.125) ; jusqu'à la
 // version 1.0.124, la fenêtre « Boîtier de référence » en proposait trois, un par marque. Les textes fixes de la
 // fenêtre sont posés par l'attribut data-texte de la page (ui/pageTexts.ts) ; le nom du boîtier et la note de son
-// capteur, tirés de BODY, ici. Depuis la version 1.0.127, la fenêtre choisit aussi les noms affichés, ceux de Canon ou de
-// Nikon (camera/settings.ts, réglage names) ; main.ts refait alors tous les textes.
+// capteur, tirés de BODY, ici. Depuis la version 1.0.127, la fenêtre choisit aussi les noms affichés, ceux de Canon, de
+// Nikon ou, depuis la version 1.0.128, de Sony (camera/settings.ts, réglage names) ; main.ts refait alors tous les textes.
 
 import { BODY } from "../../camera/bodies";
 import { NAME_BRANDS, type NameBrand, type SettingsStore } from "../../camera/settings";

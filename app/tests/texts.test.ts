@@ -1,5 +1,5 @@
-// Tests rapides des noms par marque de texts.ts (version 1.0.127) : ceux de Canon par défaut, ceux du Nikon Z 6 au
-// choix ; la table Nikon ne remplace que des clés de la table Canon, et chacune par un texte différent.
+// Tests rapides des noms par marque de texts.ts : ceux de Canon par défaut, ceux du Nikon Z 6 (version 1.0.127) ou du
+// Sony A6000 (version 1.0.128) au choix ; chaque table ne remplace que des clés de la table Canon.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { setNameBrand, t } from "../src/texts";
@@ -21,4 +21,24 @@ test("noms affichés : Canon par défaut, Nikon au choix, puis retour à Canon",
   setNameBrand("canon");
   assert.equal(t("afSingleShort"), "One-Shot");
   assert.equal(t("releaseTitle"), "Mode d'acquisition");
+});
+
+test("noms de Sony (version 1.0.128) : ceux du manuel de l'A6000, et ce qui reste de l'EOS R50 dit comme tel", () => {
+  setNameBrand("sony");
+  assert.deepEqual(
+    [t("afSingleShort"), t("afContinuousShort"), t("areaPointShort"), t("areaWideLShort"), t("areaAutoShort"), t("modeAShort"), t("modeSShort")],
+    ["AF-S", "AF-C", "Spot flexible", "Zone", "Large", "A", "S"],
+  );
+  assert.deepEqual(
+    [t("releaseTitle"), t("releaseSingle"), t("releaseCHX"), t("releaseCLShort"), t("maxIso"), t("detectionLegend")],
+    ["Entraînement", "Prise de vue unique", "Prise de vue en continu\u00a0: Hi", "Continu Lo", "ISO AUTO Maximum", "Sourire/Dét. visage"],
+  );
+  // Sans équivalent sur l'A6000 : le nom de l'EOS R50, dit comme tel.
+  assert.match(t("areaWideS"), /nom de l'EOS\u00a0R50, sans équivalent sur l'A6000/);
+  assert.match(t("detAnimal"), /nom de l'EOS\u00a0R50, sans équivalent sur l'A6000/);
+  assert.match(t("releaseNote"), /cadences de l'EOS\u00a0R50, pas celles de l'A6000/);
+  // Ce qui n'est pas un nom de marque ne change pas.
+  assert.equal(t("bodyTitle"), "Boîtier simulé");
+  setNameBrand("canon");
+  assert.equal(t("releaseSingle"), "Vue par vue");
 });
