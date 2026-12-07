@@ -56,6 +56,8 @@ const REFRESH: Record<SettingKey, "panel" | "release" | "focus" | "none"> = {
   detection: "focus",
   release: "release",
   timerDelay: "release",
+  // Les noms affichés refont tous les textes de la page, par main.ts (applyTexts), qui refait aussi le panneau.
+  names: "none",
   previewAll: "panel",
   previewBrightness: "panel",
   previewNoise: "panel",
@@ -142,7 +144,7 @@ export class CameraPanel {
     for (const button of el.panel.querySelectorAll<HTMLButtonElement>("button[data-dial]")) {
       button.addEventListener("click", () => this.step(button.dataset.dial as Dial, Number(button.dataset.step)));
     }
-    this.bodyDialog = new BodyDialog({ button: el.bodyButton, dialog: el.bodyDialog });
+    this.bodyDialog = new BodyDialog({ button: el.bodyButton, dialog: el.bodyDialog }, settings);
     this.preview = new PreviewDialog({ button: el.previewButton, dialog: el.previewDialog, badge: el.previewBadge }, settings);
     settings.subscribe((changed) => this.settingsChanged(changed));
     engine.onResizeObservable.add(() => this.applyView());

@@ -9,7 +9,7 @@ import { DOME_RADIUS, EYE_HEIGHT } from "./scene";
 import { ViewfinderNoise } from "./camera/noise";
 import { ViewfinderDepthOfField } from "./camera/viewfinderDof";
 import { Autofocus } from "./camera/autofocus";
-import { SettingsStore, browserStorage } from "./camera/settings";
+import { SettingsStore, browserStorage, readSettings } from "./camera/settings";
 import { routineAccess, routineRequested } from "./routineAccess";
 import { BalanceIndicator } from "./ui/balance";
 import { TopView } from "./ui/topView";
@@ -27,7 +27,7 @@ import {
   lightTexturesRequested,
   missingFloatRender,
 } from "./diagnosticModel";
-import { t } from "./texts";
+import { setNameBrand, t } from "./texts";
 import { siteVersion } from "./version";
 
 function element<T extends HTMLElement>(id: string): T {
@@ -269,6 +269,9 @@ ficheDialog = new FicheDialog(
     close: element<HTMLButtonElement>("fiche-close"),
   },
 );
+// Noms affichés (version 1.0.127) : ceux que la mémoire du navigateur a gardés, dès les premiers textes, pour que ceux de
+// Canon ne s'affichent pas d'abord ; le magasin de réglages, créé avec la scène, les change ensuite (startSimulator).
+setNameBrand(readSettings(browserStorage()).names);
 applyTexts();
 
 if (!Engine.isSupported()) {
@@ -434,6 +437,12 @@ function startSimulator(engine: Engine): void {
   // Magasin de réglages (camera/settings.ts, version 0.4.9) : relit la mémoire du navigateur ; le panneau, l'autofocus,
   // le déclencheur et l'écran de revue y lisent les réglages.
   const settings = new SettingsStore(browserStorage());
+  // Noms affichés choisis dans la fenêtre « Boîtier simulé » (version 1.0.127) : tous les textes se refont.
+  settings.subscribe((changed) => {
+    if (!changed.has("names")) return;
+    setNameBrand(settings.get("names"));
+    applyTexts();
+  });
   // Accès de la routine de test (routineAccess.ts ; Sujet 49 du plan de corrections, version 0.4.19), avec « ?routine »
   // dans l'adresse seulement : posé ici, avant tout geste, il garde l'orientation de départ de la caméra.
   if (routineRequested(window.location.search)) Object.assign(window, { __tutophotoRoutine: routineAccess({ settings, eye, camera }) });

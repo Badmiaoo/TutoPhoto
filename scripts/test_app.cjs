@@ -3519,6 +3519,8 @@ async function runProfile(browser, name, base, say, report) {
           tick("#preview-dialog input[type=checkbox][value=noise]", false);
           tick("#preview-dialog input[type=checkbox][value=depthOfField]", false);
           radio("preview-dialog", "grid", "thirds");
+          // Noms du Nikon Z 6 (version 1.0.127), mémorisés sous le champ « noms ».
+          radio("body-dialog", "names", "nikon");
           for (let i = 0; i < 3 && JSON.parse(localStorage.getItem("tutophoto.revue") ?? "null")?.display !== "histograms"; i++) {
             document.getElementById("review-info").click();
           }
@@ -3569,24 +3571,58 @@ async function runProfile(browser, name, base, say, report) {
             Object.keys(saved("tutophoto.revue")).join(","),
           ];
           const written =
-            fields[0] === "focusMode,areaMode,detection,release,timerDelay,exposureMode,compensation,autoIso,maxIso,minShutter" &&
+            fields[0] === "focusMode,areaMode,detection,release,timerDelay,exposureMode,compensation,autoIso,maxIso,minShutter,noms" &&
             fields[1] === "all,brightness,noise,depthOfField,balance,grid" &&
             fields[2] === "display" &&
             JSON.stringify([box.focusMode, box.areaMode, box.detection, box.release, box.timerDelay]) ===
               JSON.stringify(["single", "wideL", "animal", "cl", 2]) &&
-            JSON.stringify([box.exposureMode, box.compensation, box.autoIso, box.maxIso, box.minShutter]) === JSON.stringify(["A", 2, false, 12, 33]) &&
+            JSON.stringify([box.exposureMode, box.compensation, box.autoIso, box.maxIso, box.minShutter, box.noms]) === JSON.stringify(["A", 2, false, 12, 33, "nikon"]) &&
             JSON.stringify([preview.all, preview.noise, preview.depthOfField, preview.grid]) === JSON.stringify([true, false, false, "thirds"]) &&
             saved("tutophoto.revue").display === "histograms";
           check(
-            "mémoire des réglages : écrite avec les champs d'avant le magasin (sans la marque depuis 1.0.125, ni la cadence de Continu L depuis 1.0.126), relue au chargement, pas récrite (ARC-02)",
+            "mémoire des réglages : écrite avec les champs d'avant le magasin (sans la marque depuis 1.0.125, ni la cadence de Continu L depuis 1.0.126, avec les noms depuis 1.0.127), relue au chargement, pas récrite (ARC-02)",
             written &&
               Array.isArray(memoryWrites) &&
               memoryWrites.length === 0 &&
               JSON.stringify(memoryAfter.storage) === JSON.stringify(memoryBefore.storage) &&
               memoryAfter.inputs === memoryBefore.inputs &&
               memoryAfter.buttons === memoryBefore.buttons &&
-              /^Canon EOS R50 \| One-Shot · Élargir autour \| Rafale lente · 3 vps/.test(memoryAfter.buttons),
+              /^Canon EOS R50 \| AF-S · Zone L \| Continu L · 3 vps/.test(memoryAfter.buttons),
             `champs : ${fields.join(" ; ")} ; boutons avant : ${memoryBefore.buttons} ; après : ${memoryAfter.buttons} ; fenêtres ${memoryAfter.inputs === memoryBefore.inputs ? "identiques" : `avant : ${memoryBefore.inputs} ; après : ${memoryAfter.inputs}`} ; écritures pendant le chargement : ${memoryWrites === null ? "non comptées" : memoryWrites.join(", ") || "aucune"} ; mémoire ${JSON.stringify(memoryAfter.storage) === JSON.stringify(memoryBefore.storage) ? "inchangée" : `changée : ${JSON.stringify(memoryAfter.storage)}`}`,
+          );
+        }
+        // Noms affichés (version 1.0.127) : ceux du Nikon Z 6, relus de la mémoire, sur le bouton de l'indicateur, la pastille
+        // et dans les fenêtres (textes de l'attribut data-texte) ; puis ceux de Canon, choisis dans la fenêtre « Boîtier
+        // simulé », sans recharger la page : tout se refait.
+        {
+          const namesState = () =>
+            page.evaluate(() => {
+              const text = (selector) => document.querySelector(selector)?.textContent ?? "";
+              return {
+                meter: text("#meter-value"),
+                badge: text("#af-badge"),
+                buttons: ["af-button", "release-button"].map((id) => text(`#${id}`)).join(" | "),
+                legends: ["afMode", "releaseTitle", "exposureModeLegend", "maxIso"].map((key) => text(`[data-texte=${key}]`)).join(" | "),
+                note: text("#release-note"),
+              };
+            });
+          const nikon = await namesState();
+          await page.evaluate(() => document.querySelector("#body-dialog input[name=names][value=canon]").click());
+          await page.waitForTimeout(300);
+          const canon = await namesState();
+          const saved = await page.evaluate(() => JSON.parse(localStorage.getItem("tutophoto.boitier") ?? "{}").noms);
+          check(
+            "noms affichés : ceux du Nikon Z 6 relus de la mémoire, puis ceux de Canon choisis dans la fenêtre, sans recharger (1.0.127)",
+            /^A · /.test(nikon.meter) &&
+              /^AF-S · Zone L · /.test(nikon.badge) &&
+              nikon.legends === "Mode de mise au point | Mode de déclenchement | Sélecteur de mode | Sensibilité maximale" &&
+              /cadences de l'EOS\u00a0R50, pas celles du Z\u00a06/.test(nikon.note) &&
+              /^Av · /.test(canon.meter) &&
+              /^One-Shot · Élargir autour · /.test(canon.badge) &&
+              canon.buttons === "One-Shot · Élargir autour | Rafale lente · 3 vps" &&
+              canon.legends === "Opération AF | Mode d'acquisition | Molette de sélection des modes | Max. pour Auto" &&
+              saved === "canon",
+            `Nikon : ${nikon.meter} ; ${nikon.badge} ; ${nikon.legends} ; Canon : ${canon.meter} ; ${canon.badge} ; ${canon.buttons} ; ${canon.legends} ; mémoire : ${saved}`,
           );
         }
         // Le paramètre ?defi= est retiré de l'adresse une fois lu et mémorisé (constat COD-03 de l'audit, version 0.3.72).

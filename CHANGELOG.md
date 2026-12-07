@@ -12,6 +12,22 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.0.127] - 2026-12-07
+
+Nouveautés du simulateur, ligne 3 de la file de la V2 : le choix des noms affichés, ceux de Canon par défaut, ceux du Nikon Z 6 au choix. Ceux de Sony viendront à la 1.0.128. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
+
+### Ajouté
+
+- Simulateur : dans la fenêtre « Boîtier simulé », « Noms des modes et des menus » : Canon (manuel de l'EOS R50) ou Nikon (manuel du Z 6). Avec Nikon, « A : Auto à priorité ouverture », « AF-C : AF continu », « AF zone automatique », « Continu H », et sur les boutons « AF-S · Point », « A · −0,2 IL ». Seuls les noms changent : les notes des fenêtres disent que les cadences, les délais du retardateur, la sensibilité maximale (à partir de ISO 400) et la zone couverte par l'autofocus restent ceux de l'EOS R50. Le choix est mémorisé (champ « noms »).
+
+### Modifié
+
+- Fiche BOI-27 : la section « Simulateur » et l'exercice disent le choix des noms du Z 6.
+- Routine (étape « memoire ») : les noms du Z 6 choisis, mémorisés et relus, puis ceux de Canon sans recharger ; tests rapides du magasin et des textes par marque.
+- Documentation : `docs/propositions.md` (découpage : Sony à la 1.0.128), `docs/recadrage-v2.md`.
+
+Essais : `npm test` (131 tests), `scripts/validate.py`, `npm run build` (177 fiches), `scripts/changelog.py check` et `scripts/check_public.py --commits all` sans problème ; dans le site construit (ordinateur et écran de 320 px), le choix des noms du Z 6 dans la fenêtre « Boîtier simulé », les boutons, la pastille, l'indicateur et les fenêtres avec ces noms, puis relus après un rechargement, sans erreur de la console ; la routine sur le profil ordinateur, six étapes (dont « memoire » avec le choix des noms) réussies en 7 min. La CI joue la routine sur les quatre profils ; elle n'émule ni le processeur graphique d'un vrai appareil ni le moteur de Safari.
+
 ## [1.0.126] - 2026-12-06
 
 Nouveautés du simulateur, ligne 3 de la file de la V2 : les noms du Canon EOS R50, le boîtier dont TutoPhoto simule le capteur. Le choix des noms de Nikon ou de Sony viendra à la 1.0.127. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
@@ -5464,6 +5480,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.0.127]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.126...v1.0.127
 [1.0.126]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.125...v1.0.126
 [1.0.125]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.124...v1.0.125
 [1.0.124]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.123...v1.0.124

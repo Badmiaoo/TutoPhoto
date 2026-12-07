@@ -11,7 +11,8 @@
 
 ## Simulateur
 
-- **Les noms du Canon EOS R50.** Depuis la version 1.0.126, TutoPhoto affiche les noms du manuel de l'EOS R50, le boîtier dont il simule le capteur : « Av : Priorité à l'ouverture » et « Tv : Priorité à l'obturation » dans la fenêtre « Exposition », « Autofocus One-Shot » et « AF Servo », « 1 collimateur AF » et « AF zone complète » dans la fenêtre « Mise au point », « Prise de vue en continu à vitesse élevée » dans celle du mode d'acquisition. Les formes courtes des boutons (« One-Shot · 1 collimateur », « Rafale rapide · 7,6 vps ») sont de TutoPhoto. Il n'a pas de mode de mesure. Les noms de Nikon ou de Sony, au choix, viendront dans une version suivante.
+- **Les noms du Canon EOS R50.** Depuis la version 1.0.126, TutoPhoto affiche les noms du manuel de l'EOS R50, le boîtier dont il simule le capteur : « Av : Priorité à l'ouverture » et « Tv : Priorité à l'obturation » dans la fenêtre « Exposition », « Autofocus One-Shot » et « AF Servo », « 1 collimateur AF » et « AF zone complète » dans la fenêtre « Mise au point », « Prise de vue en continu à vitesse élevée » dans celle du mode d'acquisition. Les formes courtes des boutons (« One-Shot · 1 collimateur », « Rafale rapide · 7,6 vps ») sont de TutoPhoto. Il n'a pas de mode de mesure.
+- **Les noms du Nikon Z 6, au choix.** Depuis la version 1.0.127, la fenêtre « Boîtier simulé » (le bouton « Canon EOS R50 ») propose aussi les noms du manuel du Nikon Z 6 : « A : Auto à priorité ouverture », « AF-C : AF continu », « AF zone automatique », « Continu H », et sur les boutons « AF-S · Point ». Seuls les noms changent : les cadences de la rafale, le retardateur et le comportement restent ceux de l'EOS R50, et les fenêtres le disent. Ceux de Canon restent les noms par défaut ; ceux de Sony viendront dans une version suivante.
 
 ## Exercice
 
@@ -19,7 +20,7 @@
 
 - **Cherche.** Dans le manuel de ton boîtier, papier ou en ligne, trouve le nom exact de cinq réglages : la priorité à l'ouverture, la priorité à la vitesse, la mise au point d'un sujet en mouvement, la mesure sur toute l'image, la prise de vue en rafale. Note aussi où chacun se règle : molette, touche ou menu.
 - **Vérifie sur le boîtier.** Règle chacun des cinq, puis remets tes réglages habituels.
-- **Traduis dans TutoPhoto.** Dans la fenêtre « Exposition », choisis « Av : Priorité à l'ouverture » ; avec le bouton de la mise au point (« One-Shot · 1 collimateur » au départ), choisis « AF Servo » ; avec celui du mode d'acquisition (« Vue par vue »), choisis « Prise de vue en continu à vitesse élevée ». Ce sont les noms de Canon : pour chacun, dis le nom de ta marque. La mesure sur toute l'image n'est pas dans TutoPhoto.
+- **Traduis dans TutoPhoto.** Dans la fenêtre « Exposition », choisis « Av : Priorité à l'ouverture » ; avec le bouton de la mise au point (« One-Shot · 1 collimateur » au départ), choisis « AF Servo » ; avec celui du mode d'acquisition (« Vue par vue »), choisis « Prise de vue en continu à vitesse élevée ». Ce sont les noms de Canon : pour chacun, dis le nom de ta marque. Avec un Nikon, choisis ses noms dans la fenêtre « Boîtier simulé » et refais ces trois choix : « A : Auto à priorité ouverture », « AF-C : AF continu », « Continu H ». La mesure sur toute l'image n'est pas dans TutoPhoto.
 - **Corrigé pour un Canon EOS R50.** Av, AF Servo, Prise de vue en continu à vitesse élevée, et Mesure évaluative pour le cinquième.
 
 ## Situation réelle

@@ -174,7 +174,7 @@ Cette table devait devenir un fichier de données (`data/vocabulaire.yaml`), un 
 ### Langue
 
 - TutoPhoto est en français seul depuis la version 0.3.60 (décision de Julien du 15 novembre 2026). Avant, le projet était bilingue, français et anglais.
-- Les textes de l'interface du simulateur restent sous une clé, dans une seule table (`app/src/texts.ts`).
+- Les textes de l'interface du simulateur restent sous une clé, dans une seule table (`app/src/texts.ts`) ; depuis la version 1.0.127, une petite table par marque y remplace les noms des modes et des menus (`nikonNames`), selon le réglage `names`.
 - Depuis la version 0.3.61, les titres du référentiel (`data/`) et, dans le manifeste d'une scène, son titre, le rôle et les modifications de chaque élément sont des chaînes en français ; avant, c'étaient des objets à deux champs, `fr` et `en` (`docs/propositions.md`, section 5, « Retrait de l'anglais »).
 - Les contenus juridiques s'écrivent pays par pays, ils ne se traduisent pas.
 

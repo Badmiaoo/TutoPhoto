@@ -10,7 +10,8 @@
 // Mémoire du navigateur : les clés, les champs et les valeurs qu'écrivaient ui/cameraPanel.ts et ui/reviewInfo.ts
 // avant ce module (version 0.4.8), pour que les réglages déjà mémorisés restent :
 // - « tutophoto.boitier » : focusMode, areaMode, detection, release, timerDelay, exposureMode,
-//   compensation, autoIso, maxIso, minShutter (et brand jusqu'à la version 1.0.124, clRate jusqu'à la version 1.0.125) ;
+//   compensation, autoIso, maxIso, minShutter, noms depuis la version 1.0.127 (et brand jusqu'à la version 1.0.124,
+//   clRate jusqu'à la version 1.0.125) ;
 // - « tutophoto.apercu » : all, brightness, noise, depthOfField, balance, grid ;
 // - « tutophoto.revue » : display.
 // Comme avant : quand l'un de ses réglages change, une clé s'écrit en entier, ses champs dans cet ordre ; rien ne
@@ -19,7 +20,9 @@
 // champ que la table ne connaît pas est ignoré, comme « format », que les versions 0.3.13 à 0.3.79 écrivaient avec la
 // marque, « brand », qui choisissait le boîtier jusqu'à la version 1.0.124 : il n'y a plus qu'un boîtier
 // (camera/bodies.ts), et « clRate », la cadence de Continu L du Nikon Z 6 jusqu'à la version 1.0.125 : la rafale à
-// faible vitesse de l'EOS R50 a une cadence fixe.
+// faible vitesse de l'EOS R50 a une cadence fixe. Les noms affichés (version 1.0.127) ont leur propre champ, « noms » :
+// « brand », que les anciennes mémoires gardent avec « nikon », « sony » ou « canon », disait le boîtier choisi, pas les
+// noms ; le relire aurait affiché, sans qu'on l'ait demandé, les noms d'une marque choisie avant la version 1.0.125.
 // Non mémorisées, comme avant : les molettes (ouverture, vitesse, ISO, focale), remises à leur valeur de départ à
 // chaque chargement. Le défi choisi (« tutophoto.defi ») n'est pas un réglage du boîtier : il reste dans
 // ui/challenges.ts, avec le paramètre « ?defi= » de l'adresse.
@@ -53,6 +56,15 @@ export const RELEASE_KINDS = ["single", "cl", "ch", "chx", "timer"] as const;
 export type ReleaseKind = (typeof RELEASE_KINDS)[number];
 export const RELEASE_FPS: Readonly<Record<"cl" | "ch" | "chx", number>> = { cl: 3, ch: 7.6, chx: 12 };
 export const TIMER_DELAYS = [10, 2] as const;
+
+/**
+ * Noms affichés dans le simulateur (version 1.0.127 ; règle de Julien du 5 décembre 2026 : ceux de Canon par défaut,
+ * ceux de Nikon ou de Sony au choix) : ceux du manuel de l'EOS R50, ou ceux du manuel du Nikon Z 6 (texts.ts, une table
+ * par marque). Seuls les noms changent : le capteur, les cadences, les délais du retardateur et le comportement restent
+ * ceux de l'EOS R50. Les noms de Sony viennent à la version suivante (docs/propositions.md, version 1.0.127).
+ */
+export const NAME_BRANDS = ["canon", "nikon"] as const;
+export type NameBrand = (typeof NAME_BRANDS)[number];
 
 /** Affichages de l'écran de revue, dans l'ordre où le bouton « Infos » les fait défiler (ui/reviewInfo.ts). */
 export const REVIEW_DISPLAYS = ["photo", "histograms", "highlights"] as const;
@@ -95,6 +107,8 @@ export interface Settings {
   release: ReleaseKind;
   /** Délai du retardateur, en secondes. */
   timerDelay: number;
+  /** Noms affichés : ceux de Canon (EOS R50) ou de Nikon (Z 6). */
+  names: NameBrand;
   // « tutophoto.apercu » : interrupteurs de l'aperçu dans le viseur et grille de cadrage.
   previewAll: boolean;
   previewBrightness: boolean;
@@ -153,6 +167,8 @@ export const SETTINGS: { readonly [K in SettingKey]: Spec<Settings[K]> } = {
   // retardateur de 10 s (c2) ; le premier retardateur de la liste de l'EOS R50 [canon-eos-r50-drive-fr].
   release: { initial: "single", valid: oneOf(RELEASE_KINDS) },
   timerDelay: { initial: 10, valid: oneOf(TIMER_DELAYS) },
+  // Ceux de Canon par défaut (règle de Julien du 5 décembre 2026).
+  names: { initial: "canon", valid: oneOf(NAME_BRANDS) },
   // Aperçu dans le viseur en marche par défaut (décision du 9 novembre 2026, ui/panel/previewDialog.ts) ; grille « Aucune » par
   // défaut, comme sur le Z 6 (réglage d9, « Off ») [nikon-z6-defaults] et l'A6000 (« Off (default setting) »)
   // [sony-a6000-grid-line] (docs/camera-physique.md, « Grilles de cadrage »).
@@ -180,6 +196,7 @@ export const STORAGE: readonly { readonly key: string; readonly fields: readonly
       ["autoIso", "autoIso"],
       ["maxIso", "maxIso"],
       ["minShutter", "minShutter"],
+      ["noms", "names"],
     ],
   },
   {

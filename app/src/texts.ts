@@ -1,5 +1,10 @@
-// Textes de l'interface du simulateur : une seule table, en français, chaque texte sous une clé stable.
+// Textes de l'interface du simulateur, en français, chaque texte sous une clé stable : la table messages, avec les noms
+// du manuel du Canon EOS R50, affichés par défaut ; et, depuis la version 1.0.127, la table nikonNames, qui remplace les
+// noms des modes et des menus par ceux du manuel du Nikon Z 6 quand ils sont choisis dans la fenêtre « Boîtier simulé »
+// (camera/settings.ts, réglage names ; règle de Julien du 5 décembre 2026). Seuls les noms changent : les notes de la
+// table Nikon disent que les cadences, les délais du retardateur et le comportement restent ceux de l'EOS R50.
 
+import type { NameBrand } from "./camera/settings";
 import { frenchSpaces } from "./frenchSpaces";
 
 const messages = {
@@ -53,6 +58,13 @@ const messages = {
   // Dans la fenêtre « Exposition » et l'infobulle du bouton de l'indicateur (constat INT-09 de l'audit, version 0.4.7).
   meterHelp: "Indicateur d'exposition : 0 pour une exposition correcte, plus pour une photo plus claire, moins pour une photo plus sombre.",
   bodyTitle: "Boîtier simulé",
+  // Choix des noms affichés (version 1.0.127) : ceux de Canon par défaut, ceux de Nikon au choix (règle de Julien du
+  // 5 décembre 2026) ; les noms de Sony viennent à la version suivante (docs/propositions.md, version 1.0.127).
+  namesLegend: "Noms des modes et des menus",
+  namesCanon: "Canon, ceux du manuel de l'EOS\u00a0R50",
+  namesNikon: "Nikon, ceux du manuel du Z\u00a06",
+  namesNote:
+    "Seuls les noms changent : le capteur, les cadences de la rafale, les délais du retardateur, la zone couverte par l'autofocus et le comportement restent ceux de l'EOS\u00a0R50 dans TutoPhoto. Les noms des trois grandes marques sont comparés dans la fiche BOI-27.",
   // Dans la note du capteur de la fenêtre « Boîtier simulé » : « Canon EOS R50, APS-C de 22,3 × 14,9 mm ».
   // Trait d'union insécable (\u2011) dans « APS-C » : « APS- » puis « C » se coupaient (iPhone SE émulé).
   apsc: "APS\u2011C",
@@ -396,12 +408,90 @@ const messages = {
 
 export type MessageKey = keyof typeof messages;
 
+/**
+ * Noms du manuel du Nikon Z 6, qu'affichait TutoPhoto jusqu'à la version 1.0.125 (git show v1.0.125:app/src/texts.ts) :
+ * mise au point [nikon-z6-focus-fr] (« AF ponctuel », « AF continu », « Mode de zone AF », « AF point sélectif »,
+ * « AF zone large (S) » et « (L) », « AF zone automatique ») et [nikon-z6-a5-fr] ; détection (réglage a4)
+ * [nikon-z6-a4-fr] ; mode de déclenchement [nikon-z6-release-mode-fr] ; sélecteur de mode [nikon-z6-mode-dial-fr] ;
+ * ISO auto [nikon-z6-iso-settings-fr] (« Contrôle de la sensibilité auto. », « Sensibilité maximale », « Vitesse
+ * d'obturation minimale ») ; clignotement [nikon-z6-indicators-fr] (« Le sujet est trop clair ; la photo sera
+ * surexposée. »). Les formes courtes (« AF-S · Point », « Zone S »…) sont celles de TutoPhoto jusqu'à la version 1.0.125.
+ * Les cadences et les délais restent ceux de l'EOS R50 (camera/settings.ts) : les notes le disent.
+ */
+const nikonNames = {
+  bodyNote:
+    "TutoPhoto simule un seul boîtier, un hybride à capteur APS\u2011C, celui du Canon EOS\u00a0R50 : taille et définition du capteur, bruit, zone couverte par l'autofocus, cadences de la rafale. Les noms des modes et des menus sont ici ceux du manuel du Nikon Z\u00a06, au choix ci-dessous. Les réglages de départ, et la vitesse minimale de l'ISO auto, que le manuel de l'EOS\u00a0R50 ne décrit pas, viennent aussi du manuel du Z\u00a06. Ce que TutoPhoto simplifie est dit dans chaque fenêtre.",
+  focusHint: "AF-C : touche le viseur pour choisir le point de mise au point ; la mise au point le suit.",
+  focusHintSingle: "AF-S : touche le viseur pour faire le point ; la distance reste verrouillée jusqu'au toucher suivant.",
+  afMode: "Mode de mise au point",
+  afSingle: "AF-S : AF ponctuel",
+  afContinuous: "AF-C : AF continu",
+  afSingleShort: "AF-S",
+  afContinuousShort: "AF-C",
+  afSingleName: "AF ponctuel",
+  afContinuousName: "AF continu",
+  areaMode: "Mode de zone AF",
+  areaPoint: "AF point sélectif",
+  areaWideS: "AF zone large (S)",
+  areaWideL: "AF zone large (L)",
+  areaPointShort: "Point",
+  areaWideSShort: "Zone S",
+  areaWideLShort: "Zone L",
+  areaAuto: "AF zone automatique",
+  areaAutoShort: "Auto",
+  detectionLegend: "Détect. visage-yeux AF zone auto",
+  detFaceEye: "Détection visage/yeux activée",
+  detFace: "Détection des visages activée",
+  detAnimal: "Détection des animaux",
+  detOff: "Désactivée",
+  afHelp:
+    "AF-S : toucher le viseur fait le point et verrouille la distance jusqu'au toucher suivant. AF-C : la mise au point suit le point choisi jusqu'au déclenchement. En zone large, TutoPhoto fait le point sur le sujet le plus proche dans la zone ; la taille des zones est choisie pour TutoPhoto. En zone automatique, l'appareil fait le point sur un œil ou un visage détecté, celui que tu touches, puis le suit ; sans visage, sur le sujet le plus proche. Simplifications de TutoPhoto : les seuils de détection sont choisis pour TutoPhoto, et « Désactivée » vise le sujet le plus proche. Noms du manuel du Nikon Z\u00a06 ; la zone couverte par l'autofocus reste celle de l'EOS\u00a0R50.",
+  releaseTitle: "Mode de déclenchement",
+  releaseCL: "Continu L",
+  releaseCH: "Continu H",
+  releaseCHX: "Continu H (étendu)",
+  releaseCLShort: "Continu L",
+  releaseCHShort: "Continu H",
+  releaseCHXShort: "Continu H (étendu)",
+  releaseNote:
+    "Noms du manuel du Nikon Z\u00a06 ; cadences de l'EOS\u00a0R50, pas celles du Z\u00a06 : environ 3,0, 7,6 et 12 photos par seconde au maximum en Continu L, Continu H et Continu H (étendu), avec le mode d'obturation « 1 rideau élec. » de l'EOS\u00a0R50 (12 à 1/1000 s ou plus rapide, entre autres conditions) ; délais du retardateur de l'EOS\u00a0R50, 10 et 2 s. En rafale, maintiens le déclencheur appuyé : une vue par intervalle, jamais plus vite que la durée de pose ; en AF-C, la mise au point est refaite à chaque vue, en AF-S elle reste celle de la première. TutoPhoto calcule au plus 20 vues par rafale, pour le temps de calcul.",
+  exposureModeLegend: "Sélecteur de mode",
+  modeM: "M : Manuel",
+  modeA: "A : Auto à priorité ouverture",
+  modeS: "S : Auto à priorité vitesse",
+  modeMShort: "M",
+  modeAShort: "A",
+  modeSShort: "S",
+  autoIsoLegend: "Contrôle de la sensibilité auto.",
+  autoIsoOn: "Activé",
+  maxIso: "Sensibilité maximale",
+  minShutter: "Vitesse d'obturation minimale (mode A)",
+  tooBright: "le sujet est trop clair ; la photo sera surexposée",
+  tooDark: "le sujet est trop sombre ; la photo sera sous-exposée",
+  limitShutter: "La vitesse clignote avec l'indicateur d'exposition",
+  limitAperture: "L'ouverture clignote avec l'indicateur d'exposition",
+  exposureNote:
+    "Noms du manuel du Nikon Z\u00a06. En A et en S, l'appareil choisit la vitesse ou l'ouverture ; hors de ses limites, elle clignote. Avec l'ISO auto, la correction d'exposition s'applique aussi en M ; sans lui, en M, elle ne déplace que l'indicateur. L'ISO auto va de ISO\u00a0100 à la sensibilité maximale, que TutoPhoto propose de ISO\u00a0400 à 6400, comme le réglage « Max. pour Auto » de l'EOS\u00a0R50 ; en A, il ne monte que si la vitesse passerait sous la vitesse d'obturation minimale. Limite de TutoPhoto : sa mesure de la lumière donne la même valeur où que tu vises (toute la scène vaut 12,5\u00a0IL), et tu ne peux pas choisir de mode de mesure. Non simulés : le mode\u00a0P, l'option « Automatique » de la vitesse minimale, les poses longues.",
+} satisfies Partial<Record<MessageKey, string>>;
+
 export { frenchSpaces };
 
-const spaced = Object.fromEntries(Object.entries(messages).map(([key, text]) => [key, frenchSpaces(text)])) as Record<MessageKey, string>;
+const spacedTable = (table: Partial<Record<MessageKey, string>>) =>
+  Object.fromEntries(Object.entries(table).map(([key, text]) => [key, frenchSpaces(text)])) as Partial<Record<MessageKey, string>>;
+const spaced = spacedTable(messages) as Record<MessageKey, string>;
+/** Noms propres à une marque, qui remplacent ceux de la table messages (Canon). */
+const BRAND_NAMES: Record<NameBrand, Partial<Record<MessageKey, string>>> = { canon: {}, nikon: spacedTable(nikonNames) };
+
+/** Marque dont les noms sont affichés ; posée par setNameBrand, d'après le réglage names (main.ts). */
+let nameBrand: NameBrand = "canon";
+
+/** Choisit les noms affichés ; les textes déjà posés se refont ensuite (main.ts, applyTexts). */
+export function setNameBrand(brand: NameBrand): void {
+  nameBrand = brand;
+}
 
 export function t(key: MessageKey): string {
-  return spaced[key];
+  return BRAND_NAMES[nameBrand][key] ?? spaced[key];
 }
 
 /**
