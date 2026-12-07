@@ -8,7 +8,7 @@ Quelques mots employés plus bas. Un agent : une autre instance de Claude, lanc�
 
 - Le site publié offre une scène, un parc, avec trois défis, et 25 fiches (21 notions, 4 situations), aucune encore vérifiée par la relectrice.
 - Depuis le 15 novembre 2026 : 67 versions. Les 13 dernières, du 29 novembre au 5 décembre, n'ont rien changé dans le simulateur : 9 n'étaient que de la documentation.
-- Le choix du boîtier ne change que le capteur ; à l'écran, les noms sont ceux du Nikon Z 6 pour les trois boîtiers. Depuis la version 1.0.125, un seul boîtier, avec le capteur APS-C de l'EOS R50 ; depuis la version 1.0.126, les noms et les cadences de rafale de son manuel (`docs/propositions.md`).
+- Le choix du boîtier ne change que le capteur ; à l'écran, les noms sont ceux du Nikon Z 6 pour les trois boîtiers. Depuis la version 1.0.125, un seul boîtier, avec le capteur APS-C de l'EOS R50 ; depuis la version 1.0.126, les noms et les cadences de rafale de son manuel ; depuis la version 1.0.127, les noms du Nikon Z 6 au choix, dans la fenêtre « Boîtier simulé » (`docs/propositions.md`).
 - Trois fonctions nouvelles sont écrites sur le papier, aucune n'est faite : le bougé de la main, trois situations jouables, l'histogramme en direct et les alertes d'exposition.
 - Attendent ta réponse : 924 choix de Claude, 20 décisions de l'audit, 30 essais sur téléphone.
 

@@ -63,6 +63,7 @@ function assertInitial(settings: Readonly<Settings>, what: string): void {
       detection: "faceEye",
       release: "single",
       timerDelay: 10,
+      names: "canon",
       previewAll: true,
       previewBrightness: true,
       previewNoise: true,
@@ -109,6 +110,8 @@ const CASES: Record<SettingKey, [accepted: unknown[], refused: unknown[]]> = {
   detection: [["faceEye", "face", "animal", "off"], ["eye", "", "Off"]],
   release: [["single", "cl", "ch", "chx", "timer"], ["burst", "CL", ""]],
   timerDelay: [[2, 10], [0, 3, 5, 20, "10"]],
+  // Les noms de Sony viennent à la version suivante (docs/propositions.md, version 1.0.127).
+  names: [["canon", "nikon"], ["sony", "Nikon", "", null, "pentax"]],
   previewAll: [[true, false], ["false", 0]],
   previewBrightness: [[true, false], [null, 1]],
   previewNoise: [[true, false], ["true"]],
@@ -163,6 +166,7 @@ test("aller et retour avec la mémoire : mêmes clés, mêmes champs, dans le m�
     detection: "animal",
     release: "cl",
     timerDelay: 2,
+    names: "nikon",
     previewAll: false,
     previewBrightness: false,
     previewNoise: true,
@@ -173,10 +177,11 @@ test("aller et retour avec la mémoire : mêmes clés, mêmes champs, dans le m�
   };
   store.set(chosen);
   // Les chaînes qu'écrivaient saveBody, savePreview (ui/cameraPanel.ts) et next (ui/reviewInfo.ts) à la version 0.4.8,
-  // sans le champ « brand » depuis la version 1.0.125 (un seul boîtier), ni « clRate » depuis la version 1.0.126.
+  // sans le champ « brand » depuis la version 1.0.125 (un seul boîtier), ni « clRate » depuis la version 1.0.126 ; avec
+  // « noms », les noms affichés, depuis la version 1.0.127.
   assert.equal(
     memory.getItem(BOX),
-    '{"focusMode":"continuous","areaMode":"wideL","detection":"animal","release":"cl","timerDelay":2,"exposureMode":"A","compensation":-2,"autoIso":false,"maxIso":12,"minShutter":33}',
+    '{"focusMode":"continuous","areaMode":"wideL","detection":"animal","release":"cl","timerDelay":2,"exposureMode":"A","compensation":-2,"autoIso":false,"maxIso":12,"minShutter":33,"noms":"nikon"}',
   );
   assert.equal(memory.getItem(PREVIEW), '{"all":false,"brightness":false,"noise":true,"depthOfField":false,"balance":false,"grid":"thirdsDiagonals"}');
   assert.equal(memory.getItem(REVIEW), '{"display":"highlights"}');
@@ -215,7 +220,7 @@ test("écriture : une clé en entier quand l'un de ses réglages change ; rien a
   // cadence de Continu L, que la version 1.0.126 ne lit plus, disparaissent.
   assert.equal(
     memory.getItem(BOX),
-    '{"focusMode":"single","areaMode":"point","detection":"faceEye","release":"cl","timerDelay":10,"exposureMode":"M","compensation":0,"autoIso":true,"maxIso":18,"minShutter":30}',
+    '{"focusMode":"single","areaMode":"point","detection":"faceEye","release":"cl","timerDelay":10,"exposureMode":"M","compensation":0,"autoIso":true,"maxIso":18,"minShutter":30,"noms":"canon"}',
   );
   store.set({ reviewDisplay: "histograms", grid: "thirds", focusMode: "continuous" });
   assert.deepEqual(memory.writes, [PREVIEW, BOX, BOX, PREVIEW, REVIEW]);
@@ -240,6 +245,10 @@ test("relecture de la mémoire écrite avant le magasin : formats des versions 0
   assert.deepEqual([v0379.exposureMode, v0379.compensation, v0379.autoIso, v0379.maxIso, v0379.minShutter], ["S", 3, false, 9, 45]);
   // « Max. pour Auto » commence à ISO 400 depuis la version 1.0.126 (EOS R50) : ISO 200 ou 320, permis avant, ne l'est plus.
   assert.equal(read({ [BOX]: '{"maxIso":3}' }).maxIso, initialSettings().maxIso);
+  // La marque des anciennes mémoires ne choisit pas les noms affichés (version 1.0.127) : ceux de Canon restent, quelle
+  // qu'elle soit ; seul le champ « noms » les choisit.
+  for (const brand of ["nikon", "sony", "canon"]) assert.equal(read({ [BOX]: `{"brand":"${brand}"}` }).names, "canon", brand);
+  assert.equal(read({ [BOX]: '{"brand":"canon","noms":"nikon"}' }).names, "nikon");
   // Version 0.3.13 : la marque et le format seulement ; le reste garde sa valeur de départ.
   const v0313 = read({ [BOX]: '{"brand":"nikon","format":"apsc"}' });
   assertInitial(v0313, "0.3.13");
