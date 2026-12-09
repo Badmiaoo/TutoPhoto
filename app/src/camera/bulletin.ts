@@ -20,6 +20,15 @@
 // dans le cadre ; cette distance est donnée par l'appelant (judgeChallenge). La distance est la profondeur le long de
 // l'axe (z de la caméra), celle de la mise au point.
 //
+// Exposition (décision D20 de Julien, 5 décembre 2026 ; version 1.0.129) : réussie à 1/3 d'IL près de l'exposition
+// correcte, l'écart que donne la ligne « Exposition » du bulletin (camera/exposure.ts, exposureOffset, exposition de la
+// photo comprise la correction). Seuil : la méthode SOS de la norme ISO 12232 veut, en exposition automatique sans
+// correction, un niveau moyen de l'image sRGB à 18 % de gris « plus or minus 1/3 stop » (Wikipedia, Film speed
+// [wikipedia-film-speed], source secondaire). L'appliquer aux réglages du photographe, dans les trois modes, est une
+// approximation de TutoPhoto, dite à l'écran (texts.ts, challengeNote). La scène du parc valant 12,5 IL et les
+// réglages allant par tiers, les écarts possibles sont ±1/6, ±1/2 IL, etc. : seul le cran le plus proche de 0, de chaque
+// côté, réussit. Les hautes lumières écrêtées et le bruit ne sont pas jugés.
+//
 // Rôles (Sujet 53 du plan de corrections, refonte 8 du rapport d'architecture, constat ARC-03 de l'audit, premier temps
 // de sa voie C ; version 0.4.22) : les critères désignent le sujet du portrait, le groupe et le sujet qui court, et non
 // les sujets du parc par leur nom ; la scène dit quel sujet tient chaque rôle (ChallengeRoles, scene.ts, PARK), et
@@ -105,7 +114,7 @@ export const BACKDROP_ID = "backdrop";
 
 export interface Criterion {
   /** Clé du texte (texts.ts), complétée par les valeurs. */
-  key: "eyeSharp" | "backgroundBlurred" | "groupSharp" | "runnerInFrame" | "runnerSharp" | "runnerFrozen";
+  key: "eyeSharp" | "backgroundBlurred" | "groupSharp" | "runnerInFrame" | "runnerSharp" | "runnerFrozen" | "exposure";
   ok: boolean;
   /** Valeurs à afficher. */
   values: Record<string, number | string>;
@@ -242,4 +251,20 @@ export function judgeChallenge(id: ChallengeId, b: Bulletin, scene: ChallengeSce
     { key: "runnerSharp", ok: Boolean(runner?.inFrame && runner.sharp), values: { depth: runner?.depth ?? NaN }, notions: ["MAP-04", "MAP-05", "NET-01"] },
     { key: "runnerFrozen", ok: Boolean(runner?.frozen), values: { px: runner?.trailPx ?? NaN }, notions: ["MVT-01", "BOI-08", "MES-10"] },
   ];
+}
+
+/** Écart d'exposition toléré par les défis, en IL, de part et d'autre de l'exposition correcte (voir en tête). */
+export const EXPOSURE_TOLERANCE_EV = 1 / 3;
+
+/**
+ * Critère d'exposition, commun aux trois défis : l'écart à l'exposition correcte (en IL, positif si la photo est
+ * surexposée) au plus égal à EXPOSURE_TOLERANCE_EV. La marge de 1e-9 absorbe les arrondis du calcul en virgule flottante.
+ */
+export function judgeExposure(offsetEv: number): Criterion {
+  return {
+    key: "exposure",
+    ok: Number.isFinite(offsetEv) && Math.abs(offsetEv) <= EXPOSURE_TOLERANCE_EV + 1e-9,
+    values: { ev: offsetEv },
+    notions: ["MES-09", "MES-04"],
+  };
 }

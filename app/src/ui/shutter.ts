@@ -30,7 +30,7 @@ import type { ViewfinderDepthOfField } from "../camera/viewfinderDof";
 import type { Autofocus } from "../camera/autofocus";
 import { releaseMode, type AreaMode, type FocusMode, type ReleaseMode, type SettingsStore } from "../camera/settings";
 import { t, type MessageKey } from "../texts";
-import { judgeChallenge, measureShot, type Bulletin, type ChallengeId, type SceneThing } from "../camera/bulletin";
+import { judgeChallenge, judgeExposure, measureShot, type Bulletin, type ChallengeId, type SceneThing } from "../camera/bulletin";
 import type { FaceSubject } from "../camera/faces";
 import { LANDMARKS, type SceneDescription } from "../scene";
 import { renderBulletin } from "./challenges";
@@ -519,7 +519,13 @@ export class Shutter {
           },
           photo.measures,
         );
-        if (challenge) bulletin.criteria = judgeChallenge(challenge, bulletin, { roles: this.description.roles, backdropDistanceM: this.ground.domeRadius });
+        // Critères de la scène, puis celui de l'exposition, commun aux trois défis (version 1.0.129).
+        if (challenge) {
+          bulletin.criteria = [
+            ...judgeChallenge(challenge, bulletin, { roles: this.description.roles, backdropDistanceM: this.ground.domeRadius }),
+            judgeExposure(Math.log2(settings.exposure)),
+          ];
+        }
         shots.push({ settings, request, photo, focusMode, areaMode, focusLocked, target, frame, bulletin, challenge });
       }
     } catch (error) {

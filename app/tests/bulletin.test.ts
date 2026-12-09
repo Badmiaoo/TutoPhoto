@@ -11,7 +11,9 @@ import {
   AIM_SAMPLE_SIDE,
   CHALLENGES,
   CLIPPED_VALUE,
+  EXPOSURE_TOLERANCE_EV,
   judgeChallenge,
+  judgeExposure,
   measureShot,
   measureThing,
   noiseAtAim,
@@ -20,7 +22,7 @@ import {
   type SceneThing,
   type ShotGeometry,
 } from "../src/camera/bulletin";
-import { apertureValue } from "../src/camera/exposure";
+import { DEFAULT_SETTINGS, apertureValue, exposureOffset } from "../src/camera/exposure";
 import { GREEN, noiseParameters, noiseSigma, type NoiseParameters } from "../src/camera/noiseModel";
 import { PHOTO_LONG_SIDE, blurLimitMm, photoSize, sharpZone } from "../src/camera/optics";
 import { assertClose } from "./approx";
@@ -331,4 +333,28 @@ test("scène factice : les critères jugent les sujets qui tiennent les rôles q
   const keys = (criteria: ReturnType<typeof judgeChallenge>) => criteria.map((c) => [c.key, c.ok]);
   assert.deepEqual(keys(judgeChallenge("SIT-06", shot(runners, geometry8), fake)), [["runnerInFrame", true], ["runnerSharp", true], ["runnerFrozen", true]]);
   assert.deepEqual(keys(judgeChallenge("SIT-06", shot(runners, geometry8), PARK_SCENE)).slice(0, 2), [["runnerInFrame", false], ["runnerSharp", false]]);
+});
+
+test("défis : critère d'exposition à 1/3 d'IL près (D20, version 1.0.129)", () => {
+  assertClose(EXPOSURE_TOLERANCE_EV, 1 / 3, 1e-12, "tolérance de la méthode SOS, ±1/3 IL");
+  // Scène du parc à 12,5 IL (scene.ts, PARK.ev100) : les réglages de départ (f/8, 1/100 s, ISO 100) sont à −1/6 IL ;
+  // un tiers de vitesse plus lent, à +1/6 IL ; deux tiers, à +1/2 IL ; un tiers plus rapide, à −1/2 IL.
+  const PARK_EV = 12.5;
+  const at = (shutterSteps: number) => exposureOffset({ ...DEFAULT_SETTINGS, shutter: DEFAULT_SETTINGS.shutter + shutterSteps }, PARK_EV);
+  const verdict = (shutterSteps: number) => {
+    const c = judgeExposure(at(shutterSteps));
+    return [c.key, c.ok, Math.round(Number(c.values.ev) * 6)];
+  };
+  assert.deepEqual(verdict(0), ["exposure", true, -1]);
+  assert.deepEqual(verdict(-1), ["exposure", true, 1]);
+  assert.deepEqual(verdict(-2), ["exposure", false, 3]);
+  assert.deepEqual(verdict(1), ["exposure", false, -3]);
+  // Bornes : 1/3 IL pile réussit, de part et d'autre ; au-delà, non ; un écart non fini manque le critère.
+  assert.equal(judgeExposure(1 / 3).ok, true);
+  assert.equal(judgeExposure(-1 / 3).ok, true);
+  assert.equal(judgeExposure(0.34).ok, false);
+  assert.equal(judgeExposure(-0.34).ok, false);
+  assert.equal(judgeExposure(Number.NaN).ok, false);
+  // Notions à revoir : l'indicateur en manuel, la correction d'exposition.
+  assert.deepEqual(judgeExposure(1).notions, ["MES-09", "MES-04"]);
 });

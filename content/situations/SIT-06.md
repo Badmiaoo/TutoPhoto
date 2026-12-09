@@ -16,6 +16,8 @@ Recette écrite à la main (le solveur viendra en V2), boîtier de TutoPhoto (ca
 
 Défi SIT-06 : le chien dans le cadre, dans la zone nette, et figé.
 
+L'exposition aussi : à 1/3 d'IL près de l'exposition correcte, l'écart que donne la ligne « Exposition » du bulletin. C'est la tolérance que la norme ISO 12232 (méthode SOS) donne à l'exposition automatique d'un appareil, sans correction : un niveau moyen de l'image à 18 % de gris, « plus or minus 1/3 stop » ([Wikipedia, « Film speed », révision 1383727213](https://en.wikipedia.org/w/index.php?title=Film_speed&oldid=1383727213), source secondaire, relue le 9 décembre 2026) ; l'appliquer aux réglages d'un défi est une approximation de TutoPhoto, dite à l'écran. La scène du parc vaut 12,5 IL et les réglages vont par tiers : seuls les plus proches de 0, à −0,2 ou +0,2 IL, réussissent (MES-09).
+
 Le défi ne juge pas si le chien est caché : « dans le cadre » veut dire qu'un de ses yeux est dans l'image, même derrière un personnage ou au bord du cadre. Regarde la photo pour savoir si on voit sa tête.
 
 ## Notions

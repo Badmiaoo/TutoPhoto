@@ -177,7 +177,7 @@ const messages = {
   challengeShort: "Défi",
   challengeNone: "Aucun défi : entraînement libre",
   challengeNote:
-    "Le bulletin, sous chaque photo, dit ce qui est réussi et les notions à revoir. Critères : zone nette et flou acceptable (diagonale du capteur / 1500), comme l'indicateur d'équilibre ; un élément est « derrière » le sujet à plus de 1 m derrière lui. Le défi ne juge ni l'exposition ni le bruit : lis aussi la ligne « Exposition » du bulletin.",
+    "Le bulletin, sous chaque photo, dit ce qui est réussi et les notions à revoir. Critères : zone nette et flou acceptable (diagonale du capteur / 1500), comme l'indicateur d'équilibre ; un élément est « derrière » le sujet à plus de 1 m derrière lui. L'exposition doit être à 1/3 d'IL près de l'exposition correcte (ligne « Exposition » du bulletin) : c'est la tolérance que la norme ISO 12232 (méthode SOS) donne à l'exposition automatique d'un appareil ; l'appliquer aux défis est une approximation de TutoPhoto. Le défi ne juge ni le bruit ni les hautes lumières écrêtées.",
   // Titres des défis : ceux des situations dans data/situations.yaml, contrôlés par scripts/validate.py (version 0.3.83).
   challenge01Title: "Portrait à l'ombre ou par ciel couvert",
   challenge01Goal: "le regard de Sophia net, le fond derrière elle flou",
@@ -202,6 +202,7 @@ const messages = {
   critDogInFrame: "chien dans le cadre",
   critDogSharp: "chien dans la zone nette",
   critDogFrozen: "chien figé, traînée sous le flou acceptable",
+  critExposure: "exposition à 1/3 d'IL près de l'exposition correcte (seuil approché)",
   critOk: "Réussi :",
   critFailed: "Manqué :",
   critStillSharp: "encore net :",
