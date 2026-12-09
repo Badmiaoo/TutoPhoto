@@ -177,7 +177,7 @@ const messages = {
   challengeShort: "Défi",
   challengeNone: "Aucun défi : entraînement libre",
   challengeNote:
-    "Le bulletin, sous chaque photo, dit ce qui est réussi et les notions à revoir. Critères : zone nette et flou acceptable (diagonale du capteur / 1500), comme l'indicateur d'équilibre ; un élément est « derrière » le sujet à plus de 1 m derrière lui. L'exposition doit être à 1/3 d'IL près de l'exposition correcte (ligne « Exposition » du bulletin) : c'est la tolérance que la norme ISO 12232 (méthode SOS) donne à l'exposition automatique d'un appareil ; l'appliquer aux défis est une approximation de TutoPhoto. Le défi ne juge ni le bruit ni les hautes lumières écrêtées.",
+    "Le bulletin, sous chaque photo, dit ce qui est réussi et les notions à revoir. Critères : zone nette et flou acceptable (diagonale du capteur / 1500), comme l'indicateur d'équilibre ; un élément est « derrière » le sujet à plus de 1 m derrière lui. L'exposition doit être à 1/3 d'IL près de l'exposition correcte (ligne « Exposition » du bulletin) : c'est la tolérance que la norme ISO 12232 (méthode SOS) donne à l'exposition automatique d'un appareil ; l'appliquer aux défis est une approximation de TutoPhoto. Le défi ne juge ni le bruit ni les hautes lumières écrêtées. SIT-V2-02 compare tes photos au 24 et au 85 mm : pendant ce défi, Sophia tient la pose, et la taille de son visage est jugée à 10\u00a0% près, un seuil choisi par TutoPhoto.",
   // Titres des défis : ceux des situations dans data/situations.yaml, contrôlés par scripts/validate.py (version 0.3.83).
   challenge01Title: "Portrait à l'ombre ou par ciel couvert",
   challenge01Goal: "le regard de Sophia net, le fond derrière elle flou",
@@ -185,6 +185,9 @@ const messages = {
   challenge05Goal: "Dennis, Sophia, Fabienne et Percy nets",
   challenge06Title: "Enfant ou chien qui court",
   challenge06Goal: "le chien dans le cadre, net et figé",
+  challengeV202Title: "Portrait : choisir sa distance",
+  challengeV202Goal: "Sophia au 24 et au 85 mm, à la même taille, l'œil net",
+  challengeStep: "étape 1 sur 2",
   challengePassed: "réussi",
   challengeRetry: "à reprendre",
   thingDennis: "Dennis",
@@ -203,6 +206,14 @@ const messages = {
   critDogSharp: "chien dans la zone nette",
   critDogFrozen: "chien figé, traînée sous le flou acceptable",
   critExposure: "exposition à 1/3 d'IL près de l'exposition correcte (seuil approché)",
+  critFocalPair: "une photo au 24 mm et une au 85 mm",
+  critFocalThis: "celle-ci : {f} mm",
+  critSameSize: "visage de Sophia à la même taille sur les deux photos, à 10\u00a0% près",
+  critSizeSmaller: "visage {p}\u00a0% plus petit sur celle-ci : approche-toi",
+  critSizeLarger: "visage {p}\u00a0% plus grand sur celle-ci : recule",
+  critSizeSame: "écart de {p}\u00a0%",
+  critSizeOut: "Sophia hors du cadre sur l'une des deux photos",
+  critEyeSharpBoth: "œil de Sophia dans le cadre et dans la zone nette sur les deux photos",
   critOk: "Réussi :",
   critFailed: "Manqué :",
   critStillSharp: "encore net :",
@@ -218,12 +229,32 @@ const messages = {
   bulletinTrail: "au-delà du flou acceptable",
   bulletinLimit: "limite",
   bulletinReview: "À revoir :",
+  // Défi SIT-V2-02 (version 1.0.130) : {f1} et {d1}, focale et distance de Sophia sur la photo gardée ; {f2} et {d2},
+  // l'autre focale et la distance à prendre, ou celles de cette vue ; {r}, leur rapport.
+  bulletinStepFarther:
+    "Photo au {f1} mm gardée, Sophia à {d1} m. Pour le même cadrage au {f2} mm, place-toi à {d2} m de son œil ({r} fois plus loin) : la pastille de mise au point donne la distance.",
+  bulletinStepCloser:
+    "Photo au {f1} mm gardée, Sophia à {d1} m. Pour le même cadrage au {f2} mm, place-toi à {d2} m de son œil ({r} fois plus près) : la pastille de mise au point donne la distance.",
+  bulletinStepOutFarther:
+    "Photo au {f1} mm gardée, Sophia à {d1} m. Le même cadrage au {f2} mm demanderait {d2} m, hors de la zone : refais la photo au {f1} mm de plus loin.",
+  bulletinStepOutCloser:
+    "Photo au {f1} mm gardée, Sophia à {d1} m. Le même cadrage au {f2} mm demanderait {d2} m, hors de la zone : refais la photo au {f1} mm de plus près.",
+  bulletinStepUnmeasured: "Sophia n'est pas devant l'appareil : photo non gardée.",
+  bulletinCompareFarther:
+    "Sophia à {d1} m au {f1} mm sur la photo gardée, à {d2} m au {f2} mm sur celle-ci : {r} fois plus loin. Rapporté à elle, le fond photo est {r} fois plus grand.",
+  bulletinCompareCloser:
+    "Sophia à {d1} m au {f1} mm sur la photo gardée, à {d2} m au {f2} mm sur celle-ci : {r} fois plus près. Rapporté à elle, le fond photo est {r} fois plus petit.",
+  bulletinCompareSame: "Sophia à la même distance sur les deux photos ({d} m) : rapporté à elle, le fond photo garde sa taille.",
   topViewTitle: "Vue de dessus",
   topViewLabel:
     "Vue de dessus : l'appareil, le champ de l'objectif, le plan de mise au point et la zone nette ; personnages et objets, cerclés de vert quand la photo les jugerait nets, sur leurs yeux pour les personnages et le chien ; le cercle commun à Fabienne et Percy, quand les deux le sont. Le vert ne dit que la netteté, pas si le sujet est dans le cadre.",
   topViewZone: "Zone nette :",
   topViewMove: "Touche la carte pour déplacer l'appareil.",
   topViewReset: "Retour au départ",
+  moveForward: "Avancer",
+  moveBack: "Reculer",
+  moveForwardLabel: "Avancer l'appareil de 10 cm",
+  moveBackLabel: "Reculer l'appareil de 10 cm",
   exposureTitle: "Exposition",
   exposureButtonTitle: "Mode d'exposition, correction d'exposition et ISO auto",
   // Nom accessible du bouton de l'indicateur : son texte (« M · −0,2 IL »), puis ce qu'il ouvre (constat INT-15 de

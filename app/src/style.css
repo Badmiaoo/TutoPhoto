@@ -468,8 +468,16 @@ body.start-failed .diagnostic-view {
   margin-top: 0.3rem;
 }
 
-#top-view-reset[hidden] {
+#top-view-reset[hidden],
+.top-view-steps[hidden] {
   display: none;
+}
+
+/* « Avancer » et « Reculer » (version 1.0.130) : côte à côte sous la carte. */
+.top-view-steps {
+  display: flex;
+  gap: 0.3rem;
+  margin-top: 0.3rem;
 }
 
 @media (max-width: 700px) {

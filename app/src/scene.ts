@@ -64,6 +64,11 @@ export interface SceneDescription {
   ev100: number;
   /** Quel sujet tient chaque rôle des défis (camera/bulletin.ts, judgeChallenge). */
   roles: ChallengeRoles;
+  /**
+   * Instant de l'animation du sujet du portrait, en secondes, auquel il tient la pose dans le défi SIT-V2-02 (main.ts,
+   * time.holdPose ; version 1.0.130).
+   */
+  portraitPose: number;
   /** Noms des sujets et des objets, par identifiant (SceneThing.id, Landmark.id, time.movers()). */
   names: Readonly<Record<string, ThingNames>>;
 }
@@ -76,6 +81,13 @@ export interface ThingNames {
   balance?: MessageKey;
 }
 
+/**
+ * Instant de la boucle de Sophia (20,4 s) où elle tient la pose dans le défi SIT-V2-02 : vers 15,5 s, elle fait face à
+ * l'appareil, ses deux yeux à la même profondeur (relevé de la spécification, docs/specifications/situations-jouables.md,
+ * section 5.2). Choix de TutoPhoto, non sourcé : un modèle qui tient la pose bouge encore un peu, ce qui n'est pas simulé.
+ */
+const SOPHIA_POSE_S = 15.5;
+
 /** La scène du parc, vue du reste du simulateur. */
 export const PARK: SceneDescription = {
   // Indice de lumination de la scène de parc pour ISO 100 (docs/camera-physique.md) : 12,5, à mi-chemin entre
@@ -85,6 +97,7 @@ export const PARK: SceneDescription = {
   // Portrait (SIT-01) : Sophia ; groupe (SIT-05) : Dennis, Sophia, Fabienne et Percy, face à l'appareil ; sujet qui
   // court (SIT-06) : le chien.
   roles: { portrait: "sophia", group: ["dennis", "sophia", "fabienne", "percy"], runner: "jim" },
+  portraitPose: SOPHIA_POSE_S,
   names: {
     dennis: { bulletin: "thingDennis" },
     sophia: { bulletin: "thingSophia" },
@@ -237,7 +250,9 @@ export function createScene(engine: Engine, canvas: HTMLCanvasElement): ParkScen
   let clock = 0;
   let frozen = false;
   let eyeOffset: Vector3 | null = null;
-  const animations: { group: AnimationGroup; from: number; to: number; fps: number }[] = [];
+  const animations: { owner: string; group: AnimationGroup; from: number; to: number; fps: number }[] = [];
+  // Sujets dont l'animation est figée à un instant de sa boucle (holdPose) : identifiant → instant, en secondes.
+  const held = new Map<string, number>();
   const walkers: { id: string; kind: "person" | "animal"; holder: TransformNode; speed: number; minX: number; maxX: number; phase: number }[] = [];
 
   /** Aller-retour à vitesse constante entre minX et maxX : position et sens à l'instant donné. */
@@ -251,7 +266,8 @@ export function createScene(engine: Engine, canvas: HTMLCanvasElement): ParkScen
     }
     for (const a of animations) {
       const length = a.to - a.from;
-      a.group.goToFrame(a.from + ((((time * a.fps) % length) + length) % length));
+      const at = held.get(a.owner) ?? time;
+      a.group.goToFrame(a.from + ((((at * a.fps) % length) + length) % length));
     }
   };
 
@@ -263,11 +279,11 @@ export function createScene(engine: Engine, canvas: HTMLCanvasElement): ParkScen
     camera.rotation.x = Math.min(0.7, Math.max(-0.7, camera.rotation.x));
   });
 
-  /** Lance une animation en boucle, pilotée par l'horloge. */
-  const animate = (group: AnimationGroup): void => {
+  /** Lance une animation en boucle, pilotée par l'horloge ; owner : le sujet animé (holdPose). */
+  const animate = (group: AnimationGroup, owner: string): void => {
     group.start(true);
     group.pause();
-    animations.push({ group, from: group.from, to: group.to, fps: group.targetedAnimations[0]?.animation.framePerSecond ?? 30 });
+    animations.push({ owner, group, from: group.from, to: group.to, fps: group.targetedAnimations[0]?.animation.framePerSecond ?? 30 });
   };
 
   const time: SceneTimeControl = {
@@ -282,6 +298,10 @@ export function createScene(engine: Engine, canvas: HTMLCanvasElement): ParkScen
     now: () => clock,
     setEyeOffset(offset) {
       eyeOffset = offset;
+    },
+    holdPose(id, t) {
+      if (t === null) held.delete(id);
+      else held.set(id, t);
     },
     // Sens de marche : le porteur est tourné de +π/2 vers les x croissants, de −π/2 vers les x décroissants.
     movers: () =>
@@ -423,7 +443,7 @@ export function createScene(engine: Engine, canvas: HTMLCanvasElement): ParkScen
       subjects.push({ id: "dennis", kind: "human", eyes, eyeSpacing: spacing(eyes()) });
     }),
     load("sophia_animated_003/scene.gltf", place("sophia").x, place("sophia").z, Math.PI, CM).then(({ result }) => {
-      for (const group of result.animationGroups) animate(group);
+      for (const group of result.animationGroups) animate(group, "sophia");
       boneEyes("sophia", result.transformNodes);
     }),
     load("fabienne_percy_posed_001/scene.gltf", place("fabienne-percy").x, place("fabienne-percy").z, Math.PI, CM).then(({ holder }) => {
@@ -437,7 +457,7 @@ export function createScene(engine: Engine, canvas: HTMLCanvasElement): ParkScen
     // Homme qui marche en arrière-plan. Vitesse mesurée dans l'animation (8 novembre 2026) : pendant
     // l'appui, le pied posé recule de 1,23 à 1,27 m/s selon le pied et le point mesuré.
     load("nathan_animated_003/scene.gltf", -4, 12.5, Math.PI / 2, CM).then(({ holder, result }) => {
-      for (const group of result.animationGroups) animate(group);
+      for (const group of result.animationGroups) animate(group, "nathan");
       walkers.push({ id: "nathan", kind: "person", holder, speed: 1.25, minX: -5, maxX: 5, phase: 1 });
       boneEyes("nathan", result.transformNodes);
     }),
@@ -453,7 +473,7 @@ export function createScene(engine: Engine, canvas: HTMLCanvasElement): ParkScen
         if (node.name === "Armature Ethan" || node.name === "Ethan") node.dispose();
       }
       for (const group of result.animationGroups) {
-        if (group.name === "Jim canter") animate(group);
+        if (group.name === "Jim canter") animate(group, "jim");
         else group.dispose();
       }
       walkers.push({ id: "jim", kind: "animal", holder, speed: 3.5, minX: -5, maxX: 5, phase: 0 });

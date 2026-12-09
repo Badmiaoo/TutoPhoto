@@ -13,6 +13,7 @@ import {
   CLIPPED_VALUE,
   EXPOSURE_TOLERANCE_EV,
   judgeChallenge,
+  judgeDistancePair,
   judgeExposure,
   measureShot,
   measureThing,
@@ -205,8 +206,8 @@ test("bruit au point visé : écrêté à la saturation, non mesuré quand la le
   assert.deepEqual(noiseAtAim(null), { kind: "unknown" });
 });
 
-test("défis : SIT-01, SIT-05 et SIT-06", () => {
-  assert.deepEqual([...CHALLENGES], ["SIT-01", "SIT-05", "SIT-06"]);
+test("défis : SIT-01, SIT-05, SIT-06 et, depuis la version 1.0.130, SIT-V2-02", () => {
+  assert.deepEqual([...CHALLENGES], ["SIT-01", "SIT-05", "SIT-06", "SIT-V2-02"]);
 });
 
 test("SIT-01 : l'œil de Sophia net, et rien de net à plus de 1 m derrière lui, fond photo à 500 m compris", () => {
@@ -357,4 +358,47 @@ test("défis : critère d'exposition à 1/3 d'IL près (D20, version 1.0.129)", 
   assert.equal(judgeExposure(Number.NaN).ok, false);
   // Notions à revoir : l'indicateur en manuel, la correction d'exposition.
   assert.deepEqual(judgeExposure(1).notions, ["MES-09", "MES-04"]);
+});
+
+test("SIT-V2-02 : étape sans photo gardée, puis paire 24 et 85 mm jugée à 10 % près (version 1.0.130)", () => {
+  const reach = { min: 1.58, max: 14 };
+  const at24 = { focalMm: 24, depth: 1.6, inFrame: true, sharp: true };
+  // Sans photo gardée à l'autre focale : pas de critère, une étape ; même taille au 85 mm à 1,6 × 85 / 24 m.
+  const step = judgeDistancePair(at24, null, reach);
+  assert.equal(step.criteria.length, 0);
+  assert.equal(step.pair?.kind, "step");
+  if (step.pair?.kind === "step") {
+    assert.equal(step.pair.otherFocalMm, 85);
+    assert.ok(Math.abs(step.pair.target - (1.6 * 85) / 24) < 1e-9);
+    assert.equal(step.pair.out, null);
+  }
+  // Au 85 mm à 1,4 m, le 24 mm demanderait 0,40 m, sous la zone : refaire de plus loin.
+  const tooNear = judgeDistancePair({ focalMm: 85, depth: 1.4, inFrame: true, sharp: true }, null, reach);
+  assert.equal(tooNear.pair?.kind === "step" && tooNear.pair.out, "near");
+  // Au 24 mm à 5 m, le 85 mm demanderait 17,7 m, au-delà : refaire de plus près.
+  const tooFar = judgeDistancePair({ focalMm: 24, depth: 5, inFrame: true, sharp: true }, null, reach);
+  assert.equal(tooFar.pair?.kind === "step" && tooFar.pair.out, "far");
+  // Sophia derrière l'appareil : photo non gardée.
+  assert.equal(judgeDistancePair({ focalMm: 24, depth: Infinity, inFrame: false, sharp: false }, null, reach).pair?.kind, "unmeasured");
+  // Au 85 mm à 5,67 m : même taille ; à 5,0 m, 13 % plus grand ; à 6,4 m, 11 % plus petit.
+  const keys = (r: ReturnType<typeof judgeDistancePair>) => r.criteria.map((c) => `${c.key}:${c.ok}`).join(" ");
+  const same = judgeDistancePair({ focalMm: 85, depth: (1.6 * 85) / 24, inFrame: true, sharp: true }, at24, reach);
+  assert.equal(keys(same), "focalPair:true sameSize:true eyeSharpBoth:true");
+  assert.equal(same.pair?.kind, "compare");
+  const larger = judgeDistancePair({ focalMm: 85, depth: 5.0, inFrame: true, sharp: true }, at24, reach);
+  assert.equal(keys(larger), "focalPair:true sameSize:false eyeSharpBoth:true");
+  assert.equal(larger.criteria[1].values.size, 13);
+  const smaller = judgeDistancePair({ focalMm: 85, depth: 6.4, inFrame: true, sharp: true }, at24, reach);
+  assert.equal(smaller.criteria[1].values.size, -11);
+  // Œil flou sur la photo gardée : critère 3 manqué ; Sophia hors du cadre : critère 2 manqué.
+  const blurredKept = judgeDistancePair({ focalMm: 85, depth: 5.67, inFrame: true, sharp: true }, { ...at24, sharp: false }, reach);
+  assert.equal(keys(blurredKept), "focalPair:true sameSize:true eyeSharpBoth:false");
+  const outOfFrame = judgeDistancePair({ focalMm: 85, depth: 5.67, inFrame: false, sharp: true }, at24, reach);
+  assert.equal(keys(outOfFrame), "focalPair:true sameSize:false eyeSharpBoth:false");
+  assert.equal(outOfFrame.criteria[1].values.outOfFrame, 1);
+  // Une autre focale : les trois critères manqués, la focale dite.
+  const at50 = judgeDistancePair({ focalMm: 50, depth: 3, inFrame: true, sharp: true }, null, reach);
+  assert.equal(keys(at50), "focalPair:false sameSize:false eyeSharpBoth:false");
+  assert.equal(at50.criteria[0].values.focal, 50);
+  assert.equal(at50.pair, undefined);
 });

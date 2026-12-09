@@ -91,6 +91,11 @@ export interface SceneTimeControl {
   /** Décalage de l'œil dans le repère monde, en mètres (null : œil au centre de l'objectif). */
   setEyeOffset(offset: Vector3 | null): void;
   /**
+   * Fige l'animation d'un sujet à l'instant donné de sa boucle, en secondes, quelle que soit l'horloge (null : il suit
+   * l'horloge de nouveau). Pour le défi SIT-V2-02, où Sophia tient la pose (version 1.0.130).
+   */
+  holdPose(id: string, time: number | null): void;
+  /**
    * Sujets en mouvement : position et vitesse, pour estimer le flou de mouvement ; leur nature, personnage ou animal,
    * pour la vue de dessus (ui/topView.ts ; version 0.4.22).
    */

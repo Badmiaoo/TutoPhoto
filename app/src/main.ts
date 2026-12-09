@@ -498,6 +498,9 @@ function startSimulator(engine: Engine): void {
   const render = () => scene.render();
   challenges = new ChallengePicker(
     { button: element<HTMLButtonElement>("challenge-button"), dialog: element<HTMLDialogElement>("challenge-dialog") },
+    // Défi SIT-V2-02 : Sophia tient la pose, pour que deux photos prises à deux instants montrent le même visage
+    // (version 1.0.130 ; PARK.portraitPose, scene.ts).
+    (id) => time.holdPose(description.roles.portrait, id === "SIT-V2-02" ? description.portraitPose : null),
   );
   shutter = new Shutter(
     engine,
@@ -590,6 +593,8 @@ function startSimulator(engine: Engine): void {
       root: element("top-view"),
       toggle: element<HTMLButtonElement>("top-view-toggle"),
       reset: element<HTMLButtonElement>("top-view-reset"),
+      forward: element<HTMLButtonElement>("top-view-forward"),
+      back: element<HTMLButtonElement>("top-view-back"),
       map: document.getElementById("top-view-map") as unknown as SVGSVGElement,
       note: element("top-view-note"),
     },
