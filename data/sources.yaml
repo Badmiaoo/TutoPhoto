@@ -1536,14 +1536,14 @@ sources:
     read: 2026-12-06
   - id: sony-a6000-aperture-priority-fr
     group: "Constructeurs : manuels et pages techniques"
-    label: "Sony, Manuel d'aide ILCE-6000 (α6000) en français, Priorité ouvert. : le sélecteur de mode sur A, « Priorité ouvert. » ; « La vitesse d'obturation est réglée automatiquement pour obtenir l'exposition adaptée. » (apostrophes typographiques dans la page ; lu le 20 novembre 2026) ; relu le 5 décembre 2026 pour la fiche BOI-27"
+    label: "Sony, Manuel d'aide ILCE-6000 (α6000) en français, Priorité ouvert. : le sélecteur de mode sur A, « Priorité ouvert. » ; « La vitesse d'obturation est réglée automatiquement pour obtenir l'exposition adaptée. » (apostrophes typographiques dans la page ; lu le 20 novembre 2026) ; relu le 5 décembre 2026 pour la fiche BOI-27 ; relu le 7 décembre 2026 pour les noms de Sony du simulateur (version 1.0.128) : « Si une exposition correcte n'est pas obtenue après le réglage, la vitesse d'obturation sur l'écran de prise de vue clignote. »"
     url: "https://helpguide.sony.net/mig/Z001924A11/FR/contents/TP0000378548.html"
-    read: 2026-12-05
+    read: 2026-12-07
   - id: sony-a6000-shutter-priority-fr
     group: "Constructeurs : manuels et pages techniques"
-    label: "Sony, Manuel d'aide ILCE-6000 (α6000) en français, Priorité vitesse : le sélecteur de mode sur S, « Priorité vitesse » ; « L'ouverture est réglée automatiquement pour obtenir l'exposition adaptée. » (apostrophes typographiques dans la page ; lu le 20 novembre 2026) ; relu le 5 décembre 2026 pour la fiche BOI-27"
+    label: "Sony, Manuel d'aide ILCE-6000 (α6000) en français, Priorité vitesse : le sélecteur de mode sur S, « Priorité vitesse » ; « L'ouverture est réglée automatiquement pour obtenir l'exposition adaptée. » (apostrophes typographiques dans la page ; lu le 20 novembre 2026) ; relu le 5 décembre 2026 pour la fiche BOI-27 ; relu le 7 décembre 2026 pour les noms de Sony du simulateur (version 1.0.128) : « Si une exposition correcte n'est pas obtenue après le réglage, la valeur d'ouverture sur l'écran de prise de vue clignote. »"
     url: "https://helpguide.sony.net/mig/Z001924A11/FR/contents/TP0000227006.html"
-    read: 2026-12-05
+    read: 2026-12-07
   - id: canon-eos-r50-bulb-fr
     group: "Constructeurs : manuels et pages techniques"
     label: "Canon, manuel de l'EOS R50 en français, Expositions longues (Pose longue) : « Dans ce mode, l'obturateur reste ouvert tant que vous maintenez complètement enfoncé le déclencheur et se ferme lorsque vous le relâchez. » ; « Utilisez les poses longues pour photographier des scènes de nuit, des feux d'artifice, de l'astrophotographie et tout autre sujet qui nécessite une longue exposition. » ; molette de sélection des modes sur M ; « Tournez la molette [Molette] vers la gauche pour régler [BULB]. » ; « L'exposition continuera tant que vous maintiendrez le déclencheur complètement enfoncé. » ; « La durée d'exposition écoulée est indiquée à l'écran. » ; « Ne dirigez pas l'appareil photo vers une source lumineuse intense, par exemple le soleil ou une source lumineuse artificielle intense, sous peine d'endommager le capteur d'image ou les pièces internes de l'appareil photo. » ; « Les poses longues génèrent plus de bruit sur l'image que l'exposition normale. » ; « Une sensibilité de 400 ISO est utilisée lorsque l'appareil photo est réglé sur ISO auto. » ; « Réduct. bruit expo. longue » ; « Il est recommandé d'utiliser un trépied pour les poses longues. » ; télécommande sans fil BR-E1 (vendue séparément) : « Lorsque vous appuyez sur la touche de déclenchement (transmission) de la télécommande, la pose longue démarre immédiatement ou 2 secondes plus tard. Appuyez à nouveau sur la touche pour arrêter la pose longue. » (lu le 6 décembre 2026 pour la fiche BOI-10 ; les crochets notent le texte d'une icône) ; relu le 6 décembre 2026 pour la fiche OPT-09, pour la mise en garde sur le soleil ; relu le 6 décembre 2026 pour la fiche OPT-16, pour la même mise en garde : « Ne dirigez pas l'appareil photo vers une source lumineuse intense, par exemple le soleil ou une source lumineuse artificielle intense, sous peine d'endommager le capteur d'image ou les pièces internes de l'appareil photo. » ; relu le 6 décembre 2026 pour la fiche MVT-08 : les phrases sur le bruit des poses longues, sur ISO 400 en ISO auto et sur le trépied, citées plus haut ; relu le 6 décembre 2026 pour la fiche MVT-09 : la pose longue avec la BR-E1 et la phrase sur le bruit des poses longues, citées plus haut"
@@ -1556,9 +1556,29 @@ sources:
     read: 2026-12-06
   - id: sony-a6000-drive-fr
     group: "Constructeurs : manuels et pages techniques"
-    label: "Sony, Manuel d'aide ILCE-6000 (α6000) en français, Entraînement : « Vous pouvez définir le mode d'entraînement, par exemple la prise de vue en rafale ou avec retardateur. » ; options « Prise de vue unique » (réglage par défaut), « Prise d. v. en continu », « Retardateur », « Retardateur (Cont.) », « Bracket continu », « Bracket simple », « Bracket.bal.B », « Bracket DRO » (apostrophes typographiques dans la page ; lu le 20 novembre 2026) ; relu le 5 décembre 2026 pour la fiche BOI-27 ; relu le 6 décembre 2026 pour la fiche BOI-32 : pas de pré-capture dans la liste"
+    label: "Sony, Manuel d'aide ILCE-6000 (α6000) en français, Entraînement : « Vous pouvez définir le mode d'entraînement, par exemple la prise de vue en rafale ou avec retardateur. » ; options « Prise de vue unique » (réglage par défaut), « Prise d. v. en continu », « Retardateur », « Retardateur (Cont.) », « Bracket continu », « Bracket simple », « Bracket.bal.B », « Bracket DRO » (apostrophes typographiques dans la page ; lu le 20 novembre 2026) ; relu le 5 décembre 2026 pour la fiche BOI-27 ; relu le 6 décembre 2026 pour la fiche BOI-32 : pas de pré-capture dans la liste ; relu le 7 décembre 2026 pour les noms de Sony du simulateur (version 1.0.128) : « Retardateur : Effectue une prise de vue après 10 ou 2 secondes. »"
     url: "https://helpguide.sony.net/mig/Z001924A11/FR/contents/TP0000429244.html"
-    read: 2026-12-06
+    read: 2026-12-07
+  - id: sony-a6000-mode-dial-fr
+    group: "Constructeurs : manuels et pages techniques"
+    label: "Sony, Manuel d'aide ILCE-6000 (α6000) en français, Liste des fonctions du sélecteur de mode : « P (Programme Auto) », « A (Priorité ouvert.) », « S (Priorité vitesse) », « M (Exposition manuelle) », « MR (Rappel de mémoire) », « SCN (Sélection scène) » ; M, « Permet de prendre des images fixes avec l'exposition souhaitée en ajustant la vitesse d'obturation et la valeur d'ouverture. » (apostrophes typographiques dans la page ; lu le 7 décembre 2026 pour les noms de Sony du simulateur, version 1.0.128)"
+    url: "https://helpguide.sony.net/mig/Z001924A11/FR/contents/TP0000378873.html"
+    read: 2026-12-07
+  - id: sony-a6000-continuous-fr
+    group: "Constructeurs : manuels et pages techniques"
+    label: "Sony, Manuel d'aide ILCE-6000 (α6000) en français, Prise d. v. en continu : « Effectue des prises de vue en rafale tant que vous maintenez le déclencheur enfoncé. » ; « Prise de vue en continu : Hi (réglage par défaut) » : « La vitesse maximale de prise de vue en rafale est d'environ 11 images par seconde. » ; « Mid » : environ 6 images par seconde ; « Lo » : environ 2,5 images par seconde (lu le 7 décembre 2026 pour les noms de Sony du simulateur, version 1.0.128)"
+    url: "https://helpguide.sony.net/mig/Z001924A11/FR/contents/TP0000431579.html"
+    read: 2026-12-07
+  - id: sony-a6000-iso-fr
+    group: "Constructeurs : manuels et pages techniques"
+    label: "Sony, Manuel d'aide ILCE-6000 (α6000) en français, ISO : « ISO AUTO (réglage par défaut) », « Règle automatiquement la sensibilité ISO. » ; réglages de 100 à 25600 ; « Vous pouvez modifier la plage de sensibilité ISO automatiquement définie dans le réglage [ISO AUTO]. » par « [ISO AUTO Maximum] et [ISO AUTO Minimum] » ; la page ne décrit aucune vitesse minimale (apostrophes typographiques dans la page ; lu le 7 décembre 2026 pour les noms de Sony du simulateur, version 1.0.128)"
+    url: "https://helpguide.sony.net/mig/Z001924A11/FR/contents/TP0000429233.html"
+    read: 2026-12-07
+  - id: sony-a6000-blinking-fr
+    group: "Constructeurs : manuels et pages techniques"
+    label: "Sony, Manuel d'aide ILCE-6000 (α6000) en français, dépannage, « L'indicateur de valeur d'ouverture et/ou de vitesse d'obturation et/ou de mesure clignotent. » : « Le sujet est trop lumineux ou trop sombre pour effectuer la prise de vue avec les réglages actuels de valeur d'ouverture et/ou de vitesse d'obturation. Réglez à nouveau les paramètres. » (apostrophes typographiques dans la page ; lu le 7 décembre 2026 pour les noms de Sony du simulateur, version 1.0.128)"
+    url: "https://helpguide.sony.net/mig/Z001924A11/FR/contents/TP0000378612.html"
+    read: 2026-12-07
   - id: sony-a6000-memory-card-fr
     group: "Constructeurs : manuels et pages techniques"
     label: "Sony, Manuel d'aide ILCE-6000 (α6000) en français, Carte mémoire : « Les vitesses de lecture/écriture des données dépendent de la combinaison de carte mémoire et du matériel utilisés. » (lu le 6 décembre 2026 pour la fiche BOI-13)"
@@ -1576,14 +1596,14 @@ sources:
     read: 2026-12-06
   - id: sony-a6000-focus-mode-fr
     group: "Constructeurs : manuels et pages techniques"
-    label: "Sony, Manuel d'aide ILCE-6000 (α6000) en français, Mode mise au point : « AF ponctuel », « AF automatique » (réglage par défaut), « AF continu », « Direct MFocus », « MaP manuelle » ; en AF automatique, « Le mode de mise au point passe de [AF ponctuel] à [AF continu] en fonction du mouvement du sujet. » (lu le 20 novembre 2026) ; relu le 5 décembre 2026 pour la fiche BOI-27 ; relu le 6 décembre 2026 pour la fiche MAP-12 : la page ne dit rien de la priorité au déclenchement ou à la mise au point"
+    label: "Sony, Manuel d'aide ILCE-6000 (α6000) en français, Mode mise au point : « AF ponctuel », « AF automatique » (réglage par défaut), « AF continu », « Direct MFocus », « MaP manuelle » ; en AF automatique, « Le mode de mise au point passe de [AF ponctuel] à [AF continu] en fonction du mouvement du sujet. » (lu le 20 novembre 2026) ; relu le 5 décembre 2026 pour la fiche BOI-27 ; relu le 6 décembre 2026 pour la fiche MAP-12 : la page ne dit rien de la priorité au déclenchement ou à la mise au point ; relu le 7 décembre 2026 pour les noms de Sony du simulateur (version 1.0.128) : les icônes des options, lues comme des images, disent « AF-S » pour AF ponctuel et « AF-C » pour AF continu"
     url: "https://helpguide.sony.net/mig/Z001924A11/FR/contents/TP0000429235.html"
-    read: 2026-12-06
+    read: 2026-12-07
   - id: sony-a6000-focus-area-fr
     group: "Constructeurs : manuels et pages techniques"
-    label: "Sony, Manuel d'aide ILCE-6000 (α6000) en français, Zone mise au point : « Large », « Zone », « Centre », « Spot flexible » ; Spot flexible « Vous permet de déplacer le cadre de la plage AF au point souhaité sur l'écran » ; « collimateur » n'est dans aucune des 306 pages que listent les deux sommaires du manuel (apostrophes typographiques dans la page ; lu et relevé le 20 novembre 2026) ; relu le 5 décembre 2026 pour la fiche BOI-27 ; relu le 6 décembre 2026 pour la fiche MAP-22 : Spot flexible, « Vous permet de déplacer le cadre de la plage AF au point souhaité sur l’écran et de mettre au point sur un sujet extrêmement petit dans une zone étroite. »"
+    label: "Sony, Manuel d'aide ILCE-6000 (α6000) en français, Zone mise au point : « Large », « Zone », « Centre », « Spot flexible » ; Spot flexible « Vous permet de déplacer le cadre de la plage AF au point souhaité sur l'écran » ; « collimateur » n'est dans aucune des 306 pages que listent les deux sommaires du manuel (apostrophes typographiques dans la page ; lu et relevé le 20 novembre 2026) ; relu le 5 décembre 2026 pour la fiche BOI-27 ; relu le 6 décembre 2026 pour la fiche MAP-22 : Spot flexible, « Vous permet de déplacer le cadre de la plage AF au point souhaité sur l’écran et de mettre au point sur un sujet extrêmement petit dans une zone étroite. » ; relu le 7 décembre 2026 pour les noms de Sony du simulateur (version 1.0.128) : Zone, « Une zone est composée de neuf zones de mise au point, et le produit sélectionne automatiquement la zone sur laquelle faire la mise au point. » ; Large, « Effectue automatiquement la mise au point sur un sujet sur toute la plage de l'image. »"
     url: "https://helpguide.sony.net/mig/Z001924A11/FR/contents/TP0000431575.html"
-    read: 2026-12-06
+    read: 2026-12-07
   - id: sony-a6000-lock-on-af-fr
     group: "Constructeurs : manuels et pages techniques"
     label: "Sony, Manuel d'aide ILCE-6000 (α6000) en français, Verrouillage AF : « Permet de régler la fonction de suivi de mise au point sur un sujet. » ; « OFF », « ON », « ON(Dém. p. déclen.) » : « Suit le sujet sur lequel la mise au point doit être effectuée lorsque le déclencheur est enfoncé à mi-course. » ; « Vous pouvez régler [ON(Dém. p. déclen.)] seulement lorsque [AF continu] est sélectionné pour [Mode mise au point] . » (lu le 6 décembre 2026 pour la fiche MAP-10)"
@@ -1606,14 +1626,14 @@ sources:
     read: 2026-12-06
   - id: sony-a6000-face-detection-fr
     group: "Constructeurs : manuels et pages techniques"
-    label: "Sony, Manuel d'aide ILCE-6000 (α6000) en français, Sourire/Dét. visage : « Détecte le visage de vos sujets, règle la mise au point, l'exposition, les réglages du flash et traite l'image automatiquement. » ; options « OFF », « Activé (Visage enr.) » (réglage par défaut), « ON », « Détec. de sourire » (apostrophes typographiques dans la page ; lu le 20 novembre 2026)"
+    label: "Sony, Manuel d'aide ILCE-6000 (α6000) en français, Sourire/Dét. visage : « Détecte le visage de vos sujets, règle la mise au point, l'exposition, les réglages du flash et traite l'image automatiquement. » ; options « OFF », « Activé (Visage enr.) » (réglage par défaut), « ON », « Détec. de sourire » (apostrophes typographiques dans la page ; lu le 20 novembre 2026) ; relu le 7 décembre 2026 pour les noms de Sony du simulateur (version 1.0.128) : aucune détection des animaux parmi les options, ni dans les titres des deux sommaires du manuel"
     url: "https://helpguide.sony.net/mig/Z001924A11/FR/contents/TP0000378576.html"
-    read: 2026-11-20
+    read: 2026-12-07
   - id: sony-a6000-eye-af-fr
     group: "Constructeurs : manuels et pages techniques"
-    label: "Sony, Manuel d'aide ILCE-6000 (α6000) en français, AF sur les yeux : « Effectue la mise au point sur les yeux d'une personne lorsque vous appuyez sur le bouton. » ; la fonction s'attribue à une touche par « Réglag. touche perso » ; « Appuyez sur le déclencheur tout en appuyant sur la touche. » (lu le 20 novembre 2026)"
+    label: "Sony, Manuel d'aide ILCE-6000 (α6000) en français, AF sur les yeux : « Effectue la mise au point sur les yeux d'une personne lorsque vous appuyez sur le bouton. » ; la fonction s'attribue à une touche par « Réglag. touche perso » ; « Appuyez sur le déclencheur tout en appuyant sur la touche. » (lu le 20 novembre 2026) ; relu le 7 décembre 2026 pour les noms de Sony du simulateur (version 1.0.128) : « Selon les circonstances, il se peut que [AF sur les yeux] ne soit pas disponible, par exemple lorsque [Mode mise au point] est réglé sur [AF continu] ou [MaP manuelle], etc. »"
     url: "https://helpguide.sony.net/mig/Z001924A11/FR/contents/TP0000242410.html"
-    read: 2026-11-20
+    read: 2026-12-07
   - id: canon-eos-r50-p-fr
     group: "Constructeurs : manuels et pages techniques"
     label: "Canon, manuel de l'EOS R50 en français, P : Programme d'exposition automatique : « L'appareil photo règle automatiquement la vitesse d'obturation et la valeur d'ouverture en fonction de la luminosité du sujet. » ; « P signifie « Program » (programme). » ; si « 30\" » et la valeur d'ouverture la plus basse clignotent, sous-exposition (« Augmentez la sensibilité ISO ou utilisez un flash. ») ; si « 1/4000 » et la valeur d'ouverture la plus élevée clignotent, surexposition (« Diminuez la sensibilité ISO ou utilisez un filtre à densité neutre ») ; différences avec le mode Scène intelligente auto (nom de son icône dans la page), qui « limite les fonctions disponibles et règle automatiquement la zone autofocus, le mode de mesure et bien d'autres fonctions », alors que « le mode P ne règle automatiquement que la vitesse d'obturation et la valeur d'ouverture » ; décalage de programme : changer la combinaison « tout en conservant la même exposition », déclencheur à mi-course puis molette, annulé « lorsque le délai mesure prend fin », impossible avec le flash (lu le 5 décembre 2026 pour la fiche BOI-06) ; relu le 6 décembre 2026 pour la fiche OPT-12 : « Si une vitesse d'obturation de « 1/4000 » et la valeur d'ouverture la plus élevée clignotent, la photo sera surexposée. » ; « Diminuez la sensibilité ISO ou utilisez un filtre à densité neutre (vendu séparément) »"

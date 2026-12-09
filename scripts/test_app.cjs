@@ -3592,8 +3592,8 @@ async function runProfile(browser, name, base, say, report) {
           );
         }
         // Noms affichés (version 1.0.127) : ceux du Nikon Z 6, relus de la mémoire, sur le bouton de l'indicateur, la pastille
-        // et dans les fenêtres (textes de l'attribut data-texte) ; puis ceux de Canon, choisis dans la fenêtre « Boîtier
-        // simulé », sans recharger la page : tout se refait.
+        // et dans les fenêtres (textes de l'attribut data-texte) ; puis ceux du Sony A6000 (version 1.0.128) et de Canon,
+        // choisis dans la fenêtre « Boîtier simulé », sans recharger la page : tout se refait.
         {
           const namesState = () =>
             page.evaluate(() => {
@@ -3607,6 +3607,21 @@ async function runProfile(browser, name, base, say, report) {
               };
             });
           const nikon = await namesState();
+          // Noms du Sony A6000 (version 1.0.128), choisis dans la fenêtre, puis mémorisés.
+          await page.evaluate(() => document.querySelector("#body-dialog input[name=names][value=sony]").click());
+          await page.waitForTimeout(300);
+          const sony = await namesState();
+          const savedSony = await page.evaluate(() => JSON.parse(localStorage.getItem("tutophoto.boitier") ?? "{}").noms);
+          check(
+            "noms affichés : ceux du Sony A6000 choisis dans la fenêtre, mémorisés, avec ce qui reste de l'EOS R50 dit comme tel (1.0.128)",
+            /^A · /.test(sony.meter) &&
+              /^AF-S · Zone · /.test(sony.badge) &&
+              sony.buttons === "AF-S · Zone | Continu Lo · 3 vps" &&
+              sony.legends === "Mode mise au point | Entraînement | Sélecteur de mode | ISO AUTO Maximum" &&
+              /cadences de l'EOS\u00a0R50, pas celles de l'A6000/.test(sony.note) &&
+              savedSony === "sony",
+            `Sony : ${sony.meter} ; ${sony.badge} ; ${sony.buttons} ; ${sony.legends} ; mémoire : ${savedSony}`,
+          );
           await page.evaluate(() => document.querySelector("#body-dialog input[name=names][value=canon]").click());
           await page.waitForTimeout(300);
           const canon = await namesState();
