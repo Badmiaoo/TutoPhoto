@@ -15,6 +15,7 @@ import {
   judgeChallenge,
   judgeDistancePair,
   judgeExposure,
+  judgeSelfPortrait,
   measureShot,
   measureThing,
   noiseAtAim,
@@ -37,7 +38,7 @@ const BACKDROP_M = 500;
  * ARC-03), qui ne se charge pas dans les tests rapides, et la distance de son fond.
  */
 const PARK_SCENE: ChallengeScene = {
-  roles: { portrait: "sophia", group: ["dennis", "sophia", "fabienne", "percy"], runner: "jim" },
+  roles: { portrait: "sophia", group: ["dennis", "sophia", "fabienne", "percy"], runner: "jim", self: "photographer" },
   backdropDistanceM: BACKDROP_M,
 };
 
@@ -206,8 +207,8 @@ test("bruit au point visé : écrêté à la saturation, non mesuré quand la le
   assert.deepEqual(noiseAtAim(null), { kind: "unknown" });
 });
 
-test("défis : SIT-01, SIT-05, SIT-06 et, depuis la version 1.0.130, SIT-V2-02", () => {
-  assert.deepEqual([...CHALLENGES], ["SIT-01", "SIT-05", "SIT-06", "SIT-V2-02"]);
+test("défis : SIT-01, SIT-05, SIT-06, SIT-V2-02 depuis la version 1.0.130, SIT-28 depuis la 1.0.131", () => {
+  assert.deepEqual([...CHALLENGES], ["SIT-01", "SIT-05", "SIT-06", "SIT-V2-02", "SIT-28"]);
 });
 
 test("SIT-01 : l'œil de Sophia net, et rien de net à plus de 1 m derrière lui, fond photo à 500 m compris", () => {
@@ -302,7 +303,7 @@ test("SIT-06 : le chien dans le cadre, net et figé", () => {
 test("scène factice : les critères jugent les sujets qui tiennent les rôles que donne la scène, pas les noms du parc", () => {
   // Rôles tenus par d'autres sujets que ceux du parc (Sujet 53, refonte 8 du rapport d'architecture : « Tests rapides
   // des critères sur une scène factice ») ; des sujets portent les noms du parc sans tenir ses rôles.
-  const fake: ChallengeScene = { roles: { portrait: "ada", group: ["ada", "ben", "cyd"], runner: "rex" }, backdropDistanceM: 300 };
+  const fake: ChallengeScene = { roles: { portrait: "ada", group: ["ada", "ben", "cyd"], runner: "rex", self: "zed" }, backdropDistanceM: 300 };
   const shot = (things: SceneThing[], options: Partial<Omit<ShotGeometry, "things">> = {}) => measureShot({ ...geometry(options), things }, null);
   // SIT-01, f/8 (zone jusqu'à 16,6 m) : l'œil jugé est celui d'Ada ; « sophia », nette à 2,4 m derrière, compte parmi ce
   // qui est derrière le sujet, et le portrait est à reprendre.
@@ -401,4 +402,30 @@ test("SIT-V2-02 : étape sans photo gardée, puis paire 24 et 85 mm jugée à 10
   assert.equal(keys(at50), "focalPair:false sameSize:false eyeSharpBoth:false");
   assert.equal(at50.criteria[0].values.focal, 50);
   assert.equal(at50.pair, undefined);
+});
+
+test("SIT-28 : au retardateur, tes yeux dans le cadre et dans la zone nette ; sans retardateur, absent (version 1.0.131)", () => {
+  const roles = PARK_SCENE.roles;
+  // 50 mm, f/8, mise au point à 6,6 m : zone de 4,1 m à 16,6 m. Toi à 8 m devant l'appareil, dans le cadre et net.
+  const you = thing("photographer", [[0, 0, 8]]);
+  const shot = (things: SceneThing[], options: Partial<Omit<ShotGeometry, "things">> = {}) => measureShot({ ...geometry(options), things }, null);
+  const ok = judgeSelfPortrait(shot([you]), roles, true, 6.6);
+  assert.deepEqual(ok.map((c) => [c.key, c.ok]), [["timer", true], ["youInFrame", true], ["youSharp", true]]);
+  // Le détail de la netteté donne les deux distances, la tienne et celle de la mise au point.
+  assert.deepEqual(ok[2].values, { you: 8, focus: 6.6 });
+  // Mise au point à 2 m (zone de 1,7 m à 2,5 m environ) : dans le cadre, pas net.
+  const near = judgeSelfPortrait(shot([you], { focusDistance: 2 }), roles, true, 2);
+  assert.deepEqual(near.map((c) => c.ok), [true, true, false]);
+  // Hors du cadre (à 10 m sur le côté) : la netteté n'est pas jugée, manquée d'office.
+  const aside = judgeSelfPortrait(shot([thing("photographer", [[10, 0, 8]])]), roles, true, 6.6);
+  assert.deepEqual(aside.map((c) => c.ok), [true, false, false]);
+  assert.deepEqual(aside[1].values, {});
+  // Sans retardateur, tu restes derrière l'appareil : absent, même si une mesure à ton nom traînait dans le bulletin.
+  const single = judgeSelfPortrait(shot([you]), roles, false, 6.6);
+  assert.deepEqual(single.map((c) => c.ok), [false, false, false]);
+  assert.deepEqual(single[1].values, { absent: 1 });
+  // Notions à revoir : BOI-12 pour le retardateur, MAP-08 pour le cadre et la mise au point.
+  assert.deepEqual(single.map((c) => c.notions), [["BOI-12"], ["MAP-08"], ["MAP-08", "MAP-04", "NET-01"]]);
+  // judgeChallenge ne juge pas SIT-28 : il lui faut le mode de déclenchement.
+  assert.deepEqual(judgeChallenge("SIT-28", shot([you]), PARK_SCENE), []);
 });

@@ -12,6 +12,23 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.0.131] - 2026-12-09
+
+Nouveautés du simulateur, ligne 3 de la file de la V2 : la deuxième situation jouable, SIT-28. Numérotation : la situation existait déjà dans le référentiel, aucune n'est ajoutée, retirée ou reclassée, donc Z.
+
+### Ajouté
+
+- Simulateur : le défi SIT-28 « Autoportrait au retardateur », dans la fenêtre « Défis » : une photo prise au retardateur, tes yeux dans le cadre et dans la zone nette (le bulletin donne ta distance et celle de la mise au point), et l'exposition à 1/3 d'IL près. Au retardateur, tu apparais sur la photo, debout devant le banc, tourné vers l'appareil ; sans retardateur, tu n'y es pas. Pendant le compte, l'appareil est laissé seul : réglages grisés, viseur et carte figés. La vue de dessus montre ta place en cercle pointillé, vert quand tu y serais net.
+- Scène : le modèle du photographe, Eric Rigged 001 de Renderpeople (CC BY 4.0), chargé au premier choix du défi.
+- Fiche de la situation SIT-28, avec sa recette (mise au point sur le banc, derrière ta place) et son défi.
+
+### Modifié
+
+- Routine : une étape neuve, « autoportrait » (appareil placé face au banc par la carte, mise au point sur le banc, photo au retardateur réussie, puis vue par vue où tu n'es pas sur la photo) ; tests rapides du défi.
+- Documentation : `docs/propositions.md` (choix de la version), `docs/questions-ouvertes.md`, en-tête de `docs/specifications/situations-jouables.md`.
+
+Essais : `npm test` (135 tests), `npm run typecheck`, `scripts/validate.py`, `npm run build` (179 fiches), `scripts/check_scenes.py`, `scripts/changelog.py check` et `scripts/check_public.py --commits all` sans problème ; routine locale, profil ordinateur, étapes « defauts » et « defis » réussies, « autoportrait » en échec au premier passage (mise au point verrouillée à 7,8 m sur l'avant du banc, sous le seuil de 8 m de l'étape, élargi à 7,5 m), puis réussie (1 min 58 s avec le chargement) ; dans le site construit : au 18 mm, f/8, sans toucher le viseur, défi réussi (toi à 7,2 m, mise au point à 26,7 m, zone nette de 2,1 m à l'infini) ; au 50 mm, f/2.8, banc touché, réussi (toi à 7,9 m, mise au point à 9,2 m, zone nette de 7,8 à 11,3 m) ; mise au point au loin, manqué ; vue par vue, tu n'es pas sur la photo ; le photographe apparaît sur la photo, debout devant le banc, bras baissés, tourné vers l'appareil.
+
 ## [1.0.130] - 2026-12-09
 
 Nouveautés du simulateur, ligne 3 de la file de la V2 : la première situation jouable, SIT-V2-02. Numérotation : la situation existait déjà dans le référentiel, aucune n'est ajoutée, retirée ou reclassée, donc Z.
@@ -5532,6 +5549,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.0.131]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.130...v1.0.131
 [1.0.130]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.129...v1.0.130
 [1.0.129]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.128...v1.0.129
 [1.0.128]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.127...v1.0.128

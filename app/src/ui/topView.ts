@@ -29,7 +29,7 @@ import { Vector3 } from "@babylonjs/core/Maths/math.vector";
 import { measureThing } from "../camera/bulletin";
 import type { FaceSubject } from "../camera/faces";
 import { blurLimitMm, halfFieldTangent, sharpZone } from "../camera/optics";
-import { judgedPoints, LANDMARKS, type EyeControl } from "../scene";
+import { judgedPoints, LANDMARKS, PHOTOGRAPHER_PLACE, type EyeControl, type Photographer } from "../scene";
 import { t } from "../texts";
 import type { CameraPanel } from "./cameraPanel";
 
@@ -66,6 +66,8 @@ export class TopView {
     private readonly autofocus: Autofocus,
     private readonly panel: CameraPanel,
     private readonly subjects: readonly FaceSubject[],
+    /** Le photographe du défi SIT-28, pendant ce défi ; sinon null (version 1.0.131). */
+    private readonly photographer: () => Photographer | null,
     private readonly el: TopViewElements,
   ) {
     // Replié sur petit écran, comme l'indicateur d'équilibre : fenêtre de 700 px de large ou moins, ou de 500 px de haut
@@ -215,6 +217,12 @@ export class TopView {
       ...LANDMARKS.map((l) => ({ id: l.id, kind: l.kind, x: l.x, z: l.z, footprint: l.footprint, sharp: judged(l.id, l.kind, l, l.judged) })),
       ...this.time.movers().map((m) => ({ id: m.id, kind: m.kind, x: m.position.x, z: m.position.z, sharp: judged(m.id, m.kind, { x: m.position.x, z: m.position.z }) })),
     ];
+    // Défi SIT-28 : ta place, en cercle pointillé, verte quand tes yeux, tourné vers l'appareil, y seraient nets.
+    const photographer = this.photographer();
+    if (photographer) {
+      const sharp = sharpAt("photographer", photographer.eyesToward(cx, cz));
+      things.push({ id: "photographer", kind: "person place", x: PHOTOGRAPHER_PLACE.x, z: PHOTOGRAPHER_PLACE.z, sharp });
+    }
     const shapes = things.map((thing) => {
       const sharp = thing.sharp;
       const footprint = thing.footprint;

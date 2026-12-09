@@ -14,7 +14,7 @@ import type { FreeCameraTouchInput } from "@babylonjs/core/Cameras/Inputs/freeCa
 import { DirectionalLight } from "@babylonjs/core/Lights/directionalLight";
 import { ShadowGenerator } from "@babylonjs/core/Lights/Shadows/shadowGenerator";
 import "@babylonjs/core/Lights/Shadows/shadowGeneratorSceneComponent";
-import { Vector3 } from "@babylonjs/core/Maths/math.vector";
+import { Quaternion, Vector3 } from "@babylonjs/core/Maths/math.vector";
 import { Color3 } from "@babylonjs/core/Maths/math.color";
 import { CreateGround } from "@babylonjs/core/Meshes/Builders/groundBuilder";
 import { BackgroundMaterial } from "@babylonjs/core/Materials/Background/backgroundMaterial";
@@ -95,8 +95,8 @@ export const PARK: SceneDescription = {
   // de camera/exposure.ts (SCENE_EV100) jusqu'à la version 0.4.21 ; son étalonnage attend les décisions D15 et D16.
   ev100: 12.5,
   // Portrait (SIT-01) : Sophia ; groupe (SIT-05) : Dennis, Sophia, Fabienne et Percy, face à l'appareil ; sujet qui
-  // court (SIT-06) : le chien.
-  roles: { portrait: "sophia", group: ["dennis", "sophia", "fabienne", "percy"], runner: "jim" },
+  // court (SIT-06) : le chien ; autoportrait (SIT-28) : le photographe, toi (PHOTOGRAPHER_ID).
+  roles: { portrait: "sophia", group: ["dennis", "sophia", "fabienne", "percy"], runner: "jim", self: "photographer" },
   portraitPose: SOPHIA_POSE_S,
   names: {
     dennis: { bulletin: "thingDennis" },
@@ -107,8 +107,35 @@ export const PARK: SceneDescription = {
     jim: { bulletin: "thingDog", balance: "balanceDog" },
     bench: { bulletin: "thingBench" },
     bin: { bulletin: "thingBin" },
+    photographer: { bulletin: "thingYou" },
   },
 };
+
+/** Identifiant du photographe, toi, dans le défi SIT-28 (rôle « self » de PARK.roles). */
+export const PHOTOGRAPHER_ID = "photographer";
+
+/**
+ * Place du photographe dans le défi SIT-28, au sol, en mètres : devant le banc, à 0,70 m de son centre
+ * (docs/specifications/situations-jouables.md, section 4.1). Choix de TutoPhoto, non sourcé.
+ */
+export const PHOTOGRAPHER_PLACE = { x: -3.4, z: 7.3 } as const;
+
+/**
+ * Le photographe du défi SIT-28 (version 1.0.131) : toi, debout à ta place, tourné vers l'appareil. Il n'apparaît que
+ * sur les photos prises au retardateur dans ce défi : jamais dans le viseur, ni pour l'autofocus, ni pour l'indicateur
+ * d'équilibre. Son trajet jusqu'à sa place n'est pas simulé. Modèle chargé au premier choix du défi, pas avec la scène.
+ */
+export interface Photographer {
+  /** Charge le modèle, une fois ; rejetée par une SceneFileError si un fichier manque. */
+  load(): Promise<void>;
+  /**
+   * Yeux du photographe tourné vers le point (x, z) du sol, dans la scène ; avant le chargement du modèle, un point à sa
+   * place, à la hauteur de l'œil de l'appareil (EYE_HEIGHT).
+   */
+  eyesToward(x: number, z: number): Vector3[];
+  /** Montre le photographe à sa place, tourné vers le point (x, z) du sol ; null le cache. */
+  show(toward: { x: number; z: number } | null): void;
+}
 
 /** Repère de la vue de dessus (ui/topView.ts) : objet ou personnage immobile, position au sol en mètres. */
 export interface Landmark {
@@ -184,6 +211,8 @@ export interface ParkScene {
   eye: EyeControl;
   /** Ce que la scène dit d'elle-même : luminosité, rôles des défis, noms (PARK). */
   description: SceneDescription;
+  /** Le photographe du défi SIT-28, chargé à la demande. */
+  photographer: Photographer;
 }
 
 /**
@@ -496,6 +525,77 @@ export function createScene(engine: Engine, canvas: HTMLCanvasElement): ParkScen
   const ready = Promise.all(files).then(() => readyOrLate(scene));
   const filesSettled = Promise.allSettled(files).then(() => undefined);
 
+  // Photographe du défi SIT-28 (version 1.0.131) : Eric Rigged 001, de Renderpeople (scene.json). Ses yeux sont ses os des
+  // yeux, comme ceux de Sophia et de Nathan. Le modèle est livré bras écartés (pose en A) : à son chargement, chaque bras
+  // est tourné à son épaule pour pendre le long du corps, écarté de ARM_SPREAD de la verticale (choix de TutoPhoto, à l'œil).
+  const ARM_SPREAD = (8 * Math.PI) / 180;
+  let photographerHolder: TransformNode | null = null;
+  // Décalage des yeux par rapport au porteur, modèle tourné de 0 (vers +Z), dans la scène.
+  let photographerEyes: Vector3[] = [];
+  let photographerLoading: Promise<void> | null = null;
+  /** Rotation du porteur qui tourne le modèle (vers +Z à l'angle 0) vers le point (x, z). */
+  const facing = (x: number, z: number) => Math.atan2(x - PHOTOGRAPHER_PLACE.x, z - PHOTOGRAPHER_PLACE.z);
+  const lowerArm = (nodes: TransformNode[], upper: string, lower: string) => {
+    const arm = nodes.find((n) => n.name === upper);
+    const elbow = nodes.find((n) => n.name === lower);
+    const parent = arm?.parent as TransformNode | null | undefined;
+    if (!arm || !elbow || !parent || !arm.rotationQuaternion) return;
+    parent.computeWorldMatrix(true);
+    const toParent = parent.getWorldMatrix().clone().invert();
+    const point = (n: TransformNode) => {
+      n.computeWorldMatrix(true);
+      return Vector3.TransformCoordinates(n.getAbsolutePosition(), toParent);
+    };
+    const shoulder = point(arm);
+    const from = point(elbow).subtract(shoulder).normalize();
+    const out = Math.sign(elbow.getAbsolutePosition().x - arm.getAbsolutePosition().x) || 1;
+    const down = new Vector3(out * Math.sin(ARM_SPREAD), -Math.cos(ARM_SPREAD), 0);
+    const to = Vector3.TransformNormal(down, toParent).normalize();
+    const axis = Vector3.Cross(from, to);
+    if (axis.length() < 1e-6) return;
+    const turn = Quaternion.RotationAxis(axis.normalize(), Math.acos(Math.min(1, Math.max(-1, Vector3.Dot(from, to)))));
+    // Rotation dans le repère du parent, appliquée après celle de l'os : l'ordre du produit est vérifié sur le coude.
+    const before = arm.rotationQuaternion.clone();
+    for (const rotation of [turn.multiply(before), before.multiply(turn)]) {
+      arm.rotationQuaternion = rotation;
+      const shoulder = point(arm);
+      if (Vector3.Dot(point(elbow).subtract(shoulder).normalize(), to) > 0.999) return;
+    }
+    arm.rotationQuaternion = before;
+  };
+  const photographer: Photographer = {
+    load() {
+      photographerLoading ??= load("eric_rigged_001/scene.gltf", PHOTOGRAPHER_PLACE.x, PHOTOGRAPHER_PLACE.z, 0, CM).then(({ holder, result }) => {
+        lowerArm(result.transformNodes, "upperarm_l_024", "lowerarm_l_025");
+        lowerArm(result.transformNodes, "upperarm_r_049", "lowerarm_r_050");
+        holder.computeWorldMatrix(true);
+        photographerEyes = result.transformNodes
+          .filter((n) => /^eye_[lr]_\d+$/.test(n.name))
+          .map((n) => {
+            n.computeWorldMatrix(true);
+            return n.getAbsolutePosition().subtract(holder.position);
+          });
+        holder.setEnabled(false);
+        photographerHolder = holder;
+      });
+      return photographerLoading;
+    },
+    eyesToward(x, z) {
+      const base = new Vector3(PHOTOGRAPHER_PLACE.x, 0, PHOTOGRAPHER_PLACE.z);
+      if (photographerEyes.length === 0) return [new Vector3(base.x, EYE_HEIGHT, base.z)];
+      // Rotation d'angle a autour de la verticale (repère main gauche de Babylon) : +Z va vers (sin a, 0, cos a).
+      const a = facing(x, z);
+      const c = Math.cos(a);
+      const s = Math.sin(a);
+      return photographerEyes.map((o) => new Vector3(base.x + o.x * c + o.z * s, o.y, base.z - o.x * s + o.z * c));
+    },
+    show(toward) {
+      if (!photographerHolder) return;
+      if (toward) photographerHolder.rotation.y = facing(toward.x, toward.z);
+      photographerHolder.setEnabled(toward !== null);
+    },
+  };
+
   const eyeControl: EyeControl = {
     get: () => ({ x: eye.x, z: eye.z }),
     set(x, z) {
@@ -503,5 +603,5 @@ export function createScene(engine: Engine, canvas: HTMLCanvasElement): ParkScen
       eye.z = z;
     },
   };
-  return { scene, camera, ready, filesSettled, time, subjects, eye: eyeControl, description: PARK };
+  return { scene, camera, ready, filesSettled, time, subjects, eye: eyeControl, description: PARK, photographer };
 }

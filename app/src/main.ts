@@ -422,7 +422,7 @@ function startSimulator(engine: Engine): void {
   const fullTextureSize = caps.maxTextureSize;
   const lightTextures = lightTexturesRequested(window.location.search);
   if (lightTextures) caps.maxTextureSize = Math.min(fullTextureSize, LIGHT_TEXTURE_SIZE);
-  const { scene, camera, ready, filesSettled, time, subjects, eye, description } = createScene(engine, canvas);
+  const { scene, camera, ready, filesSettled, time, subjects, eye, description, photographer } = createScene(engine, canvas);
   if (lightTextures) {
     void filesSettled.then(() => {
       caps.maxTextureSize = fullTextureSize;
@@ -500,7 +500,12 @@ function startSimulator(engine: Engine): void {
     { button: element<HTMLButtonElement>("challenge-button"), dialog: element<HTMLDialogElement>("challenge-dialog") },
     // Défi SIT-V2-02 : Sophia tient la pose, pour que deux photos prises à deux instants montrent le même visage
     // (version 1.0.130 ; PARK.portraitPose, scene.ts).
-    (id) => time.holdPose(description.roles.portrait, id === "SIT-V2-02" ? description.portraitPose : null),
+    // Défi SIT-28 : le modèle du photographe se charge au premier choix du défi, pas avec la scène (version 1.0.131) ; un
+    // échec est redit par la photo, qui l'attend.
+    (id) => {
+      time.holdPose(description.roles.portrait, id === "SIT-V2-02" ? description.portraitPose : null);
+      if (id === "SIT-28") photographer.load().catch(() => undefined);
+    },
   );
   shutter = new Shutter(
     engine,
@@ -539,6 +544,7 @@ function startSimulator(engine: Engine): void {
     subjects,
     description,
     () => challenges?.current() ?? null,
+    photographer,
     // Affichages de l'écran de revue (version 0.3.57) : photo seule, histogrammes, hautes lumières.
     new ReviewInfo(
       {
@@ -589,6 +595,7 @@ function startSimulator(engine: Engine): void {
     autofocus,
     panel,
     subjects,
+    () => (challenges?.current() === "SIT-28" ? photographer : null),
     {
       root: element("top-view"),
       toggle: element<HTMLButtonElement>("top-view-toggle"),

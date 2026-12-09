@@ -3046,6 +3046,93 @@ async function runProfile(browser, name, base, say, report) {
       },
     },
     {
+      id: "autoportrait",
+      name: "défi SIT-28",
+      simulator: true,
+      photo: true,
+      // Défi SIT-28 (version 1.0.131) : mode Av à f/2.8 avec l'ISO auto (exposition à −0,2 IL, critère réussi), 50 mm,
+      // One-Shot, collimateur unique, retardateur de 2 s. L'appareil va en x = −3,4 m, z = 0 par la carte : ta place,
+      // devant le banc (x = −3,4 m, z = 7,3 m), est droit devant, tes yeux vers 7,1 m. Un toucher du viseur au 72 % de
+      // sa hauteur tombe sur le banc, derrière ta place, et verrouille la mise au point sur lui (7,8 m, son devant, dans
+      // la routine locale du profil ordinateur) : à f/2.8 au 50 mm, la zone nette te garde net, et ta place est verte. Au
+      // retardateur, le panneau est grisé pendant le compte ; la photo réussit le défi. Sans retardateur, tu n'es pas
+      // sur la photo.
+      start: () => ({ exposureMode: "A", autoIso: true, aperture: 6, focalIndex: 4, release: "timer", timerDelay: 2, focusMode: "single", areaMode: "point", previewDepthOfField: false }),
+      run: async () => {
+        const topCollapsed = !(await page.locator("#top-view-map").isVisible());
+        if (topCollapsed) await page.click("#top-view-toggle");
+        await page.click("#challenge-button");
+        await page.check('#challenge-dialog input[name="challenge"][value="SIT-28"]');
+        await page.click("#challenge-close");
+        // Carte : x de −8 à 8 m, z de 15 m (en haut) à −7 m (en bas).
+        const map = await page.locator("#top-view-map").boundingBox();
+        await g.tap(map.x + ((-3.4 + 8) / 16) * map.width, map.y + ((15 - 0) / 22) * map.height);
+        await page.waitForTimeout(1000);
+        const frame = await page.locator("#frame").boundingBox();
+        await g.tap(frame.x + 0.5 * frame.width, frame.y + 0.72 * frame.height);
+        await page
+          .waitForFunction(() => /verrouillée à \d+,\d\sm$/.test((document.getElementById("af-badge").textContent ?? "").trim()), null, { timeout: 30000 })
+          .catch(() => undefined);
+        await page.waitForTimeout(600);
+        const badge = ((await page.textContent("#af-badge")) ?? "").trim();
+        const locked = /verrouillée à (\d+,\d)\sm$/.exec(badge);
+        const lockedAt = locked ? Number(locked[1].replace(",", ".")) : NaN;
+        const place = await page.evaluate(() => {
+          const c = document.querySelector("#top-view-map .top-things .place");
+          return c ? { x: Number(c.getAttribute("cx")), sharp: c.classList.contains("sharp") } : null;
+        });
+        check(
+          "défi SIT-28 : ta place sur la carte, verte avec la mise au point sur le banc",
+          Boolean(place) && Math.abs(place.x + 3.4) < 0.01 && place.sharp && lockedAt > 7.5 && lockedAt < 10,
+          `${badge} ; place ${place ? `en x = ${place.x}${place.sharp ? ", verte" : ", grise"}` : "absente"}`,
+        );
+        const shoot = async (suffix) => {
+          await g.tapElement("#shutter-button");
+          await page.waitForTimeout(300);
+          const grey = await page.evaluate(() => document.querySelector("#camera-panel button").disabled);
+          await page.waitForFunction(() => !document.getElementById("review").hidden && document.getElementById("progress").hidden && !document.getElementById("review-bulletin").hidden, null, { timeout: 300000 });
+          const text = await page.evaluate(() => document.getElementById("review-bulletin").innerText);
+          if (outDir) await page.screenshot({ path: path.join(outDir, `${name}-defi-SIT-28-${suffix}.png`), timeout: 120000 });
+          await page.click("#review-back");
+          return { text, grey };
+        };
+        const timer = await shoot("retardateur");
+        const lines = (text) => text.split("\n").filter((l) => /Défi|Réussi|Manqué|trajet/.test(l)).join(" | ");
+        check(
+          "défi SIT-28 au retardateur : appareil laissé seul, toi net sur la photo, réussi",
+          timer.grey &&
+            /Défi SIT-28 · Autoportrait au retardateur — réussi/.test(timer.text) &&
+            /Réussi\u00a0: tes yeux dans la zone nette \(toi à [67],\d m, mise au point à \d,\d m\)/.test(timer.text) &&
+            /Ton trajet jusqu'à ta place n'est pas simulé/.test(timer.text),
+          `panneau ${timer.grey ? "grisé" : "actif"} pendant le compte ; ${lines(timer.text)}`,
+        );
+        const enabled = await page.evaluate(() => !document.querySelector("#camera-panel button").disabled);
+        await page.click("#release-button");
+        await page.check('#release-dialog input[name="release"][value="single"]');
+        await page.click("#release-close");
+        const single = await shoot("vue-par-vue");
+        check(
+          "défi SIT-28 sans retardateur : tu n'es pas sur la photo",
+          enabled &&
+            /Défi SIT-28 · Autoportrait au retardateur — à reprendre/.test(single.text) &&
+            /Manqué\u00a0: photo prise au retardateur/.test(single.text) &&
+            /tu n'es pas sur la photo/.test(single.text),
+          `panneau ${enabled ? "actif" : "grisé"} après le calcul ; ${lines(single.text)}`,
+        );
+        await page.click("#challenge-button");
+        await page.check('#challenge-dialog input[name="challenge"][value="none"]');
+        await page.click("#challenge-close");
+        await page.click("#top-view-reset");
+        // Point de mise au point ramené au centre, verrou levé par un passage en AF Servo, pour les étapes suivantes.
+        await g.tap(frame.x + 0.5 * frame.width, frame.y + 0.5 * frame.height);
+        await page.click("#af-button");
+        await page.check('#af-dialog input[name="focusMode"][value="continuous"]');
+        await page.check('#af-dialog input[name="focusMode"][value="single"]');
+        await page.click("#af-close");
+        if (topCollapsed) await page.click("#top-view-toggle");
+      },
+    },
+    {
       id: "detection",
       name: "détection en zone automatique",
       simulator: true,
