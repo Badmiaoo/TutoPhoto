@@ -8,7 +8,7 @@ Viser le zéro n'est pas obligatoire : régler −1 IL exprès donne une photo p
 
 ## Simulateur
 
-L'indicateur d'exposition est la réglette graduée de −3 à +3 ; le bouton à sa droite écrit le mode et l'écart au dixième d'IL (« M · −0,2 IL »). Au-delà de 3 IL, l'aiguille reste au bord et seul le chiffre continue ; en M, rien ne clignote. TutoPhoto mesure la même valeur où que tu vises (voir MES-04) : le chiffre ne change pas quand tu recadres. La scène du parc vaut 12,5 IL et les réglages vont par tiers : aucun réglage ne donne 0 pile, le plus proche est à −0,2 ou +0,2 IL.
+L'indicateur d'exposition est la réglette graduée de −3 à +3 ; le bouton à sa droite écrit le mode et l'écart au dixième d'IL (« M · −0,2 IL »). Au-delà de 3 IL, l'aiguille reste au bord et seul le chiffre continue ; en M, rien ne clignote. TutoPhoto mesure la même valeur où que tu vises (voir MES-04) : le chiffre ne change pas quand tu recadres. La scène du parc vaut 12,5 IL et les réglages vont par tiers : aucun réglage ne donne 0 pile, le plus proche est à −0,2 ou +0,2 IL. Les défis demandent l'exposition à 1/3 d'IL près (SIT-01) : ces réglages-là la réussissent, ceux à −0,5 ou +0,5 IL non.
 
 ## Exercice
 

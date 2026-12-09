@@ -12,4 +12,4 @@ Dans la fenêtre « Exposition », mode Tv. La molette « Ouverture (auto) » es
 
 ## Exercice
 
-La fiche du référentiel demande de figer un enfant qui court en fin de journée ; dans le parc, c'est le chien. Avec la focale à 50 mm, en mode Tv à 1/1250 s, AF Servo, AF zone complète et « Animaux », réussis le défi SIT-06. Puis passe à 1/4000 s, sans ISO auto et à ISO 100 : l'ouverture clignote à f/1.4, la photo est sous-exposée (l'indicateur passe à −0,5 IL) ; active l'ISO auto et recommence. À 1/1000 s, le chien laisse une traînée au-delà de la limite : voir MES-10.
+La fiche du référentiel demande de figer un enfant qui court en fin de journée ; dans le parc, c'est le chien. Avec la focale à 50 mm, en mode Tv à 1/1250 s, AF Servo, AF zone complète et « Animaux », réussis le défi SIT-06. Puis passe à 1/4000 s, sans ISO auto et à ISO 100 : l'ouverture clignote à f/1.4, la photo est sous-exposée (l'indicateur passe à −0,5 IL), et le défi marque l'exposition manquée : il la veut à 1/3 d'IL près (SIT-06) ; active l'ISO auto et recommence. À 1/1000 s, le chien laisse une traînée au-delà de la limite : voir MES-10.

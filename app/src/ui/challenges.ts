@@ -20,6 +20,8 @@ const NOTION_TITLES: Record<string, string> = {
   "MAP-05": "Modes de zone AF",
   "MAP-06": "Collimateurs",
   "MAP-09": "Détection des yeux et des sujets",
+  "MES-04": "Correction d'exposition",
+  "MES-09": "Posemètre en manuel",
   "MES-10": "ISO auto",
   "MVT-01": "Figer le mouvement",
   "NET-01": "Profondeur de champ",
@@ -41,6 +43,7 @@ const CRITERION_KEYS: Record<Criterion["key"], MessageKey> = {
   runnerInFrame: "critDogInFrame",
   runnerSharp: "critDogSharp",
   runnerFrozen: "critDogFrozen",
+  exposure: "critExposure",
 };
 
 interface ChallengeElements {
@@ -170,9 +173,13 @@ export function renderBulletin(
     return key ? tr(key) : id;
   };
   const lines: { text: string; className?: string; fiches?: string[]; data?: Record<string, string> }[] = [];
-  const offset = extra.exposureOffset;
-  const sign = offset > 0.05 ? "+" : offset < -0.05 ? "−" : "";
-  lines.push({ text: `${tr("bulletinExposure")} ${sign}${decimal(Math.abs(offset))} ${tr("meterUnit")}` });
+  // Écart d'exposition au dixième d'IL, signé (« +0,5 IL », « −0,2 IL », « 0,0 IL »), pour la ligne « Exposition » et
+  // le critère d'exposition des défis.
+  const ev = (offset: number) => {
+    const sign = offset > 0.05 ? "+" : offset < -0.05 ? "−" : "";
+    return `${sign}${decimal(Math.abs(offset))} ${tr("meterUnit")}`;
+  };
+  lines.push({ text: `${tr("bulletinExposure")} ${ev(extra.exposureOffset)}` });
   lines.push({ text: `${tr("bulletinZone")} ${metres(bulletin.near)} – ${metres(bulletin.far)} (${tr("bulletinFocus")} ${metres(extra.focusDistance)})` });
   const noise = bulletin.noise;
   const data: Record<string, string> = {};
@@ -202,6 +209,7 @@ export function renderBulletin(
       let detail = "";
       if (typeof c.values.depth === "number" && Number.isFinite(c.values.depth)) detail = ` (${metres(c.values.depth)})`;
       if (typeof c.values.px === "number" && Number.isFinite(c.values.px)) detail = ` (${decimal(c.values.px)} px)`;
+      if (typeof c.values.ev === "number" && Number.isFinite(c.values.ev)) detail = ` (${ev(c.values.ev)})`;
       const names = String(c.values.sharp ?? c.values.missed ?? "")
         .split(", ")
         .filter(Boolean)

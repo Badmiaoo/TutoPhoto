@@ -12,6 +12,22 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.0.129] - 2026-12-09
+
+Nouveautés du simulateur, ligne 3 de la file de la V2 : un critère d'exposition dans les défis (décision D20 de Julien). Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
+
+### Ajouté
+
+- Simulateur : les trois défis (SIT-01, SIT-05, SIT-06) jugent aussi l'exposition, réussie à 1/3 d'IL près de l'exposition correcte ; le bulletin écrit « Réussi : exposition à 1/3 d'IL près de l'exposition correcte (seuil approché) (−0,2 IL) » et renvoie, si elle est manquée, à MES-09 et MES-04. Seuil : la tolérance de la méthode SOS de la norme ISO 12232 pour l'exposition automatique (Wikipedia, « Film speed ») ; l'appliquer aux réglages d'un défi est une approximation, dite dans la fenêtre « Défis ».
+
+### Modifié
+
+- Fiches SIT-01, SIT-05, SIT-06 (section « Défi »), MES-09 et BOI-08 : le critère d'exposition ; source « Film speed » relue.
+- Routine (étape « defis ») : ISO 5000 au lieu de 6400, pour une photo à +0,2 IL ; le critère réussi à +0,2 IL (SIT-05), manqué à −2,8 IL (SIT-01) ; tests rapides du critère.
+- Documentation : `docs/camera-physique.md` (« Défis et bulletin »), `docs/propositions.md`.
+
+Essais : `npm test` (133 tests), `npm run typecheck`, `scripts/validate.py`, `npm run build` (177 fiches), `scripts/changelog.py check` et `scripts/check_public.py --commits all` sans problème ; routine locale, profil ordinateur, étapes « defauts » et « defis » réussies (4 min 18 s) ; dans le site construit : SIT-06 en Tv à 1/1250 s avec ISO auto, critère réussi à −0,2 IL ; SIT-05 en Av à f/8, réussi à −0,2 IL, manqué avec une correction de +1 IL (+0,8 IL), « À revoir : MES-09 Posemètre en manuel ; MES-04 Correction d'exposition ».
+
 ## [1.0.128] - 2026-12-07
 
 Nouveautés du simulateur, ligne 3 de la file de la V2 : les noms du Sony A6000 au choix, après ceux de Canon et du Nikon Z 6. Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
@@ -5497,6 +5513,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.0.129]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.128...v1.0.129
 [1.0.128]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.127...v1.0.128
 [1.0.127]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.126...v1.0.127
 [1.0.126]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.125...v1.0.126

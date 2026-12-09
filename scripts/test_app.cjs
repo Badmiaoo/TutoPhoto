@@ -189,8 +189,9 @@
 //   aucune zone, plus de la moitié des pixels de luminance dans la moitié gauche ; retour à « photo seule » et aux
 //   réglages de départ ;
 // - avec --photo, défis, en AF-C, zone automatique et détection des yeux : à f/8, le défi SIT-05 (photo de groupe)
-//   est réussi, et la ligne « bruit » de son bulletin, mesurée à l'œil visé, se relit sur la photo (Sujet 50, version
-//   0.4.20) ; à f/22, le défi SIT-01 est à reprendre, le fond restant net, et le bulletin renvoie à NET-01 ;
+//   est réussi (exposition comprise, à +0,2 IL), et la ligne « bruit » de son bulletin, mesurée à l'œil visé, se relit sur la photo (Sujet 50, version
+//   0.4.20) ; à f/22, le défi SIT-01 est à reprendre, le fond restant net et la photo à −2,8 IL, et le bulletin renvoie
+//   à NET-01 et à MES-09 ;
 // - avec --photo, rafale (BOI-12) : en rafale à faible vitesse, 3 vues par seconde, déclencheur tenu jusqu'à deux vues au
 //   moins, espacées de 1/3 s sur l'horloge de la scène, que l'écran de revue fait défiler ; indicateur d'équilibre
 //   coupé, en AF-C, zone automatique et détection des yeux, chacune des deux premières vues a sa ligne « bruit »,
@@ -2852,7 +2853,9 @@ async function runProfile(browser, name, base, say, report) {
       // Au 35 mm depuis la version 1.0.125 : au 50 mm, le cadre vertical de l'APS-C (profil Android) ne fait que
       // 6,5 × 14,9 / 50 ≈ 1,9 m de large au groupe, et Dennis, à 1 m de l'axe, en sortait (« manqués : Dennis », CI
       // de la version 1.0.125) ; au 35 mm, 2,8 m.
-      start: (s0) => ({ autoIso: false, previewDepthOfField: false, iso: s0.iso + 18, shutter: s0.shutter + 16, focalIndex: s0.focalIndex - 1 }),
+      // ISO 5000 (s0.iso + 17) depuis la version 1.0.129, où les défis jugent l'exposition à 1/3 d'IL près : à f/8,
+      // 1/4000 s et ISO 6400, la photo était à +0,5 IL (12,5 − 12,0) ; à ISO 5000, +0,2 IL (12,5 − 12,33), critère réussi.
+      start: (s0) => ({ autoIso: false, previewDepthOfField: false, iso: s0.iso + 17, shutter: s0.shutter + 16, focalIndex: s0.focalIndex - 1 }),
       run: async () => {
         // Défis (SIT-05, SIT-01), zone automatique avec détection des yeux : mise au point sur l'œil de Sophia, vers
         // 6,6 m. À f/8 et 35 mm, zone nette d'environ 3,7 m à 28 m (flou acceptable de l'APS-C, 0,0179 mm) : le groupe
@@ -2902,7 +2905,11 @@ async function runProfile(browser, name, base, say, report) {
             });
           },
         );
-        check("défi SIT-05 : groupe net, réussi", /Défi SIT-05 · Photo de groupe\u00a0: réussi/.test(group), group.split("\n").filter((l) => /Défi|Réussi|Manqué/.test(l)).join(" | "));
+        check(
+          "défi SIT-05 : groupe net, exposition à +0,2 IL, réussi",
+          /Défi SIT-05 · Photo de groupe\u00a0: réussi/.test(group) && /Réussi\u00a0: exposition à 1\/3 d'IL près de l'exposition correcte \(seuil approché\) \(\+0,2 IL\)/.test(group),
+          group.split("\n").filter((l) => /Défi|Réussi|Manqué/.test(l)).join(" | "),
+        );
         // Zone automatique, détection des yeux : le point visé est l'œil sur lequel l'autofocus a fait le point, ramené
         // du canevas au cadre (app/src/ui/panel/view.ts, canvasToFrame, que garde app/src/ui/cameraPanel.ts) ; la photo
         // y mesure sa ligne « bruit » (Sujet 50, version 0.4.20), relue sur ses pixels. La légende doit nommer l'œil,
@@ -2947,7 +2954,10 @@ async function runProfile(browser, name, base, say, report) {
         await clicks('[data-dial="aperture"][data-step="-1"]', 9);
         check(
           "défi SIT-01 à f/22 : fond encore net, à reprendre",
-          /Défi SIT-01 · .*\u00a0: à reprendre/.test(portrait) && /Manqué\u00a0: fond derrière Sophia hors de la zone nette\u00a0: encore net\u00a0: .*le fond photo/.test(portrait) && /À revoir\u00a0: NET-01/.test(portrait),
+          /Défi SIT-01 · .*\u00a0: à reprendre/.test(portrait) &&
+            /Manqué\u00a0: fond derrière Sophia hors de la zone nette\u00a0: encore net\u00a0: .*le fond photo/.test(portrait) &&
+            /Manqué\u00a0: exposition à 1\/3 d'IL près de l'exposition correcte \(seuil approché\) \(−2,8 IL\)/.test(portrait) &&
+            /À revoir\u00a0: NET-01.*MES-09 Posemètre en manuel/.test(portrait),
           portrait.split("\n").filter((l) => /Défi|Réussi|Manqué|À revoir/.test(l)).join(" | "),
         );
         await page.click("#challenge-button");
