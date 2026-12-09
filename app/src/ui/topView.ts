@@ -40,12 +40,17 @@ const MAP = { minX: -8, maxX: 8, minZ: -7, maxZ: 15 } as const;
 /** Longueur des côtés du champ dessinés, en mètres (au-delà de la carte). */
 const RAY = 30;
 const REFRESH_MS = 250;
+/** Pas de « Avancer » et « Reculer », en mètres. */
+const STEP_M = 0.1;
 const NS = "http://www.w3.org/2000/svg";
 
 interface TopViewElements {
   root: HTMLElement;
   toggle: HTMLButtonElement;
   reset: HTMLButtonElement;
+  /** « Avancer » et « Reculer » : 10 cm le long de la visée (version 1.0.130). */
+  forward: HTMLButtonElement;
+  back: HTMLButtonElement;
   map: SVGSVGElement;
   note: HTMLElement;
 }
@@ -91,6 +96,8 @@ export class TopView {
       this.eye.set(0, 0);
       this.drawAfterMove();
     });
+    el.forward.addEventListener("click", () => this.step(STEP_M));
+    el.back.addEventListener("click", () => this.step(-STEP_M));
     setInterval(() => this.draw(), REFRESH_MS);
     this.applyTexts();
   }
@@ -112,6 +119,20 @@ export class TopView {
   }
 
   /**
+   * « Avancer » (d > 0) ou « Reculer » (d < 0) : l'appareil se déplace de d mètres à l'horizontale, le long de sa visée,
+   * ramené dans la zone permise, comme un toucher de la carte. Pas de 10 cm : choix de TutoPhoto, non sourcé ; la carte,
+   * de quelques pixels par mètre sur un téléphone, ne permet pas de viser une distance à 10 % près (défi SIT-V2-02).
+   */
+  private step(d: number): void {
+    if (!this.panel.isEnabled()) return;
+    const yaw = this.camera.rotation.y;
+    const { x, z } = this.eye.get();
+    const clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value));
+    this.eye.set(clamp(x + Math.sin(yaw) * d, MOVE_AREA.minX, MOVE_AREA.maxX), clamp(z + Math.cos(yaw) * d, MOVE_AREA.minZ, MOVE_AREA.maxZ));
+    this.drawAfterMove();
+  }
+
+  /**
    * Dessin après un déplacement : la caméra ne prend la nouvelle position qu'avant l'image suivante (scene.ts) ;
    * dessiner tout de suite jugerait les sujets avec l'ancienne vue (relecture du Sujet 9).
    */
@@ -128,6 +149,11 @@ export class TopView {
     el.map.setAttribute("aria-label", tr("topViewLabel"));
     el.reset.textContent = tr("topViewReset");
     el.reset.hidden = !this.expanded;
+    el.forward.textContent = tr("moveForward");
+    el.forward.setAttribute("aria-label", tr("moveForwardLabel"));
+    el.back.textContent = tr("moveBack");
+    el.back.setAttribute("aria-label", tr("moveBackLabel"));
+    (el.forward.parentElement as HTMLElement).hidden = !this.expanded;
     if (!this.expanded) return;
 
     const s = this.panel.current();

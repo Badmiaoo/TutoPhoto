@@ -12,6 +12,25 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.0.130] - 2026-12-09
+
+Nouveautés du simulateur, ligne 3 de la file de la V2 : la première situation jouable, SIT-V2-02. Numérotation : la situation existait déjà dans le référentiel, aucune n'est ajoutée, retirée ou reclassée, donc Z.
+
+### Ajouté
+
+- Simulateur : le défi SIT-V2-02 « Portrait : choisir sa distance », dans la fenêtre « Défis » : Sophia au 24 et au 85 mm, son visage à la même taille à 10 % près, son œil net sur les deux photos, et l'exposition à 1/3 d'IL près. Après la première photo, le bulletin dit à quelle distance se placer pour la seconde ; après la seconde, il compare les deux distances (« 3,5 fois plus près ; rapporté à elle, le fond photo est 3,5 fois plus petit »). Pendant le défi, Sophia tient la pose.
+- Simulateur : « Avancer » et « Reculer », sous la vue de dessus, déplacent l'appareil de 10 cm le long de la visée.
+- Fiche de la situation SIT-V2-02, avec sa recette et son défi.
+
+### Modifié
+
+- Simulateur : dans la fenêtre « Défis » et le bulletin, le titre d'un défi se sépare de son but et de son verdict par « — ».
+- Fiche OPT-06 (section « Simulateur ») : les boutons et le défi.
+- Routine : une étape neuve, « portrait-distance » (85 mm depuis le départ, puis 24 mm après « Avancer », défi réussi) ; l'étape « defis » lit le nouveau séparateur ; tests rapides du défi.
+- Documentation : `docs/propositions.md` (découpage des situations jouables et choix de la version), `docs/questions-ouvertes.md`, en-tête de `docs/specifications/situations-jouables.md`.
+
+Essais : `npm test` (134 tests), `npm run typecheck`, `scripts/validate.py`, `npm run build` (178 fiches), `scripts/changelog.py check` et `scripts/check_public.py --commits all` sans problème ; routine locale, profil ordinateur, étapes « defauts », « vue-de-dessus », « defis » et « portrait-distance » réussies (12 min 32 s) ; dans le site construit : au 85 mm depuis le départ, étape 1 sur 2, Sophia à 6,57 m, 1,85 m à prendre au 24 mm ; après 47 « Avancer », 1,88 m, défi réussi (écart de taille de 1 %) ; 8 « Reculer » de plus, 2,67 m, visage 31 % plus petit, critère manqué ; Sophia identique sur deux vues du viseur à 3 s d'écart dans le défi, animée hors du défi.
+
 ## [1.0.129] - 2026-12-09
 
 Nouveautés du simulateur, ligne 3 de la file de la V2 : un critère d'exposition dans les défis (décision D20 de Julien). Numérotation : ni notion ni situation ajoutée, retirée ou reclassée, donc Z.
@@ -5513,6 +5532,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.0.130]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.129...v1.0.130
 [1.0.129]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.128...v1.0.129
 [1.0.128]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.127...v1.0.128
 [1.0.127]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.126...v1.0.127

@@ -2061,3 +2061,11 @@ Choix de la version 1.0.128 (noms de Sony) :
 
 Choix de la version 1.0.129 (critère d'exposition des défis, D20) :
 1. Les trois défis jugent l'exposition : réussie à 1/3 d'IL près de l'exposition correcte (ligne « Exposition » du bulletin), seuil de la méthode SOS de la norme ISO 12232 pour l'exposition automatique (Wikipedia, « Film speed »), appliqué aux réglages du photographe : approximation dite dans la fenêtre « Défis » et dans le critère (« seuil approché »). Dans le parc (12,5 IL, réglages par tiers), seuls les réglages à −0,2 ou +0,2 IL réussissent ; une correction d'exposition voulue fait manquer le critère. Notions à revoir : MES-09, MES-04. Les hautes lumières écrêtées et le bruit ne sont pas jugés : aucune source lue ne donne de seuil.
+
+Choix de la version 1.0.130 (situations jouables, SIT-V2-02) :
+1. Découpage des situations jouables, la plus simple d'abord : SIT-V2-02 (version 1.0.130), sans modèle 3D neuf ; puis SIT-28, l'autoportrait au retardateur, qui demande un modèle de photographe sous CC0 ou CC BY (sans modèle convenable, pas de défi, comme le prévoit la spécification) ; puis l'exercice de SIT-V2-06 dans la fiche CMP-07, sans défi. Le bouton « Comparer » de l'écran de revue viendra avec l'une d'elles ou plus tard.
+2. Défi SIT-V2-02 simplifié : Sophia au 24 et au 85 mm, son visage à la même taille à 10 % près (focale ÷ distance de son œil, un seul capteur), son œil net sur les deux, et l'exposition commune ; la dernière vue du défi à chaque focale est gardée jusqu'au rechargement ; sans vue gardée à l'autre focale, une étape sans verdict qui donne la distance à prendre ; ensuite, une ligne compare les deux distances.
+3. Sophia tient la pose pendant le défi, à 15,5 s de sa boucle (de face, ses deux yeux à la même profondeur), dit dans la fenêtre « Défis ».
+4. « Avancer » et « Reculer », sous la vue de dessus, déplacent l'appareil de 10 cm le long de la visée, défi ou non.
+5. La zone de déplacement n'est pas étendue vers le groupe : Sophia reste à 1,6 m au plus près, dit dans la fiche ; les distances proches des études (45 cm) ne sont pas à portée.
+6. Le titre d'un défi se sépare de son but et de son verdict par « — » (le titre de SIT-V2-02 contient un deux-points), pour les quatre défis.

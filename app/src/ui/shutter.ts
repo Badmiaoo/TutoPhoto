@@ -30,9 +30,22 @@ import type { ViewfinderDepthOfField } from "../camera/viewfinderDof";
 import type { Autofocus } from "../camera/autofocus";
 import { releaseMode, type AreaMode, type FocusMode, type ReleaseMode, type SettingsStore } from "../camera/settings";
 import { t, type MessageKey } from "../texts";
-import { judgeChallenge, judgeExposure, measureShot, type Bulletin, type ChallengeId, type SceneThing } from "../camera/bulletin";
+import {
+  judgeChallenge,
+  judgeDistancePair,
+  judgeExposure,
+  measureShot,
+  otherPairFocal,
+  portraitView,
+  type Bulletin,
+  type ChallengeId,
+  type PortraitView,
+  type Reach,
+  type SceneThing,
+} from "../camera/bulletin";
+import { MOVE_AREA } from "./topView";
 import type { FaceSubject } from "../camera/faces";
-import { LANDMARKS, type SceneDescription } from "../scene";
+import { EYE_HEIGHT, LANDMARKS, type SceneDescription } from "../scene";
 import { renderBulletin } from "./challenges";
 import type { ReviewInfo } from "./reviewInfo";
 
@@ -169,6 +182,11 @@ export class Shutter {
    * réussie.
    */
   private truncation: (() => string) | null = null;
+  /**
+   * Défi SIT-V2-02 : dernière vue du défi gardée à chacune des deux focales, 24 et 85 mm (camera/bulletin.ts,
+   * judgeDistancePair). Perdues au rechargement de la page ; une vue du défi à la même focale remplace la précédente.
+   */
+  private readonly keptPortraits = new Map<number, PortraitView>();
 
   constructor(
     private readonly engine: Engine,
@@ -520,7 +538,15 @@ export class Shutter {
           photo.measures,
         );
         // Critères de la scène, puis celui de l'exposition, commun aux trois défis (version 1.0.129).
-        if (challenge) {
+        // SIT-V2-02 se juge avec la vue gardée à l'autre focale ; une étape, sans elle, n'a pas de verdict (version 1.0.130).
+        if (challenge === "SIT-V2-02") {
+          const view = portraitView(bulletin, this.description.roles, settings.focalMm);
+          const other = otherPairFocal(settings.focalMm);
+          const judged = judgeDistancePair(view, other === null ? null : (this.keptPortraits.get(other) ?? null), this.reach(snapshot.things));
+          bulletin.criteria = judged.criteria.length > 0 ? [...judged.criteria, judgeExposure(Math.log2(settings.exposure))] : [];
+          bulletin.pair = judged.pair;
+          if (other !== null && Number.isFinite(view.depth)) this.keptPortraits.set(settings.focalMm, view);
+        } else if (challenge) {
           bulletin.criteria = [
             ...judgeChallenge(challenge, bulletin, { roles: this.description.roles, backdropDistanceM: this.ground.domeRadius }),
             judgeExposure(Math.log2(settings.exposure)),
@@ -576,6 +602,24 @@ export class Shutter {
       if (l.kind === "object") things.push({ id: l.id, points: [new Vector3(l.x, 0.5, l.z)], velocity: Vector3.Zero() });
     }
     return { view, things };
+  }
+
+  /**
+   * Distances de l'œil le plus proche du sujet du portrait que l'appareil peut prendre dans la zone de déplacement
+   * (ui/topView.ts, MOVE_AREA) : la plus courte et la plus longue, à la hauteur de l'œil de l'appareil (EYE_HEIGHT).
+   * La profondeur le long de la visée n'excède pas la distance ; l'appareil tourné vers le sujet, elle l'égale.
+   */
+  private reach(things: SceneThing[]): Reach {
+    const eyes = things.find((x) => x.id === this.description.roles.portrait)?.points ?? [];
+    if (eyes.length === 0) return { min: 0, max: Infinity };
+    const p = eyes[0];
+    const dy = p.y - EYE_HEIGHT;
+    const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));
+    const nx = clamp(p.x, MOVE_AREA.minX, MOVE_AREA.maxX) - p.x;
+    const nz = clamp(p.z, MOVE_AREA.minZ, MOVE_AREA.maxZ) - p.z;
+    const fx = Math.max(Math.abs(MOVE_AREA.minX - p.x), Math.abs(MOVE_AREA.maxX - p.x));
+    const fz = Math.max(Math.abs(MOVE_AREA.minZ - p.z), Math.abs(MOVE_AREA.maxZ - p.z));
+    return { min: Math.hypot(nx, nz, dy), max: Math.hypot(fx, fz, dy) };
   }
 
   /** Bulletin de la vue affichée, sous la légende. */

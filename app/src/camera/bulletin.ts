@@ -51,8 +51,8 @@ import { Vector3, type Matrix } from "@babylonjs/core/Maths/math.vector";
 import { GREEN, noiseLevel, signalToNoise, type NoiseLevel, type NoiseParameters } from "./noiseModel";
 import { blurLimitMm, onSensor, sensorMmToPixels, sensorPosition, sensorVelocity, sharpZone, trailMm, type FramePoint } from "./optics";
 
-export type ChallengeId = "SIT-01" | "SIT-05" | "SIT-06";
-export const CHALLENGES: readonly ChallengeId[] = ["SIT-01", "SIT-05", "SIT-06"];
+export type ChallengeId = "SIT-01" | "SIT-05" | "SIT-06" | "SIT-V2-02";
+export const CHALLENGES: readonly ChallengeId[] = ["SIT-01", "SIT-05", "SIT-06", "SIT-V2-02"];
 
 /** Sujet de la scène à l'instant de la vue : position (yeux ou centre) et vitesse, dans la scène. */
 export interface SceneThing {
@@ -114,7 +114,17 @@ export const BACKDROP_ID = "backdrop";
 
 export interface Criterion {
   /** Clé du texte (texts.ts), complétée par les valeurs. */
-  key: "eyeSharp" | "backgroundBlurred" | "groupSharp" | "runnerInFrame" | "runnerSharp" | "runnerFrozen" | "exposure";
+  key:
+    | "eyeSharp"
+    | "backgroundBlurred"
+    | "groupSharp"
+    | "runnerInFrame"
+    | "runnerSharp"
+    | "runnerFrozen"
+    | "exposure"
+    | "focalPair"
+    | "sameSize"
+    | "eyeSharpBoth";
   ok: boolean;
   /** Valeurs à afficher. */
   values: Record<string, number | string>;
@@ -163,6 +173,8 @@ export interface Bulletin {
   /** Point visé où la photo a mesuré ce bruit, dans le cadre ; null sans mesures de la photo. */
   aim: FramePoint | null;
   criteria: Criterion[];
+  /** Défi SIT-V2-02 : étape ou comparaison avec la photo gardée à l'autre focale (judgeDistancePair). */
+  pair?: DistancePair;
 }
 
 /** Profondeur au-delà de laquelle un élément est « derrière » le sujet (choix de TutoPhoto). */
@@ -245,6 +257,8 @@ export function judgeChallenge(id: ChallengeId, b: Bulletin, scene: ChallengeSce
     const missed = group.filter((m) => !m || !m.inFrame || !m.sharp).map((m) => m?.id ?? "?");
     return [{ key: "groupSharp", ok: missed.length === 0, values: { missed: missed.join(", ") }, notions: ["NET-01", "MAP-05", "MAP-09"] }];
   }
+  // SIT-V2-02 se juge avec la photo gardée à l'autre focale : judgeDistancePair, appelée par ui/shutter.ts.
+  if (id === "SIT-V2-02") return [];
   const runner = get(roles.runner);
   return [
     { key: "runnerInFrame", ok: Boolean(runner?.inFrame), values: {}, notions: ["MAP-04", "BOI-12"] },
@@ -267,4 +281,88 @@ export function judgeExposure(offsetEv: number): Criterion {
     values: { ev: offsetEv },
     notions: ["MES-09", "MES-04"],
   };
+}
+
+// Défi SIT-V2-02, « Portrait : choisir sa distance » (version 1.0.130 ; docs/specifications/situations-jouables.md,
+// section 5, simplifiée) : Sophia au 24 et au 85 mm, son visage à la même taille sur les deux photos, son œil net sur
+// les deux. Chaque vue au 24 ou au 85 mm se juge avec la dernière vue du défi gardée à l'autre focale ; sans elle, pas
+// de verdict, une ligne d'étape. Taille du visage : focale / profondeur de l'œil le plus proche (x = f X / Z, en tête),
+// un seul capteur dans TutoPhoto. Choix de TutoPhoto, non sourcés : la tolérance de 10 % sur la taille, et les 5 %
+// sous lesquels deux distances sont dites égales.
+
+/** Les deux focales du défi SIT-V2-02, en mm : celles de l'exercice d'OPT-06 dans data/referentiel/opt.yaml. */
+export const PAIR_FOCALS = [24, 85] as const;
+/** Écart toléré entre les tailles du visage sur les deux photos (choix de TutoPhoto). */
+export const SIZE_TOLERANCE = 0.1;
+/** Écart sous lequel deux distances sont dites égales dans la ligne de comparaison (choix de TutoPhoto). */
+const SAME_DISTANCE = 0.05;
+
+/** Ce que le défi SIT-V2-02 garde d'une vue : sa focale et la mesure du sujet du portrait. */
+export interface PortraitView {
+  focalMm: number;
+  /** Profondeur de l'œil le plus proche, en mètres ; Infinity si Sophia est derrière l'appareil. */
+  depth: number;
+  inFrame: boolean;
+  sharp: boolean;
+}
+
+/** Distances de l'œil du sujet que l'appareil peut atteindre dans la zone de déplacement, en mètres. */
+export interface Reach {
+  min: number;
+  max: number;
+}
+
+/**
+ * Ligne du défi SIT-V2-02 dans le bulletin : première photo gardée et distance à prendre pour la seconde (step ; out :
+ * aucune place de la zone ne donne la même taille à 10 % près, refaire de plus loin, « near », ou de plus près, « far ») ;
+ * Sophia derrière l'appareil (unmeasured) ; ou comparaison des deux distances (compare).
+ */
+export type DistancePair =
+  | { kind: "step"; focalMm: number; depth: number; otherFocalMm: number; target: number; out: "near" | "far" | null }
+  | { kind: "unmeasured" }
+  | { kind: "compare"; keptFocalMm: number; keptDepth: number; focalMm: number; depth: number };
+
+/** Vue du défi SIT-V2-02 : focale de la vue et mesure du sujet du portrait (absent : non mesuré). */
+export function portraitView(b: Bulletin, roles: ChallengeRoles, focalMm: number): PortraitView {
+  const m = b.measures.find((x) => x.id === roles.portrait);
+  return { focalMm, depth: m?.depth ?? Infinity, inFrame: Boolean(m?.inFrame), sharp: Boolean(m?.sharp) };
+}
+
+/** L'autre focale du défi, ou null pour une focale hors du défi. */
+export function otherPairFocal(focalMm: number): number | null {
+  if (focalMm === PAIR_FOCALS[0]) return PAIR_FOCALS[1];
+  if (focalMm === PAIR_FOCALS[1]) return PAIR_FOCALS[0];
+  return null;
+}
+
+/**
+ * Juge une vue du défi SIT-V2-02 avec la vue gardée à l'autre focale (kept, null s'il n'y en a pas). Rend les critères
+ * (aucun pour une étape, sans verdict) et la ligne du bulletin.
+ */
+export function judgeDistancePair(view: PortraitView, kept: PortraitView | null, reach: Reach): { criteria: Criterion[]; pair?: DistancePair } {
+  const other = otherPairFocal(view.focalMm);
+  if (other !== null && !kept) {
+    if (!Number.isFinite(view.depth)) return { criteria: [], pair: { kind: "unmeasured" } };
+    // Même taille si focale / profondeur est la même : profondeur à viser, et fenêtre de la tolérance.
+    const target = (view.depth * other) / view.focalMm;
+    const out = target / (1 - SIZE_TOLERANCE) < reach.min ? "near" : target / (1 + SIZE_TOLERANCE) > reach.max ? "far" : null;
+    return { criteria: [], pair: { kind: "step", focalMm: view.focalMm, depth: view.depth, otherFocalMm: other, target, out } };
+  }
+  const paired = other !== null && kept !== null;
+  const both = paired && view.inFrame && kept.inFrame && Number.isFinite(view.depth) && Number.isFinite(kept.depth);
+  // Rapport des tailles du visage, cette vue sur la vue gardée.
+  const ratio = both ? view.focalMm / view.depth / (kept.focalMm / kept.depth) : NaN;
+  const sizeValues: Record<string, number | string> = !paired ? {} : both ? { size: Math.round((ratio - 1) * 100) } : { outOfFrame: 1 };
+  const criteria: Criterion[] = [
+    { key: "focalPair", ok: paired, values: paired ? {} : { focal: view.focalMm }, notions: ["OPT-06"] },
+    { key: "sameSize", ok: both && Math.abs(ratio - 1) <= SIZE_TOLERANCE + 1e-9, values: sizeValues, notions: ["OPT-06"] },
+    { key: "eyeSharpBoth", ok: paired && view.inFrame && view.sharp && kept.inFrame && kept.sharp, values: {}, notions: ["MAP-06", "MAP-09", "NET-01"] },
+  ];
+  if (!paired || !Number.isFinite(view.depth) || !Number.isFinite(kept.depth)) return { criteria };
+  return { criteria, pair: { kind: "compare", keptFocalMm: kept.focalMm, keptDepth: kept.depth, focalMm: view.focalMm, depth: view.depth } };
+}
+
+/** Deux distances dites égales dans la ligne de comparaison : à moins de SAME_DISTANCE d'écart. */
+export function sameDistance(a: number, b: number): boolean {
+  return Math.abs(b / a - 1) < SAME_DISTANCE;
 }

@@ -1,7 +1,8 @@
-// Défis des trois situations de la V1 minimale et bulletin de la photo dans l'écran de revue (camera/bulletin.ts).
+// Défis des situations jouables (les trois de la V1 minimale, puis SIT-V2-02 depuis la version 1.0.130) et bulletin de la
+// photo dans l'écran de revue (camera/bulletin.ts).
 // Le défi se choisit dans la fenêtre « Défis » de l'en-tête ; le bulletin s'affiche sous chaque photo, défi ou non.
 
-import { BACKDROP_ID, CHALLENGES, type Bulletin, type ChallengeId, type Criterion } from "../camera/bulletin";
+import { BACKDROP_ID, CHALLENGES, sameDistance, type Bulletin, type ChallengeId, type Criterion } from "../camera/bulletin";
 import { sensorMmToPixels } from "../camera/optics";
 import { openDialog } from "./dialogs";
 import { t, type MessageKey } from "../texts";
@@ -26,6 +27,7 @@ const NOTION_TITLES: Record<string, string> = {
   "MVT-01": "Figer le mouvement",
   "NET-01": "Profondeur de champ",
   "NET-06": "Distance sujet-fond",
+  "OPT-06": "Perspective",
 };
 
 // Titre et but de chaque défi, clés de texts.ts. scripts/validate.py lit cette table ligne à ligne, comme NOTION_TITLES,
@@ -34,6 +36,7 @@ const CHALLENGE_KEYS: Record<ChallengeId, { title: MessageKey; goal: MessageKey 
   "SIT-01": { title: "challenge01Title", goal: "challenge01Goal" },
   "SIT-05": { title: "challenge05Title", goal: "challenge05Goal" },
   "SIT-06": { title: "challenge06Title", goal: "challenge06Goal" },
+  "SIT-V2-02": { title: "challengeV202Title", goal: "challengeV202Goal" },
 };
 
 const CRITERION_KEYS: Record<Criterion["key"], MessageKey> = {
@@ -44,6 +47,9 @@ const CRITERION_KEYS: Record<Criterion["key"], MessageKey> = {
   runnerSharp: "critDogSharp",
   runnerFrozen: "critDogFrozen",
   exposure: "critExposure",
+  focalPair: "critFocalPair",
+  sameSize: "critSameSize",
+  eyeSharpBoth: "critEyeSharpBoth",
 };
 
 interface ChallengeElements {
@@ -57,6 +63,8 @@ export class ChallengePicker {
 
   constructor(
     private readonly el: ChallengeElements,
+    /** Appelée au départ et à chaque choix, avec le défi choisi (main.ts : Sophia tient la pose dans SIT-V2-02). */
+    private readonly onChange: (id: ChallengeId | null) => void = () => undefined,
   ) {
     try {
       const saved = window.localStorage.getItem(STORAGE_KEY);
@@ -100,9 +108,11 @@ export class ChallengePicker {
           // Sans stockage, le choix vaut pour la page en cours.
         }
         this.update();
+        this.onChange(this.active);
       });
     }
     this.update();
+    this.onChange(this.active);
   }
 
   current(): ChallengeId | null {
@@ -119,7 +129,8 @@ export class ChallengePicker {
     const dialog = this.el.dialog;
     for (const id of CHALLENGES) {
       const label = dialog.querySelector(`#challenge-${id}-label`)!;
-      label.textContent = `${id} · ${tr(CHALLENGE_KEYS[id].title)}\u00a0: ${tr(CHALLENGE_KEYS[id].goal)}`;
+      // Le titre se sépare du but par un tiret : celui de SIT-V2-02 contient déjà un deux-points (version 1.0.130).
+      label.textContent = `${id} · ${tr(CHALLENGE_KEYS[id].title)} — ${tr(CHALLENGE_KEYS[id].goal)}`;
     }
     // Trois boutons « Fiche » : chacun son nom, le texte affiché puis la situation (constat INT-19 de l'audit, point 7,
     // version 0.4.7).
@@ -198,18 +209,50 @@ export function renderBulletin(
     const verdict = tr(m.frozen ? "bulletinFrozen" : "bulletinTrail");
     lines.push({ text: `${name(m.id)}\u00a0: ${tr("bulletinTrailIs")} ${decimal(m.trailPx)} px, ${verdict} (${tr("bulletinLimit")} ${decimal(limitPx)} px)` });
   }
-  if (extra.challenge) {
+  // Défi SIT-V2-02 (version 1.0.130) : distances au centième sous 10 m, pour que le rapport, au dixième, se lise par elles.
+  const fill = (key: MessageKey, values: Record<string, string>) => tr(key).replace(/\{(\w+)\}/g, (all, k: string) => values[k] ?? all);
+  const near = (value: number) => (value < 10 ? decimal(value, 2) : decimal(value));
+  const pair = bulletin.pair;
+  if (extra.challenge && pair?.kind === "step") {
+    lines.push({ text: `${tr("challengeShort")} ${extra.challenge} · ${tr(CHALLENGE_KEYS[extra.challenge].title)} — ${tr("challengeStep")}` });
+    const farther = pair.otherFocalMm > pair.focalMm;
+    const values = {
+      f1: String(pair.focalMm),
+      d1: near(pair.depth),
+      f2: String(pair.otherFocalMm),
+      d2: near(pair.target),
+      r: decimal(farther ? pair.otherFocalMm / pair.focalMm : pair.focalMm / pair.otherFocalMm),
+    };
+    const key = pair.out === "near" ? "bulletinStepOutFarther" : pair.out === "far" ? "bulletinStepOutCloser" : farther ? "bulletinStepFarther" : "bulletinStepCloser";
+    lines.push({ text: fill(key, values) });
+  } else if (extra.challenge && pair?.kind === "unmeasured") {
+    lines.push({ text: `${tr("challengeShort")} ${extra.challenge} · ${tr(CHALLENGE_KEYS[extra.challenge].title)} — ${tr("challengeStep")}` });
+    lines.push({ text: tr("bulletinStepUnmeasured") });
+  } else if (extra.challenge) {
     const keys = CHALLENGE_KEYS[extra.challenge];
     const passed = bulletin.criteria.every((c) => c.ok);
     lines.push({
-      text: `${tr("challengeShort")} ${extra.challenge} · ${tr(keys.title)}\u00a0: ${tr(passed ? "challengePassed" : "challengeRetry")}`,
+      text: `${tr("challengeShort")} ${extra.challenge} · ${tr(keys.title)} — ${tr(passed ? "challengePassed" : "challengeRetry")}`,
       className: passed ? "passed" : "failed",
     });
+    if (pair?.kind === "compare") {
+      const ratio = pair.depth / pair.keptDepth;
+      const values = { f1: String(pair.keptFocalMm), d1: near(pair.keptDepth), f2: String(pair.focalMm), d2: near(pair.depth), d: near(pair.depth), r: decimal(ratio >= 1 ? ratio : 1 / ratio) };
+      const key = sameDistance(pair.keptDepth, pair.depth) ? "bulletinCompareSame" : ratio > 1 ? "bulletinCompareFarther" : "bulletinCompareCloser";
+      lines.push({ text: fill(key, values) });
+    }
     for (const c of bulletin.criteria) {
       let detail = "";
       if (typeof c.values.depth === "number" && Number.isFinite(c.values.depth)) detail = ` (${metres(c.values.depth)})`;
       if (typeof c.values.px === "number" && Number.isFinite(c.values.px)) detail = ` (${decimal(c.values.px)} px)`;
       if (typeof c.values.ev === "number" && Number.isFinite(c.values.ev)) detail = ` (${ev(c.values.ev)})`;
+      if (typeof c.values.focal === "number") detail = ` (${fill("critFocalThis", { f: String(c.values.focal) })})`;
+      if (c.values.outOfFrame) detail = ` (${tr("critSizeOut")})`;
+      if (typeof c.values.size === "number") {
+        const p = Math.abs(c.values.size);
+        const key = c.ok ? "critSizeSame" : c.values.size < 0 ? "critSizeSmaller" : "critSizeLarger";
+        detail = ` (${fill(key, { p: String(p) })})`;
+      }
       const names = String(c.values.sharp ?? c.values.missed ?? "")
         .split(", ")
         .filter(Boolean)

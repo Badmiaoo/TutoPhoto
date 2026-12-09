@@ -2907,7 +2907,7 @@ async function runProfile(browser, name, base, say, report) {
         );
         check(
           "défi SIT-05 : groupe net, exposition à +0,2 IL, réussi",
-          /Défi SIT-05 · Photo de groupe\u00a0: réussi/.test(group) && /Réussi\u00a0: exposition à 1\/3 d'IL près de l'exposition correcte \(seuil approché\) \(\+0,2 IL\)/.test(group),
+          /Défi SIT-05 · Photo de groupe — réussi/.test(group) && /Réussi\u00a0: exposition à 1\/3 d'IL près de l'exposition correcte \(seuil approché\) \(\+0,2 IL\)/.test(group),
           group.split("\n").filter((l) => /Défi|Réussi|Manqué/.test(l)).join(" | "),
         );
         // Zone automatique, détection des yeux : le point visé est l'œil sur lequel l'autofocus a fait le point, ramené
@@ -2954,7 +2954,7 @@ async function runProfile(browser, name, base, say, report) {
         await clicks('[data-dial="aperture"][data-step="-1"]', 9);
         check(
           "défi SIT-01 à f/22 : fond encore net, à reprendre",
-          /Défi SIT-01 · .*\u00a0: à reprendre/.test(portrait) &&
+          /Défi SIT-01 · .* — à reprendre/.test(portrait) &&
             /Manqué\u00a0: fond derrière Sophia hors de la zone nette\u00a0: encore net\u00a0: .*le fond photo/.test(portrait) &&
             /Manqué\u00a0: exposition à 1\/3 d'IL près de l'exposition correcte \(seuil approché\) \(−2,8 IL\)/.test(portrait) &&
             /À revoir\u00a0: NET-01.*MES-09 Posemètre en manuel/.test(portrait),
@@ -2973,6 +2973,76 @@ async function runProfile(browser, name, base, say, report) {
         await page.check('#af-dialog input[name="focusMode"][value="single"]');
         await page.check('#af-dialog input[name="areaMode"][value="point"]');
         await page.click("#af-close");
+      },
+    },
+    {
+      id: "portrait-distance",
+      name: "défi SIT-V2-02",
+      simulator: true,
+      photo: true,
+      // Défi SIT-V2-02 (version 1.0.130) : mode Av à f/4 avec l'ISO auto (exposition à −0,2 IL, critère réussi), AF Servo,
+      // zone automatique, détection des yeux. Au 85 mm depuis le départ, Sophia, qui tient la pose, est à 6,57 m : sans
+      // photo gardée, le bulletin donne une étape et la distance du 24 mm, 6,57 × 24 / 85 ≈ 1,85 m. Au 24 mm, « Avancer »
+      // (10 cm par toucher, le long de la visée) amène l'appareil à cette distance à 5 cm près, dans la fenêtre des 10 %
+      // (1,68 à 2,06 m) : le défi est réussi, et la ligne de comparaison dit « 3,5 fois plus près ».
+      start: () => ({ exposureMode: "A", autoIso: true, aperture: 9, focalIndex: 6, focusMode: "continuous", areaMode: "auto", detection: "faceEye", previewDepthOfField: false }),
+      run: async () => {
+        const topCollapsed = !(await page.locator("#top-view-map").isVisible());
+        if (topCollapsed) await page.click("#top-view-toggle");
+        await page.click("#challenge-button");
+        await page.check('#challenge-dialog input[name="challenge"][value="SIT-V2-02"]');
+        await page.click("#challenge-close");
+        const badgeDistance = () =>
+          page.evaluate(() => {
+            const m = /([\d,]+)\sm$/.exec((document.getElementById("af-badge").textContent ?? "").trim());
+            return m ? Number(m[1].replace(",", ".")) : NaN;
+          });
+        await page
+          .waitForFunction(() => /^Servo · Zone complète · œil · /.test(document.getElementById("af-badge").textContent), null, { timeout: 30000 })
+          .catch(() => undefined);
+        const shoot = async (suffix) => {
+          await g.tapElement("#shutter-button");
+          await page.waitForFunction(() => !document.getElementById("review").hidden && document.getElementById("progress").hidden && !document.getElementById("review-bulletin").hidden, null, { timeout: 300000 });
+          const text = await page.evaluate(() => document.getElementById("review-bulletin").innerText);
+          if (outDir) await page.screenshot({ path: path.join(outDir, `${name}-defi-SIT-V2-02-${suffix}.png`), timeout: 120000 });
+          await page.click("#review-back");
+          return text;
+        };
+        const first = await shoot("85mm");
+        const step = /Photo au 85 mm gardée, Sophia à ([\d,]+) m\. Pour le même cadrage au 24 mm, place-toi à ([\d,]+) m de son œil \(3,5 fois plus près\)/.exec(first);
+        const d85 = step ? Number(step[1].replace(",", ".")) : NaN;
+        const target = step ? Number(step[2].replace(",", ".")) : NaN;
+        check(
+          "défi SIT-V2-02, au 85 mm : étape 1 sur 2 et distance du 24 mm",
+          /Défi SIT-V2-02 · Portrait\u00a0: choisir sa distance — étape 1 sur 2/.test(first) && d85 > 6.3 && d85 < 6.9 && Math.abs(target - (d85 * 24) / 85) < 0.011 && !/Réussi|Manqué/.test(first),
+          first.split("\n").filter((l) => /Défi|Photo au|Réussi|Manqué/.test(l)).join(" | "),
+        );
+        await clicks('[data-dial="focal"][data-step="-1"]', 5);
+        const steps = Number.isFinite(target) ? Math.round((d85 - target) / 0.1) : 0;
+        await clicks("#top-view-forward", steps);
+        await page
+          .waitForFunction(() => /\b1,[6-9]\sm$/.test((document.getElementById("af-badge").textContent ?? "").trim()), null, { timeout: 30000 })
+          .catch(() => undefined);
+        const near = await badgeDistance();
+        const second = await shoot("24mm");
+        check(
+          "défi SIT-V2-02, au 24 mm après « Avancer » : même taille, réussi",
+          /Défi SIT-V2-02 · Portrait\u00a0: choisir sa distance — réussi/.test(second) &&
+            /au 24 mm sur celle-ci\u00a0: 3,5 fois plus près\. Rapporté à elle, le fond photo est 3,5 fois plus petit\./.test(second) &&
+            /Réussi\u00a0: visage de Sophia à la même taille sur les deux photos, à 10\u00a0% près \(écart de \d\u00a0%\)/.test(second) &&
+            /Réussi\u00a0: œil de Sophia dans le cadre et dans la zone nette sur les deux photos/.test(second),
+          `« Avancer » × ${steps}, pastille à ${near} m ; ${second.split("\n").filter((l) => /Défi|Sophia à|Réussi|Manqué/.test(l)).join(" | ")}`,
+        );
+        await page.click("#challenge-button");
+        await page.check('#challenge-dialog input[name="challenge"][value="none"]');
+        await page.click("#challenge-close");
+        await page.click("#top-view-reset");
+        await clicks('[data-dial="focal"][data-step="1"]', 5);
+        await page.click("#af-button");
+        await page.check('#af-dialog input[name="focusMode"][value="single"]');
+        await page.check('#af-dialog input[name="areaMode"][value="point"]');
+        await page.click("#af-close");
+        if (topCollapsed) await page.click("#top-view-toggle");
       },
     },
     {

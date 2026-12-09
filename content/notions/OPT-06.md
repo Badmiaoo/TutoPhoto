@@ -11,7 +11,8 @@
 
 ## Simulateur
 
-- **Se déplacer.** La vue de dessus déplace l'appareil : touche la carte, il va au point touché, ramené dans la zone permise ; son orientation ne change pas. Il ne s'approche pas de Sophia à moins de 1,6 m.
+- **Se déplacer.** La vue de dessus déplace l'appareil : touche la carte, il va au point touché, ramené dans la zone permise ; son orientation ne change pas. « Avancer » et « Reculer », sous la carte, le déplacent de 10 cm le long de la visée. Il ne s'approche pas de Sophia à moins de 1,6 m.
+- **Le défi SIT-V2-02** fait cet exercice au 24 et au 85 mm : Sophia y tient la pose, et le bulletin juge si son visage a la même taille sur les deux photos, à 10 % près (un seuil choisi par TutoPhoto).
 - **Une approximation.** Le fond est une photo à 360°, prise d'un seul point et placée à 500 m : ses arbres et ses bâtiments ne changent pas de perspective quand l'appareil se déplace, comme s'ils étaient très loin. Leur taille dans le cadre ne dépend donc que de la focale, alors qu'un vrai fond, à quelques dizaines de mètres, grandirait un peu moins quand tu recules (section « Explication »). Les personnages, le banc et la poubelle, eux, sont en 3D et suivent la perspective réelle.
 
 ## Exercice
