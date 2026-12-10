@@ -79,7 +79,9 @@ jobs:
     needs: chemins
     if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    # 80 min depuis la version 1.0.131 (60 avant) : pour la pull request 264, le profil ordinateur a duré 56 min ; pour
+    # la 265, le profil Android a été arrêté à 60 min, à quatre étapes de la fin.
+    timeout-minutes: 80
     strategy:
       fail-fast: false # un profil en échec n'arrête pas les autres
       matrix:

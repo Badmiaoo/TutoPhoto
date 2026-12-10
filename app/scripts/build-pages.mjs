@@ -164,6 +164,8 @@ function prefetchFiles() {
   const files = [
     ...assets.map((path) => ({ url: path, bytes: statSync(join(dist, path)).size })),
     { url: "scenes/parc/scene.json", bytes: statSync(manifestPath).size },
+    // Un élément chargé à la demande (on_demand, le photographe du défi SIT-28) est téléchargé aussi : le simulateur le
+    // charge au premier choix du défi.
     ...manifest.assets
       .flatMap((asset) => asset.files)
       .filter((f) => !f.path.endsWith(".txt"))

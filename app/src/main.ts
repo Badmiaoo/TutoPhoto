@@ -104,9 +104,16 @@ function loadingProgress(): string {
 // Les textes de licence du manifeste (license.txt) ne sont pas chargés par la scène : comptés, ils restaient « en
 // attente » pour toujours, et « préparation » ne s'affichait jamais (corrigé en version 0.3.55 ; constaté dans
 // Chromium : après le chargement, ces fichiers sont les seuls absents de la Resource Timing API). Même règle que le
-// pré-téléchargement de l'accueil (app/scripts/build-pages.mjs).
+// pré-téléchargement de l'accueil (app/scripts/build-pages.mjs). Un élément chargé à la demande (on_demand, le
+// photographe du défi SIT-28 ; version 1.0.131) n'est pas compté ici : il ne se charge pas avec la scène.
 manifest
-  .then((m) => (sceneFiles = m.assets.flatMap((asset) => asset.files ?? []).filter((f) => !f.path.endsWith(".txt"))))
+  .then(
+    (m) =>
+      (sceneFiles = m.assets
+        .filter((asset) => !asset.on_demand)
+        .flatMap((asset) => asset.files ?? [])
+        .filter((f) => !f.path.endsWith(".txt"))),
+  )
   .catch(() => undefined);
 // Mise à jour de la progression chaque seconde, tant que la scène se charge.
 const loadingTimer = window.setInterval(() => {
@@ -422,7 +429,7 @@ function startSimulator(engine: Engine): void {
   const fullTextureSize = caps.maxTextureSize;
   const lightTextures = lightTexturesRequested(window.location.search);
   if (lightTextures) caps.maxTextureSize = Math.min(fullTextureSize, LIGHT_TEXTURE_SIZE);
-  const { scene, camera, ready, filesSettled, time, subjects, eye, description } = createScene(engine, canvas);
+  const { scene, camera, ready, filesSettled, time, subjects, eye, description, photographer } = createScene(engine, canvas);
   if (lightTextures) {
     void filesSettled.then(() => {
       caps.maxTextureSize = fullTextureSize;
@@ -500,7 +507,12 @@ function startSimulator(engine: Engine): void {
     { button: element<HTMLButtonElement>("challenge-button"), dialog: element<HTMLDialogElement>("challenge-dialog") },
     // Défi SIT-V2-02 : Sophia tient la pose, pour que deux photos prises à deux instants montrent le même visage
     // (version 1.0.130 ; PARK.portraitPose, scene.ts).
-    (id) => time.holdPose(description.roles.portrait, id === "SIT-V2-02" ? description.portraitPose : null),
+    // Défi SIT-28 : le modèle du photographe se charge au premier choix du défi, pas avec la scène (version 1.0.131) ; un
+    // échec est redit par la photo, qui l'attend.
+    (id) => {
+      time.holdPose(description.roles.portrait, id === "SIT-V2-02" ? description.portraitPose : null);
+      if (id === "SIT-28") photographer.load().catch(() => undefined);
+    },
   );
   shutter = new Shutter(
     engine,
@@ -539,6 +551,7 @@ function startSimulator(engine: Engine): void {
     subjects,
     description,
     () => challenges?.current() ?? null,
+    photographer,
     // Affichages de l'écran de revue (version 0.3.57) : photo seule, histogrammes, hautes lumières.
     new ReviewInfo(
       {
@@ -589,6 +602,7 @@ function startSimulator(engine: Engine): void {
     autofocus,
     panel,
     subjects,
+    () => (challenges?.current() === "SIT-28" ? photographer : null),
     {
       root: element("top-view"),
       toggle: element<HTMLButtonElement>("top-view-toggle"),

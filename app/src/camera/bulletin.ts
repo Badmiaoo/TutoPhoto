@@ -51,8 +51,8 @@ import { Vector3, type Matrix } from "@babylonjs/core/Maths/math.vector";
 import { GREEN, noiseLevel, signalToNoise, type NoiseLevel, type NoiseParameters } from "./noiseModel";
 import { blurLimitMm, onSensor, sensorMmToPixels, sensorPosition, sensorVelocity, sharpZone, trailMm, type FramePoint } from "./optics";
 
-export type ChallengeId = "SIT-01" | "SIT-05" | "SIT-06" | "SIT-V2-02";
-export const CHALLENGES: readonly ChallengeId[] = ["SIT-01", "SIT-05", "SIT-06", "SIT-V2-02"];
+export type ChallengeId = "SIT-01" | "SIT-05" | "SIT-06" | "SIT-V2-02" | "SIT-28";
+export const CHALLENGES: readonly ChallengeId[] = ["SIT-01", "SIT-05", "SIT-06", "SIT-V2-02", "SIT-28"];
 
 /** Sujet de la scène à l'instant de la vue : position (yeux ou centre) et vitesse, dans la scène. */
 export interface SceneThing {
@@ -100,6 +100,8 @@ export interface ChallengeRoles {
   group: readonly string[];
   /** Sujet qui court (SIT-06) : dans le cadre, dans la zone nette et figé. */
   runner: string;
+  /** Le photographe, toi (SIT-28) : sur la photo au retardateur, ses yeux dans le cadre et dans la zone nette. */
+  self: string;
 }
 
 /** Ce que les défis demandent à la scène : ses rôles, et la distance où se voit son fond photo à 360°. */
@@ -124,7 +126,10 @@ export interface Criterion {
     | "exposure"
     | "focalPair"
     | "sameSize"
-    | "eyeSharpBoth";
+    | "eyeSharpBoth"
+    | "timer"
+    | "youInFrame"
+    | "youSharp";
   ok: boolean;
   /** Valeurs à afficher. */
   values: Record<string, number | string>;
@@ -257,13 +262,41 @@ export function judgeChallenge(id: ChallengeId, b: Bulletin, scene: ChallengeSce
     const missed = group.filter((m) => !m || !m.inFrame || !m.sharp).map((m) => m?.id ?? "?");
     return [{ key: "groupSharp", ok: missed.length === 0, values: { missed: missed.join(", ") }, notions: ["NET-01", "MAP-05", "MAP-09"] }];
   }
-  // SIT-V2-02 se juge avec la photo gardée à l'autre focale : judgeDistancePair, appelée par ui/shutter.ts.
-  if (id === "SIT-V2-02") return [];
+  // SIT-V2-02 se juge avec la photo gardée à l'autre focale (judgeDistancePair), SIT-28 avec le mode de déclenchement
+  // (judgeSelfPortrait) : ui/shutter.ts les appelle.
+  if (id === "SIT-V2-02" || id === "SIT-28") return [];
   const runner = get(roles.runner);
   return [
     { key: "runnerInFrame", ok: Boolean(runner?.inFrame), values: {}, notions: ["MAP-04", "BOI-12"] },
     { key: "runnerSharp", ok: Boolean(runner?.inFrame && runner.sharp), values: { depth: runner?.depth ?? NaN }, notions: ["MAP-04", "MAP-05", "NET-01"] },
     { key: "runnerFrozen", ok: Boolean(runner?.frozen), values: { px: runner?.trailPx ?? NaN }, notions: ["MVT-01", "BOI-08", "MES-10"] },
+  ];
+}
+
+// Défi SIT-28, « Autoportrait au retardateur » (version 1.0.131 ; docs/specifications/situations-jouables.md, section 4,
+// simplifiée) : toi devant le banc, sur une photo prise au retardateur, tes yeux dans le cadre et dans la zone nette.
+// Tu n'es sur la photo qu'au retardateur : hors du retardateur, tu restes derrière l'appareil, et les deux critères qui
+// te jugent sont manqués d'office ; hors du cadre, tu n'es pas jugé sur la netteté. Sources des critères : « Utilisez le
+// retardateur si vous souhaitez apparaître sur la photo » (manuel de l'EOS R50, « Utilisation du retardateur »
+// [canon-eos-r50-self-timer-fr]) ; cadre et netteté jugés comme le sujet des autres défis (en tête). La part « bien
+// cadré » de l'intention n'est jugée que par « dans le cadre » : aucune source lue ne donne une règle de cadrage.
+
+/**
+ * Critères du défi SIT-28, sur une vue déjà mesurée : timer, la vue a été prise au retardateur ; focusDistance, la
+ * distance de mise au point de la photo, que le détail du dernier critère donne avec la tienne.
+ */
+export function judgeSelfPortrait(b: Bulletin, roles: ChallengeRoles, timer: boolean, focusDistance: number): Criterion[] {
+  const me = timer ? b.measures.find((m) => m.id === roles.self) : undefined;
+  const inFrame = Boolean(me?.inFrame);
+  return [
+    { key: "timer", ok: timer, values: {}, notions: ["BOI-12"] },
+    { key: "youInFrame", ok: inFrame, values: me ? {} : { absent: 1 }, notions: ["MAP-08"] },
+    {
+      key: "youSharp",
+      ok: Boolean(inFrame && me?.sharp),
+      values: inFrame && me ? { you: me.depth, focus: focusDistance } : {},
+      notions: ["MAP-08", "MAP-04", "NET-01"],
+    },
   ];
 }
 

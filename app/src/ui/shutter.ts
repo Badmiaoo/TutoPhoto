@@ -34,6 +34,7 @@ import {
   judgeChallenge,
   judgeDistancePair,
   judgeExposure,
+  judgeSelfPortrait,
   measureShot,
   otherPairFocal,
   portraitView,
@@ -45,7 +46,7 @@ import {
 } from "../camera/bulletin";
 import { MOVE_AREA } from "./topView";
 import type { FaceSubject } from "../camera/faces";
-import { EYE_HEIGHT, LANDMARKS, type SceneDescription } from "../scene";
+import { EYE_HEIGHT, LANDMARKS, type Photographer, type SceneDescription } from "../scene";
 import { renderBulletin } from "./challenges";
 import type { ReviewInfo } from "./reviewInfo";
 
@@ -102,6 +103,8 @@ interface Shot {
   /** Bulletin de la vue (camera/bulletin.ts), bruit mesuré sur sa photo compris, et défi en cours. */
   bulletin: Bulletin;
   challenge: ChallengeId | null;
+  /** Défi SIT-28 : vue prise au retardateur, le photographe à sa place, tourné vers ce point du sol ; sinon null. */
+  self: { x: number; z: number } | null;
 }
 
 /** Fenêtre affichée par la loupe, dans l'image à la définition du capteur. */
@@ -206,6 +209,8 @@ export class Shutter {
     /** Ce que la scène dit d'elle-même (scene.ts, PARK) : quel sujet tient chaque rôle des défis, noms du bulletin. */
     private readonly description: SceneDescription,
     private readonly challenge: () => ChallengeId | null,
+    /** Le photographe du défi SIT-28 (scene.ts) : sur les photos prises au retardateur dans ce défi. */
+    private readonly photographer: Photographer,
     private readonly info: ReviewInfo,
     /** État du chargement : un fichier en échec (failed), et la scène toujours pas prête après (stuck). */
     private readonly sceneState: () => { failed: boolean; stuck: boolean },
@@ -447,9 +452,22 @@ export class Shutter {
     return Math.max(1 / mode.fps, this.panel.current().shutterSeconds);
   }
 
-  /** Retardateur : compte à rebours en secondes, puis une vue. */
+  /**
+   * Retardateur : compte à rebours en secondes, puis une vue. Dans le défi SIT-28 (version 1.0.131), tu quittes
+   * l'appareil pendant le compte : il ne se tourne, ne se déplace et ne se règle plus jusqu'à la fin du calcul (réglages
+   * grisés, commandes de la caméra détachées), et le modèle du photographe se charge s'il ne l'est pas encore. Choix de
+   * TutoPhoto, non sourcé : rien n'empêche de toucher un vrai appareil pendant le compte ; c'est l'usage qui veut qu'on
+   * ne le touche plus.
+   */
   private startCountdown(delay: number): void {
     let left = delay;
+    const alone = this.challenge() === "SIT-28";
+    if (alone) {
+      this.panel.setEnabled(false);
+      this.camera.detachControl();
+      this.camera.cameraRotation.set(0, 0);
+      this.photographer.load().catch(() => undefined);
+    }
     const show = () => (this.el.button.textContent = `${t("timerCountdown")} ${left} s`);
     show();
     // Pas de loupe pendant le compte (magnify) : la consigne « Touche la photo… » est masquée jusqu'à la fin du compte
@@ -465,7 +483,13 @@ export class Shutter {
       this.countdown = null;
       this.el.button.textContent = t("shutterButton");
       this.el.reviewHint.hidden = this.el.reviewImage.hidden;
-      void this.shootSeries([{ t0: this.time.now(), rotation: this.camera.rotation.clone() }], null);
+      void this.shootSeries([{ t0: this.time.now(), rotation: this.camera.rotation.clone() }], null, true).finally(() => {
+        // Vue refusée avant tout calcul (contexte perdu, scène en échec) : l'appareil se reprend en main.
+        if (alone && !this.panel.isEnabled() && !this.busy) {
+          this.panel.setEnabled(true);
+          this.camera.attachControl(this.el.canvas, true);
+        }
+      });
     };
     this.countdown = window.setTimeout(tick, 1000);
   }
@@ -473,9 +497,11 @@ export class Shutter {
   /**
    * Calcule les vues aux instants donnés. Mise au point : verrou AF-S tel quel ; sinon mesure à l'instant de
    * la vue (horloge figée, appareil orienté comme alors), avec le mode de zone, puis verrou en AF-S. Si la
-   * mesure échoue, la photo mesure elle-même la distance au point. resumeAt : instant où l'horloge repart.
+   * mesure échoue, la photo mesure elle-même la distance au point. resumeAt : instant où l'horloge repart. timer : vues
+   * prises au retardateur ; dans le défi SIT-28, le photographe est alors sur la photo, à sa place (scene.ts), montré
+   * seulement pendant le calcul de la photo, après la mesure de la mise au point, qui se fait donc sans lui.
    */
-  private async shootSeries(moments: Moment[], resumeAt: number | null): Promise<void> {
+  private async shootSeries(moments: Moment[], resumeAt: number | null, timer = false): Promise<void> {
     if (this.busy || this.shooting || this.refusedForCapabilities()) return;
     // Refus immédiat (relecture du Sujet 10) : contexte perdu, ou scène en échec restée pas prête 20 s après l'arrivée
     // ou l'échec du dernier fichier ; la photo aurait été noire, ou aurait attendu 20 s pour échouer.
@@ -489,9 +515,11 @@ export class Shutter {
     const { focusMode, areaMode } = this.settings.all();
     const current = this.camera.rotation.clone();
     const challenge = this.challenge();
+    const selfPortrait = challenge === "SIT-28" && timer;
     const shots: Shot[] = [];
     let failure: unknown = null;
     try {
+      if (selfPortrait) await this.photographer.load();
       await this.autofocus.settled();
       for (let i = 0; i < moments.length; i++) {
         const moment = moments[i];
@@ -503,6 +531,9 @@ export class Shutter {
         if (!focusLocked) measured = await this.autofocus.measureNow();
         else this.scene.render();
         const snapshot = this.snapshot();
+        // Défi SIT-28 : le photographe, tourné vers l'appareil, à sa place pour la photo et pour le bulletin.
+        const self = selfPortrait ? { x: this.camera.position.x, z: this.camera.position.z } : null;
+        if (self) snapshot.things.push({ id: this.description.roles.self, points: this.photographer.eyesToward(self.x, self.z), velocity: Vector3.Zero() });
         // Point visé, où la photo mesure le bruit du bulletin : œil, visage, sujet le plus proche ou point touché de la
         // zone automatique, là où le viseur en montre le repère, sinon point de mise au point (version 0.4.20).
         const aimed = areaMode === "auto" ? this.autofocus.target() : null;
@@ -520,7 +551,10 @@ export class Shutter {
           aim: aimed ? this.panel.canvasToFrame(aimed.point) : this.panel.focusPointInFrame(),
         };
         const series = moments.length > 1 ? { index: i, count: moments.length } : null;
-        const photo = await this.compute(request, series ? `${t("computingFrame")} ${i + 1}/${moments.length}…` : t("computing"));
+        this.photographer.show(self);
+        const photo = await this.compute(request, series ? `${t("computingFrame")} ${i + 1}/${moments.length}…` : t("computing")).finally(() =>
+          this.photographer.show(null),
+        );
         if (focusMode === "single" && !focusLocked) this.autofocus.lockAt(photo.focusDistance);
         const target = areaMode === "auto" ? (this.autofocus.target()?.kind ?? null) : null;
         const frame = series ? { ...series, offset: moment.t0 - moments[0].t0 } : null;
@@ -546,13 +580,18 @@ export class Shutter {
           bulletin.criteria = judged.criteria.length > 0 ? [...judged.criteria, judgeExposure(Math.log2(settings.exposure))] : [];
           bulletin.pair = judged.pair;
           if (other !== null && Number.isFinite(view.depth)) this.keptPortraits.set(settings.focalMm, view);
+        } else if (challenge === "SIT-28") {
+          bulletin.criteria = [
+            ...judgeSelfPortrait(bulletin, this.description.roles, timer, photo.focusDistance),
+            judgeExposure(Math.log2(settings.exposure)),
+          ];
         } else if (challenge) {
           bulletin.criteria = [
             ...judgeChallenge(challenge, bulletin, { roles: this.description.roles, backdropDistanceM: this.ground.domeRadius }),
             judgeExposure(Math.log2(settings.exposure)),
           ];
         }
-        shots.push({ settings, request, photo, focusMode, areaMode, focusLocked, target, frame, bulletin, challenge });
+        shots.push({ settings, request, photo, focusMode, areaMode, focusLocked, target, frame, bulletin, challenge, self });
       }
     } catch (error) {
       this.report(error);
@@ -724,11 +763,13 @@ export class Shutter {
     try {
       // Loupe dont la vue a changé : son calcul s'arrête au point de progression suivant, et le viseur revient
       // (relecture du Sujet 11, constat B2 ; avant, il restait sous la bande de calcul jusqu'à la fin de la loupe).
+      // Défi SIT-28 : le photographe revient à sa place pour la loupe d'une vue où il était.
+      this.photographer.show(shot.self);
       const photo = await this.compute(
         { ...shot.request, view: { longSide: Math.round(pixels.long), crop: { left, top, width, height } }, replay: shot.photo.replay },
         t("computingLoupe"),
         () => this.view !== view,
-      );
+      ).finally(() => this.photographer.show(null));
       // La vue a changé pendant le calcul (écran de revue fermé, autre vue, photo entière) : la loupe est jetée.
       if (this.view !== view) {
         URL.revokeObjectURL(photo.url);

@@ -530,6 +530,19 @@ body.start-failed .diagnostic-view {
   stroke-width: 0.15;
 }
 
+/* Défi SIT-28 : ta place, devant le banc, en cercle pointillé (version 1.0.131). */
+.top-things .place {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 0.1;
+  stroke-dasharray: 0.2 0.15;
+}
+
+.top-things .place.sharp {
+  stroke: #3ddc4a;
+  stroke-width: 0.15;
+}
+
 /* Réglage choisi par l'appareil (vitesse en A, ouverture en S, ISO auto). */
 .dial-row output.by-camera {
   font-style: italic;

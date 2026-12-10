@@ -4,7 +4,9 @@
   "situations": [
     "SIT-01",
     "SIT-05",
-    "SIT-06"
+    "SIT-06",
+    "SIT-V2-02",
+    "SIT-28"
   ],
   "assets": [
     {
@@ -344,6 +346,47 @@
           "bytes": 85295,
           "sha256": "a12c6f4675b954e6686540423280045f04a006544f699c10877e168e7f79d8c4",
           "origin": "https://sketchfab.com/3d-models/alaskan-malamute-dog-93ace661ef72455d9bcd0f8c9d4880f3"
+        }
+      ]
+    },
+    {
+      "id": "eric_rigged_001",
+      "title": "Eric Rigged 001 - Rigged 3D Business Man",
+      "role": "Toi, le photographe (défi SIT-28)",
+      "authors": [
+        "Renderpeople"
+      ],
+      "source": "https://sketchfab.com/3d-models/eric-rigged-001-rigged-3d-business-man-a46bc9f67aaa415bb4f3241eef900e7f",
+      "license": "CC-BY-4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "license_checked_at": "https://api.sketchfab.com/v3/models/a46bc9f67aaa415bb4f3241eef900e7f",
+      "verified": "2026-12-09",
+      "on_demand": true,
+      "changes": "Texture de couleur réduite de 8192 à 2048 px de côté ; texture de relief (normal map) retirée ; bras baissés dans le simulateur par son squelette.",
+      "files": [
+        {
+          "path": "eric_rigged_001/license.txt",
+          "bytes": 792,
+          "sha256": "262c1efa4728a9577325a433fa3c7c0bb910f2c958dea149b9c71152adfc98ca",
+          "origin": "https://sketchfab.com/3d-models/eric-rigged-001-rigged-3d-business-man-a46bc9f67aaa415bb4f3241eef900e7f"
+        },
+        {
+          "path": "eric_rigged_001/scene.bin",
+          "bytes": 1075376,
+          "sha256": "fc368c507bb9aff4b6c4971035551bd9bed8f5e860deb97088c7016f40b9b557",
+          "origin": "https://sketchfab.com/3d-models/eric-rigged-001-rigged-3d-business-man-a46bc9f67aaa415bb4f3241eef900e7f"
+        },
+        {
+          "path": "eric_rigged_001/scene.gltf",
+          "bytes": 36456,
+          "sha256": "69f580193cc3358a200b490c41936a2fd30d98eb3e66967a2492056e0727539a",
+          "origin": "https://sketchfab.com/3d-models/eric-rigged-001-rigged-3d-business-man-a46bc9f67aaa415bb4f3241eef900e7f"
+        },
+        {
+          "path": "eric_rigged_001/textures/rp_eric_rigged_001_mat_baseColor.jpeg",
+          "bytes": 508200,
+          "sha256": "5cf3f6241887e293d0e1a0eed0f42685b30c875f21a637acef8cdfd00aa191ff",
+          "origin": "https://sketchfab.com/3d-models/eric-rigged-001-rigged-3d-business-man-a46bc9f67aaa415bb4f3241eef900e7f"
         }
       ]
     }

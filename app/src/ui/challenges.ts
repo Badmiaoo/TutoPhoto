@@ -20,6 +20,7 @@ const NOTION_TITLES: Record<string, string> = {
   "MAP-04": "AF ponctuel ou continu",
   "MAP-05": "Modes de zone AF",
   "MAP-06": "Collimateurs",
+  "MAP-08": "Mémorisation AF, mise au point puis recadrage",
   "MAP-09": "Détection des yeux et des sujets",
   "MES-04": "Correction d'exposition",
   "MES-09": "Posemètre en manuel",
@@ -37,6 +38,7 @@ const CHALLENGE_KEYS: Record<ChallengeId, { title: MessageKey; goal: MessageKey 
   "SIT-05": { title: "challenge05Title", goal: "challenge05Goal" },
   "SIT-06": { title: "challenge06Title", goal: "challenge06Goal" },
   "SIT-V2-02": { title: "challengeV202Title", goal: "challengeV202Goal" },
+  "SIT-28": { title: "challenge28Title", goal: "challenge28Goal" },
 };
 
 const CRITERION_KEYS: Record<Criterion["key"], MessageKey> = {
@@ -50,6 +52,9 @@ const CRITERION_KEYS: Record<Criterion["key"], MessageKey> = {
   focalPair: "critFocalPair",
   sameSize: "critSameSize",
   eyeSharpBoth: "critEyeSharpBoth",
+  timer: "critTimer",
+  youInFrame: "critYouInFrame",
+  youSharp: "critYouSharp",
 };
 
 interface ChallengeElements {
@@ -248,6 +253,12 @@ export function renderBulletin(
       if (typeof c.values.ev === "number" && Number.isFinite(c.values.ev)) detail = ` (${ev(c.values.ev)})`;
       if (typeof c.values.focal === "number") detail = ` (${fill("critFocalThis", { f: String(c.values.focal) })})`;
       if (c.values.outOfFrame) detail = ` (${tr("critSizeOut")})`;
+      // Défi SIT-28 (version 1.0.131) : absent de la photo, hors du cadre, et les deux distances, la tienne et celle de la
+      // mise au point, pour qu'une réussite due à la seule profondeur de champ se voie.
+      if (c.key === "youInFrame" && !c.ok) detail = ` (${tr(c.values.absent ? "critYouAbsent" : "critYouOut")})`;
+      if (typeof c.values.you === "number" && typeof c.values.focus === "number") {
+        detail = ` (${fill("critYouSharpDetail", { d: metres(c.values.you), s: metres(c.values.focus) })})`;
+      }
       if (typeof c.values.size === "number") {
         const p = Math.abs(c.values.size);
         const key = c.ok ? "critSizeSame" : c.values.size < 0 ? "critSizeSmaller" : "critSizeLarger";
@@ -261,6 +272,7 @@ export function renderBulletin(
       if (!c.ok && names) detail += `\u00a0: ${tr(c.key === "backgroundBlurred" ? "critStillSharp" : "critMissed")} ${names}`;
       lines.push({ text: `${tr(c.ok ? "critOk" : "critFailed")} ${tr(CRITERION_KEYS[c.key])}${detail}`, className: c.ok ? "passed" : "failed" });
     }
+    if (bulletin.criteria.some((c) => c.key === "timer" && c.ok)) lines.push({ text: tr("bulletinTrip") });
     const review = [...new Set(bulletin.criteria.filter((c) => !c.ok).flatMap((c) => c.notions))];
     if (review.length > 0) {
       lines.push({ text: tr("bulletinReview"), fiches: review });
