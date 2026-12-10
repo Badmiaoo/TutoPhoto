@@ -12,6 +12,23 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.0.132] - 2026-12-10
+
+Nouveautés du simulateur, ligne 3 de la file de la V2 : l'exercice de la troisième situation jouable, SIT-V2-06, sans défi. Numérotation : la situation existait déjà dans le référentiel, aucune n'est ajoutée, retirée ou reclassée, donc Z.
+
+### Ajouté
+
+- Fiche de la situation SIT-V2-06 « Plongée et contre-plongée » : la recette pour le terrain (la hauteur d'abord, puis l'angle ; un petit sujet à hauteur de ses yeux ; les verticales qui se rapprochent quand l'appareil penche, davantage à courte focale), sans défi : dans TutoPhoto, l'appareil reste à 1,6 m du sol.
+- Source : Wikipedia en français, « Contre-plongée ».
+
+### Modifié
+
+- Fiche CMP-07 « Point de vue » : une section « Simulateur » (l'angle par glisser, jusqu'à 40°, la place par la vue de dessus, la hauteur fixe) et l'exercice du parc : plongée de près sur le banc, banc à hauteur de loin, contre-plongée sur les arbres au 18 puis au 50 mm ; l'exercice dehors reste, pour la hauteur. CMP-07 devient couverte (45 notions sur 191).
+- Sources relues : « Perspective control » de Wikipedia, « Lens Basics #5 » de Canon Asie.
+- Documentation : `docs/propositions.md` (choix de la version), `docs/questions-ouvertes.md`, en-tête de `docs/specifications/situations-jouables.md`.
+
+Essais : `scripts/validate.py`, `npm run build` (180 fiches), `scripts/changelog.py check` et `scripts/check_public.py --commits all` sans problème ; `scripts/coverage.py` : 45 notions couvertes (44 sur `main`) ; routine locale « pages » (profils ordinateur et iPhone) sans échec ; fiches CMP-07 et SIT-V2-06 affichées à 1280 et 320 px sans débordement. Dans le site construit (Chromium, rendu logiciel), l'exercice joué tel qu'écrit : banc touché sur la carte, appareil penché de 21,8° vers le bas, l'assise vue par-dessus ; de loin, horizontal, au 50 mm, le banc presque de face, un peu sous le milieu ; vers le haut, butée à 40,1°, les troncs qui convergent au 18 mm, surtout des branches au 50 mm ; « Retour au départ » ne remet pas l'angle (l'exercice le dit). CI : changement de `content/`, `data/` et `docs/` seulement, seule « routine (pages) » joue.
+
 ## [1.0.131] - 2026-12-09
 
 Nouveautés du simulateur, ligne 3 de la file de la V2 : la deuxième situation jouable, SIT-28. Numérotation : la situation existait déjà dans le référentiel, aucune n'est ajoutée, retirée ou reclassée, donc Z.
@@ -5551,6 +5568,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.0.132]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.131...v1.0.132
 [1.0.131]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.130...v1.0.131
 [1.0.130]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.129...v1.0.130
 [1.0.129]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.128...v1.0.129
