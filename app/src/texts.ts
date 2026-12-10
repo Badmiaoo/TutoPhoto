@@ -177,7 +177,7 @@ const messages = {
   challengeShort: "Défi",
   challengeNone: "Aucun défi : entraînement libre",
   challengeNote:
-    "Le bulletin, sous chaque photo, dit ce qui est réussi et les notions à revoir. Critères : zone nette et flou acceptable (diagonale du capteur / 1500), comme l'indicateur d'équilibre ; un élément est « derrière » le sujet à plus de 1 m derrière lui. L'exposition doit être à 1/3 d'IL près de l'exposition correcte (ligne « Exposition » du bulletin) : c'est la tolérance que la norme ISO 12232 (méthode SOS) donne à l'exposition automatique d'un appareil ; l'appliquer aux défis est une approximation de TutoPhoto. Le défi ne juge ni le bruit ni les hautes lumières écrêtées. SIT-V2-02 compare tes photos au 24 et au 85 mm : pendant ce défi, Sophia tient la pose, et la taille de son visage est jugée à 10\u00a0% près, un seuil choisi par TutoPhoto. SIT-28 te met sur la photo, devant le banc, seulement au retardateur : pendant le compte, tu as quitté l'appareil, qui ne se tourne, ne se déplace et ne se règle plus ; la mise au point se fait sans toi devant l'appareil. Simplifications de TutoPhoto : pas de trépied à choisir, une seule vue, et ton trajet jusqu'à ta place n'est pas simulé.",
+    "Le bulletin, sous chaque photo, dit ce qui est réussi et les notions à revoir. Critères : zone nette et flou acceptable (diagonale du capteur / 1500), comme l'indicateur d'équilibre ; un élément est « derrière » le sujet à plus de 1 m derrière lui. L'exposition doit être à 1/3 d'IL près de l'exposition correcte (ligne « Exposition » du bulletin) : c'est la tolérance que la norme ISO 12232 (méthode SOS) donne à l'exposition automatique d'un appareil ; l'appliquer aux défis est une approximation de TutoPhoto. Le défi ne juge ni le bruit ni les hautes lumières écrêtées. SIT-V2-02 compare tes photos au 24 et au 85 mm : pendant ce défi, Sophia tient la pose, et la taille de son visage est jugée à 10\u00a0% près, un seuil choisi par TutoPhoto ; « Comparer », à côté de « Revenir au viseur », montre la dernière photo du défi à l'autre focale. SIT-28 te met sur la photo, devant le banc, seulement au retardateur : pendant le compte, tu as quitté l'appareil, qui ne se tourne, ne se déplace et ne se règle plus ; la mise au point se fait sans toi devant l'appareil. Simplifications de TutoPhoto : pas de trépied à choisir, une seule vue, et ton trajet jusqu'à ta place n'est pas simulé.",
   // Titres des défis : ceux des situations dans data/situations.yaml, contrôlés par scripts/validate.py (version 0.3.83).
   challenge01Title: "Portrait à l'ombre ou par ciel couvert",
   challenge01Goal: "le regard de Sophia net, le fond derrière elle flou",
@@ -325,6 +325,9 @@ const messages = {
   reviewPrev: "Vue précédente",
   reviewNext: "Vue suivante",
   reviewFrame: "Vue",
+  // « Comparer », dans le défi SIT-V2-02 (version 1.0.133) : la photo gardée à l'autre focale, et le début de sa légende.
+  reviewCompare: "Comparer",
+  reviewCompared: "Photo à comparer",
   balanceTitle: "Équilibre au point visé",
   balanceLimits: "Limites et lecture",
   balanceToggle: "Indicateur d'équilibre : afficher ou masquer le détail",

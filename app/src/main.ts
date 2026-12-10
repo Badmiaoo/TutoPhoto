@@ -540,6 +540,7 @@ function startSimulator(engine: Engine): void {
       reviewSeries: element("review-series"),
       reviewPrev: element<HTMLButtonElement>("review-prev"),
       reviewNext: element<HTMLButtonElement>("review-next"),
+      reviewCompare: element<HTMLButtonElement>("review-compare"),
       reviewCount: element("review-count"),
       reviewBulletin: element("review-bulletin"),
       covered: [element("header"), element("camera-panel"), element("top-view"), element("balance")],
@@ -552,6 +553,7 @@ function startSimulator(engine: Engine): void {
     description,
     () => challenges?.current() ?? null,
     photographer,
+    eye,
     // Affichages de l'écran de revue (version 0.3.57) : photo seule, histogrammes, hautes lumières.
     new ReviewInfo(
       {

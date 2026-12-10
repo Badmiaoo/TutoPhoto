@@ -1069,6 +1069,12 @@ dialog fieldset label {
   cursor: pointer;
 }
 
+/* « Comparer », enfoncé (version 1.0.133) : la photo à comparer est montrée. */
+.review-actions button[aria-pressed="true"] {
+  background: var(--texte);
+  color: var(--fond);
+}
+
 .review-actions a {
   color: inherit;
 }

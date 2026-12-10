@@ -15,7 +15,7 @@ Recette écrite à la main, avec le boîtier de TutoPhoto (capteur APS-C de l'EO
 
 ## Défi
 
-Défi SIT-V2-02, dans la fenêtre « Défis » : deux photos de Sophia, l'une au 24 mm, l'autre au 85 mm, son visage à la même taille sur les deux, à 10 % près, et son œil dans le cadre et net sur les deux. L'ordre est libre. Après la première, le bulletin dit à quelle distance te placer pour la seconde ; après la seconde, il compare les deux distances. Une nouvelle photo à la même focale remplace la précédente ; elles se perdent quand tu recharges la page.
+Défi SIT-V2-02, dans la fenêtre « Défis » : deux photos de Sophia, l'une au 24 mm, l'autre au 85 mm, son visage à la même taille sur les deux, à 10 % près, et son œil dans le cadre et net sur les deux. L'ordre est libre. Après la première, le bulletin dit à quelle distance te placer pour la seconde ; après la seconde, il compare les deux distances. « Comparer », à côté de « Revenir au viseur », montre l'autre, avec sa légende et son bulletin, puis revient à celle-ci : regarde le fond derrière Sophia sur les deux. Une nouvelle photo à la même focale remplace la précédente ; elles se perdent quand tu recharges la page.
 
 L'exposition aussi : à 1/3 d'IL près de l'exposition correcte, comme dans les autres défis (SIT-01, section « Défi »).
 
