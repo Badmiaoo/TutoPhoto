@@ -39,6 +39,7 @@
         "license_url": {"type": "string", "pattern": "^https://creativecommons\\.org/"},
         "license_checked_at": {"type": "string", "pattern": "^https://", "$comment": "Page où la licence a été lue."},
         "verified": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$", "$comment": "Date de lecture de la licence. Le schéma n'en contrôle que la forme ; scripts/check_scenes.py, qu'elle existe et n'est pas plus d'un jour dans le futur."},
+        "on_demand": {"type": "boolean", "$comment": "Élément chargé à la demande (le photographe du défi SIT-28), pas avec la scène : la progression du chargement du simulateur ne compte pas ses fichiers ; le pré-téléchargement de l'accueil, si (version 1.0.131)."},
         "changes": {"type": "string", "minLength": 1, "$comment": "Modifications apportées à l'œuvre ; obligatoire à signaler pour CC BY (section 3(a)(1)(B))."},
         "files": {
           "type": "array",

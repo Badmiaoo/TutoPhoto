@@ -104,9 +104,16 @@ function loadingProgress(): string {
 // Les textes de licence du manifeste (license.txt) ne sont pas chargés par la scène : comptés, ils restaient « en
 // attente » pour toujours, et « préparation » ne s'affichait jamais (corrigé en version 0.3.55 ; constaté dans
 // Chromium : après le chargement, ces fichiers sont les seuls absents de la Resource Timing API). Même règle que le
-// pré-téléchargement de l'accueil (app/scripts/build-pages.mjs).
+// pré-téléchargement de l'accueil (app/scripts/build-pages.mjs). Un élément chargé à la demande (on_demand, le
+// photographe du défi SIT-28 ; version 1.0.131) n'est pas compté ici : il ne se charge pas avec la scène.
 manifest
-  .then((m) => (sceneFiles = m.assets.flatMap((asset) => asset.files ?? []).filter((f) => !f.path.endsWith(".txt"))))
+  .then(
+    (m) =>
+      (sceneFiles = m.assets
+        .filter((asset) => !asset.on_demand)
+        .flatMap((asset) => asset.files ?? [])
+        .filter((f) => !f.path.endsWith(".txt"))),
+  )
   .catch(() => undefined);
 // Mise à jour de la progression chaque seconde, tant que la scène se charge.
 const loadingTimer = window.setInterval(() => {

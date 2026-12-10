@@ -361,6 +361,7 @@
       "license_url": "https://creativecommons.org/licenses/by/4.0/",
       "license_checked_at": "https://api.sketchfab.com/v3/models/a46bc9f67aaa415bb4f3241eef900e7f",
       "verified": "2026-12-09",
+      "on_demand": true,
       "changes": "Texture de couleur réduite de 8192 à 2048 px de côté ; texture de relief (normal map) retirée ; bras baissés dans le simulateur par son squelette.",
       "files": [
         {

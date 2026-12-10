@@ -3064,23 +3064,38 @@ async function runProfile(browser, name, base, say, report) {
         await page.click("#challenge-button");
         await page.check('#challenge-dialog input[name="challenge"][value="SIT-28"]');
         await page.click("#challenge-close");
-        // Carte : x de −8 à 8 m, z de 15 m (en haut) à −7 m (en bas).
-        const map = await page.locator("#top-view-map").boundingBox();
-        await g.tap(map.x + ((-3.4 + 8) / 16) * map.width, map.y + ((15 - 0) / 22) * map.height);
+        // Point de la carte (x, −z en mètres) sur l'écran par getScreenCTM, comme l'application : sur un téléphone, la
+        // carte ne remplit pas sa boîte dans les deux sens, et des fractions de la boîte placeraient mal x = −3,4 m (la
+        // CI de 39a6961, profil android : mise au point à 10,1 m, place grise).
+        const mapPoint = await page.evaluate(() => {
+          const p = new DOMPoint(-3.4, 0).matrixTransform(document.getElementById("top-view-map").getScreenCTM());
+          return { x: p.x, y: p.y };
+        });
+        await g.tap(mapPoint.x, mapPoint.y);
         await page.waitForTimeout(1000);
         const frame = await page.locator("#frame").boundingBox();
-        await g.tap(frame.x + 0.5 * frame.width, frame.y + 0.72 * frame.height);
-        await page
-          .waitForFunction(() => /verrouillée à \d+,\d\sm$/.test((document.getElementById("af-badge").textContent ?? "").trim()), null, { timeout: 30000 })
-          .catch(() => undefined);
-        await page.waitForTimeout(600);
-        const badge = ((await page.textContent("#af-badge")) ?? "").trim();
-        const locked = /verrouillée à (\d+,\d)\sm$/.exec(badge);
-        const lockedAt = locked ? Number(locked[1].replace(",", ".")) : NaN;
-        const place = await page.evaluate(() => {
-          const c = document.querySelector("#top-view-map .top-things .place");
-          return c ? { x: Number(c.getAttribute("cx")), sharp: c.classList.contains("sharp") } : null;
-        });
+        const readFocus = async () => {
+          const badge = ((await page.textContent("#af-badge")) ?? "").trim();
+          const locked = /verrouillée à (\d+,\d)\sm$/.exec(badge);
+          const place = await page.evaluate(() => {
+            const c = document.querySelector("#top-view-map .top-things .place");
+            return c ? { x: Number(c.getAttribute("cx")), sharp: c.classList.contains("sharp") } : null;
+          });
+          return { badge, lockedAt: locked ? Number(locked[1].replace(",", ".")) : NaN, place };
+        };
+        // Le banc occupe environ 60 à 85 % de la hauteur du viseur : un toucher au 72 %, puis, s'il ne verrouille pas sur
+        // lui, au 66 et au 78 %.
+        let focus = null;
+        for (const fraction of [0.72, 0.66, 0.78]) {
+          await g.tap(frame.x + 0.5 * frame.width, frame.y + fraction * frame.height);
+          await page
+            .waitForFunction(() => /verrouillée à \d+,\d\sm$/.test((document.getElementById("af-badge").textContent ?? "").trim()), null, { timeout: 30000 })
+            .catch(() => undefined);
+          await page.waitForTimeout(600);
+          focus = await readFocus();
+          if (focus.lockedAt > 7.5 && focus.lockedAt < 10 && focus.place?.sharp) break;
+        }
+        const { badge, lockedAt, place } = focus;
         check(
           "défi SIT-28 : ta place sur la carte, verte avec la mise au point sur le banc",
           Boolean(place) && Math.abs(place.x + 3.4) < 0.01 && place.sharp && lockedAt > 7.5 && lockedAt < 10,
@@ -3814,11 +3829,15 @@ async function runProfile(browser, name, base, say, report) {
           `adresse après le chargement : ${chosen.path}${chosen.search || " (sans paramètre)"} ; tutophoto.defi : ${await page.evaluate(() => localStorage.getItem("tutophoto.defi"))}`,
         );
         // Progression du chargement (version 0.3.55) : tout fichier compté par la progression (ceux du manifeste, sauf
-        // les textes de licence) doit avoir été chargé par la scène, sinon elle n'atteint jamais « préparation ».
+        // les textes de licence et les éléments chargés à la demande, on_demand) doit avoir été chargé par la scène, sinon
+        // elle n'atteint jamais « préparation ».
         await page.waitForTimeout(1500);
         const counted = await page.evaluate(async () => {
           const manifest = await (await fetch("../scenes/parc/scene.json")).json();
-          const files = manifest.assets.flatMap((asset) => asset.files ?? []).filter((f) => !f.path.endsWith(".txt"));
+          const files = manifest.assets
+            .filter((asset) => !asset.on_demand)
+            .flatMap((asset) => asset.files ?? [])
+            .filter((f) => !f.path.endsWith(".txt"));
           const loaded = performance.getEntriesByType("resource").map((e) => decodeURIComponent(new URL(e.name).pathname));
           return { count: files.length, missing: files.filter((f) => !loaded.some((name) => name.endsWith(`/scenes/parc/${f.path}`))).map((f) => f.path) };
         });

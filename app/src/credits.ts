@@ -15,6 +15,8 @@ interface SceneAsset {
   license: "CC0-1.0" | "CC-BY-4.0";
   license_url: string;
   changes?: string;
+  /** Élément chargé à la demande, pas avec la scène (le photographe du défi SIT-28 ; version 1.0.131). */
+  on_demand?: boolean;
   /** Fichiers de l'élément, chemin relatif au dossier de la scène et taille en octets. */
   files?: { path: string; bytes: number }[];
 }
