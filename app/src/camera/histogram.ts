@@ -24,7 +24,11 @@
 //   valeurs linéaires ; les appliquer aux valeurs encodées est un choix de TutoPhoto
 //   (https://en.wikipedia.org/w/index.php?title=SRGB&oldid=1378992844, source secondaire) ;
 // - 256 colonnes par histogramme, une par valeur ;
-// - zone écrêtée : pixel dont au moins une couche vaut 255, appuyé sur la phrase de Nikon pour le seuil 255.
+// - zone écrêtée : pixel dont au moins une couche vaut 255, appuyé sur la phrase de Nikon pour le seuil 255 ;
+// - zone au noir complet (alerte des zones sous-exposées, version 1.0.135) : pixel dont au moins une couche vaut 0, le
+//   pendant du seuil 255. Le guide du Sony A7 III [sony-a7iii-switching-display-fr] décrit l'alerte (« Si l'image
+//   présente des zones surexposées ou sous-exposées, la partie correspondante clignote sur l'affichage de
+//   l'histogramme ») sans seuil (https://helpguide.sony.net/ilc/1720/v1/fr/contents/TP0001662878.html).
 //
 // Non simulé : les réglages d'image du boîtier (« Picture Control » sur le Z 6), que TutoPhoto n'applique pas à sa
 // photo. Les pages lues ne disent pas sur quelle image un boîtier calcule ses histogrammes ; Nikon prévient que
@@ -50,6 +54,10 @@ export interface PhotoTones {
    * bit p & 7). Null quand aucun pixel n'est écrêté.
    */
   mask: Uint8Array | null;
+  /** Nombre de pixels dont au moins une couche vaut 0 (noir complet). */
+  crushed: number;
+  /** Zones au noir complet, rangées comme mask. Null quand aucun pixel n'est au noir complet. */
+  crushedMask: Uint8Array | null;
 }
 
 /** Mesure une image RGBA 8 bits, lignes de haut en bas (ImageData). */
@@ -60,7 +68,9 @@ export function measureTones(rgba: ArrayLike<number>, width: number, height: num
   const blue = new Uint32Array(TONE_LEVELS);
   const count = width * height;
   const mask = new Uint8Array(Math.ceil(count / 8));
+  const crushedMask = new Uint8Array(mask.length);
   let clipped = 0;
+  let crushed = 0;
   for (let p = 0, i = 0; p < count; p++, i += 4) {
     const r = rgba[i];
     const g = rgba[i + 1];
@@ -73,8 +83,20 @@ export function measureTones(rgba: ArrayLike<number>, width: number, height: num
       mask[p >> 3] |= 1 << (p & 7);
       clipped++;
     }
+    if (r === 0 || g === 0 || b === 0) {
+      crushedMask[p >> 3] |= 1 << (p & 7);
+      crushed++;
+    }
   }
-  return { histograms: { luminance, red, green, blue }, width, height, clipped, mask: clipped > 0 ? mask : null };
+  return {
+    histograms: { luminance, red, green, blue },
+    width,
+    height,
+    clipped,
+    mask: clipped > 0 ? mask : null,
+    crushed,
+    crushedMask: crushed > 0 ? crushedMask : null,
+  };
 }
 
 /**
