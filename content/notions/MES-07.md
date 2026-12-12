@@ -14,14 +14,20 @@ Le manuel du Z 6 ne décrit un tel affichage que pour la vidéo : le réglage g6
 
 Sur l'écran de revue, le bouton « Infos » mène à l'affichage « hautes lumières », après « histogrammes » (voir MES-06). Les zones dont au moins une couche, rouge, verte ou bleue, est à la valeur maximale (255) clignotent sur la photo : une seconde en noir, une seconde visibles. Une ligne de texte donne leur part de l'image. Sans pixel à la valeur maximale, la photo ne change pas et le texte le dit. Toucher la photo ouvre toujours la loupe ; zones et texte portent alors sur la partie affichée. Si ton appareil demande de réduire les animations, les zones restent en noir, sans clignoter.
 
+Avec l'affichage « histogrammes », TutoPhoto montre l'avertissement de surexposition et de sous-exposition de l'A7 III, cité plus haut : sur la photo réduite, les zones à la valeur maximale clignotent en noir, et celles dont au moins une couche est au noir complet (0) clignotent en blanc. Une deuxième ligne de texte donne la part de l'image au noir complet. Le boîtier simulé reste l'EOS R50, dont le manuel ne décrit pas cette alerte : TutoPhoto la reprend de Sony pour que tu voies où l'image est bouchée. Avec la loupe, zones et texte portent sur la partie affichée ; si ton appareil demande de réduire les animations, les zones restent marquées sans clignoter.
+
+MESURES
+
 Dans la photo de TutoPhoto, tout ce qui dépasse le blanc est ramené à la valeur maximale : dans une zone qui clignote, la couche concernée n'a plus de détail.
 
 Choix de TutoPhoto, non sourcés :
 - le seuil : une couche à 255, la valeur maximale d'une photo en 8 bits par couche ; il s'appuie sur la phrase de Nikon pour le seuil 255 de la vidéo ;
 - le clignotement, décrit par Sony, est celui de TutoPhoto, et son rythme n'est écrit nulle part ; le manuel du Z 6 ne dit pas comment sa page « Hautes lumières » marque les zones ;
-- un affichage à part, comme la page « Hautes lumières » du Z 6, alors que l'A7 III montre l'alerte avec les histogrammes.
+- le seuil des zones sous-exposées : une couche à 0, le noir complet, pendant du seuil 255 ; le guide de l'A7 III n'en donne pas, c'est une approximation ;
+- les couleurs, noir pour les zones surexposées, blanc pour les zones sous-exposées, et le même rythme pour les deux ; un pixel des deux sortes est en noir ;
+- deux affichages : les hautes lumières seules, à part, comme la page « Hautes lumières » du Z 6, et les deux alertes avec les histogrammes, comme l'A7 III.
 
-Non simulé : l'alerte des zones sous-exposées de Sony ; les zébrures à la prise de vue ; le réglage « Options de visualisation » du Z 6.
+Non simulé : les zébrures à la prise de vue ; le réglage « Options de visualisation » du Z 6.
 
 ## Exercice
 
