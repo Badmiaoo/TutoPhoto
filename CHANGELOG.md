@@ -14,7 +14,17 @@ Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré
 
 ## [1.0.135] - 2026-12-12
 
-Alerte des zones sous-exposées de l'écran de revue (MES-07 ; `docs/specifications/aides-exposition-viseur.md`, livraison 1). En cours.
+Alerte des zones sous-exposées de l'écran de revue (MES-07 ; `docs/specifications/aides-exposition-viseur.md`, livraison 1). Numérotation : rien n'est ajouté, retiré ou reclassé dans le référentiel, donc Z.
+
+### Ajouté
+
+- Écran de revue, affichage « histogrammes » : les zones dont au moins une couche est au noir complet (0) clignotent en blanc sur la photo, et les zones écrêtées (255) en noir, comme l'avertissement de surexposition et de sous-exposition du guide du Sony A7 III ; une ligne donne la part de l'image au noir complet, la source et l'approximation du seuil. « Hautes lumières » ne change pas ; sans clignoter si le système demande de réduire les animations. Choix : `docs/propositions.md`.
+- Fiche MES-07 : l'alerte, sa source, ses choix et ses mesures (11 à 13 % de l'image à une exposition correcte, surtout le feuillage sombre du fond, en semis de points dus au bruit). Essai T32 pour Julien.
+
+### Essais et CI
+
+- Tests rapides : le compte et le masque des pixels au noir complet (`app/tests/histogram.test.ts`).
+- Routine, étape « photo » : la part écrite et visible aux réglages de départ, les zones noires à +3,2 IL, les zones blanches et une part non nulle à f/22 et ISO 100 (−8,5 IL), sans animation sous « réduire les animations » émulé ; jouée en local sur le profil ordinateur.
 
 ## [1.0.134] - 2026-12-12
 

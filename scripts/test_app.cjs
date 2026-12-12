@@ -2468,6 +2468,13 @@ async function runProfile(browser, name, base, say, report) {
               text: crushedText,
               share: cm ? (cm[1].startsWith("moins") ? 0.05 : Number(cm[1].replace(",", "."))) : /^Aucun pixel au noir complet/.test(crushedText) ? 0 : NaN,
               source: /guide du Sony A7\sIII.*EOS\sR50.*approximation/.test(crushedText),
+              // Visible en son centre, pas sous la barre collée en bas de l'écran de revue ; null quand il est masqué.
+              visible: shown(crushedEl)
+                ? (() => {
+                    const c = crushedEl.getBoundingClientRect();
+                    return crushedEl.contains(document.elementFromPoint(c.left + c.width / 2, c.top + c.height / 2));
+                  })()
+                : null,
             };
             return {
               button: document.getElementById("review-info").textContent,
@@ -2507,9 +2514,9 @@ async function runProfile(browser, name, base, say, report) {
         const startWhite = (100 * infoHistograms.zones.white) / infoHistograms.pixels;
         check(
           "revue, histogrammes : part des pixels au noir complet écrite, avec sa source",
-          Number.isFinite(infoHistograms.crushed.share) && infoHistograms.crushed.source &&
+          Number.isFinite(infoHistograms.crushed.share) && infoHistograms.crushed.source && infoHistograms.crushed.visible === true &&
             (infoHistograms.crushed.share === 0 ? infoHistograms.zones.white === 0 : infoHistograms.zones.shown && Math.abs(startWhite - infoHistograms.crushed.share) < 0.06 + (100 * infoHistograms.zones.black) / infoHistograms.pixels),
-          `exposition ${infoHistograms.exposure} ; ${infoHistograms.crushed.text} ; ${infoHistograms.zones.white} pixels en blanc sur le calque, soit ${startWhite.toFixed(2)} %`,
+          `exposition ${infoHistograms.exposure} ; ${infoHistograms.crushed.text} ; texte ${infoHistograms.crushed.visible ? "visible" : "caché"} ; ${infoHistograms.zones.white} pixels en blanc sur le calque, soit ${startWhite.toFixed(2)} %`,
         );
         if (outDir) await page.screenshot({ path: path.join(outDir, `${name}-revue-histogrammes.png`), timeout: 120000 });
         // Retour à « photo seule » (par « hautes lumières ») : la loupe de l'écran de revue est contrôlée comme avant.

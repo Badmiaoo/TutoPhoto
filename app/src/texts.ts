@@ -394,8 +394,7 @@ const messages = {
   crushedNone: "Aucun pixel au noir complet",
   crushedBlink: "Ces zones clignotent en blanc sur la photo.",
   crushedStill: "Ces zones sont en blanc sur la photo, sans clignoter : ton appareil demande de réduire les animations.",
-  crushedSource:
-    "Avertissement de surexposition et de sous-exposition du guide du Sony A7 III, que TutoPhoto montre avec son boîtier simulé, l'EOS R50, dont le manuel ne le décrit pas. Le seuil (une couche à 0) est un choix de TutoPhoto : une approximation.",
+  crushedSource: "Alerte reprise du guide du Sony A7 III, absente du manuel de l'EOS R50 ; seuil choisi par TutoPhoto, une approximation.",
   lessThan: "moins de",
   reviewInfoLimits: "Lecture et limites",
   reviewInfoNote:
