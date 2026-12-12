@@ -564,6 +564,7 @@ function startSimulator(engine: Engine): void {
         button: element<HTMLButtonElement>("review-info"),
         histograms: element("review-histograms"),
         clipping: element("review-clipping"),
+        crushed: element("review-crushed"),
         details: element("review-info-details"),
         limits: element("review-info-limits"),
         note: element("review-info-note"),

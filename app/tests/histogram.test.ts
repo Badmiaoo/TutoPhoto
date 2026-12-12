@@ -86,6 +86,23 @@ test("zones écrêtées : au moins une couche à 255 ; un bit par pixel, bit de 
   assert.equal(none.mask, null);
 });
 
+test("zones au noir complet : au moins une couche à 0, rangées comme les zones écrêtées (version 1.0.135)", () => {
+  // Image de 3 × 3 : pixels 1, 4 et 8 au noir complet (une seule couche à 0 pour les deux derniers), les autres à 1.
+  const pixels = Array.from({ length: 9 }, () => [1, 1, 1] as [number, number, number]);
+  pixels[1] = [0, 0, 0];
+  pixels[4] = [255, 0, 255];
+  pixels[8] = [7, 7, 0];
+  const tones = measureTones(image(pixels), 3, 3);
+  assert.equal(tones.crushed, 3);
+  // Pixels 1 et 4 dans l'octet 0 (2 + 16), pixel 8 dans l'octet 1.
+  assert.deepEqual(Array.from(tones.crushedMask ?? []), [18, 1]);
+  // Le pixel 4 est aussi écrêté : les deux comptes sont indépendants.
+  assert.equal(tones.clipped, 1);
+  const none = measureTones(image([[1, 1, 1], [255, 255, 255]]), 2, 1);
+  assert.equal(none.crushed, 0);
+  assert.equal(none.crushedMask, null);
+});
+
 test("hauteurs des colonnes : rapportées à la plus haute hors des colonnes 0 et 255, plafonnées à 1", () => {
   const columns = new Uint32Array(TONE_LEVELS);
   columns[0] = 100;

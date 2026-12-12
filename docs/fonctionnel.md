@@ -1,6 +1,6 @@
 # Ce que fait le site
 
-Documentation fonctionnelle : ce que TutoPhoto offre au débutant à la version 1.0.134, vérifié dans le site construit et dans le code. Comment c'est fait : `docs/architecture.md`.
+Documentation fonctionnelle : ce que TutoPhoto offre au débutant à la version 1.0.135, vérifié dans le site construit et dans le code. Comment c'est fait : `docs/architecture.md`.
 
 ## Accueil
 
@@ -24,7 +24,7 @@ Un viseur dans une scène de parc : un fond photographié à 360°, des personna
 - **Indicateur d'équilibre** : un triangle qui dit ce que les réglages font au point visé : zone nette, traînée d'un sujet qui bouge, bruit.
 - **Vue de dessus** : la zone nette sur une carte ; on y déplace l'appareil, « Avancer » et « Reculer » de 10 cm, « Retour au départ ».
 - **Loupe** du viseur, jusqu'à 100 %.
-- **Déclencher** calcule la photo. L'écran de revue la montre avec son bulletin (exposition, zone nette, bruit, traînée des sujets, notions à revoir), une loupe à 100 %, « Infos » (photo seule, histogrammes, hautes lumières) et « Enregistrer la photo ».
+- **Déclencher** calcule la photo. L'écran de revue la montre avec son bulletin (exposition, zone nette, bruit, traînée des sujets, notions à revoir), une loupe à 100 %, « Infos » (photo seule ; histogrammes, avec les zones surexposées qui clignotent en noir et les zones au noir complet en blanc ; hautes lumières) et « Enregistrer la photo ».
 - **Défis** (fenêtre « Défis ») : SIT-01 (le regard de Sophia net, le fond flou), SIT-05 (le groupe net), SIT-06 (le chien dans le cadre, net et figé), SIT-V2-02 (Sophia au 24 et au 85 mm, à la même taille, l'œil net ; « Comparer » montre la photo prise à l'autre focale), SIT-28 (autoportrait au retardateur). Chaque défi juge aussi l'exposition, à 1/3 d'IL près, une approximation que l'écran dit.
 - **Crédits** : auteurs et licences des modèles, version du site, lien vers la page des licences.
 - Le simulateur garde certains réglages d'une visite à l'autre (mode, mise au point, déclenchement, aperçu, noms, défi), pas les molettes.
