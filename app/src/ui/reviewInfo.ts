@@ -25,8 +25,17 @@
 // - échelle verticale des histogrammes (camera/histogram.ts) ; avec les histogrammes, la photo est réduite pour
 //   qu'ils tiennent sous elle, sauf avec la loupe, qui garde un pixel de l'image par pixel de l'écran.
 //
-// Non simulé : l'alerte des zones sous-exposées de Sony ; les autres pages d'information ; le réglage « Playback
-// display options » du Z 6, qui choisit les pages affichées.
+// Alerte des zones sous-exposées (version 1.0.135 ; docs/specifications/aides-exposition-viseur.md, livraison 1) : le
+// guide du Sony A7 III [sony-a7iii-switching-display-fr] fait clignoter, sur l'affichage de l'histogramme, les zones
+// surexposées et sous-exposées ; le manuel de l'EOS R50 ne décrit pas cette alerte, que TutoPhoto montre avec l'EOS R50
+// (décision de Julien du 5 décembre 2026, docs/historique.md). Le guide ne donne ni seuil, ni rythme, ni couleur
+// (relu le 12 décembre 2026). Choix de TutoPhoto : avec les histogrammes, les zones écrêtées (une couche à 255)
+// clignotent en noir et les zones au noir complet (une couche à 0) en blanc, au rythme des hautes lumières ; un pixel
+// des deux sortes est en noir. L'affichage « hautes lumières » ne change pas.
+//   https://helpguide.sony.net/ilc/1720/v1/fr/contents/TP0001662878.html
+//
+// Non simulé : les autres pages d'information ; le réglage « Playback display options » du Z 6, qui choisit les pages
+// affichées.
 
 import { TONE_CHANNELS, TONE_LEVELS, columnHeights, type PhotoTones, type ToneChannel } from "../camera/histogram";
 import { REVIEW_DISPLAYS, type ReviewDisplay, type SettingsStore } from "../camera/settings";
@@ -50,12 +59,14 @@ const PLOT_HEIGHT = 100;
 export interface ReviewInfoElements {
   review: HTMLElement;
   image: HTMLImageElement;
-  /** Zones écrêtées, placées sur la photo. */
+  /** Zones écrêtées (et, avec les histogrammes, zones au noir complet), placées sur la photo. */
   highlights: HTMLCanvasElement;
   row: HTMLElement;
   button: HTMLButtonElement;
   histograms: HTMLElement;
   clipping: HTMLElement;
+  /** Part des pixels au noir complet, avec les histogrammes (alerte des zones sous-exposées). */
+  crushed: HTMLElement;
   details: HTMLElement;
   limits: HTMLElement;
   note: HTMLElement;
@@ -66,8 +77,9 @@ export class ReviewInfo {
   private tones: PhotoTones | null = null;
   /** L'image affichée est une partie de la photo (loupe). */
   private part = false;
-  /** Mesures dont les zones écrêtées sont dessinées, pour ne pas les redessiner. */
+  /** Mesures dont les zones sont dessinées, et avec quelles zones, pour ne pas les redessiner. */
   private drawn: PhotoTones | null = null;
+  private drawnShadows = false;
   private readonly plots: { channel: ToneChannel; svg: SVGSVGElement; path: SVGPathElement; caption: HTMLElement }[] = [];
 
   constructor(
@@ -123,7 +135,8 @@ export class ReviewInfo {
     // Ce qui vient de s'afficher sous la photo est amené dans l'écran de revue, qui défile.
     if (display !== "photo" && this.tones) {
       const review = this.el.review;
-      const bottom = this.el.clipping.getBoundingClientRect().bottom - review.getBoundingClientRect().top + review.scrollTop + 8;
+      const last = display === "histograms" ? this.el.crushed : this.el.clipping;
+      const bottom = last.getBoundingClientRect().bottom - review.getBoundingClientRect().top + review.scrollTop + 8;
       // La barre collée au bas de l'écran de revue (« Revenir au viseur », « Enregistrer la photo ») couvre le bas de la
       // zone visible : ce qui vient de s'afficher doit tenir au-dessus d'elle (relecture de la version 0.4.10, R2).
       const bar = review.querySelector<HTMLElement>(":scope > .review-actions:last-child");
@@ -148,18 +161,23 @@ export class ReviewInfo {
     el.row.hidden = !tones;
     el.histograms.hidden = display !== "histograms";
     el.clipping.hidden = display === "photo";
+    el.crushed.hidden = display !== "histograms";
     el.details.hidden = display === "photo";
     // Avec les histogrammes, la photo est réduite pour qu'ils tiennent sous elle ; pas avec la loupe.
     el.review.classList.toggle("with-histograms", display === "histograms" && !this.part);
-    const blinking = display === "highlights" && tones !== null && tones.mask !== null;
+    // Avec les histogrammes, les zones écrêtées et les zones au noir complet ; avec les hautes lumières, les premières.
+    const shadows = display === "histograms";
+    const blinking =
+      tones !== null && ((display === "highlights" && tones.mask !== null) || (shadows && (tones.mask !== null || tones.crushedMask !== null)));
     el.highlights.hidden = !blinking;
     if (!tones) return;
     if (display === "histograms") {
       for (const plot of this.plots) this.plot(plot.svg, plot.path, tones.histograms[plot.channel]);
+      el.crushed.textContent = this.crushedText(tones);
     }
     if (display !== "photo") el.clipping.textContent = this.clippingText(tones, display === "highlights");
     if (blinking) {
-      if (this.drawn !== tones) this.draw(tones);
+      if (this.drawn !== tones || this.drawnShadows !== shadows) this.draw(tones, shadows);
       this.place();
     }
   }
@@ -175,37 +193,71 @@ export class ReviewInfo {
     svg.dataset.columns = Array.from(columns).join(",");
   }
 
-  /** « Pixels à la valeur maximale sur au moins une couche : 3,2 % de l'image », ou « Aucun pixel… ». */
-  private clippingText(tones: PhotoTones, highlights: boolean): string {
+  /** « 3,2 % de l'image » : part d'un nombre de pixels dans l'image affichée. */
+  private shareText(pixels: number, tones: PhotoTones): string {
     const tr = t;
-    if (tones.clipped === 0) return highlights ? `${tr("clippedNone")}\u00a0: ${tr("clippedNothingBlinks")}` : tr("clippedNone");
     const decimal = (value: number) => value.toFixed(1).replace(".", ",");
-    const share = (100 * tones.clipped) / (tones.width * tones.height);
+    const share = (100 * pixels) / (tones.width * tones.height);
     // Une part non nulle ne s'écrit pas « 0,0 % ».
     const value = share < 0.1 ? `${tr("lessThan")} ${decimal(0.1)}` : decimal(share);
     // « percent » commence par une espace insécable (texts.ts, version 0.3.78) : le nombre et son unité ne se séparent
     // pas en fin de ligne.
-    const percent = tr("percent");
-    const text = `${tr("clippedShare")}\u00a0: ${value}${percent} ${tr(this.part ? "clippedOfPart" : "clippedOfImage")}`;
-    if (!highlights) return text;
-    const still = typeof window.matchMedia === "function" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    return `${text}. ${tr(still ? "clippedStill" : "clippedBlink")}`;
+    return `${value}${tr("percent")} ${tr(this.part ? "clippedOfPart" : "clippedOfImage")}`;
   }
 
-  /** Zones écrêtées en noir opaque, le reste transparent, à la définition de l'image mesurée. */
-  private draw(tones: PhotoTones): void {
+  /** Les zones clignotent, ou restent marquées si le système demande de réduire les animations. */
+  private still(): boolean {
+    return typeof window.matchMedia === "function" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  }
+
+  /**
+   * « Pixels à la valeur maximale sur au moins une couche : 3,2 % de l'image. Ces zones clignotent en noir sur la
+   * photo. », ou « Aucun pixel… ». Avec les histogrammes comme avec les hautes lumières, les zones écrêtées clignotent.
+   */
+  private clippingText(tones: PhotoTones, highlights: boolean): string {
+    const tr = t;
+    if (tones.clipped === 0) return highlights ? `${tr("clippedNone")}\u00a0: ${tr("clippedNothingBlinks")}` : tr("clippedNone");
+    const text = `${tr("clippedShare")}\u00a0: ${this.shareText(tones.clipped, tones)}`;
+    return `${text}. ${tr(this.still() ? "clippedStill" : "clippedBlink")}`;
+  }
+
+  /** Part des pixels au noir complet, puis la source de l'alerte et son approximation (version 1.0.135). */
+  private crushedText(tones: PhotoTones): string {
+    const tr = t;
+    const text =
+      tones.crushed === 0
+        ? `${tr("crushedNone")}.`
+        : `${tr("crushedShare")}\u00a0: ${this.shareText(tones.crushed, tones)}. ${tr(this.still() ? "crushedStill" : "crushedBlink")}`;
+    return `${text} ${tr("crushedSource")}`;
+  }
+
+  /**
+   * Zones écrêtées en noir opaque, et, avec shadows, zones au noir complet en blanc opaque ; le reste transparent, à la
+   * définition de l'image mesurée. Un pixel des deux sortes est en noir.
+   */
+  private draw(tones: PhotoTones, shadows: boolean): void {
     const canvas = this.el.highlights;
     canvas.width = tones.width;
     canvas.height = tones.height;
     const context = canvas.getContext("2d");
     const mask = tones.mask;
-    if (!context || !mask) return;
+    const crushed = shadows ? tones.crushedMask : null;
+    if (!context || (!mask && !crushed)) return;
     const image = context.createImageData(tones.width, tones.height);
+    const data = image.data;
     const count = tones.width * tones.height;
-    // Rouge, vert et bleu restent à 0 : seule l'opacité est posée.
-    for (let p = 0; p < count; p++) if (mask[p >> 3] & (1 << (p & 7))) image.data[p * 4 + 3] = 255;
+    for (let p = 0; p < count; p++) {
+      const bit = 1 << (p & 7);
+      if (mask && mask[p >> 3] & bit) {
+        // Rouge, vert et bleu restent à 0 : seule l'opacité est posée.
+        data[p * 4 + 3] = 255;
+      } else if (crushed && crushed[p >> 3] & bit) {
+        data.fill(255, p * 4, p * 4 + 4);
+      }
+    }
     context.putImageData(image, 0, 0);
     this.drawn = tones;
+    this.drawnShadows = shadows;
   }
 
   /**

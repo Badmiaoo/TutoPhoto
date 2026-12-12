@@ -186,7 +186,10 @@
 //   supérieure à 0 dans le texte, puis « Infos » encore une fois : zones écrêtées posées sur la photo, sans prendre
 //   les touchers (pointer-events calculé à none, version 0.4.19), et la phrase visible ; avec « réduire les animations », émulé, le calque des zones n'a aucune animation et le texte dit
 //   « sans clignoter » ; réglage rendu, il clignote de nouveau (version 0.3.62) ; photo sous-exposée de 3,2 IL :
-//   aucune zone, plus de la moitié des pixels de luminance dans la moitié gauche ; retour à « photo seule » et aux
+//   aucune zone, plus de la moitié des pixels de luminance dans la moitié gauche ; alerte des zones sous-exposées
+//   (version 1.0.135) : avec les histogrammes, aux réglages de départ, la part des pixels au noir complet écrite avec
+//   sa source, à +3,2 IL les zones écrêtées en noir sur la photo, à f/22 et ISO 100 (−8,5 IL) des zones blanches et une
+//   part non nulle, sans animation sous « réduire les animations » émulé ; retour à « photo seule » et aux
 //   réglages de départ ;
 // - avec --photo, défis, en AF-C, zone automatique et détection des yeux : à f/8, le défi SIT-05 (photo de groupe)
 //   est réussi (exposition comprise, à +0,2 IL), et la ligne « bruit » de son bulletin, mesurée à l'œil visé, se relit sur la photo (Sujet 50, version
@@ -2437,10 +2440,15 @@ async function runProfile(browser, name, base, say, report) {
             // pointer-events calculé : le calque ne doit prendre aucun toucher, quelle que soit la phase de son
             // clignotement (version 0.4.19 ; elementFromPoint ne voit pas un élément caché par visibility, comme le
             // clignotement l'était avant la version 0.3.62).
-            const zones = { shown: shown(overlay), opaque: 0, gap: NaN, events: getComputedStyle(overlay).pointerEvents };
+            const zones = { shown: shown(overlay), opaque: 0, black: 0, white: 0, gap: NaN, events: getComputedStyle(overlay).pointerEvents, animation: getComputedStyle(overlay).animationName };
             if (zones.shown) {
               const data = overlay.getContext("2d").getImageData(0, 0, overlay.width, overlay.height).data;
-              for (let i = 3; i < data.length; i += 4) if (data[i] === 255) zones.opaque++;
+              for (let i = 3; i < data.length; i += 4) {
+                if (data[i] !== 255) continue;
+                zones.opaque++;
+                if (data[i - 3] === 0) zones.black++;
+                else if (data[i - 3] === 255) zones.white++;
+              }
               const a = overlay.getBoundingClientRect();
               const b = img.getBoundingClientRect();
               zones.gap = Math.max(Math.abs(a.left - b.left), Math.abs(a.top - b.top), Math.abs(a.right - b.right), Math.abs(a.bottom - b.bottom));
@@ -2452,9 +2460,26 @@ async function runProfile(browser, name, base, say, report) {
             } catch {
               saved = "illisible";
             }
+            // Alerte des zones sous-exposées (version 1.0.135) : part des pixels au noir complet, avec les histogrammes.
+            const crushedEl = document.getElementById("review-crushed");
+            const crushedText = shown(crushedEl) ? crushedEl.textContent : "";
+            const cm = /: (\d+,\d|moins de 0,1)\s% de l'image/.exec(crushedText);
+            const crushed = {
+              text: crushedText,
+              share: cm ? (cm[1].startsWith("moins") ? 0.05 : Number(cm[1].replace(",", "."))) : /^Aucun pixel au noir complet/.test(crushedText) ? 0 : NaN,
+              source: /guide du Sony A7\sIII.*EOS\sR50.*approximation/.test(crushedText),
+              // Visible en son centre, pas sous la barre collée en bas de l'écran de revue ; null quand il est masqué.
+              visible: shown(crushedEl)
+                ? (() => {
+                    const c = crushedEl.getBoundingClientRect();
+                    return crushedEl.contains(document.elementFromPoint(c.left + c.width / 2, c.top + c.height / 2));
+                  })()
+                : null,
+            };
             return {
               button: document.getElementById("review-info").textContent,
               pixels,
+              crushed,
               histograms,
               text,
               textVisible,
@@ -2482,6 +2507,16 @@ async function runProfile(browser, name, base, say, report) {
             infoHistograms.saved === "histograms" &&
             infoHistograms.textVisible === true,
           `${infoHistograms.histograms.map((h) => `${h.channel} ${h.total}`).join(", ")} ; photo de ${infoHistograms.pixels} pixels ; ${infoHistograms.text} ; phrase ${infoHistograms.textVisible ? "visible" : "cachée"} ; tutophoto.revue : ${infoHistograms.saved}`,
+        );
+        // Alerte des zones sous-exposées (version 1.0.135) : aux réglages de départ (+0,5 IL à ISO 6400), la part des
+        // pixels au noir complet est écrite, avec la source et l'approximation ; les zones blanches du calque, s'il y en
+        // a, correspondent à cette part (un pixel aussi écrêté est en noir, d'où l'écart permis).
+        const startWhite = (100 * infoHistograms.zones.white) / infoHistograms.pixels;
+        check(
+          "revue, histogrammes : part des pixels au noir complet écrite, avec sa source",
+          Number.isFinite(infoHistograms.crushed.share) && infoHistograms.crushed.source && infoHistograms.crushed.visible === true &&
+            (infoHistograms.crushed.share === 0 ? infoHistograms.zones.white === 0 : infoHistograms.zones.shown && Math.abs(startWhite - infoHistograms.crushed.share) < 0.06 + (100 * infoHistograms.zones.black) / infoHistograms.pixels),
+          `exposition ${infoHistograms.exposure} ; ${infoHistograms.crushed.text} ; texte ${infoHistograms.crushed.visible ? "visible" : "caché"} ; ${infoHistograms.zones.white} pixels en blanc sur le calque, soit ${startWhite.toFixed(2)} %`,
         );
         if (outDir) await page.screenshot({ path: path.join(outDir, `${name}-revue-histogrammes.png`), timeout: 120000 });
         // Retour à « photo seule » (par « hautes lumières ») : la loupe de l'écran de revue est contrôlée comme avant.
@@ -2773,6 +2808,11 @@ async function runProfile(browser, name, base, say, report) {
           over.exposure === "+3,2 IL" && over.share > 0 && over.histograms.length === 4 && over.histograms.every((h) => h.total === over.pixels),
           `exposition ${over.exposure} ; ${over.text}`,
         );
+        check(
+          "photo surexposée de 3,2 IL, histogrammes : zones écrêtées en noir sur la photo (version 1.0.135)",
+          over.zones.shown && over.zones.black > 0 && Math.abs((100 * over.zones.black) / over.pixels - over.share) < 0.06 && over.zones.events === "none" && over.touched === "review-image",
+          `${over.zones.black} pixels en noir, ${over.zones.white} en blanc ; ${over.crushed.text}`,
+        );
         await page.click("#review-info");
         const overZones = await reviewInfo();
         const zoneShare = (100 * overZones.zones.opaque) / overZones.pixels;
@@ -2831,7 +2871,31 @@ async function runProfile(browser, name, base, say, report) {
         check(
           "photo sous-exposée de 3,2 IL : aucune zone écrêtée, luminance dans la moitié gauche",
           under.exposure === "−3,2 IL" && underZones.button === "Infos\u00a0: hautes lumières" && underZones.share === 0 && !underZones.zones.shown && under.share === 0 && luminance.left > under.pixels / 2 && luminance.total === under.pixels,
-          `exposition ${under.exposure} ; hautes lumières : ${underZones.text} ; ${luminance.left} pixels sur ${under.pixels} dans la moitié gauche de la luminance`,
+          `exposition ${under.exposure} ; hautes lumières : ${underZones.text} ; ${luminance.left} pixels sur ${under.pixels} dans la moitié gauche de la luminance ; ${under.crushed.text}`,
+        );
+        // Photo très sombre (version 1.0.135) : f/22 (9 crans) et ISO 100 (7 crans), soit −3,2 − 16/3 ≈ −8,5 IL. Avec
+        // les histogrammes, des zones blanches et une part au noir complet non nulle ; avec « réduire les animations »
+        // émulé, le calque reste affiché sans animation.
+        await page.click("#review-back");
+        await clicks('[data-dial="aperture"][data-step="1"]', 9);
+        await clicks('[data-dial="iso"][data-step="-1"]', 7);
+        await shoot();
+        const dark = await reviewInfo();
+        const darkWhite = (100 * dark.zones.white) / dark.pixels;
+        check(
+          "photo très sombre, histogrammes : zones au noir complet en blanc sur la photo, part non nulle",
+          dark.button === "Infos\u00a0: histogrammes" && dark.crushed.share > 0 && dark.crushed.source && dark.zones.shown && dark.zones.white > 0 &&
+            Math.abs(darkWhite - dark.crushed.share) < 0.06 + (100 * dark.zones.black) / dark.pixels && dark.zones.animation === "clignote" && /clignotent en blanc/.test(dark.crushed.text) && dark.zones.events === "none",
+          `exposition ${dark.exposure} ; ${dark.crushed.text} ; ${dark.zones.white} pixels en blanc, soit ${darkWhite.toFixed(2)} %`,
+        );
+        await page.emulateMedia({ reducedMotion: "reduce" });
+        await clicks("#review-info", 3);
+        const darkStill = await reviewInfo();
+        await page.emulateMedia({ reducedMotion: null });
+        check(
+          "photo très sombre, « réduire les animations » : zones en blanc sans clignoter",
+          darkStill.button === "Infos\u00a0: histogrammes" && darkStill.zones.shown && darkStill.zones.white > 0 && darkStill.zones.animation === "none" && /en blanc sur la photo, sans clignoter/.test(darkStill.crushed.text),
+          `animation « ${darkStill.zones.animation} » ; ${darkStill.crushed.text.split(". ")[1] ?? ""}`,
         );
         // Retour à « photo seule », écrit dans la mémoire du navigateur ; les molettes, l'étape suivante les remet.
         await page.click("#review-info");
