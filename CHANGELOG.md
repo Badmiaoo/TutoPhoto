@@ -12,6 +12,10 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.0.135] - 2026-12-12
+
+Alerte des zones sous-exposées de l'écran de revue (MES-07 ; `docs/specifications/aides-exposition-viseur.md`, livraison 1). En cours.
+
 ## [1.0.134] - 2026-12-12
 
 Nettoyage de la documentation, demandé par Julien le 12 décembre 2026 : documentation seule, rien ne change pour le débutant. Numérotation : rien n'est ajouté, retiré ou reclassé dans le référentiel, donc Z.
@@ -5604,6 +5608,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.0.135]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.134...v1.0.135
 [1.0.134]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.133...v1.0.134
 [1.0.133]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.132...v1.0.133
 [1.0.132]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.131...v1.0.132
