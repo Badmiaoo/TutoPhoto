@@ -189,6 +189,7 @@ export function renderBulletin(
     return key ? tr(key) : id;
   };
   const lines: { text: string; className?: string; fiches?: string[]; data?: Record<string, string> }[] = [];
+  const fill = (key: MessageKey, values: Record<string, string>) => tr(key).replace(/\{(\w+)\}/g, (all, k: string) => values[k] ?? all);
   // Écart d'exposition au dixième d'IL, signé (« +0,5 IL », « −0,2 IL », « 0,0 IL »), pour la ligne « Exposition » et
   // le critère d'exposition des défis.
   const ev = (offset: number) => {
@@ -209,13 +210,26 @@ export function renderBulletin(
   }
   // Flou acceptable en pixels de la photo : (diagonale / 1500) × 1500 / grand côté (camera/optics.ts, PHOTO_LONG_SIDE).
   const limitPx = sensorMmToPixels(bulletin.blurMm, extra.longSideMm);
+  // Bougé de la main (version 1.0.136) : au point visé, sur la photo, et en moyenne au centre à ces réglages ; au-delà du
+  // flou acceptable, la ligne ouvre la fiche MVT-02. Le flou mesuré est aussi en attribut (data-px), pour la routine.
+  const shake = bulletin.shake;
+  if (shake.kind === "hand") {
+    const beyond = shake.aimPx > limitPx;
+    const mean = fill("bulletinShakeMean", { m: decimal(shake.meanPx) });
+    lines.push({
+      text: `${tr("bulletinShake")} ${decimal(shake.aimPx)} px, ${tr(beyond ? "bulletinTrail" : "bulletinFrozen")} (${tr("bulletinLimit")} ${decimal(limitPx)} px)\u202f; ${mean}`,
+      fiches: beyond ? ["MVT-02"] : undefined,
+      data: { px: String(shake.aimPx) },
+    });
+  } else {
+    lines.push({ text: tr(shake.kind === "rested" ? "bulletinShakeRested" : "bulletinShakeTripod"), data: { px: "0" } });
+  }
   for (const m of bulletin.measures) {
     if (!m.inFrame || m.trailMm === 0) continue;
     const verdict = tr(m.frozen ? "bulletinFrozen" : "bulletinTrail");
     lines.push({ text: `${name(m.id)}\u00a0: ${tr("bulletinTrailIs")} ${decimal(m.trailPx)} px, ${verdict} (${tr("bulletinLimit")} ${decimal(limitPx)} px)` });
   }
   // Défi SIT-V2-02 (version 1.0.130) : distances au centième sous 10 m, pour que le rapport, au dixième, se lise par elles.
-  const fill = (key: MessageKey, values: Record<string, string>) => tr(key).replace(/\{(\w+)\}/g, (all, k: string) => values[k] ?? all);
   const near = (value: number) => (value < 10 ? decimal(value, 2) : decimal(value));
   const pair = bulletin.pair;
   if (extra.challenge && pair?.kind === "step") {

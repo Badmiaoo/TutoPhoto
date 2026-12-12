@@ -53,6 +53,10 @@ interface TopViewElements {
   back: HTMLButtonElement;
   map: SVGSVGElement;
   note: HTMLElement;
+  /** Case « Sur trépied », son libellé (le parent de la case) et sa phrase (version 1.0.136, bougé de la main). */
+  tripod: HTMLInputElement;
+  tripodLabel: HTMLElement;
+  tripodNote: HTMLElement;
 }
 
 export class TopView {
@@ -69,6 +73,8 @@ export class TopView {
     /** Le photographe du défi SIT-28, pendant ce défi ; sinon null (version 1.0.131). */
     private readonly photographer: () => Photographer | null,
     private readonly el: TopViewElements,
+    /** Tenue de l'appareil, réglage « tripod » du magasin de réglages (camera/settings.ts). */
+    private readonly tripod: { get(): boolean; set(on: boolean): void },
   ) {
     // Replié sur petit écran, comme l'indicateur d'équilibre : fenêtre de 700 px de large ou moins, ou de 500 px de haut
     // ou moins, comme un téléphone tenu à l'horizontale. Déplié dans un tel viseur, il en couvrait la droite, son bouton
@@ -100,6 +106,11 @@ export class TopView {
     });
     el.forward.addEventListener("click", () => this.step(STEP_M));
     el.back.addEventListener("click", () => this.step(-STEP_M));
+    // Pas pendant le calcul d'une photo : la case revient à la tenue de la photo en cours.
+    el.tripod.addEventListener("change", () => {
+      if (this.panel.isEnabled()) this.tripod.set(el.tripod.checked);
+      el.tripod.checked = this.tripod.get();
+    });
     setInterval(() => this.draw(), REFRESH_MS);
     this.applyTexts();
   }
@@ -156,6 +167,11 @@ export class TopView {
     el.back.textContent = tr("moveBack");
     el.back.setAttribute("aria-label", tr("moveBackLabel"));
     (el.forward.parentElement as HTMLElement).hidden = !this.expanded;
+    // Case « Sur trépied » (version 1.0.136) : toujours visible, même repliée ; sa phrase, avec la carte.
+    el.tripodLabel.lastChild!.textContent = ` ${tr("tripodLabel")}`;
+    el.tripodNote.textContent = tr("tripodNote");
+    el.tripod.checked = this.tripod.get();
+    el.tripod.disabled = !this.panel.isEnabled();
     if (!this.expanded) return;
 
     const s = this.panel.current();

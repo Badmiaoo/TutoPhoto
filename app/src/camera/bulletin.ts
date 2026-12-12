@@ -168,6 +168,13 @@ export type NoiseReading =
   | { kind: "clipped"; value: number }
   | { kind: "unknown" };
 
+/**
+ * Bougé de la main de la vue (camera/shake.ts ; version 1.0.136) : sur trépied ; appareil posé pendant le retardateur du
+ * défi SIT-28 ; ou à main levée, flou de bougé au point visé sur la photo et flou moyen attendu au centre à ces réglages,
+ * en pixels de la photo.
+ */
+export type ShakeReading = { kind: "tripod" } | { kind: "rested" } | { kind: "hand"; aimPx: number; meanPx: number };
+
 export interface Bulletin {
   near: number;
   far: number;
@@ -177,6 +184,8 @@ export interface Bulletin {
   noise: NoiseReading;
   /** Point visé où la photo a mesuré ce bruit, dans le cadre ; null sans mesures de la photo. */
   aim: FramePoint | null;
+  /** Bougé de la main. */
+  shake: ShakeReading;
   criteria: Criterion[];
   /** Défi SIT-V2-02 : étape ou comparaison avec la photo gardée à l'autre focale (judgeDistancePair). */
   pair?: DistancePair;
@@ -230,11 +239,11 @@ export function noiseAtAim(photo: PhotoMeasures | null): NoiseReading {
  * Bulletin d'une vue, à partir de sa géométrie et des mesures de sa photo (null : photo sans mesure, ligne « bruit »
  * non mesurée) ; les critères du défi s'y ajoutent ensuite (judgeChallenge).
  */
-export function measureShot(g: ShotGeometry, photo: PhotoMeasures | null): Bulletin {
+export function measureShot(g: ShotGeometry, photo: PhotoMeasures | null, shake: ShakeReading = { kind: "tripod" }): Bulletin {
   const blurMm = blurLimitMm(g.sensorWidthMm, g.sensorHeightMm);
   const zone = sharpZone(g.focalMm, g.aperture, g.focusDistance, blurMm);
   const measures = g.things.map((thing) => measureThing(thing, g));
-  return { near: zone.near, far: zone.far, blurMm, measures, noise: noiseAtAim(photo), aim: photo ? { ...photo.aim } : null, criteria: [] };
+  return { near: zone.near, far: zone.far, blurMm, measures, noise: noiseAtAim(photo), aim: photo ? { ...photo.aim } : null, shake, criteria: [] };
 }
 
 /**

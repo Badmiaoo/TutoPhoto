@@ -24,7 +24,8 @@
 // « brand », que les anciennes mémoires gardent avec « nikon », « sony » ou « canon », disait le boîtier choisi, pas les
 // noms ; le relire aurait affiché, sans qu'on l'ait demandé, les noms d'une marque choisie avant la version 1.0.125.
 // Non mémorisées, comme avant : les molettes (ouverture, vitesse, ISO, focale), remises à leur valeur de départ à
-// chaque chargement. Le défi choisi (« tutophoto.defi ») n'est pas un réglage du boîtier : il reste dans
+// chaque chargement ; non mémorisée non plus, la tenue de l'appareil (tripod, version 1.0.136). Le défi choisi
+// (« tutophoto.defi ») n'est pas un réglage du boîtier : il reste dans
 // ui/challenges.ts, avec le paramètre « ?defi= » de l'adresse.
 
 import { DEFAULT_FOCAL_INDEX, DEFAULT_SETTINGS, FOCAL_LENGTHS, SCALES, shutterIndexOf } from "./exposure";
@@ -109,6 +110,11 @@ export interface Settings {
   timerDelay: number;
   /** Noms affichés : ceux de Canon (EOS R50) ou de Nikon (Z 6). */
   names: NameBrand;
+  /**
+   * Tenue de l'appareil (version 1.0.136, bougé de la main) : sur trépied, l'appareil ne bouge pas ; à main levée, les
+   * photos ont le bougé de camera/shake.ts. Ce n'est pas un réglage du boîtier : non mémorisé, à main levée au départ.
+   */
+  tripod: boolean;
   // « tutophoto.apercu » : interrupteurs de l'aperçu dans le viseur et grille de cadrage.
   previewAll: boolean;
   previewBrightness: boolean;
@@ -169,6 +175,7 @@ export const SETTINGS: { readonly [K in SettingKey]: Spec<Settings[K]> } = {
   timerDelay: { initial: 10, valid: oneOf(TIMER_DELAYS) },
   // Ceux de Canon par défaut (règle de Julien du 5 décembre 2026).
   names: { initial: "canon", valid: oneOf(NAME_BRANDS) },
+  tripod: { initial: false, valid: isBoolean },
   // Aperçu dans le viseur en marche par défaut (décision du 9 novembre 2026, ui/panel/previewDialog.ts) ; grille « Aucune » par
   // défaut, comme sur le Z 6 (réglage d9, « Off ») [nikon-z6-defaults] et l'A6000 (« Off (default setting) »)
   // [sony-a6000-grid-line] (docs/camera-physique.md, « Grilles de cadrage »).

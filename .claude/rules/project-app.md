@@ -15,3 +15,4 @@ paths:
 - The park's walker goes at 12.5 m, from x = −5 to 5 m, at 1.25 m/s. In software rendering the scene advances slowly: a photo triggered by a script falls later than the capture that decided it.
 - APS-C framing: at 50 mm the frame cuts the group under the knees; for the ground in front of the feet, 35 mm.
 - Exercise of CMP-07 (18 mm): touching the bench on the map puts the camera at the edge of the zone, about 2.75 m from it; upward, the stop is at 40.1°. "Retour au départ" resets the place only, not the angle.
+- Hand shake: the routine puts each step back on a tripod (`tripod: true` in its reset, seed cleared); the "bouge" step goes back to hand-held, with the seed set by `__tutophotoRoutine.shakeSeed(n)`. A page reloaded without a reset is hand-held. At 200 mm and 1/8 s the characters themselves move during the exposure: sharpness is measured on the photo background, focused on it (top right of the frame).

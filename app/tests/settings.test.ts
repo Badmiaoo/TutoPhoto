@@ -69,6 +69,8 @@ function assertInitial(settings: Readonly<Settings>, what: string): void {
       previewNoise: true,
       previewDepthOfField: true,
       previewBalance: true,
+      // Tenue de l'appareil, non mémorisée (version 1.0.136) : à main levée.
+      tripod: false,
       grid: "none",
       reviewDisplay: "photo",
     },
@@ -116,6 +118,7 @@ const CASES: Record<SettingKey, [accepted: unknown[], refused: unknown[]]> = {
   previewNoise: [[true, false], ["true"]],
   previewDepthOfField: [[true, false], [undefined]],
   previewBalance: [[true, false], [0]],
+  tripod: [[true, false], ["true", 1, null]],
   grid: [["none", "thirds", "sixteen", "twentyFour", "thirdsDiagonals"], ["golden", "toString", "", null]],
   reviewDisplay: [["photo", "histograms", "highlights"], ["info", "Photo", ""]],
 };
@@ -197,7 +200,7 @@ test("aller et retour avec la mémoire : mêmes clés, mêmes champs, dans le m�
   assert.equal(new Set(stored).size, stored.length);
   assert.deepEqual(
     (Object.keys(SETTINGS) as SettingKey[]).filter((key) => !stored.includes(key)),
-    ["aperture", "shutter", "iso", "focalIndex"],
+    ["aperture", "shutter", "iso", "focalIndex", "tripod"],
   );
 });
 

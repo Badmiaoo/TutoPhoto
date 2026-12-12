@@ -12,7 +12,7 @@ Bien tenir l'appareil réduit le flou de bougé (MVT-02). Ce que disent les manu
 
 D'après Nikon School, avec une bonne tenue, on peut photographier à main levée à 1/100 s, voire plus lentement, et obtenir une photo nette d'un sujet immobile. Combien de crans fait gagner chaque geste, aucune source lue ne le mesure : je ne sais pas. La respiration, aucune des sources lues n'en parle.
 
-**Dans TutoPhoto.** La tenue n'est pas simulée : l'appareil du simulateur ne bouge pas pendant la pose (MVT-02). Cette fiche se travaille avec ton boîtier.
+**Dans TutoPhoto.** La tenue n'est pas simulée : à main levée, le bougé du simulateur est celui d'une main moyenne, quelle que soit la posture (MVT-02). Cette fiche se travaille avec ton boîtier.
 
 ## Exercice
 

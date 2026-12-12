@@ -28,6 +28,12 @@
 //   sa ligne « bruit » (camera/bulletin.ts). La valeur est lue dans la somme des rendus, divisée par leur nombre et
 //   multipliée par l'exposition, comme la finition la reçoit avant le bruit, mais sans son lissage, qui ne fait que
 //   mêler des pixels voisins. La loupe, fenêtre de la photo, n'a pas cette mesure.
+// - Bougé de la main (MVT-02 ; version 1.0.136 ; docs/specifications/bouge-main.md) : à main levée, chaque rendu tourne
+//   l'appareil de l'angle du chemin du bougé à son instant (camera/shake.ts), autour de la pupille. La rotation est mise
+//   dans la projection gelée (vue × rotation × projection), ce qui revient à tourner l'appareil sans toucher à son
+//   orientation : le viseur la retrouve telle quelle après la photo. La place de l'œil sur le disque d'ouverture suit
+//   l'appareil tourné. Le bougé entre dans le nombre de rendus par son plus grand écart local, et, au-delà de 4 px entre
+//   deux copies, dans le lissage (shakeSmoothingPx). Sur trépied (request.shake absent), rien ne change.
 // Les formules de ce calcul (cercle de confusion, traînée estimée, nombre de rendus, disque d'ouverture, instants,
 // projections décentrée et resserrée, distance du sol, format de la photo) sont dans camera/optics.ts, et la loi du
 // bruit dans camera/noiseModel.ts, sans rendu, où les tests rapides les vérifient (constat ARC-07 de l'audit, version
@@ -48,6 +54,7 @@ import { bindNoise } from "./noise";
 import { NOISE_GLSL, NOISE_UNIFORMS, noiseParameters } from "./noiseModel";
 import { measureTones, type PhotoTones } from "./histogram";
 import { AIM_SAMPLE_SIDE, type PhotoMeasures } from "./bulletin";
+import { localSpreadPx, shakeMatrix, shakePath, shakeSmoothingPx, windowAngles, type ShakeWindow } from "./shake";
 import {
   PHOTO_LONG_SIDE,
   backdropDepth,
@@ -137,6 +144,12 @@ export interface PhotoRequest {
    * Absent, ou pour une fenêtre (loupe) : pas de mesure.
    */
   aim?: { x: number; y: number };
+  /**
+   * Bougé de la main (camera/shake.ts) : graine du chemin de la prise et début de la pose de cette vue sur ce chemin, en
+   * secondes (0 pour une vue par vue, l'écart au début de la première vue pour une rafale). Absent : appareil immobile
+   * (sur trépied). La loupe reprend celui de sa vue.
+   */
+  shake?: { seed: number; tau: number };
 }
 
 /** Fenêtre de l'image complète, en pixels, origine en haut à gauche. */
@@ -195,6 +208,7 @@ uniform float exposure;
 uniform float cocScale;
 uniform float focusDistance;
 uniform float smoothingFactor;
+uniform float minRadius;
 uniform vec2 texelSize;
 uniform vec2 projectionScale;
 uniform vec2 projectionOffset;
@@ -212,7 +226,8 @@ void main(void) {
     if (slope < 0.0) z = min(z, -eyeHeight / slope);
   }
   float coc = cocScale * abs(z - focusDistance) / z;
-  float radius = smoothingFactor * coc;
+  // Lissage du bougé (camera/shake.ts, shakeSmoothingPx) : un rayon minimal, 0 sur trépied.
+  float radius = max(smoothingFactor * coc, minRadius);
   vec3 sum = vec3(0.0);
   if (radius < 0.5) {
     sum = texture2D(accumulated, vUV).rgb;
@@ -384,7 +399,7 @@ export async function takePhoto(
     name: "photo-finition",
     fragmentShader: FINISH,
     samplers: ["accumulated", "depthSampler", "noiseSampler"],
-    uniforms: ["invSamples", "exposure", "cocScale", "focusDistance", "smoothingFactor", "texelSize", "projectionScale", "projectionOffset", "upInCamera", "eyeHeight", "domeDistance", ...NOISE_UNIFORMS],
+    uniforms: ["invSamples", "exposure", "cocScale", "focusDistance", "smoothingFactor", "minRadius", "texelSize", "projectionScale", "projectionOffset", "upInCamera", "eyeHeight", "domeDistance", ...NOISE_UNIFORMS],
   });
 
   try {
@@ -432,12 +447,27 @@ export async function takePhoto(
       const depth = Vector3.TransformCoordinates(m.position, view).z;
       if (depth > 0.1) trail = Math.max(trail, sensorMmToPixels(frontalTrailMm(m.speed, request.shutterSeconds, request.focalMm, depth), sensorLongMm, longSide));
     }
-    const planned = plannedSamples(cocMax, trail);
+    // Bougé : chemin de la vue et son plus grand écart local, en pixels de l'image calculée (au centre et aux coins du
+    // cadre entier, même pour une fenêtre de la loupe), ajouté à la traînée des sujets.
+    const shake: ShakeWindow | null = request.shake
+      ? { path: shakePath(request.shake.seed), tau: request.shake.tau, seconds: request.shutterSeconds }
+      : null;
+    const spread = shake
+      ? localSpreadPx(shake, {
+          focalMm: request.focalMm,
+          sensorWidthMm: request.body.sensorWidthMm,
+          sensorHeightMm: request.body.sensorHeightMm,
+          portrait: request.portrait,
+          longSide,
+        })
+      : 0;
+    const planned = plannedSamples(cocMax, trail + spread);
 
     // Disque d'ouverture élargi de S / (S − f) (voir l'en-tête), et repère de l'objectif.
     const lensRadius = eyeDiskRadiusM(request.focalMm, request.aperture, focusDistance);
     const right = camera.getDirection(Axis.X);
     const up = camera.getDirection(Axis.Y);
+    const forward = camera.getDirection(Axis.Z);
     // Permutation des instants, décorrélée du rayon des places sur le disque (pas de leur angle : camera/optics.ts,
     // instantStride) : pas premier avec planned. Ordre de parcours des paires place-instant : camera/optics.ts,
     // sampleOrder.
@@ -454,10 +484,21 @@ export async function takePhoto(
     for (let i = 0; i < planned; i++) {
       const pair = order[i];
       const { x: dx, y: dy } = eyeOffset(pair, planned, lensRadius);
+      const instant = sampleInstant(pair, planned, stride);
       // Projection décentrée : x_ndc = x × m0 / z + m8 ; m8 = dx × m0 / S garde fixe le plan z = S.
-      camera.freezeProjectionMatrix(windowed(shiftedProjection(full.asArray(), dx, dy, focusDistance)));
-      time.setEyeOffset(right.scale(dx).add(up.scale(dy)));
-      time.setFrozenTime(t0 + request.shutterSeconds * sampleInstant(pair, planned, stride));
+      const shifted = windowed(shiftedProjection(full.asArray(), dx, dy, focusDistance));
+      if (shake) {
+        // Appareil tourné de l'angle du bougé à cet instant : rotation avant la projection ; l'œil se place sur le disque
+        // de l'appareil tourné, (dx, dy, 0) dans son repère, soit (dx, dy, 0) × rotationᵀ dans celui de l'appareil visé.
+        const tilt = shakeMatrix(windowAngles(shake, instant));
+        camera.freezeProjectionMatrix(tilt.multiply(shifted));
+        const o = Vector3.TransformNormal(new Vector3(dx, dy, 0), tilt.transpose());
+        time.setEyeOffset(right.scale(o.x).add(up.scale(o.y)).add(forward.scale(o.z)));
+      } else {
+        camera.freezeProjectionMatrix(shifted);
+        time.setEyeOffset(right.scale(dx).add(up.scale(dy)));
+      }
+      time.setFrozenTime(t0 + request.shutterSeconds * instant);
       // Sans mise à jour de la caméra, comme pour la carte de profondeur.
       scene.render(false);
 
@@ -492,6 +533,7 @@ export async function takePhoto(
       e.setFloat("cocScale", cocScale);
       e.setFloat("focusDistance", focusDistance);
       e.setFloat("smoothingFactor", smoothingFactor(done));
+      e.setFloat("minRadius", shake ? shakeSmoothingPx(spread, done) : 0);
       e.setFloat2("texelSize", 1 / width, 1 / height);
       const bm = base.asArray();
       e.setFloat2("projectionScale", bm[0], bm[5]);

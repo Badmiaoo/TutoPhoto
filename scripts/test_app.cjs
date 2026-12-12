@@ -1863,7 +1863,15 @@ async function runProfile(browser, name, base, say, report) {
     const fresh = step.fresh;
     sim.fresh = false;
     if (fresh) return;
-    await page.evaluate((changes) => window.__tutophotoRoutine.reset(changes), step.start ? step.start(sim.initial) : {});
+    // Sur trépied par défaut (version 1.0.136) : les contrôles des photos ne dépendent pas d'un tirage du bougé de la
+    // main ; l'étape « bouge » remet l'appareil à main levée, graine posée.
+    await page.evaluate(
+      (changes) => {
+        window.__tutophotoRoutine.shakeSeed(null);
+        window.__tutophotoRoutine.reset(changes);
+      },
+      { tripod: true, ...(step.start ? step.start(sim.initial) : {}) },
+    );
     // La vue de dessus se redessine toutes les 250 ms (ui/topView.ts) et l'autofocus mesure à son rythme.
     await page.waitForTimeout(500);
   };
@@ -2907,6 +2915,116 @@ async function runProfile(browser, name, base, say, report) {
           `bouton « ${infoOff.button} » ; tutophoto.revue : ${infoOff.saved}`,
         );
         await page.click("#review-back");
+      },
+    },
+    {
+      // Bougé de la main (MVT-02 ; version 1.0.136 ; app/src/camera/shake.ts, docs/specifications/bouge-main.md) : à
+      // main levée aux réglages de départ, la ligne du bulletin, la légende, et l'orientation du viseur rendue après la
+      // photo ; au 200 mm à 1/8 s (f/22, ISO 100), le flou moyen de 23,3 px, « au-delà » et la fiche MVT-02, une photo
+      // nettement moins nette que sur trépied, aux mêmes réglages ; sur trépied, « aucun ».
+      id: "bouge",
+      name: "bougé de la main",
+      simulator: true,
+      photo: true,
+      start: () => ({ autoIso: false, previewDepthOfField: false, tripod: false }),
+      run: async () => {
+        const shootShake = async (suffix) => {
+          await page.evaluate(() => document.getElementById("shutter-button").click());
+          await page.waitForFunction(
+            () => !document.getElementById("review").hidden && document.getElementById("progress").hidden && document.getElementById("review-image").complete && document.getElementById("review-image").naturalWidth > 0 && !document.getElementById("review-bulletin").hidden,
+            null,
+            { timeout: 600000 },
+          );
+          const shot = await page.evaluate(() => {
+            const img = document.getElementById("review-image");
+            const width = img.naturalWidth;
+            const height = img.naturalHeight;
+            const canvas = document.createElement("canvas");
+            canvas.width = width;
+            canvas.height = height;
+            const g = canvas.getContext("2d");
+            g.drawImage(img, 0, 0);
+            // Netteté : écart moyen entre pixels voisins, en luminance, en haut à droite de la photo, sur le fond photo à
+            // 360°, immobile (les personnages bougent un peu pendant une pose de 1/8 s).
+            const x0 = Math.round(0.65 * width);
+            const y0 = Math.round(0.05 * height);
+            const w = Math.round(0.3 * width);
+            const h = Math.round(0.25 * height);
+            const d = g.getImageData(x0, y0, w, h).data;
+            const luma = (i) => (d[4 * i] + d[4 * i + 1] + d[4 * i + 2]) / 3;
+            let sum = 0;
+            for (let y = 0; y < h - 1; y++) for (let x = 0; x < w - 1; x++) sum += Math.abs(luma(y * w + x + 1) - luma(y * w + x)) + Math.abs(luma((y + 1) * w + x) - luma(y * w + x));
+            const line = [...document.querySelectorAll("#review-bulletin li")].find((li) => li.textContent.startsWith("Flou de bougé"));
+            return {
+              sharpness: sum / ((w - 1) * (h - 1)),
+              caption: document.getElementById("review-caption").textContent,
+              line: line?.textContent ?? "",
+              px: line?.dataset.px ?? "",
+              fiche: line?.querySelector("[data-fiche]")?.dataset.fiche ?? "",
+            };
+          });
+          if (outDir) {
+            const jpeg = await page.evaluate(async () => {
+              const blob = await (await fetch(document.getElementById("review-image").src)).blob();
+              const bytes = new Uint8Array(await blob.arrayBuffer());
+              let text = "";
+              for (const b of bytes) text += String.fromCharCode(b);
+              return btoa(text);
+            });
+            fs.writeFileSync(path.join(outDir, `${name}-bouge-${suffix}.jpg`), Buffer.from(jpeg, "base64"));
+          }
+          await page.evaluate(() => document.getElementById("review-back").click());
+          await page.waitForFunction(() => document.getElementById("review").hidden, null, { timeout: 60000 });
+          return shot;
+        };
+        const hold = await page.evaluate(() => ({ checked: document.getElementById("top-view-tripod").checked, label: document.getElementById("top-view-tripod-label").textContent }));
+        check("bougé : case « Sur trépied » décochée à main levée", !hold.checked && /Sur trépied/.test(hold.label), `${hold.label} : ${hold.checked ? "cochée" : "décochée"}`);
+        await page.evaluate(() => window.__tutophotoRoutine.shakeSeed(20261212));
+        const before = await pose();
+        const start = await shootShake("depart");
+        const after = await pose();
+        check(
+          "bougé, réglages de départ : ligne du bulletin et légende « à main levée »",
+          /^Flou de bougé au point visé\u00a0: \d+,\d px, (sous le|au-delà du) flou acceptable \(limite 1,2 px\)\u202f; en moyenne 0,\d px au centre à ces réglages/.test(start.line) && / · à main levée · /.test(start.caption),
+          `${start.line} ; ${start.caption.slice(0, 90)}`,
+        );
+        check(
+          "bougé : orientation du viseur inchangée après la photo",
+          Math.abs(after.yaw - before.yaw) < 1e-9 && Math.abs(after.pitch - before.pitch) < 1e-9,
+          `lacet ${before.yaw} → ${after.yaw}, tangage ${before.pitch} → ${after.pitch}`,
+        );
+        // 200 mm (indice 9), f/22 (indice 24), 1/8 s (indice 24) : environ −0,6 IL dans le parc.
+        const long = { autoIso: false, previewDepthOfField: false, focalIndex: 9, aperture: 24, shutter: 24 };
+        // Mise au point sur le fond photo, en haut à droite du cadre, où se mesure la netteté.
+        const focusBackdrop = async () => {
+          const box = await page.locator("#frame").boundingBox();
+          await g.tap(box.x + 0.8 * box.width, box.y + 0.2 * box.height);
+          await page.waitForTimeout(500);
+        };
+        await page.evaluate((changes) => window.__tutophotoRoutine.reset(changes), { ...long, tripod: false });
+        await page.waitForTimeout(500);
+        await focusBackdrop();
+        const hand = await shootShake("main-200");
+        check(
+          "bougé au 200 mm à 1/8 s, au point visé sur le fond photo : au-delà du flou acceptable, moyenne 23,3 px, la fiche MVT-02",
+          /au-delà du flou acceptable/.test(hand.line) && /en moyenne 23,3 px au centre/.test(hand.line) && hand.fiche === "MVT-02" && Number(hand.px) > 1.2,
+          `${hand.line} ; fiche ${hand.fiche || "aucune"}`,
+        );
+        await page.evaluate((changes) => window.__tutophotoRoutine.reset(changes), { ...long, tripod: false });
+        await page.waitForTimeout(500);
+        await page.evaluate(() => document.getElementById("top-view-tripod").click());
+        await focusBackdrop();
+        const tripod = await shootShake("trepied-200");
+        check(
+          "bougé sur trépied : « aucun », légende « sur trépied »",
+          /^Flou de bougé\u00a0: aucun, sur trépied/.test(tripod.line) && / · sur trépied · /.test(tripod.caption) && tripod.px === "0",
+          `${tripod.line} ; ${tripod.caption.slice(0, 90)}`,
+        );
+        check(
+          "bougé : le fond photo, net sur trépied au 200 mm à 1/8 s, l'est nettement moins à main levée",
+          hand.sharpness < 0.7 * tripod.sharpness,
+          `écart moyen entre voisins : ${hand.sharpness.toFixed(2)} à main levée, ${tripod.sharpness.toFixed(2)} sur trépied`,
+        );
       },
     },
     {

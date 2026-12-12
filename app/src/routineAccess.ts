@@ -8,6 +8,7 @@
 // et les tests rapides l'essaient sans navigateur (app/tests/routineAccess.test.ts).
 
 import { initialSettings, type Settings } from "./camera/settings";
+import { forceSeed } from "./camera/shake";
 
 /** Paramètre de l'adresse qui pose l'accès : « simulateur/?routine ». */
 export const ROUTINE_PARAMETER = "routine";
@@ -58,6 +59,8 @@ export interface RoutineAccess {
    */
   reset(changes?: Partial<Settings>): void;
   pose(): RoutinePose;
+  /** Graine du bougé de la main de chaque prise suivante (camera/shake.ts, forceSeed ; version 1.0.136) ; null : tirée. */
+  shakeSeed(seed: number | null): void;
 }
 
 /**
@@ -84,5 +87,6 @@ export function routineAccess(targets: RoutineTargets): RoutineAccess {
       pitch: camera.rotation.x,
       turning: Math.hypot(camera.movement.rotationDeltaCurrentFrame.x, camera.movement.rotationDeltaCurrentFrame.y),
     }),
+    shakeSeed: (seed) => forceSeed(seed),
   };
 }

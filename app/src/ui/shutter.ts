@@ -15,6 +15,10 @@
 // Bulletin (camera/bulletin.ts, ui/challenges.ts) : un par vue, de la géométrie de la scène à l'instant de la vue et des
 // mesures de sa photo ; sa ligne « bruit » est mesurée sur la photo, au point visé (Sujet 50 du plan de corrections,
 // version 0.4.20), et ne dépend plus de l'indicateur d'équilibre.
+// Bougé de la main (MVT-02 ; version 1.0.136 ; camera/shake.ts) : à main levée, une graine par prise, tirée au premier
+// appui d'une rafale, ou à la fin du compte du retardateur ; chaque vue d'une rafale couvre sa fenêtre du même chemin,
+// à partir de l'écart de son instant à celui de la première vue. Sur trépied, ou au retardateur du défi SIT-28 (appareil
+// posé pendant le compte), rien n'est tiré et l'appareil ne bouge pas. La loupe reprend la graine de sa vue.
 
 import type { Engine } from "@babylonjs/core/Engines/engine";
 import type { Observer } from "@babylonjs/core/Misc/observable";
@@ -43,8 +47,11 @@ import {
   type PortraitView,
   type Reach,
   type SceneThing,
+  type ShakeReading,
 } from "../camera/bulletin";
 import { MOVE_AREA } from "./topView";
+import { blurAtPx, drawSeed, meanCenterBlurPx, shakePath, type ShakeGeometry } from "../camera/shake";
+import { PHOTO_LONG_SIDE } from "../camera/optics";
 import type { FaceSubject } from "../camera/faces";
 import { EYE_HEIGHT, LANDMARKS, type EyeControl, type Photographer, type SceneDescription } from "../scene";
 import { renderBulletin } from "./challenges";
@@ -517,6 +524,27 @@ export class Shutter {
    * prises au retardateur ; dans le défi SIT-28, le photographe est alors sur la photo, à sa place (scene.ts), montré
    * seulement pendant le calcul de la photo, après la mesure de la mise au point, qui se fait donc sans lui.
    */
+  /**
+   * Bougé de la vue pour le bulletin : à main levée, flou au point visé, lu sur le chemin de la photo (camera/shake.ts,
+   * blurAtPx), et flou moyen au centre à ces réglages, en pixels de la photo ; sinon, sur trépied ou appareil posé.
+   */
+  private shakeReading(request: PhotoRequest, tripod: boolean): ShakeReading {
+    if (!request.shake) return { kind: tripod ? "tripod" : "rested" };
+    const geometry: ShakeGeometry = {
+      focalMm: request.focalMm,
+      sensorWidthMm: request.body.sensorWidthMm,
+      sensorHeightMm: request.body.sensorHeightMm,
+      portrait: request.portrait,
+      longSide: PHOTO_LONG_SIDE,
+    };
+    const window = { path: shakePath(request.shake.seed), tau: request.shake.tau, seconds: request.shutterSeconds };
+    return {
+      kind: "hand",
+      aimPx: blurAtPx(window, request.aim ?? { x: 0.5, y: 0.5 }, geometry),
+      meanPx: meanCenterBlurPx(request.shutterSeconds, geometry),
+    };
+  }
+
   private async shootSeries(moments: Moment[], resumeAt: number | null, timer = false): Promise<void> {
     if (this.busy || this.shooting || this.refusedForCapabilities()) return;
     // Refus immédiat (relecture du Sujet 10) : contexte perdu, ou scène en échec restée pas prête 20 s après l'arrivée
@@ -532,6 +560,9 @@ export class Shutter {
     const current = this.camera.rotation.clone();
     const challenge = this.challenge();
     const selfPortrait = challenge === "SIT-28" && timer;
+    // Bougé : une graine pour toute la prise, à main levée seulement (rien n'est tiré sur trépied).
+    const tripod = this.settings.get("tripod");
+    const seed = tripod || selfPortrait ? null : drawSeed();
     const shots: Shot[] = [];
     // Vues gardées du défi SIT-V2-02 remplacées par cette série : leur photo est libérée à la fin.
     const replaced: Shot[] = [];
@@ -567,6 +598,7 @@ export class Shutter {
           portrait: settings.frame.portrait,
           moment,
           aim: aimed ? this.panel.canvasToFrame(aimed.point) : this.panel.focusPointInFrame(),
+          shake: seed === null ? undefined : { seed, tau: moment.t0 - moments[0].t0 },
         };
         const series = moments.length > 1 ? { index: i, count: moments.length } : null;
         this.photographer.show(self);
@@ -588,6 +620,7 @@ export class Shutter {
             portrait: settings.frame.portrait,
           },
           photo.measures,
+          this.shakeReading(request, tripod),
         );
         // Critères de la scène, puis celui de l'exposition, commun aux trois défis (version 1.0.129).
         // SIT-V2-02 se juge avec la vue gardée à l'autre focale ; une étape, sans elle, n'a pas de verdict (version 1.0.130).
@@ -771,6 +804,8 @@ export class Shutter {
     this.dropLoupe();
     this.view++;
     const { photo, settings, focusMode, areaMode, focusLocked, target, frame } = shot;
+    // Tenue de l'appareil (version 1.0.136) : à main levée, sur trépied, ou posé au retardateur du défi SIT-28.
+    const hold: MessageKey = shot.request.shake ? "holdHand" : shot.bulletin.shake.kind === "rested" ? "holdRested" : "holdTripod";
     this.setImage(photo.url, photo.width, photo.height);
     // « Enregistrer la photo » enregistre la photo montrée, celle à comparer comprise.
     this.el.reviewSave.href = photo.url;
@@ -790,7 +825,7 @@ export class Shutter {
       const focus = `${tr(focusLocked ? "focusLockedAt" : "focusedAt")} ${this.decimal(photo.focusDistance, 1)} m`;
       const series = frame && !comparing ? `${tr("reviewFrame")} ${frame.index + 1}/${frame.count} · +${this.decimal(frame.offset, 2)} s · ` : "";
       const compared = comparing ? `${tr("reviewCompared")} · ` : "";
-      const caption = `${compared}${series}${settings.summary} · ${settings.body.model} · ${mode} · ${focus} · ${this.computedText(photo)}`;
+      const caption = `${compared}${series}${settings.summary} · ${settings.body.model} · ${tr(hold)} · ${mode} · ${focus} · ${this.computedText(photo)}`;
       return truncation ? `${truncation()}\n${caption}` : caption;
     };
     this.showCaption();

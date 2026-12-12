@@ -12,6 +12,22 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.1.0] - 2026-12-15
+
+Bougé de la main (MVT-02 ; `docs/specifications/bouge-main.md`). Numérotation : une fonction que voit le débutant est ajoutée, donc Y ; rien n'est ajouté, retiré ou reclassé dans le référentiel.
+
+### Ajouté
+
+- À main levée, chaque photo a le bougé d'une main moyenne : l'appareil tourne pendant la pose d'un chemin tiré à chaque déclenchement, dont l'amplitude moyenne suit les angles de la norme CIPA DC-X011-2024 (approximation dite à l'écran) ; une rafale suit un seul chemin, la loupe reprend celui de sa vue. Pas de stabilisation.
+- Vue de dessus : la case « Sur trépied » (décochée au départ, non mémorisée) arrête le bougé ; au retardateur du défi SIT-28, l'appareil est posé. La légende dit « à main levée », « sur trépied » ou « appareil posé ».
+- Bulletin : la ligne « Flou de bougé » (au point visé, limite de 1,2 px, moyenne attendue à ces réglages), qui ouvre MVT-02 au-delà de la limite. Les défis ne jugent pas encore le bougé.
+- Fiche MVT-02 : le bougé du simulateur et son exercice au 200 mm ; MVT-01, MVT-03, MVT-04, MVT-05, MVT-11, MVT-12, BOI-07, BOI-15, NET-07 et SIT-28 ne disent plus le bougé absent. Source : la norme de la CIPA. Essai T33 pour Julien.
+
+### Essais et CI
+
+- Tests rapides : graine, table, moyenne de l'étendue rapportée à la table du critère I (de 0,92 à 1,08), flou au centre, écart local et lissage (`app/tests/shake.test.ts`) ; la case dans les réglages.
+- Routine : les étapes partent sur trépied ; nouvelle étape « bouge » (ligne et légende aux réglages de départ, orientation du viseur rendue, 200 mm à 1/8 s au-delà de la limite avec MVT-02, fond photo bien moins net qu'à trépied, « aucun » sur trépied), jouée en local sur le profil ordinateur. `compare_builds.cjs` coche « Sur trépied ».
+
 ## [1.0.144] - 2026-12-15
 
 Renovate ne touche plus aux workflows du paquet claude-kit. Rien ne change pour le débutant. Numérotation : rien n'est ajouté, retiré ou reclassé dans le référentiel, et aucune fonction ne change, donc Z.
@@ -5759,6 +5775,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.1.0]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.144...v1.1.0
 [1.0.144]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.143...v1.0.144
 [1.0.143]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.142...v1.0.143
 [1.0.142]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.141...v1.0.142

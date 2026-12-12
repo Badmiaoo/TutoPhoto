@@ -473,6 +473,15 @@ body.start-failed .diagnostic-view {
   display: none;
 }
 
+/* Case « Sur trépied » (version 1.0.136) : sous les boutons, visible même la vue repliée. */
+.top-view-tripod {
+  display: flex;
+  gap: 0.3rem;
+  align-items: center;
+  margin-top: 0.3rem;
+  cursor: pointer;
+}
+
 /* « Avancer » et « Reculer » (version 1.0.130) : côte à côte sous la carte. */
 .top-view-steps {
   display: flex;

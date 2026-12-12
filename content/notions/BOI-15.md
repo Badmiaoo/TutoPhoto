@@ -23,7 +23,7 @@ La stabilisation réduit le flou de bougé dû à tes mains ; elle ne fige pas u
 - **Le type d'obturateur** : pour le RF-S 55-210 mm, Canon recommande le premier rideau électronique ou l'obturateur électronique, pour que la stabilisation soit pleinement efficace (BOI-14).
 - **Dans le noir** : sur l'α7 IV, l'icône SteadyShot peut clignoter ; Sony conseille alors une vitesse plus rapide, en ouvrant ou en montant l'ISO.
 
-**Dans TutoPhoto.** L'appareil du simulateur ne bouge pas pendant la pose et n'a pas de réglage de stabilisation (MVT-04) : cette fiche se travaille avec ton boîtier.
+**Dans TutoPhoto.** L'objectif du simulateur n'a pas de stabilisation, ni son réglage (MVT-04) : cette fiche se travaille avec ton boîtier.
 
 ## Exercice
 

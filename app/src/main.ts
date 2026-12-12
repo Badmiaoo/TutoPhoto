@@ -614,7 +614,11 @@ function startSimulator(engine: Engine): void {
       back: element<HTMLButtonElement>("top-view-back"),
       map: document.getElementById("top-view-map") as unknown as SVGSVGElement,
       note: element("top-view-note"),
+      tripod: element<HTMLInputElement>("top-view-tripod"),
+      tripodLabel: element("top-view-tripod-label"),
+      tripodNote: element("top-view-tripod-note"),
     },
+    { get: () => settings.get("tripod"), set: (on) => settings.set({ tripod: on }) },
   );
   ready
     .then((waiting) => {

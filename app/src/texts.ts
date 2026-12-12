@@ -234,6 +234,17 @@ const messages = {
   bulletinNoise: "Bruit au point visé, sur la photo :",
   bulletinNoiseClipped: "hautes lumières écrêtées, pas de rapport signal/bruit",
   bulletinNoiseUnknown: "non mesuré",
+  // Bougé de la main (version 1.0.136 ; camera/shake.ts).
+  bulletinShake: "Flou de bougé au point visé :",
+  bulletinShakeMean: "en moyenne {m} px au centre à ces réglages (main moyenne de la norme CIPA, approximation)",
+  bulletinShakeTripod: "Flou de bougé : aucun, sur trépied (ni vent, ni appui sur le déclencheur, ni vibrations simulés)",
+  bulletinShakeRested: "Flou de bougé : aucun, appareil posé pendant le retardateur",
+  holdHand: "à main levée",
+  holdTripod: "sur trépied",
+  holdRested: "appareil posé",
+  tripodLabel: "Sur trépied",
+  tripodNote:
+    "Ce n'est pas un réglage du boîtier. À main levée, les photos ont le bougé d'une main moyenne, d'après la norme CIPA (approximation). Sur trépied, l'appareil ne bouge pas : ni le vent, ni l'appui sur le déclencheur, ni les vibrations de l'obturateur ne sont simulés.",
   bulletinTrailIs: "traînée de",
   bulletinFrozen: "sous le flou acceptable",
   bulletinTrail: "au-delà du flou acceptable",

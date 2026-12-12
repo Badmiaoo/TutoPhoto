@@ -64,6 +64,8 @@ const REFRESH: Record<SettingKey, "panel" | "release" | "focus" | "none"> = {
   previewDepthOfField: "panel",
   previewBalance: "panel",
   grid: "panel",
+  // La tenue de l'appareil (version 1.0.136) ne change que les photos suivantes.
+  tripod: "none",
   reviewDisplay: "none",
 };
 
