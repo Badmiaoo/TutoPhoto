@@ -1,6 +1,8 @@
 # Caméra physique
 
-Décisions prises par Julien le 8 novembre 2026 ; le modèle qui suit est proposé par Claude et reste à valider pendant la mise en œuvre. Sources détaillées dans `data/sources.yaml`.
+Le modèle physique du simulateur et ses sources (`data/sources.yaml`) : la référence des calculs, que le code cite par ses titres de section. Décisions de Julien du 8 novembre 2026 ; les sections sont datées par la version qui les a écrites, et celles d'avant la version 1.0.125 parlent des trois boîtiers d'alors (Nikon Z 6, Sony A6000, Canon EOS R50) : le seul boîtier simulé est depuis l'EOS R50 (`app/src/camera/bodies.ts`). Le 12 décembre 2026 (version 1.0.134), les sections « Fonctions demandées par Julien le 9 novembre 2026 » et « Plan de mise en œuvre », faites ou reprises dans `docs/specifications/`, sont retirées.
+
+Les pages retirées que cette page cite, et les sections de `docs/propositions.md` d'avant le 5 décembre 2026 (`docs/audit/`, `docs/dossiers/`, `REPRISE.md`, `docs/pile-technique.md`, `docs/recadrage-v2.md`, spécifications des fonctions faites) se lisent au commit 1a7a001 : `git show 1a7a001:<chemin>`.
 
 ## Décisions
 
@@ -668,57 +670,6 @@ Vérifications du 12 novembre 2026 dans le site construit, en français et en an
 - photo à 1/4000 s et ISO 500 (−3,2 IL) : aucun pixel à la valeur maximale, le texte dit que rien ne clignote, et plus de 99,9 % des pixels de luminance sont dans la moitié gauche ;
 - loupe : les histogrammes portent sur la fenêtre calculée (1256 × 466 px sur ordinateur, 388 × 301 px sur téléphone), affichée à 100 % ; toucher une zone qui clignote ouvre la loupe, dont les zones sont celles de la fenêtre ; « Photo entière » ramène celles de la photo ;
 - série en Continu L : l'affichage choisi vaut pour chaque vue, avec ses propres histogrammes ; le choix est gardé après un rechargement ; une valeur inconnue ou illisible en mémoire donne « photo seule ».
-
-## Fonctions demandées par Julien le 9 novembre 2026
-
-Ces fonctions existent dans le référentiel, mais pas dans le jalon de la V1 minimale (`data/jalons.yaml`), qui ne contient que les notions clés de SIT-01, SIT-05 et SIT-06. `CLAUDE.md` demande de ne pas étendre la V1 minimale avant de l'avoir testée avec des débutants. Julien laisse à Claude le choix du moment (« quand tu estimes que c'est le meilleur moment », 9 novembre 2026) : balance des blancs, grilles de composition et histogramme viendront après les tests de la V1 minimale. Les équivalents cités viennent du [guide d'aide Sony ILCE-7M3](https://helpguide.sony.net/ilc/1720/v1/en/print.pdf), lu le 9 novembre 2026.
-
-### Balance des blancs (COU-01, COU-02)
-
-- Sur le Sony A7 III, elle « corrects the tone effect of the ambient light condition to record a neutral white subject in white ». Elle propose :
-  - un mode automatique et des préréglages par source (Daylight, Shade, Cloudy, Incandescent, quatre fluorescents, Flash, Underwater Auto) ;
-  - une température de couleur avec filtre (« C.Temp./Filter ») ;
-  - des réglages personnalisés mesurés sur la scène (« Custom Setup »).
-- Principe envisagé, à détailler avant de produire : des gains par canal appliqués à l'image en lumière linéaire, avant le bruit et la courbe, dans le viseur comme sur la photo.
-- Ce qui manque : la couleur de la lumière de la scène. La température de couleur de la photo à 360° et de l'éclairage HDR n'est pas documentée dans les sources lues ; elle serait à mesurer sur une zone neutre de la scène.
-
-### Grilles de composition (CMP-02)
-
-- Sur le Sony A7 III, « Grid Line » propose « Rule of 3rds Grid », « Square Grid » et « Diag. + Square Grid ».
-- Principe : un calque au-dessus du cadre du viseur, choisi dans le boîtier. Il ne change pas la photo.
-- Fait en version 0.3.56 : voir « Grilles de cadrage (version 0.3.56) », plus haut. Quatre grilles (tiers, seize cases, vingt-quatre cases, tiers et diagonales), choisies dans la fenêtre « Aperçu » et non dans le boîtier.
-
-### Histogramme (MES-06)
-
-- Sur le Sony A7 III, l'affichage « Histogram » « displays the luminance distribution graphically », en prise de vue comme en lecture.
-- Principe : histogramme calculé sur l'image du viseur réduite, quelques fois par seconde, et sur la photo ; luminance et couches rouge, verte et bleue, avec la part écrêtée.
-- Coût : lire les pixels de l'image du viseur peut ralentir un téléphone, à mesurer.
-- Fait pour la photo en version 0.3.57 : voir « Histogrammes et hautes lumières sur l'écran de revue (version 0.3.57) », plus haut. L'écran de revue affiche quatre histogrammes et fait clignoter les zones à la valeur maximale (MES-07) ; l'histogramme du viseur reste à faire, une fois son coût mesuré sur téléphone.
-
-### Corriger la photo après la prise (V2 ; RET-01, RET-02)
-
-- Décision de Julien : en V2.
-- Des curseurs (exposition, hautes lumières, ombres, blancs, noirs, contraste) appliqués à la photo calculée, pour montrer qu'une photo mal prise se rattrape, et dans quelles limites : des hautes lumières écrêtées ne reviennent pas, et le bruit remonte avec les ombres. Ce sont les leviers de RET-01 (« exposition, hautes lumières, ombres, blancs, noirs ») et de RET-02 (contraste et courbes).
-- Base possible : le calcul de la photo fait déjà sa somme en virgule flottante, avant l'écrêtage. Il faudrait la garder, comme un équivalent du RAW, au lieu de la jeter après la finition.
-
-### Décisions de Julien du 9 novembre 2026
-
-- Indicateur de l'« équilibre » entre ouverture, vitesse et ISO, selon le point visé : forme B, un triangle dans lequel un point bouge selon les réglages. Le 10 novembre 2026, le principe de Julien (`docs/cadrage.md`) tranche : seuls des critères sourcés ; profondeur de champ montrée sans jugement ; bougé de la main exclu tant qu'il n'est ni sourcé ni simulé.
-- Modes de mise au point autres qu'un collimateur unique : « suivons ta reco », soit AF ponctuel ou continu (fait en version 0.3.26, voir « Mise au point »), puis modes de zone (MAP-05, faits en version 0.3.27, voir « Modes de zone AF »), puis détection des yeux (MAP-09, faite en version 0.3.29, voir « Détection des yeux et zone automatique »). Les trois notions sont dans la V1 minimale.
-
-Voir `docs/questions-ouvertes.md`.
-
-## Plan de mise en œuvre
-
-Une pull request par étape :
-
-1. Boîtier virtuel minimal et exposition : fait en version 0.3.13 (voir ci-dessus).
-2. Photo au déclenchement par accumulation : faite en version 0.3.14 (voir ci-dessus).
-3. Bruit physique : fait en version 0.3.15, sur la photo et dans le viseur (voir ci-dessus). Interrupteurs de l'aperçu dans le viseur : version 0.3.16.
-4. Loupe dans le viseur et sur l'écran de revue : faite en version 0.3.17 (voir ci-dessus).
-5. Profondeur de champ approchée dans le viseur : faite en version 0.3.22, puis en flou de taille physique en version 0.3.23 (voir ci-dessus).
-6. Mise au point : AF ponctuel ou continu (MAP-04), fait en version 0.3.26 ; modes de zone (MAP-05), faits en version 0.3.27 ; détection des yeux et zone automatique (MAP-09), faites en version 0.3.29. Indicateur d'équilibre : version 0.3.31. Traînée en pixels (MVT-01) : version 0.3.32. Modes de déclenchement (BOI-12) : version 0.3.33. Collimateurs (MAP-06) : version 0.3.34. Modes d'exposition A et S, correction d'exposition et ISO auto (BOI-07, BOI-08, MES-04, MES-10, décision de Julien du 10 novembre 2026) : version 0.3.36, avec les réglages par défaut du Z 6. Vue de dessus (NET-01) et appareil déplaçable (NET-06) : version 0.3.37. Défis des trois situations et bulletin : version 0.3.38. Ensuite : fiches des notions et des situations. LUM-02 : simulateur en V2.
-7. Après les tests de la V1 minimale : balance des blancs, grilles de composition, histogramme (voir ci-dessus). Dans la nuit du 11 au 12 novembre 2026, Julien demande à Claude de continuer seul ; Claude le comprend comme la levée de l'attente des tests (`docs/historique.md`, nuit du 11 au 12 novembre 2026) : grilles de cadrage (CMP-02) faites en version 0.3.56 ; histogrammes et hautes lumières de l'écran de revue (MES-06, MES-07) faits en version 0.3.57 ; restent l'histogramme du viseur, les zébrures et la balance des blancs. En V2 : correction de la photo après la prise.
 
 ## Ce que je ne sais pas
 

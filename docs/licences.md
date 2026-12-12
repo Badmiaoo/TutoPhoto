@@ -2,12 +2,14 @@
 
 Décidé par Julien le 7 novembre 2026. Les clauses citées ici ont été lues dans les textes des licences du dépôt de référence SPDX (`spdx/license-list-data`, commit `3184648` du 29 octobre 2026).
 
+Les pages retirées que cette page cite, et les sections de `docs/propositions.md` d'avant le 5 décembre 2026 (`docs/audit/`, `docs/dossiers/`, `REPRISE.md`, `docs/pile-technique.md`, `docs/recadrage-v2.md`, spécifications des fonctions faites) se lisent au commit 1a7a001 : `git show 1a7a001:<chemin>`.
+
 ## Ce qui est sous quelle licence
 
 | Quoi | Où | Licence |
 | --- | --- | --- |
 | Code | `scripts/`, `schemas/`, `.github/`, `app/` (hors modèles, textures et photos de tiers ; pour les lignes reprises de bgfx, voir « Code de tiers dans le site publié ») | MIT ([`LICENSE`](../LICENSE)) |
-| Contenus | `content/`, `docs/`, `README.md`, `CHANGELOG.md`, `CLAUDE.md`, `REPRISE.md` | CC BY-SA 4.0 ([`LICENSES/CC-BY-SA-4.0.txt`](../LICENSES/CC-BY-SA-4.0.txt)) |
+| Contenus | `content/`, `docs/`, `README.md`, `CHANGELOG.md`, `CLAUDE.md` | CC BY-SA 4.0 ([`LICENSES/CC-BY-SA-4.0.txt`](../LICENSES/CC-BY-SA-4.0.txt)) |
 | Données | `data/` (référentiel, situations, sources, jalons) | CC BY-SA 4.0 |
 | Modèles, textures et photos 3D faits par d'autres | `app/public/scenes/` | la licence de chaque élément, qui doit être CC0 ou CC BY |
 

@@ -1,8 +1,8 @@
 # Défauts connus
 
-Liste reprise de l'ancienne page d'état (`git show 5e9e2a9:docs/etat-des-travaux.md`, « Défauts connus, hors du plan ») le 5 décembre 2026, avec le recadrage de la V2, sans les défauts déjà corrigés. Une session qui touche à une partie du simulateur lit d'abord les lignes qui la concernent ; un défaut corrigé sort de la liste.
+Les défauts relevés du simulateur et des outils, non corrigés, avec leur date et où ils en sont. Une session qui touche à une partie du simulateur regarde d'abord les défauts qui la concernent. Les lignes d'avant la version 1.0.125 peuvent nommer les trois boîtiers d'alors (Nikon Z 6, Sony A6000, Canon EOS R50) ; le seul boîtier simulé est depuis l'EOS R50. Les pages retirées que cette page cite, et les sections de `docs/propositions.md` d'avant le 5 décembre 2026 (`docs/audit/`, `docs/dossiers/`, `REPRISE.md`, `docs/pile-technique.md`, `docs/recadrage-v2.md`, spécifications des fonctions faites) se lisent au commit 1a7a001 : `git show 1a7a001:<chemin>`.
 
-Relevés pendant le travail, hors des constats de l'audit ; aucun sujet du plan ne les porte, sauf ceux que la colonne « Où il en est » renvoie à un sujet. Détail dans la section du changelog de la version citée.
+Détail dans la section du changelog de la version citée.
 
 | Défaut | Relevé | Où il en est |
 | --- | --- | --- |
