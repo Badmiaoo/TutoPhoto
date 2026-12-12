@@ -1,11 +1,11 @@
 # CLAUDE.md
 
 Simulateur photo open source, en français, pour débutants avec un boîtier reflex ou hybride (pas de smartphone, de compact ni de bridge). D'abord pour Julien, néophyte : un projet perso et gratuit, pas une appli pro ni un produit à vendre. Scènes en 3D de synthèse ; une scène de parc aujourd'hui.
-Publication : site statique sur GitHub Pages (https://badmiaoo.github.io/TutoPhoto/), à chaque fusion sur `main` ; tout tourne dans le navigateur. Moteur 3D : Babylon.js (`docs/pile-technique.md`) ; outillage, publication et tests : `docs/outillage.md`.
+Publication : site statique sur GitHub Pages (https://badmiaoo.github.io/TutoPhoto/), à chaque fusion sur `main` ; tout tourne dans le navigateur. Moteur 3D : Babylon.js ; architecture : `docs/architecture.md` ; outillage, publication et tests : `docs/outillage.md` ; ce que fait le site : `docs/fonctionnel.md`.
 Source de vérité : `data/` (référentiel, situations, sources, jalons). Le cadre : `docs/cadrage.md`, « Recadrage du 5 décembre 2026 ». L'état et la file de travail, pour reprendre à tout moment : `docs/etat-des-travaux.md`.
 V1 close (version 1.0.0, 5 décembre 2026). V2 : les notions qui servent à maîtriser son boîtier et les bases, chacune avec une fiche courte et un exercice, le simulateur là où il aide. Puis la V3 : ergonomie et interface seulement. Claude travaille seul, une session par version, avec des relances automatiques, sobrement.
 
-`REPRISE.md`, et les parties de `docs/` qui en sont reprises (leur en-tête le dit), sont un brouillon : probablement incomplet, mal écrit par endroits, avec des erreurs. Tout peut être remis en question, arguments et sources à l'appui ; Julien tranche.
+`REPRISE.md` (retiré le 12 décembre 2026 : `git show 1a7a001:REPRISE.md`), et les parties de `docs/` qui en sont reprises (leur en-tête le dit), sont un brouillon : probablement incomplet, mal écrit par endroits, avec des erreurs. Tout peut être remis en question, arguments et sources à l'appui ; Julien tranche.
 
 ## Règles
 - Réaliste mais simple : retenir le comportement le plus proche du réel, sans viser une fidélité parfaite ni les détails qu'un débutant ne verra pas. Quand aucune source ne tranche, une approximation est permise, si l'écran dit que c'en est une (Julien, 5 décembre 2026).
@@ -36,7 +36,7 @@ V1 close (version 1.0.0, 5 décembre 2026). V2 : les notions qui servent à maî
 - Chaque pull request réécrit `docs/etat-des-travaux.md`, courte : où on en est, la file de travail, ce qui attend Julien ; un seul état, sans récit. Elle doit suffire à reprendre depuis une session neuve, avec le dépôt seul.
 - Un seul sujet à la fois. Son premier commit est poussé aussitôt, dans une pull request en brouillon : aucun sujet commencé ne reste sur la machine de Claude (Julien, 13 novembre 2026).
 - Après chaque fusion, le travail repart d'une session neuve, à partir de `docs/etat-des-travaux.md` : une longue conversation relit tout son contenu à chaque action. Si Julien est là, Claude lui dit de lancer `/clear` ; sinon Claude crée lui-même la session suivante, et la session finie s'arrête (Julien, 13 et 15 novembre 2026).
-- Audit du travail antérieur (`docs/audit/`) : ne corriger que les constats contre-vérifiés par un second agent.
+- Audit du travail antérieur (retiré le 12 décembre 2026 : `git show 1a7a001:docs/audit/README.md` ; reste le Sujet 40, `docs/etat-des-travaux.md`) : ne corriger que les constats contre-vérifiés par un second agent.
 - Identifiants stables, jamais renumérotés ; un identifiant retiré va dans `data/referentiel/retired.yaml`.
 - Les tests avec des débutants ne bloquent pas le travail (Julien, 15 novembre 2026) : Claude tient à jour `docs/tests-a-faire-faire.md`, la liste des tests que Julien fera faire.
 - Vérifier la licence de toute dépendance, de tout modèle et de toute scène avant de l'ajouter.
@@ -54,3 +54,8 @@ Une information, un endroit ; les autres pages y renvoient (décision D6 de Juli
 | Les choix de Claude qui changent ce que voit le débutant, une ligne chacun | `docs/propositions.md` |
 | Ce qui reste ouvert ou non sourcé dans la simulation et les contenus | `docs/questions-ouvertes.md` |
 | Les tests que Julien fera faire, et leurs résultats | `docs/tests-a-faire-faire.md` |
+| Les défauts relevés du simulateur, non corrigés | `docs/defauts-connus.md` |
+| Ce que fait le site pour le débutant | `docs/fonctionnel.md` |
+| Comment le site est fait : code, outillage, publication, tests ; le modèle physique | `docs/architecture.md`, `docs/outillage.md`, `docs/camera-physique.md` |
+| Les fonctions à venir du simulateur | `docs/specifications/` |
+| Le format des fiches et du référentiel | `docs/contenus.md`, `docs/lire-le-referentiel.md` |

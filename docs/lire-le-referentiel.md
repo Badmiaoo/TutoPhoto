@@ -2,6 +2,8 @@
 
 _Repris de la section 3 de `REPRISE.md` (7 novembre 2026), puis mis à jour le même jour : champs `version` et `capture` retirés avec le passage à la 3D de synthèse. Mis à jour depuis par les versions qui changent un champ ou une règle du référentiel (historique de git de cette page) ; la dernière, le 23 novembre 2026, est la version 0.4.6 : une notion sans champ `sources` n'est pas encore sourcée, et le champ d'une notion sans fiche ne dit pas que tout son texte l'est (constat REF-07 de l'audit) ; avant elle, la version 0.4.3 : le libellé d'une source secondaire que cite une fiche le dit, et la date de lecture qu'écrit une fiche n'est jamais plus récente que `read` (constats FEX-18 et FMA-09 de l'audit)._
 
+Les pages retirées que cette page cite, et les sections de `docs/propositions.md` d'avant le 5 décembre 2026 (`docs/audit/`, `docs/dossiers/`, `REPRISE.md`, `docs/pile-technique.md`, `docs/recadrage-v2.md`, spécifications des fonctions faites) se lisent au commit 1a7a001 : `git show 1a7a001:<chemin>`.
+
 191 notions en 13 domaines et 49 situations, toutes dans le périmètre de la V1. Les identifiants `SIT-V2-NN` sont ceux des anciennes situations V2, gardés tels quels.
 
 Champs d'une notion (section 4) :

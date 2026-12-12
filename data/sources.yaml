@@ -74,10 +74,6 @@ sources:
     group: "Physique, rendu et technique"
     label: "Photography Life, What is Lens Compression?"
     url: "https://photographylife.com/what-is-lens-compression"
-  - id: petschnigg-2004
-    group: "Physique, rendu et technique"
-    label: "Petschnigg et al., Digital Photography with Flash and No-Flash Image Pairs (ACM TOG, SIGGRAPH 2004)"
-    url: "https://hhoppe.com/proj/flash/"
   - id: sheng-2023
     group: "Physique, rendu et technique"
     label: "Sheng et al., Dr.Bokeh: Differentiable Occlusion-aware Bokeh Rendering (arXiv, 17 août 2023 ; CVPR 2024)"
@@ -86,10 +82,6 @@ sources:
     group: "Physique, rendu et technique"
     label: "Tabellion et al., Computational Long Exposure Mobile Photography (arXiv, 2 août 2023)"
     url: "https://arxiv.org/abs/2308.01379"
-  - id: jiang-2025
-    group: "Physique, rendu et technique"
-    label: "Jiang et al., DEFOM-Stereo, matériel supplémentaire CVPR 2025"
-    url: "https://openaccess.thecvf.com/content/CVPR2025/supplemental/Jiang_DEFOM-Stereo_Depth_Foundation_CVPR_2025_supplemental.pdf"
   - id: fujifilm-when-to-prefocus
     group: "Cours et pédagogie"
     label: "Fujifilm, Learning Centre, « When to Prefocus » (publié le 30 mars 2021, mis à jour le 15 avril 2024 d'après les métadonnées de la page, sans auteur nommé ; lu le 6 décembre 2026 pour la fiche MAP-16) : « Street photographers […] prefocus at a distance and use depth-of-field to ensure the objects just in front and just behind this distance are acceptably sharp. » ; « by focusing manually at distance of 10ft with a 23mm lens and setting an aperture of F8, everything from 6.5ft to 16.5ft will be acceptably sharp. All this without the need to autofocus, so you can enjoy the fastest response time your camera has to offer. » ; « The blue area either side of the focus distance indicator is the zone of acceptable sharpness given by the current depth-of-field. » ; « the phrase ‘acceptably sharp’ is subjective » ; « If you’re a fan of back-button focusing, then you can use this as a way of prefocusing with AF. »"
@@ -132,12 +124,6 @@ sources:
     group: "Physique, rendu et technique"
     label: "Adorama Learning Center, How To Avoid Backscatter in Underwater Photography (Michele Westmorland et Matt Weiss, 19 mars 2012)"
     url: "https://www.adorama.com/alc/how-to-avoid-backscatter-in-underwater-photography/"
-  - id: depth-anything-v2
-    group: "Outils"
-    label: "Depth Anything V2, dépôt officiel (Lihe Yang et al., NeurIPS 2024)"
-    url: "https://github.com/DepthAnything/Depth-Anything-V2"
-    read: 2026-11-14
-    note: "Licence Apache-2.0 vérifiée pour le modèle Small seulement ; licence des modèles métriques : je ne sais pas."
   - id: suncalc
     group: "Outils"
     label: "SunCalc, dépôt de Volodymyr Agafonkin, version 2.1.4 (étiquette v2.1.4, commit du 10 novembre 2026), figée le 5 décembre 2026 pour la fiche PLA-01 (licence BSD-2-Clause) ; README de la version : « Calculations are based on the formulas from Jean Meeus' Astronomical Algorithms » ; « It matches the accuracy and conventions of timeanddate.com and the U.S. Naval Observatory » ; « sunrise (top edge of the sun appears on the horizon) » ; « sunset (sun disappears below the horizon, evening civil twilight starts) » ; « dusk (evening nautical twilight starts) » ; « goldenHourEnd: morning golden hour (soft light, best time for photography) ends » ; « goldenHour: evening golden hour starts » ; table des heures du code : [-0.833, 'sunrise', 'sunset'], [-6, 'dawn', 'dusk'], [6, 'goldenHourEnd', 'goldenHour'] ; heure bleue : « to add the blue hour (roughly −4° to −8°) with your own preferred angles: SunCalc.addTime(-4, ...); SunCalc.addTime(-8, ...) » ; relu le 6 décembre 2026 pour la fiche PLA-02 : getPosition, « apparent (refraction-corrected) sun altitude above the horizon in degrees » ; « sun azimuth in degrees, clockwise from north » (0 au nord, 90 à l'est, 180 au sud, 270 à l'ouest) ; solarNoon, « solar noon (sun is in the highest position) » ; relu le 6 décembre 2026 pour la fiche PLA-03 : README, getMoonTimes, « since a lunar day lasts about 24 h 50 min » ; getMoonIllumination, champ fraction, « illuminated fraction of the moon » ; getTimes, « night starts (dark enough for astronomical observations) », table du code [-18, 'nightEnd', 'night'] ; relu le 6 décembre 2026 pour la fiche PLA-05 : getTimes, night et nightEnd (soleil à 18 degrés sous l'horizon) à Paris, 48,8566 N 2,3522 E, en 2027 : pas de night les soirs du 12 au 29 juin ; nuit du 4 au 5 juillet de 01:25 à 02:26, du 2 au 3 août de 23:53 à 04:02, heure légale ; getMoonPosition pour dire la Lune couchée"
@@ -324,11 +310,6 @@ sources:
     label: "Nikon Z 8, Reference Guide, a10: Focus Point Wrap-Around : « focus-point selection will “wrap around” from top to bottom, bottom to top, right to left, and left to right » (lu le 22 novembre 2026) ; relu le 6 décembre 2026 pour la fiche MAP-22"
     url: "https://onlinemanual.nikonimglib.com/z8/en/csma_focus_point_wrap-around_213.html"
     read: 2026-12-06
-  - id: nikon-z50ii-specifications
-    group: "Constructeurs : manuels et pages techniques"
-    label: "Nikon Z50II, manuel en ligne en français, « Caractéristiques techniques » : « Pixels effectifs 20,9 millions », « Capteur CMOS 23,5 × 15,7 mm (format Nikon DX) » (lu le 22 novembre 2026)"
-    url: "https://onlinemanual.nikonimglib.com/z50II/fr/15-08.html"
-    read: 2026-11-22
   - id: nikon-d6-flicker
     group: "Constructeurs : manuels et pages techniques"
     label: "Nikon D6, Reference Guide, Flicker reduction (déclenchement calé sur le scintillement) ; relu le 6 décembre 2026 pour la fiche BOI-31 : « Reduce the effects of flicker from such light sources as fluorescent or mercury-vapor lamps during viewfinder photography. » ; parmi les restrictions, « during live view photography » ; « Take a test shot and view the results before taking additional photographs. »"
@@ -409,11 +390,6 @@ sources:
     label: "Sony α7 IV (ILCE-7M4), RAW File Type (non compressé, sans perte, compressé)"
     url: "https://helpguide.sony.net/ilc/2110/v1/en/contents/TP1000659395.html"
     read: 2026-11-14
-  - id: fujifilm-x100t-photometry
-    group: "Constructeurs : manuels et pages techniques"
-    label: "Fujifilm X100T (compact à objectif fixe, pas un boîtier à objectif interchangeable), Photometry (Interlock Spot AE & Focus Area)"
-    url: "https://fujifilm-dsc.com/en/manual/x100t/shooting/photometry/index.html"
-    note: "Nature de l'appareil : wikipedia-fujifilm-x100, source secondaire. Page refusée par le proxy de l'environnement de Claude le 22 novembre 2026, lue le 6 décembre 2026 : « If [INTERLOCK SPOT AE & FOCUS AREA] is [ON] and [AREA] is selected for [AUTOFOCUS SETTING] > [AF MODE], the camera will meter lighting conditions in the selected focus area. » Plus citée par MES-12, qui cite le manuel du X-S20 ; gardée pour docs/architecture.md."
   - id: fujifilm-xs20-photometry
     group: "Constructeurs : manuels et pages techniques"
     label: "Fujifilm, Owner's Manual X-S20, Metering : SPOT, « The camera meters lighting conditions in an area equivalent to 2% of the frame. » ; « The selected option will only take effect if OFF is selected for FACE/EYE DETECTION SETTING and SUBJECT DETECTION SETTING in the AF/MF SETTING menu. » ; « To meter the subject in the selected focus area, choose ON for AF/MF SETTING > INTERLOCK SPOT AE & FOCUS AREA » (lu le 6 décembre 2026)"
@@ -429,24 +405,11 @@ sources:
     label: "Fujifilm, Owner's Manual X-S20, Attaching a Lens : « The camera can be used with lenses for the FUJIFILM X-mount. » (lu le 6 décembre 2026)"
     url: "https://fujifilm-dsc.com/en/manual/x-s20/first_step/attach_lens/"
     read: 2026-12-06
-  - id: wikipedia-fujifilm-x100
-    group: "Physique, rendu et technique"
-    label: "Wikipedia, Fujifilm X100 : « The Fujifilm X100 is a series of digital compact cameras with a fixed prime lens », série qui comprend le X100T ; encadré : « Large sensor fixed-lens camera », « Fixed lens » (révision 1380553046, source secondaire, lue le 22 novembre 2026)"
-    url: "https://en.wikipedia.org/w/index.php?title=Fujifilm_X100&oldid=1380553046"
-    read: 2026-11-22
-  - id: lingibe-2019
-    group: "Droit et réglementation"
-    label: "Village de la Justice, Droit à l'image : quelles sont les règles applicables (Patrick Lingibé, 25 février 2019)"
-    url: "https://www.village-justice.com/articles/droit-image-quelles-sont-les-regles-applicables,30783.html"
   - id: service-public-droit-image
     group: "Droit et réglementation"
     label: "Service-public.fr (Direction de l'information légale et administrative, Premier ministre), « Droit à l'image et respect de la vie privée », vérifié le 6 mai 2022 ; texte officiel d'information, lu le 5 décembre 2026 pour la fiche PLA-07 : « Il est nécessaire d'avoir votre accord écrit pour utiliser une image où vous êtes reconnaissable (diffusion, publication, reproduction ou commercialisation). » ; « Dans le cas d'une image prise dans un lieu public, votre autorisation est nécessaire si vous êtes isolé et reconnaissable. » ; « Il ne peut pas se contenter de votre consentement à être photographié ou filmé. » ; « Votre accord doit être précis : sur quel support est diffusé l'image ? Dans quel objectif ? Pour quelle durée ? » ; « Image d'un groupe ou d'une scène de rue dans un lieu public si aucune personne n'est individualisée et dans la limite du droit à l'information. » ; « Si l’image est diffusée par un tiers, l'autorisation des parents (ou du responsable légal) doit obligatoirement être obtenue par écrit. » ; « Il n'y a pas d'exception, y compris pour le journal et l'intranet d'une école. » ; « Photographier ou filmer une personne dans un lieu privé ou transmettre son image, sans son accord, est sanctionné d'un an d'emprisonnement et de 45 000 € d'amende. » (apostrophes droites et typographiques mêlées dans la page)"
     url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F32103"
     read: 2026-12-05
-  - id: actu-juridique-2024
-    group: "Droit et réglementation"
-    label: "Actu-Juridique, Protection du droit à l'image de l'enfant : publication de la loi (20 février 2024)"
-    url: "https://www.actu-juridique.fr/breves/personnes-famille/protection-du-droit-a-limage-de-lenfant-publication-de-la-loi/"
   - id: circulaire-2024
     group: "Droit et réglementation"
     label: "Ministère de la Justice, Direction des affaires civiles et du sceau, circulaire du 23 mai 2024 de présentation de la loi n° 2024-120 du 19 février 2024 visant à garantir le respect du droit à l'image des enfants (NOR JUSC2405229C), copie publiée par le Conseil national des barreaux ; texte officiel, lu le 5 décembre 2026 pour la fiche PLA-07 : l'article 372-1 du code civil, rétabli, « prévoit, d’une part, que les parents protègent en commun le droit à l’image de leur enfant mineur, dans le respect du droit à la vie privée mentionné à l’article 9 du code civil, et, d’autre part, qu’ils associent l’enfant à l’exercice de son droit à l’image, selon son âge et son degré de maturité. »"
@@ -476,10 +439,6 @@ sources:
     group: "Droit et réglementation"
     label: "CMS, La nouvelle exception de panorama (Prudence Cadio, 29 juin 2017)"
     url: "https://cms.law/fr/fra/a-la-une/la-nouvelle-exception-de-panorama-et-la-reproduction-de-l-image-de-l-immeuble"
-  - id: cc-by-sa-4
-    group: "Droit et réglementation"
-    label: "Creative Commons, licence CC BY-SA 4.0"
-    url: "https://creativecommons.org/licenses/by-sa/4.0/deed.en"
   - id: easa-uas-faq
     group: "Droit et réglementation"
     label: "EASA, Regulations on UAS (drone) explained, FAQ (règlements (UE) 2019/947 et 2019/945)"
@@ -580,35 +539,10 @@ sources:
     label: "Git 2.56.1, Documentation/git-rev-parse.adoc, option --verify (l. 108-126) : avec l'opérateur ^{commit}, la commande « will make sure $VAR names an existing object that is a commit-ish (i.e. a commit, or an annotated tag that points at a commit) » ; « if you are verifying a name from an untrusted source, it is wise to use --end-of-options so that the name argument is not mistaken for another option » ; exemple git rev-parse --verify --end-of-options $REV^{commit} : « This will error out if $REV is empty or not a valid revision » (l. 498-505) (dépôt git/git, étiquette v2.56.1, commit 03b4152 ; lu le 21 novembre 2026 ; essayé avec git 2.43.0 par Claude)"
     url: "https://raw.githubusercontent.com/git/git/03b41523c576f26ad34085378717a0c1b287470f/Documentation/git-rev-parse.adoc"
     read: 2026-11-21
-  - id: threejs-r187
-    group: "Outils"
-    label: "three.js, dépôt mrdoob/three.js, version r187 (commit 7e89746 du 30 octobre 2026), licence MIT"
-    url: "https://github.com/mrdoob/three.js/tree/r187"
-    read: 2026-11-14
   - id: babylonjs-9-35-0
     group: "Outils"
     label: "Babylon.js, dépôt BabylonJS/Babylon.js, version 9.35.0 (commit 00bc37c du 6 novembre 2026), licence Apache-2.0"
     url: "https://github.com/BabylonJS/Babylon.js/tree/9.35.0"
-    read: 2026-11-14
-  - id: playcanvas-2-23-3
-    group: "Outils"
-    label: "PlayCanvas Engine, dépôt playcanvas/engine, version 2.23.3 (commit b7655d8 du 15 octobre 2026), licence MIT"
-    url: "https://github.com/playcanvas/engine/tree/v2.23.3"
-    read: 2026-11-14
-  - id: three-gpu-pathtracer-0-0-28
-    group: "Outils"
-    label: "three-gpu-pathtracer, dépôt gkjohnson/three-gpu-pathtracer (Garrett Johnson), version 0.0.28 (commit 80d1888 du 2 novembre 2026), licence MIT"
-    url: "https://github.com/gkjohnson/three-gpu-pathtracer/tree/v0.0.28"
-    read: 2026-11-14
-  - id: three-mesh-bvh-0-9-18
-    group: "Outils"
-    label: "three-mesh-bvh, dépôt gkjohnson/three-mesh-bvh (Garrett Johnson), version 0.9.18, licence MIT"
-    url: "https://github.com/gkjohnson/three-mesh-bvh/tree/v0.9.18"
-    read: 2026-11-14
-  - id: xatlas-web-npm
-    group: "Outils"
-    label: "xatlas-web, registre npm (licence MIT, dernière modification le 24 mai 2022)"
-    url: "https://www.npmjs.com/package/xatlas-web"
     read: 2026-11-14
   - id: mdn-bcd-8-1-8
     group: "Outils"
@@ -690,11 +624,6 @@ sources:
     label: "MDN, « Window: requestAnimationFrame() method » : « The frequency of calls to the callback function will generally match the display refresh rate. The most common refresh rate is 60hz, (60 cycles/frames per second), though 75hz, 120hz, and 144hz are also widely used. » ; « requestAnimationFrame() calls are paused in most browsers when running in background tabs » (dépôt mdn/content, commit df622a2, fichier files/en-us/web/api/window/requestanimationframe/index.md ; lu le 22 novembre 2026)"
     url: "https://raw.githubusercontent.com/mdn/content/df622a2a1c1e9626976cb3c091622d35e799b0cf/files/en-us/web/api/window/requestanimationframe/index.md"
     read: 2026-11-22
-  - id: spdx-apache-2
-    group: "Licences"
-    label: "SPDX License List, texte de la licence Apache-2.0 (dépôt spdx/license-list-data, commit 3184648 du 29 octobre 2026)"
-    url: "https://github.com/spdx/license-list-data/blob/31846481de7ea17d92f2f46fad76abe58b2e9bb0/text/Apache-2.0.txt"
-    read: 2026-11-14
   - id: npm-babylonjs-core
     group: "Outils"
     label: "@babylonjs/core, registre npm (version 9.35.0, licence Apache-2.0, lu le 7 novembre 2026)"
@@ -824,11 +753,6 @@ sources:
     label: "Poly Haven, Autumn Hockey HDRI, photo à 360° de Greg Zaal, fond et éclairage de la scène de parc : « Soft midday overcast light in an autumn park with low-contrast, natural tones, diffuse shadows » ; catégories « overcast », « midday », « low contrast » (lu le 20 novembre 2026)"
     url: "https://polyhaven.com/a/autumn_hockey"
     read: 2026-11-20
-  - id: sketchfab-download-api
-    group: "Outils"
-    label: "Sketchfab for Developers, Download API : « Downloading models requires users to be authenticated with a Sketchfab account » (page lue le 7 novembre 2026)"
-    url: "https://sketchfab.com/developers/download-api"
-    read: 2026-11-14
   - id: sketchfab-archive-cc0
     group: "Outils"
     label: "Sketchfab, archive glTF et fichier GLB du modèle « Tétradrachme d'Eumène Ier » du Musée Saint-Raymond, sous CC0 d'après sa fiche dans l'API (« CC0 Public Domain »), téléchargés par l'API le 28 novembre 2026 : le fichier license.txt de l'archive a, sous « Model Information: », les lignes « * title: », « * source: » et « * author: », puis, sous « Model License: », les lignes « * license type: » et « * requirements: », chacune suivie d'une tabulation et de sa valeur ; la licence y est écrite « CC0-1.0 (http://creativecommons.org/publicdomain/zero/1.0/) », l'auteur « Musée Saint-Raymond (https://sketchfab.com/museesaintraymond) », ce que la licence demande « Credit is not mandatory. Commercial use is allowed. » ; le fichier s'arrête là, sans le paragraphe du crédit à recopier qui finit les license.txt des cinq modèles sous CC BY 4.0 de la scène de parc (« If you use this 3D model in your project be sure to copy paste this credit wherever you share it: », puis « This work is based on […] ») ; le bloc asset.extras de scene.gltf et celui du JSON du fichier GLB portent les clés author, license, source et title, avec les mêmes valeurs ; dans le fichier GLB, le tampon n'a pas d'uri et les images sont dans le tampon ; le fichier GLB est donné seul, sans license.txt (lu le 28 novembre 2026)"
@@ -945,16 +869,6 @@ sources:
     label: "actions/checkout, README, au commit épinglé par les workflows (3d3c42e, v7.0.1) : « Only a single commit is fetched by default, for the ref/SHA that triggered the workflow. » (l. 31) ; fetch-depth, « Number of commits to fetch. 0 indicates all history for all branches and tags. », « Default: 1 » (l. 136-138) (lu le 28 novembre 2026)"
     url: "https://raw.githubusercontent.com/actions/checkout/3d3c42e5aac5ba805825da76410c181273ba90b1/README.md"
     read: 2026-11-28
-  - id: github-pages-environment
-    group: "Outils"
-    label: "GitHub Docs, Configuring a publishing source for your GitHub Pages site (l. 78) : les modèles de workflow publient par l'environnement github-pages ; « If your repository does not already include an environment called github-pages, the environment will be created automatically. We recommend that you add a deployment protection rule so that only the default branch can deploy to this environment » (fichier content/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site.md ; source lue dans le dépôt github/docs, commit d7487f5, le 21 novembre 2026)"
-    url: "https://raw.githubusercontent.com/github/docs/d7487f5debb5a5a2a6e65e6f9fa539266f5f8db6/content/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site.md"
-    read: 2026-11-21
-  - id: github-manage-environments
-    group: "Outils"
-    label: "GitHub Docs, Managing environments for deployment : étapes pour dire quelles branches et quels tags peuvent publier dans un environnement, écrites pour un environnement nouveau (Settings, Environments, puis le menu « Deployment branches », « Selected branches and tags », « Add deployment branch or tag rule », « Ref type » Branch, motif du nom, « Add rule » ; l. 53-81) ; « If the environment is created from running implicit page builds (for example, from a branch or folder source), the source branch will be added as a protection rule to the environment. Otherwise, the newly created environment will not have any protection rules or secrets configured » (l. 95) (fichier content/actions/how-tos/deploy/configure-and-manage-deployments/manage-environments.md ; source lue dans le dépôt github/docs, commit d7487f5, le 21 novembre 2026)"
-    url: "https://raw.githubusercontent.com/github/docs/d7487f5debb5a5a2a6e65e6f9fa539266f5f8db6/content/actions/how-tos/deploy/configure-and-manage-deployments/manage-environments.md"
-    read: 2026-11-21
   - id: filament-pbr
     group: "Physique, rendu et technique"
     label: "Romain Guy et Mathias Agopian, Physically Based Rendering in Filament, section « Physically based camera » : EV100, constante K = 12,5, facteur d'exposition 1/(1,2 × 2^EV100) (dépôt google/filament, docs/Filament.md.html, commit e8669b6, lu le 8 novembre 2026)"
@@ -1310,11 +1224,6 @@ sources:
     label: "Wikipedia, Inverse-square law : « doubling the distance reduces illumination to one quarter » ; « when the size of the light source is less than one-fifth of the distance to the subject, the calculation error is less than 1% » (révision 1384166303 du 6 novembre 2026, source secondaire, lue le 20 novembre 2026)"
     url: "https://en.wikipedia.org/w/index.php?title=Inverse-square_law&oldid=1384166303"
     read: 2026-11-20
-  - id: wikipedia-angular-diameter
-    group: "Physique, rendu et technique"
-    label: "Wikipedia, Angular diameter : diamètre apparent du Soleil vu de la Terre, de 31′27″ à 32′32″ (révision 1368815265, source secondaire, lue le 11 novembre 2026)"
-    url: "https://en.wikipedia.org/w/index.php?title=Angular_diameter&oldid=1368815265"
-    read: 2026-11-14
   - id: tiffen-lowel-soft-light
     group: "Cours et pédagogie"
     label: "Tiffen (Lowel), Foundations of Lighting: Understanding Soft Light, source secondaire : « A soft light source would be one that appears larger in relative size than the subject being lit » ; le soleil, très loin, « appears smaller » et donne une lumière plus dure ; par ciel couvert, « the entire white cloudy sky is now the light source » ; reculer la source la rend plus petite et plus dure ; un réflecteur devient la source (lu le 11 novembre 2026) ; « bouncing the output of a light […] off a white ceiling or wall to bring up the ambient light level in a room is well known » (relu le 20 novembre 2026) ; ce qu'en tire aussi la fiche LUM-02 : « Being larger than the subject, the light source is covering it from a greater angle and, as a result, filling in more of the potential shadow areas » ; « Moving the soft light back created a smaller source » ; « Using diffusion gel in a frame attached to the front of a hard light can soften it » ; le tout relu le 22 novembre 2026"
@@ -1699,14 +1608,6 @@ sources:
     label: "Canon, manuel de l'EOS R50 en français, Caractéristiques techniques : capteur d'image « Capteur CMOS APS-C », « Environ 22,3 × 14,9 mm » ; « Pixels effectifs », « Environ 24,2 mégapixels max. », arrondi aux 100 000 les plus proches ; autofocus, « Nombre de zones autofocus disponibles pour la sélection automatique », zone de mise au point « Horizontal : environ 100 %, vertical : environ 100 % » ; « Positions sélectionnables pour le collimateur AF », zone de mise au point « Horizontal : environ 90 %, vertical : environ 100 % », « En cas de réglage sur [1 collimateur AF] et de sélection avec les touches directionnelles » ; sous le tableau de la sélection automatique, « Peut varier selon les réglages. » ; « Compatibilité des objectifs d'après la zone de mise au point : reportez-vous au site Web de Canon » ; pixels enregistrés en RAW et en JPEG L, « 24,0 mégapixels (6000×4000) » (lu le 21 novembre 2026) ; viseur, « Correcteur dioptrique : environ -3,0 – +1,0 m –1 (dioptrie) » (relu le 5 décembre 2026 pour la fiche BOI-30) ; fonctions de lecture, « Quadrillage de lecture », « Désactivé / 3×3 / 6×4 / 3×3+diag » (relu le 5 décembre 2026 pour la fiche BOI-04) ; nombre de pixels des photos en 3:2, JPEG/HEIF Grande « 24,0 mégapixels (6000 × 4000) », Moyenne « Environ 10,6 mégapixels (3984 × 2656) », Petite 1 « Environ 5,9 mégapixels (2976 × 1984) », Petite 2 « Environ 3,8 mégapixels (2400 × 1600) », RAW et RAW Compact « 24,0 mégapixels (6000 × 4000) » ; taille de fichier et prises de vue disponibles (approx., « carte de 32 Go conforme aux normes d'essai de Canon ») : JPEG Fine Grande 8,7 Mo et 3510, Normale Grande 4,6 Mo et 6610, RAW 27,0 Mo et 1140, RAW Compact 14,0 Mo et 2230, RAW + Fine Grande 27,0 + 8,7 Mo et 860, RAW Compact + Fine Grande 14,0 + 8,7 Mo et 1360 ; « La taille du fichier dépend des conditions de prise de vue (comme le ratio d'aspect, le sujet, la sensibilité ISO, le style d'image et les fonctions personnalisées). » (relu le 5 décembre 2026 pour les fiches BOI-16 et BOI-17) ; nombre de prises possibles avec une batterie LP-E17 complètement chargée, à +23 °C, « Utilisation du flash à 50 % », « Économie d'énergie », conforme aux directives CIPA : « Prise de vue par le viseur » 310, « Prise de vue à l'écran » 440 ; « Le nombre de prises possibles peut considérablement varier selon l'environnement de prise de vue. » (relu le 5 décembre 2026 pour la fiche BOI-23) ; relu le 5 décembre 2026 pour la fiche BOI-28 : type, « Appareil photo numérique non reflex à objectif interchangeable AF/AE » ; « Monture Canon RF » ; objectifs compatibles, « Groupe d'objectifs RF Canon (y compris les objectifs RF-S) », « Les objectifs Canon EF ou EF-S (sauf les objectifs EF-M) sont également compatibles, avec l'adaptateur de monture EF-EOS R » ; « Distance focale de l'objectif : Environ 1,6 fois la distance focale indiquée sur l'objectif » ; viseur, « Viseur électronique couleur OLED » ; dimensions, « Environ 116,3 × 85,5 × 68,8 mm » (noir) ; poids, boîtier « (batterie et carte comprises) », « Environ 375 g » (noir), d'après les directives CIPA ; relu le 5 décembre 2026 pour la fiche EXP-03 : vitesse d'obturation, « Paliers de réglage » « un tiers de valeur » ; « Sensibilité ISO normale Entre 100 et 32000 ISO (par palier d'un tiers ou d'une valeur) » ; relu le 5 décembre 2026 pour la fiche OPT-02 ; relu le 5 décembre 2026 pour la fiche OPT-15 : « Monture Canon RF » ; « Groupe d'objectifs RF Canon (y compris les objectifs RF-S) » ; « Les objectifs Canon EF ou EF-S (sauf les objectifs EF-M) sont également compatibles, avec l'adaptateur de monture EF-EOS R » ; relu le 5 décembre 2026 pour la fiche LUM-09 : flash intégré, « Type : flash escamotable », « Nombre guide : Nb guide d'env. 6 (100 ISO/m)/19,7 (100 ISO/pieds) », « Correction d'exposition au flash : ±2 valeurs (par paliers d'un tiers de valeur) » ; « Hors de portée du flash (exemple) (Approx.) », objectif RF-S18-45mm F4.5-6.3 IS STM, côté grand-angle f/4,5 : 100 ISO « 0,3-1,2 » m, 1600 ISO « 1,1-4,9 » m, 25600 ISO « 4,3-19,6 » m ; côté téléobjectif f/6,3 : 100 ISO « 0,4-0,9 » m, 1600 ISO « 0,8-3,5 » m, 25600 ISO « 3,0-14,0 » m ; « Arrondi à la première décimale. » ; vitesse de synchronisation X, « 1er rideau électronique » « 1/250 sec. » ; avec l'obturateur électronique, flash « Désactivé » ; relu le 6 décembre 2026 pour la fiche MES-12 : mode de mesure, mesure sélective « Environ 5,8% au centre de l'écran », mesure spot « Environ 2,9 % au centre de l'écran » ; relu le 6 décembre 2026 pour la fiche BOI-34 : pixels enregistrés au ratio 1:1, JPEG/HEIF Grande « 16,0 mégapixels (4000 × 4000) » ; relu le 6 décembre 2026 pour la fiche BOI-13 : support d'enregistrement « Cartes mémoire SD/SDHC/SDXC », UHS-I ; « Rafale maximum pour la prise de vue en continu [Approx.] », « Nombre de prises de vue disponibles avec le réglage [Prise de vue en continu à vitesse élevée plus] sans prise de vue en continu plus lente », 1er rideau électronique (environ 12 photos/seconde) : JPEG Fine Grande 42, RAW 7, RAW Compact 15, RAW + Fine Grande 7 ; obturateur électronique (environ 15 photos/seconde) : JPEG Fine Grande 28, RAW 7 ; « Nombre de photos avec une carte UHS-I de 32 Go conforme aux normes d'essai de Canon. » ; « Rafale maximum mesurée dans des conditions conformes aux normes d'essai de Canon (prise de vue en continu à vitesse élevée + en mode Autofocus One-Shot, 100 ISO et style d'image standard). » ; « La rafale maximum dépend des conditions de prise de vue (notamment le ratio d'aspect, le sujet, la marque de la carte mémoire, la sensibilité ISO, le style d'image et la fonction personnalisée). » ; relu le 6 décembre 2026 pour la fiche LUM-13 : nombre guide du flash intégré, correction d'exposition au flash et vitesse de synchronisation X, cités plus haut ; relu le 6 décembre 2026 pour la fiche LUM-10 : nombre guide du flash intégré et correction d'exposition au flash, cités plus haut ; relu le 6 décembre 2026 pour la fiche LUM-11 : obturateur, mode « 1er rideau électronique », flash « Possible », vitesse « 1/4000-30 sec., pose Bulb », synchronisation X « 1/250 sec. » ; mode « Obturateur électronique », flash « Désactivé », vitesse « 1/8000-30 sec., pose Bulb » ; relu le 6 décembre 2026 pour la fiche EXP-13 : « RAW / 24,0 mégapixels (6000 × 4000) » ; la page ne donne de profondeur en bits que pour la vidéo, « 8 bits », « 10 bits (HDR PQ) » ; relu le 6 décembre 2026 pour la fiche PLA-03 : la hauteur du capteur, « Environ 22,3 × 14,9 mm » ; relu le 6 décembre 2026 pour la fiche PLA-05 : la largeur du capteur, 22,3 mm, pour le facteur de recadrage (36 ÷ 22,3 ≈ 1,6, calcul de TutoPhoto) ; relu le 6 décembre 2026 pour la fiche MVT-09 : la largeur du capteur et les 6000 pixels de large, d'où des pixels de 3,7 micromètres (calcul de TutoPhoto) ; obturateur, « 1/4000-30 sec., pose Bulb » ; durée de fonctionnement, « Durée disponible pour la pose longue », « +23 °C/73 °F », « Environ 2 h 50 min » ; interface externe, « Borne numérique », « Type de borne : USB Type-C® » (« Pour communication avec un ordinateur/communication avec un smartphone », « Charge de la batterie/alimentation de l'appareil photo par USB »), « Borne de sortie HDMI : borne de sortie HDMI micro (Type D) », « Borne d'entrée pour microphone externe : mini-jack stéréo de 3,5 mm de diamètre » : aucune borne pour une télécommande filaire (lecture de TutoPhoto) ; relu le 6 décembre 2026 pour la fiche OPT-03 : « Sensibilité ISO normale Entre 100 et 32000 ISO » ; relu le 6 décembre 2026 pour les fiches BOI-07 et EXP-05 : vitesse d'obturation « 1/4000-30 sec., pose Bulb »"
     url: "https://cam.start.canon/fr/C011/manual/html/UG-11_Reference_0090.html"
     read: 2026-12-06
-  - id: bcn-2025-petapixel
-    group: "Marché : ventes et usage"
-    label: "PetaPixel, « APS-C Cameras Dominate List of 2025 Best-Sellers » (12 janvier 2026), d'après le classement annuel de BCN+R pour 2025 (Japon, ventes en caisse en unités) : 1. Canon EOS R50, 2. Sony ZV-E10 II, 3. Canon EOS R10, 4. Sony ZV-E10, 5. Sony α6400, 6. Nikon Z50 II, 7. Fujifilm X-M5, 8. Sony α7C II, 9. Olympus PEN E-P7, 10. Nikon Z30 (extrait de recherche du 20 novembre 2026, page non ouverte : hôte refusé par l'environnement de Claude)"
-    url: "https://petapixel.com/2026/01/12/aps-c-cameras-dominate-list-of-2025-best-sellers/"
-  - id: bcn-2025-digitalcameraworld
-    group: "Marché : ventes et usage"
-    label: "Digital Camera World, « Finally #1! Released back in 2023, this beginner-friendly mirrorless is Japan’s best-selling camera in 2025 » (titre tel que l'extrait l'écrit) : l'EOS R50 premier des ventes de BCN pour 2025 (date de l'article non lue ; extrait de recherche du 20 novembre 2026, page non ouverte : hôte refusé par l'environnement de Claude)"
-    url: "https://www.digitalcameraworld.com/cameras/mirrorless-cameras/finally-1-released-back-in-2023-this-beginner-friendly-mirrorless-is-japans-best-selling-camera-in-2025"
   - id: sony-a6000-image-size-fr
     group: "Constructeurs : manuels et pages techniques"
     label: "Sony, Manuel d'aide ILCE-6000 (α6000) en français, Taille d'image (image fixe) : au ratio d'aspect 3:2, « L: 24M 6000 × 4000 pixels » ; la page ne donne ni la taille du capteur ni les pixels effectifs (lu le 21 novembre 2026)"
@@ -1722,18 +1623,6 @@ sources:
     label: "Sony, Manuel d'aide ILCE-6000 (α6000) en français, accueil (4-534-933-21(1)) : ses deux sommaires (contentslist01 et contentslist02) listent 247 et 59 pages, 306 en tout ; « collimateur » n'est dans aucune, « cadre du télémètre » dans quatre (relevé le 20 novembre 2026) ; relu le 6 décembre 2026 pour la fiche MAP-10 : les sommaires listent « Verrouillage AF », « Utilisation de Verrouillage AF » et, pour le suivi, un seul autre réglage, « Durée Suivi AF (film) » ; relu le 6 décembre 2026 pour la fiche MAP-20 : aucune rubrique d'une zone de mise au point liée à l'orientation, dans « Réglage de la mise au point » ni ailleurs ; la seule « orient. » est « Panorama : orient. » ; relu le 6 décembre 2026 pour la fiche LUM-10 : pour le flash, les sommaires listent « Mode Flash », « Correct.flash » et trois pages de dépannage ; aucun titre ne contient « FEL » ni « mémoris », et les seuls verrouillages sont « Verrouillage AE », « Verrouillage AF » et « Verrouillage de la mise au point » ; relu le 6 décembre 2026 pour la fiche MAP-18 : les rubriques de bracketing sont « Bracket continu », « Bracket simple », « Bracket.bal.B », « Bracket DRO » et « Ordre Bracket. » ; « Bracket continu » et « Bracket simple » décalent l'exposition, « Bracket.bal.B » la balance des blancs, « Bracket DRO » l'optimiseur de plage dynamique ; aucune rubrique de bracketing ni de décalage de la mise au point ; relu le 6 décembre 2026 pour la fiche MAP-22 : aucun titre des deux sommaires ne nomme le nombre de points, le bouclage ni une position mémorisée du cadre de mise au point ; les titres « Mémoire » et « Rappel de mémoire » ne le disent pas (lecture de TutoPhoto)"
     url: "https://helpguide.sony.net/mig/Z001924A11/FR/index.html"
     read: 2026-12-06
-  - id: bcn-2020-reflex
-    group: "Marché : ventes et usage"
-    label: "BCN+R, « 2020年に売れた一眼レフTOP10、ニコン「D5600」が根強い人気で1位、「EOS Kiss」の新型もTOP10入り » (5 janvier 2021) : ventes de reflex au Japon du 1er janvier au 6 décembre 2020, le Nikon D5600 (kit à deux zooms) premier (extrait de recherche du 20 novembre 2026, page non ouverte : hôte refusé par l'environnement de Claude)"
-    url: "https://www.bcnretail.com/research/detail/20210105_207372.html"
-  - id: flickr-2025-22-years
-    group: "Marché : ventes et usage"
-    label: "Flickr, blog, « 22 Years of Flickr. » (10 février 2026) : parmi les appareils « gaining the most traction » en 2025, le Canon EOS R6 Mark II, le Sony A7 III, l'iPhone 16 Pro, puis le Nikon Z 6II ; une progression sur l'année, pas un volume (extrait de recherche du 20 novembre 2026, page non ouverte : hôte refusé par l'environnement de Claude ; PetaPixel écrit « Sony a7 II » au deuxième rang)"
-    url: "https://blog.flickr.net/en/2026/02/10/22-years-of-flickr/"
-  - id: amazon-2000d-digitalcameraworld
-    group: "Marché : ventes et usage"
-    label: "Digital Camera World, « This Canon DSLR dominates Amazon US and UK best-seller lists » (titre lu dans l'adresse ; janvier 2026 d'après l'extrait) : le Canon EOS 2000D (Rebel T7) en tête des ventes de reflex d'Amazon aux États-Unis et au Royaume-Uni ; un rang chez un seul détaillant, sans chiffre (extrait de recherche du 20 novembre 2026, page non ouverte : hôte refusé par l'environnement de Claude)"
-    url: "https://www.digitalcameraworld.com/cameras/dslr-cameras/this-canon-dslr-dominates-amazon-us-and-uk-best-seller-lists-with-multiple-kit-options-and-new-bodies-available-from-usd529-or-gbp285-50"
   - id: nikon-z6-metering-fr
     group: "Constructeurs : manuels et pages techniques"
     label: "Nikon, manuel en ligne Z 7/Z 6 en français, Menu i du mode photo, section « Mesure » : « La « mesure » permet d'indiquer la manière avec laquelle l'appareil photo règle l'exposition. » ; options « Mesure matricielle », « Mesure pondérée centrale », « Mesure spot » et « Mesure pondérée hautes lumières » (apostrophes typographiques dans la page ; lu le 22 novembre 2026) ; ce qu'en tire la fiche MES-03 : mesure matricielle, « L'appareil photo mesure la majeure partie de la vue et règle l'exposition en fonction de la répartition tonale, de la couleur, de la composition et de la distance. Le rendu obtenu est proche de celui perçu par l'œil. » ; mesure spot, « L'appareil photo mesure un cercle de ⌀4 mm (équivalent à environ 1,5% de la vue) centré sur le point AF sélectionné, ce qui permet de mesurer des sujets décentrés (si le mode AF zone automatique est activé, l'appareil photo mesure à la place le point AF central). La mesure spot garantit une exposition correcte du sujet, même lorsque l'arrière-plan est beaucoup plus clair ou sombre. » ; mesure pondérée hautes lumières, « Utilisez cette option pour conserver plus de détails dans les hautes lumières, par exemple lorsque vous photographiez des artistes sur scène éclairés par des projecteurs. » (apostrophes typographiques dans la page ; relu le 29 novembre 2026) ; section « Qualité d'image » : NEF (RAW) + JPEG, « Seule la copie JPEG s'affiche pendant la visualisation, mais si vous supprimez la copie JPEG, vous supprimez également l'image NEF (RAW). » ; JPEG, « La compression augmente et la taille du fichier diminue, au fur et à mesure que la qualité baisse, passant de « fine » à « normal » et enfin à « basic ». » ; « Lors de ce processus, vous pouvez modifier librement les Picture Control et des réglages comme la correction d'exposition et la balance des blancs. Les données RAW elles-mêmes ne sont pas altérées par le traitement NEF (RAW) et leur qualité restera intacte même si vous traitez plusieurs fois les photos avec des réglages différents. » ; traitement dans l'appareil (menu Retouche) ou sur ordinateur avec NX Studio, gratuit (apostrophes typographiques dans la page ; relu le 5 décembre 2026 pour la fiche BOI-16) ; relu le 5 décembre 2026 pour la fiche BOI-27 ; relu le 5 décembre 2026 pour la fiche MES-02 : pondérée centrale, « Il s’agit de la mesure classique pour les portraits » ; spot, « ce qui permet de mesurer des sujets décentrés » ; pondérée hautes lumières, « par exemple lorsque vous photographiez des artistes sur scène éclairés par des projecteurs » ; relu le 5 décembre 2026 pour la fiche MVT-04, section « Réduction de vibration » : options « Normale », « Sport », « Désactivée » ; « Choisissez ce réglage pour optimiser la réduction de vibration lorsque vous photographiez des sujets immobiles. » ; « Pour éviter d’obtenir des résultats inattendus, sélectionnez Désactivé lorsque l’appareil photo est monté sur un trépied. Notez que les réglages des objectifs VR peuvent varier ; consultez le manuel de l’objectif pour en savoir plus. Normal, Sport ou Activée est recommandé si la tête du trépied n’est pas fixée ou si l’appareil photo est monté sur un monopode. » (apostrophes typographiques dans la page) ; relu le 5 décembre 2026 pour la fiche COU-02, section « Qualité d’image » : « Lors de ce processus, vous pouvez modifier librement les Picture Control et des réglages comme la correction d’exposition et la balance des blancs. » ; relu le 5 décembre 2026 pour la fiche COU-05, section « Régler le Picture Control » : « Choisissez le Picture Control en fonction du sujet ou du type de scène. » ; Standard, « Traitement standard pour un résultat équilibré. Recommandé dans la plupart des situations. » ; Neutre, « Traitement minimal pour un résultat naturel. Choisissez cette option si les photos doivent être ensuite traitées ou retouchées. » ; Saturé, Monochrome, Portrait, Paysage, Uniforme ; effets de filtres Y (jaune), O (orange), R (rouge), G (vert), « Ces options améliorent le contraste et permettent d’atténuer la luminosité du ciel sur les photos de paysages. » ; « Vous pouvez avoir un aperçu des modifications apportées aux réglages » ; section « Qualité d’image », traitement NEF (RAW) : « vous pouvez modifier librement les Picture Control » ; relu le 6 décembre 2026 pour la fiche EXP-09, section « D-Lighting actif » : « La fonction D-Lighting actif préserve les détails dans les hautes lumières et les ombres et crée des photos avec des contrastes naturels. Utilisez cette option pour les scènes très contrastées, par exemple lors de la prise de vue d’un extérieur très lumineux à travers une porte ou une fenêtre ou lors de la prise de vue de sujets placés à l’ombre par une forte luminosité. » ; options Automatique, Très élevé, Élevé, Normal, Faible, Désactivée ; « Du bruit (pixels lumineux répartis de manière aléatoire, voile ou lignes) risque d’apparaître sur les photos prises avec l’option D-Lighting actif. Des ombres irrégulières risquent également d’être visibles avec certains sujets. » ; relu le 6 décembre 2026 pour la fiche MES-12 : mesure spot, « L'appareil photo mesure un cercle de ⌀4 mm (équivalent à environ 1,5% de la vue) centré sur le point AF sélectionné, ce qui permet de mesurer des sujets décentrés (si le mode AF zone automatique est activé, l'appareil photo mesure à la place le point AF central) » ; relu le 6 décembre 2026 pour la fiche BOI-15, section « Réduction de vibration » : « Les options disponibles varient selon l’objectif. » ; « Activée » et « Normale » sur une même ligne, « Choisissez ce réglage pour optimiser la réduction de vibration lorsque vous photographiez des sujets immobiles. » ; « Sport », « Choisissez ce réglage lorsque vous photographiez des athlètes et d’autres sujets qui se déplacent rapidement et de façon imprévisible. » ; « Lors de l’utilisation de la réduction de vibration, attendez que l’image se stabilise avant de photographier. » ; « Sport ou Activée est recommandé pour les filés panoramiques. En modes Sport, Normal et Activée, la réduction de vibration s’applique uniquement au mouvement ne faisant pas partie du filé (par exemple, si l’appareil photo est utilisé pour faire un filé horizontal, la réduction de vibration ne s’applique qu’au tremblement vertical). »"

@@ -12,6 +12,26 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.0.134] - 2026-12-12
+
+Nettoyage de la documentation, demandé par Julien le 12 décembre 2026 : documentation seule, rien ne change pour le débutant. Numérotation : rien n'est ajouté, retiré ou reclassé dans le référentiel, donc Z.
+
+### Retiré
+
+- `REPRISE.md`, `docs/audit/` (audit et plan de corrections), `docs/dossiers/` (dossiers de sources), les spécifications des fonctions faites (`docs/specifications/grilles.md`, `histogramme-revue.md`, `situations-jouables.md`), `docs/recadrage-v2.md`, `docs/pile-technique.md` ; tous lisibles par `git show 1a7a001:<chemin>`.
+- `data/sources.yaml` : 24 entrées que plus rien ne citait après ces retraits (comparaison des moteurs 3D, ventes de boîtiers, sources de l'ancien historique et des anciennes questions).
+
+### Modifié
+
+- Réécrits courts, sur ce qui reste vrai, ouvert ou à venir : `README.md`, `docs/etat-des-travaux.md`, `docs/cadrage.md` (la section du recadrage gardée), `docs/historique.md` (les décisions de Julien en vigueur), `docs/propositions.md` (les choix depuis le 5 décembre 2026), `docs/questions-ouvertes.md`, `docs/architecture.md` (avec la pile technique), `docs/outillage.md`, et les trois spécifications à venir (alerte des zones sous-exposées et histogramme en direct, bougé de la main, balance des blancs), réduites à ce que la mise en œuvre demande pour le seul boîtier simulé.
+- `docs/camera-physique.md` sans ses sections de plan ; `docs/tests-a-faire-faire.md` sans son récit ; `CLAUDE.md` : chemins et table des pages à jour, phrases sur `REPRISE.md` et l'audit retirés.
+
+### Ajouté
+
+- `docs/fonctionnel.md` : ce que fait le site pour le débutant aujourd'hui.
+
+Rien ne change pour le débutant. Essais : `python3 scripts/validate.py`, `cd app && npm run build` et `npm test`, `python3 scripts/changelog.py check`, `python3 scripts/check_public.py --commits all`  ; la pull request touchant `data/`, la CI joue « routine (pages) ».
+
 ## [1.0.133] - 2026-12-10
 
 Nouveautés du simulateur, ligne 3 de la file de la V2 : le bouton « Comparer » de l'écran de revue, dans le défi SIT-V2-02. Numérotation : rien n'est ajouté, retiré ou reclassé dans le référentiel, donc Z.
@@ -5584,6 +5604,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.0.134]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.133...v1.0.134
 [1.0.133]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.132...v1.0.133
 [1.0.132]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.131...v1.0.132
 [1.0.131]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.130...v1.0.131

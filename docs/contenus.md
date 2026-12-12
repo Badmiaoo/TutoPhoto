@@ -2,6 +2,8 @@
 
 Décidé le 7 novembre 2026, pendant la session 1. Les règles de cette page sont appliquées par `scripts/coverage.py` (couverture, titres des sections), par `scripts/validate.py` (noms des fichiers, titres, section « Notions », adresses des liens) et par la construction des pages (`app/scripts/build-pages.mjs`, balisage) ; aucun script n'applique celles de la section « Sources d'une fiche » (version 0.4.3).
 
+Les pages retirées que cette page cite, et les sections de `docs/propositions.md` d'avant le 5 décembre 2026 (`docs/audit/`, `docs/dossiers/`, `REPRISE.md`, `docs/pile-technique.md`, `docs/recadrage-v2.md`, spécifications des fonctions faites) se lisent au commit 1a7a001 : `git show 1a7a001:<chemin>`.
+
 ## Emplacement
 
 Les contenus sont en français seul depuis la version 0.3.60 (décision de Julien du 15 novembre 2026 : « Retire la traduction anglaise, on garde tout en full français. »). Avant, il y avait un arbre par langue, `content/fr/` et `content/en/`.
