@@ -2984,7 +2984,9 @@ async function runProfile(browser, name, base, say, report) {
       // zone automatique, détection des yeux. Au 85 mm depuis le départ, Sophia, qui tient la pose, est à 6,57 m : sans
       // photo gardée, le bulletin donne une étape et la distance du 24 mm, 6,57 × 24 / 85 ≈ 1,85 m. Au 24 mm, « Avancer »
       // (10 cm par toucher, le long de la visée) amène l'appareil à cette distance à 5 cm près, dans la fenêtre des 10 %
-      // (1,68 à 2,06 m) : le défi est réussi, et la ligne de comparaison dit « 3,5 fois plus près ».
+      // (1,68 à 2,06 m) : le défi est réussi, et la ligne de comparaison dit « 3,5 fois plus près ». « Comparer » (version
+      // 1.0.133) : absent sur la première photo ; sur la seconde, il montre la photo au 85 mm, sa légende et son bulletin,
+      // puis revient.
       start: () => ({ exposureMode: "A", autoIso: true, aperture: 9, focalIndex: 6, focusMode: "continuous", areaMode: "auto", detection: "faceEye", previewDepthOfField: false }),
       run: async () => {
         const topCollapsed = !(await page.locator("#top-view-map").isVisible());
@@ -3000,15 +3002,25 @@ async function runProfile(browser, name, base, say, report) {
         await page
           .waitForFunction(() => /^Servo · Zone complète · œil · /.test(document.getElementById("af-badge").textContent), null, { timeout: 30000 })
           .catch(() => undefined);
-        const shoot = async (suffix) => {
+        const shoot = async (suffix, before = async () => undefined) => {
           await g.tapElement("#shutter-button");
           await page.waitForFunction(() => !document.getElementById("review").hidden && document.getElementById("progress").hidden && !document.getElementById("review-bulletin").hidden, null, { timeout: 300000 });
           const text = await page.evaluate(() => document.getElementById("review-bulletin").innerText);
           if (outDir) await page.screenshot({ path: path.join(outDir, `${name}-defi-SIT-V2-02-${suffix}.png`), timeout: 120000 });
+          await before();
           await page.click("#review-back");
           return text;
         };
-        const first = await shoot("85mm");
+        const reviewState = () =>
+          page.evaluate(() => ({
+            caption: document.getElementById("review-caption").textContent,
+            bulletin: document.getElementById("review-bulletin").innerText,
+            compare: document.getElementById("review-compare").getClientRects().length > 0,
+            pressed: document.getElementById("review-compare").getAttribute("aria-pressed"),
+          }));
+        let alone = null;
+        const first = await shoot("85mm", async () => (alone = await reviewState()));
+        check("défi SIT-V2-02, première photo : pas de « Comparer »", alone && !alone.compare, alone ? `« Comparer » : ${alone.compare ? "visible" : "masqué"}` : "");
         const step = /Photo au 85 mm gardée, Sophia à ([\d,]+) m\. Pour le même cadrage au 24 mm, place-toi à ([\d,]+) m de son œil \(3,5 fois plus près\)/.exec(first);
         const d85 = step ? Number(step[1].replace(",", ".")) : NaN;
         const target = step ? Number(step[2].replace(",", ".")) : NaN;
@@ -3024,7 +3036,28 @@ async function runProfile(browser, name, base, say, report) {
           .waitForFunction(() => /\b1,[6-9]\sm$/.test((document.getElementById("af-badge").textContent ?? "").trim()), null, { timeout: 30000 })
           .catch(() => undefined);
         const near = await badgeDistance();
-        const second = await shoot("24mm");
+        let compared = null;
+        let back = null;
+        const second = await shoot("24mm", async () => {
+          await page.click("#review-compare");
+          compared = await reviewState();
+          if (outDir) await page.screenshot({ path: path.join(outDir, `${name}-defi-SIT-V2-02-comparer.png`), timeout: 120000 });
+          await page.click("#review-compare");
+          back = await reviewState();
+        });
+        check(
+          "défi SIT-V2-02, « Comparer » : la photo au 85 mm, puis celle au 24 mm",
+          compared &&
+            back &&
+            /^Photo à comparer · .* · 85 mm · /.test(compared.caption) &&
+            compared.pressed === "true" &&
+            /étape 1 sur 2/.test(compared.bulletin) &&
+            !/^Photo à comparer/.test(back.caption) &&
+            / · 24 mm · /.test(back.caption) &&
+            back.pressed === "false" &&
+            /— réussi/.test(back.bulletin),
+          compared && back ? `${compared.caption.slice(0, 60)}… | ${back.caption.slice(0, 40)}…` : "",
+        );
         check(
           "défi SIT-V2-02, au 24 mm après « Avancer » : même taille, réussi",
           /Défi SIT-V2-02 · Portrait\u00a0: choisir sa distance — réussi/.test(second) &&

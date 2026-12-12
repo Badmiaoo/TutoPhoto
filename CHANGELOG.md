@@ -12,6 +12,22 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.0.133] - 2026-12-10
+
+Nouveautés du simulateur, ligne 3 de la file de la V2 : le bouton « Comparer » de l'écran de revue, dans le défi SIT-V2-02. Numérotation : rien n'est ajouté, retiré ou reclassé dans le référentiel, donc Z.
+
+### Ajouté
+
+- Simulateur : dans le défi SIT-V2-02, « Comparer », dans la barre du bas de l'écran de revue, à côté de « Revenir au viseur », montre la dernière photo du défi à l'autre focale (24 ou 85 mm), avec sa légende (« Photo à comparer · … ») et son bulletin, puis revient à celle qui vient d'être prise. Avant, la première photo n'était plus visible après la seconde. « Enregistrer la photo » enregistre la photo montrée, et la loupe de la photo à comparer se calcule depuis l'endroit d'où elle a été prise.
+- Routine : l'étape « portrait-distance » contrôle « Comparer » (absent sur la première photo, la photo au 85 mm puis le retour).
+
+### Modifié
+
+- Fiches SIT-V2-02 et OPT-06 : « Comparer » ; hors du défi, l'écran de revue ne montre que la dernière photo (OPT-06 fait enregistrer les deux). Note de la fenêtre « Défis ».
+- Documentation : `docs/propositions.md` (choix de la version), `docs/questions-ouvertes.md`, en-tête de `docs/specifications/situations-jouables.md`, essai T31 dans `docs/tests-a-faire-faire.md`.
+
+Essais : `npm test` (135 tests), `npm run build` (180 fiches), `scripts/validate.py`, `scripts/changelog.py check` et `scripts/check_public.py --commits all` sans problème ; routine locale (profils ordinateur et iPhone) : étapes « defauts », « portrait-distance » et « memoire » sans échec. Dans le site construit (Chromium, rendu logiciel) : défi joué au 85 puis au 24 mm, « Comparer » montre la photo au 85 mm, sa légende et son bulletin d'étape, et revient ; la loupe de la photo à comparer, calculée après le recul de l'appareil, montre la même fenêtre que celle calculée avant (Sophia, bras et main). Sur l'iPhone émulé, le bouton est d'abord venu sous le bulletin, caché par la barre du bas : il a été mis dans cette barre.
+
 ## [1.0.132] - 2026-12-10
 
 Nouveautés du simulateur, ligne 3 de la file de la V2 : l'exercice de la troisième situation jouable, SIT-V2-06, sans défi. Numérotation : la situation existait déjà dans le référentiel, aucune n'est ajoutée, retirée ou reclassée, donc Z.
@@ -5568,6 +5584,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.0.133]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.132...v1.0.133
 [1.0.132]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.131...v1.0.132
 [1.0.131]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.130...v1.0.131
 [1.0.130]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.129...v1.0.130

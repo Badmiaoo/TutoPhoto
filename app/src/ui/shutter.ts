@@ -46,7 +46,7 @@ import {
 } from "../camera/bulletin";
 import { MOVE_AREA } from "./topView";
 import type { FaceSubject } from "../camera/faces";
-import { EYE_HEIGHT, LANDMARKS, type Photographer, type SceneDescription } from "../scene";
+import { EYE_HEIGHT, LANDMARKS, type EyeControl, type Photographer, type SceneDescription } from "../scene";
 import { renderBulletin } from "./challenges";
 import type { ReviewInfo } from "./reviewInfo";
 
@@ -76,6 +76,7 @@ interface ShutterElements {
   reviewSeries: HTMLElement;
   reviewPrev: HTMLButtonElement;
   reviewNext: HTMLButtonElement;
+  reviewCompare: HTMLButtonElement;
   reviewCount: HTMLElement;
   reviewBulletin: HTMLElement;
   /** Ce que l'écran de revue couvre quand il prend tout l'écran : en-tête, panneau, vue de dessus, indicateur d'équilibre. */
@@ -105,6 +106,11 @@ interface Shot {
   challenge: ChallengeId | null;
   /** Défi SIT-28 : vue prise au retardateur, le photographe à sa place, tourné vers ce point du sol ; sinon null. */
   self: { x: number; z: number } | null;
+  /**
+   * Place de l'appareil au déclenchement (version 1.0.133) : la loupe de la photo à comparer du défi SIT-V2-02, prise
+   * d'ailleurs, se recalcule de là, pas de la place de l'appareil au moment de la loupe.
+   */
+  place: { x: number; z: number };
 }
 
 /** Fenêtre affichée par la loupe, dans l'image à la définition du capteur. */
@@ -190,6 +196,12 @@ export class Shutter {
    * judgeDistancePair). Perdues au rechargement de la page ; une vue du défi à la même focale remplace la précédente.
    */
   private readonly keptPortraits = new Map<number, PortraitView>();
+  /**
+   * Défi SIT-V2-02 (version 1.0.133) : la vue gardée à chaque focale, photo comprise, que « Comparer » montre ; sa photo
+   * n'est libérée qu'une fois la vue remplacée. Et l'état de « Comparer » : la photo à comparer est montrée.
+   */
+  private readonly keptShots = new Map<number, Shot>();
+  private comparing = false;
 
   constructor(
     private readonly engine: Engine,
@@ -211,6 +223,8 @@ export class Shutter {
     private readonly challenge: () => ChallengeId | null,
     /** Le photographe du défi SIT-28 (scene.ts) : sur les photos prises au retardateur dans ce défi. */
     private readonly photographer: Photographer,
+    /** Place de l'appareil dans la zone de déplacement (scene.ts) : la loupe d'une vue la reprend le temps du calcul. */
+    private readonly eye: EyeControl,
     private readonly info: ReviewInfo,
     /** État du chargement : un fichier en échec (failed), et la scène toujours pas prête après (stuck). */
     private readonly sceneState: () => { failed: boolean; stuck: boolean },
@@ -260,6 +274,7 @@ export class Shutter {
     });
     el.reviewPrev.addEventListener("click", () => this.showFrame(this.shotIndex - 1));
     el.reviewNext.addEventListener("click", () => this.showFrame(this.shotIndex + 1));
+    el.reviewCompare.addEventListener("click", () => this.toggleCompare());
     el.reviewBack.addEventListener("click", () => this.closeReview());
     // Tourné, un téléphone peut passer d'une mise en page à l'autre : ce que couvre l'écran de revue est revu.
     window.addEventListener("resize", () => this.updateCovered());
@@ -287,6 +302,7 @@ export class Shutter {
     this.el.reviewSave.textContent = tr("save");
     this.el.reviewPrev.textContent = tr("reviewPrev");
     this.el.reviewNext.textContent = tr("reviewNext");
+    this.el.reviewCompare.textContent = tr("reviewCompare");
     if (this.shots.length > 1) this.el.reviewCount.textContent = this.countText();
     if (this.lastCaption) this.el.reviewCaption.textContent = this.lastCaption();
     if (!this.el.reviewBulletin.hidden) this.showBulletin();
@@ -517,6 +533,8 @@ export class Shutter {
     const challenge = this.challenge();
     const selfPortrait = challenge === "SIT-28" && timer;
     const shots: Shot[] = [];
+    // Vues gardées du défi SIT-V2-02 remplacées par cette série : leur photo est libérée à la fin.
+    const replaced: Shot[] = [];
     let failure: unknown = null;
     try {
       if (selfPortrait) await this.photographer.load();
@@ -573,13 +591,17 @@ export class Shutter {
         );
         // Critères de la scène, puis celui de l'exposition, commun aux trois défis (version 1.0.129).
         // SIT-V2-02 se juge avec la vue gardée à l'autre focale ; une étape, sans elle, n'a pas de verdict (version 1.0.130).
+        let keep = false;
         if (challenge === "SIT-V2-02") {
           const view = portraitView(bulletin, this.description.roles, settings.focalMm);
           const other = otherPairFocal(settings.focalMm);
           const judged = judgeDistancePair(view, other === null ? null : (this.keptPortraits.get(other) ?? null), this.reach(snapshot.things));
           bulletin.criteria = judged.criteria.length > 0 ? [...judged.criteria, judgeExposure(Math.log2(settings.exposure))] : [];
           bulletin.pair = judged.pair;
-          if (other !== null && Number.isFinite(view.depth)) this.keptPortraits.set(settings.focalMm, view);
+          if (other !== null && Number.isFinite(view.depth)) {
+            this.keptPortraits.set(settings.focalMm, view);
+            keep = true;
+          }
         } else if (challenge === "SIT-28") {
           bulletin.criteria = [
             ...judgeSelfPortrait(bulletin, this.description.roles, timer, photo.focusDistance),
@@ -591,7 +613,13 @@ export class Shutter {
             judgeExposure(Math.log2(settings.exposure)),
           ];
         }
-        shots.push({ settings, request, photo, focusMode, areaMode, focusLocked, target, frame, bulletin, challenge, self });
+        const shot: Shot = { settings, request, photo, focusMode, areaMode, focusLocked, target, frame, bulletin, challenge, self, place: this.eye.get() };
+        shots.push(shot);
+        if (keep) {
+          const old = this.keptShots.get(settings.focalMm);
+          if (old) replaced.push(old);
+          this.keptShots.set(settings.focalMm, shot);
+        }
       }
     } catch (error) {
       this.report(error);
@@ -613,7 +641,9 @@ export class Shutter {
       if (failure !== null) this.showError(failure, requested > 1 ? truncated : undefined);
       return;
     }
-    for (const old of this.shots) URL.revokeObjectURL(old.photo.url);
+    // Les photos de la série d'avant et les vues gardées remplacées sont libérées, sauf celles qu'une vue gardée garde.
+    const kept = new Set([...shots, ...this.keptShots.values()].map((s) => s.photo.url));
+    for (const old of [...this.shots, ...replaced]) if (!kept.has(old.photo.url)) URL.revokeObjectURL(old.photo.url);
     this.shots = shots;
     this.truncation = failure === null ? null : () => this.errorText(failure, truncated());
     this.showFrame(0);
@@ -663,7 +693,7 @@ export class Shutter {
 
   /** Bulletin de la vue affichée, sous la légende. */
   private showBulletin(): void {
-    const shot = this.shots[this.shotIndex];
+    const shot = this.displayed();
     if (!shot) return;
     renderBulletin(this.el.reviewBulletin, shot.bulletin, {
       exposureOffset: Math.log2(shot.settings.exposure),
@@ -683,14 +713,44 @@ export class Shutter {
     return frame ? `${t("reviewFrame")} ${frame.index + 1}/${frame.count}` : `${t("reviewFrame")} ${this.shotIndex + 1}/${this.shots.length}`;
   }
 
+  /**
+   * Défi SIT-V2-02 (version 1.0.133) : la vue gardée à l'autre focale, 85 ou 24 mm, pour une vue du défi à l'une des deux ;
+   * sinon null.
+   */
+  private compared(shot: Shot): Shot | null {
+    if (shot.challenge !== "SIT-V2-02") return null;
+    const other = otherPairFocal(shot.settings.focalMm);
+    const kept = other === null ? undefined : this.keptShots.get(other);
+    return kept && kept !== shot ? kept : null;
+  }
+
+  /** Vue montrée : la vue de la série, ou la photo à comparer quand « Comparer » est enfoncé. */
+  private displayed(): Shot | undefined {
+    const shot = this.shots[this.shotIndex];
+    return shot && this.comparing ? (this.compared(shot) ?? shot) : shot;
+  }
+
+  /** « Comparer » : la photo à comparer, puis la vue de la série ; le compteur reste celui de la série. */
+  private toggleCompare(): void {
+    const shot = this.shots[this.shotIndex];
+    if (!shot || this.compared(shot) === null) return;
+    this.comparing = !this.comparing;
+    this.el.reviewCompare.setAttribute("aria-pressed", String(this.comparing));
+    this.showWhole();
+  }
+
   /** Vue de la série à afficher, avec les boutons de la série. */
   private showFrame(index: number): void {
     if (index < 0 || index >= this.shots.length) return;
     const focused = document.activeElement;
     this.shotIndex = index;
     const shot = this.shots[index];
-    this.el.reviewSave.href = shot.photo.url;
     const many = this.shots.length > 1;
+    // « Comparer », dans la barre collée en bas, toujours visible sur un téléphone : seulement quand une photo à
+    // comparer existe (défi SIT-V2-02).
+    this.comparing = false;
+    this.el.reviewCompare.hidden = this.compared(shot) === null;
+    this.el.reviewCompare.setAttribute("aria-pressed", "false");
     this.el.reviewSeries.hidden = !many;
     this.el.reviewCount.textContent = many ? this.countText() : "";
     this.el.reviewPrev.disabled = index === 0;
@@ -704,7 +764,7 @@ export class Shutter {
 
   /** Photo entière : réglages, mode et distance de mise au point, rendus et durée du calcul. */
   private showWhole(): void {
-    const shot = this.shots[this.shotIndex];
+    const shot = this.displayed();
     if (!shot) return;
     const focused = document.activeElement;
     // La fenêtre de la loupe est oubliée : le toucher suivant porte sur la photo entière, pas sur l'ancienne fenêtre.
@@ -712,10 +772,15 @@ export class Shutter {
     this.view++;
     const { photo, settings, focusMode, areaMode, focusLocked, target, frame } = shot;
     this.setImage(photo.url, photo.width, photo.height);
+    // « Enregistrer la photo » enregistre la photo montrée, celle à comparer comprise.
+    this.el.reviewSave.href = photo.url;
     // Ce que showError a masqué revient avec la photo.
     this.showPhotoParts(true);
     this.el.reviewWhole.hidden = true;
-    const truncation = this.truncation;
+    // La photo à comparer n'est pas de cette série : ni la phrase d'une rafale tronquée, ni son rang dans la série ;
+    // sa légende commence par ce qu'elle est.
+    const comparing = this.comparing;
+    const truncation = comparing ? null : this.truncation;
     this.lastCaption = () => {
       const tr = t;
       const areaKeys: Record<AreaMode, MessageKey> = { point: "areaPointShort", wideS: "areaWideSShort", wideL: "areaWideLShort", auto: "areaAutoShort" };
@@ -723,8 +788,9 @@ export class Shutter {
       const what = target ? ` · ${tr(targetKeys[target])}` : "";
       const mode = `${tr(focusMode === "single" ? "afSingleShort" : "afContinuousShort")} · ${tr(areaKeys[areaMode])}${what}`;
       const focus = `${tr(focusLocked ? "focusLockedAt" : "focusedAt")} ${this.decimal(photo.focusDistance, 1)} m`;
-      const series = frame ? `${tr("reviewFrame")} ${frame.index + 1}/${frame.count} · +${this.decimal(frame.offset, 2)} s · ` : "";
-      const caption = `${series}${settings.summary} · ${settings.body.model} · ${mode} · ${focus} · ${this.computedText(photo)}`;
+      const series = frame && !comparing ? `${tr("reviewFrame")} ${frame.index + 1}/${frame.count} · +${this.decimal(frame.offset, 2)} s · ` : "";
+      const compared = comparing ? `${tr("reviewCompared")} · ` : "";
+      const caption = `${compared}${series}${settings.summary} · ${settings.body.model} · ${mode} · ${focus} · ${this.computedText(photo)}`;
       return truncation ? `${truncation()}\n${caption}` : caption;
     };
     this.showCaption();
@@ -735,7 +801,7 @@ export class Shutter {
 
   /** Toucher la photo, ou la fenêtre de la loupe : fenêtre à 100 % centrée sur le point touché. */
   private async magnify(event: MouseEvent): Promise<void> {
-    const shot = this.shots[this.shotIndex];
+    const shot = this.displayed();
     // Pas de loupe pendant un compte à rebours du retardateur (version 0.3.71, constat COD-02) : si le compte finissait
     // pendant le calcul de la loupe, la vue n'était pas prise, sans message.
     if (!shot || this.busy || this.shooting || this.countdown !== null) return;
@@ -765,11 +831,20 @@ export class Shutter {
       // (relecture du Sujet 11, constat B2 ; avant, il restait sous la bande de calcul jusqu'à la fin de la loupe).
       // Défi SIT-28 : le photographe revient à sa place pour la loupe d'une vue où il était.
       this.photographer.show(shot.self);
+      // La vue reprend sa place le temps du calcul (version 1.0.133 : la photo à comparer est prise d'ailleurs) ; la
+      // scène recopie la place de l'appareil depuis eye à chaque image (scene.ts). Elle revient ensuite, sauf si
+      // l'appareil a été déplacé entre-temps.
+      const here = this.eye.get();
+      this.eye.set(shot.place.x, shot.place.z);
       const photo = await this.compute(
         { ...shot.request, view: { longSide: Math.round(pixels.long), crop: { left, top, width, height } }, replay: shot.photo.replay },
         t("computingLoupe"),
         () => this.view !== view,
-      ).finally(() => this.photographer.show(null));
+      ).finally(() => {
+        this.photographer.show(null);
+        const now = this.eye.get();
+        if (now.x === shot.place.x && now.z === shot.place.z) this.eye.set(here.x, here.z);
+      });
       // La vue a changé pendant le calcul (écran de revue fermé, autre vue, photo entière) : la loupe est jetée.
       if (this.view !== view) {
         URL.revokeObjectURL(photo.url);
@@ -913,12 +988,14 @@ export class Shutter {
     this.el.reviewBack.focus({ preventScroll: true });
   }
 
-  /** Image, lien « Enregistrer la photo », phrase de la loupe et boutons de la série : affichés ou masqués. */
+  /** Image, lien « Enregistrer la photo », phrase de la loupe, boutons de la série et « Comparer » : affichés ou masqués. */
   private showPhotoParts(shown: boolean): void {
     this.el.reviewImage.hidden = !shown;
     this.el.reviewSave.hidden = !shown;
     this.el.reviewHint.hidden = !shown;
     this.el.reviewSeries.hidden = !shown || this.shots.length <= 1;
+    const shot = this.shots[this.shotIndex];
+    this.el.reviewCompare.hidden = !shown || !shot || this.compared(shot) === null;
   }
 
   /**
