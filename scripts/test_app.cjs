@@ -2944,19 +2944,25 @@ async function runProfile(browser, name, base, say, report) {
             canvas.height = height;
             const g = canvas.getContext("2d");
             g.drawImage(img, 0, 0);
-            // Netteté : écart moyen entre pixels voisins, en luminance, en haut à droite de la photo, sur le fond photo à
-            // 360°, immobile (les personnages bougent un peu pendant une pose de 1/8 s).
-            const x0 = Math.round(0.65 * width);
-            const y0 = Math.round(0.05 * height);
-            const w = Math.round(0.3 * width);
-            const h = Math.round(0.25 * height);
-            const d = g.getImageData(x0, y0, w, h).data;
+            // Netteté : part des pixels de bord franc, dont l'écart de luminance au voisin de droite (x), ou à celui du dessous
+            // (y), dépasse 24 niveaux, sur toute la photo, comptée par direction : un bougé étale les bords que son mouvement
+            // traverse, pas ceux qui lui sont parallèles, et celui d'une pose courte file souvent dans une direction (le bruit
+            // d'ISO 100 reste bien sous ce seuil).
+            const w = width;
+            const h = height;
+            const d = g.getImageData(0, 0, w, h).data;
             const luma = (i) => (d[4 * i] + d[4 * i + 1] + d[4 * i + 2]) / 3;
-            let sum = 0;
-            for (let y = 0; y < h - 1; y++) for (let x = 0; x < w - 1; x++) sum += Math.abs(luma(y * w + x + 1) - luma(y * w + x)) + Math.abs(luma((y + 1) * w + x) - luma(y * w + x));
+            let edgesX = 0;
+            let edgesY = 0;
+            for (let y = 0; y < h - 1; y++)
+              for (let x = 0; x < w - 1; x++) {
+                const v = luma(y * w + x);
+                if (Math.abs(luma(y * w + x + 1) - v) > 24) edgesX++;
+                if (Math.abs(luma((y + 1) * w + x) - v) > 24) edgesY++;
+              }
             const line = [...document.querySelectorAll("#review-bulletin li")].find((li) => li.textContent.startsWith("Flou de bougé"));
             return {
-              sharpness: sum / ((w - 1) * (h - 1)),
+              edges: { x: edgesX / ((w - 1) * (h - 1)), y: edgesY / ((w - 1) * (h - 1)) },
               caption: document.getElementById("review-caption").textContent,
               line: line?.textContent ?? "",
               px: line?.dataset.px ?? "",
@@ -2995,35 +3001,41 @@ async function runProfile(browser, name, base, say, report) {
         );
         // 200 mm (indice 9), f/22 (indice 24), 1/8 s (indice 24) : environ −0,6 IL dans le parc.
         const long = { autoIso: false, previewDepthOfField: false, focalIndex: 9, aperture: 24, shutter: 24 };
-        // Mise au point sur le fond photo, en haut à droite du cadre, où se mesure la netteté.
-        const focusBackdrop = async () => {
-          const box = await page.locator("#frame").boundingBox();
-          await g.tap(box.x + 0.8 * box.width, box.y + 0.2 * box.height);
-          await page.waitForTimeout(500);
-        };
+        // Les deux photos au même instant de la scène : l'horloge de la scène avance de engine.getDeltaTime() (scene.ts),
+        // tiré de performance.now, figé ici le temps des deux photos, comme dans scripts/compare_builds.cjs. Les
+        // personnages bougent pendant la pose de 1/8 s de la même façon sur les deux photos ; seul le bougé les sépare.
+        // La seconde garde la distance que l'AF ponctuel a verrouillée à la première.
         await page.evaluate((changes) => window.__tutophotoRoutine.reset(changes), { ...long, tripod: false });
         await page.waitForTimeout(500);
-        await focusBackdrop();
+        await page.evaluate(() => {
+          const real = performance.now.bind(performance);
+          const frozen = real();
+          window.__realNow = real;
+          performance.now = () => frozen;
+        });
         const hand = await shootShake("main-200");
         check(
-          "bougé au 200 mm à 1/8 s, au point visé sur le fond photo : au-delà du flou acceptable, moyenne 23,3 px, la fiche MVT-02",
+          "bougé au 200 mm à 1/8 s : au-delà du flou acceptable, moyenne 23,3 px, la fiche MVT-02",
           /au-delà du flou acceptable/.test(hand.line) && /en moyenne 23,3 px au centre/.test(hand.line) && hand.fiche === "MVT-02" && Number(hand.px) > 1.2,
           `${hand.line} ; fiche ${hand.fiche || "aucune"}`,
         );
-        await page.evaluate((changes) => window.__tutophotoRoutine.reset(changes), { ...long, tripod: false });
-        await page.waitForTimeout(500);
         await page.evaluate(() => document.getElementById("top-view-tripod").click());
-        await focusBackdrop();
-        const tripod = await shootShake("trepied-200");
+        const tripod = await shootShake("trepied-200").finally(() =>
+          page.evaluate(() => {
+            if (window.__realNow) performance.now = window.__realNow;
+          }),
+        );
         check(
           "bougé sur trépied : « aucun », légende « sur trépied »",
           /^Flou de bougé\u00a0: aucun, sur trépied/.test(tripod.line) && / · sur trépied · /.test(tripod.caption) && tripod.px === "0",
           `${tripod.line} ; ${tripod.caption.slice(0, 90)}`,
         );
         check(
-          "bougé : le fond photo, net sur trépied au 200 mm à 1/8 s, l'est nettement moins à main levée",
-          hand.sharpness < 0.7 * tripod.sharpness,
-          `écart moyen entre voisins : ${hand.sharpness.toFixed(2)} à main levée, ${tripod.sharpness.toFixed(2)} sur trépied`,
+          "bougé : au 200 mm à 1/8 s, au même instant de la scène, la photo à main levée est nettement moins nette que sur trépied",
+          // Sans bougé, les deux photos ne diffèrent que par le bruit : un rapport proche de 1. Relevé le 13 décembre 2026,
+          // graine 20261212 : 0,45 (ordinateur), 0,28 (iPhone), 0,49 (WebGL 1), dans la direction la plus étalée.
+          Math.min(hand.edges.x / tripod.edges.x, hand.edges.y / tripod.edges.y) < 0.7,
+          `pixels de bord franc en x et en y : ${(100 * hand.edges.x).toFixed(3)} et ${(100 * hand.edges.y).toFixed(3)} % à main levée, ${(100 * tripod.edges.x).toFixed(3)} et ${(100 * tripod.edges.y).toFixed(3)} % sur trépied`,
         );
       },
     },

@@ -26,7 +26,7 @@ Bougé de la main (MVT-02 ; `docs/specifications/bouge-main.md`). Numérotation 
 ### Essais et CI
 
 - Tests rapides : graine, table, moyenne de l'étendue rapportée à la table du critère I (de 0,92 à 1,08), flou au centre, écart local et lissage (`app/tests/shake.test.ts`) ; la case dans les réglages.
-- Routine : les étapes partent sur trépied ; nouvelle étape « bouge » (ligne et légende aux réglages de départ, orientation du viseur rendue, 200 mm à 1/8 s au-delà de la limite avec MVT-02, fond photo bien moins net qu'à trépied, « aucun » sur trépied), jouée en local sur le profil ordinateur. `compare_builds.cjs` coche « Sur trépied ».
+- Routine : les étapes partent sur trépied ; nouvelle étape « bouge » (ligne et légende aux réglages de départ, orientation du viseur rendue, 200 mm à 1/8 s au-delà de la limite avec MVT-02, puis la même photo sur trépied au même instant de la scène, horloge figée : bords francs étalés à main levée ; « aucun » sur trépied), jouée en local sur les profils ordinateur, iPhone et WebGL 1, et la routine entière sur le profil ordinateur. `compare_builds.cjs` coche « Sur trépied ».
 
 ## [1.0.144] - 2026-12-15
 
