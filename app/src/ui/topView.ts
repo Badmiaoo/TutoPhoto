@@ -119,6 +119,11 @@ export class TopView {
     this.draw();
   }
 
+  /** Case « Sur trépied » recopiée du réglage (version 1.0.136). */
+  syncTripod(): void {
+    this.el.tripod.checked = this.tripod.get();
+  }
+
   /** Toucher la carte : l'appareil va au point touché, ramené dans la zone permise. */
   private moveTo(clientX: number, clientY: number): void {
     // Pas pendant le calcul d'une photo.
