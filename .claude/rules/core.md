@@ -22,8 +22,8 @@ rules name another language. If a request breaks a rule here, name the rule and 
   call that creates, changes, deletes or invokes, an API write, an issue, a comment, a message),
   read the target's current state and check the account or workspace. Show the plan, diff or exact
   text and wait for an explicit yes: others see these writes. Unsure whether a command writes: ask.
-- Confirm before anything irreversible: deleting a remote branch, a resource, a schedule or a
-  token, rotating a credential, `DROP`, `DELETE`, `TRUNCATE`.
+- Confirm before anything irreversible: deleting a remote branch that holds commits found nowhere
+  else, a resource, a schedule or a token, rotating a credential, `DROP`, `DELETE`, `TRUNCATE`.
 - Anywhere else, merging a pull request waits for the user's explicit request. Approving or
   closing one, and resolving a reviewer's thread, wait for it everywhere. Retry or cancel only a CI
   run you started.
@@ -73,8 +73,9 @@ rules name another language. If a request breaks a rule here, name the rule and 
 - Work on a repository from a session started at its root, or moved to it by `/cd` from one with the
   same hooks: they run only then.
 - One session, one task: propose `/clear` once it is done or the topic changes. Once the subject is
-  merged or closed, remove what the session created (clones, worktrees, temporary files, drafts,
-  containers), after checking nothing unique is left and no other session uses it.
+  merged or closed, remove what the session created (its merged branch, clones, worktrees,
+  temporary files, drafts, containers), after checking nothing unique is left and no other
+  session uses it.
 - Work that outlasts one context keeps a notes file outside `/tmp`, never committed (frame, the
   user's decisions in their words, findings, what is left): reread it before proposing; settled
   questions stay settled.

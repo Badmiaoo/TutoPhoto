@@ -9,6 +9,11 @@ The rules are in `CLAUDE.md` and the core; the steps before a commit are in skil
 - An `origin` URL can embed a token: print `git remote -v` only through `sed -E 's#//[^@]*@#//#g'`.
 - `git add -p` does not work without a terminal: it stages blindly or nothing, with exit 0.
 
+## Branches
+- A branch lives as long as its pull request: once merged, it is deleted. The repository does it at the merge when its setting says so (GitHub: Settings, General, "Automatically delete head branches"); Renovate deletes its own.
+- Where the setting is off, delete your merged branch in a terminal, `git push origin --delete <branch>`, once the default branch holds its commits: `git branch -r --merged origin/<default branch>` lists it. A cloud session cannot, since the proxy refuses a branch deletion: it names the branch it leaves.
+- A branch whose commits are found nowhere else is not deleted without the user's go: `git branch -r --no-merged origin/<default branch>` lists them. The commits of a closed pull request stay readable from it.
+
 ## pre-commit
 - The installer puts a `.pre-commit-config.yaml` in a repository that has none: gitleaks, large files, merge conflicts, shebangs and shellcheck. It is the project's from then on.
 - `pre-commit install` installs a git hook: ask before running it.
