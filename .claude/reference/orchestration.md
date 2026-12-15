@@ -1,0 +1,22 @@
+# Orchestration
+
+A subject that takes more than one task runs this way (core, Sessions). A question, or a change to one file, is handled in the session.
+
+## The plan
+- Write the plan before any work: the tasks, the files each one owns and what it returns, which tasks wait on which, the model of each (`CLAUDE.md`, Models by role), and the cost: how many workers, and what each will read.
+- Show it and wait for the user's go. The go covers this plan: a task added later is shown again.
+
+## Workers
+- A worker is a subagent. It receives its task, the files it owns, the acceptance criteria and what to return (counts, each failure, a summary of its diff), never the conversation.
+- Two workers never write the same file: tasks that touch the same file run one after the other.
+- A worker does not commit, push or write outside the working tree. The orchestrator does, after reading the result, under Confirm first.
+
+## The orchestrator
+- Runs the tasks that wait on nothing, reads each return and checks it against the criteria, with the tests of skill `kit-verifying-commits`, then starts the tasks that waited.
+- A task that fails is retried once with what failed; a second failure goes back to the user.
+- Keeps the plan and its state in a notes file (core, Sessions), so that a compaction or a new session resumes it.
+- Ends with a report: done, not done and why, what was verified and how, the choices settled alone.
+
+## Several sessions
+- In the cloud, a subject too big for one session belongs in a Project, which the user starts: each of its threads reads `CLAUDE.md`, the rules and the skills, and neither the hooks nor the permission rules.
+- From a terminal, send a task to the cloud only when the user asks: `claude --cloud "<task>"`.

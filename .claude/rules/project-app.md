@@ -1,0 +1,17 @@
+---
+paths:
+  - "app/**"
+  - "scripts/test_app.cjs"
+  - "scripts/compare_builds.cjs"
+---
+- The simulator: one version per visible function, from the source to the code; `cd app && npm test`, then the routine of the CI on four profiles. Play the function in the built site before keeping it.
+- A push cancels the routine of the previous commit: push the corrections in one go. Durations on a change to `app/` (pull request 267): desktop 29 min, WebGL 1 33, iPhone 54, Android 56. Local routine `--etapes portrait-distance`, desktop and iPhone: about 10 min.
+- The published site: the home page says the version; `simulateur/?diagnostic`, read once the scene's message (`#status`) is hidden, gives the line of the textures (pattern `Textures\s*:\s*\d+`; the page puts a non-breaking space before the colon).
+- The place of the camera comes from `eye`, which `app/src/scene.ts` copies into `camera.position` at every frame: a place set on the camera is overwritten. The magnifier of a view taken elsewhere goes through `EyeControl`, passed to `Shutter`. `showPhotoParts` of `app/src/ui/shutter.ts` hides the elements of the review screen again after `showFrame`.
+- Emulated iPhone: the series bar of the review screen falls under the bulletin, hidden by the fixed bottom bar; a button the user must find goes in the bottom bar.
+- The routine reads the simulator's labels with regular expressions. The badge says "One-Shot · 1 collimateur · …" or "Servo · Zone complète · œil · …", with a non-breaking space before "m"; the indicator "M", "Av" or "Tv"; the bursts "Rafale lente · 3 vps", "Rafale rapide · 7,6 vps", "Rafale rapide + · 12 vps". With the Z 6 names: "AF-S · Point · …", "A · −0,2 IL", "Continu H (étendu) · 12 vps"; with Sony's: "AF-S · Spot flexible · …", "Continu Hi · 12 vps". The routine's `reset` puts Canon's names back, unless `names: 'nikon'` or `'sony'`.
+- Challenge SIT-V2-02: in Av at f/4 with auto ISO (−0,2 IL), at 85 mm from the start, Sophia is at 6.57 m; 24 mm needs 1.85 m, reached by 47 "Avancer" (1.88 m). The bulletin says "Défi SIT-V2-02 · Portrait : choisir sa distance — étape 1 sur 2", then "— réussi". Routine step: "portrait-distance".
+- Exposure criterion of the challenges: "Réussi : exposition à 1/3 d'IL près de l'exposition correcte (seuil approché) (−0,2 IL)"; in the park, only settings at ±0,2 IL succeed. The routine's "defis" step starts from f/8, 1/4000 s, ISO 5000 (+0,2 IL); the rest of the routine keeps ISO 6400 (+0,5 IL).
+- The park's walker goes at 12.5 m, from x = −5 to 5 m, at 1.25 m/s. In software rendering the scene advances slowly: a photo triggered by a script falls later than the capture that decided it.
+- APS-C framing: at 50 mm the frame cuts the group under the knees; for the ground in front of the feet, 35 mm.
+- Exercise of CMP-07 (18 mm): touching the bench on the map puts the camera at the edge of the zone, about 2.75 m from it; upward, the stop is at 40.1°. "Retour au départ" resets the place only, not the angle.

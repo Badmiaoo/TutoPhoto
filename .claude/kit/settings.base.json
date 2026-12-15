@@ -1,0 +1,197 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "model": "opusplan",
+  "effortLevel": "xhigh",
+  "autoCompactWindow": 400000,
+  "bashOutputMaxChars": 30000,
+  "showClearContextOnPlanAccept": true,
+  "showThinkingSummaries": true,
+  "promptCacheTtl": "1h",
+  "subagentPromptCacheTtl": "1h",
+  "attribution": {
+    "sessionUrl": false
+  },
+  "env": {
+    "BASH_DEFAULT_TIMEOUT_MS": "600000",
+    "BASH_MAX_TIMEOUT_MS": "1800000",
+    "CLAUDE_CODE_MAX_OUTPUT_TOKENS": "128000",
+    "CLAUDE_CODE_RETRY_WATCHDOG": "1"
+  },
+  "enabledPlugins": {
+    "pyright-lsp@claude-plugins-official": true,
+    "typescript-lsp@claude-plugins-official": true
+  },
+  "permissions": {
+    "allow": [
+      "Bash(pre-commit run *)",
+      "Bash(git commit *)",
+      "Bash(git merge *)",
+      "Bash(git cherry-pick *)",
+      "Bash(git revert *)",
+      "Bash(git am *)",
+      "Bash(git reset *)",
+      "Bash(git checkout *)",
+      "Bash(git restore *)",
+      "Bash(git clean *)",
+      "Bash(git branch -D *)",
+      "Bash(git branch -f *)",
+      "Bash(git switch *)",
+      "Bash(git branch -d *)"
+    ],
+    "ask": [
+      "Bash(git tag *)",
+      "Bash(git rebase *)",
+      "Bash(git pull *)",
+      "Bash(pre-commit install *)",
+      "Workflow",
+      "Bash(npm install -g *)",
+      "Bash(npm i -g *)",
+      "Bash(pipx install *)",
+      "Bash(brew install *)",
+      "Bash(sudo *)",
+      "Bash(gh pr review *)",
+      "Bash(gh pr close *)",
+      "Bash(gh pr reopen *)",
+      "Bash(gh pr ready *)",
+      "Bash(gh issue create *)",
+      "Bash(gh issue close *)",
+      "Bash(gh run rerun *)",
+      "Bash(gh run cancel *)",
+      "Bash(gh workflow run *)",
+      "Bash(gh release *)",
+      "Bash(gh repo delete *)",
+      "Bash(gh api *pulls/*/reviews*)",
+      "Bash(gh api *-X DELETE*)",
+      "Bash(gh api *--method DELETE*)",
+      "Bash(gh api *--method=DELETE*)"
+    ],
+    "deny": [
+      "Read(.env)",
+      "Edit(.env)",
+      "Read(.env.*)",
+      "Edit(.env.*)",
+      "Read(!.env.example)",
+      "Edit(!.env.example)",
+      "Bash(pre-commit run*--con*)",
+      "Bash(pre-commit run* -c*)",
+      "Read(~/.git-credentials)",
+      "Read(~/.netrc)",
+      "Read(~/.config/gh/hosts.yml)",
+      "Read(~/.aws/credentials)",
+      "Read(~/.aws/sso/cache/**)",
+      "Read(~/.aws/cli/cache/**)",
+      "Read(~/.ssh/id_*)",
+      "Read(~/.docker/config.json)",
+      "Read(~/.claude/.credentials.json)",
+      "Bash(gh auth token*)",
+      "Bash(gh auth status *--show-token*)",
+      "Bash(gh auth status *-t*)",
+      "Bash(sops -d *)",
+      "Bash(sops * -d *)",
+      "Bash(sops *--decrypt*)",
+      "Bash(sops decrypt *)",
+      "Bash(pkill *)",
+      "Bash(killall *)",
+      "Bash(*.claude/kit/install.sh*)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3",
+            "args": [
+              "-I",
+              "-c",
+              "import os, runpy, sys; p = sys.argv[1]; os.path.isfile(p) or sys.exit(0); sys.argv = sys.argv[1:]; runpy.run_path(p, run_name='__main__')",
+              "${CLAUDE_PROJECT_DIR}/.claude/hooks/kit-run-hook.py",
+              "kit-protect-package-files.py"
+            ],
+            "timeout": 30,
+            "onFailure": "block"
+          }
+        ]
+      },
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3",
+            "args": [
+              "-I",
+              "-c",
+              "import os, runpy, sys; p = sys.argv[1]; os.path.isfile(p) or sys.exit(0); sys.argv = sys.argv[1:]; runpy.run_path(p, run_name='__main__')",
+              "${CLAUDE_PROJECT_DIR}/.claude/hooks/kit-run-hook.py",
+              "kit-git-guard.py"
+            ],
+            "if": "Bash(*git*)",
+            "timeout": 600,
+            "onFailure": "block"
+          },
+          {
+            "type": "command",
+            "command": "python3",
+            "args": [
+              "-I",
+              "-c",
+              "import os, runpy, sys; p = sys.argv[1]; os.path.isfile(p) or sys.exit(0); sys.argv = sys.argv[1:]; runpy.run_path(p, run_name='__main__')",
+              "${CLAUDE_PROJECT_DIR}/.claude/hooks/kit-run-hook.py",
+              "kit-log-filter.py"
+            ],
+            "if": "Bash(*gh*)",
+            "timeout": 30,
+            "onFailure": "block"
+          },
+          {
+            "type": "command",
+            "command": "python3",
+            "args": [
+              "-I",
+              "-c",
+              "import os, runpy, sys; p = sys.argv[1]; os.path.isfile(p) or sys.exit(0); sys.argv = sys.argv[1:]; runpy.run_path(p, run_name='__main__')",
+              "${CLAUDE_PROJECT_DIR}/.claude/hooks/kit-run-hook.py",
+              "kit-merge-guard.py"
+            ],
+            "if": "Bash(*gh*)",
+            "timeout": 60,
+            "onFailure": "block"
+          },
+          {
+            "type": "command",
+            "command": "python3",
+            "args": [
+              "-I",
+              "-c",
+              "import os, runpy, sys; p = sys.argv[1]; os.path.isfile(p) or sys.exit(0); sys.argv = sys.argv[1:]; runpy.run_path(p, run_name='__main__')",
+              "${CLAUDE_PROJECT_DIR}/.claude/hooks/kit-run-hook.py",
+              "kit-reviewer-readonly.py"
+            ],
+            "timeout": 30,
+            "onFailure": "block"
+          }
+        ]
+      }
+    ],
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash",
+            "args": [
+              "-c",
+              "[ -f \"$1\" ] || exit 0; exec bash \"$1\" --session",
+              "kit-session-tools",
+              "${CLAUDE_PROJECT_DIR}/.claude/kit/prepare.sh"
+            ],
+            "timeout": 300
+          }
+        ]
+      }
+    ]
+  }
+}

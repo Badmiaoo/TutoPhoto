@@ -1,0 +1,66 @@
+---
+name: kit-opening-pull-requests
+description: Commits a verified change, pushes its branch and opens or updates a draft pull request on GitHub, with a description that says what changed, why and how it was verified, then answers whether the pull request can be merged. Use when asked to commit and push a change, to open, create or update a pull request, to write its description, or to say whether a pull request is ready to merge.
+---
+
+# Opening a pull request
+
+`.claude/reference/github.md` gives the calls; this skill gives the order. Outside a cloud session,
+merging a pull request or marking it ready waits for the user's explicit request; approving or
+closing one waits for it everywhere (`core.md`, Confirm first).
+
+## Before the pull request
+
+1. Run skill `kit-verifying-commits`. A verdict `stopped` goes to the user before any commit.
+2. Commit on your own branch, never on the default branch: one commit, one intent, an imperative
+   subject, a body that says why. Branch and commit conventions come from
+   `.claude/rules/project.md`; without any, name the branch after the change in a few words.
+3. Push the branch. In a cloud session this needs no go; in a terminal, push when the user asked
+   for it. A refused push says why in its `remote:` lines: read them, and change nothing on the
+   remote to get through.
+
+## The pull request
+
+4. Look for an open pull request of the branch first: update it rather than open a second one.
+5. Write the description in a file. Where the repository has a template
+   (`.github/pull_request_template.md`, at the root or under `docs/`, any case), fill every section
+   of it. Without one, use these sections:
+
+   ```markdown
+   ## What and why
+   <what the change does, and the reason; the issue it closes as "Closes #<number>">
+
+   ## How it was verified
+   <each check run and its result line; each covered behaviour by name>
+
+   ## Not verified
+   <what was not run, why, and the command that would verify it> | Nothing.
+
+   ## For the reviewer
+   <what a line's correctness depends on and the diff does not show; files a hook rewrote> | Nothing.
+   ```
+
+6. Open it as a draft, with a title in the form of a commit subject, then read it back: title,
+   draft state, base branch, description. The description claims nothing the diff does not do.
+7. Give the user its URL. In a terminal, say what is left for them: review, mark ready, merge.
+
+## Can it be merged?
+
+Answer from what GitHub says, read now: the checks of the head commit (each name with its
+conclusion; a check still running is not a pass), whether the branch conflicts with its base, the
+reviews asked for and given, and whether it is still a draft. Say what blocks, in one line each,
+and never merge on your own conclusion.
+
+## Merging, in a cloud session
+
+Only there, and only your own pull request (`.claude/reference/sessions.md`):
+
+1. Its description is up to date, `CHANGELOG.md` is headed by the section of its version,
+   `docs/STATE.md` is rewritten, and its branch holds the up-to-date default branch.
+2. No choice that is the user's waits for an answer in it.
+3. Mark it ready: the checks do not run on a draft, and start now.
+4. CI is green on its last commit: every check completed, none failed. A check still running is
+   waited for; without any check, merging waits for the user.
+5. Merge it with a merge commit, never a squash, naming its last commit so that a branch that
+   moved is refused, and read the result back: merged, on the default branch.
+6. Check that the tag of the version is there, then go on to the next session.

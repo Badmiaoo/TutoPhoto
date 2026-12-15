@@ -1,0 +1,12 @@
+---
+paths:
+  - "content/**"
+  - "data/**"
+  - "schemas/**"
+  - "docs/**"
+---
+- A fiche: read the source yourself, cite it, enter it in `data/sources.yaml`; then `python3 scripts/validate.py` and `cd app && npm run build`. The CI plays "routine (pages)".
+- An `https` address in a fiche, the code, the reference list or a page of `docs/` has its entry in `data/sources.yaml`, or `validate` fails; a source no longer cited anywhere gives a warning.
+- A non-breaking space is written as an escape, by a script that builds it; then `grep -c $'\xc2\xa0'` checks that no invisible character entered a file.
+- A ten-digit number that starts with 0, even in a label, passes for a phone number in `scripts/check_public.py`.
+- `python3 -B scripts/coverage.py` reads the coverage of the notions by their four bricks.
