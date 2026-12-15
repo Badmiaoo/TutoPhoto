@@ -8,7 +8,7 @@ L'écran de revue a, depuis la version 0.3.57, trois affichages par « Infos » 
 
 ## Livraison 1 : alerte des zones sous-exposées (faite, version 1.0.135)
 
-Faite à la version 1.0.135, d'après la décision de Julien du 5 décembre 2026 (« le but est d'avoir un effet visuelle pour apprendre », `docs/historique.md`) et le guide du Sony A7 III ([sony-a7iii-switching-display-fr](https://helpguide.sony.net/ilc/1720/v1/fr/contents/TP0001662878.html), relu le 12 décembre 2026 : ni seuil, ni rythme, ni couleur). Ce qu'elle fait : `docs/fonctionnel.md` et la fiche MES-07 ; les choix : `docs/propositions.md`, version 1.0.135 ; le texte de la spécification : `git show 1a7a001:docs/specifications/aides-exposition-viseur.md`.
+Faite à la version 1.0.135, d'après la décision de Julien du 5 décembre 2026 (« le but est d'avoir un effet visuelle pour apprendre », `docs/historique.md`) et le guide du Sony A7 III ([sony-a7iii-switching-display-fr](https://helpguide.sony.net/ilc/1720/v1/fr/contents/TP0001662878.html), relu le 12 décembre 2026 : ni seuil, ni rythme, ni couleur). Ce qu'elle fait : `docs/fonctionnel.md` et la fiche MES-07 ; les choix : `git show e3ed4f6:docs/propositions.md`, version 1.0.135 ; le texte de la spécification : `git show 1a7a001:docs/specifications/aides-exposition-viseur.md`.
 
 ## Livraison 2 : histogramme en direct dans le viseur (après le Sujet 40)
 

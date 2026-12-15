@@ -331,8 +331,7 @@ function gcd(a: number, b: number): number {
  * Pas de la permutation des instants : environ 0,618 × M, augmenté jusqu'à être premier avec M, pour que i × pas
  * modulo M parcoure chaque instant une fois. Elle décorrèle l'instant du rayon de la place sur le disque, pas de son
  * angle : i × 0,618 tour et i × 0,382 tour (l'angle d'or) font i tours à eux deux, et les instants voisins tombent sur
- * des places de même direction, à une dérive près (calcul de la version 0.4.8 ; docs/etat-des-travaux.md, « Défauts
- * connus, hors du plan »).
+ * des places de même direction, à une dérive près (calcul de la version 0.4.8 ; issues « defaut » du dépôt).
  */
 export function instantStride(samples: number): number {
   let stride = Math.max(1, Math.round(samples * 0.618));

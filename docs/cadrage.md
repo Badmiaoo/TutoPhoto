@@ -14,7 +14,7 @@ Décidé par Julien le 5 décembre 2026, dans la session du recadrage (ses répo
 4. **La simulation** : réaliste mais simple, sans viser une fidélité parfaite. Un seul boîtier, avec un capteur APS-C (celui du Canon EOS R50 déjà simulé) ; un réglage choisit les noms affichés, ceux de Canon par défaut, ceux de Nikon ou de Sony au choix. Quand aucune source ne tranche, une approximation est permise, si l'écran dit que c'en est une ; les fiches restent sourcées.
 5. **La méthode** : sobre, « Le coût des agents et de tokens ne doit pas exploser » ; pas d'agent sauf vrai besoin, une documentation courte, une session par version, niveau d'effort « high » par défaut, « max » pour une tâche difficile.
 6. **L'ordre** : des fiches courtes, D28 d'abord, jusqu'à l'essai T21 de Julien ; puis le Sujet 40 ; puis les nouveautés du simulateur (les noms par marque, un critère d'exposition dans les défis, les situations jouables…). La file : `docs/STATE.md`.
-7. **Ce qui attendait Julien** : les choix de Claude d'avant sont tenus pour acceptés, et Claude a tranché les décisions de l'audit qui restaient (`docs/propositions.md`, « Recadrage de la V2 »).
+7. **Ce qui attendait Julien** : les choix de Claude d'avant sont tenus pour acceptés, et Claude a tranché les décisions de l'audit qui restaient (`git show e3ed4f6:docs/propositions.md`, « Recadrage de la V2 »).
 
 ## Ce qui reste en vigueur d'avant
 

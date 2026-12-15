@@ -1,5 +1,5 @@
 // Activité interactive de LUM-02 (lumière dure ou douce), en schéma 2D : décision de Julien du 11 novembre 2026
-// (docs/propositions.md, option A). Le simulateur de lumière reste prévu en V2.
+// (git show e3ed4f6:docs/propositions.md, option A). Le simulateur de lumière reste prévu en V2.
 //
 // Ce que disent les sources lues :
 // - une source est douce quand elle paraît grande par rapport au sujet ; reculer une source la rend plus dure ; un

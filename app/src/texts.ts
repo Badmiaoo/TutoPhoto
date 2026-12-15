@@ -76,7 +76,7 @@ const messages = {
   // couverture de l'autofocus). Depuis la version 1.0.126, les noms des modes et des menus et les cadences de la rafale
   // sont ceux de son manuel (data/sources.yaml, entrées canon-eos-r50-…) ; les réglages de départ et la vitesse
   // minimale de l'ISO auto, que ce manuel ne décrit pas, restent ceux du Nikon Z 6 (décision D3 de Julien, 15 novembre
-  // 2026, docs/historique.md ; docs/propositions.md, version 1.0.126). Espaces insécables (\u00a0) dans « Z 6 » et
+  // 2026, docs/historique.md ; git show e3ed4f6:docs/propositions.md, version 1.0.126). Espaces insécables (\u00a0) dans « Z 6 » et
   // « EOS R50 », pour qu'ils ne se coupent pas en fin de ligne.
   bodyNote:
     "TutoPhoto simule un seul boîtier, un hybride à capteur APS\u2011C, celui du Canon EOS\u00a0R50 : taille et définition du capteur, bruit, zone couverte par l'autofocus, noms des modes et des menus, cadences de la rafale. Les réglages de départ, et la vitesse minimale de l'ISO auto, que le manuel de l'EOS\u00a0R50 ne décrit pas, viennent du manuel du Nikon Z\u00a06. Ce que TutoPhoto simplifie est dit dans chaque fenêtre.",

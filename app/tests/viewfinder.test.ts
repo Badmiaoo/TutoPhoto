@@ -15,8 +15,8 @@ import { assertClose } from "./approx";
 
 // Tailles de canevas : fenêtre du profil ordinateur de la routine (1280 × 800, scripts/test_app.cjs), prise ici comme
 // canevas ; viseur du Pixel 7 émulé relevé dans la CI (412 × 445) et
-// de l'iPhone SE émulé, vue de dessus dépliée (320 × 63), tous deux dans « Défauts connus » de
-// docs/etat-des-travaux.md ; et d'autres formes, dont un carré et un canevas plus haut que large.
+// de l'iPhone SE émulé, vue de dessus dépliée (320 × 63), tous deux dans les issues « defaut »
+// du dépôt ; et d'autres formes, dont un carré et un canevas plus haut que large.
 const CANVASES: readonly [number, number][] = [
   [1280, 800],
   [412, 445],

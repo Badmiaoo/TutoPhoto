@@ -25,12 +25,13 @@ Le dépôt se plie au paquet claude-kit (décisions de Julien du 15 décembre 20
 ### Modifié
 
 - `docs/etat-des-travaux.md` devient `docs/STATE.md`, plus courte : ses sections sur les sessions, la méthode et les leçons sont passées dans le paquet et dans les règles du projet.
-- `docs/propositions.md` est close : Claude ne tranche plus un choix qui change ce que voit le débutant, il pose la question.
+- Claude ne tranche plus un choix qui change ce que voit le débutant : il pose la question, et la réponse va dans `docs/historique.md`.
 - CI : `validate.yml` et `routine.yml` tournent quand la pull request sort du brouillon, puis à chaque commit poussé ; `validate.yml` ne retourne plus à la fusion. `description.yml` ne change pas : il contrôle aussi un brouillon, dont la description est publique.
 - `scripts/changelog.py` ne garde que `check`.
 
 ### Retiré
 
+- `docs/propositions.md` : ses renvois, dans la documentation et les commentaires du code, se lisent par `git show e3ed4f6:docs/propositions.md`. Les renvois à d'anciennes sections de la page d'état (« Décisions en attente », « Défauts connus ») partent aussi.
 - `docs/defauts-connus.md` et `docs/questions-ouvertes.md` (devenues des issues), `.github/workflows/tag.yml` (remplacé par `kit-version.yml`, que le paquet installe), la commande `tag` de `scripts/changelog.py`.
 - Quatre sources de `data/sources.yaml` que plus rien ne cite dans le dépôt, leurs citations étant passées dans les issues : `cms-cadio-2017`, `git-2-56-1-diffcore-pickaxe`, `palmer-lab-spatial-composition`, `palmer-hara-griscom-vss-2014`.
 

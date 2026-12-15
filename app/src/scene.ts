@@ -350,7 +350,7 @@ export function createScene(engine: Engine, canvas: HTMLCanvasElement): ParkScen
   // texture diffuse (useDirectMapping, vrai par défaut, textureDome). Avec useDirectMapping faux, elle deviendrait
   // une texture de réflexion plane (équirectangulaire, isCube faux) : pas de projection non plus. Le bas de la photo
   // reste sur la sphère, à 500 m : la photo calculée le floute comme un fond lointain jusqu'aux pieds des personnages,
-  // alors que le viseur le laisse net (« Défauts connus, hors du plan » de docs/etat-des-travaux.md ;
+  // alors que le viseur le laisse net (issues « defaut » du dépôt ;
   // docs/camera-physique.md, « Sol de la photo »). Les trois lignes restent en attendant une correction du rendu.
   const dome = new PhotoDome(
     "fond",

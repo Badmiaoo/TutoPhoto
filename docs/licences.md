@@ -2,7 +2,7 @@
 
 Décidé par Julien le 7 novembre 2026. Les clauses citées ici ont été lues dans les textes des licences du dépôt de référence SPDX (`spdx/license-list-data`, commit `3184648` du 29 octobre 2026).
 
-Les pages retirées que cette page cite, et les sections de `docs/propositions.md` d'avant le 5 décembre 2026 (`docs/audit/`, `docs/dossiers/`, `REPRISE.md`, `docs/pile-technique.md`, `docs/recadrage-v2.md`, spécifications des fonctions faites) se lisent au commit 1a7a001 : `git show 1a7a001:<chemin>`.
+Les pages retirées que cette page cite, dont `docs/propositions.md` d'avant le 5 décembre 2026 (`docs/audit/`, `docs/dossiers/`, `REPRISE.md`, `docs/pile-technique.md`, `docs/recadrage-v2.md`, spécifications des fonctions faites) se lisent au commit 1a7a001 : `git show 1a7a001:<chemin>`. Les choix de Claude du 5 au 12 décembre 2026 : `git show e3ed4f6:docs/propositions.md`.
 
 ## Ce qui est sous quelle licence
 

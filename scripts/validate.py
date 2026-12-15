@@ -168,7 +168,7 @@ def check_levels(ref):
     """Règle de niveau d'une situation (`rules`, `level`, de data/situations.yaml). Un écart sans raison écrite dans
     `notes`, et un `level` au-dessus de `level_max`, sont des erreurs (constat RST-06 de l'audit, version 0.3.82). La
     dérogation par `notes` est celle que la règle écrit ; la règle de la médiane attend la confirmation de Julien
-    (D32 (2), docs/STATE.md)."""
+    (D32 (2))."""
     notions = {n["id"]: n for n in ref.notions}
     for s in ref.situations:
         if referentiel.LEVELS.index(s["level"]) > referentiel.LEVELS.index(s["level_max"]):
