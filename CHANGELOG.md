@@ -26,6 +26,7 @@ Le dépôt se plie au paquet claude-kit (décisions de Julien du 15 décembre 20
 
 - `docs/etat-des-travaux.md` devient `docs/STATE.md`, plus courte : ses sections sur les sessions, la méthode et les leçons sont passées dans le paquet et dans les règles du projet.
 - Claude ne tranche plus un choix qui change ce que voit le débutant : il pose la question, et la réponse va dans `docs/historique.md`.
+- `docs/historique.md` : les décisions que celles du 15 décembre remplacent sortent de la page (Claude décide sans attendre, les délégations D12 et D13, le niveau d'effort).
 - CI : `validate.yml` et `routine.yml` tournent quand la pull request sort du brouillon, puis à chaque commit poussé ; `validate.yml` ne retourne plus à la fusion. `description.yml` ne change pas : il contrôle aussi un brouillon, dont la description est publique.
 - `scripts/changelog.py` ne garde que `check`.
 
