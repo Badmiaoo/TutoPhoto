@@ -13,6 +13,7 @@ The rules are in the core (Confirm first, Sessions). This memo holds the cycle a
 ## Merging, in a cloud session only
 - The checks do not run on a draft: push work in progress there at no cost. When the pull request is complete, bring its branch up to date with the default branch and mark it ready: that starts the checks, once.
 - Merge your own pull request once CI is green on its last commit, with a merge commit, never a squash, then check that the tag of the version is there (skill `kit-opening-pull-requests`).
+- Merges made while the checks could not run prove nothing. Once they run again, play the whole suite on the default branch before building on it, and say what it finds.
 - A thread of a Project does not merge: several threads work at once, and no guard runs there. Merging stays the user's.
 - A choice that changes what the user gets is theirs: ask it in the session, as a question with choices, your recommendation first. It suspends only the work that depends on it, and a pull request that holds such a choice is not merged before the answer.
 

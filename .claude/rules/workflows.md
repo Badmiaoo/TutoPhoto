@@ -18,6 +18,9 @@ paths:
   on demand (`workflow_dispatch`), never for a patch. `.claude/kit/version-level.sh` gives the level.
 - The merge runs no check again on the default branch: the pull request was judged on that code,
   brought up to date first. Only the version tag runs there.
+- A step that plays several checks reports each failure by its name, as an annotation
+  (`::error title=<check>::<the end of its output>`), and goes on to the next: one run names
+  every failure, and the annotation is what a session that cannot read the logs has.
 - A secret comes from the repository's secrets, never from a file.
 - The check a pull request must pass runs the commands `.claude/rules/project.md` records, the
   same ones a session runs before a push.
