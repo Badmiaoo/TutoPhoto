@@ -1,15 +1,21 @@
 name: Validation du référentiel
 
+# One run per pull request, once it is ready: a draft costs nothing, and a newer commit cancels the run of an older
+# one. Nothing runs again at the merge: the pull request was judged on that code (.claude/rules/workflows.md).
 on:
   pull_request:
-  push:
-    branches: [main]
+    types: [opened, synchronize, reopened, ready_for_review]
 
 permissions:
   contents: read
 
+concurrency:
+  group: validate-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   validate:
+    if: github.event.pull_request.draft == false
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -61,6 +67,7 @@ jobs:
 
   confidentialite:
     # Dépôt public : rien de privé ne doit y entrer (docs/publication.md).
+    if: github.event.pull_request.draft == false
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -90,6 +97,7 @@ jobs:
           "$RUNNER_TEMP/gitleaks" git --redact --no-banner .
 
   app:
+    if: github.event.pull_request.draft == false
     runs-on: ubuntu-latest
     defaults:
       run:
