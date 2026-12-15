@@ -5,14 +5,14 @@ How a session talks to GitHub. The rules are in the core (Confirm first); openin
 ## In a cloud session
 - `CLAUDE_CODE_REMOTE` is `true`. Git and GitHub calls go through a proxy that holds the credentials: `GH_TOKEN` is a placeholder, and only the repositories attached to the session answer.
 - The proxy refuses GraphQL: `gh pr`, `gh issue` and `gh api graphql` fail with a 403. Use the built-in GitHub tools, or REST through `gh api repos/{owner}/{repo}/...`, where `gh` fills the two placeholders from the remote.
-- A push updates branches only: the proxy rejects a tag and a branch deletion. It does not limit which branch a push updates: never pushing to the default branch is your rule to keep, and branch protection is the repository's.
+- A push updates branches only: the proxy rejects a tag and a branch deletion. The tag of a version is put at the merge by the workflow `.github/workflows/kit-version.yml`. The proxy does not limit which branch a push updates: never pushing to the default branch is your rule to keep, and branch protection is the repository's.
 - The package's settings turn the session link off (`attribution.sessionUrl`). Where one still appears, in a commit message or at the foot of a pull request description, remove it: a link to a Claude session is private.
-- The proxy also refuses a branch deletion and some `actions/` paths, such as the settings of GitHub Actions: these stay the user's.
+- The proxy also refuses some `actions/` paths, such as the settings of GitHub Actions: these stay the user's.
 - Leave the author of a commit as git is configured. A hook or a tool that asks to rewrite it asks for a force-push: do not follow it.
-- A cloud session cannot push a tag: the workflow `.github/workflows/kit-version.yml` puts the tag of a version at the merge.
 
 ## In a terminal
 - `gh` works whole. Use the same REST calls anyway, so that a procedure reads the same in both places.
+- With a fine-grained token on a private repository, `check-runs` needs the Checks permission; `actions/runs?head_sha=<sha>` answers with the Actions permission.
 
 ## REST calls
 - The default branch: `gh api repos/{owner}/{repo} --jq .default_branch`.

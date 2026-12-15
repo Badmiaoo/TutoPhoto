@@ -12,6 +12,20 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.0.138] - 2026-12-15
+
+Relecture de tout ce que la migration vers le paquet claude-kit a fusionné (versions 1.0.136 et 1.0.137). Rien ne change pour le débutant. Numérotation : rien n'est ajouté, retiré ou reclassé dans le référentiel, et aucune fonction ne change, donc Z.
+
+### Corrigé
+
+- `scripts/routine-scope.sh` ignorait `app/simulateur/` et `app/activites/` : un patch qui ne touchait que ces dossiers ne lançait pas le scénario. Tout `app/` le lance maintenant, sauf les tests rapides de `app/tests/` ; une feuille de style de n'importe quel dossier de `app/` ajoute le profil iphone.
+- `validate.yml` gardait trois branches pour un lancement sur `main`, qui n'existe plus depuis la version 1.0.136.
+- Paquet claude-kit 0.4.1, dont le garde des fusions ne prend plus des contrôles sautés pour une CI verte.
+
+### Essais et CI
+
+- En local : `scripts/routine-scope.sh` sur neuf cas ; `scripts/validate.py`, `scripts/check_public.py --commits all`, `scripts/changelog.py check` ; actionlint sur les workflows. Résultats et CI dans la pull request.
+
 ## [1.0.137] - 2026-12-15
 
 Le niveau d'une version décide de ce que joue la routine (décisions de Julien du 15 décembre 2026, `docs/historique.md`). Rien ne change pour le débutant. Numérotation : rien n'est ajouté, retiré ou reclassé dans le référentiel, et aucune fonction ne change, donc Z.
@@ -5660,6 +5674,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.0.138]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.137...v1.0.138
 [1.0.137]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.136...v1.0.137
 [1.0.136]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.135...v1.0.136
 [1.0.135]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.134...v1.0.135

@@ -27,10 +27,13 @@ from pathlib import Path
 KIT = '.claude/kit'
 MANIFEST = f'{KIT}/MANIFEST'
 PROJECT_RULES = '.claude/rules/project.md'
-# Put in a target that has none, from a template, and never touched again: target path, template.
-STARTERS = ((PROJECT_RULES, 'templates/project.md'),
-            ('.pre-commit-config.yaml', 'templates/pre-commit-config.yaml'),
-            ('renovate.json', 'templates/renovate.json'))
+# Put in a target that has none, from a template, and never touched again: target path, template,
+# and the other files that mean the target already has its own.
+STARTERS = ((PROJECT_RULES, 'templates/project.md', ()),
+            ('.pre-commit-config.yaml', 'templates/pre-commit-config.yaml', ()),
+            ('renovate.json', 'templates/renovate.json',
+             ('renovate.json5', '.renovaterc', '.renovaterc.json', '.renovaterc.json5',
+              '.github/renovate.json', '.github/renovate.json5', '.github/dependabot.yml')))
 SOURCE_MARKER = '.claude-kit-source'
 
 
@@ -164,7 +167,8 @@ def main() -> int:
             edited.append(rel)
         writes.append((rel, 'updates'))
     retired = sorted(rel for rel in old_files if rel not in desired and (target / rel).exists())
-    starters = [(rel, template) for rel, template in STARTERS if not (target / rel).exists()]
+    starters = [(rel, template) for rel, template, others in STARTERS
+                if not any((target / name).exists() for name in (rel, *others))]
 
     if foreign and not args.force:
         listing = '\n'.join(f'  {rel}' for rel in foreign)

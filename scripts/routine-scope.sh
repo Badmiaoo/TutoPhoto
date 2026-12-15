@@ -7,9 +7,10 @@
 # It prints three lines for the workflow: "scenario=true|false" (the scenario of the simulator),
 # "pages=true|false" (the pages alone) and "profils=[...]" (the profiles of the scenario, as JSON).
 # A minor or a major version plays the scenario on the four profiles. A patch plays it on the
-# desktop profile alone when it touches the application, the routine or its workflow, and adds the
-# iPhone profile when it touches a style sheet: the step of the phone layout plays there only. The
-# fast tests of app/tests/ are not the routine's: validate.yml plays them.
+# desktop profile alone when it touches the application (anything under app/ but its fast tests),
+# the routine or its workflow, and adds the iPhone profile when it touches a style sheet: the step
+# of the phone layout plays there only. The fast tests of app/tests/ are not the routine's:
+# validate.yml plays them.
 set -euo pipefail
 
 level=${1:?routine-scope: the level of the version is missing: major, minor, patch or none}
@@ -31,10 +32,11 @@ case "$level" in
         profils='["ordinateur","android","iphone","webgl1"]'
         ;;
     patch | none)
-        if touches '^(app/(src|public|scripts)/|app/[^/]+$|scripts/(test_app\.cjs|routine-scope\.sh)$|\.github/workflows/routine\.yml$)'; then
+        if grep -zE '^(app/|scripts/(test_app\.cjs|routine-scope\.sh)$|\.github/workflows/routine\.yml$)' "$files" |
+            grep -zvqE '^app/tests/'; then
             scenario=true
             pages=true
-            if touches '^app/src/.*\.css$'; then
+            if touches '^app/.*\.css$'; then
                 profils='["ordinateur","iphone"]'
             fi
         elif touches '^(content|data)/'; then

@@ -5,7 +5,8 @@ own pull request once CI is green on its last commit (core.md, Confirm first). A
 can neither tell a cloud session from a terminal nor read a check: this hook does both. Outside a
 cloud session it asks. In one, it reads the pull request and the checks of its last commit through
 `gh api`, and refuses the merge when it is not a merge commit, when the pull request is not named
-by its number, or while a check failed, is still running or never ran.
+by its number or is still a draft, or while a check failed, is still running or never ran. A check
+that was skipped judged nothing: checks that were all skipped count as none.
 """
 from __future__ import annotations
 
@@ -18,7 +19,8 @@ import sys
 from pathlib import Path
 
 MERGE_PATH = re.compile(r'pulls/(\d+)/merge$')
-GREEN = {'success', 'neutral', 'skipped'}
+PASSED = {'success', 'neutral'}
+GREEN = PASSED | {'skipped'}
 ASK = ("Merging a pull request waits for the user's explicit request outside a cloud session "
        '(core.md, Confirm first).')
 TIMEOUT_SECONDS = 20
@@ -79,16 +81,17 @@ def refusal(number: str | None, method: str, cwd: str) -> str | None:
     if number is None:
         return 'Blocked: name the pull request by its number, so that its checks can be read.'
     try:
-        sha = _api(f'repos/{{owner}}/{{repo}}/pulls/{number}', cwd)['head']['sha']
+        pull = _api(f'repos/{{owner}}/{{repo}}/pulls/{number}', cwd)
+        sha = pull['head']['sha']
         runs = _api(f'repos/{{owner}}/{{repo}}/commits/{sha}/check-runs', cwd)['check_runs']
     except (RuntimeError, OSError, subprocess.TimeoutExpired, ValueError, KeyError,
             TypeError) as error:
         return (f'Blocked: the checks of pull request {number} could not be read ({error}). '
                 'Nothing is merged on a guess.')
     where = f'the last commit of pull request {number} ({sha[:7]})'
-    if not runs:
-        return (f'Blocked: no check ran on {where}. A green CI is the go; without CI, merging '
-                'waits for the user.')
+    if pull.get('draft'):
+        return (f'Blocked: pull request {number} is still a draft, and checks do not run on a draft. '
+                'Mark it ready, then wait for its checks.')
     failed = sorted(run['name'] for run in runs
                     if run.get('status') == 'completed' and run.get('conclusion') not in GREEN)
     running = sorted(run['name'] for run in runs if run.get('status') != 'completed')
@@ -96,6 +99,9 @@ def refusal(number: str | None, method: str, cwd: str) -> str | None:
         return f'Blocked: CI is red on {where}: {", ".join(failed)}.'
     if running:
         return f'Blocked: CI is still running on {where}: {", ".join(running)}. Wait for it.'
+    if not any(run.get('conclusion') in PASSED for run in runs):
+        return (f'Blocked: no check ran on {where}. A green CI is the go; without CI, merging '
+                'waits for the user.')
     return None
 
 
