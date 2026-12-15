@@ -1,6 +1,6 @@
 # Changelog
 
-Évolutions du dépôt, de la plus récente à la plus ancienne. Chaque pull request fusionnée donne une version : elle ajoute ici sa section, que la CI contrôle (`scripts/changelog.py check`). Après la fusion, le workflow `.github/workflows/tag.yml` pose le tag annoté `vX.Y.Z` sur le commit de fusion et publie la release GitHub correspondante, avec le texte de cette section. La date d'un titre est celle du jour où la section est écrite, qui peut précéder celui de la fusion ; la date de la fusion est celle du commit de fusion et du tag, que le workflow pose à sa suite. Le message du tag et le nom de la release recopient la date du titre, et le workflow ne les réécrit jamais : un titre publié ne se redate pas. Les versions 0.2.0, 0.2.1 et 0.2.2 n'ont pas de tag : GitHub refusait leurs références au jeton du workflow (section 0.2.4 et journaux de `tag.yml`), et Julien a renoncé à les poser le 15 novembre 2026 (`docs/historique.md`) ; les liens du bas de ce fichier qui les nomment visent leurs commits de fusion.
+Évolutions du dépôt, de la plus récente à la plus ancienne. Chaque pull request fusionnée donne une version : elle ajoute ici sa section, que la CI contrôle (`scripts/changelog.py check`). Après la fusion, le workflow `.github/workflows/kit-version.yml` pose le tag annoté `vX.Y.Z` sur le commit de fusion et publie la release GitHub correspondante, avec le texte de cette section. La date d'un titre est celle du jour où la section est écrite, qui peut précéder celui de la fusion ; la date de la fusion est celle du commit de fusion et du tag, que le workflow pose à sa suite. Le message du tag et le nom de la release recopient la date du titre, et le workflow ne les réécrit jamais : un titre publié ne se redate pas. Les versions 0.2.0, 0.2.1 et 0.2.2 n'ont pas de tag : GitHub refusait leurs références au jeton du workflow (section 0.2.4 et journaux de `tag.yml`), et Julien a renoncé à les poser le 15 novembre 2026 (`docs/historique.md`) ; les liens du bas de ce fichier qui les nomment visent leurs commits de fusion.
 
 ## Numérotation `vX.Y.Z`
 
@@ -11,6 +11,32 @@
 ## Rubriques
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
+
+## [1.0.136] - 2026-12-15
+
+Le dépôt se plie au paquet claude-kit (décisions de Julien du 15 décembre 2026, `docs/historique.md`). Rien ne change pour le débutant. Numérotation : rien n'est ajouté, retiré ou reclassé dans le référentiel, donc Z.
+
+### Ajouté
+
+- Le paquet claude-kit, version 0.3.1 : son `CLAUDE.md` et son `.claude/` (règles, skills, hooks, réglages). Ce qui est propre à TutoPhoto est dans `.claude/rules/project.md`, `project-app.md` et `project-content.md`, en anglais.
+- `.pre-commit-config.yaml` (gitleaks sur les fichiers d'un commit, shellcheck, gros fichiers, conflits de fusion) et `renovate.json` (configuration recommandée, fusion automatique).
+- Les 45 défauts connus et les 15 questions ouvertes sont les issues #272 à #331, étiquettes `defaut` et `question-ouverte`.
+
+### Modifié
+
+- `docs/etat-des-travaux.md` devient `docs/STATE.md`, plus courte : ses sections sur les sessions, la méthode et les leçons sont passées dans le paquet et dans les règles du projet.
+- `docs/propositions.md` est close : Claude ne tranche plus un choix qui change ce que voit le débutant, il pose la question.
+- CI : `validate.yml` et `routine.yml` tournent quand la pull request sort du brouillon, puis à chaque commit poussé ; `validate.yml` ne retourne plus à la fusion. `description.yml` ne change pas : il contrôle aussi un brouillon, dont la description est publique.
+- `scripts/changelog.py` ne garde que `check`.
+
+### Retiré
+
+- `docs/defauts-connus.md` et `docs/questions-ouvertes.md` (devenues des issues), `.github/workflows/tag.yml` (remplacé par `kit-version.yml`, que le paquet installe), la commande `tag` de `scripts/changelog.py`.
+- Quatre sources de `data/sources.yaml` que plus rien ne cite dans le dépôt, leurs citations étant passées dans les issues : `cms-cadio-2017`, `git-2-56-1-diffcore-pickaxe`, `palmer-lab-spatial-composition`, `palmer-hara-griscom-vss-2014`.
+
+### Essais et CI
+
+- En local : `scripts/validate.py`, `scripts/check_public.py --commits all`, `scripts/changelog.py check --base origin/main`, `npm run build` et `npm test` dans `app/`. Résultats et CI dans la pull request.
 
 ## [1.0.135] - 2026-12-12
 
@@ -5618,6 +5644,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.0.136]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.135...v1.0.136
 [1.0.135]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.134...v1.0.135
 [1.0.134]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.133...v1.0.134
 [1.0.133]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.132...v1.0.133
