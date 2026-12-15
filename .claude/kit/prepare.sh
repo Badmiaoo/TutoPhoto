@@ -14,7 +14,7 @@
 # ~/.local/bin, and shellcheck needs sudo. KIT_BIN_DIR names another directory for them. It is idempotent: a tool already on the PATH is left as
 # it is, whatever its version. It always exits 0 without --check, so that a session starts even
 # when a download fails: the report says what is missing.
-# shellcheck disable=SC2317  # the install_* functions are called by name, through ensure
+# shellcheck disable=SC2317,SC2329  # the install_* functions are called by name, through ensure
 set -uo pipefail
 
 PRE_COMMIT_VERSION=4.7.0

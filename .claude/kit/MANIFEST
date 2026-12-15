@@ -1,4 +1,4 @@
-version 0.8.0
+version 0.8.1
 modules 
 37180dc506e9605fe458da0284f2b545ab12c574789b0b4504b2d0fbb6de6072  .claude/agents/kit-reviewer.md
 3d8729d3dfa12806632e2f8baf4492dc6d7f1e529e025fab787cc58eaf805d7f  .claude/hooks/kit-git-guard.py
@@ -8,7 +8,7 @@ ec6731821ef52d060c04ebd8d311a7d3d266738726544a80f49c8d8853ba329d  .claude/hooks/
 54dae58924b2e32541ba8b7a44d214ed3d28ec7f8c9f1a5e1f203f5913b34c1f  .claude/hooks/kit-reviewer-readonly.py
 ccc7e9dc68d9d2ce9f4c9f898df69702475712e0ec8f2853080f6eb195d038e9  .claude/hooks/kit-run-hook.py
 4ab1f0f02a95bda88a974b4281cc767e087694e72b1ccc284baba176ed32ddf0  .claude/kit/BASE
-a66780da23103beaf12432b418508966b31a2a3a787f9468a5b6cdaa8667c1ef  .claude/kit/VERSION
+aaf6721dc37c40b4233accfc081f25776ff3bd1d2a4b9d5cea760d1c2cf86665  .claude/kit/VERSION
 0662c1bace590decb5f6ae15198564479e4d55b903e48324f1da6392d802d919  .claude/kit/install.sh
 8acbb618089b738404f76ac60fca1aaa995d9a87995eddf95f0b777acd7f7d2c  .claude/kit/licenses/i-have-adhd.LICENSE
 7b133cb88913fc3f3846798e14266054eb8d6942274e3e8683ba3d07c413d435  .claude/kit/modules/aws/files/.claude/rules/kit-aws.md
@@ -20,11 +20,11 @@ cb9e28fc43a3de073573e088e471a2cb1c3ac94dcab0fd57e616de20c220118f  .claude/kit/mo
 1de2a36c6e39bcb2ef76b0c57d813d1417d597c1e1956d54f2d3cdf66e01def3  .claude/kit/modules/terraform/files/.claude/hooks/kit-terraform-guard.py
 97e7da0dd445d1daa6ace627d5a388e01eda970a4613703da72485d6e0a0f75f  .claude/kit/modules/terraform/files/.claude/rules/kit-terraform.md
 89daf15e5b06c27f8adcd403e5005e88b6bf1894e9dce6dead38ebf2fcb96473  .claude/kit/modules/terraform/settings.json
-1baf9227ec0b50e6c17fbd6cf2f91954430e854a0db9d58f215323628a9cbdc2  .claude/kit/prepare.sh
+75c02d0079bdf31240962dee44ce6e4c6441cd6888a2215cd8830da72e8efe73  .claude/kit/prepare.sh
 4017ebed3068d4c10476446773473d33c398b6001728e444ee3308b01b87326c  .claude/kit/settings.base.json
 3a7052f5e6d64b27141134936a102c8664fcc448b533d4b8cc0fc22c725aba29  .claude/kit/templates/pre-commit-config.yaml
 045538a435530f816e515b1d354a6693ee0d1a9c1589b5a48313f1cdadb60a93  .claude/kit/templates/project.md
-d3386941485c77c9c90f6991370167ac0f455432534985cb35999fbdba7816f3  .claude/kit/templates/renovate.json
+571cd8dde26ae3408aba2f208163eabedca5239b4e087bd49f17141988edb207  .claude/kit/templates/renovate.json
 a15547cd0205690df982f2027e1f1b06b65485ef3e42af1a63cad102a4f021c2  .claude/kit/text-places.py
 d4c0f1776eb40365e39c7c987016adf638ac02937dc75515869e4aa2d48a6862  .claude/kit/version-level.sh
 0be7b61420d5fab27cdb962cdd38370cd1e982078b04858c1516afa69e837eae  .claude/reference/git.md
@@ -47,5 +47,5 @@ dec4d66e38c4cf49202080beb6d3da1c2c953dee611c8b961aa5d1b8a445050f  .claude/skills
 3b88c5612a66b351b7a0b0720430ea723e7fb3a078b8f07ba71adb7eaf1d8d39  .claude/skills/kit-writing-python/SKILL.md
 0ca324c2a8e702a6db72e63418c1febe115793a2927eeb037d9d5591f0de54d8  .claude/skills/kit-writing-shell/SKILL.md
 e4891497b870641548e1bbce50b73ce7f6ceca6145cc658b285a9722c9d7ee9f  .claude/skills/kit-writing-tests/SKILL.md
-da69cef86b11948e8b247da1edb18683b1415e80e8dcc05a24f5f3cbfda161d2  .github/workflows/kit-version.yml
+7a16fc7cc5874389a5f4585ac4bc4e51b6368ad9d397a83d34d61fef5f775d45  .github/workflows/kit-version.yml
 d0ccd9254a49ce595237fcec185f29bc1ffe5c51819bee3518de7f8f33ed8c11  CLAUDE.md

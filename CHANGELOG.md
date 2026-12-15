@@ -12,6 +12,19 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.0.144] - 2026-12-15
+
+Renovate ne touche plus aux workflows du paquet claude-kit. Rien ne change pour le débutant. Numérotation : rien n'est ajouté, retiré ou reclassé dans le référentiel, et aucune fonction ne change, donc Z.
+
+### Modifié
+
+- `renovate.json` : les fichiers `.github/workflows/kit-*.yml` sont laissés au paquet, qui les met à jour dans son propre dépôt. Mis à jour ici par Renovate, un de ces fichiers s'écarterait du paquet jusqu'à sa prochaine installation.
+- Paquet claude-kit 0.8.1 : `kit-version.yml` tourne sur `ubuntu-26.04` ; le script de préparation passe le shellcheck de ce runner.
+
+### Essais et CI
+
+- En local : l'outil de validation de Renovate sur `renovate.json` ; `scripts/validate.py`, `scripts/check_public.py --commits all`, `scripts/changelog.py check`.
+
 ## [1.0.143] - 2026-12-15
 
 Chaque session charge un peu moins de règles d'office. Rien ne change pour le débutant. Numérotation : rien n'est ajouté, retiré ou reclassé dans le référentiel, et aucune fonction ne change, donc Z.
@@ -5746,6 +5759,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.0.144]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.143...v1.0.144
 [1.0.143]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.142...v1.0.143
 [1.0.142]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.141...v1.0.142
 [1.0.141]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.140...v1.0.141
