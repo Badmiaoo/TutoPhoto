@@ -5,12 +5,26 @@
 ## Numérotation `vX.Y.Z`
 
 - X : 0 jusqu'à la fin de la V1 ; 1 depuis la version 1.0.0 (5 décembre 2026, décision de Julien), jusqu'à la V2 finie, 2.0.0.
-- Y : version du référentiel, celle du champ `since` des notions et des situations. Y augmente quand une notion ou une situation est ajoutée, retirée ou reclassée (niveau, notions clés, ou passage d'une notion en activité : décision D9 de Julien, 15 novembre 2026, `docs/historique.md`) ; les nouveautés prennent alors `since: vX.Y`, et une notion ou une situation reclassée garde le sien ; Y revient à 0 quand X augmente. La version 0.3.35, où LUM-02 est passée en activité sans que Y monte, est d'avant D9 : le référentiel est resté à la v0.3 jusqu'à la version 0.4.0.
-- Z : tout le reste (textes, sources, documentation, scripts, CI) ; remis à 0 quand X ou Y augmente.
+- Y : version du référentiel, celle du champ `since` des notions et des situations. Y augmente quand une notion ou une situation est ajoutée, retirée ou reclassée (niveau, notions clés, ou passage d'une notion en activité : décision D9 de Julien, 15 novembre 2026, `docs/historique.md`) ; les nouveautés prennent alors `since: vX.Y`, et une notion ou une situation reclassée garde le sien ; Y revient à 0 quand X augmente. Depuis la version 1.0.137 (paquet claude-kit), Y augmente aussi quand une fonction que voit le débutant est ajoutée ou changée : c'est une version mineure, pour laquelle la routine joue en entier. La version 0.3.35, où LUM-02 est passée en activité sans que Y monte, est d'avant D9 : le référentiel est resté à la v0.3 jusqu'à la version 0.4.0.
+- Z : tout le reste (corrections, textes, sources, documentation, scripts, CI) : un patch, pour lequel la routine ne joue que sur un profil ; remis à 0 quand X ou Y augmente.
 
 ## Rubriques
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
+
+## [1.0.137] - 2026-12-15
+
+Le niveau d'une version décide de ce que joue la routine (décisions de Julien du 15 décembre 2026, `docs/historique.md`). Rien ne change pour le débutant. Numérotation : rien n'est ajouté, retiré ou reclassé dans le référentiel, et aucune fonction ne change, donc Z.
+
+### Modifié
+
+- Numérotation : Y augmente aussi quand une fonction que voit le débutant est ajoutée ou changée.
+- Routine : pour un patch, le scénario joue sur le seul profil ordinateur, et sur le profil iphone aussi quand une feuille de style change ; pour une version mineure ou majeure, et pour un lancement à la main, sur les quatre profils. Les tests rapides de `app/tests/` ne la lancent plus. `scripts/routine-scope.sh` en décide.
+- Paquet claude-kit 0.4.0, qui porte la règle et le script qui donne le niveau d'une version.
+
+### Essais et CI
+
+- En local : `scripts/routine-scope.sh` sur huit cas ; `scripts/validate.py`, `scripts/check_public.py --commits all`, `scripts/changelog.py check`. Résultats et CI dans la pull request.
 
 ## [1.0.136] - 2026-12-15
 
@@ -5646,6 +5660,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.0.137]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.136...v1.0.137
 [1.0.136]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.135...v1.0.136
 [1.0.135]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.134...v1.0.135
 [1.0.134]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.133...v1.0.134

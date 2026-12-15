@@ -13,7 +13,8 @@
 ## Commands
 - Tests: `python3 scripts/validate.py && (cd app && npm run build && npm test)`
 - Before any pull request: `python3 scripts/check_public.py --commits all` and `python3 scripts/changelog.py check --base origin/main`. A change to `app/public/scenes/` also runs `python3 scripts/check_scenes.py`.
-- The routine of the CI (`routine.yml`) tests a change to `app/` on four profiles (desktop, Android, iPhone, WebGL 1) and every change on "routine (pages)". Say its results in the pull request, with what it does not emulate: the graphics processor and Safari's engine (`docs/outillage.md`).
+- Full tests: a run by hand of `routine.yml`, which plays the scenario on the four profiles (desktop, Android, iPhone, WebGL 1); the CI plays it for a minor or a major version.
+- For a patch, the routine of the CI plays a change to `app/` on the desktop profile alone, and a change to `content/` or `data/` on "routine (pages)". Say its results in the pull request, with what it does not emulate: the graphics processor and Safari's engine (`docs/outillage.md`).
 
 ## Gotchas
 - A public repository: nothing personal goes in a file, a commit, a pull request or a comment (`docs/publication.md`): no e-mail address but a "noreply" one, no phone number or postal address, no link to a private resource, no local path that shows a user name. The exceptions are Julien's name as the author of commits and as the copyright holder in `LICENSE`. If something leaked, tell Julien at once: a secret is revoked at its issuer, and published history is not rewritten.

@@ -31,7 +31,8 @@ closing one waits for it everywhere (`core.md`, Confirm first).
    <what the change does, and the reason; the issue it closes as "Closes #<number>">
 
    ## How it was verified
-   <each check run and its result line; each covered behaviour by name>
+   <each check run and its result line; each covered behaviour by name; the scope of the tests:
+   those of the parts touched, or the whole suite>
 
    ## Not verified
    <what was not run, why, and the command that would verify it> | Nothing.

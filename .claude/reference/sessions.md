@@ -5,6 +5,8 @@ The rules are in the core (Confirm first, Sessions). This memo holds the cycle a
 ## One pull request, one version
 - One subject at a time: a branch and a pull request per subject, opened as a draft with the first commit, so that nothing started stays on the machine only.
 - Each merged pull request is a version. Its section heads `CHANGELOG.md`, as `## [X.Y.Z] - YYYY-MM-DD`, in a few lines: what changes for the user, what was verified.
+- The number says how much the change matters. Patch (`Z`): nothing a user sees changes in function, as with a fix, content, documentation or tooling. Minor (`Y`): a function a user sees is added or changed. Major (`X`): a break, or a new generation of the product. A pull request takes the highest level its changes reach.
+- The level decides what the checks play (`.claude/rules/workflows.md`): the tests of the parts touched for a patch, the whole suite for a minor or a major version, and on demand.
 - The workflow `.github/workflows/kit-version.yml` refuses a pull request whose version already has a tag. At the merge it puts the tag `vX.Y.Z` and publishes the release: a cloud session cannot push a tag.
 - Each pull request rewrites `docs/STATE.md`, short: where things stand, the work queue, what waits for the user. One state, no story: it must be enough to resume from a new session with the repository alone.
 

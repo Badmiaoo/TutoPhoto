@@ -9,6 +9,12 @@ paths:
 - The checks of a pull request run once it is ready, not while it is a draft, and a newer commit
   cancels the run of an older one (`concurrency` with `cancel-in-progress`): work in progress is
   pushed to a draft at no cost.
+- Every ready pull request runs the fast checks (lint, types, build, unit tests) and, of the slow
+  tests (a browser, a device matrix, a container), those of the parts it touches, on one
+  configuration, with a small core that always runs. A file the map of parts does not know, or one
+  many parts share, plays the core widely rather than nothing.
+- The whole suite, every slow test on every configuration, runs for a minor or a major version and
+  on demand (`workflow_dispatch`), never for a patch. `.claude/kit/version-level.sh` gives the level.
 - The merge runs no check again on the default branch: the pull request was judged on that code,
   brought up to date first. Only the version tag runs there.
 - A secret comes from the repository's secrets, never from a file.

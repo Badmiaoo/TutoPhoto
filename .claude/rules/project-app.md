@@ -4,7 +4,7 @@ paths:
   - "scripts/test_app.cjs"
   - "scripts/compare_builds.cjs"
 ---
-- The simulator: one version per visible function, from the source to the code; `cd app && npm test`, then the routine of the CI on four profiles. Play the function in the built site before keeping it.
+- The simulator: one version per visible function, from the source to the code; `cd app && npm test`, then the routine of the CI. Play the function in the built site before keeping it.
 - A push cancels the routine of the previous commit: push the corrections in one go. Durations on a change to `app/` (pull request 267): desktop 29 min, WebGL 1 33, iPhone 54, Android 56. Local routine `--etapes portrait-distance`, desktop and iPhone: about 10 min.
 - The published site: the home page says the version; `simulateur/?diagnostic`, read once the scene's message (`#status`) is hidden, gives the line of the textures (pattern `Textures\s*:\s*\d+`; the page puts a non-breaking space before the colon).
 - The place of the camera comes from `eye`, which `app/src/scene.ts` copies into `camera.position` at every frame: a place set on the camera is overwritten. The magnifier of a view taken elsewhere goes through `EyeControl`, passed to `Shutter`. `showPhotoParts` of `app/src/ui/shutter.ts` hides the elements of the review screen again after `showFrame`.
