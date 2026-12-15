@@ -14,5 +14,10 @@ session. Delete these three lines and the sections you leave empty.
 ## Gotchas
 - What a newcomer breaks without knowing.
 
+## Where each piece of information lives
+- One line per page of `docs/`: what it holds, and no other page holds it. The check
+  `text-places` refuses a text file anywhere else; a folder of content is declared to it with
+  `--allow` in `.pre-commit-config.yaml`.
+
 ## Package rules replaced
 - The rule quoted, then the project's rule and its reason.

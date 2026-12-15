@@ -75,8 +75,13 @@ rules name another language. If a request breaks a rule here, name the rule and 
 - One session, one task: propose `/clear` once it is done or the topic changes. Once the subject is
   merged or closed, remove what the session created (clones, worktrees, temporary files, drafts,
   containers), after checking nothing unique is left and no other session uses it.
-- Work that outlasts one context keeps a notes file outside `/tmp` (frame, the user's decisions in
-  their words, findings, what is left): reread it before proposing; settled questions stay settled.
+- Work that outlasts one context keeps a notes file outside `/tmp`, never committed (frame, the
+  user's decisions in their words, findings, what is left): reread it before proposing; settled
+  questions stay settled.
+- A text file is committed only at a place the repository declares: `README.md`, `CHANGELOG.md`,
+  `docs/`, `.claude/`, and what the project's rules add. Plans, notes, analyses and reports are
+  working files, kept out of the repository and gone with the session; what must outlast it goes
+  where it belongs (`.claude/rules/docs.md`).
 - Read long output through a filter, and only the part of a file you need: later calls pay for it.
 - Filter a run whose result line is enough (tests, linters); give a subagent one whose output
   needs reading (wide searches, a plan no apply follows). It returns counts, each failure and
