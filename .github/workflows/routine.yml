@@ -6,8 +6,8 @@ name: Routine de test du site
 #
 # Quels jobs jouent (Sujet 49 du plan de corrections, version 0.4.19 ; constats CHX-03, voie C, et CHX-07, voie B, de
 # l'audit) : le premier job, « fichiers changés », lit les fichiers que la pull request change, entre le commit de
-# fusion qu'elle essaie (refs/pull/N/merge) et son premier parent, la branche visée. Le scénario sur les quatre profils
-# joue si l'un est sous app/, ou est scripts/test_app.cjs ou ce workflow ; les pages seules (--pages, profils
+# fusion qu'elle essaie (refs/pull/N/merge) et son premier parent, la branche visée. Le scénario
+# joue si l'un est sous app/ (hors app/tests/), ou est scripts/test_app.cjs, scripts/routine-scope.sh ou ce workflow ; les pages seules (--pages, profils
 # ordinateur et iphone) jouent aussi quand la pull request ne touche, de ces chemins, que content/ ou data/. Avant la
 # version 0.4.19, un filtre par chemins du déclencheur faisait ce tri, et GitHub déconseille ce filtre pour un workflow
 # requis (source github-actions-path-filtering-required de data/sources.yaml). Les jobs tournent toujours, et seules leurs
@@ -18,6 +18,10 @@ name: Routine de test du site
 #
 # A draft plays nothing: the routine runs once the pull request is ready, then at each commit pushed to it
 # (.claude/rules/workflows.md). The jobs still report, with their steps skipped.
+#
+# On which profiles: a patch plays the scenario on the desktop profile alone, and on the iPhone profile too when a
+# style sheet changes; a minor or a major version, and a run by hand, play it on the four profiles
+# (scripts/routine-scope.sh, with the level .claude/kit/version-level.sh gives).
 on:
   pull_request:
     types: [opened, synchronize, reopened, ready_for_review]
@@ -44,6 +48,7 @@ jobs:
     outputs:
       scenario: ${{ steps.tri.outputs.scenario }}
       pages: ${{ steps.tri.outputs.pages }}
+      profils: ${{ steps.tri.outputs.profils }}
     defaults:
       run:
         shell: bash
@@ -60,28 +65,23 @@ jobs:
         # version 0.4.19, R4).
         env:
           DRAFT: ${{ github.event.pull_request.draft }}
+          BASE_REF: ${{ github.base_ref }}
         run: |
           if [ "$GITHUB_EVENT_NAME" != "pull_request" ]; then
-            echo "Lancement à la main : scénario et pages."
-            { echo "scenario=true"; echo "pages=true"; } >> "$GITHUB_OUTPUT"
+            echo "Lancement à la main : tout joue, sur les quatre profils."
+            { echo "scenario=true"; echo "pages=true"; echo 'profils=["ordinateur","android","iphone","webgl1"]'; } >> "$GITHUB_OUTPUT"
             exit 0
           fi
           if [ "$DRAFT" = "true" ]; then
             echo "Pull request en brouillon : rien ne joue."
-            { echo "scenario=false"; echo "pages=false"; } >> "$GITHUB_OUTPUT"
+            { echo "scenario=false"; echo "pages=false"; echo 'profils=["ordinateur"]'; } >> "$GITHUB_OUTPUT"
             exit 0
           fi
+          git fetch --no-tags --depth=1 origin "+refs/heads/${BASE_REF}:refs/remotes/origin/${BASE_REF}"
+          level=$(bash .claude/kit/version-level.sh --base "origin/${BASE_REF}")
           git diff -z --no-renames --name-only HEAD^1 HEAD > "$RUNNER_TEMP/fichiers"
-          scenario=false
-          pages=false
-          if grep -zqE '^(app/|scripts/test_app\.cjs$|\.github/workflows/routine\.yml$)' "$RUNNER_TEMP/fichiers"; then
-            scenario=true
-            pages=true
-          elif grep -zqE '^(content|data)/' "$RUNNER_TEMP/fichiers"; then
-            pages=true
-          fi
-          echo "Fichiers changés : $(tr -cd '\0' < "$RUNNER_TEMP/fichiers" | wc -c) ; scénario : $scenario ; pages : $pages."
-          { echo "scenario=$scenario"; echo "pages=$pages"; } >> "$GITHUB_OUTPUT"
+          echo "Fichiers changés : $(tr -cd '\0' < "$RUNNER_TEMP/fichiers" | wc -c) ; niveau de la version : $level."
+          bash scripts/routine-scope.sh "$level" < "$RUNNER_TEMP/fichiers" | tee -a "$GITHUB_OUTPUT"
 
   # Les deux jobs suivants jouent même si « fichiers changés » a échoué (!cancelled() : github-actions-jobs-needs,
   # github-actions-cancelled), pour échouer à leur tour : sautés, ils compteraient comme réussis.
@@ -96,7 +96,7 @@ jobs:
     strategy:
       fail-fast: false # un profil en échec n'arrête pas les autres
       matrix:
-        profil: [ordinateur, android, iphone, webgl1]
+        profil: ${{ fromJSON(needs.chemins.outputs.profils || '["ordinateur"]') }}
     defaults:
       run:
         shell: bash
