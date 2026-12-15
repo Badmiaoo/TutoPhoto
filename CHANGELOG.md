@@ -12,6 +12,18 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.0.139] - 2026-12-15
+
+Renovate fusionne ses mises à jour sans attendre son tour. Rien ne change pour le débutant. Numérotation : rien n'est ajouté, retiré ou reclassé dans le référentiel, et aucune fonction ne change, donc Z.
+
+### Modifié
+
+- `renovate.json` : Renovate ne remet une mise à jour à jour de `main` qu'en cas de conflit (`rebaseWhen`), et ouvre ses pull requests sans limite horaire (`prHourlyLimit`). Sans cela, chaque fusion renvoie les autres mises à jour à leurs contrôles.
+
+### Essais et CI
+
+- En local : `scripts/validate.py`, `scripts/check_public.py --commits all`, `scripts/changelog.py check` ; le fichier se lit comme du JSON. L'effet se verra aux prochains passages de Renovate.
+
 ## [1.0.138] - 2026-12-15
 
 Relecture de tout ce que la migration vers le paquet claude-kit a fusionné (versions 1.0.136 et 1.0.137). Rien ne change pour le débutant. Numérotation : rien n'est ajouté, retiré ou reclassé dans le référentiel, et aucune fonction ne change, donc Z.
@@ -5674,6 +5686,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.0.139]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.138...v1.0.139
 [1.0.138]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.137...v1.0.138
 [1.0.137]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.136...v1.0.137
 [1.0.136]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.135...v1.0.136
