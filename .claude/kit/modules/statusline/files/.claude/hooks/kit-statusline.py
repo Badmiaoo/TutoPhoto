@@ -4,7 +4,14 @@ Reads what Claude Code passes and nothing else: never a transcript. A missing va
 Only two programs are called: git, and gh in the background for the last CI run of the branch.
 Set CLAUDE_STATUSLINE_ANIM=1, with "refreshInterval": 1 in the statusLine setting, to animate the frame.
 """
-import json, os, re, subprocess, sys, time, zlib
+import contextlib
+import json
+import os
+import re
+import subprocess
+import sys
+import time
+import zlib
 from datetime import date, timedelta
 from pathlib import Path
 
@@ -49,7 +56,7 @@ def pad(s, w):
 
 def mix(a, b, t):
     a, b = [int(v) for v in a.split(';')], [int(v) for v in b.split(';')]
-    return ';'.join(str(round(x + (y - x) * t)) for x, y in zip(a, b))
+    return ';'.join(str(round(x + (y - x) * t)) for x, y in zip(a, b, strict=False))
 
 
 def at(stops, t):
@@ -241,10 +248,8 @@ def git_facts(d):
         pass
     epoch = run(['git', '-C', d, 'log', '-1', '--format=%ct'])
     g['epoch'] = int(epoch) if epoch and epoch.isdigit() else 0
-    try:
+    with contextlib.suppress(OSError):
         write_atomic(f, '\x1f'.join(str(g[k]) for k in ('branch', 'ahead', 'behind', 'mod', 'stg', 'unt', 'epoch')) + '\n')
-    except OSError:
-        pass
     return g
 
 
@@ -272,10 +277,8 @@ def refresh_pipeline(d, branch):
                 status = ''
         write_atomic(CACHE / name, status + '\n')
     finally:
-        try:
+        with contextlib.suppress(OSError):
             (CACHE / f'{name}.lock').rmdir()
-        except OSError:
-            pass
 
 
 def pipeline_of(d, branch):
@@ -288,11 +291,9 @@ def pipeline_of(d, branch):
         status = ''
     a = age_of(f)
     if have('gh') and not locked(name) and not (a is not None and a < 60):
-        try:
+        with contextlib.suppress(OSError):
             subprocess.Popen([sys.executable, os.path.abspath(__file__), '--refresh-pipeline', d, branch], stdin=subprocess.DEVNULL,
                              stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, start_new_session=True)
-        except OSError:
-            pass
     return status
 
 
@@ -341,10 +342,8 @@ def ledger_days(today):
         total = 0.0
         try:
             for f in (days_dir / name).iterdir():
-                try:
+                with contextlib.suppress(OSError, ValueError):
                     total += float(f.read_text(encoding='utf-8'))
-                except (OSError, ValueError):
-                    pass
         except OSError:
             pass
         return total
@@ -354,10 +353,8 @@ def ledger_days(today):
             closed[name] = round(total_of(name), 4)
             changed = True
     if changed:
-        try:
+        with contextlib.suppress(OSError):
             write_atomic(closed_file, json.dumps(closed, sort_keys=True))
-        except OSError:
-            pass
     days = dict(closed)
     days[today] = total_of(today)
     return days
@@ -566,7 +563,7 @@ def panels(f, cells):
 def frame(P, inner, width, version):
     """Draws panels side by side inside one frame."""
     top, bot, x = '', '', 0
-    for i, ((title, note, _), w) in enumerate(zip(P, inner)):
+    for i, ((title, note, _), w) in enumerate(zip(P, inner, strict=False)):
         head = ('╭' if i == 0 else '┬') + '─'
         n, x1 = w + 2 - len(title) - 3, x + len(head) + len(title) + 2
         top += edge(head, width, x) + chip(title, at(EDGE, (x + 3) / max(1, width - 1)))
@@ -585,11 +582,11 @@ def frame(P, inner, width, version):
     lines = [top]
     for r in range(max(len(rows) for _, _, rows in P)):
         line, x = '', 0
-        for (_, _, rows), w in zip(P, inner):
+        for (_, _, rows), w in zip(P, inner, strict=False):
             line += edge('│', width, x, scan=False) + ' ' + pad(rows[r] if r < len(rows) else '', w) + ' '
             x += w + 3
         lines.append(line + edge('│', width, x, scan=False))
-    return [paint(l, width) for l in lines + [bot]]
+    return [paint(line, width) for line in lines + [bot]]
 
 
 def wrap(segs, room, sep):
@@ -645,7 +642,7 @@ def compact(f, cols):
     tag = 'v' + f['version'] if f['version'] and w > len(f['version']) + 12 else ''
     top = edge('╭' + '─' * (w + 2 - (len(tag) + 3 if tag else 0)), cols) + (' ' + c(UNIT, tag) + ' ' + edge('─', cols, cols - 2) if tag else '') + edge('╮', cols, cols - 1)
     out = [top] + [edge('│', cols, 0, scan=False) + ' ' + pad(r, w) + ' ' + edge('│', cols, cols - 1, scan=False) for r in rows]
-    return [paint(l, cols) for l in out + [edge('╰' + '─' * (w + 2) + '╯', cols, scan=False)]]
+    return [paint(line, cols) for line in out + [edge('╰' + '─' * (w + 2) + '╯', cols, scan=False)]]
 
 
 def cockpit(f, cols):
@@ -678,8 +675,7 @@ def main():
 
 
 if __name__ == '__main__':
-    try:
+    # A broken bar must stay silent: Claude Code shows nothing on a non-zero exit.
+    with contextlib.suppress(Exception):
         main()
-    except Exception:                    # a broken bar must stay silent: Claude Code shows nothing on a non-zero exit
-        pass
     sys.exit(0)

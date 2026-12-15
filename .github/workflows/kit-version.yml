@@ -8,7 +8,7 @@ on:
   pull_request:
     types: [opened, synchronize, reopened, ready_for_review]
   push:
-    branches: [main]
+    branches: [main, master]
 
 permissions:
   contents: read
@@ -65,7 +65,11 @@ jobs:
             index($0, "## [" version "]") == 1 { inside = 1; next }
             inside && /^## \[/ { exit }
             inside' CHANGELOG.md > "$RUNNER_TEMP/notes.md"
+          # An annotated tag is read through the commit it points to, a lightweight one as it is.
           target=$(git ls-remote --tags origin "refs/tags/$tag^{}" | cut -f1)
+          if [ -z "$target" ]; then
+            target=$(git ls-remote --tags origin "refs/tags/$tag" | cut -f1)
+          fi
           if [ -z "$target" ]; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

@@ -49,19 +49,21 @@ closing one waits for it everywhere (`core.md`, Confirm first).
 
 Answer from what GitHub says, read now: the checks of the head commit (each name with its
 conclusion; a check still running is not a pass), whether the branch conflicts with its base, the
-reviews asked for and given, and whether it is still a draft. Say what blocks, in one line each,
-and never merge on your own conclusion.
+reviews asked for and given, and whether it is still a draft. Say what blocks, in one line each.
+Outside the case below, never merge on your own conclusion.
 
 ## Merging, in a cloud session
 
-Only there, and only your own pull request (`.claude/reference/sessions.md`):
+Only there, never in a thread of a Project, and only your own pull request
+(`.claude/reference/sessions.md`):
 
 1. Its description is up to date, `CHANGELOG.md` is headed by the section of its version,
    `docs/STATE.md` is rewritten, and its branch holds the up-to-date default branch.
 2. No choice that is the user's waits for an answer in it.
 3. Mark it ready: the checks do not run on a draft, and start now.
-4. CI is green on its last commit: every check completed, none failed. A check still running is
-   waited for; without any check, merging waits for the user.
+4. CI is green on its last commit: every check completed, none failed, at least one passed. A
+   check still running is waited for; a skipped check judged nothing; without any check that
+   ran, merging waits for the user.
 5. Merge it with a merge commit, never a squash, naming its last commit so that a branch that
    moved is refused, and read the result back: merged, on the default branch.
 6. Check that the tag of the version is there, then go on to the next session.

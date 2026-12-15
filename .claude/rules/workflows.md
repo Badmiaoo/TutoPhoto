@@ -8,7 +8,8 @@ paths:
 - A job that writes (a tag, a release, a deployment) runs only on the default branch.
 - The checks of a pull request run once it is ready, not while it is a draft, and a newer commit
   cancels the run of an older one (`concurrency` with `cancel-in-progress`): work in progress is
-  pushed to a draft at no cost.
+  pushed to a draft at no cost. A check of what a pull request makes public at once, such as a
+  leak in its description, runs on a draft too.
 - Every ready pull request runs the fast checks (lint, types, build, unit tests) and, of the slow
   tests (a browser, a device matrix, a container), those of the parts it touches, on one
   configuration, with a small core that always runs. A file the map of parts does not know, or one
