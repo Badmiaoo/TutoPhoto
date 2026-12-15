@@ -10,5 +10,16 @@ paths:
 - It states behaviour and its reason, and points to the source rather than copying a rule or a
   figure; measured durations, dated figures, counters and history go in the commit or the pull
   request, while a behavioural cadence ("every 5 minutes") stays.
+- A text file has a declared place or is not committed: `README.md`, `CHANGELOG.md`, the pages of
+  `docs/` that the table of `.claude/rules/project.md` lists, `.claude/`, and the folders the
+  project declares to the check `text-places` in `.pre-commit-config.yaml`. That check refuses a
+  `.md` or `.txt` file anywhere else.
+- Before a new page, find the page that already holds the subject and change it: one piece of
+  information, one place. A new page gets its line in that table in the same change.
+- What a session learns goes where it belongs, not into a file of its own: a decision to the
+  decisions page, a task or a finding to an issue, the state to `docs/STATE.md`, a lesson to a rule
+  once the user agrees, the reason for a change to its commit and its pull request.
+- No memory folder, no dated report, no copy of a page, no plan left behind: a report is given in
+  the conversation, in the pull request or in an issue.
 - When a spec or a plan is delivered, fold what stays true into the living documentation and
-  propose removing the rest: git keeps it.
+  remove the rest in the pull request that delivers it: git keeps it.

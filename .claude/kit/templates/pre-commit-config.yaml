@@ -24,6 +24,13 @@ repos:
         entry: shellcheck
         language: system
         types: [shell]
+      # A .md or .txt file is committed only at a declared place (.claude/rules/docs.md). Add the
+      # project's own folders of content: args: [--allow, 'content/**'].
+      - id: text-places
+        name: text files at their declared places
+        entry: python3 .claude/kit/text-places.py
+        language: system
+        files: '\.(md|txt)$'
   - repo: https://github.com/pre-commit/pre-commit-hooks
     rev: v6.0.0
     hooks:

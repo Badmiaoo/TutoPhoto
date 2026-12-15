@@ -24,6 +24,14 @@ repos:
         entry: shellcheck
         language: system
         types: [shell]
+      # A .md or .txt file is committed only at a declared place (.claude/rules/docs.md). The
+      # fiches of content/ and the history file of the leak check are this project's own.
+      - id: text-places
+        name: text files at their declared places
+        entry: python3 .claude/kit/text-places.py
+        language: system
+        files: '\.(md|txt)$'
+        args: [--allow, 'content/**', --allow, 'scripts/check_public_historique.txt']
   - repo: https://github.com/pre-commit/pre-commit-hooks
     rev: v6.0.0
     hooks:
