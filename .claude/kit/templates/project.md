@@ -7,7 +7,9 @@ session. Delete these three lines and the sections you leave empty.
 - What this repository does, in one sentence, and what it does not do.
 
 ## Commands
-- The command that runs the tests, and the one that runs the linters.
+- Tests: the command a session runs before a push, the fast checks.
+- Full tests: the whole suite, which a minor or a major version runs.
+- Linters: the command that runs them.
 
 ## Gotchas
 - What a newcomer breaks without knowing.
