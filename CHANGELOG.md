@@ -12,6 +12,22 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.0.141] - 2026-12-15
+
+Une branche fusionnée se supprime (décision de Julien du 15 décembre 2026). Rien ne change pour le débutant. Numérotation : rien n'est ajouté, retiré ou reclassé dans le référentiel, et aucune fonction ne change, donc Z.
+
+### Ajouté
+
+- Paquet claude-kit 0.6.0 : une branche vit le temps de sa pull request ; le dépôt la supprime à la fusion quand son réglage le dit, sinon elle se supprime depuis un terminal (`.claude/reference/git.md`, « Branches »).
+
+### Retiré
+
+- Les 210 branches distantes déjà fusionnées ou laissées par un robot : il reste `main` et la branche de la pull request en cours.
+
+### Essais et CI
+
+- En local : `scripts/validate.py`, `scripts/check_public.py --commits all`, `scripts/changelog.py check`.
+
 ## [1.0.140] - 2026-12-15
 
 Un fichier texte n'a plus sa place n'importe où dans le dépôt (décision de Julien du 15 décembre 2026). Rien ne change pour le débutant. Numérotation : rien n'est ajouté, retiré ou reclassé dans le référentiel, et aucune fonction ne change, donc Z.
@@ -5703,6 +5719,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.0.141]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.140...v1.0.141
 [1.0.140]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.139...v1.0.140
 [1.0.139]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.138...v1.0.139
 [1.0.138]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.137...v1.0.138

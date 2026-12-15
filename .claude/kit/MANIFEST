@@ -1,4 +1,4 @@
-version 0.5.0
+version 0.6.0
 modules 
 37180dc506e9605fe458da0284f2b545ab12c574789b0b4504b2d0fbb6de6072  .claude/agents/kit-reviewer.md
 3d8729d3dfa12806632e2f8baf4492dc6d7f1e529e025fab787cc58eaf805d7f  .claude/hooks/kit-git-guard.py
@@ -8,7 +8,7 @@ ec6731821ef52d060c04ebd8d311a7d3d266738726544a80f49c8d8853ba329d  .claude/hooks/
 54dae58924b2e32541ba8b7a44d214ed3d28ec7f8c9f1a5e1f203f5913b34c1f  .claude/hooks/kit-reviewer-readonly.py
 ccc7e9dc68d9d2ce9f4c9f898df69702475712e0ec8f2853080f6eb195d038e9  .claude/hooks/kit-run-hook.py
 4ab1f0f02a95bda88a974b4281cc767e087694e72b1ccc284baba176ed32ddf0  .claude/kit/BASE
-a0ad50640139a524f86591157145bf1d4674ea9c065bfea21558f0f7b04430c8  .claude/kit/VERSION
+97a5d6e540a6120d09c39ddb667e0e8e2bac7fcc2ffef813b82e08fd60365bce  .claude/kit/VERSION
 0662c1bace590decb5f6ae15198564479e4d55b903e48324f1da6392d802d919  .claude/kit/install.sh
 8acbb618089b738404f76ac60fca1aaa995d9a87995eddf95f0b777acd7f7d2c  .claude/kit/licenses/i-have-adhd.LICENSE
 7b133cb88913fc3f3846798e14266054eb8d6942274e3e8683ba3d07c413d435  .claude/kit/modules/aws/files/.claude/rules/kit-aws.md
@@ -27,13 +27,13 @@ cb9e28fc43a3de073573e088e471a2cb1c3ac94dcab0fd57e616de20c220118f  .claude/kit/mo
 d3386941485c77c9c90f6991370167ac0f455432534985cb35999fbdba7816f3  .claude/kit/templates/renovate.json
 a15547cd0205690df982f2027e1f1b06b65485ef3e42af1a63cad102a4f021c2  .claude/kit/text-places.py
 d4c0f1776eb40365e39c7c987016adf638ac02937dc75515869e4aa2d48a6862  .claude/kit/version-level.sh
-3139360c50cc3a91c674ae1e30b7dc8fbb970b804397b89f6a11c7afe46527ca  .claude/reference/git.md
+0be7b61420d5fab27cdb962cdd38370cd1e982078b04858c1516afa69e837eae  .claude/reference/git.md
 fb99d51c7843e802610b4866884a3a98557d6e93b7f9d7cdef0313a94fff2279  .claude/reference/github.md
 e14cdedecdb16849771749af667dc2cf6369665ea3dcd5c411246e099f5c01c4  .claude/reference/orchestration.md
 b864a14fd6b96e853c20e9c5cb47aae7b95d8f91acb8758d2bd7168a6e0f1bb3  .claude/reference/review-patterns.md
 7b666272d37f62caef7d64de9c3cce95460d1338c2e2148b53abf2d87c446580  .claude/reference/sessions.md
 c67dbaa2615056a5516cb3b1a7e61ee7877794d7473e200900c4a3d5c2eafc8e  .claude/rules/code.md
-95eaf4f823d6c1561814f0ef12289099ecdf179ef2f96cc4f81540b4ee53ca23  .claude/rules/core.md
+b0352506e3052d0aa579e6a1e9273ff554ef53927cb212f60c1a724ddd5a9028  .claude/rules/core.md
 2fb82fde5fd3e3b57897738d04b041b926661e8e5fabc39c1a324628263083e7  .claude/rules/docs.md
 fffcd90222ac2fa3b59fd9d94e73a4c088e7c12c648c70a786ec410614f9ffd0  .claude/rules/instructions.md
 55e0cbffdb2c6039b8076497d23eb6b2be21507c6a25da11f1fefc88a591f6a5  .claude/rules/style.md
