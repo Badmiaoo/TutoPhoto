@@ -12,6 +12,21 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.0.143] - 2026-12-15
+
+Chaque session charge un peu moins de règles d'office. Rien ne change pour le débutant. Numérotation : rien n'est ajouté, retiré ou reclassé dans le référentiel, et aucune fonction ne change, donc Z.
+
+### Modifié
+
+- `.claude/rules/project.md` : la table des pages passe dans `.claude/rules/project-docs.md`, lue quand on touche une page.
+- Paquet claude-kit 0.8.0 : un contrôle en échec dit son nom dans une annotation ; après une période sans CI, `main` se vérifie avant qu'on bâtisse dessus.
+- CI : le lancement d'un brouillon, qui ne joue rien, ne peut plus annuler celui qui part quand la pull request sort du brouillon (l'état de brouillon entre dans le nom du groupe de `validate.yml` et de `routine.yml`). Vu le 15 décembre dans un autre dépôt : aucun test n'avait joué.
+
+### Essais et CI
+
+- Mesure, en caractères divisés par 3,5 : ce que chaque session charge d'office était d'environ 2 600 tokens avant le paquet, 6 300 après ; cette version en retire environ 250.
+- En local : `scripts/validate.py`, `scripts/check_public.py --commits all`, `scripts/changelog.py check`.
+
 ## [1.0.142] - 2026-12-15
 
 Une mise à jour de dépendance qui échoue a sa règle (décision de Julien du 15 décembre 2026). Rien ne change pour le débutant. Numérotation : rien n'est ajouté, retiré ou reclassé dans le référentiel, et aucune fonction ne change, donc Z.
@@ -5731,6 +5746,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.0.143]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.142...v1.0.143
 [1.0.142]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.141...v1.0.142
 [1.0.141]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.140...v1.0.141
 [1.0.140]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.139...v1.0.140

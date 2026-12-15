@@ -32,7 +32,9 @@ permissions:
 
 # Un nouveau commit sur la même pull request remplace la routine en cours.
 concurrency:
-  group: routine-${{ github.ref }}
+  # The draft state is in the name: the run of a draft, which plays nothing, must not cancel the
+  # run that starts when the pull request is marked ready.
+  group: routine-${{ github.ref }}-${{ github.event.pull_request.draft }}
   cancel-in-progress: true
 
 env:
