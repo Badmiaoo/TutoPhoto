@@ -20,6 +20,7 @@ Chaque session charge un peu moins de règles d'office. Rien ne change pour le d
 
 - `.claude/rules/project.md` : la table des pages passe dans `.claude/rules/project-docs.md`, lue quand on touche une page.
 - Paquet claude-kit 0.8.0 : un contrôle en échec dit son nom dans une annotation ; après une période sans CI, `main` se vérifie avant qu'on bâtisse dessus.
+- CI : le lancement d'un brouillon, qui ne joue rien, ne peut plus annuler celui qui part quand la pull request sort du brouillon (l'état de brouillon entre dans le nom du groupe de `validate.yml` et de `routine.yml`). Vu le 15 décembre dans un autre dépôt : aucun test n'avait joué.
 
 ### Essais et CI
 

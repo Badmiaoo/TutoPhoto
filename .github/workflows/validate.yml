@@ -10,7 +10,9 @@ permissions:
   contents: read
 
 concurrency:
-  group: validate-${{ github.ref }}
+  # The draft state is in the name: the run of a draft, which plays nothing, must not cancel the
+  # run that starts when the pull request is marked ready.
+  group: validate-${{ github.ref }}-${{ github.event.pull_request.draft }}
   cancel-in-progress: true
 
 jobs:
