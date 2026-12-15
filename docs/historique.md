@@ -26,6 +26,7 @@ Les décisions de Julien encore en vigueur, datées et citées ; rien d'autre (`
 - **15 décembre 2026** : la routine en entier seulement pour une version « majeur, mineur et à la demande » ; un patch ne joue que les essais des parties touchées. « Ce fonctionnement de tests doit être partout pareil » : il est dans le paquet (`.claude/rules/workflows.md`), et le numéro de version dit l'importance du changement (`CHANGELOG.md`, « Numérotation »).
 - **15 décembre 2026** : les fichiers texte que Claude laisse partout « polluent énormément » et ne sont « jamais cleaned » : un fichier texte ne se commite plus qu'à une place déclarée, et les plans, notes et rapports d'une session restent hors du dépôt (`.claude/rules/docs.md`, contrôle `text-places`).
 - **15 décembre 2026** : « supprime toutes les branches inutiles. Inscris aussi cette règle dans le ClaudeKit » : une branche fusionnée se supprime (`.claude/reference/git.md`).
+- **15 décembre 2026** : une mise à jour de dépendance qui échoue se corrige si la correction est petite ; sinon elle devient une issue et sa pull request se ferme (« oui fais ça » ; `.claude/reference/github.md`).
 - **15 décembre 2026** : le suivi passe par les issues GitHub : les défauts connus et les questions ouvertes sont les issues #272 à #331. Renovate par son application GitHub, avec « la config recommended classic avec auto merge en plus ».
 
 ## La scène et le simulateur
