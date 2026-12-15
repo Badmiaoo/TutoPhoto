@@ -29,7 +29,7 @@ Un viseur dans une scène de parc : un fond photographié à 360°, des personna
 - **Crédits** : auteurs et licences des modèles, version du site, lien vers la page des licences.
 - Le simulateur garde certains réglages d'une visite à l'autre (mode, mise au point, déclenchement, aperçu, noms, défi), pas les molettes.
 
-Ce que le simulateur dit ne pas simuler : le mode P, les poses longues (BULB), le choix du mode de mesure (toute la scène vaut 12,5 IL), la diffraction. Il n'a ni flou de bougé de la main, ni balance des blancs, ni flash : ce sont des fonctions à venir (`docs/etat-des-travaux.md`).
+Ce que le simulateur dit ne pas simuler : le mode P, les poses longues (BULB), le choix du mode de mesure (toute la scène vaut 12,5 IL), la diffraction. Il n'a ni flou de bougé de la main, ni balance des blancs, ni flash : ce sont des fonctions à venir (`docs/STATE.md`).
 
 ## Activité
 

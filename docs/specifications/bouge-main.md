@@ -1,6 +1,6 @@
 # Spécification : bougé de la main (MVT-02, MVT-03, MVT-04, MVT-12, BOI-15)
 
-Réduite le 12 décembre 2026 (version 1.0.134) à ce que la mise en œuvre demande, d'après la spécification de la version 0.4.27 et son dossier de sources (version 0.4.25), relus à la source ; textes complets, avec les citations, les adresses (section 7 du dossier) et le détail des calculs : `git show 1a7a001:docs/specifications/bouge-main.md` et `git show 1a7a001:docs/dossiers/bouge-main.md`. Ces textes visaient trois boîtiers ; ici, le seul boîtier simulé, l'EOS R50 (capteur de 22,3 mm de grand côté, `app/src/camera/bodies.ts`). Choix de la mise en œuvre : `docs/propositions.md`.
+Réduite le 12 décembre 2026 (version 1.0.134) à ce que la mise en œuvre demande, d'après la spécification de la version 0.4.27 et son dossier de sources (version 0.4.25), relus à la source ; textes complets, avec les citations, les adresses (section 7 du dossier) et le détail des calculs : `git show 1a7a001:docs/specifications/bouge-main.md` et `git show 1a7a001:docs/dossiers/bouge-main.md`. Ces textes visaient trois boîtiers ; ici, le seul boîtier simulé, l'EOS R50 (capteur de 22,3 mm de grand côté, `app/src/camera/bodies.ts`). Choix de la mise en œuvre : posés à Julien, réponses dans `docs/historique.md`.
 
 ## Périmètre
 
@@ -40,7 +40,7 @@ Vitesse où le flou moyen atteint 1,2 px : 1/18, 1/59 et 1/245 s à 18, 50 et 20
 
 ## Stabilisation (à trancher à la mise en œuvre)
 
-L'EOS R50 n'a de stabilisation qu'avec un objectif stabilisé, et l'objectif virtuel de TutoPhoto n'en a pas. Deux voies, à choisir et à noter dans `docs/propositions.md` : pas de stabilisation (MVT-04 et BOI-15 sans section « Simulateur ») ; ou un objectif virtuel stabilisé, « Act. » ou « Désac. », avec un gain de 5 IL repris de Canon Asie pour un autre objectif, dit à l'écran comme une approximation. Si un gain G est retenu : le chemin stabilisé d'une pose T est celui d'une pose T / 2^G sans stabilisation (compression du temps, qui retrouve la définition de la norme : G IL à tout seuil) ; une vue de rafale parcourt θ(τ_i + s × T / 2^G) − θ(τ_i).
+L'EOS R50 n'a de stabilisation qu'avec un objectif stabilisé, et l'objectif virtuel de TutoPhoto n'en a pas. Deux voies, à faire choisir par Julien : pas de stabilisation (MVT-04 et BOI-15 sans section « Simulateur ») ; ou un objectif virtuel stabilisé, « Act. » ou « Désac. », avec un gain de 5 IL repris de Canon Asie pour un autre objectif, dit à l'écran comme une approximation. Si un gain G est retenu : le chemin stabilisé d'une pose T est celui d'une pose T / 2^G sans stabilisation (compression du temps, qui retrouve la définition de la norme : G IL à tout seuil) ; une vue de rafale parcourt θ(τ_i + s × T / 2^G) − θ(τ_i).
 
 ## Interface
 

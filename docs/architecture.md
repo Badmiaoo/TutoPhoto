@@ -35,7 +35,7 @@ Deux chaînes, d'après la décision de Julien du 8 novembre 2026 : des effets a
 
 - **Viseur** : les matériaux de Babylon.js appliquent l'exposition et la courbe ; puis, sur une image de 8 bits par couche, la profondeur de champ (`viewfinderDof.ts`), puis le bruit (`noise.ts`), qui revient en lumière linéaire, ajoute le bruit et réencode.
 - **Photo** (`photo.ts`) : chaque rendu, l'œil placé en un point du disque d'ouverture et à un instant de la pose, s'ajoute à une somme en flottants ; un shader de finition fait la moyenne, le lissage selon la profondeur, l'exposition, le bruit, l'écrêtage et la courbe. La photo est mesurée (histogrammes, zones écrêtées, valeur au point visé pour le bulletin), puis encodée en JPEG.
-- Le développement (exposition, courbe, écrêtage, bruit) est donc écrit deux fois, la loi du bruit exceptée (`noiseModel.ts`). Les réunir est le **Sujet 40** (`docs/etat-des-travaux.md`).
+- Le développement (exposition, courbe, écrêtage, bruit) est donc écrit deux fois, la loi du bruit exceptée (`noiseModel.ts`). Les réunir est le **Sujet 40** (`docs/STATE.md`).
 - Pendant le calcul d'une photo, `Shutter.compute` (`ui/shutter.ts`) désactive le panneau, arrête la boucle de rendu, suspend le bruit, la profondeur de champ et l'autofocus du viseur, puis rétablit le tout.
 
 ## Sens des dépendances

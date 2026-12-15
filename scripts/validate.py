@@ -168,7 +168,7 @@ def check_levels(ref):
     """Règle de niveau d'une situation (`rules`, `level`, de data/situations.yaml). Un écart sans raison écrite dans
     `notes`, et un `level` au-dessus de `level_max`, sont des erreurs (constat RST-06 de l'audit, version 0.3.82). La
     dérogation par `notes` est celle que la règle écrit ; la règle de la médiane attend la confirmation de Julien
-    (D32 (2), docs/etat-des-travaux.md)."""
+    (D32 (2), docs/STATE.md)."""
     notions = {n["id"]: n for n in ref.notions}
     for s in ref.situations:
         if referentiel.LEVELS.index(s["level"]) > referentiel.LEVELS.index(s["level_max"]):
@@ -713,7 +713,7 @@ def lire_base(ref, base):
 
 def check_base(ref, base):
     """Ce qu'une version change aux identifiants et au champ since, par rapport à `base` (constats RST-03 et RST-05 de
-    l'audit, version 0.3.83 ; règles : CLAUDE.md, « Identifiants stables, jamais renumérotés ; un identifiant retiré va
+    l'audit, version 0.3.83 ; règles : .claude/rules/project.md, « Identifiants stables, jamais renumérotés ; un identifiant retiré va
     dans data/referentiel/retired.yaml », et CHANGELOG.md, « Numérotation »). Au-delà du plan (relecture, C2 et C3) : un
     titre passé d'un identifiant à un autre est une renumérotation ; une notion ou une situation ajoutée ou retirée fait
     monter Y. La hausse de Y pour un reclassement (niveau, notions clés, activité : décision D9) n'est pas contrôlée."""

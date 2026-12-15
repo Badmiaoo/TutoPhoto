@@ -1,6 +1,6 @@
 # Spécification : balance des blancs (COU-02, COU-01)
 
-Réduite le 12 décembre 2026 (version 1.0.134) à ce que la mise en œuvre demande, d'après la spécification du 12 novembre 2026 et son dossier de sources, relu à la source le 5 décembre 2026 ; textes complets, avec les formules, les révisions de Wikipedia et le comptage de Poly Haven : `git show 1a7a001:docs/specifications/balance-des-blancs.md` et `git show 1a7a001:docs/dossiers/balance-des-blancs.md`. Ces textes visaient le Nikon Z 6 ; ici, le seul boîtier simulé, l'EOS R50. Choix de la mise en œuvre : `docs/propositions.md`.
+Réduite le 12 décembre 2026 (version 1.0.134) à ce que la mise en œuvre demande, d'après la spécification du 12 novembre 2026 et son dossier de sources, relu à la source le 5 décembre 2026 ; textes complets, avec les formules, les révisions de Wikipedia et le comptage de Poly Haven : `git show 1a7a001:docs/specifications/balance-des-blancs.md` et `git show 1a7a001:docs/dossiers/balance-des-blancs.md`. Ces textes visaient le Nikon Z 6 ; ici, le seul boîtier simulé, l'EOS R50. Choix de la mise en œuvre : posés à Julien, réponses dans `docs/historique.md`.
 
 **Attend le Sujet 40.** Reportée le 12 novembre 2026 à la demande de Julien, pour éviter la dette technique : la fonction serait écrite deux fois, pour le viseur et pour la photo, tant que leurs développements ne sont pas réunis.
 

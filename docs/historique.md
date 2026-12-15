@@ -24,6 +24,9 @@ Les décisions de Julien encore en vigueur, datées et citées ; rien d'autre (`
 - **28 novembre 2026** : le modèle des sessions est celui d'avant le 24 novembre 2026 (nom non écrit dans le dépôt).
 - **5 décembre 2026** : niveau d'effort « high », « max » pour une tâche difficile (remplace les consignes des 20 et 28 novembre).
 - **12 décembre 2026** : nettoyage de la documentation : « Mettons a jours les readme.md, les doc technique et les doc fonctionnelle. Et repartons proprement en ne gardant que les parties pas encore fini ou a venir. » (version 1.0.134).
+- **15 décembre 2026** : le dépôt se plie au paquet claude-kit : « le kit a toujours raison », « les dépôts doivent se plier au kit, pas d'exception, on adapte les dépôts ». Ses règles (`CLAUDE.md`, `.claude/rules/core.md`) remplacent l'ancien `CLAUDE.md` ; ce qui est propre à TutoPhoto est dans `.claude/rules/project*.md`.
+- **15 décembre 2026** : « Claude ne décide pas. Fusion quand la CI est verte uniquement en mode Claude cloud. » Remplace, sur ces deux points, la décision du 15 novembre : Claude ne tranche plus un choix qui change ce que voit le débutant, il pose la question ; hors d'une session cloud, la fusion attend Julien. `docs/propositions.md` est close. Le niveau d'effort et l'usage des agents sont ceux du paquet (« le kit gagne ! » : remplace la décision du 5 décembre), et les noms de modèles du paquet peuvent figurer dans le dépôt (remplace celle du 28 novembre). « Une session par version, qui crée la suivante » reste (« c'est le vrai comportement qu'on veut ») et vit dans le paquet (`.claude/reference/sessions.md`).
+- **15 décembre 2026** : le suivi passe par les issues GitHub : les défauts connus et les questions ouvertes sont les issues #272 à #331. Renovate par son application GitHub, avec « la config recommended classic avec auto merge en plus ».
 
 ## La scène et le simulateur
 

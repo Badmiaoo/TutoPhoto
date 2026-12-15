@@ -1,6 +1,8 @@
 # Propositions et choix de Claude
 
-Les choix de Claude qui changent ce que voit le débutant, depuis le recadrage du 5 décembre 2026 : Julien les confirme ou les annule après coup (`CLAUDE.md`). Les choix d'avant le 5 décembre 2026 sont tenus pour acceptés (réponse « Tout clore » du recadrage, `docs/historique.md`) ; leur texte, sections 1 à 5 de l'ancienne page : `git show 1a7a001:docs/propositions.md`. Une nouvelle version ajoute ses choix en bas, en une ligne chacun.
+**Page close le 15 décembre 2026 (version 1.0.136).** Claude ne tranche plus un choix qui change ce que voit le débutant : il pose la question à Julien, dont la réponse va dans `docs/historique.md`. La page reste parce que la documentation et le code citent ses sections ; plus rien ne s'y ajoute.
+
+Les choix de Claude qui changent ce que voit le débutant, du recadrage du 5 décembre 2026 à la version 1.0.135 : Julien les confirme ou les annule après coup. Les choix d'avant le 5 décembre 2026 sont tenus pour acceptés (réponse « Tout clore » du recadrage, `docs/historique.md`) ; leur texte, sections 1 à 5 de l'ancienne page : `git show 1a7a001:docs/propositions.md`. Une nouvelle version ajoute ses choix en bas, en une ligne chacun.
 
 Les pages retirées que cette page cite (`docs/audit/`, `docs/dossiers/`, `REPRISE.md`, `docs/pile-technique.md`, `docs/recadrage-v2.md`, spécifications des fonctions faites) se lisent au commit 1a7a001 : `git show 1a7a001:<chemin>`.
 
@@ -32,7 +34,7 @@ Décisions de l'audit qui attendaient Julien, tranchées par Claude à sa demand
 | D32 (2) | La règle de la médiane reste. |
 | D33 | Le décor d'une scène nouvelle se choisira quand une scène viendra dans la file. |
 | D34 | Sans objet : TutoPhoto est en français seul. |
-| D35 | L'accord pour les personnes scannées de Renderpeople reste une question ouverte (`docs/questions-ouvertes.md`) ; les quatre modèles restent, remplaçables. |
+| D35 | L'accord pour les personnes scannées de Renderpeople reste une question ouverte (issues `question-ouverte`) ; les quatre modèles restent, remplaçables. |
 | D36 | La pull request par l'API REST : faite, toutes passent par `gh api` depuis le 30 novembre 2026, sans lien de session. Pas de garde-fou des licences des dépendances. Pas d'ouverture à d'autres contributeurs : projet perso. |
 | D37 | Les essais sur téléphone se font après la fusion, sur le site publié. |
 
