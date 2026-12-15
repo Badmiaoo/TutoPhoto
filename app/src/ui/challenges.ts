@@ -210,7 +210,7 @@ export function renderBulletin(
   }
   // Flou acceptable en pixels de la photo : (diagonale / 1500) × 1500 / grand côté (camera/optics.ts, PHOTO_LONG_SIDE).
   const limitPx = sensorMmToPixels(bulletin.blurMm, extra.longSideMm);
-  // Bougé de la main (version 1.0.136) : au point visé, sur la photo, et en moyenne au centre à ces réglages ; au-delà du
+  // Bougé de la main (version 1.1.0) : au point visé, sur la photo, et en moyenne au centre à ces réglages ; au-delà du
   // flou acceptable, la ligne ouvre la fiche MVT-02. Le flou mesuré est aussi en attribut (data-px), pour la routine.
   const shake = bulletin.shake;
   if (shake.kind === "hand") {

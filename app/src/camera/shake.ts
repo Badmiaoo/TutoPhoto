@@ -1,4 +1,4 @@
-// Bougé de la main (MVT-02 ; version 1.0.136 ; docs/specifications/bouge-main.md). Sans rendu : les tests rapides
+// Bougé de la main (MVT-02 ; version 1.1.0 ; docs/specifications/bouge-main.md). Sans rendu : les tests rapides
 // l'essaient (app/tests/shake.test.ts).
 //
 // - Amplitude : angles moyens du critère I (forme d'onde WB-H, masse totale de 600 g ou plus) de la norme CIPA

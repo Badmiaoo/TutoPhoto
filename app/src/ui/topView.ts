@@ -53,7 +53,7 @@ interface TopViewElements {
   back: HTMLButtonElement;
   map: SVGSVGElement;
   note: HTMLElement;
-  /** Case « Sur trépied », son libellé (le parent de la case) et sa phrase (version 1.0.136, bougé de la main). */
+  /** Case « Sur trépied », son libellé (le parent de la case) et sa phrase (version 1.1.0, bougé de la main). */
   tripod: HTMLInputElement;
   tripodLabel: HTMLElement;
   tripodNote: HTMLElement;
@@ -119,7 +119,7 @@ export class TopView {
     this.draw();
   }
 
-  /** Case « Sur trépied » recopiée du réglage (version 1.0.136). */
+  /** Case « Sur trépied » recopiée du réglage (version 1.1.0). */
   syncTripod(): void {
     this.el.tripod.checked = this.tripod.get();
   }
@@ -172,7 +172,7 @@ export class TopView {
     el.back.textContent = tr("moveBack");
     el.back.setAttribute("aria-label", tr("moveBackLabel"));
     (el.forward.parentElement as HTMLElement).hidden = !this.expanded;
-    // Case « Sur trépied » (version 1.0.136) : toujours visible, même repliée ; sa phrase, avec la carte.
+    // Case « Sur trépied » (version 1.1.0) : toujours visible, même repliée ; sa phrase, avec la carte.
     el.tripodLabel.lastChild!.textContent = ` ${tr("tripodLabel")}`;
     el.tripodNote.textContent = tr("tripodNote");
     el.tripod.checked = this.tripod.get();

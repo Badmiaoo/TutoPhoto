@@ -15,7 +15,7 @@
 // Bulletin (camera/bulletin.ts, ui/challenges.ts) : un par vue, de la géométrie de la scène à l'instant de la vue et des
 // mesures de sa photo ; sa ligne « bruit » est mesurée sur la photo, au point visé (Sujet 50 du plan de corrections,
 // version 0.4.20), et ne dépend plus de l'indicateur d'équilibre.
-// Bougé de la main (MVT-02 ; version 1.0.136 ; camera/shake.ts) : à main levée, une graine par prise, tirée au premier
+// Bougé de la main (MVT-02 ; version 1.1.0 ; camera/shake.ts) : à main levée, une graine par prise, tirée au premier
 // appui d'une rafale, ou à la fin du compte du retardateur ; chaque vue d'une rafale couvre sa fenêtre du même chemin,
 // à partir de l'écart de son instant à celui de la première vue. Sur trépied, ou au retardateur du défi SIT-28 (appareil
 // posé pendant le compte), rien n'est tiré et l'appareil ne bouge pas. La loupe reprend la graine de sa vue.
@@ -804,7 +804,7 @@ export class Shutter {
     this.dropLoupe();
     this.view++;
     const { photo, settings, focusMode, areaMode, focusLocked, target, frame } = shot;
-    // Tenue de l'appareil (version 1.0.136) : à main levée, sur trépied, ou posé au retardateur du défi SIT-28.
+    // Tenue de l'appareil (version 1.1.0) : à main levée, sur trépied, ou posé au retardateur du défi SIT-28.
     const hold: MessageKey = shot.request.shake ? "holdHand" : shot.bulletin.shake.kind === "rested" ? "holdRested" : "holdTripod";
     this.setImage(photo.url, photo.width, photo.height);
     // « Enregistrer la photo » enregistre la photo montrée, celle à comparer comprise.

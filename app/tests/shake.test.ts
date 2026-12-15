@@ -1,4 +1,4 @@
-// Tests rapides du bougé de la main (camera/shake.ts ; version 1.0.136 ; docs/specifications/bouge-main.md, « Essais »).
+// Tests rapides du bougé de la main (camera/shake.ts ; version 1.1.0 ; docs/specifications/bouge-main.md, « Essais »).
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { assertClose } from "./approx";

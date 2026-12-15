@@ -59,7 +59,7 @@ export interface RoutineAccess {
    */
   reset(changes?: Partial<Settings>): void;
   pose(): RoutinePose;
-  /** Graine du bougé de la main de chaque prise suivante (camera/shake.ts, forceSeed ; version 1.0.136) ; null : tirée. */
+  /** Graine du bougé de la main de chaque prise suivante (camera/shake.ts, forceSeed ; version 1.1.0) ; null : tirée. */
   shakeSeed(seed: number | null): void;
 }
 

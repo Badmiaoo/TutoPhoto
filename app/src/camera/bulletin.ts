@@ -169,7 +169,7 @@ export type NoiseReading =
   | { kind: "unknown" };
 
 /**
- * Bougé de la main de la vue (camera/shake.ts ; version 1.0.136) : sur trépied ; appareil posé pendant le retardateur du
+ * Bougé de la main de la vue (camera/shake.ts ; version 1.1.0) : sur trépied ; appareil posé pendant le retardateur du
  * défi SIT-28 ; ou à main levée, flou de bougé au point visé sur la photo et flou moyen attendu au centre à ces réglages,
  * en pixels de la photo.
  */

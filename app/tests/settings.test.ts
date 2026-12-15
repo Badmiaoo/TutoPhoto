@@ -69,7 +69,7 @@ function assertInitial(settings: Readonly<Settings>, what: string): void {
       previewNoise: true,
       previewDepthOfField: true,
       previewBalance: true,
-      // Tenue de l'appareil, non mémorisée (version 1.0.136) : à main levée.
+      // Tenue de l'appareil, non mémorisée (version 1.1.0) : à main levée.
       tripod: false,
       grid: "none",
       reviewDisplay: "photo",

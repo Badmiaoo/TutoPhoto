@@ -234,7 +234,7 @@ const messages = {
   bulletinNoise: "Bruit au point visé, sur la photo :",
   bulletinNoiseClipped: "hautes lumières écrêtées, pas de rapport signal/bruit",
   bulletinNoiseUnknown: "non mesuré",
-  // Bougé de la main (version 1.0.136 ; camera/shake.ts).
+  // Bougé de la main (version 1.1.0 ; camera/shake.ts).
   bulletinShake: "Flou de bougé au point visé :",
   bulletinShakeMean: "en moyenne {m} px au centre à ces réglages (main moyenne de la norme CIPA, approximation)",
   bulletinShakeTripod: "Flou de bougé : aucun, sur trépied (ni vent, ni appui sur le déclencheur, ni vibrations simulés)",

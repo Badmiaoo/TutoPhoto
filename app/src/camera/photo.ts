@@ -28,7 +28,7 @@
 //   sa ligne « bruit » (camera/bulletin.ts). La valeur est lue dans la somme des rendus, divisée par leur nombre et
 //   multipliée par l'exposition, comme la finition la reçoit avant le bruit, mais sans son lissage, qui ne fait que
 //   mêler des pixels voisins. La loupe, fenêtre de la photo, n'a pas cette mesure.
-// - Bougé de la main (MVT-02 ; version 1.0.136 ; docs/specifications/bouge-main.md) : à main levée, chaque rendu tourne
+// - Bougé de la main (MVT-02 ; version 1.1.0 ; docs/specifications/bouge-main.md) : à main levée, chaque rendu tourne
 //   l'appareil de l'angle du chemin du bougé à son instant (camera/shake.ts), autour de la pupille. La rotation est mise
 //   dans la projection gelée (vue × rotation × projection), ce qui revient à tourner l'appareil sans toucher à son
 //   orientation : le viseur la retrouve telle quelle après la photo. La place de l'œil sur le disque d'ouverture suit

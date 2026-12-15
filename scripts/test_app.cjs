@@ -1863,7 +1863,7 @@ async function runProfile(browser, name, base, say, report) {
     const fresh = step.fresh;
     sim.fresh = false;
     if (fresh) return;
-    // Sur trépied par défaut (version 1.0.136) : les contrôles des photos ne dépendent pas d'un tirage du bougé de la
+    // Sur trépied par défaut (version 1.1.0) : les contrôles des photos ne dépendent pas d'un tirage du bougé de la
     // main ; l'étape « bouge » remet l'appareil à main levée, graine posée.
     await page.evaluate(
       (changes) => {
@@ -2918,7 +2918,7 @@ async function runProfile(browser, name, base, say, report) {
       },
     },
     {
-      // Bougé de la main (MVT-02 ; version 1.0.136 ; app/src/camera/shake.ts, docs/specifications/bouge-main.md) : à
+      // Bougé de la main (MVT-02 ; version 1.1.0 ; app/src/camera/shake.ts, docs/specifications/bouge-main.md) : à
       // main levée aux réglages de départ, la ligne du bulletin, la légende, et l'orientation du viseur rendue après la
       // photo ; au 200 mm à 1/8 s (f/22, ISO 100), le flou moyen de 23,3 px, « au-delà » et la fiche MVT-02, une photo
       // nettement moins nette que sur trépied, aux mêmes réglages ; sur trépied, « aucun ».
