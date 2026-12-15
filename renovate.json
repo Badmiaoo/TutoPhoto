@@ -4,5 +4,12 @@
   "automerge": true,
   "automergeStrategy": "merge-commit",
   "rebaseWhen": "conflicted",
-  "prHourlyLimit": 0
+  "prHourlyLimit": 0,
+  "packageRules": [
+    {
+      "description": "The workflows of the claude-kit package are updated in the package's own repository, and reach this one when the package is installed again.",
+      "matchFileNames": [".github/workflows/kit-*.yml"],
+      "enabled": false
+    }
+  ]
 }
