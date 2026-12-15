@@ -1,0 +1,32 @@
+# Yours: the package puts this file in a repository that has none, and never replaces it.
+# The tools come from .claude/kit/prepare.sh; add the hooks of your own languages below.
+repos:
+  - repo: local
+    hooks:
+      # gitleaks reads the files pre-commit hands it, staged or not, so a secret is found by
+      # `pre-commit run --files` as well as at a commit; gitleaks' own hook reads the index only.
+      # `gitleaks dir` reads one path, hence the links: one run over exactly the files handed.
+      # A `.gitleaks.toml` at the root is honoured; `gitleaks:allow` at the end of a line marks a
+      # false positive.
+      - id: gitleaks
+        name: gitleaks
+        language: system
+        entry: >-
+          bash -c 'root=$PWD; tmp=$(mktemp -d) || exit 1; trap "rm -rf -- \"$tmp\"" EXIT;
+          for file in "$@"; do
+          mkdir -p "$tmp/$(dirname "$file")" && ln -s "$root/$file" "$tmp/$file" || exit 1;
+          done;
+          config=(); if [ -f "$root/.gitleaks.toml" ]; then config=(--config "$root/.gitleaks.toml"); fi;
+          cd "$tmp" && gitleaks dir --redact --verbose --no-banner --follow-symlinks
+          "${config[@]}" .' --
+      - id: shellcheck
+        name: shellcheck
+        entry: shellcheck
+        language: system
+        types: [shell]
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: check-added-large-files
+      - id: check-merge-conflict
+      - id: check-shebang-scripts-are-executable

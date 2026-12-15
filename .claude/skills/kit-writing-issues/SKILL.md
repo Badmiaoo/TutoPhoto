@@ -1,0 +1,40 @@
+---
+name: kit-writing-issues
+description: Writes a GitHub issue to the package's minimal template - a "scope: action" title, then what was observed, what is expected and the acceptance criteria - shows it, and files it only once the user agrees. Use when asked to write, draft, propose, create or reword an issue or a ticket, and when a finding wider than the current change deserves one.
+---
+
+# Writing an issue
+
+An issue is proposed, never filed unasked: show the text and wait for the user's go (`core.md`,
+Confirm first). An exploitable security weakness never goes in an issue (`CLAUDE.md`).
+
+## The text
+
+- Title: `<scope>: <action>`, the scope being the part of the repository concerned and the action
+  starting with a verb, as in `installer: refuse a target that is not a git repository`.
+- Body, in Markdown, in the language of the repository's other issues, else the user's:
+
+  ```markdown
+  ## Observed
+  <what happens today, where it was seen (`path:line`, a command and its output), since when>
+
+  ## Expected
+  <what should happen instead, and why it matters>
+
+  ## Acceptance criteria
+  - [ ] <a check someone can run, with its expected result>
+  ```
+
+- Add `## Leads` only for a cause or a fix you can back with evidence, and `## Links` for the pull
+  requests, issues or pages it depends on. No section stays empty.
+- One issue, one subject: a second finding gets its own issue. Each criterion can fail: "works
+  well" is not one.
+- No secret, token, personal data or internal host name in the text.
+
+## Filing it
+
+1. Search the open issues for the same subject first, and propose a comment on the existing one
+   instead of a duplicate.
+2. Once the user agrees, write the body to a file and create the issue as
+   `.claude/reference/github.md` says. Give back its number and URL.
+3. A `TODO`, `FIXME` or `HACK` the change leaves carries that number: `# TODO(#123): ...`.

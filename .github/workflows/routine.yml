@@ -1,6 +1,6 @@
 name: Routine de test du site
 
-# La routine scripts/test_app.cjs (ordinateur, Android, iPhone, WebGL 1 ; CLAUDE.md) sur chaque pull request : un job
+# La routine scripts/test_app.cjs (ordinateur, Android, iPhone, WebGL 1 ; .claude/rules/project.md) sur chaque pull request : un job
 # par profil, en parallèle, pour le scénario du simulateur ; un job pour les pages seules. Sur la machine de Claude, les
 # quatre profils à la suite occupaient tous les cœurs pendant 53 minutes (mesuré le 11 novembre 2026, version 0.3.53).
 #
@@ -15,8 +15,12 @@ name: Routine de test du site
 # pour un job de matrice sauté par sa condition, et sous quel nom, ni ce que vaut le résultat d'une matrice dont un seul job échoue (github-actions-needs-result), les pages lues ne le disent pas. Ainsi, les cinq jobs
 # « routine (…) » rendent toujours un contrôle à leur nom, et peuvent être requis par une règle de la branche main :
 # un réglage de Julien. Un lancement à la main (workflow_dispatch) joue tout.
+#
+# A draft plays nothing: the routine runs once the pull request is ready, then at each commit pushed to it
+# (.claude/rules/workflows.md). The jobs still report, with their steps skipped.
 on:
   pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
   workflow_dispatch: # relance à la main
 
 permissions:
@@ -54,10 +58,17 @@ jobs:
         # Noms de fichiers séparés par un octet nul (-z), lus sans être insérés dans la commande ; sans la détection des
         # renommages (--no-renames), qui ne donnerait que le nom d'arrivée d'un fichier sorti de app/ (relecture de la
         # version 0.4.19, R4).
+        env:
+          DRAFT: ${{ github.event.pull_request.draft }}
         run: |
           if [ "$GITHUB_EVENT_NAME" != "pull_request" ]; then
             echo "Lancement à la main : scénario et pages."
             { echo "scenario=true"; echo "pages=true"; } >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          if [ "$DRAFT" = "true" ]; then
+            echo "Pull request en brouillon : rien ne joue."
+            { echo "scenario=false"; echo "pages=false"; } >> "$GITHUB_OUTPUT"
             exit 0
           fi
           git diff -z --no-renames --name-only HEAD^1 HEAD > "$RUNNER_TEMP/fichiers"

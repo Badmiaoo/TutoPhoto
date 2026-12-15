@@ -1171,7 +1171,7 @@ dialog fieldset label {
 }
 
 /* Mise en page sur téléphone (Sujet 42 du plan de corrections de l'audit, version 0.4.10 ; constats INT-04, INT-12,
-   INT-03, INT-11, INT-17 et INT-20 de docs/audit/interface.md ; choix : docs/propositions.md, section 5, « Mise en page
+   INT-03, INT-11, INT-17 et INT-20 de docs/audit/interface.md ; choix : git show e3ed4f6:docs/propositions.md, section 5, « Mise en page
    sur téléphone »). Le viseur prend la hauteur que lui laissent l'en-tête et le panneau ; ces deux hauteurs ne dépendent
    plus des textes (réglages, défi choisi, consigne), et le cadre ne change plus de taille ni de sens quand un libellé
    s'allonge. Mesuré dans Chromium avant la correction, fenêtre de 412 × 839 px (Pixel 7 émulé), police de la CI : choisir

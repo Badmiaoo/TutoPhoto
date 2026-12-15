@@ -290,11 +290,11 @@ const PROFILES = {
 // Erreurs admises par le contrôle « aucune erreur de la page ni de la console » (INT-06 de l'audit, version 0.3.64) :
 // des expressions régulières, essayées sur le texte relevé (« page : … » ou « console : … »). La liste est partie de
 // zéro. Une erreur n'y entre qu'avec sa cause établie, sans rapport avec un défaut, sa raison écrite ici et le choix
-// noté dans docs/propositions.md.
+// noté dans git show e3ed4f6:docs/propositions.md.
 //
 // - « échec injecté par la routine » : erreur levée par la routine elle-même, dans canvas.toBlob, pour le contrôle
 //   « photo en échec après une bonne photo » (version 0.3.71) ; le simulateur la journalise comme toute erreur du
-//   calcul qui n'est pas un refus (app/src/ui/shutter.ts, report). Choix noté dans docs/propositions.md, section 5,
+//   calcul qui n'est pas un refus (app/src/ui/shutter.ts, report). Choix noté dans git show e3ed4f6:docs/propositions.md, section 5,
 //   « Écran de revue, loupe et retardateur (Sujet 11) ».
 const ADMITTED_ERRORS = [/échec injecté par la routine/];
 

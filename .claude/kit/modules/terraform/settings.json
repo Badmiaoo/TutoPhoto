@@ -1,0 +1,67 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(terraform fmt *)",
+      "Bash(terraform validate *)",
+      "Bash(tflint *)"
+    ],
+    "ask": [
+      "Bash(terraform apply *)",
+      "Bash(terraform destroy *)",
+      "Bash(terraform import *)",
+      "Bash(terraform refresh *)",
+      "Bash(terraform taint *)",
+      "Bash(terraform untaint *)",
+      "Bash(terraform force-unlock *)",
+      "Bash(terraform test *)",
+      "Bash(terraform state *)",
+      "Bash(terraform workspace new *)",
+      "Bash(terraform workspace delete *)"
+    ],
+    "deny": [
+      "Read(~/.terraform.d/credentials.tfrc.json)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3",
+            "args": [
+              "-I",
+              "-c",
+              "import os, runpy, sys; p = sys.argv[1]; os.path.isfile(p) or sys.exit(0); sys.argv = sys.argv[1:]; runpy.run_path(p, run_name='__main__')",
+              "${CLAUDE_PROJECT_DIR}/.claude/hooks/kit-run-hook.py",
+              "kit-terraform-guard.py"
+            ],
+            "if": "Bash(*terraform*)",
+            "timeout": 30,
+            "onFailure": "block"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3",
+            "args": [
+              "-I",
+              "-c",
+              "import os, runpy, sys; p = sys.argv[1]; os.path.isfile(p) or sys.exit(0); sys.argv = sys.argv[1:]; runpy.run_path(p, run_name='__main__')",
+              "${CLAUDE_PROJECT_DIR}/.claude/hooks/kit-run-hook.py",
+              "kit-terraform-fmt.py"
+            ],
+            "timeout": 60
+          }
+        ]
+      }
+    ]
+  }
+}

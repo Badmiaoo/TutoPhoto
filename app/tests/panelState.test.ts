@@ -2,7 +2,7 @@
 // Sujet 52 du plan de corrections, refonte 7 du rapport d'architecture, constat ARC-02 de l'audit). Ce qui est attendu :
 // les écritures que disent les commentaires du module (la correction comme l'affiche le Z 6, l'ouverture avec le point
 // d'après la décision D5, le résumé de la photo) ; la virgule des autres valeurs décimales, poses longues et IL compris
-// (docs/propositions.md, « Fiches d'exposition : des exercices jouables à la lettre », choix 1) ; et
+// (git show e3ed4f6:docs/propositions.md, « Fiches d'exposition : des exercices jouables à la lettre », choix 1) ; et
 // docs/camera-physique.md, « Modes d'exposition, correction et ISO auto » : le calcul par indices des échelles, son
 // exemple et celui de la légende de la photo, que la photo suit les réglages que retient l'appareil. Le reste de ce que
 // l'appareil retient est testé dans tests/exposureModes.test.ts.

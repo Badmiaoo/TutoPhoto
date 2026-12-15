@@ -291,8 +291,8 @@ test("SIT-06 : le chien dans le cadre, net et figé", () => {
   assert.deepEqual(ok(run(1 / 1000, 0)), [["runnerInFrame", true], ["runnerSharp", true], ["runnerFrozen", true]]);
   assert.deepEqual(ok(run(1 / 500, 0)), [["runnerInFrame", true], ["runnerSharp", true], ["runnerFrozen", false]]);
   // Chien hors du cadre (x = 50 × 5 / 8 ≈ 31 mm) : ni dans le cadre, ni net. Le critère « figé » n'est pas jugé ici :
-  // qu'il réussisse alors est un défaut connu (constat B17 de la relecture de la version 0.3.68, « Défauts connus »
-  // de docs/etat-des-travaux.md), que ce test ne fige pas.
+  // qu'il réussisse alors est un défaut connu (constat B17 de la relecture de la version 0.3.68, issues « defaut »
+  // du dépôt), que ce test ne fige pas.
   const outside = run(1 / 1000, 5);
   assert.deepEqual(outside.slice(0, 2).map((c) => [c.key, c.ok]), [["runnerInFrame", false], ["runnerSharp", false]]);
   // Sans le chien dans les mesures : rien ne passe.

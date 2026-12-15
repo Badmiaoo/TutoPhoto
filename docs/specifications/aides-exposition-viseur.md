@@ -1,6 +1,6 @@
 # Spécification : alerte des zones sous-exposées, histogramme en direct, zébrures (MES-06, MES-07)
 
-Réduite le 12 décembre 2026 (version 1.0.134) à ce que la mise en œuvre demande, d'après la spécification de la version 0.4.33 et son dossier de sources, relus à la source le 5 décembre 2026 ; textes complets : `git show 1a7a001:docs/specifications/aides-exposition-viseur.md` et `git show 1a7a001:docs/dossiers/viseur-aides.md` (citations, adresses des pages, calculs). Cadre : le recadrage du 5 décembre 2026 (un seul boîtier, l'EOS R50 ; approximation permise si l'écran la dit). Une version par fonction visible ; les choix de la mise en œuvre vont dans `docs/propositions.md`.
+Réduite le 12 décembre 2026 (version 1.0.134) à ce que la mise en œuvre demande, d'après la spécification de la version 0.4.33 et son dossier de sources, relus à la source le 5 décembre 2026 ; textes complets : `git show 1a7a001:docs/specifications/aides-exposition-viseur.md` et `git show 1a7a001:docs/dossiers/viseur-aides.md` (citations, adresses des pages, calculs). Cadre : le recadrage du 5 décembre 2026 (un seul boîtier, l'EOS R50 ; approximation permise si l'écran la dit). Une version par fonction visible ; les choix de la mise en œuvre sont posés à Julien, et ses réponses vont dans `docs/historique.md`.
 
 ## Ce qui existe
 
@@ -8,7 +8,7 @@ L'écran de revue a, depuis la version 0.3.57, trois affichages par « Infos » 
 
 ## Livraison 1 : alerte des zones sous-exposées (faite, version 1.0.135)
 
-Faite à la version 1.0.135, d'après la décision de Julien du 5 décembre 2026 (« le but est d'avoir un effet visuelle pour apprendre », `docs/historique.md`) et le guide du Sony A7 III ([sony-a7iii-switching-display-fr](https://helpguide.sony.net/ilc/1720/v1/fr/contents/TP0001662878.html), relu le 12 décembre 2026 : ni seuil, ni rythme, ni couleur). Ce qu'elle fait : `docs/fonctionnel.md` et la fiche MES-07 ; les choix : `docs/propositions.md`, version 1.0.135 ; le texte de la spécification : `git show 1a7a001:docs/specifications/aides-exposition-viseur.md`.
+Faite à la version 1.0.135, d'après la décision de Julien du 5 décembre 2026 (« le but est d'avoir un effet visuelle pour apprendre », `docs/historique.md`) et le guide du Sony A7 III ([sony-a7iii-switching-display-fr](https://helpguide.sony.net/ilc/1720/v1/fr/contents/TP0001662878.html), relu le 12 décembre 2026 : ni seuil, ni rythme, ni couleur). Ce qu'elle fait : `docs/fonctionnel.md` et la fiche MES-07 ; les choix : `git show e3ed4f6:docs/propositions.md`, version 1.0.135 ; le texte de la spécification : `git show 1a7a001:docs/specifications/aides-exposition-viseur.md`.
 
 ## Livraison 2 : histogramme en direct dans le viseur (après le Sujet 40)
 
@@ -23,4 +23,4 @@ Faite à la version 1.0.135, d'après la décision de Julien du 5 décembre 2026
 
 ## Livraison 3 : zébrures (à trancher)
 
-Le manuel de l'EOS R50 ne décrit ses zébrures qu'en vidéo (« Réglages zébrures », [canon-eos-r50-zebra-fr](https://cam.start.canon/fr/C011/manual/html/UG-05_Shooting-2_0140.html)) : en photo, l'EOS R50 n'en a pas. Seul le Sony A6000, dont TutoPhoto ne garde que les noms, a des zébrures en photo (« Rayons diagon. », niveaux 70 à 100+), sans source qui relie un niveau IRE à une valeur de pixel. Deux voies, à choisir et à noter dans `docs/propositions.md` à la mise en œuvre : pas de zébrures (fidèle à l'EOS R50) ; ou des zébrures avec les noms de Sony seulement, après le Sujet 40, échelle IRE posée par TutoPhoto (0 au noir, 100 au blanc), dite à l'écran comme une approximation.
+Le manuel de l'EOS R50 ne décrit ses zébrures qu'en vidéo (« Réglages zébrures », [canon-eos-r50-zebra-fr](https://cam.start.canon/fr/C011/manual/html/UG-05_Shooting-2_0140.html)) : en photo, l'EOS R50 n'en a pas. Seul le Sony A6000, dont TutoPhoto ne garde que les noms, a des zébrures en photo (« Rayons diagon. », niveaux 70 à 100+), sans source qui relie un niveau IRE à une valeur de pixel. Deux voies, à faire choisir par Julien à la mise en œuvre : pas de zébrures (fidèle à l'EOS R50) ; ou des zébrures avec les noms de Sony seulement, après le Sujet 40, échelle IRE posée par TutoPhoto (0 au noir, 100 au blanc), dite à l'écran comme une approximation.

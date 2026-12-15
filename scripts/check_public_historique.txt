@@ -1,5 +1,5 @@
 # Tolérances de scripts/check_public.py : des problèmes déjà publiés, que le contrôle ne signale plus.
-# L'historique publié ne se réécrit pas (CLAUDE.md, docs/publication.md) : un problème poussé sur GitHub y reste, et
+# L'historique publié ne se réécrit pas (.claude/rules/project.md, docs/publication.md) : un problème poussé sur GitHub y reste, et
 # arrêterait la CI de toutes les pull requests suivantes. Une ligne par tolérance : l'empreinte complète du commit,
 # l'endroit (« message » : son message ; « ajout » : les lignes qu'il ajoute et les chemins des fichiers qu'il
 # introduit ; « identité » : les noms et les adresses de son auteur et de son committer), puis le type de problème,

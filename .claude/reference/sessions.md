@@ -1,0 +1,21 @@
+# Sessions and versions
+
+The rules are in the core (Confirm first, Sessions). This memo holds the cycle a cloud session follows; in a terminal, the user drives it.
+
+## One pull request, one version
+- One subject at a time: a branch and a pull request per subject, opened as a draft with the first commit, so that nothing started stays on the machine only.
+- Each merged pull request is a version. Its section heads `CHANGELOG.md`, as `## [X.Y.Z] - YYYY-MM-DD`, in a few lines: what changes for the user, what was verified.
+- The workflow `.github/workflows/kit-version.yml` refuses a pull request whose version already has a tag. At the merge it puts the tag `vX.Y.Z` and publishes the release: a cloud session cannot push a tag.
+- Each pull request rewrites `docs/STATE.md`, short: where things stand, the work queue, what waits for the user. One state, no story: it must be enough to resume from a new session with the repository alone.
+
+## Merging, in a cloud session only
+- The checks do not run on a draft: push work in progress there at no cost. When the pull request is complete, bring its branch up to date with the default branch and mark it ready: that starts the checks, once.
+- Merge your own pull request once CI is green on its last commit, with a merge commit, never a squash, then check that the tag of the version is there (skill `kit-opening-pull-requests`).
+- A choice that changes what the user gets is theirs: ask it in the session, as a question with choices, your recommendation first. It suspends only the work that depends on it, and a pull request that holds such a choice is not merged before the answer.
+
+## The next session
+- After each merge the work restarts from a new session, from `docs/STATE.md`: a long conversation rereads all of itself at every action.
+- If the user is there, tell them to run `/clear`. Otherwise create the next session yourself, with the same model, and the instruction to resume from `docs/STATE.md`.
+- Each session sets an hourly wake-up, which does nothing while the work advances or a question waits for the user, and removes it at the end.
+- A session archives itself, last, when everything is done: version merged and its tag read, next session created, wake-up removed, nothing unpushed, no question left without an answer. A session that works or waits for an answer does not archive itself.
+- Depth limit: a session at depth 8 can create no session and set no wake-up. The session at depth 7 has the next one created by the starting session of the chain, which it unarchives first; if that is refused, it asks the user.

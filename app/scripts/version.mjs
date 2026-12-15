@@ -1,6 +1,6 @@
 // Version du site : le numéro X.Y.Z du premier titre de version de CHANGELOG.md (constat ARC-12 de l'audit,
 // version 0.3.59). Sur une pull request, c'est la version à venir ; sur main, la version publiée : le tag n'est posé
-// qu'après la fusion (.github/workflows/tag.yml).
+// qu'après la fusion (.github/workflows/kit-version.yml).
 //
 // Un seul lecteur pour les deux constructions : vite.config.ts le donne au simulateur (option « define »),
 // build-pages.mjs l'écrit dans le pied de l'accueil. Sa déclaration de types, pour vite.config.ts, est dans

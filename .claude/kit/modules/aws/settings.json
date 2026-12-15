@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "ask": [
+      "Bash(aws * create-*)",
+      "Bash(aws * put-*)",
+      "Bash(aws * delete-*)",
+      "Bash(aws * update-*)",
+      "Bash(aws * remove-*)",
+      "Bash(aws * rm *)",
+      "Bash(aws * send-command*)",
+      "Bash(aws * invoke*)"
+    ]
+  }
+}

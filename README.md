@@ -8,7 +8,7 @@ Le site : https://badmiaoo.github.io/TutoPhoto/ (accueil et fiches ; le simulate
 
 - Une scène de parc en 3D de synthèse ; un seul boîtier simulé, un hybride à capteur APS-C (celui du Canon EOS R50), avec les noms de Canon, de Nikon ou de Sony au choix ; 180 fiches (173 notions, 7 situations) ; cinq défis. Ce que fait le site : [docs/fonctionnel.md](docs/fonctionnel.md).
 - Les fiches portent « en relecture » tant que Julien ne les a pas relues.
-- La V1 est close (version 1.0.0) ; le cadre de la V2 : [docs/cadrage.md](docs/cadrage.md) ; où on en est et ce qui vient : [docs/etat-des-travaux.md](docs/etat-des-travaux.md) ; chaque version : [CHANGELOG.md](CHANGELOG.md).
+- La V1 est close (version 1.0.0) ; le cadre de la V2 : [docs/cadrage.md](docs/cadrage.md) ; où on en est et ce qui vient : [docs/STATE.md](docs/STATE.md) ; chaque version : [CHANGELOG.md](CHANGELOG.md).
 
 ## Contenu du dépôt
 
@@ -19,8 +19,8 @@ Le site : https://badmiaoo.github.io/TutoPhoto/ (accueil et fiches ; le simulate
 | `app/` | Le site : TypeScript, Babylon.js, Vite ; la scène 3D et ses crédits dans `app/public/scenes/` ([docs/architecture.md](docs/architecture.md)) |
 | `scripts/` | Contrôles du référentiel, des scènes, du dépôt public et du changelog ; routine de test du site construit ([docs/outillage.md](docs/outillage.md)) |
 | `schemas/` | Schémas JSON de `data/` et des manifestes de scène |
-| `docs/` | Cadre, état, décisions et choix, documentation technique et fonctionnelle, spécifications des fonctions à venir, questions ouvertes, essais à faire |
-| `CLAUDE.md` | Règles de travail |
+| `docs/` | Cadre, état, décisions, documentation technique et fonctionnelle, spécifications des fonctions à venir, essais à faire ; les questions ouvertes et les défauts connus sont des issues GitHub |
+| `CLAUDE.md`, `.claude/` | Règles de travail : celles du paquet claude-kit, et celles du projet dans `.claude/rules/project*.md` |
 | `CHANGELOG.md` | Versions et tags |
 | `LICENSE`, `LICENSES/` | Textes des licences |
 

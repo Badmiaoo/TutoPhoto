@@ -12,7 +12,7 @@
 // sinon ce que l'on compare tient au hasard ou à l'horloge), et comparer.
 // Prérequis : Playwright et son Chromium, installés hors du dépôt, comme pour la routine (scripts/test_app.cjs).
 //
-// Méthode (docs/etat-des-travaux.md, « Comparer deux constructions » ; versions 0.3.87 et 0.3.88) : fenêtre de
+// Méthode (versions 0.3.87 et 0.3.88) : fenêtre de
 // 1280 × 800, densité 1 ; horloge figée (performance.now constant : personnages immobiles, photo jamais coupée par le
 // plafond de 5 s) ; Math.random à graine fixe, remise avant chaque déclenchement ; tampon de dessin conservé pour lire
 // le viseur. Le parcours (55 relevés depuis la version 0.4.22, 45 avant) : chargement, aperçu du bruit coupé (le bruit

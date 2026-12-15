@@ -16,14 +16,14 @@ Les décisions de Julien encore en vigueur, datées et citées ; rien d'autre (`
 ## Méthode de travail
 
 - **13 novembre 2026** : aucun sujet commencé ne reste sur la machine de Claude ; chaque pull request fusionnée contient ce qu'il faut pour reprendre d'une session neuve.
-- **15 novembre 2026** : les questions à Julien se posent dans la session, par des questions à choix. Claude décide sans l'attendre, et Julien confirme ou annule après coup. Après chaque fusion, en son absence, Claude crée la session suivante.
+- **15 novembre 2026** : les questions à Julien se posent dans la session, par des questions à choix. Après chaque fusion, en son absence, Claude crée la session suivante.
 - **15 novembre 2026** (D14) : « Continue avec tes propres testes, tu me feras un fichiers avec la liste des testes a faire faire que je ferais faire et que je te donnerais pour ajuster. Mais c'est pas bloquant. » (`docs/tests-a-faire-faire.md`).
-- **15 novembre 2026** (D12, D13) : mise en page sur téléphone et notices de licence laissées au choix de Claude (« Tu va devoir être autonome sur ce sujet et prendre les meilleurs décision. »).
 - **19 novembre 2026** : « Tu continues sur le même model, une session par sujets avec la relance horaire et tu continues tant que on a pas fini tous les sujets » ; une session de profondeur 0 recrée la chaîne quand la limite de profondeur est atteinte.
 - **28 novembre 2026** : « Archive automatiquement les conversations de cette suite uniquement quand elles sont finies ».
-- **28 novembre 2026** : le modèle des sessions est celui d'avant le 24 novembre 2026 (nom non écrit dans le dépôt).
-- **5 décembre 2026** : niveau d'effort « high », « max » pour une tâche difficile (remplace les consignes des 20 et 28 novembre).
 - **12 décembre 2026** : nettoyage de la documentation : « Mettons a jours les readme.md, les doc technique et les doc fonctionnelle. Et repartons proprement en ne gardant que les parties pas encore fini ou a venir. » (version 1.0.134).
+- **15 décembre 2026** : le dépôt se plie au paquet claude-kit : « le kit a toujours raison », « les dépôts doivent se plier au kit, pas d'exception, on adapte les dépôts ». Ses règles (`CLAUDE.md`, `.claude/rules/core.md`) remplacent l'ancien `CLAUDE.md` ; ce qui est propre à TutoPhoto est dans `.claude/rules/project*.md`.
+- **15 décembre 2026** : « Claude ne décide pas. Fusion quand la CI est verte uniquement en mode Claude cloud. » Claude ne tranche plus un choix qui change ce que voit le débutant, il pose la question ; hors d'une session cloud, la fusion attend Julien. La page des choix de Claude est retirée (`git show e3ed4f6:docs/propositions.md`). Le niveau d'effort et l'usage des agents sont ceux du paquet (« le kit gagne ! ») ; le modèle des sessions est celui que fixe le paquet (« le kit gagne, on retire aussi »), et ses noms de modèles peuvent figurer dans le dépôt. « Une session par version, qui crée la suivante » reste (« c'est le vrai comportement qu'on veut ») et vit dans le paquet (`.claude/reference/sessions.md`). Sorties de la page, parce que remplacées : du 15 novembre, « Claude décide sans l'attendre » et les délégations D12 et D13 (mise en page sur téléphone, notices de licence : « retire ») ; du 28 novembre, le modèle des sessions ; du 5 décembre, le niveau d'effort.
+- **15 décembre 2026** : le suivi passe par les issues GitHub : les défauts connus et les questions ouvertes sont les issues #272 à #331. Renovate par son application GitHub, avec « la config recommended classic avec auto merge en plus ».
 
 ## La scène et le simulateur
 
@@ -54,6 +54,6 @@ Quatorze questions à choix ; réponses citées (« (R) » : la recommandation d
 9. Les noms affichés par défaut : « Canon ».
 10. D'ici l'essai T21 : « Fiches courtes (Recommandé) ».
 11. Le numéro de version : « 1.0.0 maintenant (Recommandé) ».
-12. Les choix de Claude et les décisions de l'audit en attente : « Tout clore (Recommandé) » : les choix tenus pour acceptés, les décisions tranchées par Claude (`docs/propositions.md`, « Recadrage de la V2 »).
+12. Les choix de Claude et les décisions de l'audit en attente : « Tout clore (Recommandé) » : les choix tenus pour acceptés, les décisions tranchées par Claude (`git show e3ed4f6:docs/propositions.md`, « Recadrage de la V2 »).
 13. Le cadre réécrit (`docs/cadrage.md`) : « Oui, écris et reprends ».
 14. L'effort des sessions : « high, max si difficile (Recommandé) ».

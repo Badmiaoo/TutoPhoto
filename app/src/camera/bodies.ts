@@ -1,10 +1,10 @@
-// Boîtier simulé : un seul, avec le capteur APS-C du Canon EOS R50 (règle de Julien du 5 décembre 2026, CLAUDE.md :
+// Boîtier simulé : un seul, avec le capteur APS-C du Canon EOS R50 (règle de Julien du 5 décembre 2026, .claude/rules/project.md :
 // « Un seul boîtier simulé, avec un capteur APS-C » ; version 1.0.125). Jusqu'à la version 1.0.124, trois boîtiers de
 // référence, un par marque (Nikon Z 6, Sony A6000, Canon EOS R50 ; décision D4 de Julien, 15 novembre 2026,
 // docs/historique.md). Dimensions et définition du capteur (champ de vue, bruit), capacité des photosites et bruit de
 // lecture (bruit), couverture de l'autofocus. Sources dans data/sources.yaml (identifiants entre crochets). Le reste
 // (commandes, termes, réglages par défaut) vient encore du manuel du Nikon Z 6 (décision D3 ; fenêtre « Boîtier simulé ») :
-// docs/propositions.md, version 1.0.125.
+// git show e3ed4f6:docs/propositions.md, version 1.0.125.
 //
 // Capacité : l'EOS R50 n'est pas dans « DxOMark Derived Sensor Characteristics » de William J. Claff
 // [photonstophotos-sensor-characteristics] (page révisée le 15 décembre 2025, relue le 21 novembre 2026) : sa capacité
@@ -75,7 +75,7 @@ export const BODY: Body =
  * et son complément, calculée par Claude ; elle fixe le « 100 % » des loupes du viseur et de l'écran de revue (un pixel
  * de l'image par photosite). Approximation : l'EOS R50 enregistre des images de 6000 × 4000
  * [canon-eos-r50-specifications-fr] ; le calcul (6018 px) les dépasse de 0,3 % sur le grand côté, et TutoPhoto le
- * garde (constat PHY-14 de l'audit ; docs/propositions.md, section 5, « Sources du modèle »).
+ * garde (constat PHY-14 de l'audit ; git show e3ed4f6:docs/propositions.md, section 5, « Sources du modèle »).
  * Le bruit compte les pixels effectifs, pas ceux de l'image : rien de lu ne dit lequel des deux nombres couvre le
  * capteur.
  */
