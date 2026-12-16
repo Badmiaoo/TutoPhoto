@@ -12,6 +12,19 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.0.145] - 2026-12-16
+
+Le dépôt déclare ce qui lui est propre pour ses réglages sur GitHub, et dit comment signaler une faille. Rien ne change pour le débutant. Numérotation : rien n'est ajouté, retiré ou reclassé dans le référentiel, et aucune fonction ne change, donc Z.
+
+### Ajouté
+
+- `.github/repository.json` : la description du dépôt, et les quatre contrôles que `main` exige avant une fusion (`app`, `validate`, `confidentialite`, `description`). Le module `github` du paquet claude-kit lit ce fichier pour régler le dépôt sur GitHub ; jusqu'ici ces contrôles n'étaient écrits que dans le ruleset de `main`.
+- `SECURITY.md` : comment signaler une faille, en privé sur GitHub pour un dépôt public.
+
+### Essais et CI
+
+- En local : `scripts/validate.py`, `scripts/check_public.py --commits all`, `scripts/changelog.py check`.
+
 ## [1.0.144] - 2026-12-15
 
 Renovate ne touche plus aux workflows du paquet claude-kit. Rien ne change pour le débutant. Numérotation : rien n'est ajouté, retiré ou reclassé dans le référentiel, et aucune fonction ne change, donc Z.
@@ -5759,6 +5772,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.0.145]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.144...v1.0.145
 [1.0.144]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.143...v1.0.144
 [1.0.143]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.142...v1.0.143
 [1.0.142]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.141...v1.0.142
