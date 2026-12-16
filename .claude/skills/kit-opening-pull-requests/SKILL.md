@@ -15,8 +15,10 @@ closing one waits for it everywhere (`core.md`, Confirm first).
 2. Commit on your own branch, never on the default branch: one commit, one intent, an imperative
    subject, a body that says why. Branch and commit conventions come from
    `.claude/rules/project.md`; without any, name the branch after the change in a few words.
-3. Push the branch. In a cloud session this needs no go; in a terminal, push when the user asked
-   for it. A refused push says why in its `remote:` lines: read them, and change nothing on the
+3. Run `python3 .claude/kit/leaks.py --commits <default branch>..HEAD`: once pushed, what a commit
+   carries about a person stays in the history. On a finding, rewrite the commit; a later commit
+   that removes it is not enough. Then push the branch. In a cloud session this needs no go; in a
+   terminal, push when the user asked for it. A refused push says why in its `remote:` lines: read them, and change nothing on the
    remote to get through.
 
 ## The pull request

@@ -1,0 +1,16 @@
+- The settings of the repository on GitHub follow the package's target, `.claude/kit/github-target.json`.
+  What is this repository's own is in `.github/repository.json`: its `description`, the `required_checks`
+  of its default branch, and its `collaborators`. The check of the package's own workflow,
+  `.github/workflows/kit-checks.yml`, is required wherever that file is, without being declared.
+- `python3 .claude/kit/github.py audit` reads the settings and says which differ from the target. It
+  writes nothing: run it whenever the question is how the repository is configured.
+- `python3 .claude/kit/github.py apply --go` writes the settings that differ. It is the user's act,
+  from a terminal, with a token that administers the repository: show the audit, and wait for the
+  user's explicit yes (core, Confirm first). In a cloud session the proxy refuses at least the settings
+  of GitHub Actions (`github.md`).
+- A setting GitHub does not offer on this repository, for its plan or its visibility, is reported
+  with GitHub's own message: never work around it.
+- A setting changed on GitHub's site is set back by the next `apply`. To change one for good, change
+  the target in the package, or `.github/repository.json` for what is this repository's own.
+- What `audit` reports "by hand" is a file to add with a pull request (`SECURITY.md`, a license, the
+  gitleaks hook, a Renovate file) or an access to declare: propose it, do not apply it unasked.

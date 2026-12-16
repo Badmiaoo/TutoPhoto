@@ -25,4 +25,5 @@ CLAUDE.md
 .claude/skills/kit-writing-python/SKILL.md
 .claude/skills/kit-writing-shell/SKILL.md
 .claude/skills/kit-writing-tests/SKILL.md
+.github/workflows/kit-checks.yml
 .github/workflows/kit-version.yml

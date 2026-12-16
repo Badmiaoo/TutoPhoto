@@ -1,0 +1,231 @@
+#!/usr/bin/env python3
+"""Refuses what a pull request should not carry about a person: an e-mail address, a phone number,
+a link to a private resource, a local path that shows a user name.
+
+    python3 .claude/kit/leaks.py --commits <base>..<head> | all
+    python3 .claude/kit/leaks.py --tree
+    python3 .claude/kit/leaks.py --pull-request <the JSON file of the GitHub event>
+
+`--commits` reads what each commit of the range adds, the paths it introduces, its message, and the
+name and the address of its author and of its committer: what a commit adds and a later one removes
+stays in the history. `all` is the whole history of the current branch. `--tree` reads the path and
+the text of every file git tracks. `--pull-request` reads the title and the description, which are
+not in git. They can be given together. A secret is not read here: gitleaks does it.
+
+An address is accepted when it is a "noreply" one, or belongs to a domain reserved for examples or
+to one that leads nowhere outside a machine (`.local`, `.localhost`). A file that locks the versions
+of dependencies, such as `package-lock.json`, is not read: it carries the addresses of their authors,
+and nobody writes it by hand.
+Anything else that must stay is written, one per line, in `.github/leaks-allowed.txt`. What a
+commit already published carries cannot be taken back: `.github/leaks-known.txt` lists it, one line
+per commit, place (`identity`, `message` or `added`) and kind, and the check passes over it.
+
+A finding is reported by its place and its kind, never by its text: the log of a run can be public.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+ALLOWED_FILE = '.github/leaks-allowed.txt'
+KNOWN_FILE = '.github/leaks-known.txt'
+PLACES = ('identity', 'message', 'added')
+EMAIL_KIND = 'e-mail address'
+# A GitHub "noreply" address chosen before 18 July 2017 has no number before the login.
+ALLOWED_EMAIL = re.compile(
+    r'^(noreply@anthropic\.com|noreply@github\.com|([0-9]+\+)?[A-Za-z0-9-]+(\[bot\])?@users\.noreply\.github\.com'
+    r'|[^@]+@(example\.(com|org|net)|localhost|[^@]+\.(invalid|example|test|local|localhost)))$',
+    re.IGNORECASE,
+)
+EMAIL = re.compile(r'[A-Za-z0-9._%+\[\]-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}')
+PATTERNS = [
+    ('phone number', re.compile(r'(?<![\w.+-])(?:\+33[\s.]?|0)[1-9](?:[\s.-]?\d{2}){4}(?![\w-])')),
+    ('phone number', re.compile(r'(?<![\w.])\+\d{1,3}[\s.-]?\(?\d{1,4}\)?(?:[\s.-]?\d{2,4}){2,4}(?![\w.])')),
+    # The identifier of a Claude session written alone, without its address, is a link to it.
+    ('link to a private resource', re.compile(
+        r'https?://(claude\.ai/(artifact|chat|project|share)/|claude\.ai/code/(session_|artifact/)'
+        r'|docs\.google\.com/|drive\.google\.com/'
+        r'|(www\.)?dropbox\.com/(s|sh|scl)/|([\w-]+\.)?notion\.(so|site)/)\S*'
+        r'|\bsession_[A-Za-z0-9]{10,}')),
+    ('local path with a user name', re.compile(
+        r'(?:/Users/|/home/(?!user\b|runner\b)|[A-Za-z]:\\Users\\)[A-Za-z0-9._-]+')),
+]
+HUNK = re.compile(r'^@@+ [^@]*?\+(\d+)(?:,\d+)? @@')
+# Written by a package manager from what the dependencies declare about themselves.
+LOCK_FILES = {'package-lock.json', 'npm-shrinkwrap.json', 'yarn.lock', 'pnpm-lock.yaml', 'bun.lock', 'composer.lock',
+              'Gemfile.lock', 'Cargo.lock', 'poetry.lock', 'uv.lock', 'Pipfile.lock', 'go.sum'}
+
+
+def is_lock(path: str) -> bool:
+    return path.rsplit('/', 1)[-1] in LOCK_FILES
+
+
+class Stop(Exception):
+    """An error that ends the run, with what to do."""
+
+
+def git(*args: str) -> str:
+    done = subprocess.run(['git', *args], capture_output=True, check=False)
+    if done.returncode != 0:
+        raise Stop(f'git {args[0]} failed: {done.stderr.decode("utf-8", "replace").strip()}')
+    return done.stdout.decode('utf-8', 'replace')
+
+
+def allowed_texts(root: Path) -> set[str]:
+    file = root / ALLOWED_FILE
+    if not file.is_file():
+        return set()
+    lines = file.read_text(encoding='utf-8').splitlines()
+    return {line.strip() for line in lines if line.strip() and not line.lstrip().startswith('#')}
+
+
+def kinds(text: str, allowed: set[str]) -> list[str]:
+    """The kinds of what a text should not carry, each once, in the order they are found."""
+    found: list[str] = []
+    for match in EMAIL.finditer(text):
+        if not ALLOWED_EMAIL.match(match.group(0)) and match.group(0) not in allowed and EMAIL_KIND not in found:
+            found.append(EMAIL_KIND)
+    for kind, pattern in PATTERNS:
+        if kind not in found and any(match.group(0) not in allowed for match in pattern.finditer(text)):
+            found.append(kind)
+    return found
+
+
+def known_history(root: Path) -> set[tuple[str, str, str]]:
+    """What published commits carry and the repository accepts: (commit, place, kind)."""
+    file = root / KNOWN_FILE
+    known: set[tuple[str, str, str]] = set()
+    if not file.is_file():
+        return known
+    for number, line in enumerate(file.read_text(encoding='utf-8').splitlines(), 1):
+        if not line.strip() or line.lstrip().startswith('#'):
+            continue
+        parts = line.split(None, 2)
+        if len(parts) != 3 or not re.fullmatch(r'[0-9a-f]{40}', parts[0]) or parts[1] not in PLACES:
+            raise Stop(f'{KNOWN_FILE}, line {number}: expected "<the 40 characters of a commit> '
+                       f'<{" | ".join(PLACES)}> <kind>"')
+        known.add((parts[0], parts[1], parts[2].strip()))
+    return known
+
+
+def of_commits(revisions: str, allowed: set[str], known: set[tuple[str, str, str]]) -> list[str]:
+    findings: list[str] = []
+
+    def found(commit: str, place: str, where: str, kind: str) -> None:
+        if (commit, place, kind) not in known:
+            findings.append(f'commit {commit[:10]}, {where}: {kind}')
+
+    # One reading of the history: %x01 before each commit, %x00 between its fields, %x02 after its
+    # message; none of them is in a name, an address or a message. A merge has a header and no patch.
+    log = git('log', '--unified=0', '--no-color', '-p',
+              '--format=%x01%H%x00%an%x00%ae%x00%cn%x00%ce%x00%B%x02', 'HEAD' if revisions == 'all' else revisions)
+    for entry in filter(None, log.split('\x01')):
+        header, _, patch = entry.partition('\x02')
+        commit, author, author_email, committer, committer_email, message = header.split('\x00', 5)
+        for who, name, address in (('author', author, author_email), ('committer', committer, committer_email)):
+            if not ALLOWED_EMAIL.match(address) and address not in allowed:
+                found(commit, 'identity', who, EMAIL_KIND)
+            for kind in kinds(name, allowed):
+                found(commit, 'identity', f'name of the {who}', kind)
+        for kind in kinds(message, allowed):
+            found(commit, 'message', 'message', kind)
+        path, line = '', 0
+        for row in patch.splitlines():
+            if row.startswith('+++ '):
+                path = row[6:] if row.startswith('+++ b/') else ''
+                for kind in kinds(path, allowed) if path else []:
+                    found(commit, 'added', f'path {path}', kind)
+            elif (hunk := HUNK.match(row)):
+                line = int(hunk.group(1))
+            elif row.startswith('+') and path and not is_lock(path):
+                for kind in kinds(row[1:], allowed):
+                    found(commit, 'added', f'{path}:{line}', kind)
+                line += 1
+    return findings
+
+
+def text_of(data: bytes) -> str | None:
+    """What a reader sees of a file, None for a file that is not a text: an image, a PDF, an archive."""
+    if b'\0' in data:
+        return None
+    try:
+        return data.decode('utf-8')
+    except UnicodeDecodeError:
+        text = data.decode('latin-1')
+        controls = sum(1 for char in text if char < ' ' and char not in '\t\n\r\f')
+        return None if controls * 100 > len(text) else text
+
+
+def of_tree(root: Path, allowed: set[str]) -> list[str]:
+    findings: list[str] = []
+    for path in filter(None, git('ls-files', '-z').split('\0')):
+        findings += [f'path {path}: {kind}' for kind in kinds(path, allowed)]
+        file = root / path
+        if not file.is_file() or is_lock(path):
+            continue
+        text = text_of(file.read_bytes())
+        if text is None:
+            continue
+        # A file of data can hold millions of lines: the patterns read it whole, and only the lines
+        # where one of them matched are read one by one.
+        starts = sorted({match.start() for pattern in [EMAIL, *(p for _, p in PATTERNS)] for match in pattern.finditer(text)})
+        number, read, last = 1, 0, 0
+        for start in starts:
+            number += text.count('\n', read, start)
+            read = start
+            if number == last:
+                continue
+            last = number
+            end = text.find('\n', start)
+            line = text[text.rfind('\n', 0, start) + 1:len(text) if end < 0 else end]
+            findings += [f'{path}:{number}: {kind}' for kind in kinds(line, allowed)]
+    return findings
+
+
+def of_pull_request(event_file: str, allowed: set[str]) -> list[str]:
+    try:
+        event = json.loads(Path(event_file).read_text(encoding='utf-8'))
+    except (OSError, ValueError) as error:
+        raise Stop(f'{event_file} cannot be read as the JSON of a GitHub event ({error})') from error
+    pull_request = event.get('pull_request') if isinstance(event, dict) else None
+    if not isinstance(pull_request, dict):
+        raise Stop(f'{event_file} is not the event of a pull request')
+    findings = [f'title of the pull request: {kind}' for kind in kinds(pull_request.get('title') or '', allowed)]
+    return findings + [f'description of the pull request: {kind}'
+                       for kind in kinds(pull_request.get('body') or '', allowed)]
+
+
+def main(argv: list[str]) -> int:
+    parser = argparse.ArgumentParser(prog='leaks.py', description='Refuse what a pull request should not carry about a person.')
+    parser.add_argument('--commits', metavar='<base>..<head>', help='the commits to read; "all" for the whole history')
+    parser.add_argument('--tree', action='store_true', help='read every file git tracks')
+    parser.add_argument('--pull-request', metavar='<file>', help='the JSON file of the GitHub event of a pull request')
+    args = parser.parse_args(argv)
+    try:
+        if not args.commits and not args.pull_request and not args.tree:
+            raise Stop('nothing to read: give --commits <base>..<head>, --tree, --pull-request <file>, or several')
+        root = Path(git('rev-parse', '--show-toplevel').strip())
+        allowed = allowed_texts(root)
+        findings = of_pull_request(args.pull_request, allowed) if args.pull_request else []
+        findings += of_commits(args.commits, allowed, known_history(root)) if args.commits else []
+        findings += of_tree(root, allowed) if args.tree else []
+    except Stop as error:
+        print(f'leaks.py: {error}', file=sys.stderr)
+        return 2
+    for finding in findings:
+        print(finding)
+    if findings:
+        print(f'{len(findings)} to remove, or to write in {ALLOWED_FILE} if it must stay. What a commit added stays '
+              f'in the history: rewrite the commit, do not add one that removes it; once published, list it in {KNOWN_FILE}.')
+        return 1
+    print('Nothing private.')
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main(sys.argv[1:]))
