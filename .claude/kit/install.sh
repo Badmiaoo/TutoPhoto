@@ -5,8 +5,8 @@
 #
 # Run it by hand from a repository that carries the package: it copies the package's files into
 # the target, removes those the package no longer ships, composes .claude/settings.json from the
-# base and the modules asked for, and creates .claude/rules/project.md, .pre-commit-config.yaml and
-# renovate.json from their templates when the target has none: those are the project's from then on. It never commits or pushes, and touches no file that is not the package's.
+# base and the modules asked for, and creates .claude/rules/project.md, .pre-commit-config.yaml,
+# renovate.json and SECURITY.md from their templates when the target has none: those are the project's from then on. It never commits or pushes, and touches no file that is not the package's.
 # Without --go it shows what it would do. A file that sits where a package file goes, and that no
 # earlier installation wrote, stops it: --force overwrites it. Without --modules, the modules the
 # target already has are kept; `--modules none` removes them all.
@@ -33,7 +33,8 @@ STARTERS = ((PROJECT_RULES, 'templates/project.md', ()),
             ('.pre-commit-config.yaml', 'templates/pre-commit-config.yaml', ()),
             ('renovate.json', 'templates/renovate.json',
              ('renovate.json5', '.renovaterc', '.renovaterc.json', '.renovaterc.json5',
-              '.github/renovate.json', '.github/renovate.json5', '.github/dependabot.yml')))
+              '.github/renovate.json', '.github/renovate.json5', '.github/dependabot.yml')),
+            ('SECURITY.md', 'templates/SECURITY.md', ('.github/SECURITY.md', 'docs/SECURITY.md')))
 SOURCE_MARKER = '.claude-kit-source'
 
 

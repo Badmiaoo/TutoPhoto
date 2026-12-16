@@ -1,0 +1,78 @@
+name: kit-checks
+
+# The checks every repository of the package shares, in one job: GitHub bills each job by the
+# minute it starts, so three checks in one job cost what one costs. The default branch requires
+# this job where the github module sets its ruleset.
+on:
+  pull_request:
+    types: [opened, edited, synchronize, reopened, ready_for_review]
+
+permissions:
+  contents: read
+
+concurrency:
+  # The draft state is in the name: the run of a draft must not cancel the run of the ready pull request.
+  group: kit-checks-${{ github.ref }}-${{ github.event.pull_request.draft }}
+  cancel-in-progress: true
+
+jobs:
+  kit-checks:
+    # A bot's pull request, such as a dependency update, carries no version of its own. A draft
+    # plays only the check of its title and description, public at once, and only when they are
+    # written: a push to a draft costs nothing.
+    if: >-
+      github.event.pull_request.user.type != 'Bot'
+      && (github.event.pull_request.draft == false
+          || github.event.action == 'opened' || github.event.action == 'edited')
+    runs-on: ubuntu-26.04
+    timeout-minutes: 5
+    env:
+      BASE_SHA: ${{ github.event.pull_request.base.sha }}
+      HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          fetch-depth: 0
+      - name: The title and the description carry nothing private
+        run: |
+          if ! python3 .claude/kit/leaks.py --pull-request "$GITHUB_EVENT_PATH" > "$RUNNER_TEMP/description.log" 2>&1; then
+            echo "::error title=leaks in the description::$(tr '\n' ' ' < "$RUNNER_TEMP/description.log" | cut -c1-900)"
+            exit 1
+          fi
+      - name: The version at the head of CHANGELOG.md has no tag yet
+        if: ${{ !cancelled() && github.event.pull_request.draft == false }}
+        run: |
+          set -euo pipefail
+          version=$(grep -m1 -oP '^## \[\K[0-9]+\.[0-9]+\.[0-9]+(?=\])' CHANGELOG.md || true)
+          if [ -z "$version" ]; then
+            echo "::error title=version::CHANGELOG.md has no '## [X.Y.Z] - YYYY-MM-DD' section."
+            exit 1
+          fi
+          if git ls-remote --exit-code --tags origin "refs/tags/v$version" > /dev/null; then
+            echo "::error title=version::v$version already has a tag: head CHANGELOG.md with the section of a new version."
+            exit 1
+          fi
+          echo "v$version is new."
+      - name: The commits and the files carry nothing private
+        if: ${{ !cancelled() && github.event.pull_request.draft == false }}
+        run: |
+          # The whole history is read by hand, with --commits all: a commit already merged does not change.
+          if ! python3 .claude/kit/leaks.py --commits "$BASE_SHA..$HEAD_SHA" --tree > "$RUNNER_TEMP/leaks.log" 2>&1; then
+            echo "::error title=leaks in the commits or the files::$(tr '\n' ' ' < "$RUNNER_TEMP/leaks.log" | cut -c1-900)"
+            exit 1
+          fi
+      - name: The commits carry no secret
+        if: ${{ !cancelled() && github.event.pull_request.draft == false }}
+        run: |
+          set -euo pipefail
+          # The version and the checksum of gitleaks have one place: the script that installs it for a session.
+          eval "$(grep -E '^GITLEAKS_(VERSION|SHA256_x86_64)=[0-9a-f.]+$' .claude/kit/prepare.sh)"
+          archive="gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"
+          curl --fail --silent --show-error --location --max-time 60 --retry 2 -o "$RUNNER_TEMP/$archive" \
+            "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/$archive"
+          printf '%s  %s\n' "$GITLEAKS_SHA256_x86_64" "$RUNNER_TEMP/$archive" | sha256sum --quiet -c -
+          tar -xzf "$RUNNER_TEMP/$archive" -C "$RUNNER_TEMP" gitleaks
+          if ! "$RUNNER_TEMP/gitleaks" git --log-opts="$BASE_SHA..$HEAD_SHA" --redact --no-banner > "$RUNNER_TEMP/gitleaks.log" 2>&1; then
+            echo "::error title=secrets::$(tail -n 12 "$RUNNER_TEMP/gitleaks.log" | tr '\n' ' ' | cut -c1-900)"
+            exit 1
+          fi
