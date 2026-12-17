@@ -12,5 +12,7 @@
   with GitHub's own message: never work around it.
 - A setting changed on GitHub's site is set back by the next `apply`. To change one for good, change
   the target in the package, or `.github/repository.json` for what is this repository's own.
-- What `audit` reports "by hand" is a file to add with a pull request (`SECURITY.md`, a license, the
-  gitleaks hook, a Renovate file) or an access to declare: propose it, do not apply it unasked.
+- What `audit` reports "by hand" is a file to add or to align with a pull request (`SECURITY.md`, a
+  license, the hooks of `.pre-commit-config.yaml` and the rules of `renovate.json`, compared with the
+  package's templates) or an access to declare: propose it, do not apply it unasked. Such a line never
+  stops the run: every repository is read to the end.
