@@ -1,4 +1,4 @@
-version 0.10.2
+version 0.11.0
 modules github
 37180dc506e9605fe458da0284f2b545ab12c574789b0b4504b2d0fbb6de6072  .claude/agents/kit-reviewer.md
 3d8729d3dfa12806632e2f8baf4492dc6d7f1e529e025fab787cc58eaf805d7f  .claude/hooks/kit-git-guard.py
@@ -8,11 +8,11 @@ ec6731821ef52d060c04ebd8d311a7d3d266738726544a80f49c8d8853ba329d  .claude/hooks/
 54dae58924b2e32541ba8b7a44d214ed3d28ec7f8c9f1a5e1f203f5913b34c1f  .claude/hooks/kit-reviewer-readonly.py
 ccc7e9dc68d9d2ce9f4c9f898df69702475712e0ec8f2853080f6eb195d038e9  .claude/hooks/kit-run-hook.py
 6257209b620b80dd22a77fc514b14687e4cf8b0ba1b0a339ba19e829b27401ce  .claude/kit/BASE
-22b338099aa2f173dda116a3985f56aa3e61f8e35c3b2e7e1771bd2d33e7fad9  .claude/kit/VERSION
+795d6bc79574d2aec03ad9cfec404bb95083c9dd210e6521e0d4199772d28d44  .claude/kit/VERSION
 d05abe4f1dbc0e10676f57cf189a0eaa65d220ac57c17c1494485d286e75bdf5  .claude/kit/github-target.json
 ab647a036c228ad9de9117c972bb0850d1c7e9aee856d01dd16ab6ecfa5db64e  .claude/kit/github.py
 eeaede702fae57444ba5c0df97651ac70e3207ae51ade947ecfe84cf341dc8b7  .claude/kit/install.sh
-ebbee86c6a7dc527542109d4f77bb3f740a752bffce4b6be5640a18f5aa6e3bf  .claude/kit/leaks.py
+b05f09d5ce05bcf934b21d73cf768b48ddaf156699a756c9db91ce9576bad85a  .claude/kit/leaks.py
 8acbb618089b738404f76ac60fca1aaa995d9a87995eddf95f0b777acd7f7d2c  .claude/kit/licenses/i-have-adhd.LICENSE
 7b133cb88913fc3f3846798e14266054eb8d6942274e3e8683ba3d07c413d435  .claude/kit/modules/aws/files/.claude/rules/kit-aws.md
 5cdaafe4711937bae48b09f20081c7ed2c447b1d689ccc620add9c4280a4e8e5  .claude/kit/modules/aws/settings.json

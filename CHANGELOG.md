@@ -12,6 +12,18 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.0.148] - 2026-12-17
+
+Les alertes CodeQL que la version 1.0.147 devait fermer se ferment, et le paquet claude-kit passe à la 0.11.0. Rien ne change pour qui utilise le simulateur.
+
+### Corrigé
+
+- `scripts/test_app.cjs` et `scripts/compare_builds.cjs` : le contrôle du chemin demandé au petit serveur de fichiers est écrit sous la forme que CodeQL reconnaît. La version 1.0.147 comparait le chemin à deux conditions à la fois, ce que CodeQL ne sait pas lire : ses quatre alertes étaient restées ouvertes, et quatre autres étaient apparues sur les lignes réécrites. Le chemin est maintenant résolu sous le dossier servi, terminé par son séparateur, puis refusé par un seul test s'il n'y est plus ; un chemin qui finit par « / » vise l'index du dossier.
+
+### Modifié
+
+- Le paquet claude-kit passe de la version 0.10.2 à la 0.11.0 : son contrôle commun, `.claude/kit/leaks.py`, lit aussi les secrets, avec les neuf règles de `scripts/check_public.py` (une clé privée, des clés et jetons de formats connus, un mot de passe ou un secret écrit en clair). Le retrait de `scripts/check_public.py` et de ses deux contrôles, seconde étape, peut suivre sans rien perdre.
+
 ## [1.0.147] - 2026-12-17
 
 Les quatre alertes CodeQL et les deux alertes Dependabot du dépôt se ferment, et deux contrôles sortent de la liste des contrôles exigés avant une fusion. Rien ne change pour qui utilise le simulateur.
@@ -5805,6 +5817,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.0.148]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.147...v1.0.148
 [1.0.147]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.146...v1.0.147
 [1.0.146]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.145...v1.0.146
 [1.0.145]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.144...v1.0.145
