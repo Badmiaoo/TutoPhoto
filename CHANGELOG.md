@@ -12,6 +12,20 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.0.147] - 2026-12-17
+
+Les quatre alertes CodeQL et les deux alertes Dependabot du dépôt se ferment, et deux contrôles sortent de la liste des contrôles exigés avant une fusion. Rien ne change pour qui utilise le simulateur.
+
+### Corrigé
+
+- `scripts/test_app.cjs` et `scripts/compare_builds.cjs` : le petit serveur de fichiers de ces deux scripts d'essai ne sert plus qu'un chemin qui est le dossier servi ou qui est dedans. Le chemin demandé est résolu en chemin absolu, puis comparé au dossier suivi de son séparateur. L'ancienne comparaison, sans le séparateur, laissait passer un dossier voisin dont le nom commence pareil. Ce sont les quatre alertes « chemin construit à partir d'une valeur fournie » de CodeQL.
+- `vite` passe de la 8.3.6 à la 8.3.7 dans `app/` : les deux alertes Dependabot, critiques, portaient sur les versions 8.3.0 à 8.3.6.
+
+### Modifié
+
+- Le paquet claude-kit passe de la version 0.10.1 à la 0.10.2 : deux de ses scripts, `.claude/kit/leaks.py` et `.claude/kit/github.py`, perdent un shebang qu'ils portaient sans être exécutables, et que le contrôle des shebangs refusait ; son audit signale ce qu'un dépôt ne tient pas comme le paquet.
+- `.github/repository.json` : les contrôles `confidentialite` et `description` ne sont plus dans la liste des contrôles exigés, où restent `app` et `validate` ; `kit-checks`, exigé lui aussi, relit le titre, la description, les commits et les fichiers d'une pull request. Les deux contrôles continuent de tourner. C'est la première de deux étapes : leur retrait attend une décision, parce que `scripts/check_public.py` cherche aussi des clés, des jetons et des mots de passe écrits en clair, que le contrôle commun laisse à gitleaks.
+
 ## [1.0.146] - 2026-12-16
 
 Le paquet claude-kit passe de la version 0.8.1 à la 0.10.1 : le dépôt reçoit les contrôles que tous les dépôts du paquet partagent, et l'outil qui règle le dépôt sur GitHub. Rien ne change pour le débutant. Numérotation : rien n'est ajouté, retiré ou reclassé dans le référentiel, et aucune fonction ne change, donc Z.
@@ -5791,6 +5805,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.0.147]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.146...v1.0.147
 [1.0.146]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.145...v1.0.146
 [1.0.145]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.144...v1.0.145
 [1.0.144]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.143...v1.0.144

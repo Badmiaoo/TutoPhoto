@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Compares the settings of a GitHub repository with the package's target, and sets them.
 
     python3 .claude/kit/github.py audit [<owner>/<repository>]
@@ -11,7 +10,9 @@ repository (its description, the checks its default branch requires, the people 
 in `.github/repository.json` on its default branch.
 
 GitHub does not offer every setting on every repository: what it declines for a plan or a visibility
-is reported with its own message, and is not a failure. The token comes from `GH_TOKEN`, else from
+is reported with its own message, and is not a failure. A file every repository of the package should
+hold the same way, the hooks of `.pre-commit-config.yaml` and the rules of `renovate.json`, is compared
+with the package's template: what it lacks is reported "by hand", and the run goes on to the end. The token comes from `GH_TOKEN`, else from
 `GITHUB_TOKEN`, and is never printed; `GITHUB_API_URL` names another API than github.com's.
 """
 
@@ -43,6 +44,38 @@ MANIFESTS = ('package.json', 'pyproject.toml', 'requirements.txt', 'Pipfile', 'p
              'build.gradle.kts', 'go.mod', 'Cargo.toml', 'Gemfile', 'composer.json', 'Dockerfile')
 PINNED = re.compile(r'@[0-9a-f]{40}$')
 OK, SET, UNAVAILABLE, REFUSED, MANUAL, FAILED = 'as targeted', 'to set', 'unavailable here', 'refused', 'by hand', 'failed'
+
+
+def templates() -> Path | None:
+    """The package's templates: beside this file once installed, higher up in the package's own repository."""
+    for folder in Path(__file__).resolve().parents:
+        if folder.name == 'kit' and (folder / 'templates' / 'renovate.json').is_file():
+            return folder / 'templates'
+    return None
+
+
+def hook_ids(config: str) -> list[str]:
+    return re.findall(r'^\s*- id:\s*([\w-]+)', config, re.M)
+
+
+def renovate_differences(config: Any, template: dict[str, Any], own: bool) -> list[str]:
+    """What a Renovate file lacks of the package's template; what it adds of its own is left alone.
+    In the package's own repository the rule that keeps Renovate off the package's workflows has no place."""
+    if not isinstance(config, dict):
+        return ['it is not a JSON object']
+    found = []
+    for key, value in template.items():
+        if key == '$schema':
+            continue
+        if key == 'packageRules':
+            if not own and any(rule not in (config.get(key) or []) for rule in value):
+                found.append("the rule for the package's workflows")
+        elif isinstance(value, list):
+            if any(item not in (config.get(key) or []) for item in value):
+                found.append(key)
+        elif config.get(key) != value:
+            found.append(key)
+    return found
 
 
 class Stop(Exception):
@@ -582,14 +615,34 @@ class Audit:
             spdx = (self.repo.get('license') or {}).get('spdx_id')
             self.say(OK if spdx == wanted else MANUAL,
                      f'license: {spdx}' if spdx == wanted else f'license: {spdx or "none"}, the target is {wanted}; add it with a pull request')
+        kit = templates()
         if target.get('gitleaks_pre_commit'):
             config = self.text('.pre-commit-config.yaml') if '.pre-commit-config.yaml' in self.root else None
-            present = config is not None and 'gitleaks' in config
-            self.say(OK if present else MANUAL, 'gitleaks at commit' + ('' if present else ': no pre-commit hook runs it; add it with a pull request'))
-        if target.get('renovate') and any(name in self.root for name in MANIFESTS):
-            present = any(name in self.root for name in ('renovate.json', 'renovate.json5', '.renovaterc', '.renovaterc.json')) \
-                or any(name in self.github_dir for name in ('renovate.json', 'renovate.json5'))
-            self.say(OK if present else MANUAL, 'Renovate' + ('' if present else ': dependencies are declared and no Renovate file; add it with a pull request'))
+            wanted = hook_ids((kit / 'pre-commit-config.yaml').read_text(encoding='utf-8')) if kit else ['gitleaks']
+            missing = [hook for hook in wanted if hook not in hook_ids(config or '')]
+            if config is None:
+                self.say(MANUAL, "pre-commit hooks: no .pre-commit-config.yaml; add the package's with a pull request")
+            elif missing:
+                self.say(MANUAL, f"pre-commit hooks: {len(missing)} of the package's {'is' if len(missing) == 1 else 'are'} missing "
+                                 f"({', '.join(missing)}); add {'it' if len(missing) == 1 else 'them'} with a pull request")
+            else:
+                self.say(OK, "pre-commit hooks: those of the package")
+        if target.get('renovate'):
+            file = 'renovate.json' if 'renovate.json' in self.root else '.github/renovate.json' if 'renovate.json' in self.github_dir else None
+            other = any(name in self.root for name in ('renovate.json5', '.renovaterc', '.renovaterc.json')) or 'renovate.json5' in self.github_dir
+            if file and kit:
+                try:
+                    config = json.loads(self.text(file) or '')
+                except ValueError:
+                    config = None
+                template = json.loads((kit / 'renovate.json').read_text(encoding='utf-8'))
+                lacks = renovate_differences(config, template, own='.claude-kit-source' in self.root)
+                self.say(MANUAL if lacks else OK, f"Renovate: {file} differs from the package's template ({', '.join(lacks)}); align it with a pull request"
+                         if lacks else "Renovate: as the package's template")
+            elif file or other:
+                self.say(OK, 'Renovate')
+            elif any(name in self.root for name in MANIFESTS):
+                self.say(MANUAL, 'Renovate: dependencies are declared and no Renovate file; add it with a pull request')
 
     def run(self) -> None:
         if self.repo.get('archived'):

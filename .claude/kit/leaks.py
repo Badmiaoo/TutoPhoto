@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Refuses what a pull request should not carry about a person: an e-mail address, a phone number,
 a link to a private resource, a local path that shows a user name.
 
