@@ -12,7 +12,7 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
-## [1.0.149] - 2026-12-17
+## [1.1.1] - 2026-12-17
 
 Les quatre dernières alertes CodeQL du dépôt se ferment. Rien ne change pour qui utilise le simulateur.
 
@@ -20,6 +20,22 @@ Les quatre dernières alertes CodeQL du dépôt se ferment. Rien ne change pour 
 
 - `scripts/test_app.cjs` et `scripts/compare_builds.cjs` : le chemin vérifié par le petit serveur de fichiers n'est plus réaffecté. La version 1.0.148 avait fermé quatre alertes sur huit : son test était reconnu, mais la ligne suivante réaffectait la variable quand le chemin est un dossier, et CodeQL ne savait plus, après elle, que le chemin avait été vérifié. Le chemin servi est maintenant une seconde constante, tirée du chemin vérifié.
 - La vérification de la version 1.0.148 n'en était pas une : l'analyse CodeQL d'une pull request ne rapporte que les alertes des lignes qu'elle modifie, et les quatre accès encore signalés n'en faisaient pas partie. Cette fois, un premier commit qui ne fait que renommer la variable met ces lignes dans le changement : l'analyse y rapporte les quatre alertes, puis plus aucune après la correction.
+
+## [1.1.0] - 2026-12-17
+
+Bougé de la main (MVT-02 ; `docs/specifications/bouge-main.md`). Numérotation : une fonction que voit le débutant est ajoutée, donc Y ; rien n'est ajouté, retiré ou reclassé dans le référentiel.
+
+### Ajouté
+
+- À main levée, chaque photo a le bougé d'une main moyenne : l'appareil tourne pendant la pose d'un chemin tiré à chaque déclenchement, dont l'amplitude moyenne suit les angles de la norme CIPA DC-X011-2024 (approximation dite à l'écran) ; une rafale suit un seul chemin, la loupe reprend celui de sa vue. Pas de stabilisation.
+- Vue de dessus : la case « Sur trépied » (décochée au départ, non mémorisée) arrête le bougé ; au retardateur du défi SIT-28, l'appareil est posé. La légende dit « à main levée », « sur trépied » ou « appareil posé ».
+- Bulletin : la ligne « Flou de bougé » (au point visé, limite de 1,2 px, moyenne attendue à ces réglages), qui ouvre MVT-02 au-delà de la limite. Les défis ne jugent pas encore le bougé.
+- Fiche MVT-02 : le bougé du simulateur et son exercice au 200 mm ; MVT-01, MVT-03, MVT-04, MVT-05, MVT-11, MVT-12, BOI-07, BOI-15, NET-07 et SIT-28 ne disent plus le bougé absent. Source : la norme de la CIPA. Essai T33 pour Julien.
+
+### Essais et CI
+
+- Tests rapides : graine, table, moyenne de l'étendue rapportée à la table du critère I (de 0,92 à 1,08), flou au centre, écart local et lissage (`app/tests/shake.test.ts`) ; la case dans les réglages.
+- Routine : les étapes partent sur trépied ; nouvelle étape « bouge » (ligne et légende aux réglages de départ, orientation du viseur rendue, 200 mm à 1/8 s au-delà de la limite avec MVT-02, puis la même photo sur trépied au même instant de la scène, horloge figée : bords francs étalés à main levée ; « aucun » sur trépied), jouée en local sur les profils ordinateur, iPhone et WebGL 1, et la routine entière sur le profil ordinateur. `compare_builds.cjs` coche « Sur trépied ».
 
 ## [1.0.148] - 2026-12-17
 
@@ -5826,7 +5842,8 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
-[1.0.149]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.148...v1.0.149
+[1.1.1]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.0...v1.1.1
+[1.1.0]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.148...v1.1.0
 [1.0.148]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.147...v1.0.148
 [1.0.147]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.146...v1.0.147
 [1.0.146]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.145...v1.0.146

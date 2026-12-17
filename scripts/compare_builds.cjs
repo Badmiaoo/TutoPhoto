@@ -203,6 +203,9 @@ async function record(root, out) {
   try {
     await page.goto(`${base}/simulateur/`);
     await page.waitForFunction(() => document.getElementById("status").hidden, null, { timeout: 300000 });
+    // Sur trépied (version 1.1.0) : le bougé de la main tire au hasard le chemin de chaque photo ; sur trépied, les
+    // photos et le viseur doivent rester ceux d'une construction d'avant le bougé, qui n'a pas la case.
+    if (await page.$("#top-view-tripod")) await page.check("#top-view-tripod");
     await snapshot("chargé, aperçu entier", { pixels: false });
     await openClose("preview-button", "preview-dialog", () => page.uncheck('#preview-dialog input[value="noise"]'));
     await snapshot("bruit coupé");

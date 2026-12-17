@@ -12,7 +12,7 @@ Une photo floue a une cause, et la photo elle-même la trahit : regarde ce qui e
 
 ## Simulateur
 
-Le simulateur montre trois de ces causes, et le bulletin sous chaque photo permet de les reconnaître : la ligne « Zone nette », avec la distance de mise au point, dit où l'objectif a fait le point et jusqu'où la netteté s'étend ; une ligne par sujet en mouvement dans le cadre donne sa traînée, comparée au flou acceptable (MVT-01) ; un défi dit quels sujets il manque. Deux causes ne sont pas simulées : le bougé de l'appareil, qui ne bouge pas pendant la pose, et la diffraction, que TutoPhoto ne dessine pas.
+Le simulateur montre quatre de ces causes, et le bulletin sous chaque photo permet de les reconnaître : la ligne « Zone nette », avec la distance de mise au point, dit où l'objectif a fait le point et jusqu'où la netteté s'étend ; une ligne par sujet en mouvement dans le cadre donne sa traînée, comparée au flou acceptable (MVT-01) ; un défi dit quels sujets il manque. À main levée, une ligne donne aussi le flou de bougé au point visé (MVT-02). La diffraction n'est pas simulée : TutoPhoto ne la dessine pas.
 
 ## Exercice
 

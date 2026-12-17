@@ -9,7 +9,7 @@
 - **La stabilisation coupée.** Sur trépied, les manuels conseillent de la couper (MVT-04).
 - **Les appuis de fortune.** Un monopode, s'adosser à un mur, s'allonger par terre (Nikon School) ; caler l'appareil, les bras ou le corps (Wikipedia, « Shutter speed ») ; pour une pose longue, Nikon propose aussi de poser l'appareil sur une surface plane et stable (manuel du Z 6).
 
-**Dans TutoPhoto.** Le trépied n'est pas simulé : l'appareil du simulateur ne bouge jamais pendant la pose, comme sur un trépied parfait (MVT-04).
+**Dans TutoPhoto.** La case « Sur trépied », dans la vue de dessus, pose l'appareil sur un trépied parfait : il ne bouge plus pendant la pose ; ni le vent, ni l'appui sur le déclencheur, ni les vibrations de l'obturateur ne sont simulés. À main levée, les photos ont le bougé de la main (MVT-02).
 
 ## Exercice
 

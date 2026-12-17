@@ -8,7 +8,7 @@ Calcul pour le chien du parc (3,5 m/s, de profil, à 9 m, au 50 mm) : la traîn�
 
 ## Simulateur
 
-L'indicateur d'équilibre donne la traînée du sujet visé ; le bulletin, celle de chaque sujet en mouvement présent dans le cadre au déclenchement. Les deux l'écrivent en pixels de la photo (1500 px de grand côté), avec la limite (1,2 px). Ils jugent le déplacement du corps du sujet, mesuré à ses yeux, pas les mouvements de ses membres : les pattes du chien ou les bras du promeneur peuvent être flous sur la photo quand le bulletin dit le sujet figé. La photo calculée montre ce flou de mouvement, vue par vue en rafale ; l'appareil, lui, ne bouge pas pendant la pose. Le bougé de la main n'est ni sourcé ni simulé.
+L'indicateur d'équilibre donne la traînée du sujet visé ; le bulletin, celle de chaque sujet en mouvement présent dans le cadre au déclenchement. Les deux l'écrivent en pixels de la photo (1500 px de grand côté), avec la limite (1,2 px). Ils jugent le déplacement du corps du sujet, mesuré à ses yeux, pas les mouvements de ses membres : les pattes du chien ou les bras du promeneur peuvent être flous sur la photo quand le bulletin dit le sujet figé. La photo calculée montre ce flou de mouvement, vue par vue en rafale. À main levée, elle a aussi le bougé de la main, sur une ligne à part du bulletin (MVT-02) ; « Sur trépied », dans la vue de dessus, l'arrête.
 
 ## Exercice
 
