@@ -50,7 +50,7 @@ python3 scripts/coverage.py
 - Les identifiants sont stables ; un identifiant retiré va dans `data/referentiel/retired.yaml`.
 - Toute affirmation factuelle d'une fiche est sourcée ; les sources vont dans `data/sources.yaml`.
 - Toute scène 3D passe par `scripts/check_scenes.py` ([docs/licences.md](docs/licences.md)).
-- Dépôt public : aucun secret, aucune donnée personnelle, aucun lien privé ([docs/publication.md](docs/publication.md)) ; `python3 scripts/check_public.py --commits all` le vérifie.
+- Dépôt public : aucun secret, aucune donnée personnelle, aucun lien privé ([docs/publication.md](docs/publication.md)) ; `python3 .claude/kit/leaks.py --commits all --tree` le vérifie.
 
 ## Licence
 
