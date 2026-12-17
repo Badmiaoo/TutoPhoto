@@ -1,5 +1,6 @@
-"""Refuses what a pull request should not carry about a person: an e-mail address, a phone number,
-a link to a private resource, a local path that shows a user name.
+"""Refuses what a pull request should not carry. About a person: an e-mail address, a phone number,
+a link to a private resource, a local path that shows a user name. And a secret: a private key, a
+key or a token of a known format, a password or a secret written in clear.
 
     python3 .claude/kit/leaks.py --commits <base>..<head> | all
     python3 .claude/kit/leaks.py --tree
@@ -9,7 +10,8 @@ a link to a private resource, a local path that shows a user name.
 name and the address of its author and of its committer: what a commit adds and a later one removes
 stays in the history. `all` is the whole history of the current branch. `--tree` reads the path and
 the text of every file git tracks. `--pull-request` reads the title and the description, which are
-not in git. They can be given together. A secret is not read here: gitleaks does it.
+not in git. They can be given together. gitleaks, in the same job, looks for secrets with its own
+rules: a password written in clear, which it does not know, is read here.
 
 An address is accepted when it is a "noreply" one, or belongs to a domain reserved for examples or
 to one that leads nowhere outside a machine (`.local`, `.localhost`). A file that locks the versions
@@ -43,6 +45,19 @@ ALLOWED_EMAIL = re.compile(
 )
 EMAIL = re.compile(r'[A-Za-z0-9._%+\[\]-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}')
 PATTERNS = [
+    # The header of a PGP private key block is one too.
+    ('private key', re.compile(r'-----BEGIN [A-Z0-9 ]*PRIVATE KEY( BLOCK)?-----')),
+    ('GitHub token', re.compile(r'\b(gh[pousr]_[A-Za-z0-9]{36,}|github_pat_[A-Za-z0-9_]{22,})\b')),
+    ('AWS key', re.compile(r'\b(AKIA|ASIA)[0-9A-Z]{16}\b')),
+    ('Google key', re.compile(r'\bAIza[0-9A-Za-z_-]{35}\b')),
+    ('Slack token', re.compile(r'\bxox[abposr]-[A-Za-z0-9-]{10,}\b')),
+    ('Anthropic or OpenAI key', re.compile(r'\bsk-(ant-|proj-)?[A-Za-z0-9_-]{20,}\b')),
+    ('Stripe key', re.compile(r'\b(sk|rk)_live_[0-9A-Za-z]{20,}\b')),
+    ('JSON web token', re.compile(r'\beyJ[A-Za-z0-9_-]{10,}\.eyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\b')),
+    # The name of what is assigned, then a value of eight characters or more between quotes.
+    ('secret written in clear', re.compile(
+        r'(?i)\b(password|passwd|pwd|secret|api[_-]?key|access[_-]?token|auth[_-]?token|mot[_ ]de[_ ]passe)'
+        r'\s*[:=]\s*["\'][^"\'\s]{8,}["\']')),
     ('phone number', re.compile(r'(?<![\w.+-])(?:\+33[\s.]?|0)[1-9](?:[\s.-]?\d{2}){4}(?![\w-])')),
     ('phone number', re.compile(r'(?<![\w.])\+\d{1,3}[\s.-]?\(?\d{1,4}\)?(?:[\s.-]?\d{2,4}){2,4}(?![\w.])')),
     # The identifier of a Claude session written alone, without its address, is a link to it.
