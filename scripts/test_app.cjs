@@ -301,14 +301,16 @@ const ADMITTED_ERRORS = [/échec injecté par la routine/];
 const TYPES = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".json": "application/json", ".jpg": "image/jpeg", ".png": "image/png", ".gltf": "model/gltf+json", ".bin": "application/octet-stream", ".hdr": "application/octet-stream", ".txt": "text/plain", ".md": "text/markdown" };
 
 function serve(root) {
-  // Le dossier servi, en chemin absolu, et le même suivi du séparateur : un chemin demandé n'est servi que s'il est ce
-  // dossier ou s'il est dedans. Sans le séparateur, un dossier voisin dont le nom commence pareil passerait.
-  const base = path.resolve(root);
-  const inside = base + path.sep;
+  // Le dossier servi, en chemin absolu, terminé par le séparateur : sans lui, un dossier voisin dont le nom commence
+  // pareil passerait le contrôle.
+  const base = path.resolve(root) + path.sep;
   const server = http.createServer((req, res) => {
     const url = decodeURIComponent(req.url.split("?")[0]);
-    let file = path.resolve(base, "." + path.sep + url);
-    if (file !== base && !file.startsWith(inside)) return res.writeHead(403).end();
+    // Le chemin demandé est résolu sous le dossier, ce qui retire ses « .. », puis refusé s'il n'y est plus. Un chemin
+    // qui finit par « / » vise l'index du dossier : la racine, résolue seule, perdrait son séparateur et serait refusée.
+    // Un seul test `startsWith` sur un chemin résolu : c'est la forme que CodeQL sait lire (js/path-injection).
+    let file = path.resolve(base, "." + path.sep + url, url.endsWith("/") ? "index.html" : "");
+    if (!file.startsWith(base)) return res.writeHead(403).end();
     if (fs.existsSync(file) && fs.statSync(file).isDirectory()) file = path.join(file, "index.html");
     if (!fs.existsSync(file)) return res.writeHead(404).end();
     res.writeHead(200, { "Content-Type": TYPES[path.extname(file)] ?? "application/octet-stream" });
