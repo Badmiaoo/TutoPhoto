@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python3 .claude/kit/github.py audit)",
+      "Bash(python3 .claude/kit/github.py audit *)"
+    ],
+    "ask": [
+      "Bash(python3 .claude/kit/github.py apply)",
+      "Bash(python3 .claude/kit/github.py apply *)"
+    ]
+  }
+}

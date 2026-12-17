@@ -36,7 +36,9 @@
       "Bash(git branch -D *)",
       "Bash(git branch -f *)",
       "Bash(git switch *)",
-      "Bash(git branch -d *)"
+      "Bash(git branch -d *)",
+      "Bash(python3 .claude/kit/github.py audit)",
+      "Bash(python3 .claude/kit/github.py audit *)"
     ],
     "ask": [
       "Bash(git tag *)",
@@ -63,7 +65,9 @@
       "Bash(gh api *pulls/*/reviews*)",
       "Bash(gh api *-X DELETE*)",
       "Bash(gh api *--method DELETE*)",
-      "Bash(gh api *--method=DELETE*)"
+      "Bash(gh api *--method=DELETE*)",
+      "Bash(python3 .claude/kit/github.py apply)",
+      "Bash(python3 .claude/kit/github.py apply *)"
     ],
     "deny": [
       "Read(.env)",

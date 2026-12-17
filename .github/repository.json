@@ -1,0 +1,9 @@
+{
+  "description": "Simulateur photo open source, en français, pour apprendre à se servir d'un boîtier reflex ou hybride.",
+  "required_checks": [
+    "app",
+    "validate",
+    "confidentialite",
+    "description"
+  ]
+}

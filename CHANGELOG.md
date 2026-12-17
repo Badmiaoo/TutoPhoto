@@ -12,7 +12,7 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
-## [1.1.0] - 2026-12-15
+## [1.1.0] - 2026-12-17
 
 Bougé de la main (MVT-02 ; `docs/specifications/bouge-main.md`). Numérotation : une fonction que voit le débutant est ajoutée, donc Y ; rien n'est ajouté, retiré ou reclassé dans le référentiel.
 
@@ -27,6 +27,38 @@ Bougé de la main (MVT-02 ; `docs/specifications/bouge-main.md`). Numérotation 
 
 - Tests rapides : graine, table, moyenne de l'étendue rapportée à la table du critère I (de 0,92 à 1,08), flou au centre, écart local et lissage (`app/tests/shake.test.ts`) ; la case dans les réglages.
 - Routine : les étapes partent sur trépied ; nouvelle étape « bouge » (ligne et légende aux réglages de départ, orientation du viseur rendue, 200 mm à 1/8 s au-delà de la limite avec MVT-02, puis la même photo sur trépied au même instant de la scène, horloge figée : bords francs étalés à main levée ; « aucun » sur trépied), jouée en local sur les profils ordinateur, iPhone et WebGL 1, et la routine entière sur le profil ordinateur. `compare_builds.cjs` coche « Sur trépied ».
+
+## [1.0.146] - 2026-12-16
+
+Le paquet claude-kit passe de la version 0.8.1 à la 0.10.1 : le dépôt reçoit les contrôles que tous les dépôts du paquet partagent, et l'outil qui règle le dépôt sur GitHub. Rien ne change pour le débutant. Numérotation : rien n'est ajouté, retiré ou reclassé dans le référentiel, et aucune fonction ne change, donc Z.
+
+### Ajouté
+
+- `.github/workflows/kit-checks.yml` : un seul job, `kit-checks`, joue sur une pull request trois contrôles : la version en tête de ce fichier n'est pas déjà étiquetée ; rien de privé dans les commits, les fichiers, le titre ni la description (`.claude/kit/leaks.py`) ; aucun secret dans les commits (gitleaks). Un seul job, parce que GitHub facture chaque job à la minute entamée.
+- Le module `github` du paquet : `.claude/kit/github.py` compare les réglages du dépôt sur GitHub à la cible du paquet (`audit`) et pose ce qui diffère (`apply --go`) ; il exige `kit-checks` sur `main` sans que le dépôt le déclare.
+
+### Modifié
+
+- `.github/workflows/kit-version.yml` ne garde que la pose du tag à la fusion : le contrôle de la version passe dans `kit-checks.yml`. `docs/outillage.md` le dit.
+- Le skill qui ouvre une pull request lance `.claude/kit/leaks.py` avant un push.
+
+### Essais et CI
+
+- En local : `scripts/validate.py`, `scripts/check_public.py --commits all`, `scripts/changelog.py check` ; `.claude/kit/leaks.py` sur l'arbre et sur le commit.
+- Les contrôles propres au dépôt, `confidentialite` et `description`, restent pour l'instant : ils font en partie ce que fait `kit-checks`, et une version suivante les retirera.
+
+## [1.0.145] - 2026-12-16
+
+Le dépôt déclare ce qui lui est propre pour ses réglages sur GitHub, et dit comment signaler une faille. Rien ne change pour le débutant. Numérotation : rien n'est ajouté, retiré ou reclassé dans le référentiel, et aucune fonction ne change, donc Z.
+
+### Ajouté
+
+- `.github/repository.json` : la description du dépôt, et les quatre contrôles que `main` exige avant une fusion (`app`, `validate`, `confidentialite`, `description`). Le module `github` du paquet claude-kit lit ce fichier pour régler le dépôt sur GitHub ; jusqu'ici ces contrôles n'étaient écrits que dans le ruleset de `main`.
+- `SECURITY.md` : comment signaler une faille, en privé sur GitHub pour un dépôt public.
+
+### Essais et CI
+
+- En local : `scripts/validate.py`, `scripts/check_public.py --commits all`, `scripts/changelog.py check`.
 
 ## [1.0.144] - 2026-12-15
 
@@ -5775,7 +5807,9 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
-[1.1.0]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.144...v1.1.0
+[1.1.0]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.146...v1.1.0
+[1.0.146]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.145...v1.0.146
+[1.0.145]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.144...v1.0.145
 [1.0.144]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.143...v1.0.144
 [1.0.143]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.142...v1.0.143
 [1.0.142]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.141...v1.0.142

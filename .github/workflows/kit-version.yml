@@ -1,12 +1,11 @@
 name: version
 
-# Each merged pull request is a version (.claude/reference/sessions.md). On a pull request, this
-# refuses a version that already has a tag. On the default branch, it puts the annotated tag
-# vX.Y.Z on the pushed commit and publishes the release, with the section of CHANGELOG.md as its
-# notes: a cloud session cannot push a tag. Run again, it changes nothing.
+# Each merged pull request is a version (.claude/reference/sessions.md). On the default branch,
+# this puts the annotated tag vX.Y.Z on the pushed commit and publishes the release, with the
+# section of CHANGELOG.md as its notes: a cloud session cannot push a tag. Run again, it changes
+# nothing. The pull request itself is judged by kit-checks.yml, which refuses a version that
+# already has a tag.
 on:
-  pull_request:
-    types: [opened, synchronize, reopened, ready_for_review]
   push:
     branches: [main, master]
 
@@ -18,32 +17,7 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  check:
-    # Once the pull request is ready, like every check. A bot's pull request, such as a dependency
-    # update, carries no version of its own.
-    if: >-
-      github.event_name == 'pull_request' && github.event.pull_request.draft == false
-      && github.event.pull_request.user.type != 'Bot'
-    runs-on: ubuntu-26.04
-    timeout-minutes: 5
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
-      - name: The version at the head of CHANGELOG.md has no tag yet
-        run: |
-          set -euo pipefail
-          version=$(grep -m1 -oP '^## \[\K[0-9]+\.[0-9]+\.[0-9]+(?=\])' CHANGELOG.md || true)
-          if [ -z "$version" ]; then
-            echo "::error::CHANGELOG.md has no '## [X.Y.Z] - YYYY-MM-DD' section."
-            exit 1
-          fi
-          if git ls-remote --exit-code --tags origin "refs/tags/v$version" > /dev/null; then
-            echo "::error::v$version already has a tag: head CHANGELOG.md with the section of a new version."
-            exit 1
-          fi
-          echo "v$version is new."
-
   tag:
-    if: github.event_name == 'push'
     runs-on: ubuntu-26.04
     timeout-minutes: 5
     permissions:
