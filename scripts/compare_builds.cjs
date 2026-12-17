@@ -73,9 +73,12 @@ function serve(dir) {
     // Le chemin demandé est résolu sous le dossier, ce qui retire ses « .. », puis refusé s'il n'y est plus. Un chemin
     // qui finit par « / » vise l'index du dossier : la racine, résolue seule, perdrait son séparateur et serait refusée.
     // Un seul test `startsWith` sur un chemin résolu : c'est la forme que CodeQL sait lire (js/path-injection).
-    let served = path.resolve(base, "." + path.sep + url, url.endsWith("/") ? "index.html" : "");
-    if (!served.startsWith(base)) return res.writeHead(403).end();
-    if (fs.existsSync(served) && fs.statSync(served).isDirectory()) served = path.join(served, "index.html");
+    const requested = path.resolve(base, "." + path.sep + url, url.endsWith("/") ? "index.html" : "");
+    if (!requested.startsWith(base)) return res.writeHead(403).end();
+    // Un dossier demandé sans barre finale est servi par son index. Le chemin vérifié n'est pas réaffecté : après une
+    // réaffectation, CodeQL ne sait plus qu'il l'a été, et signale les accès qui suivent.
+    const served =
+      fs.existsSync(requested) && fs.statSync(requested).isDirectory() ? path.join(requested, "index.html") : requested;
     if (!fs.existsSync(served)) return res.writeHead(404).end();
     res.writeHead(200, { "Content-Type": TYPES[path.extname(served)] ?? "application/octet-stream" });
     fs.createReadStream(served).pipe(res);
