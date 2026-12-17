@@ -25,7 +25,7 @@ notions:
       simulator: "Tremblement selon focale, vitesse, posture et stabilisation"
       exercise: "Vitesse la plus lente utilisable à main levée au 200 mm"
     situations: [SIT-08, SIT-18, SIT-29, SIT-35]
-    sources: [canon-eos-r50-basic-operations-fr, nikon-school-better-photos, canon-asia-lens-faq-3, wikipedia-shutter-speed, wikipedia-image-stabilization]
+    sources: [canon-eos-r50-basic-operations-fr, nikon-school-better-photos, canon-asia-lens-faq-3, wikipedia-shutter-speed, wikipedia-image-stabilization, cipa-dc-x011-2024, canon-eos-r50-specifications-fr]
     since: v0.1
   - id: MVT-03
     title: "Tenir son appareil"

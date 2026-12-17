@@ -22,7 +22,7 @@
 
 ## Simulateur
 
-Le simulateur ne bouge ni ne zoome pendant la pose : l'appareil reste immobile pendant la photo, et le bougé n'est pas simulé. Il sert à préparer l'exposition d'une pose lente de jour. Mode M, ISO auto coupé, ISO 100, f/22, dans le parc (12,5 IL), mesuré dans le site construit, dans Chromium :
+Le simulateur ne bouge pas exprès ni ne zoome pendant la pose : à main levée, il n'a que le bougé de la main, involontaire (MVT-02) ; sur trépied, l'appareil reste immobile. Il sert à préparer l'exposition d'une pose lente de jour. Mode M, ISO auto coupé, ISO 100, f/22, dans le parc (12,5 IL), mesuré dans le site construit, dans Chromium :
 - au 1/13 s, l'indicateur affiche « M · −0,2 IL » (fiche MVT-07) ;
 - au 1/8 s, la vitesse de Nakahara, « M · +0,5 IL » ; en mode Tv, à 1/8 s, l'ouverture clignote : « le sujet est trop clair ; la photo sera surexposée » ;
 - au 1/2 s, la plus lente des poses courantes, « M · +2,5 IL ».

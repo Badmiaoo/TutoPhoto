@@ -22,14 +22,14 @@ Un viseur dans une scène de parc : un fond photographié à 360°, des personna
 - **Mode d'acquisition** : vue par vue, trois rafales, retardateur.
 - **Aperçu dans le viseur** : un interrupteur général et quatre effets (luminosité, bruit, profondeur de champ approchée, indicateur d'équilibre), et une grille de cadrage (tiers, seize cases, vingt-quatre cases, tiers et diagonales).
 - **Indicateur d'équilibre** : un triangle qui dit ce que les réglages font au point visé : zone nette, traînée d'un sujet qui bouge, bruit.
-- **Vue de dessus** : la zone nette sur une carte ; on y déplace l'appareil, « Avancer » et « Reculer » de 10 cm, « Retour au départ ».
+- **Vue de dessus** : la zone nette sur une carte ; on y déplace l'appareil, « Avancer » et « Reculer » de 10 cm, « Retour au départ » ; la case « Sur trépied » (décochée au départ, non mémorisée).
 - **Loupe** du viseur, jusqu'à 100 %.
-- **Déclencher** calcule la photo. L'écran de revue la montre avec son bulletin (exposition, zone nette, bruit, traînée des sujets, notions à revoir), une loupe à 100 %, « Infos » (photo seule ; histogrammes, avec les zones surexposées qui clignotent en noir et les zones au noir complet en blanc ; hautes lumières) et « Enregistrer la photo ».
+- **Déclencher** calcule la photo, à main levée avec le bougé d'une main moyenne (norme CIPA, approximation dite à l'écran), sur trépied sans bougé. L'écran de revue la montre avec son bulletin (exposition, zone nette, bruit, flou de bougé au point visé, traînée des sujets, notions à revoir), une loupe à 100 %, « Infos » (photo seule ; histogrammes, avec les zones surexposées qui clignotent en noir et les zones au noir complet en blanc ; hautes lumières) et « Enregistrer la photo ».
 - **Défis** (fenêtre « Défis ») : SIT-01 (le regard de Sophia net, le fond flou), SIT-05 (le groupe net), SIT-06 (le chien dans le cadre, net et figé), SIT-V2-02 (Sophia au 24 et au 85 mm, à la même taille, l'œil net ; « Comparer » montre la photo prise à l'autre focale), SIT-28 (autoportrait au retardateur). Chaque défi juge aussi l'exposition, à 1/3 d'IL près, une approximation que l'écran dit.
 - **Crédits** : auteurs et licences des modèles, version du site, lien vers la page des licences.
 - Le simulateur garde certains réglages d'une visite à l'autre (mode, mise au point, déclenchement, aperçu, noms, défi), pas les molettes.
 
-Ce que le simulateur dit ne pas simuler : le mode P, les poses longues (BULB), le choix du mode de mesure (toute la scène vaut 12,5 IL), la diffraction. Il n'a ni flou de bougé de la main, ni balance des blancs, ni flash : ce sont des fonctions à venir (`docs/STATE.md`).
+Ce que le simulateur dit ne pas simuler : le mode P, les poses longues (BULB), le choix du mode de mesure (toute la scène vaut 12,5 IL), la diffraction. Il n'a ni stabilisation, ni balance des blancs, ni flash ; les défis ne jugent pas encore le bougé (`docs/STATE.md`).
 
 ## Activité
 

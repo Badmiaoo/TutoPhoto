@@ -12,4 +12,4 @@ Dans la fenêtre « Exposition », mode Av. La molette « Vitesse (auto) » est 
 
 ## Exercice
 
-La fiche du référentiel demande un portrait fond flou sans bougé. Choisis le défi SIT-01 (regard de Sophia net, fond flou). Au bouton de mise au point, choisis « Autofocus One-Shot » et « 1 collimateur AF », puis touche le visage de Sophia dans le viseur. En mode Av, ouvre à f/2 ou davantage (f/1.8, f/1.6, f/1.4 : un nombre plus petit) et réussis le défi ; regarde la vitesse choisie par l'appareil. Le bougé de la main n'est pas simulé : TutoPhoto ne peut pas juger le « sans bougé ».
+La fiche du référentiel demande un portrait fond flou sans bougé. Choisis le défi SIT-01 (regard de Sophia net, fond flou). Au bouton de mise au point, choisis « Autofocus One-Shot » et « 1 collimateur AF », puis touche le visage de Sophia dans le viseur. En mode Av, ouvre à f/2 ou davantage (f/1.8, f/1.6, f/1.4 : un nombre plus petit) et réussis le défi ; regarde la vitesse choisie par l'appareil. Le « sans bougé » se lit sur la ligne « Flou de bougé » du bulletin (MVT-02) ; le défi, lui, ne le juge pas encore.

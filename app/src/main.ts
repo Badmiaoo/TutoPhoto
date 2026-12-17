@@ -446,6 +446,9 @@ function startSimulator(engine: Engine): void {
   const settings = new SettingsStore(browserStorage());
   // Noms affichés choisis dans la fenêtre « Boîtier simulé » (version 1.0.127) : tous les textes se refont.
   settings.subscribe((changed) => {
+    // Case « Sur trépied » de la vue de dessus (version 1.1.0) : à jour dès que le réglage change, sans attendre son
+    // dessin suivant (toutes les 250 ms, plus tard sur un téléphone chargé).
+    if (changed.has("tripod")) topView?.syncTripod();
     if (!changed.has("names")) return;
     setNameBrand(settings.get("names"));
     applyTexts();
@@ -614,7 +617,11 @@ function startSimulator(engine: Engine): void {
       back: element<HTMLButtonElement>("top-view-back"),
       map: document.getElementById("top-view-map") as unknown as SVGSVGElement,
       note: element("top-view-note"),
+      tripod: element<HTMLInputElement>("top-view-tripod"),
+      tripodLabel: element("top-view-tripod-label"),
+      tripodNote: element("top-view-tripod-note"),
     },
+    { get: () => settings.get("tripod"), set: (on) => settings.set({ tripod: on }) },
   );
   ready
     .then((waiting) => {

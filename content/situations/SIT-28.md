@@ -24,7 +24,7 @@ L'exposition aussi : à 1/3 d'IL près de l'exposition correcte, comme dans les 
 Ce que TutoPhoto simplifie :
 - **Ta place est fixée**, devant le banc ; ton trajet jusqu'à elle n'est pas simulé : tu y es à la fin du compte, quel que soit le délai. Sur le terrain, prends un délai qui t'en laisse le temps.
 - **Tu n'es jamais dans le viseur**, seulement sur la photo : tu cadres ta place à l'aveugle, comme avec un vrai appareil qu'on quitte. L'autofocus ne te voit pas : la mise au point se fait sans toi devant l'appareil.
-- **Pas de trépied à choisir** : au retardateur, dans ce défi, l'appareil est tenu pour posé, et TutoPhoto ne simule pas le bougé.
+- **Pas de trépied à choisir** : au retardateur, dans ce défi, l'appareil est tenu pour posé : la photo n'a pas de bougé, et le bulletin le dit.
 - **Une seule vue** : le retardateur en continu du boîtier (2 à 10 photos au bout de 10 s, d'après le même manuel) n'est pas simulé, ni le voyant ni les bips ; rien n'arrête le compte une fois lancé.
 - **Ton modèle** est un personnage de Renderpeople, debout, bras le long du corps, tourné vers l'appareil ; il ne bouge pas.
 
