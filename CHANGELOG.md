@@ -12,6 +12,15 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.1.1] - 2026-12-17
+
+Les quatre dernières alertes CodeQL du dépôt se ferment. Rien ne change pour qui utilise le simulateur.
+
+### Corrigé
+
+- `scripts/test_app.cjs` et `scripts/compare_builds.cjs` : le chemin vérifié par le petit serveur de fichiers n'est plus réaffecté. La version 1.0.148 avait fermé quatre alertes sur huit : son test était reconnu, mais la ligne suivante réaffectait la variable quand le chemin est un dossier, et CodeQL ne savait plus, après elle, que le chemin avait été vérifié. Le chemin servi est maintenant une seconde constante, tirée du chemin vérifié.
+- La vérification de la version 1.0.148 n'en était pas une : l'analyse CodeQL d'une pull request ne rapporte que les alertes des lignes qu'elle modifie, et les quatre accès encore signalés n'en faisaient pas partie. Cette fois, un premier commit qui ne fait que renommer la variable met ces lignes dans le changement : l'analyse y rapporte les quatre alertes, puis plus aucune après la correction.
+
 ## [1.1.0] - 2026-12-17
 
 Bougé de la main (MVT-02 ; `docs/specifications/bouge-main.md`). Numérotation : une fonction que voit le débutant est ajoutée, donc Y ; rien n'est ajouté, retiré ou reclassé dans le référentiel.
@@ -5833,6 +5842,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.1.1]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.0...v1.1.1
 [1.1.0]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.148...v1.1.0
 [1.0.148]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.147...v1.0.148
 [1.0.147]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.146...v1.0.147
