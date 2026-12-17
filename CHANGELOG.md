@@ -23,6 +23,7 @@ Les quatre alertes CodeQL et les deux alertes Dependabot du dépôt se ferment, 
 
 ### Modifié
 
+- Le paquet claude-kit passe de la version 0.10.1 à la 0.10.2 : deux de ses scripts, `.claude/kit/leaks.py` et `.claude/kit/github.py`, perdent un shebang qu'ils portaient sans être exécutables, et que le contrôle des shebangs refusait ; son audit signale ce qu'un dépôt ne tient pas comme le paquet.
 - `.github/repository.json` : les contrôles `confidentialite` et `description` ne sont plus dans la liste des contrôles exigés, où restent `app` et `validate` ; `kit-checks`, exigé lui aussi, relit le titre, la description, les commits et les fichiers d'une pull request. Les deux contrôles continuent de tourner. C'est la première de deux étapes : leur retrait attend une décision, parce que `scripts/check_public.py` cherche aussi des clés, des jetons et des mots de passe écrits en clair, que le contrôle commun laisse à gitleaks.
 
 ## [1.0.146] - 2026-12-16
