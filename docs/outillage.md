@@ -39,8 +39,8 @@ Versions de `app/package-lock.json` ; Playwright, de `.github/workflows/routine.
 - `python3 scripts/coverage.py` : comptes et couverture des notions.
 - `python3 scripts/check_scenes.py` : licences, empreintes et tailles des scènes (`docs/licences.md`).
 - `python3 scripts/changelog.py check --base origin/main` : la pull request ajoute une version plus récente et ne retire aucune version publiée.
-- `python3 scripts/check_public.py --commits all` : rien de privé dans les fichiers et les commits (`docs/publication.md`) ; `--pull-request <fichier JSON>` pour le titre et la description d'une pull request.
-- Dans la CI (`.github/workflows/validate.yml`) : ces contrôles, gitleaks, la construction et les tests rapides ; `description.yml` contrôle la description de chaque pull request. Ces contrôles et la routine tournent quand la pull request sort du brouillon, une fois par commit poussé ensuite ; rien ne retourne à la fusion, sauf la publication et le tag (`.claude/rules/workflows.md`).
+- `python3 .claude/kit/leaks.py --commits all --tree` : rien de privé dans les commits et les fichiers (`docs/publication.md`) ; `--pull-request <fichier JSON>` pour le titre et la description d'une pull request. C'est le contrôle du paquet claude-kit.
+- Dans la CI (`.github/workflows/validate.yml`) : ces contrôles, sauf le dernier, la construction et les tests rapides. Le dernier est joué par le job `kit-checks` (`.github/workflows/kit-checks.yml`, du paquet claude-kit) : sur le titre et la description de chaque pull request dès qu'ils sont écrits, puis sur ses commits et sur tous les fichiers, avec gitleaks sur ses commits. Ces contrôles et la routine tournent quand la pull request sort du brouillon, une fois par commit poussé ensuite ; rien ne retourne à la fusion, sauf la publication et le tag (`.claude/rules/workflows.md`).
 - Avant un commit : `.pre-commit-config.yaml` (gitleaks sur les fichiers du commit, shellcheck, gros fichiers, conflits de fusion) ; les outils viennent de `.claude/kit/prepare.sh`.
 - Dépendances : Renovate (`renovate.json`, configuration recommandée, fusion automatique quand les contrôles passent).
 

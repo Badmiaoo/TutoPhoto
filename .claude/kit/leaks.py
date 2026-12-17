@@ -6,12 +6,18 @@ key or a token of a known format, a password or a secret written in clear.
     python3 .claude/kit/leaks.py --tree
     python3 .claude/kit/leaks.py --pull-request <the JSON file of the GitHub event>
 
-`--commits` reads what each commit of the range adds, the paths it introduces, its message, and the
-name and the address of its author and of its committer: what a commit adds and a later one removes
-stays in the history. `all` is the whole history of the current branch. `--tree` reads the path and
-the text of every file git tracks. `--pull-request` reads the title and the description, which are
-not in git. They can be given together. gitleaks, in the same job, looks for secrets with its own
-rules: a password written in clear, which it does not know, is read here.
+`--commits` reads what each commit of the range adds, its message, and the name and the address of
+its author and of its committer: what a commit adds and a later one removes stays in the history.
+A merge is read too: what its resolution wrote, which neither parent has. A path is read in the
+commit that introduces it, by adding its file or by renaming one to it. `all` is the whole history
+of the current branch. `--tree` reads the path and the text of every file git tracks.
+`--pull-request` reads the title and the description, which are not in git. They can be given
+together. gitleaks, in the same job, looks for secrets with its own rules: a password written in
+clear, which it does not know, is read here.
+
+A file is read when it is a text: one with no null byte, in the tree and in a commit alike. An
+image, an archive or a PDF is not, whatever git prints for it; a text an attribute of the
+repository calls binary is. The history is read with git 2.41 or later.
 
 An address is accepted when it is a "noreply" one, or belongs to a domain reserved for examples or
 to one that leads nowhere outside a machine (`.local`, `.localhost`). A file that locks the versions
@@ -69,7 +75,9 @@ PATTERNS = [
     ('local path with a user name', re.compile(
         r'(?:/Users/|/home/(?!user\b|runner\b)|[A-Za-z]:\\Users\\)[A-Za-z0-9._-]+')),
 ]
-HUNK = re.compile(r'^@@+ [^@]*?\+(\d+)(?:,\d+)? @@')
+# `@@ -a,b +c,d @@` for a commit with one parent, `@@@ -a,b -c,d +e,f @@@` for a merge of two: one `@` more
+# than the commit has parents, and as many columns of marks before each row.
+HUNK = re.compile(r'^(@@+) [^@]*?\+(\d+)(?:,\d+)? \1')
 # Written by a package manager from what the dependencies declare about themselves.
 LOCK_FILES = {'package-lock.json', 'npm-shrinkwrap.json', 'yarn.lock', 'pnpm-lock.yaml', 'bun.lock', 'composer.lock',
               'Gemfile.lock', 'Cargo.lock', 'poetry.lock', 'uv.lock', 'Pipfile.lock', 'go.sum'}
@@ -86,7 +94,9 @@ class Stop(Exception):
 def git(*args: str) -> str:
     done = subprocess.run(['git', *args], capture_output=True, check=False)
     if done.returncode != 0:
-        raise Stop(f'git {args[0]} failed: {done.stderr.decode("utf-8", "replace").strip()}')
+        # The command, not an option given before it.
+        command = next((arg for arg in args if not arg.startswith('-') and '=' not in arg), args[0])
+        raise Stop(f'git {command} failed: {done.stderr.decode("utf-8", "replace").strip()}')
     return done.stdout.decode('utf-8', 'replace')
 
 
@@ -127,19 +137,97 @@ def known_history(root: Path) -> set[tuple[str, str, str]]:
     return known
 
 
-def of_commits(revisions: str, allowed: set[str], known: set[tuple[str, str, str]]) -> list[str]:
-    findings: list[str] = []
+def diff_path(text: str, prefix: str = 'b/') -> str:
+    """The path a row of a patch names (`+++ b/...`, `rename to ...`): git adds a tab after a path with a
+    space, and quotes a path with a character it escapes even when told not to escape the others."""
+    text = text.removesuffix('\t')
+    if len(text) > 1 and text.startswith('"') and text.endswith('"'):
+        text = text[1:-1]
+    return text.removeprefix(prefix)
 
-    def found(commit: str, place: str, where: str, kind: str) -> None:
+
+def header_path(row: str) -> str:
+    """The path of `diff --git a/P b/P` when both sides name the same file, or of `diff --cc P` for a
+    merge: the only row that names a file git prints no `+++` for, a binary one or an empty one."""
+    if not row.startswith('diff --git '):
+        return diff_path(row.split(' ', 2)[2], '') if row.count(' ') >= 2 else ''
+    sides = row[len('diff --git '):]
+    half = len(sides) // 2
+    if len(sides) % 2 == 0 or sides[half] != ' ':
+        return ''
+    left, right = sides[:half], sides[half + 1:]
+    for quote in ('', '"'):
+        if left.startswith(quote + 'a/') and right.startswith(quote + 'b/') and left[len(quote) + 2:] == right[len(quote) + 2:]:
+            return diff_path(right)
+    return ''
+
+
+def texts_of(blobs: set[str]) -> dict[str, str | None]:
+    """What a reader sees of each object git stores, None for one that is not a text, in one call."""
+    order = sorted(blobs)
+    if not order:
+        return {}
+    batch = subprocess.run(['git', 'cat-file', '--batch'], input=''.join(f'{blob}\n' for blob in order).encode(),
+                           capture_output=True, check=False)
+    if batch.returncode != 0:
+        raise Stop(f'git cat-file failed: {batch.stderr.decode("utf-8", "replace").strip()}')
+    data, at, texts = batch.stdout, 0, {}
+    for blob in order:
+        end = data.index(b'\n', at)
+        head = data[at:end].split()
+        if len(head) != 3 or head[1] != b'blob':
+            raise Stop(f'git does not have the object {blob[:10]}, so a file of the history is not read; '
+                       'fetch the whole history and run again')
+        size = int(head[2])
+        texts[blob], at = text_of(data[end + 1:end + 1 + size]), end + 1 + size + 1
+    return texts
+
+
+def of_commits(revisions: str, allowed: set[str], known: set[tuple[str, str, str]]) -> list[str]:
+    # Each finding with the object it was read in, for a line of a file: whether that object is a text
+    # is known at the end, in one call for all of them.
+    findings: list[tuple[str, str]] = []
+    revision = 'HEAD' if revisions == 'all' else revisions
+
+    def found(commit: str, place: str, where: str, kind: str, blob: str = '') -> None:
         if (commit, place, kind) not in known:
-            findings.append(f'commit {commit[:10]}, {where}: {kind}')
+            findings.append((f'commit {commit[:10]}, {where}: {kind}', blob))
+
+    # Nothing the repository or whoever runs this has configured may change what git prints, or the
+    # check reads less without saying so. A path is printed as it is, not escaped: an escaped path is
+    # not recognised, and nothing of its file is read. The first commit is compared with an empty
+    # tree. The attributes are read from an empty tree: a text file an attribute calls binary is
+    # printed as a text.
+    fixed = ('-c', 'core.quotePath=false', '-c', 'log.showRoot=true')
+    no_attributes = '--attr-source=' + git('hash-object', '-t', 'tree', '/dev/null').strip()
+
+    # The paths each commit introduces: added, or renamed to, which without the detection of renames
+    # is a removal and an addition. `-c` gives a merge one letter for each parent, and `-z` the paths
+    # as they are. A path is read where it appears, not again in each commit that changes its file.
+    introduced: dict[str, list[str]] = {}
+    commit, status = '', None
+    for token in git(*fixed, 'log', '--no-show-signature', '-z', '--format=%x01%H', '-c', '--name-status', '--no-renames',
+                     revision).split('\0'):
+        if (head := re.fullmatch(r'\n?\x01([0-9a-f]{40,64})\n?', token)):
+            commit, status = head.group(1), None
+        elif status is None:
+            status = token.strip('\n') or None
+        else:
+            if commit and set(status) == {'A'}:
+                introduced.setdefault(commit, []).append(token)
+            status = None
 
     # One reading of the history: %x01 before each commit, %x00 between its fields, %x02 after its
-    # message; none of them is in a name, an address or a message. A merge has a header and no patch.
-    log = git('log', '--unified=0', '--no-color', '-p',
-              '--format=%x01%H%x00%an%x00%ae%x00%cn%x00%ce%x00%B%x02', 'HEAD' if revisions == 'all' else revisions)
-    for entry in filter(None, log.split('\x01')):
-        header, _, patch = entry.partition('\x02')
+    # message. `--cc` gives a merge its combined patch: without it a merge has a header and no patch,
+    # and what its resolution wrote is not read. `-M` keeps a renamed file from being read again.
+    log = git(no_attributes, *fixed, 'log', '--unified=0', '--no-color', '-p', '--cc', '-M', '--full-index', '--no-ext-diff',
+              '--no-textconv', '--no-show-signature', '--src-prefix=a/', '--dst-prefix=b/',
+              '--format=%x01%H%x00%an%x00%ae%x00%cn%x00%ce%x00%B%x02', revision)
+    binaries: list[tuple[str, str, str]] = []
+    for entry in re.split(r'(?:^|\n)\x01(?=[0-9a-f]{40,64}\x00)', log):
+        header, mark, patch = entry.partition('\x02')
+        if not mark:
+            continue
         commit, author, author_email, committer, committer_email, message = header.split('\x00', 5)
         for who, name, address in (('author', author, author_email), ('committer', committer, committer_email)):
             if not ALLOWED_EMAIL.match(address) and address not in allowed:
@@ -148,19 +236,46 @@ def of_commits(revisions: str, allowed: set[str], known: set[tuple[str, str, str
                 found(commit, 'identity', f'name of the {who}', kind)
         for kind in kinds(message, allowed):
             found(commit, 'message', 'message', kind)
-        path, line = '', 0
-        for row in patch.splitlines():
-            if row.startswith('+++ '):
-                path = row[6:] if row.startswith('+++ b/') else ''
-                for kind in kinds(path, allowed) if path else []:
-                    found(commit, 'added', f'path {path}', kind)
+        for path in introduced.get(commit, []):
+            for kind in kinds(path, allowed):
+                found(commit, 'added', f'path {path}', kind)
+        # A row of a hunk starts with one mark for each parent. The commit adds a row when every mark
+        # is `+`: for a merge, a row neither parent has. A row with `+` for one parent only comes from
+        # the other, and is read in the commit that wrote it. A row with a `-` is not in the result.
+        path, blob, line, parents, in_hunk = '', '', 0, 1, False
+        for row in patch.split('\n'):
+            if row.startswith('diff '):
+                path, blob, in_hunk = header_path(row), '', False
             elif (hunk := HUNK.match(row)):
-                line = int(hunk.group(1))
-            elif row.startswith('+') and path and not is_lock(path):
-                for kind in kinds(row[1:], allowed):
-                    found(commit, 'added', f'{path}:{line}', kind)
+                parents, line, in_hunk = len(hunk.group(1)) - 1, int(hunk.group(2)), True
+            elif not in_hunk:
+                if row.startswith('index '):
+                    # `index a..b`, or `index a,b..c` for a merge: the last object is the commit's.
+                    blob = row.split()[1].split('..')[-1]
+                elif row.startswith(('rename to ', 'copy to ')):
+                    path = diff_path(row.split(' ', 2)[2], '')
+                elif row.startswith('+++ ') and row != '+++ /dev/null':
+                    path = diff_path(row[4:])
+                elif row.startswith('Binary files ') and blob.strip('0') and path and not is_lock(path):
+                    binaries.append((commit, path, blob))
+            elif path:
+                marks, text = row[:parents], row[parents:]
+                if len(marks) < parents or marks.strip('+- ') or '-' in marks:
+                    continue
+                if marks == '+' * parents and not is_lock(path):
+                    for kind in kinds(text, allowed):
+                        found(commit, 'added', f'{path}:{line}', kind, blob)
                 line += 1
-    return findings
+    # A file is read in a commit as it is read in the tree: when it is a text for this check, with no
+    # null byte anywhere. git decides on the first 8,000 bytes, so it prints as a text a PDF whose
+    # first null byte comes later, and as binary a text whose version before was binary: the first is
+    # not read, the second is read whole in its new version.
+    texts = texts_of({blob for _, blob in findings if blob} | {blob for _, _, blob in binaries})
+    for commit, path, blob in binaries:
+        for number, text in enumerate((texts[blob] or '').splitlines(), 1):
+            for kind in kinds(text, allowed):
+                found(commit, 'added', f'{path}:{number}', kind)
+    return [finding for finding, blob in findings if not blob or texts[blob] is not None]
 
 
 def text_of(data: bytes) -> str | None:

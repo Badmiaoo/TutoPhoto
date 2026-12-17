@@ -12,6 +12,21 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.1.2] - 2026-12-17
+
+Un seul contrôle de ce qui est privé : celui du paquet claude-kit. Rien ne change pour qui utilise le simulateur.
+
+### Retiré
+
+- `scripts/check_public.py`, sa liste de tolérances `scripts/check_public_historique.txt`, le job `confidentialite` de `validate.yml` et le workflow `description.yml`. Le job `kit-checks` du paquet fait ces contrôles ; depuis la version 1.0.147, `confidentialite` et `description` n'étaient plus exigés pour fusionner, et tournaient encore à côté de lui.
+
+### Modifié
+
+- Le paquet claude-kit passe de la version 0.11.0 à la 0.11.2. Son contrôle, `.claude/kit/leaks.py`, lit maintenant d'un commit tout ce que `scripts/check_public.py` en lisait : ce qu'une fusion écrit elle-même, un fichier au nom que git échappe, un texte qu'un attribut déclare binaire, le premier commit quel que soit le réglage de git, un chemin introduit par un renommage. Joués côte à côte sur un historique fabriqué pour chaque cas, les deux contrôles refusent les mêmes.
+- Les 30 tolérances passent dans `.github/leaks-known.txt`, avec leurs notes datées ; l'endroit et l'espèce y sont écrits comme le contrôle du paquet les nomme. Avec elles, le contrôle accepte tout l'historique publié et tous les fichiers ; sans elles, il trouve les 29 problèmes connus, la trentième tolérance visant un commit qu'aucune branche ne porte plus.
+- Ce qui change dans ce qui est contrôlé (`docs/publication.md`) : seuls les commits de la pull request et tous les fichiers sont lus à chaque pull request, par le contrôle comme par gitleaks, et non plus tout l'historique, qui se relit à la main ; le contenu d'un fichier qui verrouille les versions des dépendances n'est plus lu ; une adresse en `.local` ou en `.localhost` est admise ; un fichier qui contient un octet nul n'est pas lu, où que soit cet octet, là où le script jugeait sur les 8 000 premiers.
+- `docs/publication.md`, `docs/outillage.md`, `README.md`, `.claude/rules/project.md` et `.claude/rules/project-content.md` décrivent le contrôle du paquet. `docs/publication.md` compte `.claude/kit/` parmi les fichiers qui font les contrôles, à relire d'abord dans la pull request d'un tiers, et ne cite plus `tag.yml`, que `kit-version.yml` remplace depuis la version 1.0.136.
+
 ## [1.1.1] - 2026-12-17
 
 Les quatre dernières alertes CodeQL du dépôt se ferment. Rien ne change pour qui utilise le simulateur.
@@ -5842,6 +5857,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.1.2]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.1...v1.1.2
 [1.1.1]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.0...v1.1.1
 [1.1.0]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.148...v1.1.0
 [1.0.148]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.147...v1.0.148

@@ -12,7 +12,7 @@
 
 ## Commands
 - Tests: `python3 scripts/validate.py && (cd app && npm run build && npm test)`
-- Before any pull request: `python3 scripts/check_public.py --commits all` and `python3 scripts/changelog.py check --base origin/main`. A change to `app/public/scenes/` also runs `python3 scripts/check_scenes.py`.
+- Before any pull request: `python3 .claude/kit/leaks.py --commits all --tree` and `python3 scripts/changelog.py check --base origin/main`. A change to `app/public/scenes/` also runs `python3 scripts/check_scenes.py`.
 - Full tests: a run by hand of `routine.yml`, which plays the scenario on the four profiles (desktop, Android, iPhone, WebGL 1); the CI plays it for a minor or a major version.
 - For a patch, the routine of the CI plays a change to `app/` on the desktop profile alone, and a change to `content/` or `data/` on "routine (pages)". Say its results in the pull request, with what it does not emulate: the graphics processor and Safari's engine (`docs/outillage.md`).
 
