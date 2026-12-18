@@ -58,8 +58,11 @@ A formatting hook can work on a whole directory, and so rewrite files you did no
 
 ## Tests
 
-Run the tests with the command `.claude/rules/project.md` records. Without one, say that no
-harness is recorded and run nothing you would have to guess.
+In a repository that declares its checks (`.github/checks.json`), run before the commit the tests
+of what you changed, with the command the declaration gives: the whole list plays once, after the
+commit, with `python3 .claude/kit/checks.py run` (skill `kit-opening-pull-requests`). Without a
+declaration, run the tests with the command `.claude/rules/project.md` records; without one, say
+that no harness is recorded and run nothing you would have to guess.
 
 - Not run here, and named in the report: a recorded suite or test that needs a service, the
   network, credentials, a cloud account or a built image, such as smoke and integration tests.

@@ -21,6 +21,14 @@ closing one waits for it everywhere (`core.md`, Confirm first).
    terminal, push when the user asked for it. A refused push says why in its `remote:` lines: read them, and change nothing on the
    remote to get through.
 
+The checks of the change are played once it is complete, not at each push:
+`python3 .claude/kit/checks.py run`, on a working tree that holds nothing uncommitted, plays those
+the change needs (`.github/checks.json`) and, when all pass, records them in an empty commit, the
+proof the package's workflow reads on the pull request. A check that fails is fixed in a new commit, and the
+command runs again. A commit after the proof, a merge of the default branch included, calls for a
+new run. Never write that commit by hand. A check the declaration marks `full_only` is not played
+here: name it under "Not verified".
+
 ## The pull request
 
 4. Look for an open pull request of the branch first: update it rather than open a second one.
@@ -60,7 +68,8 @@ Only there, never in a thread of a Project, and only your own pull request
 (`.claude/reference/sessions.md`):
 
 1. Its description is up to date, `CHANGELOG.md` is headed by the section of its version,
-   `docs/STATE.md` is rewritten, and its branch holds the up-to-date default branch.
+   `docs/STATE.md` is rewritten, its branch holds the up-to-date default branch, and its last
+   commit is the proof of its checks, pushed (`python3 .claude/kit/checks.py run`).
 2. No choice that is the user's waits for an answer in it.
 3. Mark it ready: the checks do not run on a draft, and start now.
 4. CI is green on its last commit: every check completed, none failed, at least one passed. A

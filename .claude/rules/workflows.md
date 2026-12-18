@@ -1,6 +1,7 @@
 ---
 paths:
   - ".github/workflows/**"
+  - ".github/checks.json"
 ---
 - Pin each action to a commit SHA, with its version in a comment on the same line: a tag can move.
 - Declare `permissions` at the top of a workflow, with the least it needs; a job that needs more
@@ -12,17 +13,29 @@ paths:
   (`${{ github.event.pull_request.draft }}`): else the run of a draft, which plays nothing, can
   cancel the run that starts when the pull request is marked ready, and no check plays. A check of what a pull request makes public at once, such as a
   leak in its description, runs on a draft too.
-- Every ready pull request runs the fast checks (lint, types, build, unit tests) and, of the slow
-  tests (a browser, a device matrix, a container), those of the parts it touches, on one
-  configuration, with a small core that always runs. A file the map of parts does not know, or one
-  many parts share, plays the core widely rather than nothing.
-- The whole suite, every slow test on every configuration, runs for a minor or a major version and
-  on demand (`workflow_dispatch`), never for a patch. `.claude/kit/version-level.sh` gives the level.
+- GitHub Actions plays no check of the project on a pull request: a session has played them where
+  the change was made, and a minute on a runner is billed. On a pull request it runs the package's
+  own workflow (`.github/workflows/kit-checks.yml`), which reads the proof that they were played.
+- `.github/checks.json` declares the checks of the project: for each, its name, its command and
+  when it plays; and the workflow that plays the whole suite (`full`). `python3
+  .claude/kit/checks.py run` plays those a change needs, on a working tree that holds nothing
+  uncommitted, and records them in the message of an empty commit, the last of the branch: the
+  proof. Nothing else writes that commit, and a commit after it calls for a new run.
+- What a change needs: the checks declared `always`; nothing more when it touches only the
+  documentation and the version number; for a patch, the checks that name no `paths` and those
+  whose `paths` it touches; all of them for a minor or a major version, and when it changes a
+  manifest beyond its version number, a workflow or the declaration. A check declared `full_only`
+  (an image to build, a device, a service) never plays in a session.
+  `.claude/kit/version-level.sh` gives the level.
+- The whole suite, `full_only` checks included, runs on GitHub Actions in the workflow `full`
+  names: for a pull request of a bot, such as the monthly one of the dependencies; for a major
+  version, where the package's workflow launches it; and on demand (`workflow_dispatch`). Each of its jobs
+  carries that condition: nothing starts for another pull request.
 - The merge runs no check again on the default branch: the pull request was judged on that code,
   brought up to date first. Only the version tag runs there.
 - A step that plays several checks reports each failure by its name, as an annotation
   (`::error title=<check>::<the end of its output>`), and goes on to the next: one run names
   every failure, and the annotation is what a session that cannot read the logs has.
 - A secret comes from the repository's secrets, never from a file.
-- The check a pull request must pass runs the commands `.claude/rules/project.md` records, the
-  same ones a session runs before a push.
+- The workflow of the whole suite runs the commands `.github/checks.json` declares, the same
+  ones a session plays, and those of the `full_only` checks.

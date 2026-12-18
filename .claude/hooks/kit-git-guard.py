@@ -10,7 +10,7 @@ as a command. A git alias or a script that pushes stays out of its sight. It den
 `git add -p` (no terminal: it stages blind) and a push with `--no-verify`; it denies a tag, a
 rebase or a pull that the rule cannot see, as in `bash -c` or behind `env`; it refuses a push to
 the default branch and asks before any other push, except, in a cloud session, a plain push of the
-branch the session is on; it asks before a commit message that skips CI. The permission rules allow the local forms
+branch the session is on; it asks before a commit message that skips CI, and refuses one that carries the proof of the checks. The permission rules allow the local forms
 that can throw work away (`reset --hard`, `clean`, `checkout` and `restore` of paths, `branch -D`):
 it asks before one of them when uncommitted changes, untracked files or commits no other ref holds
 would go, and stays silent when nothing would. It runs before the whole command, so it
@@ -44,6 +44,8 @@ SCRIPT_READERS = SHELLS | {'.', 'source'}
 # xargs); any other hides the command behind it from a rule.
 UNSTRIPPED_WRAPPERS = {'env', 'sudo', 'command', 'exec'}
 SKIP_CI = re.compile(r'\[\s*(skip[\s_-]*ci|ci[\s_-]*skip)\s*\]', re.IGNORECASE)
+# The trailer of the proof that the checks were played: `.claude/kit/checks.py run` alone writes it.
+PROOF = re.compile(r'Checks-Tree:\s*[0-9a-f]{7,}', re.IGNORECASE)
 MAX_SHELL_DEPTH = 3
 TRANSPARENT_GIT = {'status', 'diff', 'log', 'show', 'rev-parse', 'rev-list', 'ls-files', 'fetch',
                    'branch', 'describe', 'push', 'commit', 'add', 'stage'}
@@ -654,6 +656,10 @@ def judge(command: str, cwd: Path) -> tuple[list[str], list[str]]:
         if any(call[0] == 'commit' for call in calls) and SKIP_CI.search(text):
             questions.append('This commit message skips CI ([skip ci]): confirm '
                              'that no job should run for it (kit-git-guard).')
+        if any(call[0] == 'commit' for call in calls) and PROOF.search(text):
+            denials.append('Blocked: this commit message carries the proof that the checks were '
+                           'played. Only `python3 .claude/kit/checks.py run` writes it '
+                           '(workflows.md).')
     return denials, questions
 
 

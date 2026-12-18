@@ -7,8 +7,10 @@ session. Delete these three lines and the sections you leave empty.
 - What this repository does, in one sentence, and what it does not do.
 
 ## Commands
-- Tests: the command a session runs before a push, the fast checks.
-- Full tests: the whole suite, which a minor or a major version runs.
+- Checks: `.github/checks.json` declares them, each with its command and when it plays;
+  `python3 .claude/kit/checks.py run` plays those a change needs.
+- Whole suite: the workflow the declaration names (`full`), for a major version, a bot's pull
+  request and on demand.
 - Linters: the command that runs them.
 
 ## Gotchas
