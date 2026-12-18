@@ -12,6 +12,15 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.1.6] - 2026-12-18
+
+Le paquet claude-kit passe de la version 0.14.0 à la 0.14.1. Rien ne change pour qui utilise le simulateur. C'est la première pull request du dépôt à porter la preuve de ses contrôles.
+
+### Corrigé
+
+- Le commit de preuve qu'écrit `python3 .claude/kit/checks.py run` prend l'auteur du commit qu'il prouve, et non plus l'identité réglée dans git : une branche garde un seul auteur, celui que `.claude/rules/project.md` demande.
+- `.claude/kit/checks.py` ne commence plus par un shebang : le fichier n'est pas exécutable, et le contrôle d'avant commit refuse un shebang sur un tel fichier.
+
 ## [1.1.5] - 2026-12-18
 
 Les contrôles d'une pull request se jouent dans la session, et GitHub Actions ne les rejoue plus : le dépôt les déclare dans `.github/checks.json`, et `routine.yml` devient son lancement complet. Rien ne change pour qui utilise le simulateur.
@@ -5903,6 +5912,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.1.6]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.5...v1.1.6
 [1.1.5]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.4...v1.1.5
 [1.1.4]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.3...v1.1.4
 [1.1.3]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.2...v1.1.3
