@@ -58,6 +58,9 @@ def hook_ids(config: str) -> list[str]:
     return re.findall(r'^\s*- id:\s*([\w-]+)', config, re.M)
 
 
+KIT_WORKFLOWS = ['.github/workflows/kit-*.yml']
+
+
 def renovate_differences(config: Any, template: dict[str, Any], own: bool) -> list[str]:
     """What a Renovate file lacks of the package's template; what it adds of its own is left alone.
     In the package's own repository the rule that keeps Renovate off the package's workflows has no place."""
@@ -68,8 +71,16 @@ def renovate_differences(config: Any, template: dict[str, Any], own: bool) -> li
         if key == '$schema':
             continue
         if key == 'packageRules':
-            if not own and any(rule not in (config.get(key) or []) for rule in value):
-                found.append("the rule for the package's workflows")
+            for rule in value:
+                kit = rule.get('matchFileNames') == KIT_WORKFLOWS
+                if rule in (config.get(key) or []) or (own and kit):
+                    continue
+                found.append("the rule for the package's workflows" if kit
+                             else f"the rule for {' and '.join(rule.get('matchUpdateTypes') or ['its own'])} updates")
+        elif isinstance(value, dict):
+            held = config.get(key)
+            if not isinstance(held, dict) or any(held.get(name) != wanted for name, wanted in value.items()):
+                found.append(key)
         elif isinstance(value, list):
             if any(item not in (config.get(key) or []) for item in value):
                 found.append(key)
@@ -529,9 +540,11 @@ class Audit:
         # The package's own check is required wherever its workflow is: a repository cannot forget it.
         if KIT_WORKFLOW in self.workflows and KIT_CHECK not in checks:
             checks.append(KIT_CHECK)
+        # Strict: the branch holds the default branch before the merge, so that what is merged is what the checks judged.
+        strict = bool(target.get('strict_required_status_checks_policy'))
         if checks:
             managed.append({'type': 'required_status_checks', 'parameters': {
-                'strict_required_status_checks_policy': False,
+                'strict_required_status_checks_policy': strict,
                 'required_status_checks': [{'context': check} for check in checks]}})
         existing = next((r for r in found if (r.get('name') or '').lower() == target['name'].lower()
                          and r.get('target') == 'branch'), None)
@@ -571,8 +584,8 @@ class Audit:
             elif rule['type'] == 'required_status_checks':
                 parameters = held.get('parameters') or {}
                 names = sorted(check.get('context') for check in parameters.get('required_status_checks') or [])
-                strict = parameters.get('strict_required_status_checks_policy')
-                if required is not rule and (names != sorted(checks) or strict is not False):
+                if required is not rule and (names != sorted(checks)
+                                             or parameters.get('strict_required_status_checks_policy') is not strict):
                     differences.append('required_status_checks differs')
             elif not covers(held.get('parameters'), rule.get('parameters')):
                 differences.append(f'{rule["type"]} differs')

@@ -66,6 +66,6 @@ Only there, never in a thread of a Project, and only your own pull request
 4. CI is green on its last commit: every check completed, none failed, at least one passed. A
    check still running is waited for; a skipped check judged nothing; without any check that
    ran, merging waits for the user.
-5. Merge it with a merge commit, never a squash, naming its last commit so that a branch that
+5. Merge it with a squash, never a merge commit, naming its last commit so that a branch that
    moved is refused, and read the result back: merged, on the default branch.
 6. Check that the tag of the version is there, then go on to the next session.
