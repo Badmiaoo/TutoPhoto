@@ -18,7 +18,8 @@ concurrency:
 
 jobs:
   tag:
-    runs-on: ubuntu-26.04
+    # The single-CPU runner: this job lasts a few seconds, and a minute costs a third there.
+    runs-on: ubuntu-slim
     timeout-minutes: 5
     permissions:
       contents: write

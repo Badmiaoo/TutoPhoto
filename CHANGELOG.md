@@ -1,6 +1,6 @@
 # Changelog
 
-Évolutions du dépôt, de la plus récente à la plus ancienne. Chaque pull request fusionnée donne une version : elle ajoute ici sa section, que la CI contrôle (`scripts/changelog.py check`). Après la fusion, le workflow `.github/workflows/kit-version.yml` pose le tag annoté `vX.Y.Z` sur le commit de fusion et publie la release GitHub correspondante, avec le texte de cette section. La date d'un titre est celle du jour où la section est écrite, qui peut précéder celui de la fusion ; la date de la fusion est celle du commit de fusion et du tag, que le workflow pose à sa suite. Le message du tag et le nom de la release recopient la date du titre, et le workflow ne les réécrit jamais : un titre publié ne se redate pas. Les versions 0.2.0, 0.2.1 et 0.2.2 n'ont pas de tag : GitHub refusait leurs références au jeton du workflow (section 0.2.4 et journaux de `tag.yml`), et Julien a renoncé à les poser le 15 novembre 2026 (`docs/historique.md`) ; les liens du bas de ce fichier qui les nomment visent leurs commits de fusion.
+Évolutions du dépôt, de la plus récente à la plus ancienne. Chaque pull request fusionnée donne une version : elle ajoute ici sa section, que la CI contrôle (`scripts/changelog.py check`). Après la fusion, le workflow `.github/workflows/kit-version.yml` pose le tag annoté `vX.Y.Z` sur le commit que la fusion écrit sur `main` et publie la release GitHub correspondante, avec le texte de cette section. La date d'un titre est celle du jour où la section est écrite, qui peut précéder celui de la fusion ; la date de la fusion est celle de ce commit et du tag, que le workflow pose à sa suite. Le message du tag et le nom de la release recopient la date du titre, et le workflow ne les réécrit jamais : un titre publié ne se redate pas. Les versions 0.2.0, 0.2.1 et 0.2.2 n'ont pas de tag : GitHub refusait leurs références au jeton du workflow (section 0.2.4 et journaux de `tag.yml`), et Julien a renoncé à les poser le 15 novembre 2026 (`docs/historique.md`) ; les liens du bas de ce fichier qui les nomment visent leurs commits de fusion.
 
 ## Numérotation `vX.Y.Z`
 
@@ -11,6 +11,18 @@
 ## Rubriques
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
+
+## [1.1.3] - 2026-12-18
+
+Le paquet claude-kit passe de la version 0.11.2 à la 0.13.1 : une pull request se fusionne par squash, Renovate ouvre une seule pull request par mois, et les deux workflows du paquet tournent sur le runner à un cœur. Rien ne change pour qui utilise le simulateur.
+
+### Modifié
+
+- Une pull request se fusionne par squash, et plus par un commit de fusion : `main` porte un commit par pull request, donc par version, et les commits du travail restent dans la pull request. La règle, le skill, les mémos et la garde de fusion du paquet le disent ; la garde refuse un commit de fusion, un rebase et une fusion automatique.
+- La cible des réglages du dépôt sur GitHub suit (`.claude/kit/github-target.json`) : le squash est la seule méthode de fusion du dépôt et du ruleset de `main` ; le commit squashé prend le titre de la pull request, et les messages de ses commits ; le ruleset exige une branche à jour sur `main` avant la fusion.
+- Renovate (`renovate.json`, aligné sur le modèle du paquet) ouvre une seule pull request par mois, le premier jour, pour les mises à jour mineures et correctives, correctifs de sécurité compris. Une mise à jour majeure attend l'accord de Julien dans le tableau de bord des dépendances, et c'est lui qui la fusionne. Renovate remet sa pull request à jour dès que `main` avance, et fusionne par squash.
+- Les workflows `kit-checks.yml` et `kit-version.yml` tournent sur `ubuntu-slim`, le runner à un cœur : leurs jobs durent quelques secondes, et la minute y coûte le tiers.
+- `docs/publication.md`, `docs/outillage.md` et l'en-tête de ce fichier disent la fusion par squash là où ils parlaient du commit de fusion.
 
 ## [1.1.2] - 2026-12-17
 
@@ -5857,6 +5869,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.1.3]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.2...v1.1.3
 [1.1.2]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.1...v1.1.2
 [1.1.1]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.0...v1.1.1
 [1.1.0]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.0.148...v1.1.0

@@ -24,7 +24,8 @@ jobs:
       github.event.pull_request.user.type != 'Bot'
       && (github.event.pull_request.draft == false
           || github.event.action == 'opened' || github.event.action == 'edited')
-    runs-on: ubuntu-26.04
+    # The single-CPU runner: this job lasts a few seconds, and a minute costs a third there.
+    runs-on: ubuntu-slim
     timeout-minutes: 5
     env:
       BASE_SHA: ${{ github.event.pull_request.base.sha }}

@@ -4,7 +4,7 @@ Merging waits for the user's explicit request, except in a cloud session, where 
 own pull request once CI is green on its last commit (core.md, Confirm first). A permission rule
 can neither tell a cloud session from a terminal nor read a check: this hook does both. Outside a
 cloud session it asks. In one, it reads the pull request and the checks of its last commit through
-`gh api`, and refuses the merge when it is not a merge commit, when the pull request is not named
+`gh api`, and refuses the merge when it is not a squash, when the pull request is not named
 by its number or is still a draft, or while a check failed, is still running or never ran. A check
 that was skipped judged nothing: checks that were all skipped count as none.
 """
@@ -45,12 +45,13 @@ def merges(words: list[str], guard) -> tuple[str | None, str] | None:
     if positional[:2] == ['pr', 'merge']:
         flags = set(rest)
         method = 'merge'
-        if flags & {'--squash', '-s'}:
+        # An automatic merge is one whatever method it names: it does not wait for this guard.
+        if flags & {'--auto', '--admin'}:
+            method = 'automatic'
+        elif flags & {'--squash', '-s'}:
             method = 'squash'
         elif flags & {'--rebase', '-r'}:
             method = 'rebase'
-        elif flags & {'--auto', '--admin'}:
-            method = 'automatic'
         number = positional[2] if len(positional) > 2 and positional[2].isdigit() else None
         return number, method
     if positional[:1] == ['api']:
@@ -75,8 +76,8 @@ def _api(path: str, cwd: str):
 
 def refusal(number: str | None, method: str, cwd: str) -> str | None:
     """Why a cloud session may not run this merge, or None when CI is green on the last commit."""
-    if method != 'merge':
-        return ('Blocked: merge with a merge commit, never a squash, a rebase or an automatic '
+    if method != 'squash':
+        return ('Blocked: merge with a squash, never a merge commit, a rebase or an automatic '
                 'merge (core.md, Confirm first).')
     if number is None:
         return 'Blocked: name the pull request by its number, so that its checks can be read.'
