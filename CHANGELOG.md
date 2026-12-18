@@ -12,6 +12,19 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.1.4] - 2026-12-18
+
+Le paquet claude-kit passe de la version 0.13.1 à la 0.14.0 : les contrôles d'un changement se jouent dans la session, et GitHub Actions n'en rejoue aucun sur une pull request. Rien ne change pour qui utilise le simulateur, ni encore pour ce dépôt : il ne déclare pas ses contrôles, et ses workflows jouent comme avant.
+
+### Ajouté
+
+- `.claude/kit/checks.py`, la commande du paquet. `run` joue les contrôles qu'un changement demande, d'après `.github/checks.json`, et l'écrit dans le message d'un commit vide, le dernier de la branche, qui en est la preuve ; `verify` refait le calcul et lit cette preuve.
+
+### Modifié
+
+- Le job `kit-checks` gagne deux étapes : il refuse une pull request dont le dernier commit n'est pas la preuve des contrôles qu'elle demande, et lance la suite entière pour une version majeure. Tant que le dépôt ne déclare pas ses contrôles dans `.github/checks.json`, il ne demande aucune preuve.
+- Les règles, le skill d'ouverture d'une pull request et la garde git du paquet suivent : la preuve ne s'écrit que par `checks.py run`, et la garde refuse un commit qui la porte à la main.
+
 ## [1.1.3] - 2026-12-18
 
 Le paquet claude-kit passe de la version 0.11.2 à la 0.13.1 : une pull request se fusionne par squash, Renovate ouvre une seule pull request par mois, et les deux workflows du paquet tournent sur le runner à un cœur. Rien ne change pour qui utilise le simulateur.
@@ -5869,6 +5882,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.1.4]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.3...v1.1.4
 [1.1.3]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.2...v1.1.3
 [1.1.2]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.1...v1.1.2
 [1.1.1]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.0...v1.1.1

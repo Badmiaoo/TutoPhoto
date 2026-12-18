@@ -1,8 +1,9 @@
 name: kit-checks
 
 # The checks every repository of the package shares, in one job: GitHub bills each job by the
-# minute it starts, so three checks in one job cost what one costs. The default branch requires
-# this job where the github module sets its ruleset.
+# minute it starts, so its checks cost what one costs. No check of the project plays here: a
+# session played them where the change was made, and this job reads the proof. The default branch
+# requires this job where the github module sets its ruleset.
 on:
   pull_request:
     types: [opened, edited, synchronize, reopened, ready_for_review]
@@ -27,6 +28,10 @@ jobs:
     # The single-CPU runner: this job lasts a few seconds, and a minute costs a third there.
     runs-on: ubuntu-slim
     timeout-minutes: 5
+    permissions:
+      contents: read
+      # To launch the whole suite of a major version.
+      actions: write
     env:
       BASE_SHA: ${{ github.event.pull_request.base.sha }}
       HEAD_SHA: ${{ github.event.pull_request.head.sha }}
@@ -54,6 +59,30 @@ jobs:
             exit 1
           fi
           echo "v$version is new."
+      # The list of what the change needs comes from the declaration of the base branch
+      # (.github/checks.json): a pull request does not change what it must play.
+      - name: The checks the change needs were played
+        if: ${{ !cancelled() && github.event.pull_request.draft == false }}
+        run: |
+          if ! python3 .claude/kit/checks.py verify --base "$BASE_SHA" --head "$HEAD_SHA" > "$RUNNER_TEMP/checks.log" 2>&1; then
+            echo "::error title=checks::$(tr '\n' ' ' < "$RUNNER_TEMP/checks.log" | cut -c1-900)"
+            exit 1
+          fi
+          cat "$RUNNER_TEMP/checks.log"
+      # A major version plays the whole suite on a fresh runner, on the branch of the pull request.
+      # Not when its title or its description is edited: the code has not moved.
+      - name: A major version launches the whole suite
+        if: ${{ !cancelled() && github.event.pull_request.draft == false && github.event.action != 'edited' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          HEAD_REF: ${{ github.event.pull_request.head.ref }}
+        run: |
+          set -euo pipefail
+          full=$(python3 .claude/kit/checks.py full --base "$BASE_SHA")
+          if [ -n "$full" ]; then
+            gh workflow run "$full" --ref "$HEAD_REF"
+            echo "::notice title=checks::A major version: $full is launched on $HEAD_REF."
+          fi
       - name: The commits and the files carry nothing private
         if: ${{ !cancelled() && github.event.pull_request.draft == false }}
         run: |
