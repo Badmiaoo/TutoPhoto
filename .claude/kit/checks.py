@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """claude-kit: play the checks a change needs, and say so in a commit the pull request carries.
 
     python3 .claude/kit/checks.py run [--base <ref>]
@@ -239,7 +238,9 @@ def run(root: Path, base: str) -> int:
                    'Commit what they changed, or restore it, and run again')
     message = (f'checks: {len(names)} played, {len(names)} passed\n\n'
                f'Checks-Tree: {_tree(root, "HEAD")}\nChecks-Level: {level}\nChecks-Played: {", ".join(names)}\n')
-    _git(root, 'commit', '--quiet', '--allow-empty', '-m', message)
+    # The author of the commit it proves: a repository that sets the author of its commits keeps one.
+    author = _git(root, 'log', '-1', '--format=%an <%ae>', 'HEAD').stdout.strip()
+    _git(root, 'commit', '--quiet', '--allow-empty', f'--author={author}', '-m', message)
     print(f'Proved: {", ".join(names)}. The proof is the commit just made: push it with the branch.')
     return 0
 
