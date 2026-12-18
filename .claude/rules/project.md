@@ -11,10 +11,10 @@
 - Documentation, the site and the issues are in French. Existing French comments stay as they are until a change rewrites them.
 
 ## Commands
-- Tests: `python3 scripts/validate.py && (cd app && npm run build && npm test)`
-- Before any pull request: `python3 .claude/kit/leaks.py --commits all --tree` and `python3 scripts/changelog.py check --base origin/main`. A change to `app/public/scenes/` also runs `python3 scripts/check_scenes.py`.
-- Full tests: a run by hand of `routine.yml`, which plays the scenario on the four profiles (desktop, Android, iPhone, WebGL 1); the CI plays it for a minor or a major version.
-- For a patch, the routine of the CI plays a change to `app/` on the desktop profile alone, and a change to `content/` or `data/` on "routine (pages)". Say its results in the pull request, with what it does not emulate: the graphics processor and Safari's engine (`docs/outillage.md`).
+- Checks: `.github/checks.json` declares them, and `python3 .claude/kit/checks.py run` plays those a change needs and writes the proof the pull request carries: the checks of the référentiel always, the build and the fast tests for a change to `app/`.
+- Before any pull request: `python3 .claude/kit/leaks.py --commits all --tree`.
+- Whole suite: `routine.yml`, which plays the checks of the référentiel, the build, the fast tests, the pages and the scenario on the four profiles (desktop, Android, iPhone, WebGL 1): by hand, for a major version and for a bot's pull request.
+- For a patch, `checks.py run` plays a change to `app/` on the desktop profile alone, on the iPhone profile too for a style sheet, and a change to `content/` or `data/` on the pages alone; a minor or a major version plays the four profiles. Say the results of the routine in the pull request, with what it does not emulate: the graphics processor and Safari's engine (`docs/outillage.md`).
 
 ## Gotchas
 - A public repository: nothing personal goes in a file, a commit, a pull request or a comment (`docs/publication.md`): no e-mail address but a "noreply" one, no phone number or postal address, no link to a private resource, no local path that shows a user name. The exceptions are Julien's name as the author of commits and as the copyright holder in `LICENSE`. If something leaked, tell Julien at once: a secret is revoked at its issuer, and published history is not rewritten.

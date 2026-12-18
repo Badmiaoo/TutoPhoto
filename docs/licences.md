@@ -39,7 +39,7 @@ Titulaire indiqué dans `LICENSE` : Julien Touzeau (décision du 7 novembre 2026
 
 ### Ce que contrôle `scripts/check_scenes.py`
 
-La CI le lance sur chaque pull request et à chaque fusion sur `main` (`.github/workflows/validate.yml`) ; `CLAUDE.md` demande de le lancer avant toute pull request qui touche `app/public/scenes/`.
+Le contrôle `referentiel` de `.github/checks.json` le joue pour chaque pull request, dans la session ; le lancement complet le rejoue (`.github/workflows/routine.yml`).
 
 - Le manifeste suit son schéma : pour chaque élément, une licence parmi `CC0-1.0` et `CC-BY-4.0`, avec l'adresse de son texte, au moins un auteur et une page d'origine en `https`.
 - Chaque fichier de la scène est listé une fois et une seule, sous un chemin sans segment « . » ni « .. », avec sa taille et son empreinte SHA-256 : un fichier absent du manifeste, ou listé et absent du dossier, est refusé, comme une taille ou une empreinte qui ne correspond pas. Un lien symbolique dans une scène est refusé aussi : le script ne suit pas un lien vers un dossier, et ce qu'il vise ne serait pas contrôlé.
