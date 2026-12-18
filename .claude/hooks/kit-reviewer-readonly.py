@@ -3,10 +3,11 @@
 The reviewer reports; it changes nothing. A permission mode cannot promise that, so when the event
 comes from that subagent (`agent_type` in the hook input) this hook lets through only the commands
 of its list: the readers, the read forms of git and of `gh api`, the checks a review runs (pytest,
-shellcheck), and the test command the repository records in `.claude/rules/project.md`. That
-command is read on the remote's default branch, not in the change under review, which could
-otherwise name what its own review runs. Any other command is refused, and so is a redirection to
-a file, with the way to report it in the review.
+shellcheck), the commands of the checks the repository declares for a session in
+`.github/checks.json`, and the test command it records in `.claude/rules/project.md`. Both files
+are read on the remote's default branch, not in the change under review, which could otherwise
+name what its own review runs. Any other command is refused, and so is a redirection to a file,
+with the way to report it in the review.
 Any other session passes. The list bounds what the reviewer types, not what a test it runs does;
 the write commands of a sed or awk script are refused by pattern, not by parsing.
 """
@@ -145,9 +146,32 @@ def tests_in(text: str) -> list[list[str]]:
     return found
 
 
+def checks_in(text: str, guard) -> list[list[str]]:
+    """The words of each simple command of the checks the declaration `text` gives to a session:
+    a `run` that chains commands gives each of them, and a check kept for the whole suite none."""
+    try:
+        declared = json.loads(text)
+    except ValueError:  # no declaration, or one that does not read
+        return []
+    checks = declared.get('checks') if isinstance(declared, dict) else None
+    found: list[list[str]] = []
+    for check in checks if isinstance(checks, list) else []:
+        run = check.get('run') if isinstance(check, dict) else None
+        if not isinstance(run, str) or check.get('full_only'):
+            continue
+        for part, _ in guard.texts(run):
+            for words in guard.quoted_commands(part) or []:
+                start = guard.command_index(words)
+                if start < len(words) and Path(words[start]).name not in SHELL_ONLY:
+                    found.append(words[start:])
+    return found
+
+
 def recorded_tests(guard, cwd: Path) -> list[list[str]]:
-    """The test commands of `.claude/rules/project.md`, as the remote's default branch holds it."""
-    return tests_in(_default_branch_file(guard, cwd, '.claude/rules/project.md'))
+    """The commands of the checks `.github/checks.json` declares and the test commands of
+    `.claude/rules/project.md`, as the remote's default branch holds them."""
+    return (checks_in(_default_branch_file(guard, cwd, '.github/checks.json'), guard)
+            + tests_in(_default_branch_file(guard, cwd, '.claude/rules/project.md')))
 
 
 def _short_options(args: list[str]) -> str:

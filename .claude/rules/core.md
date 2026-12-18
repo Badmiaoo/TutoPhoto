@@ -11,9 +11,10 @@ rules name another language. If a request breaks a rule here, name the rule and 
   You never push to the default branch.
 - In a cloud session (`CLAUDE_CODE_REMOTE` is `true`), committing on your own branch, pushing it and
   opening a draft pull request need no go: they are the expected result. There you also mark your
-  own pull request ready once it is complete and its checks are proved (`checks.py run`), and merge it, with a squash, once CI is green
-  on its last commit: a check that failed, is still running or never ran is no go. On a long task, commit and push work in progress without
-  waiting for the end: a reclaimed machine loses what was not pushed.
+  own pull request ready once it is complete and its checks are proved (`checks.py run`), and
+  merge it, with a squash, once CI is green on its last commit: a check that failed, is still
+  running or never ran is no go. On a long task, commit and push work in progress without waiting
+  for the end: a reclaimed machine loses what was not pushed.
 - Before a command that can drop work (`reset --hard`, `checkout` or `restore` of paths, `clean`,
   `branch -D` or `-f`, `rebase`, a force-push, `pull` without `--ff-only`), check what it would
   lose (status, stashes, unpushed commits); if any of it exists nowhere else, say what and wait

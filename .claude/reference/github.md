@@ -15,10 +15,10 @@ How a session talks to GitHub. The rules are in the core (Confirm first); openin
 - With a fine-grained token on a private repository, `check-runs` needs the Checks permission; `actions/runs?head_sha=<sha>` answers with the Actions permission.
 
 ## Dependency updates
-- Renovate merges an update whose checks pass. One whose checks fail waits for someone: treat it when the user asks, or when it blocks your task.
-- Measure before judging: bring the update's branch up to date with the default branch, reproduce the failure, and count what breaks (the step, the errors, the files). A failure that comes from a download or a runner is run again once before anything else.
+- Renovate opens one pull request a month for the minor and patch updates, security fixes included, and merges it once its checks pass; a major update waits for the user in the Dependency Dashboard. A pull request whose checks fail waits for someone: treat it when the user asks, or when it blocks your task.
+- Measure before judging: on the update's branch, which Renovate keeps up to date with the default branch, reproduce the failure, find which update causes it, and count what breaks (the step, the errors, the files). A failure that comes from a download or a runner is run again once before anything else.
 - A small fix goes on the update's own branch: it touches only what the update broke, changes nothing the user gets, and the checks that failed prove it. Say in the pull request that it now needs a merge by hand: Renovate does not merge a branch someone else changed.
-- Anything larger is a migration: propose an issue that says what breaks, as measured, and, once the user agrees, file it and close the pull request with a link to it. Renovate does not reopen an update that was closed; its dashboard recreates it.
+- Anything larger is a migration: propose an issue that says what breaks, as measured, and, once the user agrees, file it and hold that one update back with a rule in `renovate.json`, so that the others of the month still come. Closing the monthly pull request would drop them all: Renovate does not reopen an update that was closed; its dashboard recreates it.
 - A dependency kept back on purpose says why where it is kept: a `description` on its rule in `renovate.json`.
 
 ## REST calls

@@ -71,7 +71,7 @@ harness, when one is wanted, starts with `unittest`: it adds no dependency.
 ## Tests
 Run: <command> | No automated tests.
 A change is verified by: <pre-commit on its paths | a build and a smoke test | ...>.
-Not covered, and why: <...> (<issue number>). Run by: <CI | a human only>.
+Not covered, and why: <...> (<issue number>). Run by: <a session | the whole suite | a human only>.
 ```
 
 ## In the pull request

@@ -6,12 +6,12 @@ The rules are in the core (Confirm first, Sessions). This memo holds the cycle a
 - One subject at a time: a branch and a pull request per subject, opened as a draft with the first commit, so that nothing started stays on the machine only.
 - Each merged pull request is a version. Its section heads `CHANGELOG.md`, as `## [X.Y.Z] - YYYY-MM-DD`, in a few lines: what changes for the user, what was verified.
 - The number says how much the change matters. Patch (`Z`): nothing a user sees changes in function, as with a fix, content, documentation or tooling. Minor (`Y`): a function a user sees is added or changed. Major (`X`): a break, or a new generation of the product. A pull request takes the highest level its changes reach.
-- The level decides what the checks play (`.claude/rules/workflows.md`): the tests of the parts touched for a patch, the whole suite for a minor or a major version, and on demand.
-- The workflow `.github/workflows/kit-checks.yml` refuses a pull request whose version already has a tag. At the merge, `.github/workflows/kit-version.yml` puts the tag `vX.Y.Z` and publishes the release: a cloud session cannot push a tag.
+- The level decides what a session plays (`.claude/rules/workflows.md`): the checks of the parts touched for a patch, all those a session can play for a minor or a major version. The whole suite runs on GitHub Actions for a major version, for a bot's pull request and on demand.
+- The workflow `.github/workflows/kit-checks.yml` refuses a pull request whose version already has a tag, or whose last commit is not the proof of the checks it needs. At the merge, `.github/workflows/kit-version.yml` puts the tag `vX.Y.Z` and publishes the release: a cloud session cannot push a tag.
 - Each pull request rewrites `docs/STATE.md`, short: where things stand, the work queue, what waits for the user. One state, no story: it must be enough to resume from a new session with the repository alone.
 
 ## Merging, in a cloud session only
-- The checks do not run on a draft: push work in progress there at no cost. When the pull request is complete, bring its branch up to date with the default branch and mark it ready: that starts the checks, once.
+- The package's check does not run on a draft: push work in progress there at no cost. When the pull request is complete, bring its branch up to date with the default branch, play its checks (`python3 .claude/kit/checks.py run`), push the proof and mark it ready: that starts the check that reads it.
 - Merge your own pull request once CI is green on its last commit, with a squash, never a merge commit, then check that the tag of the version is there (skill `kit-opening-pull-requests`).
 - Merges made while the checks could not run prove nothing. Once they run again, play the whole suite on the default branch before building on it, and say what it finds.
 - A thread of a Project does not merge: several threads work at once, and no guard runs there. Merging stays the user's.
