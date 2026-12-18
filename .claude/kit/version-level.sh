@@ -4,13 +4,13 @@
 #   bash .claude/kit/version-level.sh [--base <ref>]
 #
 # It compares the version that heads CHANGELOG.md in the working tree with the one at <ref>, by
-# default the default branch of origin. A workflow uses the answer to choose what it runs: the
-# whole suite for a minor or a major version, the tests of the parts touched for a patch
-# (.claude/rules/workflows.md). In a pull request workflow, fetch the base branch first:
+# default the default branch of origin. `.claude/kit/checks.py` uses the answer to say what a
+# change plays: all the checks of a session for a minor or a major version, those of the parts
+# touched for a patch (.claude/rules/workflows.md). In a workflow, fetch the base branch first:
 #   git fetch --no-tags --depth=1 origin "+refs/heads/$BASE_REF:refs/remotes/origin/$BASE_REF"
 #
 # It prints "none" when both versions are the same, and "major" when no version can be read at
-# the base: the whole suite then runs.
+# the base: everything then plays.
 # It exits 1 when the working tree has no version or when the version went backwards.
 set -euo pipefail
 

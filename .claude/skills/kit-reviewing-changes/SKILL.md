@@ -85,9 +85,11 @@ pre-existing and does not block.
 
 A reviewer changes nothing: no pre-commit, whose hooks rewrite files in place; no formatter
 without its check mode; no write to a remote system. When the change touches code, run the tests
-skill `kit-verifying-commits` would run. The reviewer's hook lets through `pytest`, `python -m pytest` and the test
-command `.claude/rules/project.md` records on the default branch, as the first code span of an
-item of its Commands section that starts with "Tests": report any other test as not run.
+skill `kit-verifying-commits` would run. The reviewer's hook lets through `pytest`,
+`python -m pytest` and, as the default branch holds them, the commands of the checks
+`.github/checks.json` declares for a session and the test command `.claude/rules/project.md`
+records, the first code span of an item of its Commands section that starts with "Tests": report
+any other test as not run.
 
 ## Checks by type
 

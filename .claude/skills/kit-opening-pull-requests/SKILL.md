@@ -18,16 +18,16 @@ closing one waits for it everywhere (`core.md`, Confirm first).
 3. Run `python3 .claude/kit/leaks.py --commits <default branch>..HEAD`: once pushed, what a commit
    carries about a person stays in the history. On a finding, rewrite the commit; a later commit
    that removes it is not enough. Then push the branch. In a cloud session this needs no go; in a
-   terminal, push when the user asked for it. A refused push says why in its `remote:` lines: read them, and change nothing on the
-   remote to get through.
+   terminal, push when the user asked for it. A refused push says why in its `remote:` lines:
+   read them, and change nothing on the remote to get through.
 
 The checks of the change are played once it is complete, not at each push:
 `python3 .claude/kit/checks.py run`, on a working tree that holds nothing uncommitted, plays those
 the change needs (`.github/checks.json`) and, when all pass, records them in an empty commit, the
-proof the package's workflow reads on the pull request. A check that fails is fixed in a new commit, and the
-command runs again. A commit after the proof, a merge of the default branch included, calls for a
-new run. Never write that commit by hand. A check the declaration marks `full_only` is not played
-here: name it under "Not verified".
+proof the package's workflow reads on the pull request. A check that fails is fixed in a new
+commit, and the command runs again. A commit after the proof, a merge of the default branch
+included, calls for a new run. Never write that commit by hand. A check the declaration marks
+`full_only` is not played here: name it under "Not verified".
 
 ## The pull request
 

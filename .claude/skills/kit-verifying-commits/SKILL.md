@@ -1,13 +1,13 @@
 ---
 name: kit-verifying-commits
-description: Runs the checks a repository requires before a commit - pre-commit on the paths a change touches, then the project's local test suite - with a bound on retries, and hands back to the user any check that cannot pass. Use before every commit, a change to docs or tests included, when asked to check a change before it is committed, and when asked to run pre-commit or the tests on a change.
+description: Runs the checks a repository requires before a commit - pre-commit on the paths a change touches, then the tests of what the change touches - with a bound on retries, and hands back to the user any check that cannot pass. Use before every commit, a change to docs or tests included, when asked to check a change before it is committed, and when asked to run pre-commit or the tests on a change.
 ---
 
 # Verify a change
 
-Two checks, in this order: pre-commit on your paths, then the project's tests. Each has a bound
-below. When you reach it, or meet a failure your change did not cause, stop and hand back with the
-report at the end. Fix your change, never the check.
+Two checks, in this order: pre-commit on your paths, then the tests of what you changed. Each
+has a bound below. When you reach it, or meet a failure your change did not cause, stop and hand
+back with the report at the end. Fix your change, never the check.
 
 ## pre-commit
 

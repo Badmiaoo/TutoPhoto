@@ -10,8 +10,13 @@ and records them in the message of an empty commit, the last of the branch: the 
 works out the same list and reads the proof: the package's workflow calls it on a pull request.
 `full` prints the workflow that plays the whole suite when the change is a major version.
 
+The declaration: `checks`, a list where each has a `name`, a `run` command, and may have `always`,
+`paths` (patterns; one that starts with `!` leaves files out) and `full_only`; beside it `docs`
+and `manifests`, two lists of patterns, and `full`, the file name of a workflow.
+
 The list comes from the declaration of the base, the branch the pull request aims at: a pull
-request does not change what it must play.
+request does not change what it must play. One that carries a declaration that cannot be read is
+refused; where the base's cannot be read, a change answers to its own, whole, and so repairs it.
 """
 from __future__ import annotations
 
@@ -25,6 +30,7 @@ from pathlib import Path
 
 DECLARATION = '.github/checks.json'
 WORKFLOWS = '.github/workflows/'
+PACKAGE_WORKFLOWS = '.github/workflows/kit-*.yml'
 SOURCE_MARKER = '.claude-kit-source'
 LEVELS = ('major', 'minor', 'patch', 'none')
 NAME = re.compile(r'[\w.-]+')
@@ -57,8 +63,12 @@ def default_base(root: Path) -> str:
     return found.stdout.strip() or 'origin/main'
 
 
+def _patterns(value: object) -> bool:
+    return isinstance(value, list) and all(isinstance(item, str) for item in value)
+
+
 def declaration(root: Path, base: str) -> dict | None:
-    """What the base declares, or None when it declares nothing."""
+    """What `base` declares, or None when it declares nothing."""
     text = _shown(root, base, DECLARATION)
     if text is None:
         return None
@@ -78,7 +88,27 @@ def declaration(root: Path, base: str) -> dict | None:
             raise Stop(f'{DECLARATION} at {base}: two checks are named {name}')
         if not check.get('full_only') and not isinstance(check.get('run'), str):
             raise Stop(f'{DECLARATION} at {base}: the check {name} needs a "run" command')
+        if 'paths' in check and not _patterns(check['paths']):
+            raise Stop(f'{DECLARATION} at {base}: the "paths" of the check {name} are a list of path patterns')
+    for key in ('docs', 'manifests'):
+        if key in declared and not _patterns(declared[key]):
+            raise Stop(f'{DECLARATION} at {base}: "{key}" is a list of path patterns')
+    if 'full' in declared and not isinstance(declared['full'], str):
+        raise Stop(f'{DECLARATION} at {base}: "full" is the file name of a workflow')
     return declared
+
+
+def answered(root: Path, base: str, head: str) -> tuple[dict | None, bool]:
+    """The declaration the change at `head` answers to, and whether it plays all of it: the
+    base's; its own, whole, when the base's cannot be read, so that a change can repair it. A
+    change that carries a declaration that cannot be read stops here."""
+    carried = declaration(root, head)
+    try:
+        return declaration(root, base), False
+    except Stop:
+        if carried is None:
+            raise
+        return carried, True
 
 
 def _pattern(glob: str) -> re.Pattern:
@@ -111,13 +141,17 @@ def matches(patterns: list[str], path: str) -> bool:
         and not any(_pattern(glob).fullmatch(path) for glob in left_out)
 
 
+def _packaged(root: Path, path: str) -> bool:
+    """Whether `path` is a file of the package in a repository that installs it: it changes when
+    the package is updated, and the package's own repository, where it is the code, tests it."""
+    return not (root / SOURCE_MARKER).exists() \
+        and (path.startswith('.claude/') or matches([PACKAGE_WORKFLOWS], path))
+
+
 def _documentation(root: Path, declared: dict, path: str) -> bool:
     if path.startswith('docs/') or path == 'LICENSE' or ('/' not in path and path.endswith('.md')):
         return True
-    # In the package's own repository, .claude/ is the code.
-    if path.startswith('.claude/') and not (root / SOURCE_MARKER).exists():
-        return True
-    return matches(list(declared.get('docs') or []), path)
+    return _packaged(root, path) or matches(list(declared.get('docs') or []), path)
 
 
 def _without_version(path: str, text: str) -> object:
@@ -153,8 +187,9 @@ def level_of(root: Path, base: str) -> str:
     return level
 
 
-def needed(root: Path, declared: dict, base: str, head: str, level: str) -> list[str]:
-    """The names of the checks the change between `base` and `head` must play, in their order."""
+def needed(root: Path, declared: dict, base: str, head: str, level: str, whole: bool = False) -> list[str]:
+    """The names of the checks the change between `base` and `head` must play, in their order;
+    all those a session plays when `whole`."""
     start = _git(root, 'merge-base', base, head).stdout.strip()
     listed = _git(root, 'diff', '--name-only', '-z', '--no-renames', start, head).stdout
     files = [path for path in listed.split('\0') if path]
@@ -162,14 +197,14 @@ def needed(root: Path, declared: dict, base: str, head: str, level: str) -> list
     manifests = list(declared.get('manifests') or [])
     changed_manifests = [path for path in files if matches(manifests, path)
                          and not _only_the_version(root, start, head, path)]
-    if level in ('major', 'minor') or changed_manifests \
-            or any(path == DECLARATION or path.startswith(WORKFLOWS) for path in files):
+    workflows = [path for path in files if path.startswith(WORKFLOWS) and not _packaged(root, path)]
+    if whole or level in ('major', 'minor') or changed_manifests or workflows or DECLARATION in files:
         return [check['name'] for check in checks]
     code = [path for path in files if not matches(manifests, path) and not _documentation(root, declared, path)]
     if not code:
         return [check['name'] for check in checks if check.get('always')]
     return [check['name'] for check in checks
-            if check.get('always') or level in (check.get('levels') or []) or 'paths' not in check
+            if check.get('always') or 'paths' not in check
             or any(matches(list(check['paths']), path) for path in files)]
 
 
@@ -205,12 +240,14 @@ def run(root: Path, base: str) -> int:
     if _dirty(root, untracked=True):
         raise Stop('the working tree holds changes or new files that no commit has: commit them first, '
                    'the proof is about what is committed')
-    declared = declaration(root, base)
+    declared, whole = answered(root, base, 'HEAD')
     if declared is None:
         print(f'No check is declared at {base} ({DECLARATION}): nothing to play.')
         return 0
+    if whole:
+        print(f'{DECLARATION} at {base} cannot be read: this change answers to its own, whole.')
     level = level_of(root, base)
-    names = needed(root, declared, base, 'HEAD', level)
+    names = needed(root, declared, base, 'HEAD', level, whole)
     if not names:
         print('Nothing to play: this change touches only what no check reads.')
         return 0
@@ -246,11 +283,13 @@ def run(root: Path, base: str) -> int:
 
 
 def verify(root: Path, base: str, head: str) -> int:
-    declared = declaration(root, base)
+    declared, whole = answered(root, base, head)
     if declared is None:
         print(f'No check is declared at the base ({DECLARATION}): nothing to verify.')
         return 0
-    names = needed(root, declared, base, head, level_of(root, base))
+    if whole:
+        print(f'{DECLARATION} at the base cannot be read: this change answers to its own, whole.')
+    names = needed(root, declared, base, head, level_of(root, base), whole)
     if not names:
         print('This change touches only what no check reads: nothing to verify.')
         return 0

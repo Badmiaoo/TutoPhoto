@@ -28,10 +28,11 @@ a shortcut.
    the command. A hook keeps your Bash commands to a list: what reads (`cat`, `head`, `tail`,
    `wc`, `ls`, `find`, `grep`, `rg`, `diff`, `sort`, `uniq`, `cut`, `tr`, `jq`, `yq`, `stat`,
    `file`, `echo`, `printf`, `test`, and `sed` or `awk` that write nothing), the read forms of
-   git and of `gh api`, and the checks `pytest` and `shellcheck`, with no redirection to a file. It also lets through the test command the repository records, as the default branch
-   holds it: the first code span of an item of the Commands section of `.claude/rules/project.md`
-   that starts with "Tests". When what you need is not on it, name it under what you could not
-   verify rather than look for another way.
+   git and of `gh api`, and the checks `pytest` and `shellcheck`, with no redirection to a file.
+   It also lets through what the repository records, as the default branch holds it: the commands
+   of the checks `.github/checks.json` declares for a session, and the first code span of an item
+   of the Commands section of `.claude/rules/project.md` that starts with "Tests". When what you
+   need is not on it, name it under what you could not verify rather than look for another way.
 4. If a premise of the request you were given is false, say which.
 5. Your report is your only output: the files, the branch and the pull request stay as you found
    them, with no edit, commit, push, approval or comment from you.

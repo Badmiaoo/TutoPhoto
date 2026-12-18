@@ -62,6 +62,7 @@ jobs:
       # The list of what the change needs comes from the declaration of the base branch
       # (.github/checks.json): a pull request does not change what it must play.
       - name: The checks the change needs were played
+        id: proof
         if: ${{ !cancelled() && github.event.pull_request.draft == false }}
         run: |
           if ! python3 .claude/kit/checks.py verify --base "$BASE_SHA" --head "$HEAD_SHA" > "$RUNNER_TEMP/checks.log" 2>&1; then
@@ -70,9 +71,10 @@ jobs:
           fi
           cat "$RUNNER_TEMP/checks.log"
       # A major version plays the whole suite on a fresh runner, on the branch of the pull request.
-      # Not when its title or its description is edited: the code has not moved.
+      # Not without the proof of what a session plays: the suite would run on a change known to
+      # lack it. Not when the title or the description is edited: the code has not moved.
       - name: A major version launches the whole suite
-        if: ${{ !cancelled() && github.event.pull_request.draft == false && github.event.action != 'edited' }}
+        if: ${{ !cancelled() && steps.proof.outcome == 'success' && github.event.pull_request.draft == false && github.event.action != 'edited' }}
         env:
           GH_TOKEN: ${{ github.token }}
           HEAD_REF: ${{ github.event.pull_request.head.ref }}
