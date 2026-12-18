@@ -10,7 +10,7 @@ Usage : python3 scripts/validate.py [racine du dépôt] [--base REF] [--citation
 domaines, situations et fichiers, calculés comme pour l'avertissement « citée nulle part » (version 0.4.2 ; avant, le
 champ `used_in` de data/sources.yaml, tenu à la main, en donnait une partie).
 
---base REF : une autre version du dépôt, la branche cible d'une pull request dans la CI (.github/workflows/validate.yml),
+--base REF : une autre version du dépôt, la branche cible d'une pull request (le contrôle referentiel de .github/checks.json, et .github/workflows/routine.yml),
 lue par `git show REF:fichier`, sans seconde copie du dépôt. Chaque identifiant de notion ou de situation de REF est
 encore dans le référentiel ou dans data/referentiel/retired.yaml, chaque identifiant retiré de REF reste dans
 retired.yaml ; une notion ou une situation de REF garde son champ since, et une nouvelle porte celui de la version en

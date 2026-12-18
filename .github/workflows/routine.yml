@@ -1,36 +1,27 @@
-name: Routine de test du site
+name: Lancement complet
 
-# La routine scripts/test_app.cjs (ordinateur, Android, iPhone, WebGL 1 ; .claude/rules/project.md) sur chaque pull request : un job
-# par profil, en parallèle, pour le scénario du simulateur ; un job pour les pages seules. Sur la machine de Claude, les
-# quatre profils à la suite occupaient tous les cœurs pendant 53 minutes (mesuré le 11 novembre 2026, version 0.3.53).
+# Tout ce que le dépôt contrôle, sur un runner neuf : les contrôles du référentiel, la construction du site et ses tests
+# rapides, les pages seules, puis la routine scripts/test_app.cjs sur ses quatre profils (ordinateur, Android, iPhone,
+# WebGL 1 ; .claude/rules/project.md), un job par profil, en parallèle. Sur la machine de Claude, les quatre profils à
+# la suite occupaient tous les cœurs pendant 53 minutes (mesuré le 11 novembre 2026, version 0.3.53).
 #
-# Quels jobs jouent (Sujet 49 du plan de corrections, version 0.4.19 ; constats CHX-03, voie C, et CHX-07, voie B, de
-# l'audit) : le premier job, « fichiers changés », lit les fichiers que la pull request change, entre le commit de
-# fusion qu'elle essaie (refs/pull/N/merge) et son premier parent, la branche visée. Le scénario
-# joue si l'un est sous app/ (hors app/tests/), ou est scripts/test_app.cjs, scripts/routine-scope.sh ou ce workflow ; les pages seules (--pages, profils
-# ordinateur et iphone) jouent aussi quand la pull request ne touche, de ces chemins, que content/ ou data/. Avant la
-# version 0.4.19, un filtre par chemins du déclencheur faisait ce tri, et GitHub déconseille ce filtre pour un workflow
-# requis (source github-actions-path-filtering-required de data/sources.yaml). Les jobs tournent toujours, et seules leurs
-# étapes sont sautées : un job sauté compte comme réussi (github-actions-skipped-job-success), mais ce que GitHub rapporte
-# pour un job de matrice sauté par sa condition, et sous quel nom, ni ce que vaut le résultat d'une matrice dont un seul job échoue (github-actions-needs-result), les pages lues ne le disent pas. Ainsi, les cinq jobs
-# « routine (…) » rendent toujours un contrôle à leur nom, et peuvent être requis par une règle de la branche main :
-# un réglage de Julien. Un lancement à la main (workflow_dispatch) joue tout.
+# Quand il tourne (version 1.1.5, .claude/rules/workflows.md) : pour la pull request d'un robot, celle des dépendances
+# par exemple, qu'aucune session n'a écrite ; pour une version majeure, où le job kit-checks le lance sur la branche de
+# la pull request ; et à la main (workflow_dispatch). Pour les autres pull requests il ne joue rien : la session joue
+# les contrôles que le changement demande (.github/checks.json, python3 .claude/kit/checks.py run) et en écrit la
+# preuve, que kit-checks relit. Chaque job porte la condition : un job sauté compte comme réussi
+# (github-actions-skipped-job-success de data/sources.yaml).
 #
-# A draft plays nothing: the routine runs once the pull request is ready, then at each commit pushed to it
-# (.claude/rules/workflows.md). The jobs still report, with their steps skipped.
-#
-# On which profiles: a patch plays the scenario on the desktop profile alone, and on the iPhone profile too when a
-# style sheet changes; a minor or a major version, and a run by hand, play it on the four profiles
-# (scripts/routine-scope.sh, with the level .claude/kit/version-level.sh gives).
+# A draft plays nothing, and a newer commit cancels the run of an older one (.claude/rules/workflows.md).
 on:
   pull_request:
     types: [opened, synchronize, reopened, ready_for_review]
-  workflow_dispatch: # relance à la main
+  workflow_dispatch: # à la main, ou par kit-checks pour une version majeure
 
 permissions:
   contents: read
 
-# Un nouveau commit sur la même pull request remplace la routine en cours.
+# Un nouveau commit sur la même pull request remplace le lancement en cours.
 concurrency:
   # The draft state is in the name: the run of a draft, which plays nothing, must not cancel the
   # run that starts when the pull request is marked ready.
@@ -43,54 +34,86 @@ env:
   PLAYWRIGHT_VERSION: "1.63.0"
 
 jobs:
-  chemins:
-    name: fichiers changés
+  rapides:
+    name: contrôles rapides et pages
+    if: >-
+      github.event_name == 'workflow_dispatch'
+      || (github.event.pull_request.draft == false && github.event.pull_request.user.type == 'Bot')
     runs-on: ubuntu-latest
-    timeout-minutes: 5
-    outputs:
-      scenario: ${{ steps.tri.outputs.scenario }}
-      pages: ${{ steps.tri.outputs.pages }}
-      profils: ${{ steps.tri.outputs.profils }}
+    timeout-minutes: 30
     defaults:
       run:
+        # bash explicite : active pipefail, pour que l'échec d'une commande ne soit pas masqué par tee.
         shell: bash
+    env:
+      # La branche à laquelle comparer le référentiel : celle que vise la pull request, sinon la branche par défaut.
+      BASE_REF: ${{ github.base_ref || github.event.repository.default_branch }}
     steps:
-      # Actions épinglées par commit ; licence MIT vérifiée le 7 novembre 2026. Profondeur 2 : le commit de fusion de la
-      # pull request et ses deux parents (github-actions-pull-request-sha, actions-checkout-readme ; essayé sur un dépôt
-      # local le 28 novembre 2026 : un clone à la profondeur 2 d'un commit de fusion a ses deux parents).
+      # Actions épinglées par commit ; licence MIT vérifiée le 7 novembre 2026.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          fetch-depth: 2
-      - id: tri
-        # Noms de fichiers séparés par un octet nul (-z), lus sans être insérés dans la commande ; sans la détection des
-        # renommages (--no-renames), qui ne donnerait que le nom d'arrivée d'un fichier sorti de app/ (relecture de la
-        # version 0.4.19, R4).
-        env:
-          DRAFT: ${{ github.event.pull_request.draft }}
-          BASE_REF: ${{ github.base_ref }}
+          python-version: "3.13"
+      - name: Installer les dépendances de Python
+        run: python -m pip install -r requirements.txt
+      - name: Récupérer la branche de comparaison
+        # validate.py la lit par git show. Avant la version 0.3.83, elle n'était récupérée qu'à l'étape du changelog
+        # (constat RST-03).
+        run: git fetch --no-tags --depth=1 origin "+refs/heads/${BASE_REF}:refs/remotes/origin/${BASE_REF}"
+      - name: Contrôler le référentiel
         run: |
-          if [ "$GITHUB_EVENT_NAME" != "pull_request" ]; then
-            echo "Lancement à la main : tout joue, sur les quatre profils."
-            { echo "scenario=true"; echo "pages=true"; echo 'profils=["ordinateur","android","iphone","webgl1"]'; } >> "$GITHUB_OUTPUT"
-            exit 0
-          fi
-          if [ "$DRAFT" = "true" ]; then
-            echo "Pull request en brouillon : rien ne joue."
-            { echo "scenario=false"; echo "pages=false"; echo 'profils=["ordinateur"]'; } >> "$GITHUB_OUTPUT"
-            exit 0
-          fi
-          git fetch --no-tags --depth=1 origin "+refs/heads/${BASE_REF}:refs/remotes/origin/${BASE_REF}"
-          level=$(bash .claude/kit/version-level.sh --base "origin/${BASE_REF}")
-          git diff -z --no-renames --name-only HEAD^1 HEAD > "$RUNNER_TEMP/fichiers"
-          echo "Fichiers changés : $(tr -cd '\0' < "$RUNNER_TEMP/fichiers" | wc -c) ; niveau de la version : $level."
-          bash scripts/routine-scope.sh "$level" < "$RUNNER_TEMP/fichiers" | tee -a "$GITHUB_OUTPUT"
+          # Avec --base (constats RST-03 et RST-05) : aucun identifiant de la branche de comparaison ne disparaît ni ne
+          # change de notion, un identifiant retiré le reste, le champ since est gardé, et une notion ou une situation
+          # ajoutée ou retirée fait monter Y (CHANGELOG.md, « Numérotation »).
+          python scripts/validate.py --base "origin/${BASE_REF}"
+      - name: Contrôler les scènes 3D (licences, empreintes, tailles)
+        run: python scripts/check_scenes.py
+      - name: Comptes et couverture
+        run: python scripts/coverage.py | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Contrôler le changelog
+        # Sans branche de comparaison : la pull request d'un robot ne porte pas de version, et un lancement sur main se
+        # comparerait à lui-même. La version d'une pull request est jugée dans la session (le contrôle referentiel de
+        # .github/checks.json) et par kit-checks, qui refuse une version déjà étiquetée.
+        run: python scripts/changelog.py check
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+      - name: Installer les dépendances du site
+        working-directory: app
+        run: npm ci
+      - name: Vérifier les types et construire le site
+        working-directory: app
+        run: npm run build
+      # Tests rapides des formules (Sujet 26 du plan de corrections, constat ARC-05) : app/tests/, types vérifiés,
+      # puis lancés par le lanceur de tests de Node.js, qui lit le TypeScript sans le compiler (docs/outillage.md,
+      # « Tests rapides des formules »).
+      - name: Tests rapides des formules
+        working-directory: app
+        run: npm test
+      - name: Installer Playwright et son Chromium, hors du dépôt
+        run: |
+          npm install --prefix "$RUNNER_TEMP/outils" --no-save "playwright@${PLAYWRIGHT_VERSION}"
+          "$RUNNER_TEMP/outils/node_modules/.bin/playwright" install --with-deps chromium
+      - name: Pages seules (liens internes, accueil, fiches, activité)
+        env:
+          NODE_PATH: ${{ runner.temp }}/outils/node_modules
+        run: node scripts/test_app.cjs --pages --profils ordinateur,iphone 2>&1 | tee "$RUNNER_TEMP/routine.txt"
+      - name: Résultats des pages dans le résumé du job
+        if: always()
+        run: |
+          {
+            echo '```'
+            cat "$RUNNER_TEMP/routine.txt" 2>/dev/null || echo "Les pages n'ont rien écrit."
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
 
-  # Les deux jobs suivants jouent même si « fichiers changés » a échoué (!cancelled() : github-actions-jobs-needs,
-  # github-actions-cancelled), pour échouer à leur tour : sautés, ils compteraient comme réussis.
-  routine:
-    name: routine (${{ matrix.profil }})
-    needs: chemins
-    if: ${{ !cancelled() }}
+  scenario:
+    name: scénario (${{ matrix.profil }})
+    if: >-
+      github.event_name == 'workflow_dispatch'
+      || (github.event.pull_request.draft == false && github.event.pull_request.user.type == 'Bot')
     runs-on: ubuntu-latest
     # 80 min depuis la version 1.0.131 (60 avant) : pour la pull request 264, le profil ordinateur a duré 56 min ; pour
     # la 265, le profil Android a été arrêté à 60 min, à quatre étapes de la fin.
@@ -98,106 +121,36 @@ jobs:
     strategy:
       fail-fast: false # un profil en échec n'arrête pas les autres
       matrix:
-        profil: ${{ fromJSON(needs.chemins.outputs.profils || '["ordinateur"]') }}
+        profil: [ordinateur, android, iphone, webgl1]
     defaults:
       run:
         shell: bash
-    env:
-      JOUER: ${{ needs.chemins.outputs.scenario }}
     steps:
-      - name: Tri des fichiers en échec
-        if: needs.chemins.result != 'success'
-        run: |
-          echo "Le job « fichiers changés » n'a pas réussi : on ne sait pas quoi jouer."
-          exit 1
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        if: env.JOUER == 'true'
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
-        if: env.JOUER == 'true'
         with:
           node-version: "22"
           cache: npm
           cache-dependency-path: app/package-lock.json
       - name: Construire le site
-        if: env.JOUER == 'true'
         working-directory: app
         run: |
           npm ci
           npm run build
       - name: Installer Playwright et son Chromium, hors du dépôt
-        if: env.JOUER == 'true'
         run: |
           npm install --prefix "$RUNNER_TEMP/outils" --no-save "playwright@${PLAYWRIGHT_VERSION}"
           "$RUNNER_TEMP/outils/node_modules/.bin/playwright" install --with-deps chromium
       - name: Routine de test
-        if: env.JOUER == 'true'
         env:
           NODE_PATH: ${{ runner.temp }}/outils/node_modules
           PROFIL: ${{ matrix.profil }}
         run: node scripts/test_app.cjs --photo --profils "$PROFIL" 2>&1 | tee "$RUNNER_TEMP/routine.txt"
       - name: Résultats dans le résumé du job
-        if: always() && env.JOUER == 'true'
+        if: always()
         run: |
           {
             echo '```'
             cat "$RUNNER_TEMP/routine.txt" 2>/dev/null || echo "La routine n'a rien écrit."
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
-      - name: Routine sautée
-        if: needs.chemins.result == 'success' && env.JOUER != 'true'
-        run: |
-          echo "Routine sautée : la pull request ne change rien sous app/, ni scripts/test_app.cjs, ni ce workflow." >> "$GITHUB_STEP_SUMMARY"
-
-  pages:
-    name: routine (pages)
-    needs: chemins
-    if: ${{ !cancelled() }}
-    runs-on: ubuntu-latest
-    timeout-minutes: 20
-    defaults:
-      run:
-        shell: bash
-    env:
-      JOUER: ${{ needs.chemins.outputs.pages }}
-    steps:
-      - name: Tri des fichiers en échec
-        if: needs.chemins.result != 'success'
-        run: |
-          echo "Le job « fichiers changés » n'a pas réussi : on ne sait pas quoi jouer."
-          exit 1
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        if: env.JOUER == 'true'
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
-        if: env.JOUER == 'true'
-        with:
-          node-version: "22"
-          cache: npm
-          cache-dependency-path: app/package-lock.json
-      - name: Construire le site
-        if: env.JOUER == 'true'
-        working-directory: app
-        run: |
-          npm ci
-          npm run build
-      - name: Installer Playwright et son Chromium, hors du dépôt
-        if: env.JOUER == 'true'
-        run: |
-          npm install --prefix "$RUNNER_TEMP/outils" --no-save "playwright@${PLAYWRIGHT_VERSION}"
-          "$RUNNER_TEMP/outils/node_modules/.bin/playwright" install --with-deps chromium
-      - name: Pages seules (liens internes, accueil, fiches, activité)
-        if: env.JOUER == 'true'
-        env:
-          NODE_PATH: ${{ runner.temp }}/outils/node_modules
-        run: node scripts/test_app.cjs --pages --profils ordinateur,iphone 2>&1 | tee "$RUNNER_TEMP/routine.txt"
-      - name: Résultats dans le résumé du job
-        if: always() && env.JOUER == 'true'
-        run: |
-          {
-            echo '```'
-            cat "$RUNNER_TEMP/routine.txt" 2>/dev/null || echo "La routine n'a rien écrit."
-            echo '```'
-          } >> "$GITHUB_STEP_SUMMARY"
-      - name: Pages sautées
-        if: needs.chemins.result == 'success' && env.JOUER != 'true'
-        run: |
-          echo "Pages sautées : la pull request ne change rien sous app/, content/ ou data/, ni scripts/test_app.cjs, ni ce workflow." >> "$GITHUB_STEP_SUMMARY"

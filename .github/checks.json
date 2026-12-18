@@ -1,0 +1,45 @@
+{
+  "full": "routine.yml",
+  "checks": [
+    {
+      "name": "referentiel",
+      "run": "python3 -B scripts/validate.py --base origin/main && python3 -B scripts/check_scenes.py && python3 -B scripts/coverage.py > /dev/null && python3 -B scripts/changelog.py check --base origin/main",
+      "always": true
+    },
+    {
+      "name": "app",
+      "run": "cd app && npm run build && npm test",
+      "paths": ["app/**"]
+    },
+    {
+      "name": "pages",
+      "run": "(cd app && npm run build) && node scripts/test_app.cjs --pages --profils ordinateur,iphone",
+      "paths": ["app/**", "content/**", "data/**"],
+      "levels": ["minor", "major"]
+    },
+    {
+      "name": "scenario-ordinateur",
+      "run": "(cd app && npm run build) && node scripts/test_app.cjs --photo --profils ordinateur",
+      "paths": ["app/**", "!app/tests/**", "scripts/test_app.cjs"],
+      "levels": ["minor", "major"]
+    },
+    {
+      "name": "scenario-iphone",
+      "run": "(cd app && npm run build) && node scripts/test_app.cjs --photo --profils iphone",
+      "paths": ["app/**/*.css"],
+      "levels": ["minor", "major"]
+    },
+    {
+      "name": "scenario-android",
+      "run": "(cd app && npm run build) && node scripts/test_app.cjs --photo --profils android",
+      "paths": [],
+      "levels": ["minor", "major"]
+    },
+    {
+      "name": "scenario-webgl1",
+      "run": "(cd app && npm run build) && node scripts/test_app.cjs --photo --profils webgl1",
+      "paths": [],
+      "levels": ["minor", "major"]
+    }
+  ]
+}

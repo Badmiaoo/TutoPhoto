@@ -12,6 +12,27 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.1.5] - 2026-12-18
+
+Les contrôles d'une pull request se jouent dans la session, et GitHub Actions ne les rejoue plus : le dépôt les déclare dans `.github/checks.json`, et `routine.yml` devient son lancement complet. Rien ne change pour qui utilise le simulateur.
+
+### Ajouté
+
+- `.github/checks.json` : les sept contrôles du dépôt, avec leur commande et quand ils jouent. `referentiel` (le référentiel, les scènes, la couverture et le changelog) joue toujours ; `app` (la construction et les tests rapides) quand `app/` change ; `pages` quand `app/`, `content/` ou `data/` change ; `scenario-ordinateur` quand `app/`, hors `app/tests/`, ou `scripts/test_app.cjs` change ; `scenario-iphone` quand une feuille de style change ; `scenario-android` et `scenario-webgl1` pour une version mineure ou majeure, qui joue tout. `python3 .claude/kit/checks.py run` joue ceux que le changement demande et en écrit la preuve, que le job `kit-checks` relit.
+
+### Modifié
+
+- `.github/workflows/routine.yml` devient le lancement complet : un job pour les contrôles du référentiel, la construction, les tests rapides et les pages seules, un job par profil pour le scénario. Il ne tourne plus que pour la pull request d'un robot, pour une version majeure, où le job `kit-checks` le lance, et à la main.
+- Dans ce lancement, le contrôle du changelog ne compare plus la pull request à sa branche cible : la session le fait (`referentiel`), et `kit-checks` refuse une version déjà étiquetée.
+- `.github/repository.json` n'exige plus `app` ni `validate` pour fusionner : `kit-checks` reste le seul contrôle exigé.
+- `.claude/rules/project.md`, `docs/outillage.md`, `docs/licences.md`, `docs/STATE.md` et l'en-tête de `scripts/validate.py` disent ces contrôles là où ils décrivaient la CI.
+
+### Retiré
+
+- `.github/workflows/validate.yml` : ses contrôles sont le premier job du lancement complet, et les contrôles `referentiel` et `app` de la déclaration.
+- `scripts/routine-scope.sh` et le job « fichiers changés » : la déclaration dit ce qu'un changement joue.
+- Cinq sources de `data/sources.yaml`, du groupe Outils, que plus rien ne cite depuis le retrait du job « fichiers changés » : `github-actions-path-filtering-required`, `github-actions-pull-request-sha`, `github-actions-needs-result`, `github-actions-cancelled` et `actions-checkout-readme`.
+
 ## [1.1.4] - 2026-12-18
 
 Le paquet claude-kit passe de la version 0.13.1 à la 0.14.0 : les contrôles d'un changement se jouent dans la session, et GitHub Actions n'en rejoue aucun sur une pull request. Rien ne change pour qui utilise le simulateur, ni encore pour ce dépôt : il ne déclare pas ses contrôles, et ses workflows jouent comme avant.
@@ -5882,6 +5903,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.1.5]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.4...v1.1.5
 [1.1.4]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.3...v1.1.4
 [1.1.3]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.2...v1.1.3
 [1.1.2]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.1...v1.1.2
