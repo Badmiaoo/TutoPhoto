@@ -842,8 +842,8 @@ sources:
     read: 2026-11-14
   - id: wikipedia-non-breaking-space
     group: "Outils"
-    label: "Wikipedia, Non-breaking space, section « Spacing punctuation in French » : « In French typography, non-breaking spaces are used before \"high punctuation\" (:, ;, ?, and !) » et « on the interior side of guillemets » ; espace fine insécable (U+202F) « before ;, ?, and ! (but not :, before which a regular non-breaking space is used) » ; cite le Lexique des règles typographiques en usage à l'Imprimerie nationale, 3e éd., 1990, p. 25 et 148-149 (page modifiée le 16 octobre 2026 ; lue le 20 novembre 2026)"
-    url: "https://en.wikipedia.org/wiki/Non-breaking_space"
+    label: "Wikipedia, Non-breaking space, révision 1380511995 du 16 octobre 2026 (lue le 20 novembre 2026 ; relue le 19 décembre 2026, texte brut par action=raw), section « Spacing punctuation in French » : « In French typography, non-breaking spaces are used before \"high punctuation\" (:, ;, ?, and !) » et « on the interior side of guillemets » ; section « Narrow non-breaking space » : espace fine insécable (U+202F) « before ;, ?, and ! (but not :, before which a regular non-breaking space is used) » ; cite le Lexique des règles typographiques en usage à l'Imprimerie nationale, 3e éd., 1990, p. 25 et 148-149 (liens réduits à leur texte)"
+    url: "https://en.wikipedia.org/w/index.php?title=Non-breaking_space&oldid=1380511995"
     read: 2026-11-20
     note: "Source secondaire : le Lexique de l'Imprimerie nationale n'est pas en ligne ; la page française de Wikipedia n'est pas joignable depuis l'environnement de Claude."
   - id: wikipedia-exposure-value

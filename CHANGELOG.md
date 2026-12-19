@@ -12,6 +12,15 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.1.8] - 2026-12-19
+
+La source des espaces de la ponctuation française vise une révision fixe de sa page de Wikipedia (issue #305). Rien ne change pour qui utilise le simulateur.
+
+### Corrigé
+
+- `wikipedia-non-breaking-space` (`data/sources.yaml`) et le commentaire de `app/src/frenchSpaces.ts` donnent l'adresse de la révision 1380511995 du 16 octobre 2026, celle qui était en ligne à la lecture du 20 novembre 2026, plutôt que la page du jour, dont le texte pouvait changer. Les trois citations y sont relues.
+- La citation de l'espace fine insécable est rendue à sa section, « Narrow non-breaking space » : l'entrée la plaçait dans « Spacing punctuation in French ».
+
 ## [1.1.7] - 2026-12-18
 
 Le paquet claude-kit passe de la version 0.14.1 à la 0.14.2, qui corrige ce qu'un audit du paquet a trouvé. Rien ne change pour qui utilise le simulateur.
@@ -5925,6 +5934,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.1.8]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.7...v1.1.8
 [1.1.7]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.6...v1.1.7
 [1.1.6]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.5...v1.1.6
 [1.1.5]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.4...v1.1.5
