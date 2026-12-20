@@ -598,7 +598,7 @@ Dans TutoPhoto :
 - **Seize cases.** Trois lignes dans chaque sens, à 1/4, 1/2 et 3/4 du cadre : ce que montre l'illustration de Nikon pour le D5600.
 - **Vingt-quatre cases.** Cinq lignes sur le grand côté du cadre, à 1/6, 2/6, 3/6, 4/6 et 5/6, et trois sur le petit, aux quarts : la grille « 6x4 » de Canon. Le sens (six cases sur le grand côté) est déduit du nom ; sur un capteur 3:2, les cases sont alors carrées. Sur un cadre vertical, les six cases sont en hauteur.
 - **Tiers et diagonales.** La grille des tiers et deux diagonales d'un coin du cadre à l'autre : la grille « 3x3+diag » de Canon, dont le tracé des diagonales est déduit de l'icône du menu (capture du manuel de l'EOS R6).
-- **Tracé.** Des lignes placées en pourcentages dans le cadre du viseur (`div#frame`), qu'elles suivent quand il change de forme (boîtier ; cadre vertical quand la zone du viseur est plus haute que large). Chaque ligne est un trait clair d'un pixel bordé d'un trait sombre, pour rester lisible sur un fond clair comme sur un fond sombre. Elle ne reçoit aucun événement de pointeur : toucher le viseur déplace toujours le point de mise au point.
+- **Tracé.** Des lignes placées en pourcentages dans le cadre du viseur (`div#frame`), qu'elles suivent quand il change de forme (boîtier ; cadre vertical quand la zone du viseur est plus haute que large). Chaque ligne est un trait clair d'un pixel bordé d'un trait sombre, pour rester lisible sur un fond clair comme sur un fond sombre. Depuis la version 1.1.10, les deux traits ont les couleurs de la zone couverte par l'autofocus : sur toute scène grise, l'un des deux reste à 3:1 de contraste au moins, le seuil du critère « Non-text Contrast » du WCAG 2.2 (issue #307 ; calcul dans `app/tests/styleContrast.test.ts`). Avant, le meilleur des deux descendait à 2,11:1 sur un gris moyen. Elle ne reçoit aucun événement de pointeur : toucher le viseur déplace toujours le point de mise au point.
 - **Loupe.** La grille est masquée quand la loupe agrandit l'image, et revient quand la loupe est coupée : le cadre garde sa place alors que l'image est grossie, et les lignes ne diviseraient plus l'image entière.
 - **Photo et écran de revue.** Pas de grille. Les réglages par défaut, l'image du viseur, la photo et les trois défis ne changent pas.
 
@@ -608,7 +608,7 @@ Décisions de Julien du 12 novembre 2026, sur les choix que Claude avait faits s
 - pas de grille sur la photo ni sur l'écran de revue ;
 - CMP-02 ajoutée au jalon de la V1 minimale et citée dans la fiche de SIT-01.
 
-Choix de TutoPhoto, non sourcés : l'aspect des traits (couleur, épaisseur, bord sombre), choisi pour la lisibilité ; le sens de la grille « 6x4 » et le tracé des diagonales, déduits du nom et de l'icône de Canon.
+Choix de TutoPhoto, non sourcés par un boîtier : l'aspect des traits (couleur, épaisseur, bord sombre), choisi pour la lisibilité, avec le contraste du WCAG pour seuil ; le sens de la grille « 6x4 » et le tracé des diagonales, déduits du nom et de l'icône de Canon.
 
 Non simulé : le quadrillage du Z 6 (tracé non décrit) et son attribution à une commande ([réglage f2](https://onlinemanual.nikonimglib.com/z7_z6/en/09_menu_guide_05_f02.html) : « Press the control to turn the framing grid display on or off. ») ; « Square Grid » et « Diag. + Square Grid » de Sony (tracés non décrits) ; les grilles du Canon EOS R50 (manuel non lu pour elles ; celles des EOS RP et EOS 2000D, boîtiers du simulateur jusqu'à la version 0.3.79, n'avaient pas été trouvées).
 
