@@ -12,6 +12,14 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.1.10] - 2026-12-20
+
+Les grilles de cadrage du viseur se tracent aux couleurs de la zone couverte par l'autofocus, et se lisent mieux sur un gris moyen (issue #307), comme Julien l'a décidé le 19 décembre 2026 (`docs/historique.md`).
+
+### Corrigé
+
+- Grilles de cadrage (`app/src/style.css`) : trait blanc à 85 % et trait noir à 65 %, au lieu de 70 % et 35 %, pour les lignes droites comme pour les diagonales. Posés sur une scène grise, le meilleur des deux traits descendait à 2,11:1 de contraste avec elle (niveau 158 sur 255, composition arrondie), sous le 3:1 du critère « Non-text Contrast » du WCAG 2.2 ; il reste maintenant à 3,435:1 au moins pour les lignes droites (niveau 126) et à 3,282:1 pour les diagonales, dont le trait blanc est posé sur le noir (niveau 121), calculs sans arrondi. Un test rapide (`app/tests/styleContrast.test.ts`) lit les couleurs de la feuille de style et refait le calcul sur les 256 gris, pour les grilles et pour la zone couverte par l'autofocus ; il échoue avec les anciennes valeurs. Le calcul porte sur les couleurs posées, pas sur les pixels lissés d'un trait oblique.
+
 ## [1.1.9] - 2026-12-20
 
 Le bulletin du défi SIT-01 renvoie aussi à la fiche MAP-04 quand l'œil de Sophia n'est pas net (issue #280), comme Julien l'a décidé le 19 décembre 2026 (`docs/historique.md`).
@@ -5942,6 +5950,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.1.10]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.9...v1.1.10
 [1.1.9]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.8...v1.1.9
 [1.1.8]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.7...v1.1.8
 [1.1.7]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.6...v1.1.7

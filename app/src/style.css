@@ -240,10 +240,12 @@ body.start-failed .diagnostic-view {
   outline: 1px solid rgb(255 255 255 / 0.6);
 }
 
-/* Grille de cadrage (CMP-02, version 0.3.56) : lignes placées en pourcentages du cadre par ui/panel/view.ts. Un
-   trait clair d'un pixel bordé d'un trait sombre, pour rester lisible sur un fond clair comme sur un fond sombre ;
-   la paire est centrée sur la position (décalage d'un pixel entier : un demi-pixel rendrait le trait flou).
-   Aucun événement de pointeur : toucher le viseur déplace le point de mise au point. */
+/* Framing grid (CMP-02): lines placed in percentages of the frame by ui/panel/view.ts. A one-pixel light line beside
+   a dark one, to stay readable on a light scene as on a dark one; the pair is centred on its position (a whole-pixel
+   offset: half a pixel would blur the line). The two colours are those of the autofocus coverage zone
+   (.af-coverage, below), white at 85 % and black at 65 %: over any grey scene, one of the two keeps at least the 3:1
+   of the WCAG "Non-text Contrast" criterion, where white at 70 % and black at 35 % fell to 2.11:1 (issue #307;
+   computed in app/tests/styleContrast.test.ts). No pointer events: a touch on the viewfinder moves the focus point. */
 .frame-grid {
   position: absolute;
   inset: 0;
@@ -256,7 +258,7 @@ body.start-failed .diagnostic-view {
 
 .grid-line {
   position: absolute;
-  background: rgb(255 255 255 / 0.7);
+  background: rgb(255 255 255 / 0.85);
   pointer-events: none;
 }
 
@@ -265,7 +267,7 @@ body.start-failed .diagnostic-view {
   bottom: 0;
   width: 1px;
   margin-left: -1px;
-  box-shadow: 1px 0 0 rgb(0 0 0 / 0.35);
+  box-shadow: 1px 0 0 rgb(0 0 0 / 0.65);
 }
 
 .grid-line.horizontal {
@@ -273,7 +275,7 @@ body.start-failed .diagnostic-view {
   right: 0;
   height: 1px;
   margin-top: -1px;
-  box-shadow: 0 1px 0 rgb(0 0 0 / 0.35);
+  box-shadow: 0 1px 0 rgb(0 0 0 / 0.65);
 }
 
 /* Diagonales de la grille « Tiers et diagonales » : dessin vectoriel étiré aux dimensions du cadre, un trait clair
@@ -292,12 +294,12 @@ body.start-failed .diagnostic-view {
 }
 
 .grid-diagonal.shade {
-  stroke: rgb(0 0 0 / 0.35);
+  stroke: rgb(0 0 0 / 0.65);
   stroke-width: 3px;
 }
 
 .grid-diagonal.light {
-  stroke: rgb(255 255 255 / 0.7);
+  stroke: rgb(255 255 255 / 0.85);
   stroke-width: 1px;
 }
 
