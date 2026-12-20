@@ -12,11 +12,18 @@ const STYLE = readFileSync(new URL("../src/style.css", import.meta.url), "utf8")
 
 type Colour = { rgb: [number, number, number]; alpha: number };
 
+/** The top-level rules of the style sheet: the selector, written on one line at the start of it, and the body. */
+const RULES = [...STYLE.matchAll(/^([^\s{}][^{}\n]*) \{([^}]*)\}/gm)].map((m) => ({ selector: m[1], body: m[2] }));
+
 /** The first `rgb(R G B / A)` colour of a property in the rule of a selector, which must be written exactly once. */
 function colour(selector: string, property: string): Colour {
-  const rules = [...STYLE.matchAll(new RegExp(`^${selector.replace(/\./g, "\\.")} \\{([^}]*)\\}`, "gm"))];
+  const rules = RULES.filter((rule) => rule.selector === selector);
   assert.equal(rules.length, 1, `one rule for ${selector}`);
-  const value = new RegExp(`^\\s*${property}:([^;]*);`, "m").exec(rules[0][1])?.[1];
+  const value = rules[0].body
+    .split(";")
+    .map((declaration) => declaration.trim())
+    .find((declaration) => declaration.startsWith(`${property}:`))
+    ?.slice(property.length + 1);
   assert.ok(value, `${property} in ${selector}`);
   const m = /rgb\((\d+) (\d+) (\d+) \/ ([\d.]+)\)/.exec(value);
   assert.ok(m, `rgb() colour in ${selector} ${property}: ${value}`);
