@@ -4,9 +4,9 @@ Page de reprise : elle suffit pour reprendre depuis une session neuve, avec le d
 
 ## Où on en est
 
-État au 19 décembre 2026.
+État au 20 décembre 2026.
 
-- **Dernière version : 1.1.8** : la source des espaces de la ponctuation française (`wikipedia-non-breaking-space`) vise une révision fixe de Wikipedia (issue #305). Les versions précédentes, une à une : `CHANGELOG.md`.
+- **Dernière version : 1.1.9** : le critère « œil net » du défi SIT-01 renvoie aussi à la fiche MAP-04 (issue #280). Les versions précédentes, une à une : `CHANGELOG.md`.
 - **Le site** : une scène de parc ; un seul boîtier (capteur APS-C de l'EOS R50), noms de Canon, Nikon ou Sony ; 180 fiches (173 notions, 7 situations) ; cinq défis (SIT-01, SIT-05, SIT-06, SIT-V2-02, SIT-28) ; l'exercice de SIT-V2-06 dans la fiche CMP-07. Détail : `docs/fonctionnel.md`. Toutes les notions du périmètre ont une fiche ; la couverture à quatre briques se lit par `python3 -B scripts/coverage.py`.
 - **Le paquet claude-kit est installé** (version dans `.claude/kit/VERSION`) : ses règles remplacent l'ancien `CLAUDE.md`, et ce qui est propre à TutoPhoto est dans `.claude/rules/project*.md`. Décisions de Julien du 15 décembre (`docs/historique.md`) : Claude ne tranche plus un choix qui change ce que voit le débutant, il pose la question ; il ne fusionne sa pull request qu'en session cloud, CI verte sur le dernier commit.
 - **Suivi** : les défauts connus et les questions ouvertes sont des issues GitHub, étiquettes `defaut` et `question-ouverte`. Avant de toucher une partie du simulateur, lire les issues `defaut` qui la concernent. Chaque issue ouverte porte aussi une étiquette d'effort, `quick-win`, `medium` ou `complex`, ou `needs-info` quand l'attendu manque (une question y est posée en commentaire) ; les `quick-win` passent d'abord.
@@ -19,7 +19,7 @@ Page de reprise : elle suffit pour reprendre depuis une session neuve, avec le d
 
 L'ordre que Julien a gardé le 5 décembre 2026 (« Garder l'ordre actuel », `docs/historique.md`). Prendre la première ligne que rien n'arrête.
 
-Avant cette file, les issues ouvertes, `quick-win` d'abord, une version chacune : #314, #312, #327, #308 ; #280 et #307 attendent la réponse de Julien (plus bas).
+Avant cette file, les issues ouvertes, `quick-win` d'abord, la plus ancienne en premier, une version chacune : #307 (grilles de cadrage tracées comme la zone de l'autofocus, décidé par Julien le 19 décembre 2026, `docs/historique.md`), #308, #312, #314, #327.
 
 1. **Le Sujet 40** (attend l'essai T21) : un seul développement pour le viseur et la photo, effort « max ». Le viseur rend la lumière linéaire dans des textures en demi-flottants, son flou travaille sur cette texture, puis le même fragment GLSL que la photo fait gains, exposition, bruit, écrêtage et courbe ; sans rendu en demi-flottants, le repli est un viseur sans effets d'aperçu ; basculer `applyByPostProcess` une fois le développement compilé et attaché ; un propriétaire unique de la chaîne du viseur, lectures de l'indicateur d'équilibre et suspension pendant le calcul comprises. Fichiers : `app/src/camera/noise.ts`, `viewfinderDof.ts`, `photo.ts`, `autofocus.ts`, `app/src/ui/cameraPanel.ts`, `shutter.ts`, `balance.ts`, `app/src/main.ts`, `scripts/test_app.cjs`. Tests : photo inchangée ; contrôles du viseur de la routine (seuils à revoir) ; chiffres du diagnostic avant et après sur le téléphone de Julien ; version isolée, annulable par `git revert -m 1`. Détail : `git show 1a7a001:docs/audit/README.md`, Sujet 40. Puis le Sujet 54 : une mise à jour courte de `docs/architecture.md`.
 2. **Les nouveautés du simulateur**, la ligne en cours, une version par fonction visible, spécification simplifiée à la mise en œuvre (un seul boîtier, approximations dites à l'écran) :
@@ -31,7 +31,7 @@ Avant cette file, les issues ouvertes, `quick-win` d'abord, une version chacune 
 
 ## Ce qui attend Julien
 
-- **Les issues** : les questions posées en commentaire des issues `needs-info` (#285, #286, #301). Deux `quick-win` changent ce que voit le débutant : #280, ajouter MAP-04 aux fiches que donne le critère « œil net » du défi SIT-01 ; #307, tracer les grilles comme la zone de l'autofocus (blanc à 85 %, noir à 65 %). À trancher, sans rien changer en attendant : #273, contenu dans #316 ; #304, qui ne se produit plus avec le seul boîtier (6018 × 4021 pixels par les deux calculs).
+- **Les issues** : les questions posées en commentaire des issues `needs-info` (#285, #286, #301). À trancher, sans rien changer en attendant : #273, contenu dans #316 ; #304, qui ne se produit plus avec le seul boîtier (6018 × 4021 pixels par les deux calculs).
 - **L'essai T21** : les chiffres de `simulateur/?diagnostic` sur ton téléphone ; il ouvre le Sujet 40. **L'essai T29** : l'iPhone qui s'arrête au chargement. Les autres essais : `docs/tests-a-faire-faire.md`.
 - **Les retraits de la version 1.0.134** : tu peux revenir sur chacun (liste dans la pull request 268), et sur les changements de `CLAUDE.md` qu'elle fait (chemins, table des pages, phrases sur `REPRISE.md` et l'audit retirés).
 - **L'essai T32** (version 1.0.135) : l'alerte des zones sous-exposées sur ton téléphone ; **l'essai T33** (version 1.1.0) : le bougé de la main sur ton téléphone (`docs/tests-a-faire-faire.md`).

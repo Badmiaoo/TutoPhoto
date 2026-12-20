@@ -262,7 +262,7 @@ export function judgeChallenge(id: ChallengeId, b: Bulletin, scene: ChallengeSce
     // Le fond photo, vu à backdropDistanceM, est flou si la limite lointaine est en deçà.
     if (b.far >= backdropDistanceM) sharpBehind.push(BACKDROP_ID);
     return [
-      { key: "eyeSharp", ok: eyeOk, values: { depth: portrait?.depth ?? NaN }, notions: ["MAP-06", "MAP-09", "NET-01"] },
+      { key: "eyeSharp", ok: eyeOk, values: { depth: portrait?.depth ?? NaN }, notions: ["MAP-04", "MAP-06", "MAP-09", "NET-01"] },
       { key: "backgroundBlurred", ok: Boolean(portrait) && sharpBehind.length === 0, values: { sharp: sharpBehind.join(", ") }, notions: ["NET-01", "NET-06"] },
     ];
   }
