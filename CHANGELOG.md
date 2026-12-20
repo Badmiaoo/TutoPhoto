@@ -12,6 +12,14 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.1.9] - 2026-12-20
+
+Le bulletin du défi SIT-01 renvoie aussi à la fiche MAP-04 quand l'œil de Sophia n'est pas net (issue #280), comme Julien l'a décidé le 19 décembre 2026 (`docs/historique.md`).
+
+### Corrigé
+
+- Critère « œil net » du défi SIT-01 (`app/src/camera/bulletin.ts`) : ses notions à revoir sont MAP-04, MAP-06, MAP-09 et NET-01. Quand la mise au point est restée verrouillée en AF One-Shot après que l'appareil a avancé, la photo ratée renvoyait à MAP-06, MAP-09, NET-01 et NET-06, mais pas à MAP-04, la fiche qui explique ce verrouillage. Un test rapide (`app/tests/bulletin.test.ts`) lit les notions des deux critères du défi ; il échoue sans la correction.
+
 ## [1.1.8] - 2026-12-19
 
 La source des espaces de la ponctuation française vise une révision fixe de sa page de Wikipedia (issue #305). Rien ne change pour qui utilise le simulateur.
@@ -5934,6 +5942,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.1.9]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.8...v1.1.9
 [1.1.8]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.7...v1.1.8
 [1.1.7]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.6...v1.1.7
 [1.1.6]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.5...v1.1.6

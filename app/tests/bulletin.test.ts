@@ -220,6 +220,9 @@ test("SIT-01 : l'œil de Sophia net, et rien de net à plus de 1 m derrière lui
   // f/1.4 : zone d'environ 6,0 à 7,4 m ; le banc à 9 m est flou, le fond aussi.
   const open = judge(apertureValue(0), [sophia, bench, fabienne, walker]);
   assert.deepEqual(open.map((c) => [c.key, c.ok]), [["eyeSharp", true], ["backgroundBlurred", true]]);
+  // Notions à revoir : MAP-04 pour l'œil, qui reste flou quand l'AF One-Shot garde la distance verrouillée après que
+  // l'appareil a avancé (issue #280).
+  assert.deepEqual(open.map((c) => c.notions), [["MAP-04", "MAP-06", "MAP-09", "NET-01"], ["NET-01", "NET-06"]]);
   // f/8 : zone jusqu'à 16,6 m ; le banc est net. Fabienne, nette mais à moins de 1 m, et le promeneur, hors du
   // cadre, ne comptent pas.
   const closed = judge(8, [sophia, bench, fabienne, walker]);
