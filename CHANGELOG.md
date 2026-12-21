@@ -12,6 +12,14 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.1.12] - 2026-12-21
+
+Le paquet claude-kit passe de la version 0.17.0 à la 0.17.1. Rien ne change pour qui utilise le simulateur.
+
+### Corrigé
+
+- `.claude/kit/catch-up.py` garde le lien qu'un changelog donne à chaque version en bas de fichier (`[X.Y.Z]: <adresse>`) : la nouvelle version reçoit le lien que la branche avait donné à la sienne, avec une adresse qui nomme la nouvelle version et celle de `main`. Ce dépôt est le seul que cela touche : son contrôle `scripts/changelog.py check` exige ce lien, et échouait après une mise à jour de branche.
+
 ## [1.1.11] - 2026-12-21
 
 Le paquet claude-kit passe de la version 0.14.2 à la 0.17.0. Rien ne change pour qui utilise le simulateur.
@@ -5970,6 +5978,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.1.12]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.11...v1.1.12
 [1.1.11]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.10...v1.1.11
 [1.1.10]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.9...v1.1.10
 [1.1.9]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.8...v1.1.9
