@@ -8,7 +8,8 @@ level when it holds the installation (a `.claude/hooks/<script>` of its own), an
 the input it read. In any other repository (a project that does not carry the package, a clone of
 someone else's) CLAUDE_PROJECT_DIR stays the session's, as without this wrapper: the script then
 judges that repository as another one. A directory outside any repository passes: its guards are
-the permission rules.
+the permission rules. The scripts of ANYWHERE stand for permission rules, which apply in every
+directory: they run there too, with the session's CLAUDE_PROJECT_DIR.
 
 Usage: kit-run-hook.py <kit-script.py>
 """
@@ -25,6 +26,9 @@ from pathlib import Path
 
 NAME_PATTERN = re.compile(r'kit-[\w.-]+\.py')
 GIT_TIMEOUT_SECONDS = 10
+# They judge the command alone and replace permission rules: outside a repository, or in one git
+# cannot read, skipping them would drop the question the rule asked.
+ANYWHERE = frozenset({'kit-ask-guard.py', 'kit-review-guard.py'})
 
 
 def toplevel(directory: Path) -> Path | None:
@@ -61,9 +65,9 @@ def main() -> int:
         return 0
     top = toplevel(Path(cwd))
     script = Path(__file__).resolve().with_name(name)
-    if top is None or not script.is_file():
+    if not script.is_file() or (top is None and name not in ANYWHERE):
         return 0
-    if (top / '.claude/hooks' / name).is_file():
+    if top is not None and (top / '.claude/hooks' / name).is_file():
         os.environ['CLAUDE_PROJECT_DIR'] = str(top)
     sys.stdin = io.StringIO(raw)
     sys.argv = [str(script)]

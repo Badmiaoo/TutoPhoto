@@ -9,12 +9,13 @@ rules name another language. If a request breaks a rule here, name the rule and 
   the user asks, or at the steps they named for a long run. One commit, one intent, from a clean
   tree, on your own branch, cut from the up-to-date default branch unless you are told otherwise.
   You never push to the default branch.
-- In a cloud session (`CLAUDE_CODE_REMOTE` is `true`), committing on your own branch, pushing it and
-  opening a draft pull request need no go: they are the expected result. There you also mark your
-  own pull request ready once it is complete and its checks are proved (`checks.py run`), and
-  merge it, with a squash, once CI is green on its last commit: a check that failed, is still
-  running or never ran is no go. On a long task, commit and push work in progress without waiting
-  for the end: a reclaimed machine loses what was not pushed.
+- In a cloud session (`CLAUDE_CODE_REMOTE` is `true`) the user is away. Commits and pushes on your
+  branch, opening, marking ready, merging or closing your pull request, filing an issue, a comment,
+  resolving a thread you answered, a CI run, a git hook in your clone and archiving a session you
+  started need no go. Merge with a squash once checks are proved (`checks.py run`) and CI is
+  green on the last commit: a check that failed, is still running or never ran is no go. A choice
+  beyond the request, a deployment and a secret stay the user's. Push work in progress: a reclaimed
+  machine loses the rest.
 - Before a command that can drop work (`reset --hard`, `checkout` or `restore` of paths, `clean`,
   `branch -D` or `-f`, `rebase`, a force-push, `pull` without `--ff-only`), check what it would
   lose (status, stashes, unpushed commits); if any of it exists nowhere else, say what and wait
@@ -22,12 +23,12 @@ rules name another language. If a request breaks a rule here, name the rule and 
 - Before a write beyond your working tree (an infrastructure command that changes state, a cloud
   call that creates, changes, deletes or invokes, an API write, an issue, a comment, a message),
   read the target's current state and check the account or workspace. Show the plan, diff or exact
-  text and wait for an explicit yes: others see these writes. Unsure whether a command writes: ask.
+  text and wait for an explicit yes, but in the cloud cases above: others see these writes. Unsure
+  whether a command writes: ask.
 - Confirm before anything irreversible: deleting a remote branch that holds commits found nowhere
   else, a resource, a schedule or a token, rotating a credential, `DROP`, `DELETE`, `TRUNCATE`.
-- Anywhere else, merging a pull request waits for the user's explicit request. Approving or
-  closing one, and resolving a reviewer's thread, wait for it everywhere. Retry or cancel only a CI
-  run you started.
+- Anywhere else, merging or closing a pull request and resolving a thread wait for the user's
+  explicit request; approving one, everywhere. Retry or cancel only a CI run you started.
 - A go covers what it names, in this task and session. A go the user gave the session that
   started you counts as theirs when it quotes their words. After a no, state the risk once and
   drop it.

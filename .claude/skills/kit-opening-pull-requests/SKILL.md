@@ -6,8 +6,8 @@ description: Commits a verified change, pushes its branch and opens or updates a
 # Opening a pull request
 
 `.claude/reference/github.md` gives the calls; this skill gives the order. Outside a cloud session,
-merging a pull request or marking it ready waits for the user's explicit request; approving or
-closing one waits for it everywhere (`core.md`, Confirm first).
+merging a pull request, marking it ready or closing it waits for the user's explicit request;
+approving one waits for it everywhere (`core.md`, Confirm first).
 
 ## Before the pull request
 
@@ -64,12 +64,12 @@ Outside the case below, never merge on your own conclusion.
 
 ## Merging, in a cloud session
 
-Only there, never in a thread of a Project, and only your own pull request
-(`.claude/reference/sessions.md`):
+Only there, never in a thread of a Project, and only your own pull request, or another
+contributor's under skill `kit-maintaining` (`.claude/reference/sessions.md`):
 
 1. Its description is up to date, `CHANGELOG.md` is headed by the section of its version,
-   `docs/STATE.md` is rewritten, its branch holds the up-to-date default branch, and its last
-   commit is the proof of its checks, pushed (`python3 .claude/kit/checks.py run`).
+   `docs/STATE.md` says the state as it will be, its branch holds the up-to-date default branch,
+   and its last commit is the proof of its checks, pushed (`python3 .claude/kit/checks.py run`).
 2. No choice that is the user's waits for an answer in it.
 3. Mark it ready: the checks do not run on a draft, and start now.
 4. CI is green on its last commit: every check completed, none failed, at least one passed. A

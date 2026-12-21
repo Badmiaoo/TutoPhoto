@@ -100,7 +100,7 @@ def desired_files(source: Path, modules: list[str]) -> dict[str, bytes]:
     for name in modules:
         module = source / KIT / 'modules' / name
         for path in sorted((module / 'files').rglob('*')):
-            if path.is_file():
+            if path.is_file() and '__pycache__' not in path.parts:
                 files[path.relative_to(module / 'files').as_posix()] = path.read_bytes()
         if (module / 'settings.json').is_file():
             fragments.append(json.loads((module / 'settings.json').read_text(encoding='utf-8')))

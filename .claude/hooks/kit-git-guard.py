@@ -6,9 +6,8 @@ A permission rule matches a command as written, so `Bash(git push *)` misses `gi
 through wrappers, shell keywords, git's global options, the string of a `bash -c` and the
 `$(...)` of a quoted string; a quoted word, such as a commit message, is data and is never read
 as a command. A git alias or a script that pushes stays out of its sight. It denies, with the form to use instead, a
-`git -C <dir>` that moves before a command the rules ask about, so that the rule applies; it denies
-`git add -p` (no terminal: it stages blind) and a push with `--no-verify`; it denies a tag, a
-rebase or a pull that the rule cannot see, as in `bash -c` or behind `env`; it refuses a push to
+`git -C <dir>` that moves before a push, so that the push is judged where it runs; it denies
+`git add -p` (no terminal: it stages blind) and a push with `--no-verify`; it refuses a push to
 the default branch and asks before any other push, except, in a cloud session, a plain push of the
 branch the session is on; it asks before a commit message that skips CI, and refuses one that carries the proof of the checks. The permission rules allow the local forms
 that can throw work away (`reset --hard`, `clean`, `checkout` and `restore` of paths, `branch -D`):
@@ -35,8 +34,6 @@ SHELL_KEYWORDS = {'if', 'then', 'else', 'elif', 'while', 'until', 'do', '!', '{'
 # What may run before a commit in the same command: it changes neither the tree nor the index.
 # `git add` changes the index; what it stages is judged with the commit.
 HARMLESS_COMMANDS = {'true', ':', 'export'}
-# The subcommands settings.json asks about, which `git -C <dir>` hides from the rule.
-ASKED_BY_RULE = {'push', 'tag', 'rebase', 'pull'}
 SHELLS = {'bash', 'sh', 'zsh', 'dash'}
 # A shell reads a heredoc as script; so do `.` and `source`, whose `-c` is not a shell string.
 SCRIPT_READERS = SHELLS | {'.', 'source'}
@@ -157,20 +154,15 @@ def hiding_wrapper(prefix: list[str]) -> str:
 
 
 def _git_call(words: list[str], start: int,
-              here: Path) -> tuple[str, Path, list[str], list[str], str] | None:
-    """(subcommand, directory, arguments, moves, hidden) when `words`, from `start`, run git;
-    `moves` holds the `-C` values as written when they take git out of `here`, and `hidden` names
-    what hides the command from a permission rule: a wrapper they do not strip, or a path."""
-    hidden = ''
+              here: Path) -> tuple[str, Path, list[str], list[str]] | None:
+    """(subcommand, directory, arguments, moves) when `words`, from `start`, run git; `moves`
+    holds the `-C` values as written when they take git out of `here`."""
     if words[start] in WRAPPERS:
         # A wrapper's own options and their values, as in `env -C dir`, come before git.
-        git_at = next((i for i in range(start + 1, len(words))
-                       if Path(words[i]).name == 'git'), len(words))
-        hidden = hiding_wrapper(words[start:git_at])
-        start = git_at
+        start = next((i for i in range(start + 1, len(words))
+                      if Path(words[i]).name == 'git'), len(words))
     if start == len(words) or Path(words[start]).name != 'git':
         return None
-    hidden = hidden or (words[start] if '/' in words[start] else '')
     directory, values = here, []
     rest = iter(words[start + 1:])
     for arg in rest:
@@ -181,7 +173,7 @@ def _git_call(words: list[str], start: int,
                 values.append(value)
         elif not arg.startswith('-'):
             moved = os.path.normpath(directory) != os.path.normpath(here)
-            return arg, directory, list(rest), values if moved else [], hidden
+            return arg, directory, list(rest), values if moved else []
     return None
 
 
@@ -227,12 +219,12 @@ def _crude_segments(command: str) -> list[tuple[list[str], str]]:
     return [(_words(part), '') if i % 2 == 0 else ([], part) for i, part in enumerate(parts)]
 
 
-def git_calls(command: str, cwd: Path) -> list[tuple[str, Path, list[str], list[str], bool, str]]:
-    """(subcommand, directory, arguments, moves, preceded, hidden) for each git command `command`
+def git_calls(command: str, cwd: Path) -> list[tuple[str, Path, list[str], list[str], bool]]:
+    """(subcommand, directory, arguments, moves, preceded) for each git command `command`
     runs, in order; a quoted word is data, and the command substitutions inside it are in
     `substitutions`. `preceded` says that a command which may change the tree or the index, other
     than `git add`, runs before."""
-    calls: list[tuple[str, Path, list[str], list[str], bool, str]] = []
+    calls: list[tuple[str, Path, list[str], list[str], bool]] = []
     here, subshells, preceded = cwd, [], False
     segments = _segments(command)
     for words, operator in _crude_segments(command) if segments is None else segments:
@@ -252,7 +244,7 @@ def git_calls(command: str, cwd: Path) -> list[tuple[str, Path, list[str], list[
         if call is None:
             preceded = preceded or words[start] not in HARMLESS_COMMANDS
             continue
-        calls.append((*call[:4], preceded, call[4]))
+        calls.append((*call, preceded))
         preceded = preceded or call[0] not in TRANSPARENT_GIT
     return calls
 
@@ -472,9 +464,9 @@ def shell_join(words: list[str]) -> str:
 
 def _redirect(moves: list[str], subcommand: str, args: list[str]) -> str:
     cds = ' && '.join(f'cd {shell_word(move)}' for move in moves)
-    return (f'Blocked: `git -C` hides `git {subcommand}` from the rule or the check that guards '
-            f'it. Run `{cds} && git {shell_join([subcommand, *args])}` instead, so that '
-            'the confirmation applies.')
+    return (f'Blocked: `git -C` hides `git {subcommand}` from the check that guards it. Run '
+            f'`{cds} && git {shell_join([subcommand, *args])}` instead, so that the check '
+            'applies.')
 
 
 def _plural(count: int, noun: str) -> str:
@@ -619,17 +611,11 @@ def judge(command: str, cwd: Path) -> tuple[list[str], list[str]]:
     """(denials, questions) for the git commands of `command`, of the shell strings in it and of
     the substitutions in its quoted words."""
     denials, questions = [], []
-    for text, via in texts(command):
+    for text, _ in texts(command):
         calls = git_calls(text, cwd)
-        for subcommand, directory, args, moves, _, hidden in calls:
-            hidden = hidden or via
-            if moves and subcommand in ASKED_BY_RULE:
+        for subcommand, directory, args, moves, _ in calls:
+            if moves and subcommand == 'push':
                 denials.append(_redirect(moves, subcommand, args))
-            elif hidden and subcommand in ASKED_BY_RULE and subcommand != 'push':
-                denials.append(f'Blocked: `{hidden}` hides `git {subcommand}` from the permission '
-                               'rule that asks before it. Run '
-                               f'`git {shell_join([subcommand, *args])}` directly, as a command '
-                               'of its own, so that the confirmation applies.')
             if subcommand in ('add', 'stage') and (_arg_given(args, '--patch', 'p')
                                                    or _arg_given(args, '--interactive', 'i')):
                 denials.append('Blocked: `git add -p` and `-i` need a terminal and stage blind '
@@ -680,7 +666,7 @@ def main() -> int:
     if arguments is None or len(arguments) != sum(call[0] == 'commit' for call in calls):
         arguments = None  # judge every tracked change
     commits, adds = 0, []
-    for subcommand, directory, args, _, preceded, _ in calls:
+    for subcommand, directory, args, _, preceded in calls:
         where = directory if directory.is_dir() else cwd
         if subcommand in ('add', 'stage'):
             adds.append((where, args))

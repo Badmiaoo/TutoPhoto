@@ -12,6 +12,26 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.1.11] - 2026-12-21
+
+Le paquet claude-kit passe de la version 0.14.2 à la 0.17.0. Rien ne change pour qui utilise le simulateur.
+
+### Ajouté
+
+- Une session cloud lancée par `/kit-maintaining` entretient le dépôt seule : les pull requests des autres contributeurs d'abord (relecture, branche mise à jour, fusion en squash quand rien ne bloque et que la CI est verte, demande de changements sinon), puis les issues, triées par taille, puis le développement depuis `docs/STATE.md`. Elle n'approuve et ne ferme rien ; une pull request venue d'un fork ou qui touche `.claude/` ou `.github/`, et ce qui paraît obsolète ou en double, sont listés dans l'issue au label `for-the-user`. Une session lancée sans ce mot ne fusionne toujours que sa propre pull request.
+- `.claude/kit/queue.py` dit en quelques lignes ce qui vient ensuite ; `.claude/kit/catch-up.py` met une branche à jour avec `main` et règle ce sur quoi toutes les pull requests se heurtent : la version en tête de `CHANGELOG.md`, celle d'un manifeste déclaré, et `docs/STATE.md`.
+- Le module `github` déclare les cinq labels de la routine (`quick-win`, `medium`, `complex`, `needs-info`, `for-the-user`) : `python3 .claude/kit/github.py apply --go` crée ceux qui manquent.
+
+### Modifié
+
+- `docs/STATE.md` ne répète plus la dernière version, que `CHANGELOG.md` porte : sa ligne « Dernière version » est retirée. Une pull request ne touche cette page que si l'état, la file ou ce qui attend l'utilisateur change.
+- Une session cloud avance seule tant qu'elle n'a besoin d'aucun arbitrage : pousser sa branche, ouvrir, marquer prête, fusionner ou fermer sa pull request, créer une issue, commenter, résoudre un fil auquel elle a répondu, lancer la CI et archiver une session qu'elle a lancée ne demandent plus d'accord. Un choix qui dépasse la demande, un déploiement et un secret restent à l'utilisateur.
+- Vingt règles `ask` du paquet deviennent une garde, `.claude/hooks/kit-ask-guard.py`, qui ne demande qu'en dehors d'une session cloud ; `gh repo delete` et les appels `gh api` avec DELETE demandent toujours partout. Lire les reviews d'une pull request par `gh api` ne demande plus rien ; en écrire une demande toujours, en dehors d'une session cloud (`.claude/hooks/kit-review-guard.py`).
+
+### Corrigé
+
+- `.claude/kit/leaks.py` lit une longue suite de lettres en un temps proportionnel à sa longueur, et l'installeur du paquet n'installe plus le bytecode que Python laisse à côté du script d'un module.
+
 ## [1.1.10] - 2026-12-20
 
 Les grilles de cadrage du viseur se tracent aux couleurs de la zone couverte par l'autofocus, et se lisent mieux sur un gris moyen (issue #307), comme Julien l'a décidé le 19 décembre 2026 (`docs/historique.md`).
@@ -5950,6 +5970,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.1.11]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.10...v1.1.11
 [1.1.10]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.9...v1.1.10
 [1.1.9]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.8...v1.1.9
 [1.1.8]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.7...v1.1.8

@@ -1,9 +1,11 @@
 CLAUDE.md
 .claude/agents/kit-reviewer.md
+.claude/hooks/kit-ask-guard.py
 .claude/hooks/kit-git-guard.py
 .claude/hooks/kit-log-filter.py
 .claude/hooks/kit-merge-guard.py
 .claude/hooks/kit-protect-package-files.py
+.claude/hooks/kit-review-guard.py
 .claude/hooks/kit-reviewer-readonly.py
 .claude/hooks/kit-run-hook.py
 .claude/reference/git.md
@@ -18,6 +20,7 @@ CLAUDE.md
 .claude/rules/style.md
 .claude/rules/tests.md
 .claude/rules/workflows.md
+.claude/skills/kit-maintaining/SKILL.md
 .claude/skills/kit-opening-pull-requests/SKILL.md
 .claude/skills/kit-reviewing-changes/SKILL.md
 .claude/skills/kit-verifying-commits/SKILL.md
