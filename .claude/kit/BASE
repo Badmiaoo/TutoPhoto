@@ -1,4 +1,5 @@
 CLAUDE.md
+.claude/agents/kit-planner.md
 .claude/agents/kit-reviewer.md
 .claude/hooks/kit-ask-guard.py
 .claude/hooks/kit-git-guard.py

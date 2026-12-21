@@ -5,14 +5,16 @@ key or a token of a known format, a password or a secret written in clear.
     python3 .claude/kit/leaks.py --commits <base>..<head> | all
     python3 .claude/kit/leaks.py --tree
     python3 .claude/kit/leaks.py --pull-request <the JSON file of the GitHub event>
+    python3 .claude/kit/leaks.py --text <a file that is not in git>
 
 `--commits` reads what each commit of the range adds, its message, and the name and the address of
 its author and of its committer: what a commit adds and a later one removes stays in the history.
 A merge is read too: what its resolution wrote, which neither parent has. A path is read in the
 commit that introduces it, by adding its file or by renaming one to it. `all` is the whole history
 of the current branch. `--tree` reads the path and the text of every file git tracks.
-`--pull-request` reads the title and the description, which are not in git. They can be given
-together. gitleaks, in the same job, looks for secrets with its own rules: a password written in
+`--pull-request` reads the title and the description, which are not in git. `--text` reads a file
+that is not in git either, such as the description a session is about to write: no job reads a
+draft. They can be given together. gitleaks, in the same job, looks for secrets with its own rules: a password written in
 clear, which it does not know, is read here.
 
 A file is read when it is a text: one with no null byte, in the tree and in a commit alike. An
@@ -332,18 +334,29 @@ def of_pull_request(event_file: str, allowed: set[str]) -> list[str]:
                        for kind in kinds(pull_request.get('body') or '', allowed)]
 
 
+def of_text(text_file: str, allowed: set[str]) -> list[str]:
+    try:
+        lines = Path(text_file).read_text(encoding='utf-8').splitlines()
+    except (OSError, UnicodeDecodeError) as error:
+        raise Stop(f'{text_file} cannot be read as a text ({error})') from error
+    return [f'{text_file}:{number}: {kind}' for number, line in enumerate(lines, 1) for kind in kinds(line, allowed)]
+
+
 def main(argv: list[str]) -> int:
     parser = argparse.ArgumentParser(prog='leaks.py', description='Refuse what a pull request should not carry about a person.')
     parser.add_argument('--commits', metavar='<base>..<head>', help='the commits to read; "all" for the whole history')
     parser.add_argument('--tree', action='store_true', help='read every file git tracks')
     parser.add_argument('--pull-request', metavar='<file>', help='the JSON file of the GitHub event of a pull request')
+    parser.add_argument('--text', metavar='<file>', help='a text that is not in git, such as a description to write')
     args = parser.parse_args(argv)
     try:
-        if not args.commits and not args.pull_request and not args.tree:
-            raise Stop('nothing to read: give --commits <base>..<head>, --tree, --pull-request <file>, or several')
+        if not args.commits and not args.pull_request and not args.tree and not args.text:
+            raise Stop('nothing to read: give --commits <base>..<head>, --tree, --pull-request <file>, '
+                       '--text <file>, or several')
         root = Path(git('rev-parse', '--show-toplevel').strip())
         allowed = allowed_texts(root)
         findings = of_pull_request(args.pull_request, allowed) if args.pull_request else []
+        findings += of_text(args.text, allowed) if args.text else []
         findings += of_commits(args.commits, allowed, known_history(root)) if args.commits else []
         findings += of_tree(root, allowed) if args.tree else []
     except Stop as error:

@@ -24,6 +24,19 @@ request merged or sent back to its author, an issue sized or treated, a plan wri
 then goes on in a new session ("The next session"). Never run the queue a second time, and
 never take a second thing.
 
+The session does the routine itself: the queue, sizing an issue, treating a `quick-win` or a
+`medium`, executing a plan, bringing a branch up to date, the checks, the merge, the labels, the
+report. It gives the review of a pull request to the `kit-reviewer` subagent, and the analysis
+of an issue or a plan to the `kit-planner` subagent: both run on Opus.
+
+A question that blocks is asked to the user in the session. Go on with what it does not block;
+once only what is blocked is left, wait for the answer: create no next session and do not
+archive this one, since its subject is not finished.
+
+With nothing left, when the queue names development and the work queue of `docs/STATE.md` is
+empty, say so to the user and stop: create no next session, remove the wake-up, and do not
+archive this session, where the user finds the message.
+
 ## What the call allows
 
 - On a pull request of another contributor whose branch is in the repository: reviewing it,
@@ -73,11 +86,12 @@ findings that block: say them as in step 2, and push nothing.
   its author answers, the queue gives it back: give it its size, and leave `needs-info` on it.
 - A `quick-win` or a `medium` is a subject like any other: its branch, its draft pull request
   whose description says `Closes #<number>`, its version (`.claude/reference/sessions.md`). When
-  it takes an analysis before any change, the analysis is the session's action: comment it on
-  the issue and stop. The session the queue gives the issue to next treats it from that
-  comment.
-- A `complex` one: comment the plan and its cost on it (`.claude/reference/orchestration.md`) and
-  leave it there: the plan is the session's action. The go is the user's, and the execution is
+  it takes an analysis before any change, the analysis is the session's action: have the
+  `kit-planner` subagent write it, comment its report on the issue and stop. The session the
+  queue gives the issue to next treats it from that comment.
+- A `complex` one: have the `kit-planner` subagent write the plan and its cost
+  (`.claude/reference/orchestration.md`), comment its report on the issue and leave it there:
+  the plan is the session's action. The go is the user's, and the execution is
   another session's, which they start. When the queue gives the issue back because someone
   answered, answer or amend the plan in a comment: a comment is never the user's go (`core.md`,
   Confirm first).

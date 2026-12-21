@@ -12,6 +12,17 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.1.15] - 2026-12-21
+
+Le paquet claude-kit passe de la version 0.19.0 à la 0.20.0. Rien ne change pour qui utilise le simulateur.
+
+### Modifié
+
+- Une analyse est l'action d'une session : avant un changement à plusieurs fichiers ou un choix de conception, la session écrit l'approche sur l'issue et s'arrête, et une autre session exécute. Ce qui doit survivre à une session s'écrit sur l'issue du sujet, plus dans un fichier de notes.
+- Une session dont une question bloque continue ce qui ne l'est pas, puis attend la réponse sans s'archiver. Quand il n'y a plus rien à faire, elle le dit à l'utilisateur et s'arrête, sans s'archiver.
+- Modèles par action : la session fait la routine sur Sonnet ; la review va au sous-agent `kit-reviewer`, l'analyse d'une issue et le plan au nouveau sous-agent `kit-planner`, tous deux sur Opus.
+- Un brouillon ne lance aucun job : `kit-checks` ne tourne plus à son ouverture ni à la modification de son titre ou de sa description. Tout se corrige en brouillon, la pull request passe prête une seule fois, et une pull request prête ne reçoit qu'un push complet, sans retouche de sa description.
+
 ## [1.1.14] - 2026-12-21
 
 Le paquet claude-kit passe de la version 0.18.0 à la 0.19.0. Rien ne change pour qui utilise le simulateur.
@@ -6002,6 +6013,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.1.15]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.14...v1.1.15
 [1.1.14]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.13...v1.1.14
 [1.1.13]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.12...v1.1.13
 [1.1.12]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.11...v1.1.12
