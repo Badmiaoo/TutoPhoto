@@ -12,6 +12,16 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.1.14] - 2026-12-21
+
+Le paquet claude-kit passe de la version 0.18.0 à la 0.19.0. Rien ne change pour qui utilise le simulateur.
+
+### Modifié
+
+- Une session, une action : une pull request, une issue, un plan ou l'exécution d'un plan, jamais deux. L'action finie, le travail repart dans une nouvelle session, quel que soit son résultat. Une analyse ou un plan est une action à part : la session l'écrit sur l'issue du sujet et s'arrête, la suivante le traite.
+- Une session lancée par `/kit-maintaining` prend la seule chose que la file nomme, puis passe la main : elle ne relance plus la file après une review qui demande des changements ni après un tri, et la file nomme une seule issue à trier, la plus ancienne. Le plan d'une issue `complex` s'écrit en commentaire ; son exécution est une autre session, que l'utilisateur lance.
+- Une session cloud qui a fini crée la suivante, puis s'archive elle-même.
+
 ## [1.1.13] - 2026-12-21
 
 Le paquet claude-kit passe de la version 0.17.1 à la 0.18.0. Rien ne change pour qui utilise le simulateur.
@@ -5992,6 +6002,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.1.14]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.13...v1.1.14
 [1.1.13]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.12...v1.1.13
 [1.1.12]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.11...v1.1.12
 [1.1.11]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.10...v1.1.11

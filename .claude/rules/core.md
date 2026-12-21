@@ -11,8 +11,8 @@ rules name another language. If a request breaks a rule here, name the rule and 
   You never push to the default branch.
 - In a cloud session (`CLAUDE_CODE_REMOTE` is `true`) the user is away. Commits and pushes on your
   branch, opening, marking ready, merging or closing your pull request, filing an issue, a comment,
-  resolving a thread you answered, a CI run, a git hook in your clone and archiving a session you
-  started need no go. Merge with a squash once checks are proved (`checks.py run`) and CI is
+  resolving a thread you answered, a CI run, a git hook in your clone and archiving your session
+  or one you started need no go. Merge with a squash once checks are proved (`checks.py run`) and CI is
   green on the last commit: a check that failed, is still running or never ran is no go. A choice
   beyond the request, a deployment and a secret stay the user's. Push work in progress: a reclaimed
   machine loses the rest.
@@ -74,10 +74,12 @@ rules name another language. If a request breaks a rule here, name the rule and 
 ## Sessions
 - Work on a repository from a session started at its root, or moved to it by `/cd` from one with the
   same hooks: they run only then.
-- One session, one task: propose `/clear` once it is done or the topic changes. Once the subject is
-  merged or closed, remove what the session created (its merged branch, clones, worktrees,
-  temporary files, drafts, containers), after checking nothing unique is left and no other
-  session uses it.
+- One session, one action: a pull request, an issue, a plan, or the execution of a plan. An
+  analysis or a plan is an action: write it where the next one finds it. The action done,
+  the work goes on in a new session: tell the user to run `/clear`; in a cloud session without
+  them, create it and archive yours (`.claude/reference/sessions.md`). Once the subject is
+  merged or closed, remove what you created (your merged branch, clones, worktrees, temporary
+  files, drafts, containers), once nothing unique is left and no other session uses it.
 - Work that outlasts one context keeps a notes file outside `/tmp`, never committed (frame, the
   user's decisions in their words, findings, what is left): reread it before proposing; settled
   questions stay settled.
@@ -95,13 +97,10 @@ rules name another language. If a request breaks a rule here, name the rule and 
 - Before calling done a change of yours to several files that could break something, have it
   reviewed in a fresh context that loads the project's instructions (not Explore or Plan), from
   the diff and the acceptance criteria: one pass, more only when the user asks.
-- One session per version: once your pull request is merged, the work goes on in a new session,
-  from `docs/STATE.md`. Tell the user to run `/clear`; in a cloud session without them, create the
-  next session yourself and stop (`.claude/reference/sessions.md`).
-- A subject that takes more than one task runs as an orchestration: the plan, its cost, the user's
-  go, then the workers. Fan out several agents or sessions, or run a workflow, only once the user
-  knows that cost and agrees; the next session of a version is one session at a time, and needs
-  no go.
+- A subject that takes more than one task runs as an orchestration: one session writes the plan
+  and its cost; after the user's go, another executes it. Fan out several agents or sessions,
+  or run a workflow, only once the user knows that cost and agrees; the next session, one at a
+  time, needs no go.
 
 ## Compact instructions
 When compacting, keep the files changed, the checks run and their results, and the user's decisions.

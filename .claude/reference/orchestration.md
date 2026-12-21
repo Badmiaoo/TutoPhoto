@@ -3,6 +3,7 @@
 A subject that takes more than one task runs this way (core, Sessions). A question, or a change to one file, is handled in the session.
 
 ## The plan
+- The plan is one session's action, and its execution another's (core, Sessions). The session that plans writes the plan on the issue of the subject, filed if it has none, shows it, and stops: it starts no worker. In a terminal, plan mode holds the plan and offers to clear the context when the user accepts it: propose that choice.
 - Write the plan before any work: the tasks, the files each one owns and what it returns, which tasks wait on which, the model of each (`CLAUDE.md`, Models by role), and the cost: how many workers, and what each will read.
 - Show it and wait for the user's go. The go covers this plan: a task added later is shown again.
 
@@ -12,6 +13,7 @@ A subject that takes more than one task runs this way (core, Sessions). A questi
 - A worker does not commit, push or write outside the working tree. The orchestrator does, after reading the result, under Confirm first.
 
 ## The orchestrator
+- It is the session that executes the plan, started from it, not the one that wrote it.
 - Runs the tasks that wait on nothing, reads each return and checks it against the criteria, with the tests of skill `kit-verifying-commits`, then starts the tasks that waited.
 - A task that fails is retried once with what failed; a second failure goes back to the user.
 - Keeps the plan and its state in a notes file (core, Sessions), so that a compaction or a new session resumes it.
