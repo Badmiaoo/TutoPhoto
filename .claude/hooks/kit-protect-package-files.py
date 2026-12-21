@@ -22,7 +22,6 @@ MANAGED = (
     '.claude/rules/code.md',
     '.claude/rules/tests.md',
     '.claude/rules/docs.md',
-    '.claude/rules/instructions.md',
     '.claude/rules/style.md',
     '.claude/rules/workflows.md',
     '.claude/rules/kit-*',

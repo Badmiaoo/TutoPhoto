@@ -1,3 +1,10 @@
+---
+name: kit-configuring-github
+description: Says how the settings of the repository on GitHub are read and changed - the package's target and what is the repository's own, the tool that compares them (audit) and the one that writes them (apply, the user's act), a setting GitHub refuses, and what the audit reports by hand. Use when asked how the repository is configured on GitHub, before changing a setting, a ruleset, a label, a required check or a collaborator, and when reading what the tool reports.
+---
+
+# The settings of the repository on GitHub
+
 - The settings of the repository on GitHub follow the package's target, `.claude/kit/github-target.json`.
   What is this repository's own is in `.github/repository.json`: its `description`, the `required_checks`
   of its default branch, and its `collaborators`. The check of the package's own workflow,

@@ -1,6 +1,7 @@
 ---
 paths:
-  - "**/*.md"
+  - "/*.md"
+  - "**/README.md"
   - "**/{doc,docs}/**"
 ---
 - Documentation says how to use, install and change the thing, and stays true: update it in the

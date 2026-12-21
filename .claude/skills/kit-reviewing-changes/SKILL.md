@@ -144,6 +144,7 @@ each, three at most> | none
 Set aside: <a suspected defect you checked and found sound, and why; never wording, a typo or a
 comment>. Pre-existing: <`path:line`, one line>.
 Not verified: <what, why, what would show it>.
+Not settled: <a question the reasoning left open, and what kept it open> | nothing.
 Next: fix 1, then re-review that fix only (re-review 1 of 2). | Nothing to fix.
 ```
 
@@ -164,6 +165,13 @@ remarks.
   reports a new blocking defect only in the lines the fix changed. Nothing else is reread or
   raised again, a finding the user declined included.
 - A fix in one file is reread by its author, with the tests run, rather than sent to a reviewer.
+- A review runs at the effort of the `kit-reviewer` subagent, `xhigh`. `max` is never a first
+  pass. Start the reviewer with `effort: max` in two cases only: for a point its report lists
+  under "Not settled", and for the second re-review, when a blocking finding survived its first
+  fix. That run receives that point alone, with the findings and the diff it bears on, once.
+  What it leaves open is a question for the user, and the change is not merged before its
+  answer; in a maintaining session it goes to the author of the pull request (skill
+  `kit-maintaining`).
 - Stop after the second re-review, whoever runs it: if a blocking finding survives, hand it back
   to the user with both attempts. A request for a re-review says which one it is; a reviewer asked
   for a third hands back without reviewing.

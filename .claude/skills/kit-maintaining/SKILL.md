@@ -37,13 +37,16 @@ one from a fork, or one that touches `.claude/` or `.github/`.
 1. Check out its branch (`git fetch origin <branch>`, `git switch <branch>`) and have the
    `kit-reviewer` subagent review it, from its description and its diff (skill
    `kit-reviewing-changes`).
-2. A finding blocks: write the review in a file, friendly and in English: `@<author>` first, each
-   blocking finding with its evidence and what would lift it, the marker last. Post it with
+2. A finding blocks, or a point of the review stays open after its pass at `max`: write the
+   review in a file, friendly and in English: `@<author>` first, each blocking finding with its
+   evidence and what would lift it, each open point with what would settle it, the marker last.
+   Post it with
    `gh api repos/{owner}/{repo}/pulls/<number>/reviews -f event=REQUEST_CHANGES -F body=@<file>`.
    The queue skips the pull request until its author pushes or answers.
-3. Nothing blocks: run `python3 .claude/kit/catch-up.py`, which merges the default branch and
-   gives the pull request its new version. Of the lines of `docs/STATE.md` it prints, put back
-   only what still holds. Play the checks (`python3 .claude/kit/checks.py run`) and push.
+3. Nothing blocks and no point stays open: run `python3 .claude/kit/catch-up.py`, which merges
+   the default branch and gives the pull request its new version. Of the lines of
+   `docs/STATE.md` it prints, put back only what still holds. Play the checks
+   (`python3 .claude/kit/checks.py run`) and push.
 4. Withdraw a request for changes of yours that the author answered:
    `gh api -X PUT repos/{owner}/{repo}/pulls/<number>/reviews/<id>/dismissals -f message="Fixed in <sha>." -f event=DISMISS`.
 5. Merge once CI is green on the last commit, as skill `kit-opening-pull-requests` says for your

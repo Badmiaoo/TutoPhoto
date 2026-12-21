@@ -12,6 +12,20 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.1.13] - 2026-12-21
+
+Le paquet claude-kit passe de la version 0.17.1 à la 0.18.0. Rien ne change pour qui utilise le simulateur.
+
+### Ajouté
+
+- Un contrôle pre-commit, `project-weight`, refuse un `.claude/rules/project.md` au-delà d'environ 1 500 tokens : son hook entre dans `.pre-commit-config.yaml`.
+
+### Modifié
+
+- Une session charge moins à chaque appel : la règle du module `github` et `.claude/rules/instructions.md` deviennent des skills, `kit-configuring-github` et `kit-writing-instructions`, lus quand la tâche les demande, et `.claude/rules/docs.md` ne se charge plus à la lecture d'un mémo ou d'un skill.
+- Le reviewer `kit-reviewer` tourne à l'effort `xhigh`, fixé dans son fichier, et ne lit le skill `kit-writing-tests` que si le diff contient des tests. `max` n'est jamais une première passe : il reprend un point que le rapport laisse sous "Not settled", ou la deuxième re-review d'un constat bloquant. Ce qu'il laisse ouvert revient à l'utilisateur, ou à l'auteur de la pull request dans une session lancée par `/kit-maintaining`.
+- Une session cloud qui s'arrête pour attendre une réponse retire son réveil.
+
 ## [1.1.12] - 2026-12-21
 
 Le paquet claude-kit passe de la version 0.17.0 à la 0.17.1. Rien ne change pour qui utilise le simulateur.
@@ -5978,6 +5992,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.1.13]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.12...v1.1.13
 [1.1.12]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.11...v1.1.12
 [1.1.11]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.10...v1.1.11
 [1.1.10]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.9...v1.1.10

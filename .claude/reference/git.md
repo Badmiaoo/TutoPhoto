@@ -15,7 +15,7 @@ The rules are in `CLAUDE.md` and the core; the steps before a commit are in skil
 - A branch whose pull request is not merged holds commits found nowhere else: it is not deleted without the user's go. The commits of a pull request, merged or closed, stay readable from it.
 
 ## pre-commit
-- The installer puts a `.pre-commit-config.yaml` in a repository that has none: gitleaks, large files, merge conflicts, shebangs and shellcheck. It is the project's from then on.
+- The installer puts a `.pre-commit-config.yaml` in a repository that has none: gitleaks, shellcheck, the places of text files, the weight of the project's rules, large files, merge conflicts and shebangs. It is the project's from then on.
 - `pre-commit install` installs a git hook: outside a cloud session, ask before running it.
 - `pre-commit run --files` skips without a word a deleted path and one it cannot find from the current directory: without a single "Passed", nothing was checked.
 - Hooks fix the working tree, not the index: a pass that modifies a tracked file exits 1, the next one 0.
