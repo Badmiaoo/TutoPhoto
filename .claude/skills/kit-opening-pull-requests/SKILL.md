@@ -51,9 +51,18 @@ included, calls for a new run. Never write that commit by hand. A check the decl
    <what a line's correctness depends on and the diff does not show; files a hook rewrote> | Nothing.
    ```
 
-6. Open it as a draft, with a title in the form of a commit subject, then read it back: title,
+6. Before the description is written anywhere, play the package's check on its file:
+   `python3 .claude/kit/leaks.py --text <file>`. No job reads a draft: what a pull request makes
+   public at once is checked here.
+7. Open it as a draft, with a title in the form of a commit subject, then read it back: title,
    draft state, base branch, description. The description claims nothing the diff does not do.
-7. Give the user its URL. In a terminal, say what is left for them: review, mark ready, merge.
+8. Give the user its URL. In a terminal, say what is left for them: review, mark ready, merge.
+
+Everything is corrected while the pull request is a draft: a push costs nothing there, and no
+job runs. It is marked ready once, when it is complete: each event on a ready pull request
+starts the package's check. A ready pull request takes one push only, complete, to fix a red
+check or to bring its branch up to date, and its title and its description are not touched
+again.
 
 ## Can it be merged?
 

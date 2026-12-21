@@ -19,12 +19,12 @@ concurrency:
 jobs:
   kit-checks:
     # A bot's pull request, such as a dependency update, carries no version of its own. A draft
-    # plays only the check of its title and description, public at once, and only when they are
-    # written: a push to a draft costs nothing.
+    # plays nothing: opening it, writing its title or its description and pushing to it cost
+    # nothing. A session checks its title and its description before it writes them, and this
+    # job reads them once the pull request is ready.
     if: >-
       github.event.pull_request.user.type != 'Bot'
-      && (github.event.pull_request.draft == false
-          || github.event.action == 'opened' || github.event.action == 'edited')
+      && github.event.pull_request.draft == false
     # The single-CPU runner: this job lasts a few seconds, and a minute costs a third there.
     runs-on: ubuntu-slim
     timeout-minutes: 5
@@ -46,7 +46,7 @@ jobs:
             exit 1
           fi
       - name: The version at the head of CHANGELOG.md has no tag yet
-        if: ${{ !cancelled() && github.event.pull_request.draft == false }}
+        if: ${{ !cancelled() }}
         run: |
           set -euo pipefail
           version=$(grep -m1 -oP '^## \[\K[0-9]+\.[0-9]+\.[0-9]+(?=\])' CHANGELOG.md || true)
@@ -63,7 +63,7 @@ jobs:
       # (.github/checks.json): a pull request does not change what it must play.
       - name: The checks the change needs were played
         id: proof
-        if: ${{ !cancelled() && github.event.pull_request.draft == false }}
+        if: ${{ !cancelled() }}
         run: |
           if ! python3 .claude/kit/checks.py verify --base "$BASE_SHA" --head "$HEAD_SHA" > "$RUNNER_TEMP/checks.log" 2>&1; then
             echo "::error title=checks::$(tr '\n' ' ' < "$RUNNER_TEMP/checks.log" | cut -c1-900)"
@@ -74,7 +74,7 @@ jobs:
       # Not without the proof of what a session plays: the suite would run on a change known to
       # lack it. Not when the title or the description is edited: the code has not moved.
       - name: A major version launches the whole suite
-        if: ${{ !cancelled() && steps.proof.outcome == 'success' && github.event.pull_request.draft == false && github.event.action != 'edited' }}
+        if: ${{ !cancelled() && steps.proof.outcome == 'success' && github.event.action != 'edited' }}
         env:
           GH_TOKEN: ${{ github.token }}
           HEAD_REF: ${{ github.event.pull_request.head.ref }}
@@ -86,7 +86,7 @@ jobs:
             echo "::notice title=checks::A major version: $full is launched on $HEAD_REF."
           fi
       - name: The commits and the files carry nothing private
-        if: ${{ !cancelled() && github.event.pull_request.draft == false }}
+        if: ${{ !cancelled() }}
         run: |
           # The whole history is read by hand, with --commits all: a commit already merged does not change.
           if ! python3 .claude/kit/leaks.py --commits "$BASE_SHA..$HEAD_SHA" --tree > "$RUNNER_TEMP/leaks.log" 2>&1; then
@@ -94,7 +94,7 @@ jobs:
             exit 1
           fi
       - name: The commits carry no secret
-        if: ${{ !cancelled() && github.event.pull_request.draft == false }}
+        if: ${{ !cancelled() }}
         run: |
           set -euo pipefail
           # The version and the checksum of gitleaks have one place: the script that installs it for a session.

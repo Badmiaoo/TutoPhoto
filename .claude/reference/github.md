@@ -26,7 +26,7 @@ How a session talks to GitHub. The rules are in the core (Confirm first); openin
 - The open pull request of a branch: `gh api "repos/{owner}/{repo}/pulls?head={owner}:<branch>&state=open"`.
 - Read a pull request: `gh api repos/{owner}/{repo}/pulls/<number>`; its diff with `-H "Accept: application/vnd.github.diff"`.
 - Open a draft: `gh api repos/{owner}/{repo}/pulls -f title="<title>" -f head="<branch>" -f base="<default branch>" -F draft=true -F body=@<file>`.
-- Update one: `gh api -X PATCH repos/{owner}/{repo}/pulls/<number> -F body=@<file>`, then read it back.
+- Update one, while it is a draft: `gh api -X PATCH repos/{owner}/{repo}/pulls/<number> -F body=@<file>`, then read it back. The description of a ready pull request is not touched: the edit starts the package's check.
 - Mark a draft ready: GitHub's REST API cannot. In a cloud session, the proxy takes `gh api -X POST repos/{owner}/{repo}/pulls/<number>/ccr/ready_for_review`, as a real session recorded in December 2026; the built-in GitHub tools do it too. In a terminal: `gh pr ready <number>`.
 - Merge, in a cloud session and once CI is green: `gh api -X PUT repos/{owner}/{repo}/pulls/<number>/merge -f merge_method=squash -f sha=<last commit>`. With `sha`, GitHub refuses the merge if the branch moved since the checks. The merge guard reads the checks first.
 - The checks of a commit: `gh api repos/{owner}/{repo}/commits/<sha>/check-runs`, reading each `name`, `status` and `conclusion`. Why a job did not start, or what a failing step reported: `gh api repos/{owner}/{repo}/check-runs/<id>/annotations`; the logs of a job are not always within reach.

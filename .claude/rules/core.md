@@ -12,10 +12,10 @@ rules name another language. If a request breaks a rule here, name the rule and 
 - In a cloud session (`CLAUDE_CODE_REMOTE` is `true`) the user is away. Commits and pushes on your
   branch, opening, marking ready, merging or closing your pull request, filing an issue, a comment,
   resolving a thread you answered, a CI run, a git hook in your clone and archiving your session
-  or one you started need no go. Merge with a squash once checks are proved (`checks.py run`) and CI is
-  green on the last commit: a check that failed, is still running or never ran is no go. A choice
-  beyond the request, a deployment and a secret stay the user's. Push work in progress: a reclaimed
-  machine loses the rest.
+  or one you started need no go. Merge with a squash once checks are proved (`checks.py run`)
+  and CI is green on the last commit: a check that failed, is still running or never ran is no
+  go. A choice beyond the request, a deployment and a secret stay the user's. Push work in
+  progress: a reclaimed machine loses the rest.
 - Before a command that can drop work (`reset --hard`, `checkout` or `restore` of paths, `clean`,
   `branch -D` or `-f`, `rebase`, a force-push, `pull` without `--ff-only`), check what it would
   lose (status, stashes, unpushed commits); if any of it exists nowhere else, say what and wait
@@ -60,8 +60,10 @@ rules name another language. If a request breaks a rule here, name the rule and 
 
 ## Scope
 - Do what was asked: a question or a request for an opinion gets an answer with its evidence, not a
-  change. Before a change to several files or a design choice, restate the request, read what
-  exists, propose the approach and wait for the go; an obvious one-file fix goes straight ahead.
+  change. Before a change to several files or a design choice, the analysis is the session's
+  action: restate the request, read what exists, write the approach on the issue and stop.
+  Another session executes it, after the user's go in a terminal; an obvious one-file fix goes
+  ahead.
 - Put each architecture, interface, schema or interpretation choice to the user, one question per
   point: context, stake, options, your recommendation, an example. Settle alone what is reversible
   and inside the agreed frame, and list those choices in your summary.
@@ -74,15 +76,13 @@ rules name another language. If a request breaks a rule here, name the rule and 
 ## Sessions
 - Work on a repository from a session started at its root, or moved to it by `/cd` from one with the
   same hooks: they run only then.
-- One session, one action: a pull request, an issue, a plan, or the execution of a plan. An
-  analysis or a plan is an action: write it where the next one finds it. The action done,
-  the work goes on in a new session: tell the user to run `/clear`; in a cloud session without
-  them, create it and archive yours (`.claude/reference/sessions.md`). Once the subject is
-  merged or closed, remove what you created (your merged branch, clones, worktrees, temporary
-  files, drafts, containers), once nothing unique is left and no other session uses it.
-- Work that outlasts one context keeps a notes file outside `/tmp`, never committed (frame, the
-  user's decisions in their words, findings, what is left): reread it before proposing; settled
-  questions stay settled.
+- One session, one action: a pull request, an issue, an analysis, a plan, or the execution of a
+  plan. The action done, the work goes on in a new one: ask the user for `/clear`; in a cloud
+  session without them, create it and archive yours (`.claude/reference/sessions.md`). Once the
+  subject is merged or closed, remove what you created (your merged branch, clones, worktrees,
+  temporary files, drafts, containers), if nothing unique is left and no other session uses it.
+- What outlasts a session is written on the subject's issue (frame, the user's decisions in their
+  words, findings, what is left): reread it before proposing; settled questions stay settled.
 - A text file is committed only at a place the repository declares: `README.md`, `CHANGELOG.md`,
   `docs/`, `.claude/`, and what the project's rules add. Plans, notes, analyses and reports are
   working files, kept out of the repository and gone with the session; what must outlast it goes

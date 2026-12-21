@@ -11,9 +11,9 @@ paths:
   a newer commit cancels the run of an older one (`concurrency` with `cancel-in-progress`): work
   in progress is pushed to a draft at no cost. Put the draft state in the name of the group
   (`${{ github.event.pull_request.draft }}`): else the run of a draft, which plays nothing, can
-  cancel the run that starts when the pull request is marked ready, and nothing plays. A check of
-  what a pull request makes public at once, such as a leak in its description, runs on a draft
-  too.
+  cancel the run that starts when the pull request is marked ready, and nothing plays. No job
+  runs on a draft: what a pull request makes public at once, its title and its description, is
+  checked by the session before it writes them, and by the job once the pull request is ready.
 - GitHub Actions plays no check of the project on a pull request: a session has played them where
   the change was made, and a minute on a runner is billed. On a pull request it runs the package's
   own workflow (`.github/workflows/kit-checks.yml`), which reads the proof that they were played.
