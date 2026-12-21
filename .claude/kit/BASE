@@ -16,7 +16,6 @@ CLAUDE.md
 .claude/rules/code.md
 .claude/rules/core.md
 .claude/rules/docs.md
-.claude/rules/instructions.md
 .claude/rules/style.md
 .claude/rules/tests.md
 .claude/rules/workflows.md
@@ -24,6 +23,7 @@ CLAUDE.md
 .claude/skills/kit-opening-pull-requests/SKILL.md
 .claude/skills/kit-reviewing-changes/SKILL.md
 .claude/skills/kit-verifying-commits/SKILL.md
+.claude/skills/kit-writing-instructions/SKILL.md
 .claude/skills/kit-writing-issues/SKILL.md
 .claude/skills/kit-writing-python/SKILL.md
 .claude/skills/kit-writing-shell/SKILL.md

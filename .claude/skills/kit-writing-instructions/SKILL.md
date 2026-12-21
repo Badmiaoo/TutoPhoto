@@ -1,9 +1,10 @@
 ---
-paths:
-  - "**/CLAUDE.md"
-  - "**/.claude/{rules,agents,hooks,reference,skills,commands}/**"
-  - "**/.claude/settings*.json"
+name: kit-writing-instructions
+description: Holds the instruction files of Claude Code to what makes them followed and cheap - what earns a line in a file every session reads, what goes in a path-scoped rule, a memo, a skill or a hook, how a permission rule or a hook is tried on its variants, and how a change is judged by an isolated run. Use when writing or changing CLAUDE.md, a rule, a memo, a skill, an agent, a hook, a command or the settings of Claude Code, and when reviewing such a change.
 ---
+
+# Instruction files
+
 - Each line of an instruction file prevents an error seen in practice and holds for nearly every
   session, in plain words without emphasis. A rule for one part of the code goes in a path-scoped
   rule, a procedure in a memo or a skill, and a rule file meant for every project names no

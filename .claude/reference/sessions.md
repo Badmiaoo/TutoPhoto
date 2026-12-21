@@ -20,6 +20,6 @@ The rules are in the core (Confirm first, Sessions). This memo holds the cycle a
 ## The next session
 - After each merge the work restarts from a new session, from `docs/STATE.md`: a long conversation rereads all of itself at every action.
 - If the user is there, tell them to run `/clear`. Otherwise create the next session yourself, with the same model, and the instruction to resume from `docs/STATE.md`, or, in a chain the user started with skill `kit-maintaining`, the instruction that skill gives.
-- Each session sets an hourly wake-up, which does nothing while the work advances or a question waits for the user, and removes it at the end.
+- Each session sets an hourly wake-up, which does nothing while the work advances, and removes it at the end. A session that stops to wait for the user's answer removes it first, and sets it again once it resumes: the answer wakes the session, and each wake-up sends the whole conversation again.
 - A session archives itself, last, when everything is done: version merged and its tag read, next session created, wake-up removed, nothing unpushed, no question left without an answer. A session that works or waits for an answer does not archive itself.
 - Depth limit: a session at depth 8 can create no session and set no wake-up. The session at depth 7 has the next one created by the starting session of the chain, which it unarchives first; if that is refused, it asks the user.

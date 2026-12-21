@@ -31,6 +31,13 @@ repos:
         entry: python3 .claude/kit/text-places.py
         language: system
         files: '\.(md|txt)$'
+      # .claude/rules/project.md loads in every session: past about 1,500 tokens it is refused.
+      # A rule for one part of the code goes in a rule with `paths`, a procedure in a memo or a skill.
+      - id: project-weight
+        name: weight of the project's rules
+        entry: python3 .claude/kit/project-weight.py
+        language: system
+        files: '^\.claude/rules/project\.md$'
   - repo: https://github.com/pre-commit/pre-commit-hooks
     rev: v6.0.0
     hooks:

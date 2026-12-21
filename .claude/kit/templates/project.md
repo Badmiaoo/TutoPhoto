@@ -1,7 +1,8 @@
 # This project's rules
 
 This file is yours: installing the package never replaces it. Keep it short, since it loads in every
-session. Delete these three lines and the sections you leave empty.
+session: the check `project-weight` refuses it past about 1,500 tokens. Delete these three lines and
+the sections you leave empty.
 
 ## Scope
 - What this repository does, in one sentence, and what it does not do.
