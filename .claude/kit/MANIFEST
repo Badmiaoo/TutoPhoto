@@ -1,4 +1,4 @@
-version 0.18.0
+version 0.19.0
 modules github
 777010df01a16cb9e8842445b54d940d5c09a65b21674e4aaf5da0730abd9a52  .claude/agents/kit-reviewer.md
 9e8784b07783d33ee571546e7f1cbeb4b93f6f827de9e713416d91f2dacc7351  .claude/hooks/kit-ask-guard.py
@@ -10,7 +10,7 @@ b374df41216c4764d2288513ac332b69f15321b78971bbc583114f962139357a  .claude/hooks/
 3d4387bd45546d98fbeb0a7b696923dbaf26f5c9fe6054ec9bd4915bfec230b9  .claude/hooks/kit-reviewer-readonly.py
 2e4692dadd8afd7634563c43d8bfd97eb7f02759cebf8bc280f8ac2a8b47ac60  .claude/hooks/kit-run-hook.py
 04e1af9c96fdef01b22a116313429c4e2edbea929c99b62732ed99afa4c37f1c  .claude/kit/BASE
-f5e9382967c9833066a55808829f3750fc8e1181b170cafd222c37048bb49a77  .claude/kit/VERSION
+06c53dd4f22b2e0038ca2bb9af32cc1ab7e69898d99cc3bfa22bd965f21aac8f  .claude/kit/VERSION
 dca4b4c423cce66092048dce62c1c7bd99ff62035ea9ae2ec726ec9a8eb84363  .claude/kit/catch-up.py
 dbac5c955b3e4f9837625bf2a7e8978918abcb2ebaf46352b00b7abd681f00a7  .claude/kit/checks.py
 98a53caef765fe733a3002598f84bd66189605c0da788ca47f4947eb454be674  .claude/kit/github-target.json
@@ -33,7 +33,7 @@ cb9e28fc43a3de073573e088e471a2cb1c3ac94dcab0fd57e616de20c220118f  .claude/kit/mo
 89daf15e5b06c27f8adcd403e5005e88b6bf1894e9dce6dead38ebf2fcb96473  .claude/kit/modules/terraform/settings.json
 75c02d0079bdf31240962dee44ce6e4c6441cd6888a2215cd8830da72e8efe73  .claude/kit/prepare.sh
 404b4df4cd2a2f950676293d302c1894807fb404dc195cc1f56e4741e7fbfee1  .claude/kit/project-weight.py
-ccbe34c8db11f6a0d3387b1e1cbc97972ccb1e9916d578263ec3ad79984e79b5  .claude/kit/queue.py
+d8b1ce3ab4c50cf24c5ded69fc08e0e2d78cc0ed8257145d13edf9b702cd383b  .claude/kit/queue.py
 a8d0e9fbf279e893261efd69d097f76dd94e2619ef3f7ac8b1b9f8ca0de201b7  .claude/kit/settings.base.json
 556ba83a3c74b4d8218052f21d7f0b245129ab9285be40d04e043596315c033d  .claude/kit/templates/SECURITY.md
 db4be8e4e934c3cd7f9ef764d14affbb3dbdff6efe0d35d27f4b824a6a57313d  .claude/kit/templates/pre-commit-config.yaml
@@ -43,18 +43,18 @@ a15547cd0205690df982f2027e1f1b06b65485ef3e42af1a63cad102a4f021c2  .claude/kit/te
 eaaed254cea6df1602e9232a4631f0db8988b43104ae3b3c8fe7263029d0a61f  .claude/kit/version-level.sh
 f2a40b265c04555482c4731384c087f6a7dd997402fa60e3ae51ae6bcb023353  .claude/reference/git.md
 b654fabc5bc8727630869165a525eaf48e655e1ca3549d2e24b3e909859e76c9  .claude/reference/github.md
-e14cdedecdb16849771749af667dc2cf6369665ea3dcd5c411246e099f5c01c4  .claude/reference/orchestration.md
+31179a1dec2f45e73099199135709f8336ba8f71298575e00390659fe567bf97  .claude/reference/orchestration.md
 b864a14fd6b96e853c20e9c5cb47aae7b95d8f91acb8758d2bd7168a6e0f1bb3  .claude/reference/review-patterns.md
-6c44cee128229c4587b9b984654aa81e3d9660eaaf865c9d7ef80654705dd16e  .claude/reference/sessions.md
+610f99721cff0559e06871462c6148f602acc86665f2281008a41f8d5c188be0  .claude/reference/sessions.md
 c67dbaa2615056a5516cb3b1a7e61ee7877794d7473e200900c4a3d5c2eafc8e  .claude/rules/code.md
-078c960523998bf5ea37c04c3d936f5649c419e4b00b8ca6d6e51c34923a33b6  .claude/rules/core.md
+e94b959a9759b9f14a2df1f8cd577c8eca275449ebc01caf7a3f247324ef8294  .claude/rules/core.md
 9a7846a4f4dd1a8ac588e0793256ec163233cd01afc1257139df7e2a0b3e273b  .claude/rules/docs.md
 55e0cbffdb2c6039b8076497d23eb6b2be21507c6a25da11f1fefc88a591f6a5  .claude/rules/style.md
 5bc459f94ee6b012aec980c695b6fadc9219f7e7d74aeb5f35a7fd56f862269a  .claude/rules/tests.md
 647e1a4f56eb20bfde5dfa534d5f908222fc35baf2b2efaedee9f36401d2af07  .claude/rules/workflows.md
 81ee4404a77f5e501f83066e8e28f093c2ea2b2669bd09893697ffe4ca199f8c  .claude/settings.json
 5b6fce19e831bdaa3d9ef5c2665155da15aa1779c494e4cea18b6056fc53d029  .claude/skills/kit-configuring-github/SKILL.md
-da9c0234bff9d5d88275447a70c84cd6cf422739493ea50c9b5e26b200299d4b  .claude/skills/kit-maintaining/SKILL.md
+90b0fd775a451d1ac2dc19777188b8d3b96d231da3a7cb07e226b009cc4ee149  .claude/skills/kit-maintaining/SKILL.md
 7f035249d99b0be2c56ed960567ab070ba83e2b90951db930b7dc9d18a908d35  .claude/skills/kit-opening-pull-requests/SKILL.md
 a9822930b8eb94c405614175794b45591b50f8743f0f5db8ec8acc178b345815  .claude/skills/kit-reviewing-changes/SKILL.md
 b341c2a378df036f1ad858cd554adb79222fcc88ec63352989de145be20bd6ef  .claude/skills/kit-verifying-commits/SKILL.md

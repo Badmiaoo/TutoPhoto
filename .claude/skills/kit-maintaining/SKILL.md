@@ -15,9 +15,14 @@ it to know what waits for an answer.
 
 ## What comes next
 
-Run `python3 .claude/kit/queue.py` and treat what its first line names. It reads the pull requests
-and the issues for you: list none yourself. After a merge the work goes on in a new session;
-after anything else, run the queue again.
+Run `python3 .claude/kit/queue.py` once, and treat the one thing its first line names. It reads
+the pull requests and the issues for you: list none yourself.
+
+One session, one action (`core.md`, Sessions): one pull request, or one issue to size, or one
+issue to treat, or one plan, or one subject of `docs/STATE.md`. Whatever the outcome, a pull
+request merged or sent back to its author, an issue sized or treated, a plan written, the work
+then goes on in a new session ("The next session"). Never run the queue a second time, and
+never take a second thing.
 
 ## What the call allows
 
@@ -57,17 +62,25 @@ findings that block: say them as in step 2, and push nothing.
 
 ## An issue
 
-- To size: read each one (`gh api repos/{owner}/{repo}/issues/<number> --jq '.title, .body'`) and
-  give it one label, with `gh api repos/{owner}/{repo}/issues/<number>/labels -f "labels[]=<label>"`.
+- To size: the queue names one. Read it
+  (`gh api repos/{owner}/{repo}/issues/<number> --jq '.title, .body'`) and give it one label, with
+  `gh api repos/{owner}/{repo}/issues/<number>/labels -f "labels[]=<label>"`: sizing it is the
+  session's action.
   `quick-win`: one change in one place, no choice to make, one test proves it. `medium`: one
   subject over several files, with no choice that changes what the user gets. `complex`: more than
   one task, or a choice that is the user's.
 - Unclear: comment what is missing, in the language of the issue, and label it `needs-info`. Once
   its author answers, the queue gives it back: give it its size, and leave `needs-info` on it.
 - A `quick-win` or a `medium` is a subject like any other: its branch, its draft pull request
-  whose description says `Closes #<number>`, its version (`.claude/reference/sessions.md`).
+  whose description says `Closes #<number>`, its version (`.claude/reference/sessions.md`). When
+  it takes an analysis before any change, the analysis is the session's action: comment it on
+  the issue and stop. The session the queue gives the issue to next treats it from that
+  comment.
 - A `complex` one: comment the plan and its cost on it (`.claude/reference/orchestration.md`) and
-  leave it there. The go is the user's.
+  leave it there: the plan is the session's action. The go is the user's, and the execution is
+  another session's, which they start. When the queue gives the issue back because someone
+  answered, answer or amend the plan in a comment: a comment is never the user's go (`core.md`,
+  Confirm first).
 
 ## What you report
 
@@ -79,6 +92,10 @@ last. Drop the lines that no longer hold.
 
 ## The next session
 
-Create it as `.claude/reference/sessions.md` says, with this instruction and nothing more: "The
+Once the one thing is treated, create it as `.claude/reference/sessions.md` says, with this
+instruction and nothing more: "The
 user started this chain of sessions by calling /kit-maintaining. Read
 .claude/skills/kit-maintaining/SKILL.md and follow it."
+
+Then archive this session, last: a finished session never stays open
+(`.claude/reference/sessions.md`).

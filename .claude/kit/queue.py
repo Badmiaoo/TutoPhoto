@@ -10,10 +10,11 @@ Pull requests come first, the oldest first. A draft and a bot's are skipped, and
 waits for its author: the last review the session left there, which carries MARKER, requests
 changes on the last commit and nobody answered since. One that comes from a fork, or that touches
 `.claude/` or `.github/`, is the user's: it is named and never treated. Then come the open issues
-nobody is assigned to and no open pull request names: the oldest `quick-win`, else those to size,
-else the oldest `medium`, else the oldest `complex`. An issue whose last comment carries MARKER
-waits for an answer and is skipped. With nothing left, the work is development. The issue labelled
-REPORT holds what the session reports to the user: it is named when it exists, and never treated.
+nobody is assigned to and no open pull request names: the oldest `quick-win`, else the oldest to
+size, alone, since a session takes one thing, else the oldest `medium`, else the oldest `complex`.
+An issue whose last comment carries MARKER waits for an answer and is skipped. With nothing left,
+the work is development. The issue labelled REPORT holds what the session reports to the user: it
+is named when it exists, and never treated.
 """
 from __future__ import annotations
 
@@ -29,7 +30,6 @@ NEEDS_INFO = 'needs-info'
 REPORT = 'for-the-user'
 GUARDED = ('.claude/', '.github/')
 PAGE = 100
-TO_SIZE = 10
 
 
 class Stop(Exception):
@@ -141,7 +141,7 @@ def next_pull(pulls: list[dict]) -> tuple[dict | None, list[str]]:
 
 
 def next_issue(issues: list[dict]) -> str:
-    """The line on the next issue to treat or the issues to size, else ''."""
+    """The line on the next issue to treat or to size, else ''."""
     by_size: dict[str, list[dict]] = {size: [] for size in SIZES}
     to_size = []
     for issue in issues:
@@ -156,8 +156,9 @@ def next_issue(issues: list[dict]) -> str:
     if by_size['quick-win']:
         return _issue_line(by_size['quick-win'][0], 'quick-win')
     if to_size:
-        numbers = ' '.join(f'#{issue["number"]}' for issue in to_size[:TO_SIZE])
-        return f'Next: size these issues, the oldest {min(TO_SIZE, len(to_size))} of {len(to_size)}: {numbers}.'
+        issue = to_size[0]
+        return (f'Next: size issue #{issue["number"]} "{issue["title"]}", the oldest of '
+                f'{len(to_size)} to size.')
     if by_size['medium']:
         return _issue_line(by_size['medium'][0], 'medium')
     for issue in by_size['complex']:
