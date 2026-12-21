@@ -7,7 +7,9 @@ every pull request collides on, so that a session pays for no conflict a rule ca
 (.claude/reference/sessions.md):
 
 - `CHANGELOG.md`: the section the branch adds goes back to the head, under the version that
-  follows the default branch's at the level the branch gave it, dated today;
+  follows the default branch's at the level the branch gave it, dated today. Where the branch
+  gave its version a link at the foot of the file (`[X.Y.Z]: <address>`), the new version gets
+  that link, comparing it with the default branch's;
 - a manifest that `.github/checks.json` declares and in which the branch changed its version
   only: the default branch's file, with the new version;
 - `docs/STATE.md`, when both changed the same lines: the default branch's text. The lines the
@@ -27,6 +29,8 @@ from pathlib import Path
 CHANGELOG = 'CHANGELOG.md'
 STATE = 'docs/STATE.md'
 HEADING = re.compile(r'^## \[(\d+)\.(\d+)\.(\d+)\][^\n]*$', re.MULTILINE)
+LINK = re.compile(r'^\[(\d+\.\d+\.\d+)\]: (\S+)$', re.MULTILINE)
+NUMBER = re.compile(r'\d+\.\d+\.\d+')
 LINES_SHOWN = 20
 WIDTH = 200
 
@@ -71,6 +75,21 @@ def _section(log: str) -> str:
     return log[first.end():following.start() if following else len(log)]
 
 
+def _linked(log: str, ours: str, old: Version, released: Version, new: Version) -> str:
+    """`log` with the link of the new version, where the branch gave its own version one."""
+    mine = next((found for found in LINK.finditer(ours) if found.group(1) == _text(old)), None)
+    if mine is None:
+        return log
+    # The address names the version and the one before it, as in `compare/v1.2.3...v1.2.4`.
+    address = NUMBER.sub(lambda number: _text(new if number.group() == _text(old) else released),
+                         mine.group(2))
+    line = f'[{_text(new)}]: {address}\n'
+    first = LINK.search(log)
+    if first is None:
+        return log + ('' if log.endswith('\n') else '\n') + line
+    return log[:first.start()] + line + log[first.start():]
+
+
 def new_changelog(ours: str, fork: str | None, theirs: str) -> tuple[str, Version, Version]:
     """(the default branch's changelog headed by the branch's section, its new version, its old one)."""
     added = [version for version in _versions(ours) if version not in _versions(fork)]
@@ -84,7 +103,8 @@ def new_changelog(ours: str, fork: str | None, theirs: str) -> tuple[str, Versio
     new = _bumped(released[0], old, added[0])
     heading = f'## [{_text(new)}] - {datetime.date.today().isoformat()}'
     at = HEADING.search(theirs).start()
-    return theirs[:at] + heading + _section(ours) + theirs[at:], new, added[0]
+    log = theirs[:at] + heading + _section(ours) + theirs[at:]
+    return _linked(log, ours, added[0], released[0], new), new, added[0]
 
 
 def new_manifest(ours: str, fork: str, theirs: str, old: Version, released: Version,

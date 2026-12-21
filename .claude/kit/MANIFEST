@@ -1,4 +1,4 @@
-version 0.17.0
+version 0.17.1
 modules github
 44ec2531939e29b9437bd80b67ea26aa0308cb9167a2ee0063c2376aec39c47b  .claude/agents/kit-reviewer.md
 9e8784b07783d33ee571546e7f1cbeb4b93f6f827de9e713416d91f2dacc7351  .claude/hooks/kit-ask-guard.py
@@ -10,8 +10,8 @@ b374df41216c4764d2288513ac332b69f15321b78971bbc583114f962139357a  .claude/hooks/
 3d4387bd45546d98fbeb0a7b696923dbaf26f5c9fe6054ec9bd4915bfec230b9  .claude/hooks/kit-reviewer-readonly.py
 2e4692dadd8afd7634563c43d8bfd97eb7f02759cebf8bc280f8ac2a8b47ac60  .claude/hooks/kit-run-hook.py
 5d60951977fb503f1a5e8c04703b438b70a2ccf0a582241522c2a05b68d01d08  .claude/kit/BASE
-02d38e98e88f4a8dc2ea40dbb769338601066fc94920b52882a14f21ad97f7ee  .claude/kit/VERSION
-5a11cd215ab0f95b5fd50c3d55896e58c26825d69a7b9bd19740f4b6ebed56ae  .claude/kit/catch-up.py
+cd81ec19767ffb807bada6d48578a18d77a29adb394e09e9cdfcd5ea9eebb6a2  .claude/kit/VERSION
+dca4b4c423cce66092048dce62c1c7bd99ff62035ea9ae2ec726ec9a8eb84363  .claude/kit/catch-up.py
 dbac5c955b3e4f9837625bf2a7e8978918abcb2ebaf46352b00b7abd681f00a7  .claude/kit/checks.py
 98a53caef765fe733a3002598f84bd66189605c0da788ca47f4947eb454be674  .claude/kit/github-target.json
 01b5e6b2464d9cbbc129fb9014b775e0d0d06fd3a499e42b93718750b21ff720  .claude/kit/github.py
