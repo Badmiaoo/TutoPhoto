@@ -39,28 +39,7 @@
       "Bash(git branch -d *)"
     ],
     "ask": [
-      "Bash(git tag *)",
-      "Bash(git rebase *)",
-      "Bash(git pull *)",
-      "Bash(pre-commit install *)",
-      "Workflow",
-      "Bash(npm install -g *)",
-      "Bash(npm i -g *)",
-      "Bash(pipx install *)",
-      "Bash(brew install *)",
-      "Bash(sudo *)",
-      "Bash(gh pr review *)",
-      "Bash(gh pr close *)",
-      "Bash(gh pr reopen *)",
-      "Bash(gh pr ready *)",
-      "Bash(gh issue create *)",
-      "Bash(gh issue close *)",
-      "Bash(gh run rerun *)",
-      "Bash(gh run cancel *)",
-      "Bash(gh workflow run *)",
-      "Bash(gh release *)",
       "Bash(gh repo delete *)",
-      "Bash(gh api *pulls/*/reviews*)",
       "Bash(gh api *-X DELETE*)",
       "Bash(gh api *--method DELETE*)",
       "Bash(gh api *--method=DELETE*)"
@@ -168,7 +147,39 @@
               "-c",
               "import os, runpy, sys; p = sys.argv[1]; os.path.isfile(p) or sys.exit(0); sys.argv = sys.argv[1:]; runpy.run_path(p, run_name='__main__')",
               "${CLAUDE_PROJECT_DIR}/.claude/hooks/kit-run-hook.py",
+              "kit-review-guard.py"
+            ],
+            "if": "Bash(*gh*)",
+            "timeout": 30,
+            "onFailure": "block"
+          },
+          {
+            "type": "command",
+            "command": "python3",
+            "args": [
+              "-I",
+              "-c",
+              "import os, runpy, sys; p = sys.argv[1]; os.path.isfile(p) or sys.exit(0); sys.argv = sys.argv[1:]; runpy.run_path(p, run_name='__main__')",
+              "${CLAUDE_PROJECT_DIR}/.claude/hooks/kit-run-hook.py",
               "kit-reviewer-readonly.py"
+            ],
+            "timeout": 30,
+            "onFailure": "block"
+          }
+        ]
+      },
+      {
+        "matcher": "^(Bash|Workflow)$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3",
+            "args": [
+              "-I",
+              "-c",
+              "import os, runpy, sys; p = sys.argv[1]; os.path.isfile(p) or sys.exit(0); sys.argv = sys.argv[1:]; runpy.run_path(p, run_name='__main__')",
+              "${CLAUDE_PROJECT_DIR}/.claude/hooks/kit-run-hook.py",
+              "kit-ask-guard.py"
             ],
             "timeout": 30,
             "onFailure": "block"

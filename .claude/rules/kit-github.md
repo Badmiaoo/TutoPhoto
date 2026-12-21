@@ -4,6 +4,8 @@
   `.github/workflows/kit-checks.yml`, is required wherever that file is, without being declared.
   `.github/repository.json` is read on the default branch: a pull request that changes
   `required_checks` is judged by the list it replaces.
+  The target also names the labels a maintaining session sorts the issues with (skill
+  `kit-maintaining`): the tool creates those that are missing and leaves the others.
 - `python3 .claude/kit/github.py audit` reads the settings and says which differ from the target. It
   writes nothing: run it whenever the question is how the repository is configured.
 - `python3 .claude/kit/github.py apply --go` writes the settings that differ. It is the user's act,

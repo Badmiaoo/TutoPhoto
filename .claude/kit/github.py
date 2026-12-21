@@ -618,6 +618,23 @@ class Audit:
             if not key.get('read_only'):
                 self.say(MANUAL, 'a deploy key can write: make it read-only or delete it')
 
+    def labels(self) -> None:
+        """The labels a maintaining session sorts the issues with: those missing are created, and
+        the repository's other labels are its own."""
+        wanted = self.target.get('labels') or {}
+        found = self.read('labels', '/labels', paged=True) if wanted else None
+        if found is None:
+            return
+        held = {str(label.get('name')).lower() for label in found}
+        missing = [name for name in wanted if name.lower() not in held]
+        if not missing:
+            self.say(OK, f'labels: the {len(wanted)} of the package')
+        for name in missing:
+            path = f'{self.base}/labels'
+            self.setting(f'label {name}', 'absent', 'present',
+                         lambda name=name: self.gh.call('POST', path, {'name': name, 'description': wanted[name]}),
+                         again=lambda name=name: 'present' if self.gh.get(f'{path}/{name}')[0] == 200 else 'absent')
+
     def files(self) -> None:
         target = self.target['files']
         if target.get('SECURITY.md'):
@@ -662,7 +679,8 @@ class Audit:
             self.say(UNAVAILABLE, 'the repository is archived: GitHub does not let its settings change')
             return
         for step in (self.repository, self.secret_scanning, self.dependabot, self.reporting, self.code_scanning_read,
-                     self.actions, self.code_scanning, self.releases, self.pages, self.ruleset, self.access, self.files):
+                     self.actions, self.code_scanning, self.releases, self.pages, self.ruleset, self.access, self.labels,
+                     self.files):
             step()
 
 

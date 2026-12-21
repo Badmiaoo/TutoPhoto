@@ -1,11 +1,12 @@
 ---
 name: kit-writing-issues
-description: Writes a GitHub issue to the package's minimal template - a "scope: action" title, then what was observed, what is expected and the acceptance criteria - shows it, and files it only once the user agrees. Use when asked to write, draft, propose, create or reword an issue or a ticket, and when a finding wider than the current change deserves one.
+description: Writes a GitHub issue to the package's minimal template - a "scope: action" title, then what was observed, what is expected and the acceptance criteria - shows it, and files it once the user agrees, or at once in a cloud session. Use when asked to write, draft, propose, create or reword an issue or a ticket, and when a finding wider than the current change deserves one.
 ---
 
 # Writing an issue
 
-An issue is proposed, never filed unasked: show the text and wait for the user's go (`core.md`,
+Outside a cloud session, an issue is proposed, never filed unasked: show the text and wait for the
+user's go. In a cloud session, file it once its text is written, and give its link (`core.md`,
 Confirm first). An exploitable security weakness never goes in an issue (`CLAUDE.md`).
 
 ## The text
@@ -33,8 +34,8 @@ Confirm first). An exploitable security weakness never goes in an issue (`CLAUDE
 
 ## Filing it
 
-1. Search the open issues for the same subject first, and propose a comment on the existing one
-   instead of a duplicate.
-2. Once the user agrees, write the body to a file and create the issue as
-   `.claude/reference/github.md` says. Give back its number and URL.
+1. Search the open issues for the same subject first, and comment on the existing one instead of
+   a duplicate: outside a cloud session, propose the comment first.
+2. Once the user agrees, or at once in a cloud session, write the body to a file and create the
+   issue as `.claude/reference/github.md` says. Give back its number and URL.
 3. A `TODO`, `FIXME` or `HACK` the change leaves carries that number: `# TODO(#123): ...`.

@@ -44,5 +44,12 @@
     },
     "strict_required_status_checks_policy": true
   },
+  "labels": {
+    "quick-win": "One change in one place, no choice to make, one test proves it",
+    "medium": "One subject over several files, no choice that changes what the user gets",
+    "complex": "More than one task, or a choice that is the user's",
+    "needs-info": "A question waits for an answer on this issue",
+    "for-the-user": "What a maintaining session reports to the user"
+  },
   "files": {"SECURITY.md": true, "LICENSE": "MIT", "gitleaks_pre_commit": true, "renovate": true}
 }

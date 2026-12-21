@@ -49,7 +49,10 @@ ALLOWED_EMAIL = re.compile(
     r'|[^@]+@(example\.(com|org|net)|localhost|[^@]+\.(invalid|example|test|local|localhost)))$',
     re.IGNORECASE,
 )
-EMAIL = re.compile(r'[A-Za-z0-9._%+\[\]-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}')
+# An address starts where its run of characters does: tried from each position of a long run with no
+# `@`, such as a line of a data file, the pattern read the rest of the run each time, in a time that
+# grows with the square of its length. It finds the same addresses.
+EMAIL = re.compile(r'(?<![A-Za-z0-9._%+\[\]-])[A-Za-z0-9._%+\[\]-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}')
 PATTERNS = [
     # The header of a PGP private key block is one too.
     ('private key', re.compile(r'-----BEGIN [A-Z0-9 ]*PRIVATE KEY( BLOCK)?-----')),

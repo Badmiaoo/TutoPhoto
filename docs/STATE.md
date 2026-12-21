@@ -1,12 +1,11 @@
 # STATE.md - état des travaux
 
-Page de reprise : elle suffit pour reprendre depuis une session neuve, avec le dépôt seul. Courte et sans récit ; chaque pull request la réécrit. Le cadre : `docs/cadrage.md`, « Recadrage du 5 décembre 2026 » ; les règles : `CLAUDE.md` et `.claude/rules/`.
+Page de reprise : elle suffit pour reprendre depuis une session neuve, avec le dépôt seul. Courte et sans récit ; une pull request ne la change que si l'état ou la file change, sans y répéter la version. Le cadre : `docs/cadrage.md`, « Recadrage du 5 décembre 2026 » ; les règles : `CLAUDE.md` et `.claude/rules/`.
 
 ## Où on en est
 
 État au 20 décembre 2026.
 
-- **Dernière version : 1.1.10** : les grilles de cadrage se tracent aux couleurs de la zone couverte par l'autofocus, blanc à 85 % et noir à 65 % (issue #307). Les versions précédentes, une à une : `CHANGELOG.md`.
 - **Le site** : une scène de parc ; un seul boîtier (capteur APS-C de l'EOS R50), noms de Canon, Nikon ou Sony ; 180 fiches (173 notions, 7 situations) ; cinq défis (SIT-01, SIT-05, SIT-06, SIT-V2-02, SIT-28) ; l'exercice de SIT-V2-06 dans la fiche CMP-07. Détail : `docs/fonctionnel.md`. Toutes les notions du périmètre ont une fiche ; la couverture à quatre briques se lit par `python3 -B scripts/coverage.py`.
 - **Le paquet claude-kit est installé** (version dans `.claude/kit/VERSION`) : ses règles remplacent l'ancien `CLAUDE.md`, et ce qui est propre à TutoPhoto est dans `.claude/rules/project*.md`. Décisions de Julien du 15 décembre (`docs/historique.md`) : Claude ne tranche plus un choix qui change ce que voit le débutant, il pose la question ; il ne fusionne sa pull request qu'en session cloud, CI verte sur le dernier commit.
 - **Suivi** : les défauts connus et les questions ouvertes sont des issues GitHub, étiquettes `defaut` et `question-ouverte`. Avant de toucher une partie du simulateur, lire les issues `defaut` qui la concernent. Chaque issue ouverte porte aussi une étiquette d'effort, `quick-win`, `medium` ou `complex`, ou `needs-info` quand l'attendu manque (une question y est posée en commentaire) ; les `quick-win` passent d'abord.
