@@ -8,7 +8,8 @@
 //   h × tan(i) : environ 0,3 m à 17° d'inclinaison pour le banc et la poubelle (jugés à 0,5 m du sol) et pour le
 //   chien (yeux vers 0,67 m) ; quelques centimètres pour les yeux des personnages (1,51 m à 1,71 m).
 // - Champ : angle horizontal du cadre, 2 × atan(côté / (2 × focale)), avec le côté horizontal du capteur
-//   (camera/optics.ts, halfFieldTangent), le champ d'une mise au point à l'infini (fieldOfView).
+//   (camera/optics.ts, halfFieldTangent), le champ d'une mise au point à l'infini (fieldOfView). Appareil incliné, sa
+//   largeur est celle du cadre à la hauteur de l'œil, comme celle de la bande (camera/optics.ts, eyeLevelField).
 // - Personnages et objets dessinés à leur position au sol ; le promeneur et le chien à l'instant présent. Sont
 //   marqués nets ceux que le bulletin de la photo jugerait nets (camera/bulletin.ts, measureThing ; constat FMA-12,
 //   version 0.3.69) : profondeur le long de l'axe de visée de l'appareil (z de la caméra, inclinaison comprise) du
@@ -28,7 +29,7 @@ import type { SceneTimeControl } from "../camera/photo";
 import { Vector3 } from "@babylonjs/core/Maths/math.vector";
 import { measureThing } from "../camera/bulletin";
 import type { FaceSubject } from "../camera/faces";
-import { blurLimitMm, halfFieldTangent, sharpZone } from "../camera/optics";
+import { blurLimitMm, eyeLevelField, halfFieldTangent, sharpZone } from "../camera/optics";
 import { judgedPoints, LANDMARKS, PHOTOGRAPHER_PLACE, type EyeControl, type Photographer } from "../scene";
 import { t } from "../texts";
 import type { CameraPanel } from "./cameraPanel";
@@ -190,23 +191,29 @@ export class TopView {
     const zone = sharpZone(s.focalMm, s.aperture, distance, blurLimitMm(s.body.sensorWidthMm, s.body.sensorHeightMm));
     // Point à la distance horizontale d le long de l'axe, décalé de w sur le côté ; en coordonnées de la carte (y = −z).
     const at = (d: number, w: number) => `${cx + forward.x * d + side.x * w},${-(cz + forward.z * d + side.z * w)}`;
-    // Distance horizontale d'un point à la hauteur de l'œil de l'appareil, de profondeur p le long de l'axe incliné.
-    const tilt = Math.cos(this.camera.rotation.x);
-    const level = (p: number) => p / tilt;
+    // Bords gauche et droit du champ à la profondeur p le long de l'axe incliné, à la hauteur de l'œil de l'appareil.
+    const tilt = this.camera.rotation.x;
+    const edges = (p: number) => {
+      const { distance: d, halfWidth: w } = eyeLevelField(p, tilt, halfTan);
+      return { left: at(d, -w), right: at(d, w) };
+    };
     const polygon = (layer: SVGGElement, points: string[], className = "") => {
       const p = document.createElementNS(NS, "polygon");
       p.setAttribute("points", points.join(" "));
       if (className) p.setAttribute("class", className);
       layer.replaceChildren(p);
     };
-    const near = level(zone.near);
-    const far = Math.min(level(zone.far), RAY);
-    polygon(this.layers.zone, [at(near, -near * halfTan), at(near, near * halfTan), at(far, far * halfTan), at(far, -far * halfTan)]);
-    polygon(this.layers.field, [at(RAY, -RAY * halfTan), at(0, 0), at(RAY, RAY * halfTan)]);
+    // Profondeur d'un point à la distance horizontale RAY.
+    const end = RAY * Math.cos(tilt);
+    const near = edges(zone.near);
+    const far = edges(Math.min(zone.far, end));
+    const ray = edges(end);
+    polygon(this.layers.zone, [near.left, near.right, far.right, far.left]);
+    polygon(this.layers.field, [ray.left, at(0, 0), ray.right]);
     const focus = document.createElementNS(NS, "line");
-    const plane = level(distance);
-    const [x1, y1] = at(plane, -plane * halfTan).split(",");
-    const [x2, y2] = at(plane, plane * halfTan).split(",");
+    const plane = edges(distance);
+    const [x1, y1] = plane.left.split(",");
+    const [x2, y2] = plane.right.split(",");
     focus.setAttribute("x1", x1);
     focus.setAttribute("y1", y1);
     focus.setAttribute("x2", x2);

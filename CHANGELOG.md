@@ -12,6 +12,14 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.1.21] - 2026-12-24
+
+Sur la vue de dessus, la largeur du champ et de la zone nette tient compte de l'inclinaison de l'appareil : relevé ou baissé, l'appareil y montrait un champ trop large (issue #327).
+
+### Corrigé
+
+- `app/src/ui/topView.ts`, avec `eyeLevelField` (`app/src/camera/optics.ts`) : à la distance horizontale d, le demi-champ dessiné est d × cos(inclinaison) × tangente du demi-champ, celui du cadre à la hauteur de l'œil de l'appareil ; il valait d × tangente du demi-champ. Un test rapide compare le bord dessiné à celui du cadre, par la vue d'une caméra inclinée.
+
 ## [1.1.20] - 2026-12-24
 
 La note « Lecture et limites » de l'écran de revue ne dit plus que Sony décrit le clignotement des hautes lumières : seul le guide de l'A7 III l'écrit, et ce n'est pas un boîtier du simulateur (issue #314).
@@ -6067,6 +6075,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.1.21]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.20...v1.1.21
 [1.1.20]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.19...v1.1.20
 [1.1.19]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.18...v1.1.19
 [1.1.18]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.17...v1.1.18

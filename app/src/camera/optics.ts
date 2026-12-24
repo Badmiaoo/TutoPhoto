@@ -44,6 +44,15 @@ export function fieldOfView(sideMm: number, focalMm: number): number {
   return 2 * Math.atan(halfFieldTangent(sideMm, focalMm));
 }
 
+/**
+ * Appareil incliné de tiltRad vers le haut ou le bas : à la profondeur depthM le long de l'axe de visée, distance
+ * horizontale d'un point à la hauteur de l'œil, profondeur / cos(inclinaison), et demi-largeur du champ, profondeur ×
+ * tangente du demi-champ. Le champ s'élargit avec la profondeur, pas avec la distance horizontale (ui/topView.ts).
+ */
+export function eyeLevelField(depthM: number, tiltRad: number, halfTan: number): { distance: number; halfWidth: number } {
+  return { distance: depthM / Math.cos(tiltRad), halfWidth: depthM * halfTan };
+}
+
 // ——— Zone nette et cercle de confusion ———
 // Zone nette (NET-01) : limites proche et lointaine autour de la distance de mise au point, par la formule du cercle
 // de confusion, c = A × |S₂ − S₁| / S₂ × f / (S₁ − f) avec A = f / N [wikipedia-circle-of-confusion]
