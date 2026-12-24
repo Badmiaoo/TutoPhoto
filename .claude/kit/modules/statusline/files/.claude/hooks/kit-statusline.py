@@ -175,9 +175,9 @@ def have(tool):
     return False
 
 
-def run(cmd, cwd=None, timeout=2):
+def run(cmd, cwd=None, timeout=2, env=None):
     try:
-        r = subprocess.run(cmd, cwd=cwd, capture_output=True, text=True, timeout=timeout)
+        r = subprocess.run(cmd, cwd=cwd, capture_output=True, text=True, timeout=timeout, env=env)
         return r.stdout.strip() if r.returncode == 0 else None
     except (OSError, subprocess.SubprocessError):
         return None
@@ -219,6 +219,26 @@ def ago(epoch):
 
 
 # ------------------------------------------------------------------ git and the pipeline
+# No fetch of what a partial clone lacks: no protocol is allowed.
+GIT_ENV = {**os.environ, 'GIT_OPTIONAL_LOCKS': '0', 'GIT_NO_LAZY_FETCH': '1', 'GIT_ALLOW_PROTOCOL': ''}
+
+
+def git_reading(d):
+    """The start of a git command that reads the repository at `d` without the programs its settings name: the monitor
+    of its files, its filters, the check of signatures. None when git cannot leave them aside."""
+    try:
+        r = subprocess.run(['git', '-C', d, 'config', '-z', '--name-only', '--list'], capture_output=True, timeout=2, env=GIT_ENV)
+    except (OSError, subprocess.SubprocessError):
+        return None
+    names = {k[len('filter.'):k.rindex('.')] for k in os.fsdecode(r.stdout).split('\0') if re.match(r'filter\..*\.', k, re.S)}
+    if r.returncode != 0 or any('=' in n for n in names):  # `-c` ends the name of a setting at its first `=`
+        return None
+    aside = ['core.fsmonitor=false', 'log.showSignature=false', 'fetch.bundleURI=']
+    for n in sorted(names):
+        aside += [f'filter.{n}.clean=', f'filter.{n}.process=', f'filter.{n}.required=false']
+    return ['git', '-C', d, *(word for setting in aside for word in ('-c', setting))]
+
+
 def git_facts(d):
     """Branch, ahead and behind, changed files, last commit. Kept 5 s: git is the slow part of a run."""
     f = CACHE / f'git-{key(d)}'
@@ -229,15 +249,20 @@ def git_facts(d):
             return {'branch': v[0], 'ahead': int(v[1]), 'behind': int(v[2]), 'mod': int(v[3]), 'stg': int(v[4]), 'unt': int(v[5]), 'epoch': int(v[6])}
         except (OSError, ValueError, IndexError):
             pass
-    branch = run(['git', '-C', d, 'symbolic-ref', '--short', 'HEAD']) or run(['git', '-C', d, 'rev-parse', '--short', 'HEAD'])
+    git = git_reading(d)
+    branch = git and (run([*git, 'symbolic-ref', '--short', 'HEAD'], env=GIT_ENV) or run([*git, 'rev-parse', '--short', 'HEAD'], env=GIT_ENV))
     if not branch:
         return None
     g = {'branch': clean(branch), 'ahead': 0, 'behind': 0, 'mod': 0, 'stg': 0, 'unt': 0, 'epoch': 0}
-    counts = run(['git', '-C', d, 'rev-list', '--left-right', '--count', 'HEAD...@{upstream}'])
+    counts = run([*git, 'rev-list', '--left-right', '--count', 'HEAD...@{upstream}'], env=GIT_ENV)
     if counts and len(counts.split()) == 2:
         g['ahead'], g['behind'] = (int(x) for x in counts.split())
     try:
-        r = subprocess.run(['git', '-C', d, '--no-optional-locks', 'status', '--porcelain'], capture_output=True, text=True, timeout=3)
+        # `dirty`: git would look for changes inside a submodule with the settings of that submodule.
+        status = ['status', '--porcelain', '--ignore-submodules=dirty']
+        r = subprocess.run([*git, *status], capture_output=True, text=True, timeout=3, env=GIT_ENV)
+        if r.returncode != 0:  # telling a rename from a new file can take a content that a partial clone lacks
+            r = subprocess.run([*git, '-c', 'status.renames=false', *status], capture_output=True, text=True, timeout=3, env=GIT_ENV)
         for line in r.stdout.splitlines() if r.returncode == 0 else []:
             if line[:2] == '??':
                 g['unt'] += 1
@@ -246,7 +271,7 @@ def git_facts(d):
             g['mod'] += line[1] != ' '
     except (OSError, subprocess.SubprocessError):
         pass
-    epoch = run(['git', '-C', d, 'log', '-1', '--format=%ct'])
+    epoch = run([*git, 'log', '-1', '--format=%ct'], env=GIT_ENV)
     g['epoch'] = int(epoch) if epoch and epoch.isdigit() else 0
     with contextlib.suppress(OSError):
         write_atomic(f, '\x1f'.join(str(g[k]) for k in ('branch', 'ahead', 'behind', 'mod', 'stg', 'unt', 'epoch')) + '\n')

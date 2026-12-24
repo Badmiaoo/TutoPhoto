@@ -1,7 +1,7 @@
 {
   "$schema": "https://json.schemastore.org/claude-code-settings.json",
   "model": "opusplan",
-  "effortLevel": "xhigh",
+  "effortLevel": "high",
   "autoCompactWindow": 400000,
   "bashOutputMaxChars": 30000,
   "showClearContextOnPlanAccept": true,
@@ -43,8 +43,15 @@
     "ask": [
       "Bash(gh repo delete *)",
       "Bash(gh api *-X DELETE*)",
+      "Bash(gh api *-XDELETE*)",
+      "Bash(gh api *-X=DELETE*)",
       "Bash(gh api *--method DELETE*)",
       "Bash(gh api *--method=DELETE*)",
+      "Bash(gh -X DELETE *)",
+      "Bash(gh -XDELETE *)",
+      "Bash(gh -X=DELETE *)",
+      "Bash(gh --method DELETE *)",
+      "Bash(gh --method=DELETE *)",
       "Bash(python3 .claude/kit/github.py apply)",
       "Bash(python3 .claude/kit/github.py apply *)"
     ],
@@ -184,6 +191,24 @@
               "import os, runpy, sys; p = sys.argv[1]; os.path.isfile(p) or sys.exit(0); sys.argv = sys.argv[1:]; runpy.run_path(p, run_name='__main__')",
               "${CLAUDE_PROJECT_DIR}/.claude/hooks/kit-run-hook.py",
               "kit-ask-guard.py"
+            ],
+            "timeout": 30,
+            "onFailure": "block"
+          }
+        ]
+      },
+      {
+        "matcher": "^mcp__claude-code-remote__(create_session|send_message)$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3",
+            "args": [
+              "-I",
+              "-c",
+              "import os, runpy, sys; p = sys.argv[1]; os.path.isfile(p) or sys.exit(0); sys.argv = sys.argv[1:]; runpy.run_path(p, run_name='__main__')",
+              "${CLAUDE_PROJECT_DIR}/.claude/hooks/kit-run-hook.py",
+              "kit-approve-hand-over.py"
             ],
             "timeout": 30,
             "onFailure": "block"

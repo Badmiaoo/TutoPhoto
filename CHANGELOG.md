@@ -12,6 +12,19 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.1.16] - 2026-12-24
+
+Le paquet claude-kit passe de la version 0.20.0 à la 0.34.0. Rien ne change pour qui utilise le simulateur.
+
+### Modifié
+
+- Une chaîne de `/kit-maintaining` a une session coordinatrice : celle où le skill est appelé ne traite rien et crée une session de travail à la fois ; chacune prend une seule chose, lui rend compte en une ligne, puis s'archive, sauf si elle attend une réponse. Un nouveau hook, `kit-approve-hand-over.py`, approuve le passage de relais, et plusieurs chaînes peuvent travailler en même temps, chacune sur ce qu'elle a réservé.
+- La file `queue.py` passe sur une issue qu'une autre issue ouverte bloque, nomme celles qui attendent une réponse et ne nomme rien depuis une copie en retard sur la branche par défaut. `--wait` garde sept jours ce qui attend l'utilisateur, `--keep` lui laisse une pull request, `--list` affiche ce qui l'attend.
+- Une issue `medium` reçoit d'abord son analyse, écrite sur l'issue, puis est traitée dans la même session avec les issues ouvertes de même cause ; une `complex` s'arrête à son plan. Une session fait confirmer par l'utilisateur une réponse qu'elle lit sur GitHub.
+- Les sessions tournent à l'effort `high`, où elles tournaient à `xhigh` ; le planner et le reviewer gardent `xhigh`.
+- Un dixième skill, `kit-designing-interfaces`, sert à concevoir, coder ou relire l'interface d'une application ou d'un site.
+- Les gardes lisent plus de formes d'une commande bash (`eval`, `bash -c`, un heredoc, `xargs`, `ssh`, `coproc`, `env -C`, `pushd`, `GIT_DIR`). En session cloud, la garde de fusion juge le dernier lancement de chaque contrôle et exige que `kit-checks` soit passé. Une question précède les commandes `gh` qui suppriment sans retour possible.
+
 ## [1.1.15] - 2026-12-21
 
 Le paquet claude-kit passe de la version 0.19.0 à la 0.20.0. Rien ne change pour qui utilise le simulateur.
@@ -6013,6 +6026,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.1.16]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.15...v1.1.16
 [1.1.15]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.14...v1.1.15
 [1.1.14]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.13...v1.1.14
 [1.1.13]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.12...v1.1.13

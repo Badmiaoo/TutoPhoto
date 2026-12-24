@@ -1,6 +1,6 @@
 ---
 name: kit-opening-pull-requests
-description: Commits a verified change, pushes its branch and opens or updates a draft pull request on GitHub, with a description that says what changed, why and how it was verified, then answers whether the pull request can be merged. Use when asked to commit and push a change, to open, create or update a pull request, to write its description, or to say whether a pull request is ready to merge.
+description: Commits a verified change, pushes its branch and opens or updates a draft pull request on GitHub, with a description that says what changed, why and how it was verified, then answers whether the pull request can be merged and, in a cloud session, marks it ready and merges it. Use when asked to commit and push a change, to open, create or update a pull request, to write its description, to say whether a pull request is ready to merge, or to merge it.
 ---
 
 # Opening a pull request
@@ -15,10 +15,12 @@ approving one waits for it everywhere (`core.md`, Confirm first).
 2. Commit on your own branch, never on the default branch: one commit, one intent, an imperative
    subject, a body that says why. Branch and commit conventions come from
    `.claude/rules/project.md`; without any, name the branch after the change in a few words.
-3. Run `python3 .claude/kit/leaks.py --commits <default branch>..HEAD`: once pushed, what a commit
-   carries about a person stays in the history. On a finding, rewrite the commit; a later commit
-   that removes it is not enough. Then push the branch. In a cloud session this needs no go; in a
-   terminal, push when the user asked for it. A refused push says why in its `remote:` lines:
+3. Run `git fetch origin <default branch>`, then
+   `python3 .claude/kit/leaks.py --commits origin/<default branch>..HEAD`; the local branch of that
+   name can be far behind, and would add commits that are not yours to the range. Once pushed, what
+   a commit carries about a person stays in the history. On a finding, rewrite the commit; a later
+   commit that removes it is not enough. Then push the branch. In a cloud session this needs no go;
+   in a terminal, push when the user asked for it. A refused push says why in its `remote:` lines:
    read them, and change nothing on the remote to get through.
 
 The checks of the change are played once it is complete, not at each push:
@@ -51,9 +53,9 @@ included, calls for a new run. Never write that commit by hand. A check the decl
    <what a line's correctness depends on and the diff does not show; files a hook rewrote> | Nothing.
    ```
 
-6. Before the description is written anywhere, play the package's check on its file:
-   `python3 .claude/kit/leaks.py --text <file>`. No job reads a draft: what a pull request makes
-   public at once is checked here.
+6. Before the title or the description is written anywhere, play the package's check on each, in a
+   file of its own: `python3 .claude/kit/leaks.py --text <file>`. No job reads a draft: what a pull
+   request makes public at once is checked here.
 7. Open it as a draft, with a title in the form of a commit subject, then read it back: title,
    draft state, base branch, description. The description claims nothing the diff does not do.
 8. Give the user its URL. In a terminal, say what is left for them: review, mark ready, merge.
@@ -79,11 +81,22 @@ contributor's under skill `kit-maintaining` (`.claude/reference/sessions.md`):
 1. Its description is up to date, `CHANGELOG.md` is headed by the section of its version,
    `docs/STATE.md` says the state as it will be, its branch holds the up-to-date default branch,
    and its last commit is the proof of its checks, pushed (`python3 .claude/kit/checks.py run`).
+   Where that command says there is nothing to play, it makes no commit: the change carries no
+   proof, and none is waited for.
 2. No choice that is the user's waits for an answer in it.
-3. Mark it ready: the checks do not run on a draft, and start now.
-4. CI is green on its last commit: every check completed, none failed, at least one passed. A
-   check still running is waited for; a skipped check judged nothing; without any check that
-   ran, merging waits for the user.
+3. Once `gh api repos/{owner}/{repo}/pulls/<number> --jq .head.sha` answers the commit you
+   pushed, mark it ready: the checks do not run on a draft, and start now. Marked ready in the
+   same command as the push, the check can judge the commit before it.
+4. CI is green on its last commit: every check completed, none failed, at least one passed, and
+   the package's check (`.github/workflows/kit-checks.yml`) passed unless a bot opened the pull
+   request. A check still running is waited for; a skipped check judged nothing. The package's
+   check absent or only skipped on the last commit of a ready pull request three minutes after it
+   was marked ready or pushed: it did not start on this commit. Where the branch conflicts with
+   its base, on which GitHub starts no workflow, leave it ready and push it once, up to date
+   (`python3 .claude/kit/catch-up.py`, then `checks.py run`); else return your own pull request
+   to draft and take step 3 again, once. A run of an earlier commit, played again, judges that
+   commit again. Still without it, merging waits for the user.
 5. Merge it with a squash, never a merge commit, naming its last commit so that a branch that
    moved is refused, and read the result back: merged, on the default branch.
-6. Check that the tag of the version is there, then go on to the next session.
+6. Check that the tag of the version is there, then end as `.claude/reference/sessions.md` says
+   under "The next session".

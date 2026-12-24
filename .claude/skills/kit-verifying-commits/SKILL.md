@@ -66,7 +66,9 @@ that no harness is recorded and run nothing you would have to guess.
 
 - Not run here, and named in the report: a recorded suite or test that needs a service, the
   network, credentials, a cloud account or a built image, such as smoke and integration tests.
-  The verdict is then `stopped`: the user decides whether to commit.
+  The verdict is then `stopped`: the user decides whether to commit. A check that
+  `.github/checks.json` marks `full_only` is named too, and does not stop: the project has already
+  decided that no session plays it (skill `kit-opening-pull-requests`).
 - A failure your change causes: fix your change and run again, twice at most. Any other failure,
   from a missing credential, service or tool or in code you did not touch, goes back to the user
   at once.

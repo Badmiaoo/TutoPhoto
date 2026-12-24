@@ -12,6 +12,8 @@ every pull request collides on, so that a session pays for no conflict a rule ca
   that link, comparing it with the default branch's;
 - a manifest that `.github/checks.json` declares and in which the branch changed its version
   only: the default branch's file, with the new version;
+- `.claude/kit/VERSION`, the package's own number, when the branch set it to its version: the new
+  version;
 - `docs/STATE.md`, when both changed the same lines: the default branch's text. The lines the
   branch had added are printed, for the session to put back what still holds.
 
@@ -28,6 +30,7 @@ from pathlib import Path
 
 CHANGELOG = 'CHANGELOG.md'
 STATE = 'docs/STATE.md'
+PACKAGE_VERSION = '.claude/kit/VERSION'
 HEADING = re.compile(r'^## \[(\d+)\.(\d+)\.(\d+)\][^\n]*$', re.MULTILINE)
 LINK = re.compile(r'^\[(\d+\.\d+\.\d+)\]: (\S+)$', re.MULTILINE)
 NUMBER = re.compile(r'\d+\.\d+\.\d+')
@@ -112,7 +115,7 @@ def new_manifest(ours: str, fork: str, theirs: str, old: Version, released: Vers
     """The default branch's manifest with the new version, or None when its lines do not tell."""
     def holding(text: str, version: Version) -> list[int]:
         return [index for index, line in enumerate(text.splitlines())
-                if checks.VERSION_LINE.match(line) and _text(version) in line]
+                if line == _text(version) or checks.VERSION_LINE.match(line) and _text(version) in line]
     changed = len(holding(ours, old)) - len(holding(fork, old))
     lines = theirs.splitlines(keepends=True)
     slots = holding(theirs, released)
@@ -147,7 +150,8 @@ def catch_up(root: Path) -> int:
         log, new, old = new_changelog(ours, checks._shown(root, fork, CHANGELOG), theirs)
     declared = checks.declaration(root, base) or {}
     touched = checks._git(root, 'diff', '--name-only', fork, 'HEAD').stdout.split('\n')
-    manifests = [path for path in touched if checks.matches(declared.get('manifests') or [], path)
+    manifests = [path for path in touched if path == PACKAGE_VERSION
+                 or checks.matches(declared.get('manifests') or [], path)
                  and checks._only_the_version(root, fork, 'HEAD', path)] if versioned else []
 
     merge = checks._git(root, 'merge', '--no-commit', '--no-ff', base, check=False)
@@ -161,8 +165,8 @@ def catch_up(root: Path) -> int:
         _stage(root, CHANGELOG, log)
         settled.add(CHANGELOG)
         for path in manifests:
-            text = new_manifest(checks._shown(root, 'HEAD', path), checks._shown(root, fork, path),
-                                checks._shown(root, base, path) or '', old, _versions(theirs)[0], new)
+            text = new_manifest(*(checks._shown(root, ref, path) or '' for ref in ('HEAD', fork, base)),
+                                old, _versions(theirs)[0], new)
             if text is not None:
                 _stage(root, path, text)
                 settled.add(path)

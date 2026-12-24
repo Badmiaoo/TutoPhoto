@@ -6,8 +6,8 @@ the user relaxes, in the session. Propose the replacement; the user writes it.
 
 ## Tracking, commits and the package
 - Tracking goes through the repository's issues: a `TODO`, `FIXME` or `HACK` carries its issue
-  number, and a wider finding gets an issue (skill `kit-writing-issues`). An exploitable security
-  weakness stays in the conversation, out of issues, pull requests and comments; fix it only when
+  number; a wider finding follows skill `kit-writing-issues`. An exploitable security weakness
+  stays in the conversation, out of issues, pull requests and comments; fix it only when
   asked, discreetly.
 - A commit subject is imperative and its body says why. Branch names and other conventions come from
   the project's rules. No link to a Claude session, and no `Claude-Session` line, goes in a commit, a

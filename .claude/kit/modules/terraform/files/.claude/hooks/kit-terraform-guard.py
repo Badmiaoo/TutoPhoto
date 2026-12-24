@@ -3,9 +3,11 @@
 `Bash(terraform apply *)` asks before an apply, but a rule matches a command as written: it misses
 `terraform -chdir=<dir> apply` and `/usr/bin/terraform apply`. This hook denies those, with the
 command to run instead, so that the confirmation applies, bypass mode included. It reads the
-command through wrappers, shell keywords, the string of a `bash -c` and the `$(...)` of a quoted
-string. It also denies a question that the permission rules cannot see: the subcommand behind
-`bash -c`, `env`, `exec` or `sudo` is not matched as written.
+command through wrappers, shell keywords, the strings and heredocs handed to a shell and each `$(...)`,
+quoted, in an unquoted heredoc or neither. It also denies a question that the permission rules cannot see:
+the subcommand behind `bash -c`, `eval`, `trap`, `env`, `exec`, `sudo` or `coproc`, or that `xargs` adds, is not
+matched as written. What `ssh` runs on another machine is left alone: no rule matches it, so there is no form
+to send it to.
 """
 from __future__ import annotations
 
@@ -27,7 +29,9 @@ def _guard():
     return module
 
 
-def refusal(words: list[str], guard, via: str = '') -> str | None:
+def asked(words: list[str], guard) -> tuple[str | None, str, list[str]] | None:
+    """(directory that `-chdir` gives, subcommand, words after it) when `words` run a terraform command that
+    waits for a confirmation."""
     start = guard.command_index(words)
     if start >= len(words) or Path(words[start]).name != 'terraform':
         return None
@@ -41,6 +45,15 @@ def refusal(words: list[str], guard, via: str = '') -> str | None:
     if subcommand not in ASKED and not (
             subcommand == 'workspace' and rest[:1] and rest[0] in ASKED_WORKSPACE):
         return None
+    return chdir, subcommand, rest
+
+
+def refusal(words: list[str], guard, via: str = '') -> str | None:
+    found = asked(words, guard)
+    if found is None:
+        return None
+    start = guard.command_index(words)
+    chdir, subcommand, rest = found
     plain = 'terraform ' + guard.shell_join([subcommand, *rest])
     if chdir is not None:
         return (f'Blocked: `-chdir` hides `terraform {subcommand}` from the permission rule that '
@@ -66,8 +79,17 @@ def main() -> int:
         print(f'kit-terraform-guard: no command in the hook input ({error!r})', file=sys.stderr)
         return 0
     guard = _guard()
-    for text, via in guard.texts(command):
+    # A rule sees through a bare `xargs`, but not a subcommand that `xargs` adds.
+    texts = guard.texts(command)
+    seen = {found[1] for text, via in texts if via not in ('xargs', guard.REMOTE)
+            for words in guard.quoted_commands(text) or [] if (found := asked(words, guard))}
+    for text, via in texts:
+        if via == guard.REMOTE:
+            continue  # no rule asks about another machine: "run it directly" would act on this one
         for words in guard.quoted_commands(text) or []:
+            found = asked(words, guard)
+            if via == 'xargs' and found and found[1] in seen:
+                continue
             reason = refusal(words, guard, via)
             if reason:
                 print(json.dumps({'hookSpecificOutput': {

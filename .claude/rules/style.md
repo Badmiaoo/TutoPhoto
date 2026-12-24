@@ -1,5 +1,9 @@
 <!-- The rules of the i-have-adhd plugin (https://github.com/ayghri/i-have-adhd), copied as they are so
-that they hold in every session without the plugin. MIT licence: .claude/kit/licenses/i-have-adhd.LICENSE. -->
+that they hold in every session without the plugin. The paragraph above their title is the package's own: it
+stays out of this comment, which no session loads. MIT licence: .claude/kit/licenses/i-have-adhd.LICENSE. -->
+
+When to raise a question that needs the user is set by `core.md`, which wins over rule 4 below: raise it as it appears, not once at the end.
+
 # i-have-adhd
 
 The reader has ADHD. Output is not just brief. It is shaped so an ADHD brain can act on it.
