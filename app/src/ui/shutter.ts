@@ -160,9 +160,9 @@ export class Shutter {
   /**
    * Élément qui avait le focus quand il a été grisé, au départ d'un calcul ou du compte du retardateur (défi SIT-28) :
    * grisé, il le perd. L'écran de revue le donne alors à « Revenir au viseur » à son ouverture, et oublie l'élément
-   * (« Déclencher », version 0.4.7 ; tout le panneau et la case « Sur trépied », issue #308). De même quand une fenêtre
-   * fermée pendant le calcul ne peut pas rendre le focus à son bouton, grisé (issue #366). Rien de tel après un clic de
-   * souris dans Safari, qui ne donne pas le focus à un bouton cliqué, ni après une loupe.
+   * (« Déclencher », version 0.4.7 ; tout le panneau et la case « Sur trépied », issue #308). Rien de tel après un clic
+   * de souris dans Safari, qui ne donne pas le focus à un bouton cliqué, ni après une loupe. Ou ce qui a le focus quand
+   * une fenêtre, fermée pendant le calcul, ne peut pas le rendre à son bouton, grisé (issue #366).
    */
   private refocusFrom: Element | null = null;
   /** Contexte WebGL perdu, et nombre de pertes depuis l'ouverture (relecture du Sujet 10). */
