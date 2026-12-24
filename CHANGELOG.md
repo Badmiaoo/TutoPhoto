@@ -12,7 +12,7 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
-## [1.1.18] - 2026-12-24
+## [1.1.19] - 2026-12-24
 
 La note de la fenêtre « Aperçu » du simulateur nomme le Sony A6000, le Sony du simulateur, à la place de l'A7 III, qui n'y est plus depuis la version 0.3.80 (issue #312).
 
@@ -23,6 +23,15 @@ La note de la fenêtre « Aperçu » du simulateur nomme le Sony A6000, le Sony 
 ### Modifié
 
 - `data/sources.yaml` : l'entrée de cette page pour l'A6000 remplace celle de l'A7 III, qui n'est plus citée.
+
+## [1.1.18] - 2026-12-24
+
+Le paquet claude-kit passe de la version 0.34.0 à la 0.35.0. Rien ne change pour qui utilise le simulateur.
+
+### Modifié
+
+- En session cloud, un hook `ConfigChange` de `.claude/settings.json` refuse le rechargement de ce fichier et de `settings.local.json` : la session garde les règles avec lesquelles elle a démarré, quelle que soit la branche qu'elle extrait, et un changement de l'un ou de l'autre compte à partir de la session suivante. En terminal, rien ne change.
+- `/kit-maintaining` change la taille d'une issue en renvoyant toutes ses étiquettes en un seul appel, là où une session retirait l'ancienne par un DELETE, qui demande une approbation.
 
 ## [1.1.17] - 2026-12-24
 
@@ -6050,6 +6059,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.1.19]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.18...v1.1.19
 [1.1.18]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.17...v1.1.18
 [1.1.17]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.16...v1.1.17
 [1.1.16]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.15...v1.1.16

@@ -202,6 +202,9 @@ date, are findings that block: say them as in step 2, settle none by hand and pu
   `quick-win`: one change in one place, no choice to make, one test proves it. `medium`: one
   subject over several files, with no choice that changes what the user gets. `complex`: more than
   one task, or a choice that is the user's.
+  To change a size later, read the issue's labels and send them all back in one call, the new size
+  in the place of the old: `gh api -X PUT repos/{owner}/{repo}/issues/<number>/labels -f "labels[]=medium"`,
+  with one more `-f "labels[]=<label>"` for each other label it has. PUT drops those you leave out.
 - Unclear, or one that skill `kit-writing-issues` would not file, such as a gap of a guard that no
   session met: comment what is missing, in the language of the issue, and label it `needs-info`. Once
   its author answers, the queue gives it back: give it its size, and leave `needs-info` on it. Where
