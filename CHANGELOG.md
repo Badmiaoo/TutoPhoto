@@ -22,7 +22,7 @@ Au clavier, le focus ne se perd plus quand le calcul d'une photo grise l'éléme
 
 ### Ajouté
 
-- Une étape de la routine, `focus-clavier`, montre les trois cas : en échec sur la version 1.1.16, réussie sur celle-ci, profils ordinateur et iPhone (Chromium ; ni Safari ni Firefox).
+- Une étape de la routine, `focus-clavier`, montre les trois cas : en échec sur la version 1.1.16 (profils ordinateur et iPhone), réussie sur celle-ci dans les quatre profils (Chromium ; ni Safari ni Firefox).
 
 ## [1.1.16] - 2026-12-24
 
