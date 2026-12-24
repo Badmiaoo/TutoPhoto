@@ -18,13 +18,13 @@ Pendant le calcul d'une photo, l'indicateur de mise au point et le repère reste
 
 ### Corrigé
 
-- `app/src/style.css` : la bande « Calcul de la photo… » couvrait le bas du viseur, dont l'indicateur de mise au point et un repère posé bas dans le cadre, sur téléphone et dans une fenêtre de moins de 900 px de large environ. Elle est maintenant au bas de la fenêtre, sur le panneau grisé, à toutes les tailles ; sur une fenêtre large, elle tient sur une ligne.
+- `app/src/style.css` : la bande « Calcul de la photo… » couvrait le bas du viseur : l'indicateur de mise au point, sur téléphone et jusqu'à 900 px de large au moins, et un repère posé bas dans le cadre, sur ordinateur aussi. Elle est maintenant au bas de la fenêtre, sur le panneau grisé, à toutes les tailles ; sur une fenêtre large, elle tient sur une ligne.
 - La consigne « touche le viseur… », sans effet pendant un calcul, est masquée pendant ce temps, sans que rien ne bouge. Téléphone tenu à l'horizontale, la bande couvre « Déclencher », grisé.
 - Sans changement : la bande « Calcul de la loupe… », et un navigateur sans `:has()` (Safari avant la version 15.4), où la bande reste en bas du viseur.
 
 ### Ajouté
 
-- La routine contrôle que la bande tient dans la fenêtre et ne couvre rien du viseur : cinq tailles de téléphone et de tablette (étape `mise-en-page`), et la première photo de chaque profil. En échec sans la correction, réussi avec elle (Chromium ; ni Safari ni un vrai téléphone : essai T7).
+- La routine contrôle que la bande tient dans la fenêtre et ne couvre rien du viseur : cinq tailles de téléphone et de tablette (étape `mise-en-page`), et la première photo de chaque profil ; et qu'elle ne s'affiche pas hors d'un calcul. En échec sans la correction, réussi avec elle (Chromium ; ni Safari ni un vrai téléphone : essai T7).
 
 ## [1.1.23] - 2026-12-24
 

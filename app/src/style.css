@@ -876,11 +876,11 @@ dialog fieldset label {
 }
 
 /* While a photo is computed, the review screen closed, the band sits at the bottom of the window, over the greyed
-   panel, and never over the viewfinder: at the bottom of the viewfinder it hid the focus readout, and a focus marker
-   placed low in the frame, at every width up to 900 px (issue #272). No width threshold: the longest readout would meet
-   it on wider windows too. What it covers is of no use during a computation: the focus hint, and in landscape the
-   disabled shutter button. `fixed` takes it out of the `overflow: hidden` of main. Without :has() (Safari before 15.4
-   [mdn-bcd-8-1-10-layout]), it stays at the bottom of the viewfinder. */
+   panel, and never over the viewfinder: at the bottom of the viewfinder it hid the focus readout, up to 900 px wide at
+   least, and a focus marker placed low in the frame, whatever the width, hence no width threshold (issue #272). What
+   it covers is of no use during a computation: the focus hint, and in landscape the disabled shutter button. `fixed`
+   takes it out of the `overflow: hidden` of main. Without :has() (Safari before 15.4 [mdn-bcd-8-1-10-layout]), it
+   stays at the bottom of the viewfinder. */
 main:has(> .review[hidden]) > .progress {
   position: fixed;
   left: 0.5rem;

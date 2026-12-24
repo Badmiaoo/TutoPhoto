@@ -108,7 +108,7 @@
 //   du cadre, et « Revenir au viseur » et « Enregistrer la photo » sont visibles sans le faire défiler ;
 //   à chaque taille, la bande « Calcul de la photo… » tient dans la fenêtre et ne couvre rien du viseur (issue #272), lue
 //   au départ d'un vrai calcul à 750 × 340 et 320 × 664 px, affichée à la main aux trois autres ; le même contrôle est
-//   fait sur la première photo de chaque profil ;
+//   fait sur la première photo de chaque profil ; avant le calcul, la bande n'est pas affichée ;
 // - la fiche SIT-05 a un bouton « Jouer le défi » (simulateur/?defi=SIT-05), et le simulateur ouvert à l'adresse
 //   simulateur?defi=SIT-06, sans la barre finale, ajoute la barre, montre la progression du chargement et a le
 //   défi SIT-06 choisi ; tout fichier compté par la progression est chargé par la scène (version 0.3.55) ; le
@@ -1311,6 +1311,9 @@ function readBand(wait) {
     };
   };
   window.routineBand = null;
+  // Nothing is computed yet: a style that sets `display` could leave the band on screen in spite of `hidden`. Read now,
+  // the review screen closed: open, the rules of the band are others.
+  window.routineBandIdle = getComputedStyle(band).display;
   if (!wait) {
     band.hidden = false;
     read();
@@ -1325,13 +1328,13 @@ function readBand(wait) {
   observer.observe(band, { attributes: true, attributeFilter: ["hidden"] });
 }
 
-/** The band is whole in the window and off the viewfinder, so off the focus readout and the focus marker (issue #272). */
+/** The band is whole in the window and off the viewfinder, so off the focus readout and the focus marker, and not drawn before (issue #272). */
 async function checkBand(page, check, label) {
-  const b = await page.evaluate(() => window.routineBand);
+  const [b, idle] = await page.evaluate(() => [window.routineBand, window.routineBandIdle]);
   check(
-    `${label}bande « Calcul de la photo… » entière dans la fenêtre et hors du viseur (issue #272)`,
-    Boolean(b) && b.drawn && b.inWindow && b.viewfinder === 0,
-    b ? `bande de ${b.size} px en (${b.place}), ${b.inWindow ? "dans la fenêtre" : "hors de la fenêtre"} ; px de haut couverts : viseur ${b.viewfinder}, indicateur de mise au point ${b.readout}, repère ${b.marker}` : "bande jamais affichée",
+    `${label}bande « Calcul de la photo… » entière dans la fenêtre et hors du viseur, absente hors d'un calcul (issue #272)`,
+    Boolean(b) && b.drawn && b.inWindow && b.viewfinder === 0 && idle === "none",
+    b ? `${idle === "none" ? "absente" : `affichée (${idle})`} avant le calcul ; bande de ${b.size} px en (${b.place}), ${b.inWindow ? "dans la fenêtre" : "hors de la fenêtre"} ; px de haut couverts : viseur ${b.viewfinder}, indicateur de mise au point ${b.readout}, repère ${b.marker}` : "bande jamais affichée",
   );
 }
 
