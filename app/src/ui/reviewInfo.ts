@@ -19,9 +19,11 @@
 //
 // Choix de TutoPhoto, non sourcés :
 // - trois affichages seulement, dans l'ordre photo seule, histogrammes, hautes lumières ;
-// - rythme du clignotement : une seconde en noir, une seconde visible (Sony écrit que la zone clignote, sans rythme ;
-//   le manuel du Z 6 ne dit pas comment sa page « Highlights » marque les zones). Si le système demande de réduire les
-//   animations, les zones restent en noir, sans clignoter ;
+// - clignotement des zones, et son rythme : une seconde en noir, une seconde visible. Parmi les manuels lus, seul le
+//   guide de l'A7 III, qui n'est pas un boîtier du simulateur, écrit que la zone clignote, sans rythme ; ceux de
+//   l'A6000 et de l'EOS R50 ne documentent pas d'alerte à la lecture, celui du Z 6 ne dit pas comment sa page
+//   « Highlights » marque les zones. Si le système demande de réduire les animations, les zones restent en noir, sans
+//   clignoter ;
 // - échelle verticale des histogrammes (camera/histogram.ts) ; avec les histogrammes, la photo est réduite pour
 //   qu'ils tiennent sous elle, sauf avec la loupe, qui garde un pixel de l'image par pixel de l'écran.
 //

@@ -12,6 +12,14 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.1.20] - 2026-12-24
+
+La note « Lecture et limites » de l'écran de revue ne dit plus que Sony décrit le clignotement des hautes lumières : seul le guide de l'A7 III l'écrit, et ce n'est pas un boîtier du simulateur (issue #314).
+
+### Corrigé
+
+- `app/src/texts.ts`, `reviewInfoNote`, et le commentaire de tête de `app/src/ui/reviewInfo.ts` : les manuels du Sony A6000 et du Canon EOS R50 ne documentent pas d'alerte à la lecture, celui du Nikon Z 6 ne dit pas comment sa page « Hautes lumières » marque les zones. Un test rapide contrôle la phrase de la note, pour chaque marque affichée.
+
 ## [1.1.19] - 2026-12-24
 
 La note de la fenêtre « Aperçu » du simulateur nomme le Sony A6000, le Sony du simulateur, à la place de l'A7 III, qui n'y est plus depuis la version 0.3.80 (issue #312).

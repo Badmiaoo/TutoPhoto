@@ -55,3 +55,16 @@ test("note de l'aperçu : les réglages des trois boîtiers du simulateur, sous 
   }
   setNameBrand("canon");
 });
+
+test("note de l'écran de revue : le clignotement n'est attribué qu'à l'A7 III, à aucun boîtier du simulateur", () => {
+  for (const brand of ["canon", "nikon", "sony"] as const) {
+    setNameBrand(brand);
+    const sentence = t("reviewInfoNote").match(/Le clignotement .*?seuil\./)?.[0];
+    assert.equal(
+      sentence,
+      "Le clignotement n'est décrit que par le guide de l'A7 III, qui n'est pas un boîtier du simulateur\u00a0: les manuels du Sony A6000 et de l'EOS\u00a0R50 ne documentent pas d'alerte à la lecture, et celui du Nikon Z\u00a06 ne dit pas comment sa page «\u00a0Hautes lumières\u00a0» marque les zones, ni à quel seuil.",
+      brand,
+    );
+  }
+  setNameBrand("canon");
+});
