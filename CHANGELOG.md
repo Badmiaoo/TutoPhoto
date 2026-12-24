@@ -12,6 +12,18 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.1.17] - 2026-12-24
+
+Au clavier, le focus ne se perd plus quand le calcul d'une photo grise l'élément qui l'avait (issue #308).
+
+### Corrigé
+
+- Un bouton du panneau autre que « Déclencher », ou la case « Sur trépied », qui a le focus au départ d'un calcul (Maj+Tab pendant le compte du retardateur) : grisé, il le perdait, et le focus tombait sur la page. Il va maintenant à « Revenir au viseur » quand l'écran de revue s'ouvre, comme pour « Déclencher » depuis la version 0.4.7. De même pour « Déclencher » dans le défi SIT-28, où il est grisé dès le compte.
+
+### Ajouté
+
+- Une étape de la routine, `focus-clavier`, montre les trois cas : en échec sur la version 1.1.16, réussie sur celle-ci, profils ordinateur et iPhone (Chromium ; ni Safari ni Firefox).
+
 ## [1.1.16] - 2026-12-24
 
 Le paquet claude-kit passe de la version 0.20.0 à la 0.34.0. Rien ne change pour qui utilise le simulateur.
@@ -6026,6 +6038,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.1.17]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.16...v1.1.17
 [1.1.16]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.15...v1.1.16
 [1.1.15]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.14...v1.1.15
 [1.1.14]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.13...v1.1.14

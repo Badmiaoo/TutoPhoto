@@ -88,6 +88,8 @@ interface ShutterElements {
   reviewBulletin: HTMLElement;
   /** Ce que l'écran de revue couvre quand il prend tout l'écran : en-tête, panneau, vue de dessus, indicateur d'équilibre. */
   covered: HTMLElement[];
+  /** Ce qui est grisé pendant un calcul : le panneau, et la case « Sur trépied » de la vue de dessus. */
+  greyed: HTMLElement[];
 }
 
 /** Instant d'une vue : début de la pose sur l'horloge de la scène, et orientation de l'appareil alors. */
@@ -156,12 +158,12 @@ class LoupeDropped extends Error {
 export class Shutter {
   private busy = false;
   /**
-   * « Déclencher » avait le focus quand le calcul a commencé (celui de la première vue, pour une série) : grisé pendant
-   * le calcul, il le perd. L'écran de revue le donne alors à « Revenir au viseur » à son ouverture, et remet le drapeau
-   * à faux (défaut « Focus clavier perdu », Sujet 38, version 0.4.7 ; série : contrôle final, F1). Rien de tel après un
-   * clic de souris dans Safari, qui ne donne pas le focus à un bouton cliqué, ni après une loupe.
+   * Élément qui avait le focus quand il a été grisé, au départ d'un calcul ou du compte du retardateur (défi SIT-28) :
+   * grisé, il le perd. L'écran de revue le donne alors à « Revenir au viseur » à son ouverture, et oublie l'élément
+   * (« Déclencher », version 0.4.7 ; tout le panneau et la case « Sur trépied », issue #308). Rien de tel après un clic
+   * de souris dans Safari, qui ne donne pas le focus à un bouton cliqué, ni après une loupe.
    */
-  private refocusReview = false;
+  private refocusFrom: Element | null = null;
   /** Contexte WebGL perdu, et nombre de pertes depuis l'ouverture (relecture du Sujet 10). */
   private contextLost = false;
   private losses = 0;
@@ -370,8 +372,7 @@ export class Shutter {
     if (this.lost()) throw new PhotoRefused("photoContextLost", "contexte WebGL perdu");
     const losses = this.losses;
     this.busy = true;
-    if (document.activeElement === this.el.button) this.refocusReview = true;
-    this.panel.setEnabled(false);
+    this.greyPanel();
     this.el.progressLabel.textContent = label;
     this.el.progress.hidden = false;
     this.el.progressBar.style.width = "0%";
@@ -410,6 +411,13 @@ export class Shutter {
       this.resumeRendering();
       this.busy = false;
     }
+  }
+
+  /** Grise les réglages, et retient l'élément grisé qui avait le focus (refocusFrom). */
+  private greyPanel(): void {
+    const active = document.activeElement;
+    if (this.el.greyed.some((element) => element.contains(active))) this.refocusFrom = active;
+    this.panel.setEnabled(false);
   }
 
   /** Appui sur le déclencheur : vue par vue tout de suite, rafale jusqu'au relâchement, ou retardateur. */
@@ -486,7 +494,7 @@ export class Shutter {
     let left = delay;
     const alone = this.challenge() === "SIT-28";
     if (alone) {
-      this.panel.setEnabled(false);
+      this.greyPanel();
       this.camera.detachControl();
       this.camera.cameraRotation.set(0, 0);
       this.photographer.load().catch(() => undefined);
@@ -929,14 +937,14 @@ export class Shutter {
   private openReview(): void {
     this.el.review.hidden = false;
     this.el.review.scrollTop = 0;
-    // « Déclencher », grisé pendant le calcul, perdait le focus, qui tombait sur la page : s'il l'avait au départ du
-    // calcul et que rien ne l'a pris depuis, le focus va à « Revenir au viseur », comme dans keepFocus (défaut « Focus
-    // clavier perdu », Sujet 38, version 0.4.7). Le bouton grisé peut aussi garder le focus jusqu'au rendu suivant.
+    // Un élément grisé pendant le calcul perdait le focus, qui tombait sur la page : s'il l'avait quand il a été grisé
+    // et que rien ne l'a pris depuis, le focus va à « Revenir au viseur », comme dans keepFocus (« Déclencher »,
+    // version 0.4.7 ; les autres, issue #308). L'élément grisé peut aussi garder le focus jusqu'au rendu suivant.
     const active = document.activeElement;
-    if (this.refocusReview && (active === null || active === document.body || active === this.el.button)) {
+    if (this.refocusFrom && (active === null || active === document.body || active === this.refocusFrom)) {
       this.el.reviewBack.focus({ preventScroll: true });
     }
-    this.refocusReview = false;
+    this.refocusFrom = null;
     this.updateCovered();
   }
 
