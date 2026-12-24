@@ -24,6 +24,7 @@ Au clavier, le focus ne se perd plus quand la photo suivante refait le bulletin 
 ### Ajouté
 
 - L'étape `focus-clavier` joue ces deux cas sur ordinateur : en échec sans la correction, réussis avec elle (Chromium ; ni Safari ni Firefox). Sur téléphone, l'écran de revue ouvert couvre « Déclencher » : ils ne s'y jouent pas.
+- Un témoin, dans la même étape : une autre fenêtre fermée à côté de l'écran de revue rend le focus à son bouton, ou à la page, et non à « Revenir au viseur ».
 
 ## [1.1.22] - 2026-12-24
 
