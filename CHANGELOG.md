@@ -12,6 +12,15 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.1.18] - 2026-12-24
+
+Le paquet claude-kit passe de la version 0.34.0 à la 0.35.0. Rien ne change pour qui utilise le simulateur.
+
+### Modifié
+
+- En session cloud, un hook `ConfigChange` de `.claude/settings.json` refuse le rechargement de ce fichier et de `settings.local.json` : la session garde les règles avec lesquelles elle a démarré, quelle que soit la branche qu'elle extrait, et un changement de l'un ou de l'autre compte à partir de la session suivante. En terminal, rien ne change.
+- `/kit-maintaining` change la taille d'une issue en renvoyant toutes ses étiquettes en un seul appel, là où une session retirait l'ancienne par un DELETE, qui demande une approbation.
+
 ## [1.1.17] - 2026-12-24
 
 Au clavier, le focus ne se perd plus quand le calcul d'une photo grise l'élément qui l'avait (issue #308).
@@ -6038,6 +6047,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.1.18]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.17...v1.1.18
 [1.1.17]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.16...v1.1.17
 [1.1.16]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.15...v1.1.16
 [1.1.15]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.14...v1.1.15
