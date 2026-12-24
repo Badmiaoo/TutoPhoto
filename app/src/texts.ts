@@ -141,11 +141,12 @@ const messages = {
   previewAll: "Aperçu des réglages",
   previewBrightness: "Luminosité (exposition)",
   previewNoise: "Bruit numérique",
-  // Noms français des réglages, lus le 20 novembre 2026 : https://helpguide.sony.net/ilc/1720/v1/fr/contents/TP0001629952.html
-  // et https://onlinemanual.nikonimglib.com/z7_z6/fr/09_menu_guide_05_d08.html ; celui de l'EOS R50, lu le 6 décembre
-  // 2026 : https://cam.start.canon/fr/C011/manual/html/UG-05_Shooting-1_0380.html (data/sources.yaml).
+  // Noms français des réglages des trois boîtiers du simulateur (data/sources.yaml) : Z 6, lu le 20 novembre 2026,
+  // https://onlinemanual.nikonimglib.com/z7_z6/fr/09_menu_guide_05_d08.html ; EOS R50, lu le 6 décembre 2026,
+  // https://cam.start.canon/fr/C011/manual/html/UG-05_Shooting-1_0380.html ; A6000, lu le 24 décembre 2026,
+  // https://helpguide.sony.net/mig/Z001924A11/FR/contents/TP0000226975.html
   previewNote:
-    "Coupé, le viseur reste correctement exposé, sans bruit et net partout, quels que soient les réglages : il faut lire l'indicateur d'exposition et anticiper. L'EOS\u00a0R50 (« Afficher simulation »), le Sony A7 III (« Affichage Live View ») et le Nikon Z 6 (réglage d8, « Appliquer réglages à visée écran ») proposent ce choix pour la luminosité. La photo garde toujours tous les effets.",
+    "Coupé, le viseur reste correctement exposé, sans bruit et net partout, quels que soient les réglages : il faut lire l'indicateur d'exposition et anticiper. L'EOS\u00a0R50 (« Afficher simulation »), le Sony A6000 (« Affichage Live View ») et le Nikon Z 6 (réglage d8, « Appliquer réglages à visée écran ») proposent ce choix pour la luminosité. La photo garde toujours tous les effets.",
   previewOff: "Aperçu coupé",
   previewBrightnessShort: "luminosité",
   previewNoiseShort: "bruit",
