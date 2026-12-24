@@ -966,9 +966,10 @@ export class Shutter {
    * Focus tombé sur la page à la fermeture d'une fenêtre dont le bouton d'ouverture ne peut pas le reprendre. Inerte,
    * sous l'écran de revue qui couvre tout l'écran : le focus passe à « Revenir au viseur » (contrôle final de la version
    * 0.4.10, F9). Grisé par un calcul : il y passera à l'ouverture de l'écran de revue (issue #366). Disparu, un lien de
-   * fiche du bulletin que la photo suivante a refait : il y passe aussi (issue #372).
+   * fiche du bulletin que la photo suivante a refait : il y passe aussi (issue #372). Pour une fiche seulement (fiche) :
+   * dans Safari, une autre fenêtre ouverte à la souris n'a pas non plus de bouton à qui rendre le focus.
    */
-  keepFocusInReview(): void {
+  keepFocusInReview(fiche: boolean): void {
     // À l'événement « close », le focus peut être encore sur un élément de la fenêtre fermée ; il tombe sur la page
     // ensuite (essayé dans Chromium).
     const active = document.activeElement;
@@ -977,7 +978,7 @@ export class Shutter {
     if (!stranded) return;
     if (this.el.canvas.inert) this.el.reviewBack.focus({ preventScroll: true });
     else if (!this.panel.isEnabled()) this.refocusFrom = active ?? document.body;
-    else if (!this.el.review.hidden) this.el.reviewBack.focus({ preventScroll: true });
+    else if (fiche && !this.el.review.hidden) this.el.reviewBack.focus({ preventScroll: true });
   }
 
   private updateCovered(): void {
