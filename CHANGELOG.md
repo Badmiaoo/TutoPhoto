@@ -12,6 +12,19 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.1.22] - 2026-12-24
+
+Au clavier, le focus ne se perd plus quand une fenêtre du panneau se ferme pendant le calcul d'une photo (issue #366).
+
+### Corrigé
+
+- `app/src/ui/shutter.ts` : une fenêtre du panneau (« Aperçu », par exemple), ouverte pendant le compte du retardateur et fermée pendant le calcul, rendait le focus à son bouton, grisé à ce moment, et il tombait sur la page. Il va maintenant à « Revenir au viseur » quand l'écran de revue s'ouvre, comme pour les éléments grisés depuis la version 1.1.17.
+- L'étape `focus-clavier` de la routine compte 10 s au retardateur, et non 2 : en rendu logiciel, le compte pouvait finir avant que le script ait relu le focus (un échec relevé, profil WebGL 1).
+
+### Ajouté
+
+- L'étape `focus-clavier` joue ce cas : en échec sans la correction (profils ordinateur et iPhone), réussi avec elle dans les quatre profils (Chromium ; ni Safari ni Firefox).
+
 ## [1.1.21] - 2026-12-24
 
 Sur la vue de dessus, la largeur du champ et de la zone nette tient compte de l'inclinaison de l'appareil : relevé ou baissé, l'appareil y montrait un champ trop large (issue #327).
@@ -6075,6 +6088,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.1.22]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.21...v1.1.22
 [1.1.21]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.20...v1.1.21
 [1.1.20]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.19...v1.1.20
 [1.1.19]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.18...v1.1.19
