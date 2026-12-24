@@ -20,6 +20,7 @@ import {
   cocAtInfinityMm,
   depthOrGround,
   eyeDiskRadiusM,
+  eyeLevelField,
   eyeOffset,
   fieldOfView,
   frontalTrailMm,
@@ -162,6 +163,25 @@ test("demi-champ : côté / (2 × focale), écrit une fois pour le champ de vue 
       }
     }
   }
+});
+
+test("champ à hauteur de l'œil, appareil incliné : le bord dessiné sur la vue de dessus est celui du cadre (issue #327)", () => {
+  for (const halfTan of [halfFieldTangent(BODY.sensorWidthMm, 18), halfFieldTangent(BODY.sensorHeightMm, 85)]) {
+    for (const tilt of [0, 0.06, -0.3, 0.7]) {
+      // Vue de la caméra de Babylon.js, tournée autour de x comme camera.rotation.x : le point du bord, à la hauteur de
+      // l'œil, y est à la profondeur donnée et sur le bord du cadre, x / z = tangente du demi-champ.
+      const view = Matrix.RotationX(tilt).invert();
+      for (const depth of [0.5, 6.6, 30]) {
+        const what = `tangente ${halfTan.toFixed(3)}, ${tilt} rad, ${depth} m`;
+        const { distance, halfWidth } = eyeLevelField(depth, tilt, halfTan);
+        const edge = Vector3.TransformCoordinates(new Vector3(halfWidth, 0, distance), view);
+        assertClose(edge.z, depth, 1e-5 * depth, `${what} : profondeur`);
+        assertClose(edge.x / edge.z, halfTan, 1e-5, `${what} : bord du cadre`);
+      }
+    }
+  }
+  // Zone nette sans limite lointaine.
+  assert.equal(eyeLevelField(Infinity, 0.3, 0.2).distance, Infinity);
 });
 
 test("cercle de confusion : (f / N) × f / (S − f) pour un point à l'infini, × |D − S| / D à la profondeur D", () => {
