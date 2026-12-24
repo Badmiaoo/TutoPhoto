@@ -1,6 +1,7 @@
 CLAUDE.md
 .claude/agents/kit-planner.md
 .claude/agents/kit-reviewer.md
+.claude/hooks/kit-approve-hand-over.py
 .claude/hooks/kit-ask-guard.py
 .claude/hooks/kit-git-guard.py
 .claude/hooks/kit-log-filter.py
@@ -20,6 +21,17 @@ CLAUDE.md
 .claude/rules/style.md
 .claude/rules/tests.md
 .claude/rules/workflows.md
+.claude/skills/kit-designing-interfaces/SKILL.md
+.claude/skills/kit-designing-interfaces/assets/design-template.md
+.claude/skills/kit-designing-interfaces/references/anti-ai.md
+.claude/skills/kit-designing-interfaces/references/checklist.md
+.claude/skills/kit-designing-interfaces/references/conversion.md
+.claude/skills/kit-designing-interfaces/references/flows.md
+.claude/skills/kit-designing-interfaces/references/motion.md
+.claude/skills/kit-designing-interfaces/references/product.md
+.claude/skills/kit-designing-interfaces/references/resources.md
+.claude/skills/kit-designing-interfaces/references/sources.md
+.claude/skills/kit-designing-interfaces/references/visual.md
 .claude/skills/kit-maintaining/SKILL.md
 .claude/skills/kit-opening-pull-requests/SKILL.md
 .claude/skills/kit-reviewing-changes/SKILL.md

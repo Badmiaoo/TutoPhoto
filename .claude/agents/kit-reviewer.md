@@ -44,7 +44,10 @@ Report, in this order:
   request description - either "holds" or its findings. "Holds" is a complete answer.
 - The findings, most severe first, each with `path:line`, what the user or the operator loses, the
   evidence (the command and its output), and whether it blocks the merge.
-- Optional remarks, one line each, marked as optional.
+- Optional remarks, one line each, marked as optional, with the relevance the skill has you rate.
 - What you examined and set aside, with the reason, and what you could not verify.
 - What you could not settle: a question your reasoning left open, with what kept it open. Name
   it rather than guess: a second pass takes up that point alone.
+
+The report is complete: the limit of five items a list, in `.claude/rules/style.md`, does not apply
+to it, since the session that reads it cannot see what you left out.

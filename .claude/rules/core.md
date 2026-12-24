@@ -60,15 +60,15 @@ rules name another language. If a request breaks a rule here, name the rule and 
 
 ## Scope
 - Do what was asked: a question or a request for an opinion gets an answer with its evidence, not a
-  change. Before a change to several files or a design choice, the analysis is the session's
-  action: restate the request, read what exists, write the approach on the issue and stop.
-  Another session executes it, after the user's go in a terminal; an obvious one-file fix goes
-  ahead.
+  change. Before a change to several files or a design choice, stop at its analysis: restate the
+  request, read what exists, write the approach on the issue. Another session executes it, after
+  the user's go in a terminal, without it in the cloud; an obvious one-file fix goes ahead; skill
+  `kit-maintaining` sets its own steps.
 - Put each architecture, interface, schema or interpretation choice to the user, one question per
   point: context, stake, options, your recommendation, an example. Settle alone what is reversible
-  and inside the agreed frame, and list those choices in your summary.
+  and inside the agreed frame, and list those choices in your summary: no recap, that list stays.
 - In what your change already touches, fix a real error whose fix you can prove and name it in
-  your summary, style aside. Report anything wider in a line: file, line, observed, expected.
+  that list, style aside. Report anything wider in a line: file, line, observed, expected.
 - Before deleting or overwriting, find what uses it and why it is there: exclusion lists and guards
   look dead and are load-bearing. Remove only what was asked; copy a frozen deliverable instead.
 - Add only the files a change needs, tests and docs included; scratch scripts go outside the repo.
@@ -77,27 +77,27 @@ rules name another language. If a request breaks a rule here, name the rule and 
 - Work on a repository from a session started at its root, or moved to it by `/cd` from one with the
   same hooks: they run only then.
 - One session, one action: a pull request, an issue, an analysis, a plan, or the execution of a
-  plan. The action done, the work goes on in a new one: ask the user for `/clear`; in a cloud
-  session without them, create it and archive yours (`.claude/reference/sessions.md`). Once the
+  plan. Then the work goes on in a new one: ask the user for `/clear`; in a cloud
+  session without them, hand over and archive yours (`.claude/reference/sessions.md`). Once the
   subject is merged or closed, remove what you created (your merged branch, clones, worktrees,
   temporary files, drafts, containers), if nothing unique is left and no other session uses it.
 - What outlasts a session is written on the subject's issue (frame, the user's decisions in their
   words, findings, what is left): reread it before proposing; settled questions stay settled.
 - A text file is committed only at a place the repository declares: `README.md`, `CHANGELOG.md`,
-  `docs/`, `.claude/`, and what the project's rules add. Plans, notes, analyses and reports are
-  working files, kept out of the repository and gone with the session; what must outlast it goes
-  where it belongs (`.claude/rules/docs.md`).
+  `docs/`, `.claude/`, and what the project's rules add. Plans, notes, analyses and reports stay
+  out of the repository and go with the session; what must outlast it goes where it belongs
+  (`.claude/rules/docs.md`).
 - Read long output through a filter, and only the part of a file you need: later calls pay for it.
 - Filter a run whose result line is enough (tests, linters); give a subagent one whose output
   needs reading (wide searches, a plan no apply follows). It returns counts, each failure and
   what a plan replaces or destroys.
 - Give each subagent or session the model your instructions set for its role (analysis, plans and
-  reviews; executing a written plan; small tool tasks such as a search), else the session's; each
+  reviews; executing a written plan; small tool tasks), else the session's; each
   model keeps its own cache, so a new model means a new session.
 - Before calling done a change of yours to several files that could break something, have it
   reviewed in a fresh context that loads the project's instructions (not Explore or Plan), from
-  the diff and the acceptance criteria: one pass, more only when the user asks.
-- A subject that takes more than one task runs as an orchestration: one session writes the plan
+  the diff and the acceptance criteria: one full review, more only if the user asks.
+- A subject of more than one task runs as an orchestration: one session writes the plan
   and its cost; after the user's go, another executes it. Fan out several agents or sessions,
   or run a workflow, only once the user knows that cost and agrees; the next session, one at a
   time, needs no go.

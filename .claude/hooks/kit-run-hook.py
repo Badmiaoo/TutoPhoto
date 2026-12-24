@@ -26,8 +26,8 @@ from pathlib import Path
 
 NAME_PATTERN = re.compile(r'kit-[\w.-]+\.py')
 GIT_TIMEOUT_SECONDS = 10
-# They judge the command alone and replace permission rules: outside a repository, or in one git
-# cannot read, skipping them would drop the question the rule asked.
+# They replace permission rules and need no repository: outside one, or in one git cannot read,
+# skipping them would drop the question the rule asked.
 ANYWHERE = frozenset({'kit-ask-guard.py', 'kit-review-guard.py'})
 
 

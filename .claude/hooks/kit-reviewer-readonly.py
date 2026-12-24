@@ -44,6 +44,10 @@ SED_WRITES = re.compile(
     r'[gpIiMm\d]*[we]')
 # A print sent to a file or a command, a command run, a command read.
 AWK_WRITES = re.compile(r'\bprintf?\b[^;}\n]*>|\bsystem\s*\(|\|\s*"|"\s*\|')
+# What the shell expands before a command runs: a variable, a `$(...)` or backticks, braces, a glob.
+EXPANDED = re.compile(r'[$`*?\[]|\{.*(?:,|\.\.).*\}', re.DOTALL)
+# GNU time writes the file `-o` or `--output` names, however the value is attached.
+TIME_OUTPUT = re.compile(r'-[a-zA-Z]*o|--o')
 SAFE_TARGETS = {'/dev/null', '/dev/stdout', '/dev/stderr', '/dev/tty'}
 REFUSED = ("Blocked: `{command}` is not on the reviewer's list of commands, and the reviewer "
            'changes nothing. If it only reads, say so in your review report; put a finding there '
@@ -189,7 +193,7 @@ def _reader_writes(name: str, args: list[str], guard, tests: list[list[str]]) ->
                 end = next((i for i in range(index + 1, len(args)) if args[i] in (';', '+')),
                            len(args))
                 inner = refused(args[index + 1:end], guard, tests)
-                if inner:
+                if inner is not None:
                     return f'find {arg} {inner}'
     elif name == 'sed':
         if 'i' in _short_options(args) or any(a.split('=', 1)[0] == '--in-place' for a in args):
@@ -233,12 +237,38 @@ def _check_refused(name: str, args: list[str]) -> str | None:
 def refused(words: list[str], guard, tests: list[list[str]]) -> str | None:
     """The command, as written, when `words` run something that is neither on the reviewer's list
     nor one of `tests`, the test commands the repository records, with or without more arguments."""
-    start = guard.command_index(words)
+    # Judged with an option's value or an expanded duration read as such, then as the command: words cut
+    # at a `<(`, or short of what bash drops (`{fd}<x`), make the first reading name the wrong one.
+    command = guard.command_index(words)
+    # Where the guard reads a command crudely, the quotes are gone: in `coproc rm '{' a`, `rm` then passes for
+    # the name of a coprocess, so a name is judged too.
+    named = [at for at in range(1, command)
+             if words[at - 1] == 'coproc' and guard._names_a_coprocess(words[at:])]
+    for start in dict.fromkeys((*named, command, guard.command_index(words, values=False))):
+        found = _refused_from(words, start, guard, tests)
+        if found is not None:
+            return found
+    return None
+
+
+def _refused_from(words: list[str], start: int, guard, tests: list[list[str]]) -> str | None:
+    """`refused` for the command read at `start`."""
     if any(Path(word).name == 'sudo' for word in words[:start]):
         return 'sudo'
+    # From the first wrapper on, a word the shell expands may become two, the second one the command:
+    # `env -u A$X cat f` with X='Y rm' runs rm.
+    if any(EXPANDED.search(word) for word in words[guard._command_start(words):start]):
+        return ' '.join(words[:start + 1])
+    timed = next((at for at, word in enumerate(words[:start]) if Path(word).name == 'time'), start)
+    if any(TIME_OUTPUT.match(word) for word in words[timed + 1:start]):
+        return 'time -o'
     if start >= len(words) or any(words[start:start + len(test)] == test for test in tests):
         return None
-    name, args = Path(words[start]).name, words[start + 1:]
+    # So may the name itself: `$X/cat` with X='rm f' runs rm.
+    if words[start] not in ('[', '[[') and EXPANDED.search(words[start]):
+        return words[start]
+    # A name such as `/` has no last part: it is judged as written.
+    name, args = Path(words[start]).name or words[start], words[start + 1:]
     if name in SHELL_ONLY:
         return None
     if name == 'git':
@@ -260,18 +290,21 @@ def refused(words: list[str], guard, tests: list[list[str]]) -> str | None:
 def file_redirections(text: str, guard) -> list[str] | None:
     """The targets of the output redirections of `text`, the devices and the descriptors aside;
     None when a quote does not close."""
-    lexer = shlex.shlex(guard._join_lines(text), posix=True,
-                        punctuation_chars=guard.OPERATOR_CHARS)
-    lexer.whitespace, lexer.whitespace_split, lexer.commenters = ' \t\r', True, ''
-    try:
-        tokens = list(lexer)
-    except ValueError:
+    tokens = guard.tokens(text)
+    if tokens is None:
         return None
-    targets = []
-    for index, token in enumerate(tokens):
-        if not token or '>' not in token or not all(c in guard.OPERATOR_CHARS for c in token):
+    targets: list[str] = []
+    for index, (token, is_operator) in enumerate(tokens):
+        given = index and tokens[index - 1][1] and set(tokens[index - 1][0]) & set('<>')
+        for body in (*token.runs, *token.quoted) if given else token.runs:
+            inside = file_redirections(guard.Settled(body), guard)
+            if inside is None:
+                return None
+            targets += inside
+        if not is_operator or '>' not in token:
             continue
-        target = tokens[index + 1] if index + 1 < len(tokens) else ''
+        target = tokens[index + 1][0].rstrip(guard.DESCRIPTOR_MARK) if index + 1 < len(tokens) else ''
+        target = target.translate(guard.SPELLED)
         duplicates = token.endswith('&') and (target.isdigit() or target == '-')  # 2>&1, >&-
         if not duplicates and target not in SAFE_TARGETS:
             targets.append(target or token)
@@ -289,7 +322,7 @@ def judge(command: str, guard, tests: list[list[str]]) -> str | None:
             return REDIRECTED.format(target=targets[0])
         for words in commands:
             found = refused(words, guard, tests)
-            if found:
+            if found is not None:
                 return REFUSED.format(command=found)
     return None
 

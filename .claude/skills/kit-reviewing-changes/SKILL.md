@@ -51,9 +51,13 @@ A finding blocks when it shows that the change:
 
 Report each defect once, under its most severe consequence.
 
-**Optional remarks**: three at most, one line each, for what is true, useful and blocks nothing
-- a risk worth an issue, such as a `TODO`, `FIXME` or `HACK` without one, or a simpler way
-that removes code or a risk.
+**Optional remarks**: one line each, for what is true, useful and blocks nothing. Their number has
+no limit; rate how relevant each one is, and give the most relevant first:
+
+- `high`: a loss you can name if nobody acts, such as a risk worth an issue, a `TODO`, `FIXME` or
+  `HACK` without one, or a risk that a simpler way removes;
+- `low`: a gain you can name, such as a simpler way that removes code;
+- noise: neither. It is not reported, nor counted.
 
 **Never reported, not even as set aside**: wording and typos in prose, naming, formatting, the
 phrasing or the presence of a comment, what pre-commit or the pipeline already enforces, a design
@@ -64,7 +68,8 @@ modules import and adds `# The helper` above it has one finding: the callers it 
 comment is not mentioned.
 
 A defect the change did not introduce, in lines it does not touch, is listed once as
-pre-existing and does not block.
+pre-existing and does not block. A command made up to get past a guard, which got past it before the
+change too, is not even listed: do not look for one (skill `kit-writing-issues`, "What gets one").
 
 ## Read in this order
 
@@ -139,8 +144,7 @@ Pull request description: holds | not applicable, no pull request yet
    Evidence: `<command>` returned `<output>` | `path:line` reads "<quote>". Verified | Assumed.
    Fix: <one sentence>.
 
-Optional: <a risk worth an issue, or a simpler way that removes code or a risk; one line
-each, three at most> | none
+Optional: <`high` | `low`>: <the loss or the gain; one line each, the most relevant first> | none
 Set aside: <a suspected defect you checked and found sound, and why; never wording, a typo or a
 comment>. Pre-existing: <`path:line`, one line>.
 Not verified: <what, why, what would show it>.
@@ -160,6 +164,8 @@ remarks.
   with the evidence, not fixed. Apply nothing else from the report unless the user asks for that
   item; an error it found in a file you changed is the exception of `core.md`, Scope.
   When the user asked for a review only, change nothing.
+- A re-review of a fix and a run at `max` are part of the one full review `core.md` allows
+  (Sessions): neither waits for the user to ask for it.
 - A re-review receives the previous blocking findings and the diff of the fix. It reruns the
   check that found each one - the grep, the test, the read - and says resolved or not, then
   reports a new blocking defect only in the lines the fix changed. Nothing else is reread or
@@ -171,7 +177,7 @@ remarks.
   fix. That run receives that point alone, with the findings and the diff it bears on, once.
   What it leaves open is a question for the user, and the change is not merged before its
   answer; in a maintaining session it goes to the author of the pull request (skill
-  `kit-maintaining`).
+  `kit-maintaining`), except after the second re-review.
 - Stop after the second re-review, whoever runs it: if a blocking finding survives, hand it back
   to the user with both attempts. A request for a re-review says which one it is; a reviewer asked
   for a third hands back without reviewing.

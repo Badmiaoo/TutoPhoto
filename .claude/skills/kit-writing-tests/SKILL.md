@@ -64,14 +64,16 @@ skill is a finding only where it lets a defect through unseen.
 
 ## A repository without a harness
 
-Propose the lines `.claude/rules/project.md` lacks, and write them once the user agrees. A Python
-harness, when one is wanted, starts with `unittest`: it adds no dependency.
+Propose the lines the `## Commands` section of `.claude/rules/project.md` lacks, and write them once
+the user agrees. The reviewer's hook reads the test command there, as the first code span of an item
+that starts with "Tests": one command, with no `&&` or pipe. A Python harness, when one is wanted,
+starts with `unittest`: it adds no dependency.
 
 ```markdown
-## Tests
-Run: <command> | No automated tests.
-A change is verified by: <pre-commit on its paths | a build and a smoke test | ...>.
-Not covered, and why: <...> (<issue number>). Run by: <a session | the whole suite | a human only>.
+## Commands
+- Tests: `<command>` | none automated.
+- A change is verified by: <pre-commit on its paths | a build and a smoke test | ...>.
+- Not covered, and why: <...> (<issue number>). Run by: <a session | the whole suite | a human only>.
 ```
 
 ## In the pull request

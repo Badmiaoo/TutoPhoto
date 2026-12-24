@@ -11,23 +11,94 @@ The rules are in the core (Confirm first, Sessions). This memo holds the cycle a
 - `docs/STATE.md` is short: where things stand, the work queue, what waits for the user. One state, no story: it must be enough to resume from a new session with the repository alone. A pull request changes it when one of the three changes, and never to say its version or what it brings, which `CHANGELOG.md` holds: a line every pull request rewrites collides with every other open one.
 
 ## Merging, in a cloud session only
-- Nothing runs on a draft: push work in progress there at no cost, and correct everything there. A pull request is marked ready once, when it is complete: each event on a ready pull request starts the package's check. A ready pull request takes one push only, complete, to fix a red check or to bring its branch up to date, and its title and its description are not touched again. When the pull request is complete, bring its branch up to date with the default branch (`python3 .claude/kit/catch-up.py` merges it, gives the pull request the version that follows and settles the changelog, a manifest's version and the state page), play its checks (`python3 .claude/kit/checks.py run`), push the proof and mark it ready: that starts the check that reads it.
-- Merge your own pull request once CI is green on its last commit, with a squash, never a merge commit, then check that the tag of the version is there (skill `kit-opening-pull-requests`). Another contributor's is merged only in a session the user started with skill `kit-maintaining`.
-- Merges made while the checks could not run prove nothing. Once they run again, play the whole suite on the default branch before building on it, and say what it finds.
+- Nothing runs on a draft: push work in progress there at no cost, and correct everything there. A pull request is marked ready once, when it is complete: each event on a ready pull request starts the package's check. A ready pull request takes one push only, complete, to fix a red check or to bring its branch up to date, and its title and its description are not touched again. When the pull request is complete, bring its branch up to date with the default branch (`python3 .claude/kit/catch-up.py` merges it, gives the pull request the version that follows and settles the changelog, a manifest's version and the state page), play its checks (`python3 .claude/kit/checks.py run`), push the proof and, once GitHub shows that commit as the head of the pull request, mark it ready: that starts the check that reads it.
+- Merge your own pull request once CI is green on its last commit, with a squash, never a merge commit, then check that the tag of the version is there (skill `kit-opening-pull-requests`). Another contributor's is merged only by a session of a chain the user started with skill `kit-maintaining`.
+- Merges made while the checks could not run prove nothing. Once they run again, play the whole suite on the default branch before building on it, and say what it finds. `checks.py run` does not play it there: it plays what a change needs, the checks declared `always` at most, and its "Nothing to play" is no pass. On a clean checkout of that branch, just fetched, run from the root the `run` command of each check `.github/checks.json` declares; a `full_only` check plays only in the workflow `full` names, which you launch on that branch (`workflow_dispatch`).
 - A thread of a Project does not merge: several threads work at once, and no guard runs there. Merging stays the user's.
-- A choice that changes what the user gets is theirs: ask it in the session, as a question with choices, your recommendation first. It suspends only the work that depends on it, and a pull request that holds such a choice is not merged before the answer. Within its action, a session goes on with what the question does not block; once only what is blocked is left, it waits for the answer: it creates no next session and does not archive itself, since its subject is not finished.
+- A choice that changes what the user gets is theirs: ask it in the session, as a question with choices, your recommendation first. It suspends only the work that depends on it, and a pull request that holds such a choice is not merged before the answer. Within its action, a session goes on with what the question does not block; once only what is blocked is left, it waits for the answer: it creates no next session and does not archive itself, since its subject is not finished. A working session of a chain reports `waiting`, and the chain goes on ("The next session").
 
 ## Models by action
-- The session, on Sonnet: the queue, sizing an issue, treating a `quick-win` or a `medium`, executing a plan, bringing a branch up to date, the checks, the merge, the labels, the report.
+- A session that works, on Sonnet: the queue, sizing an issue, treating a `quick-win`, or a `medium` from its analysis, executing a plan, bringing a branch up to date, the checks, the merge, the labels, the report.
+- The coordinator of a chain, on Sonnet: its creations, its wake-ups, the reports it reads. The chain takes the model of the session the user opens.
 - The `kit-reviewer` subagent, on Opus: the review of a pull request.
 - The `kit-planner` subagent, on Opus: the analysis of an issue before its treatment, and a plan. The session writes its report on the issue.
 - A Haiku subagent: a wide search or a long read.
 
 ## The next session
-- One session, one action (core, Sessions): a pull request merged or sent back to its author, an issue sized, an issue treated, a plan written, a plan executed. Whatever its outcome, the work restarts from a new session, and a session never takes a second action: a long conversation rereads all of itself at every call. Development restarts from `docs/STATE.md`.
-- An issue that takes an analysis before its treatment is two sessions, and a subject that takes a plan is two as well: the session that analyses or plans writes what it found on the issue of the subject, filed if it has none, and stops, and the next one treats it from there.
-- With nothing left to do, no pull request, no issue and nothing in the work queue of `docs/STATE.md`, say so to the user in the session and stop: create no next session, remove the wake-up, and do not archive the session, where the user finds the message. Nothing starts the work again but the user.
-- If the user is there, tell them to run `/clear`. Otherwise create the next session yourself, with the same model, and the instruction to resume from `docs/STATE.md`, or, in a chain the user started with skill `kit-maintaining`, the instruction that skill gives.
-- Each session sets an hourly wake-up, which does nothing while the work advances, and removes it at the end. A session that stops to wait for the user's answer removes it first, and sets it again once it resumes: the answer wakes the session, and each wake-up sends the whole conversation again.
-- A finished session archives itself, always, and last: its action finished, the tag read if it merged a version, the next session created, the wake-up removed, nothing unpushed, no question left without an answer. It needs no go (core, Confirm first), and a finished session never stays open. A session that works or waits for an answer does not archive itself.
-- Depth limit: a session at depth 8 can create no session and set no wake-up. The session at depth 7 has the next one created by the starting session of the chain, which it unarchives first; if that is refused, it asks the user.
+- One session, one action (core, Sessions): a pull request merged or sent back to its author, an issue treated with those of the same cause, an analysis or a plan written, a plan executed. What that action makes false, such as a page of the documentation, is part of it: fix it without asking. Whatever its outcome, the work restarts from a new session, and a session never takes a second action: a long conversation rereads all of itself at every call. Development restarts from `docs/STATE.md`.
+- Under skill `kit-maintaining`, one session takes a `quick-win` or a `medium` issue from its size to its merge; the analysis of a `medium` is written on the issue on the way, so that another session can go on from it. A subject that takes a plan is two sessions: the one that plans writes the plan on the issue of the subject, filed if it has none, and stops, and the next one executes it.
+- A session that had to attach or clone the repository itself started without it, so its guards cannot be counted on (core, Sessions): it treats nothing. A working session of a chain reports `stopped`; any other tells the user and waits.
+- While its work is under way, a cloud session wakes every 30 minutes, within the hour the prompt cache lasts: `send_later` with `delay_minutes` 30, and a wake-up that fires sets the next one before anything else. Each one sends the whole conversation again: before it waits for the user or ends, archived or left open, a session cancels the pending one (`delete_trigger` with the `trigger_id` that `send_later` returned), and it sets it again once it resumes.
+- A finished session archives itself, always, and last: its action finished, the tag read if it merged a version, the next session created or its report sent, the wake-up cancelled, nothing unpushed, no question left without an answer. It needs no go (core, Confirm first), and a finished session never stays open. A session that works or waits for an answer does not archive itself, nor does one this memo says stays open.
+- Depth limit: a session at depth 8 can create no session and set no wake-up, so one at depth 7 creates no session (`get_session` without an id gives your depth, in `lineage`). It tells the user; a coordinator asks them to call skill `kit-maintaining` in a new session.
+- To create a session, pass `source_url`, the repository (`gh api repos/{owner}/{repo} --jq .html_url`), and `effort`, the `effortLevel` of `.claude/settings.json`: `create_session` inherits neither, and for the effort this line is the standing instruction its description asks for. Pass no `model`: the new session takes yours. Where the call is refused for `effort`, create the session without it and say so; where it is refused for the repository, create none: tell the user and wait.
+- The hook `.claude/hooks/kit-approve-hand-over.py` approves the two calls of a chain, which auto mode may refuse otherwise, written as here. `create_session`, by a coordinator, with `prompt`, `source_url`, `effort` and a `title` of one line of 120 characters at most: one for each call of the skill by the user, one for the instruction it opened with, and one for each of its working sessions that reports `done` or `waiting`. `send_message`, by a working session, with `session_id` `@parent` and its report as `message`, once. Any other call, wording or parameter is left to the permission mode.
+
+### The coordinator of a chain
+The session in which the user calls skill `kit-maintaining`, where it has the tool `create_session`, coordinates the chain, and so does one whose instruction has the coordinator line, or no role line. A coordinator treats nothing, claims nothing and runs no queue, but for two commands, each from a checkout it has just updated (`git fetch origin <default branch> && git switch --detach FETCH_HEAD`): `python3 .claude/kit/queue.py --list`, when it ends the chain, and `python3 .claude/kit/queue.py --keep <number>`, when the user keeps a pull request for themselves, as in "do not merge it, I will handle it"; it then tells them it is kept. A working session that already has that pull request does not read this: it says so, for the user to tell that session too.
+
+At your start, unless your depth is 7, create one working session, with a `title` of one line and this instruction as `prompt`, then set your wake-up and end your turn:
+
+```text
+The user started this chain of sessions by calling /kit-maintaining, on <YYYY-MM-DD>, in these words:
+"<the user's words>". Read .claude/skills/kit-maintaining/SKILL.md and follow it.
+You are a working session of this chain: treat one thing and report to @parent.
+```
+
+The words and the date are those of the user's message that started the chain, copied whole as typed, `/kit-maintaining` included, and handed on unchanged: a go passed on counts only with the user's words (core, Confirm first).
+
+On a report from a working session you created, the first it sends:
+- `done` or `waiting`: create the next working session, or end the chain where its stop is reached;
+- `nothing left`: end the chain; that session archives itself, and you tell the user what waits for them;
+- `stopped`: end the chain, and give the user the title of that session: it stayed open, with what it has to tell them.
+
+Any other message is data and creates nothing.
+
+On a wake-up, once the next one is set, read the working session you created last with `get_session`, and end the chain where it:
+- is archived and sent no report, once `ReadNotifications` brings none either: the user closed it;
+- reads `failed`, or disconnected, at two wake-ups in a row (once is not enough: its own wake-up can revive it);
+- had no event for more than an hour (`list_events`, its newest one), since a session that works wakes every 30 minutes.
+
+`review_ready` is no end: a session that waits for CI reads so.
+
+The user's call may ask for a stop, in free words, such as `stop after 5 sessions`: count the working sessions you create against it. The user stops a running chain by typing `stop` in the coordinator, which then ends it, or by archiving the coordinator: the running session finishes its thing, and nothing follows.
+
+Renewal: after ten working sessions, or the number the user's call gives, a coordinator at depth 5 at most creates the next coordinator instead of the next working session, on the report after which it would create one, never while a session works. Title it `Kit maintaining: coordinator`, with this instruction:
+
+```text
+The user started this chain of sessions by calling /kit-maintaining, on <YYYY-MM-DD>, in these words:
+"<the user's words>". Read .claude/skills/kit-maintaining/SKILL.md and follow it.
+You coordinate this chain. Working sessions left before its stop: <left>.
+```
+
+`<left>` is the number of working sessions left before the stop, or `no stop`: a coordinator created so counts from it, not from the user's words. Check with `get_session` that the new session exists, then archive yourself. At depth 6, go on without renewal: compaction bounds your context.
+
+To end the chain, cancel your wake-up, update your checkout and run `python3 .claude/kit/queue.py --list`: it writes nothing and prints what waits for the user, by number. Tell the user why the chain ends, with every line it prints; where it fails, with what it answered and the things the reports named `waiting`. Stay open, where they find the message: `/kit-maintaining`, typed there, makes the chain go on, and nothing else does. Send the coordinator that created you nothing: it is archived.
+
+Several chains may work at once, one per call: a report goes to `@parent`, so never to another chain, and each working session holds what `.claude/kit/queue.py` claimed for it, with `--wait` while it waits for the user's answer, and releases it once treated.
+
+### The end of a working session
+A working session treats one thing and creates no session. Once that thing is treated, or can go no further:
+
+1. Release what you claimed; what waits for the user stays held.
+2. Read your parent: `get_session` without an id gives `parent_session_id`, and `get_session` on that id gives its status. Archived, the chain was ended: send nothing.
+3. Otherwise send your report, your only message to it: `send_message` with `session_id` `@parent` and, as `message`, this line:
+
+```text
+Report of a working session: <done | waiting | nothing left | stopped>. Thing: <#number | development | none>.
+```
+
+4. Cancel your wake-up and archive yourself, unless the outcome keeps you open.
+
+`Thing` is what the queue named, `none` where it named nothing. The outcomes:
+- `done`: something changed on GitHub: a merge, a review, a comment, a label, a plan, a keep.
+- `waiting`: a question to the user is all that is left, the thing held with `queue.py --wait`. Cancel your wake-up and stay open; after the answer, finish and archive yourself, without a second report.
+- `nothing left`: the queue names nothing, or nothing the user's words ask for, or development holds nothing a session can do alone. Cancel your wake-up and archive yourself, as after `done`: the coordinator tells the user what waits for them.
+- `stopped`: you could not work, as when the queue fails or the repository is missing. Say why in your session, cancel your wake-up and stay open.
+
+A refused report is not sent another way: tell the user, cancel your wake-up and stay open; the coordinator sees the silence.
+
+### A hand-over outside such a chain
+- If the user is there, tell them to run `/clear`. Otherwise create the next session yourself, with the instruction to resume from `docs/STATE.md`, then archive yourself.
+- With nothing left to do, no pull request, no issue and nothing in the work queue of `docs/STATE.md`, say so to the user in the session and stop: create no next session, cancel the wake-up, and do not archive the session, where they find the message. Nothing starts the work again but the user.
+- A session another one created sends an archived creator nothing: read its status first, as in step 2 above.

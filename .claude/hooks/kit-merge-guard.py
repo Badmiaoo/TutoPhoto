@@ -4,26 +4,113 @@ Merging waits for the user's explicit request, except in a cloud session, where 
 own pull request once CI is green on its last commit (core.md, Confirm first). A permission rule
 can neither tell a cloud session from a terminal nor read a check: this hook does both. Outside a
 cloud session it asks. In one, it reads the pull request and the checks of its last commit through
-`gh api`, and refuses the merge when it is not a squash, when the pull request is not named
-by its number or is still a draft, or while a check failed, is still running or never ran. A check
-that was skipped judged nothing: checks that were all skipped count as none.
+`gh api`, and refuses the merge when it is not a squash, when the pull request is not named by its
+number or is still a draft, when not every run of that commit can be read, or while a check failed,
+is still running or never ran. It judges every merge the command runs, each on the repository it
+names, with `-R` or in its path: one that it cannot read there is refused. So is one that may go
+elsewhere than where its checks are read: a command that sets `GH_HOST`, or one that holds a `cd`,
+`pushd`, `popd`, `env -C`, `sudo -D` or `-R`, `GH_REPO` or `GIT_DIR`, or has `ssh` run the merge, and
+leaves a merge's repository to gh, whatever their order.
+What a sourced file sets is not seen. Each check, a job of a workflow for one event, is judged by
+its most recent run on that commit, or by every run of it where a run names another pull request that
+has the commit too. A check that was skipped judged nothing: checks that were all skipped count as
+none, and where the repository has the package's workflow, `kit-checks`, which reads the proof that a
+session played the checks, must have passed. A bot's pull request is apart: that job skips it by design.
+
+A REST merge is `pulls/<number>/merge`, or `merge-async`, which merges in the background. The latter
+goes through only as `merge_action=direct_merge` with no `bypass_rules`: its `default` action, the
+absent one, uses the merge queue of a branch that has one, and `merge_method` is for a direct merge
+only. What a REST merge sends must be readable whole: a body in a file (`--input`), a query string, a
+field the endpoint does not document, or a second word beside the path, which the shell may expand to
+anything, is refused. A number the shell expands (`pulls/$N/merge`, `pulls/$(cat n)/merge`) is an
+unknown one. A path it expands whole (`gh api "$URL"`) or at its end is not seen.
+
+A command is read as written, and again with each process substitution (`<(...)`, `>(...)`) as a
+command of its own, which ends the words of the one that holds it.
+The git guard's `texts` adds the command that holds one with it as one word, its other words kept.
+What any reading finds counts.
+
+`gh api graphql` merges through a mutation that names the pull request by an id: no check of it can
+be read, so outside a cloud session the hook asks and in one it refuses. It reads such a call as the
+review guard does (kit-review-guard.py), and misses the same documents.
+
+A command whose quotes do not close, as the guard reads them (`"${x:-"it's"}"`), cannot be split into
+commands: it is read without its quotes, and a merge found there is asked about outside a cloud session and
+refused in one, whatever its checks. So a merge that such a command only quotes counts too.
 """
 from __future__ import annotations
 
 import importlib.util
+import itertools
 import json
 import os
+import posixpath
 import re
 import subprocess
 import sys
 from pathlib import Path
+from urllib.parse import unquote
 
-MERGE_PATH = re.compile(r'pulls/(\d+)/merge$')
+MERGE_PATH = re.compile(r'pulls/([^/]+)/merge(-async)?$')
+# The path of a repository whose checks can be read; gh fills `{owner}` and `{repo}` from the current one.
+REPOSITORY = re.compile(r'repos/(?:[\w.-]+|\{owner\})/(?:[\w.-]+|\{repo\})')
+CURRENT = 'repos/{owner}/{repo}'
+# A word that moves a command: `GH_HOST` to another host, the others to the repository of another
+# directory or name.
+MOVE = re.compile(r'cd|pushd|popd|(?:GH_HOST|GH_REPO|GIT_DIR)(?:\+?=.*)?', re.DOTALL)
+# The options of a wrapper that name the directory it runs in: `env -C dir`, `-iCdir`, `--chdir=dir`, and for
+# `sudo` the directory (`-D`) or the root (`-R`, `--chroot`).
+CHDIR_OPTIONS = {'env': re.compile(r'-[iv0]*C|--c'), 'sudo': re.compile(r'-[ABEHNPSbiknsv]*[DR]|--ch')}
+# The options of `gh pr merge` (gh 2.89.0, `gh help pr merge`): the short ones, and those that take a value.
+PR_SHORT = {'A': '--author-email', 'b': '--body', 'd': '--delete-branch', 'F': '--body-file', 'm': '--merge',
+            'r': '--rebase', 'R': '--repo', 's': '--squash', 't': '--subject'}
+PR_VALUED = {'--author-email', '--body', '--body-file', '--match-head-commit', '--repo', '--subject'}
+# The shell readers take the `<` or `>` of a process substitution for a redirection, and drop the
+# command it runs.
+PROCESS_SUBSTITUTION = re.compile(r'[<>]\(')
+# A REST merge whose words end with a `$` is cut there, so it is unread. Two, since a redirection before the
+# substitution takes the first as its target. Between quotes, all of it stays in its word.
+AS_A_COMMAND = '$ $ ; ( '
+# The body fields GitHub's REST documentation gives for the two endpoints (read on 2026-12-22).
+FIELDS = {'merge_method', 'commit_title', 'commit_message', 'sha'}
+ASYNC_FIELDS = {'merge_action', 'bypass_rules'}
+# The mutations of GitHub's GraphQL schema that merge a pull request, at once or once its checks or
+# its queue let it. No boundary before the name: in JSON, the `n` of `\n` comes right before it.
+MERGE_MUTATION = re.compile(r'(?:mergePullRequest|enablePullRequestAutoMerge|enqueuePullRequest)\b')
 PASSED = {'success', 'neutral'}
 GREEN = PASSED | {'skipped'}
+KIT_WORKFLOW = '.github/workflows/kit-checks.yml'
 ASK = ("Merging a pull request waits for the user's explicit request outside a cloud session "
        '(core.md, Confirm first).')
+NO_GRAPHQL = ('Blocked: a GraphQL mutation names its pull request by an id, so its checks cannot be '
+              'read. Merge with `gh api -X PUT repos/{owner}/{repo}/pulls/<number>/merge '
+              '-f merge_method=squash`. A text that only quotes one goes in a file (`-F body=@<file>`, '
+              '`git commit -F <file>`).')
+NOT_SQUASH = ('Blocked: merge with a squash, never a merge commit, a rebase or an automatic '
+              'merge (core.md, Confirm first).')
+NOT_DIRECT = ('Blocked: an asynchronous merge goes through only as a direct squash that bypasses no '
+              'rule: `-f merge_method=squash -f merge_action=direct_merge`, without `bypass_rules`. '
+              'The `default` action uses the merge queue of a branch that has one.')
+UNREAD = ('Blocked: what this merge sends cannot be judged. Name its path without a query string, with no '
+          'other word beside it, put what a `$(...)` gives in a variable first, and give its fields with '
+          '`-f` or `-F` instead of `--input`, by the names GitHub documents.')
+NO_REPOSITORY = ('Blocked: name the repository of the pull request as `OWNER/REPO`, with `-R` or in the path '
+                 '`repos/OWNER/REPO/pulls/<number>/merge`, or leave it to gh (`repos/{owner}/{repo}/...`), '
+                 'and name no host, so that its checks can be read.')
+ELSEWHERE = ('Blocked: a `cd`, `pushd`, `popd`, `env -C`, `sudo -D` or `-R`, `ssh`, `GH_HOST`, `GH_REPO` or `GIT_DIR` '
+             'in this command may send this merge elsewhere, where the checks read here prove nothing. Run it '
+             'without them; to merge in another repository, name it with `-R OWNER/REPO` or in the path '
+             '`repos/OWNER/REPO/pulls/<number>/merge`.')
+# What `merges` returns for a merge refused whatever its checks, with why.
+REFUSED = {'asynchronous': NOT_DIRECT, 'unread': UNREAD}
+UNCLOSED = ("Blocked: a quote of this command does not close, or is one this hook does not follow, as in "
+            '`"${x:-"it\'s"}"`, so its merge cannot be judged. Run the merge in a command of its own, without that '
+            'quote.')
 TIMEOUT_SECONDS = 20
+
+
+class NotFound(RuntimeError):
+    """GitHub answered that the path does not exist."""
 
 
 def _beside(name: str):
@@ -35,32 +122,151 @@ def _beside(name: str):
     return module
 
 
-def merges(words: list[str], guard) -> tuple[str | None, str] | None:
-    """(pull request number, merge method) when `words` merge a pull request with gh, else None."""
+def merge_path(word: str, review) -> re.Match[str] | None:
+    """The match of `MERGE_PATH` when `word` is the path of a REST merge, spelled in any way GitHub reads."""
+    # Decoded, without its query, its fragment, its outer blanks and its empty, `.` and `..` segments.
+    path = re.split('[?#]', review.without_expansions(word))[0]
+    return MERGE_PATH.search(posixpath.normpath(unquote(path).strip()))
+
+
+def rest_method(options: list[tuple[str, str]], words: list[str], asynchronous: bool, review) -> str:
+    """'squash' when a REST merge given `options` and `words` sends a direct squash and nothing else, else
+    what stands against it."""
+    fields = [value.partition('=')[::2] for name, value in options if name in ('--raw-field', '--field')]
+    known = FIELDS | ASYNC_FIELDS if asynchronous else FIELDS
+    if (len(words) != 1 or '?' in review.without_expansions(words[0]) or any(name == '--input' for name, _ in options)
+            or any(name not in known for name, _ in fields)):
+        return 'unread'
+
+    def values(key: str) -> set[str]:
+        # Every value of a field counts: which one gh keeps is not for this guard to guess.
+        return {value for name, value in fields if name == key}
+
+    if values('merge_method') != {'squash'}:
+        return 'merge'
+    if asynchronous and (values('merge_action') != {'direct_merge'} or values('bypass_rules')):
+        return 'asynchronous'
+    return 'squash'
+
+
+def pr_merge_arguments(rest: list[str]) -> list[str] | None:
+    """The arguments of `gh pr merge` when `rest`, the words after `gh`, call it, else None."""
+    args = list(rest)
+    for name in ('pr', 'merge'):
+        index = 0
+        # Before a subcommand, gh skips the word after a `-x` or a `--name`, whatever the option, and no other.
+        while index < len(args) and args[index].startswith('-'):
+            index += 2 if re.fullmatch('-[^=]|--[^=]+', args[index]) else 1
+        if args[index:index + 1] != [name]:
+            return None
+        del args[index]
+    return args
+
+
+def pr_arguments(args: list[str]) -> tuple[dict[str, str], list[str]]:
+    """The last value of each option in the arguments of `gh pr merge`, by its long name, read as gh's
+    flag parser reads them: `-R o/r`, `-Ro/r`, `-sR=o/r` and `--repo=o/r` alike; and the words that are
+    neither an option nor its value."""
+    options: dict[str, str] = {}
+    others: list[str] = []
+    words = iter(args)
+    for word in words:
+        if word == '--':
+            others += words
+        elif word.startswith('--'):
+            name, equals, value = word.partition('=')
+            options[name] = value if equals or name not in PR_VALUED else next(words, '')
+        elif word.startswith('-') and len(word) > 1:
+            cluster = word[1:]
+            while cluster:
+                name, cluster = PR_SHORT.get(cluster[0], cluster[0]), cluster[1:]
+                if name in PR_VALUED and not cluster:
+                    options[name] = next(words, '')
+                elif name in PR_VALUED or cluster.startswith('='):
+                    options[name], cluster = cluster.removeprefix('='), ''
+                else:
+                    options[name] = ''
+        else:
+            others.append(word)
+    return options, others
+
+
+def pr_method(options: dict[str, str]) -> str:
+    """How a `gh pr merge` given `options` merges."""
+    # An automatic merge is one whatever method it names: it does not wait for this guard.
+    if options.keys() & {'--auto', '--admin'}:
+        return 'automatic'
+    # `--squash=false` is no squash, and gh takes one method only.
+    return 'squash' if options.get('--squash') == '' and not options.keys() & {'--merge', '--rebase'} else 'merge'
+
+
+def merges(words: list[str], guard, review) -> tuple[str, str | None, str] | None:
+    """(repository path, pull request number, merge method) when `words` merge a pull request with gh,
+    else None."""
     start = guard.command_index(words)
     if start >= len(words) or Path(words[start]).name != 'gh':
         return None
     rest = words[start + 1:]
-    positional = [word for word in rest if not word.startswith('-')]
-    if positional[:2] == ['pr', 'merge']:
-        flags = set(rest)
-        method = 'merge'
-        # An automatic merge is one whatever method it names: it does not wait for this guard.
-        if flags & {'--auto', '--admin'}:
-            method = 'automatic'
-        elif flags & {'--squash', '-s'}:
-            method = 'squash'
-        elif flags & {'--rebase', '-r'}:
-            method = 'rebase'
-        number = positional[2] if len(positional) > 2 and positional[2].isdigit() else None
-        return number, method
-    if positional[:1] == ['api']:
-        for word in positional[1:]:
-            found = MERGE_PATH.search(word.split('?')[0])
-            if found:
-                method = next((field.split('=', 1)[1] for field in rest
-                               if field.startswith('merge_method=')), 'merge')
-                return found.group(1), method
+    args = pr_merge_arguments(rest)
+    if args is not None:
+        given, others = pr_arguments(args)
+        repository = f"repos/{given['--repo']}" if '--repo' in given else CURRENT
+        return repository, others[0] if others and others[0].isdigit() else None, pr_method(given)
+    args = review.api_arguments(rest)
+    if args is None:
+        return None
+    options, others = review.arguments(args)
+    found = next(filter(None, (merge_path(word, review) for word in others)), None)
+    if found is None:
+        return None
+    # On another host, the repository of that name is another one.
+    elsewhere = any(name == '--hostname' for name, _ in options)
+    repository = '' if elsewhere else found.string[:found.start()].strip('/')
+    number = found.group(1) if found.group(1).isdigit() else None
+    # A process substitution (`AS_A_COMMAND`), or a `$(...)` whose end the git guard does not tell, ends the
+    # words there and leaves a `$`: what follows is not read.
+    if args[-1].endswith('$'):
+        return repository, number, 'unread'
+    return repository, number, rest_method(options, others, bool(found.group(2)), review)
+
+
+def moves_of(text: str, guard) -> set[str]:
+    """What may send a merge of `text` elsewhere: the names `MOVE` matches, and `cd` for an `env` or a
+    `sudo` given a directory."""
+    found: set[str] = set()
+    # Split at unquoted backticks, unlike the pipelines: `r=`cd sub && ...`` changes directory.
+    for words in guard.quoted_commands(text) or []:
+        found |= {word.partition('=')[0].rstrip('+') for word in words if MOVE.fullmatch(word)}
+        prefix = words[:guard.command_index(words)]
+        wrappers = {Path(word).name for word in prefix}
+        if any(name in wrappers and any(map(option.match, prefix)) for name, option in CHDIR_OPTIONS.items()):
+            found.add('cd')
+    return found
+
+
+def crude_merge(text: str, guard, review) -> bool:
+    """Whether `text`, whose quotes do not close, may merge a pull request with gh."""
+    # Each `gh` keeps all the words after it: a later command counts too, so the guard reads more.
+    words = review.crude_words(text, guard)
+    for index, word in enumerate(words):
+        if merges(words[index:], guard, review):
+            return True
+        after = words[index + 1:]
+        plain = [other for other in after if not other.startswith('-')]
+        # Without the quotes, an option can take the path or the subcommand for its value: any word may be it.
+        if Path(word).name == 'gh' and (('pr', 'merge') in zip(plain, plain[1:])
+                                        or 'api' in after and any(merge_path(other, review) for other in after)):
+            return True
+    return False
+
+
+def graphql_merge(command: str, cwd: Path, guard, review) -> str | None:
+    """None when no `gh api` call of `command` may merge through GraphQL, else what the review
+    guard's `graphql_match` says of the first that may."""
+    for directory, args, _ in review.gh_api_calls(command, cwd, guard):
+        found = review.graphql_match(args, command, directory, guard, MERGE_MUTATION)
+        if found is not None:
+            return found
     return None
 
 
@@ -70,36 +276,125 @@ def _api(path: str, cwd: str):
                             timeout=TIMEOUT_SECONDS, check=False)
     if result.returncode != 0:
         lines = (result.stderr or result.stdout).strip().splitlines()
-        raise RuntimeError(lines[-1] if lines else f'gh api exited {result.returncode}')
+        error = NotFound if '(HTTP 404)' in result.stderr else RuntimeError
+        raise error(lines[-1] if lines else f'gh api exited {result.returncode}')
     return json.loads(result.stdout)
 
 
-def refusal(number: str | None, method: str, cwd: str) -> str | None:
-    """Why a cloud session may not run this merge, or None when CI is green on the last commit."""
+def _every(path: str, key: str, cwd: str) -> list[dict]:
+    """The whole `key` list of a paginated answer; RuntimeError when not all of it can be read."""
+    found: dict[int, dict] = {}
+    separator = '&' if '?' in path else '?'
+    for page in itertools.count(1):
+        answer = _api(f'{path}{separator}per_page=100&page={page}', cwd)
+        before = len(found)
+        # By id: a run added between two pages shifts one already read onto the next.
+        found |= {item['id']: item for item in answer[key]}
+        if len(found) >= answer['total_count']:
+            return list(found.values())
+        if len(found) == before:
+            raise RuntimeError(f'only {len(found)} of {answer["total_count"]} {key} read')
+
+
+def latest_runs(runs: list[dict], workflows: list[dict]) -> list[dict]:
+    """The most recent run of each check: an older red or cancelled run that a newer one of the same
+    check superseded judges nothing (a new event cancels the run in progress, and a re-run adds
+    one). A check is a job name in one workflow, for one event: two workflows, or a push and a pull
+    request, may each have a job of the same name, and one must not hide the other's red run. A
+    check no workflow ran, an app's, is its name alone. A skipped run judged nothing (a draft's),
+    so any run that judged outranks it: it must not hide a red run before it. Among those, the
+    newest has the latest `started_at`, then the highest `id`; a run with no `started_at` has not
+    started, so it is the newest. This holds for the commit of one pull request (`sharing`)."""
+    where = {workflow['check_suite_id']: (workflow['workflow_id'], workflow['event'])
+             for workflow in workflows}
+    newest: dict[tuple, tuple[tuple[bool, str, int], dict]] = {}
+    for run in runs:
+        key = (run.get('conclusion') != 'skipped', run.get('started_at') or '9999', run.get('id') or 0)
+        check = (*where.get((run.get('check_suite') or {}).get('id'), (None, None)), run['name'])
+        if check not in newest or key > newest[check][0]:
+            newest[check] = (key, run)
+    return [run for _, run in newest.values()]
+
+
+def red(runs: list[dict]) -> list[str]:
+    """The names of the checks that a run of `runs` failed."""
+    return sorted({run['name'] for run in runs
+                   if run.get('status') == 'completed' and run.get('conclusion') not in GREEN})
+
+
+def sharing(runs: list[dict], pull: dict) -> list[int]:
+    """The numbers of the pull requests other than `pull` that `runs` name. Open pull requests from one
+    head commit share its runs, and each run was observed to name both, whichever it judged: the newer
+    green run of one could hide the red run of the other. A pull request from a fork is not seen here:
+    by GitHub's documentation, the runs of its branch name none. Nor is a red attempt that was run again
+    in its check suite: GitHub lists the last attempt only."""
+    # By id: a pull request of another repository may have the same number.
+    return sorted({named['number'] for run in runs for named in run['pull_requests'] if named['id'] != pull['id']})
+
+
+def kit_checks_lacking(repository: str, pull: dict, runs: list[dict], workflows: list[dict], cwd: str) -> bool:
+    """Whether the package's workflow had to pass on the last commit of `pull` and did not. The repository
+    has it when a run of it is on that commit, or else when the default branch holds its file: a commit that
+    skips CI has no run at all."""
+    if pull['user']['type'] == 'Bot':
+        return False
+    # GitHub's documentation shows a `path` that ends with `@<branch>`.
+    suites = {workflow['check_suite_id'] for workflow in workflows
+              if workflow['path'].partition('@')[0] == KIT_WORKFLOW}
+    if suites:
+        return not any(run.get('conclusion') == 'success' and (run.get('check_suite') or {}).get('id') in suites
+                       for run in runs)
+    try:
+        _api(f'{repository}/contents/{KIT_WORKFLOW}', cwd)
+    except NotFound:
+        return False
+    return True
+
+
+def refusal(repository: str, number: str | None, method: str, moves: set[str], cwd: str) -> str | None:
+    """Why a cloud session may not run this merge, or None when CI is green on the last commit; `moves`
+    is what `moves_of` found in its command."""
     if method != 'squash':
-        return ('Blocked: merge with a squash, never a merge commit, a rebase or an automatic '
-                'merge (core.md, Confirm first).')
+        return REFUSED.get(method, NOT_SQUASH)
     if number is None:
         return 'Blocked: name the pull request by its number, so that its checks can be read.'
+    if not REPOSITORY.fullmatch(repository):
+        return NO_REPOSITORY
+    # A repository in braces is the one gh takes from the directory or `GH_REPO`.
+    if 'GH_HOST' in moves or (moves and '{' in repository):
+        return ELSEWHERE
     try:
-        pull = _api(f'repos/{{owner}}/{{repo}}/pulls/{number}', cwd)
+        pull = _api(f'{repository}/pulls/{number}', cwd)
         sha = pull['head']['sha']
-        runs = _api(f'repos/{{owner}}/{{repo}}/commits/{sha}/check-runs', cwd)['check_runs']
-    except (RuntimeError, OSError, subprocess.TimeoutExpired, ValueError, KeyError,
-            TypeError) as error:
+        runs = _every(f'{repository}/commits/{sha}/check-runs', 'check_runs', cwd)
+        workflows = _every(f'{repository}/actions/runs?head_sha={sha}', 'workflow_runs', cwd)
+        # `latest_runs` is called for a shared commit too: it refuses a run without a name, which would crash below.
+        others, latest = sharing(runs, pull), latest_runs(runs, workflows)
+        runs = runs if others else latest
+        unproved = kit_checks_lacking(repository, pull, runs, workflows, cwd)
+    except (RuntimeError, OSError, subprocess.TimeoutExpired, ValueError, KeyError, TypeError,
+            AttributeError) as error:
         return (f'Blocked: the checks of pull request {number} could not be read ({error}). '
                 'Nothing is merged on a guess.')
     where = f'the last commit of pull request {number} ({sha[:7]})'
     if pull.get('draft'):
         return (f'Blocked: pull request {number} is still a draft, and checks do not run on a draft. '
                 'Mark it ready, then wait for its checks.')
-    failed = sorted(run['name'] for run in runs
-                    if run.get('status') == 'completed' and run.get('conclusion') not in GREEN)
-    running = sorted(run['name'] for run in runs if run.get('status') != 'completed')
+    failed = red(runs)
+    running = sorted({run['name'] for run in runs if run.get('status') != 'completed'})
     if failed:
-        return f'Blocked: CI is red on {where}: {", ".join(failed)}.'
+        # Closing the other pull request lifts nothing where the latest run of a check is red too.
+        hidden = '' if red(latest) else (
+            f' Pull request {", ".join(map(str, others))} has this commit too, and a run does not say which one it '
+            'judged: every run counts, an older one of the same check included. Push a new commit, or have the other '
+            'pull request closed.')
+        return f'Blocked: CI is red on {where}: {", ".join(failed)}.{hidden}'
     if running:
         return f'Blocked: CI is still running on {where}: {", ".join(running)}. Wait for it.'
+    if unproved:
+        return (f'Blocked: kit-checks did not pass on {where}: it was skipped or never started, so nothing read '
+                'the proof of its checks. Step 4 of "Merging, in a cloud session" (skill kit-opening-pull-requests) '
+                'says how to start it.')
     if not any(run.get('conclusion') in PASSED for run in runs):
         return (f'Blocked: no check ran on {where}. A green CI is the go; without CI, merging '
                 'waits for the user.')
@@ -114,17 +409,47 @@ def main() -> int:
         print(f'kit-merge-guard: no command in the hook input ({error!r})', file=sys.stderr)
         return 0
     guard, log_filter = _beside('kit-git-guard.py'), _beside('kit-log-filter.py')
-    found = None
-    for text, _ in guard.texts(command):
-        for stages in log_filter.pipelines(text, guard) or []:
+    review = _beside('kit-review-guard.py')
+    cwd = event.get('cwd') or os.getcwd()
+    # Both readings, the command as written first: rewritten, it no longer shows that a text may be
+    # run through a substitution.
+    readings = dict.fromkeys((command, PROCESS_SUBSTITUTION.sub(AS_A_COMMAND, command)))
+    found: list[tuple[str, str | None, str]] = []
+    unclosed = False
+    moves: set[str] = set()
+    remote_moves: set[str] = set()
+    for text, via in dict.fromkeys(pair for reading in readings for pair in guard.texts(reading)):
+        pipelines = log_filter.pipelines(text, guard)
+        if pipelines is None:
+            unclosed = unclosed or crude_merge(text, guard, review)
+            continue
+        # What moves on the other machine sends no merge of this one elsewhere.
+        (remote_moves if via == guard.REMOTE else moves).update(moves_of(text, guard))
+        for stages in pipelines:
             for words, _ in stages:
-                found = found or merges(words, guard)
-    if found is None:
+                merge = merges(words, guard, review)
+                if merge is not None:
+                    found.append(merge)
+                    if via == guard.REMOTE:
+                        moves.add(via)
+    if guard.REMOTE in moves:
+        moves |= remote_moves
+    answers = (graphql_merge(reading, Path(cwd), guard, review) for reading in readings)
+    by_id = next((answer for answer in answers if answer is not None), None)
+    if not found and by_id is None and not unclosed:
         return 0
-    if os.environ.get('CLAUDE_CODE_REMOTE') != 'true':
-        decision, reason = 'ask', ASK
+    cloud = os.environ.get('CLAUDE_CODE_REMOTE') == 'true'
+    decision = 'deny' if cloud else 'ask'
+    if by_id is not None:
+        reason = NO_GRAPHQL if cloud else ASK
+        if by_id:
+            reason += f' {by_id}, so it may merge one.'
+    elif unclosed:
+        reason = UNCLOSED if cloud else ASK
     else:
-        decision, reason = 'deny', refusal(*found, event.get('cwd') or os.getcwd())
+        # A merge the command names twice is judged once.
+        reason = next(filter(None, (refusal(*merge, moves, cwd) for merge in dict.fromkeys(found))),
+                      None) if cloud else ASK
         if reason is None:
             return 0
     print(json.dumps({'hookSpecificOutput': {

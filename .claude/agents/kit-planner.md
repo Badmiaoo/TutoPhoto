@@ -29,3 +29,6 @@ Report, in this order:
   alone, with its files, its steps, its checks.
 - The choices that are the user's, each as a question.
 - What you assumed, and what you could not settle.
+
+The report is complete: the limit of five items a list, in `.claude/rules/style.md`, does not apply
+to it, since the session that reads it cannot see what you left out.

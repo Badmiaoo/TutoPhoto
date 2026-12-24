@@ -60,9 +60,9 @@ def main(argv: list[str]) -> int:
     print('These text files sit at no declared place:', file=sys.stderr)
     for path in stray:
         print(f'  {path}', file=sys.stderr)
-    print('Put what they hold where it belongs (.claude/rules/docs.md): a decision, an issue, the '
-          'state page, a page of docs/. A folder of content is declared with --allow <glob> in '
-          'the text-places hook of .pre-commit-config.yaml.', file=sys.stderr)
+    print('Put what they hold where it belongs (.claude/rules/docs.md): an issue, the state page, '
+          'a page of docs/. A folder of content is declared with --allow <glob> in the text-places '
+          'hook of .pre-commit-config.yaml.', file=sys.stderr)
     return 1
 
 
