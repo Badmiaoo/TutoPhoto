@@ -36,7 +36,7 @@ export class DiagnosticView {
 
   /**
    * `host` : l'élément `main` de la page. Le calque y est placé juste avant l'écran de revue : à z-index égal (1), celui-ci
-   * le couvre, et la bande de calcul, la ligne des problèmes et les messages de la scène passent au-dessus de lui
+   * le couvre, et la bande de calcul de la loupe, la ligne des problèmes et les messages de la scène passent au-dessus de lui
    * (style.css, .diagnostic-view ; relecture de la version 0.3.88, constat C4). À créer après l'autofocus : sa
    * préparation des os, au début de la phase des textures de rendu, reste ainsi hors de la part mesurée (constat C7).
    */
