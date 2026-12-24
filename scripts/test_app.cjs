@@ -203,8 +203,9 @@
 //   version 0.4.20) ;
 // - avec --photo, focus au clavier (issue #308) : pendant le compte du retardateur, le focus mis sur un autre bouton du
 //   panneau, puis sur la case « Sur trépied », que le calcul grise, et, dans le défi SIT-28, laissé sur « Déclencher »,
-//   grisé dès le compte, est sur « Revenir au viseur » à l'ouverture de l'écran de revue, et non sur la page ; témoin,
-//   un bouton de l'en-tête, jamais grisé, le garde, sauf si l'écran de revue le couvre ;
+//   grisé dès le compte, est sur « Revenir au viseur » à l'ouverture de l'écran de revue, et non sur la page ; de même
+//   quand la fenêtre « Aperçu », ouverte pendant le compte, est fermée pendant le calcul (issue #366) ; témoin, un bouton
+//   de l'en-tête, jamais grisé, le garde, sauf si l'écran de revue le couvre ;
 // - mise au point (MAP-04, MAP-05, MAP-09) : AF-S et point sélectif par défaut, comme le Z 6, lus juste après le
 //   chargement, avant tout réglage de la mise au point (constat INT-05 de l'audit, version 0.3.64) ; depuis AF-C en
 //   zone automatique, AF-S et point sélectif par la fenêtre « Mise au point » (étape « AF-S, zone L et AF-C ») ; en zone
@@ -3887,8 +3888,9 @@ async function runProfile(browser, name, base, say, report) {
       photo: true,
       // Issue #308 : le panneau et la case « Sur trépied » sont grisés pendant un calcul, et tout le compte du retardateur
       // dans le défi SIT-28 ; l'élément qui avait le focus le perdait, et il tombait sur la page. Seul « Déclencher », au
-      // départ d'un calcul, était suivi (version 0.4.7). f/22 sans aperçu : une photo rapide à calculer.
-      start: () => ({ exposureMode: "A", autoIso: true, aperture: 24, release: "timer", timerDelay: 2, previewDepthOfField: false, previewBalance: false }),
+      // départ d'un calcul, était suivi (version 0.4.7). f/22 sans aperçu : une photo rapide à calculer. Compte de 10 s : en
+      // rendu logiciel, celui de 2 s pouvait finir avant que le script ait déplacé le focus et l'ait relu.
+      start: () => ({ exposureMode: "A", autoIso: true, aperture: 24, release: "timer", timerDelay: 10, previewDepthOfField: false, previewBalance: false }),
       run: async () => {
         const active = () => page.evaluate(() => document.activeElement?.id || document.activeElement?.tagName || "rien");
         // Déclenche au clavier, déplace le focus pendant le compte, puis lit où il est une fois l'écran de revue ouvert.
@@ -3922,6 +3924,21 @@ async function runProfile(browser, name, base, say, report) {
         await page.click("#challenge-button");
         await page.check('#challenge-dialog input[name="challenge"][value="none"]');
         await page.click("#challenge-close");
+        // Issue #366 : la fenêtre « Aperçu », ouverte au clavier pendant le compte et fermée par Échap pendant le calcul, rend
+        // le focus à son bouton, grisé à ce moment. Pendant le calcul, les images sont trop rares pour l'attente par défaut de
+        // Playwright, d'où `polling`.
+        await page.evaluate(() => {
+          const greyed = () => !document.getElementById("progress").hidden && document.getElementById("preview-button").disabled;
+          document.getElementById("preview-dialog").addEventListener("close", () => (window.routineClosedGreyed = greyed()), { once: true });
+        });
+        const dialog = await shoot(async () => {
+          await page.focus("#preview-button");
+          await page.keyboard.press("Enter");
+          await page.waitForFunction(() => document.getElementById("preview-dialog").open, null, { timeout: 30000 });
+          await page.waitForFunction(() => !document.getElementById("progress").hidden, null, { polling: 20, timeout: 60000 });
+          await page.keyboard.press("Escape");
+        });
+        const computing = await page.evaluate(() => window.routineClosedGreyed === true);
         const said = (r) => `${r.during} pendant le compte, ${r.after} à l'écran de revue`;
         check(
           "focus au clavier : un autre bouton du panneau, grisé par le calcul, le rend à « Revenir au viseur » (issue #308)",
@@ -3932,6 +3949,11 @@ async function runProfile(browser, name, base, say, report) {
           "focus au clavier : la case « Sur trépied », grisée par le calcul, le rend à « Revenir au viseur » (issue #308)",
           tripod.during === "top-view-tripod" && tripod.after === "review-back",
           said(tripod),
+        );
+        check(
+          "focus au clavier : une fenêtre du panneau, fermée pendant le calcul, le rend à « Revenir au viseur » (issue #366)",
+          computing && dialog.after === "review-back",
+          `fenêtre fermée ${computing ? "pendant le" : "hors du"} calcul, ${dialog.after} à l'écran de revue`,
         );
         check(
           "focus au clavier, défi SIT-28 : « Déclencher », grisé dès le compte, le rend à « Revenir au viseur » (issue #308)",

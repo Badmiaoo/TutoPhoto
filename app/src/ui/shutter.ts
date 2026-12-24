@@ -160,8 +160,9 @@ export class Shutter {
   /**
    * Élément qui avait le focus quand il a été grisé, au départ d'un calcul ou du compte du retardateur (défi SIT-28) :
    * grisé, il le perd. L'écran de revue le donne alors à « Revenir au viseur » à son ouverture, et oublie l'élément
-   * (« Déclencher », version 0.4.7 ; tout le panneau et la case « Sur trépied », issue #308). Rien de tel après un clic
-   * de souris dans Safari, qui ne donne pas le focus à un bouton cliqué, ni après une loupe.
+   * (« Déclencher », version 0.4.7 ; tout le panneau et la case « Sur trépied », issue #308). De même quand une fenêtre
+   * fermée pendant le calcul ne peut pas rendre le focus à son bouton, grisé (issue #366). Rien de tel après un clic de
+   * souris dans Safari, qui ne donne pas le focus à un bouton cliqué, ni après une loupe.
    */
   private refocusFrom: Element | null = null;
   /** Contexte WebGL perdu, et nombre de pertes depuis l'ouverture (relecture du Sujet 10). */
@@ -957,9 +958,9 @@ export class Shutter {
    * chaque changement de taille de la fenêtre : tourné, un téléphone peut passer d'une mise en page à l'autre.
    */
   /**
-   * Focus tombé sur la page pendant que l'écran de revue couvre tout l'écran (une fenêtre fermée dont le bouton
-   * d'ouverture, dans le panneau, est devenu inerte) : il passe à « Revenir au viseur » (contrôle final de la version
-   * 0.4.10, F9).
+   * Focus tombé sur la page à la fermeture d'une fenêtre dont le bouton d'ouverture, dans le panneau, ne peut pas le
+   * reprendre. Inerte, sous l'écran de revue qui couvre tout l'écran : le focus passe à « Revenir au viseur » (contrôle
+   * final de la version 0.4.10, F9). Grisé par un calcul : il y passera à l'ouverture de l'écran de revue (issue #366).
    */
   keepFocusInReview(): void {
     // À l'événement « close », le focus peut être encore sur un élément de la fenêtre fermée ; il tombe sur la page
@@ -967,7 +968,9 @@ export class Shutter {
     const active = document.activeElement;
     const dialog = active?.closest("dialog");
     const stranded = active === null || active === document.body || (dialog !== null && dialog !== undefined && !dialog.open);
-    if (this.el.canvas.inert && stranded) this.el.reviewBack.focus({ preventScroll: true });
+    if (!stranded) return;
+    if (this.el.canvas.inert) this.el.reviewBack.focus({ preventScroll: true });
+    else if (!this.panel.isEnabled()) this.refocusFrom = active ?? document.body;
   }
 
   private updateCovered(): void {
