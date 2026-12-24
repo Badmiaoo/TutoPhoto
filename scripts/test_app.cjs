@@ -3892,18 +3892,25 @@ async function runProfile(browser, name, base, say, report) {
       // rendu logiciel, celui de 2 s pouvait finir avant que le script ait déplacé le focus et l'ait relu.
       start: () => ({ exposureMode: "A", autoIso: true, aperture: 24, release: "timer", timerDelay: 10, previewDepthOfField: false, previewBalance: false }),
       run: async () => {
-        const active = () => page.evaluate(() => document.activeElement?.id || document.activeElement?.tagName || "rien");
+        // Un lien de fiche n'a pas d'identifiant : il est nommé par sa fiche.
+        const active = () => page.evaluate(() => document.activeElement?.id || document.activeElement?.dataset.fiche || document.activeElement?.tagName || "rien");
         // Déclenche au clavier, déplace le focus pendant le compte, puis lit où il est une fois l'écran de revue ouvert.
-        const shoot = async (move) => {
+        // L'écran de revue de la photo d'avant peut rester ouvert : la nouvelle se reconnaît à l'adresse de son image.
+        const shoot = async (move, then = async () => page.evaluate(() => document.getElementById("review-back").click())) => {
+          const before = await page.evaluate(() => document.getElementById("review-image").src);
           await page.focus("#shutter-button");
           await page.keyboard.press("Enter");
           await page.waitForFunction(() => /\d s$/.test(document.getElementById("shutter-button").textContent), null, { timeout: 30000 });
           await move();
           const during = await active();
-          await page.waitForFunction(() => !document.getElementById("review").hidden && document.getElementById("progress").hidden && !document.getElementById("review-bulletin").hidden, null, { timeout: 300000 });
+          await page.waitForFunction(
+            (src) => document.getElementById("review-image").src !== src && !document.getElementById("review").hidden && document.getElementById("progress").hidden && !document.getElementById("review-bulletin").hidden,
+            before,
+            { timeout: 300000 },
+          );
           await page.waitForTimeout(300);
           const after = await active();
-          await page.evaluate(() => document.getElementById("review-back").click());
+          await then();
           return { during, after };
         };
         const panel = await shoot(() => page.keyboard.press("Shift+Tab"));
@@ -3939,6 +3946,55 @@ async function runProfile(browser, name, base, say, report) {
           await page.keyboard.press("Escape");
         });
         const computing = await page.evaluate(() => window.routineClosedGreyed === true);
+        // Issue #372 : la photo suivante refait le bulletin, et le lien de fiche qui avait le focus disparaît, ou n'est plus là
+        // pour le reprendre à la fermeture de sa fiche. Sur téléphone, l'écran de revue ouvert couvre « Déclencher ».
+        let link = null;
+        let ficheOpen = false;
+        let ficheClosed = "";
+        // Témoins, l'écran de revue ouvert : la fenêtre « Aperçu » rend le focus à son bouton, ou à la page si elle a été
+        // ouverte sans qu'il ait le focus, comme à la souris dans Safari.
+        const witness = { button: "", page: "" };
+        if (!covers) {
+          await page.click("#challenge-button");
+          await page.check('#challenge-dialog input[name="challenge"][value="SIT-01"]');
+          await page.click("#challenge-close");
+          const preview = async (open) => {
+            await open();
+            await page.waitForFunction(() => document.getElementById("preview-dialog").open, null, { timeout: 30000 });
+            await page.keyboard.press("Escape");
+            await page.waitForFunction(() => !document.getElementById("preview-dialog").open, null, { timeout: 30000 });
+            await page.waitForTimeout(300);
+            return active();
+          };
+          await shoot(async () => undefined, async () => {
+            witness.button = await preview(async () => {
+              await page.focus("#preview-button");
+              await page.keyboard.press("Enter");
+            });
+            witness.page = await preview(() =>
+              page.evaluate(() => {
+                document.activeElement.blur();
+                document.getElementById("preview-button").click();
+              }),
+            );
+          });
+          link = await shoot(() => page.focus("#review-bulletin [data-fiche]"), async () => undefined);
+          await shoot(async () => {
+            await page.focus("#review-bulletin [data-fiche]");
+            await page.keyboard.press("Enter");
+            await page.waitForFunction(() => document.getElementById("fiche-dialog").open, null, { timeout: 30000 });
+          }, async () => {
+            ficheOpen = await page.evaluate(() => document.getElementById("fiche-dialog").open);
+            await page.keyboard.press("Escape");
+            await page.waitForFunction(() => !document.getElementById("fiche-dialog").open, null, { timeout: 30000 });
+            await page.waitForTimeout(300);
+            ficheClosed = await active();
+            await page.evaluate(() => document.getElementById("review-back").click());
+          });
+          await page.click("#challenge-button");
+          await page.check('#challenge-dialog input[name="challenge"][value="none"]');
+          await page.click("#challenge-close");
+        }
         const said = (r) => `${r.during} pendant le compte, ${r.after} à l'écran de revue`;
         check(
           "focus au clavier : un autre bouton du panneau, grisé par le calcul, le rend à « Revenir au viseur » (issue #308)",
@@ -3955,6 +4011,23 @@ async function runProfile(browser, name, base, say, report) {
           computing && dialog.after === "review-back",
           `fenêtre fermée ${computing ? "pendant le" : "hors du"} calcul, ${dialog.after} à l'écran de revue`,
         );
+        if (!covers) {
+          check(
+            "focus au clavier : un lien de fiche du bulletin, refait par la photo suivante, le rend à « Revenir au viseur » (issue #372)",
+            /^[A-Z]+-\d+$/.test(link.during) && link.after === "review-back",
+            said(link),
+          );
+          check(
+            "focus au clavier : une fiche ouverte depuis le bulletin, fermée après la photo suivante, le rend à « Revenir au viseur » (issue #372)",
+            ficheOpen && ficheClosed === "review-back",
+            `fiche ${ficheOpen ? "ouverte" : "fermée"} à l'arrivée de la photo, ${ficheClosed} après sa fermeture`,
+          );
+          check(
+            "focus au clavier : témoin, une autre fenêtre fermée à côté de l'écran de revue ne donne pas le focus à « Revenir au viseur »",
+            witness.button === "preview-button" && witness.page === "BODY",
+            `${witness.button} après une ouverture au clavier, ${witness.page} après une ouverture sans focus`,
+          );
+        }
         check(
           "focus au clavier, défi SIT-28 : « Déclencher », grisé dès le compte, le rend à « Revenir au viseur » (issue #308)",
           alone.after === "review-back",

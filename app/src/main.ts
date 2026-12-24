@@ -265,7 +265,7 @@ creditsButton.addEventListener("click", () => openDialog(creditsDialog));
 // devenu inerte : il va à « Revenir au viseur » (contrôle final de la version 0.4.10, F9).
 for (const dialog of document.querySelectorAll("dialog")) {
   closeOnBackdrop(dialog);
-  dialog.addEventListener("close", () => shutter?.keepFocusInReview());
+  dialog.addEventListener("close", () => shutter?.keepFocusInReview(dialog.id === "fiche-dialog"));
 }
 // Fiches ouvertes par-dessus le simulateur (bulletin, fenêtre « Défis ») : indépendant de la scène 3D.
 ficheDialog = new FicheDialog(
