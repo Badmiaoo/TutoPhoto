@@ -12,6 +12,19 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.1.23] - 2026-12-24
+
+Au clavier, le focus ne se perd plus quand la photo suivante refait le bulletin (issue #372).
+
+### Corrigé
+
+- `app/src/ui/shutter.ts` : sur ordinateur, le focus mis sur un lien de fiche du bulletin pendant le compte du retardateur tombait sur la page à l'arrivée de la nouvelle photo, parce que ce lien disparaît avec l'ancien bulletin. Il passe maintenant à « Revenir au viseur ».
+- De même quand la fiche ouverte depuis ce lien ne se ferme qu'après l'arrivée de la photo : elle ne trouvait plus le lien à qui rendre le focus.
+
+### Ajouté
+
+- L'étape `focus-clavier` joue ces deux cas sur ordinateur : en échec sans la correction, réussis avec elle (Chromium ; ni Safari ni Firefox). Sur téléphone, l'écran de revue ouvert couvre « Déclencher » : ils ne s'y jouent pas.
+
 ## [1.1.22] - 2026-12-24
 
 Au clavier, le focus ne se perd plus quand une fenêtre du panneau se ferme pendant le calcul d'une photo (issue #366).
@@ -6088,6 +6101,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.1.23]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.22...v1.1.23
 [1.1.22]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.21...v1.1.22
 [1.1.21]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.20...v1.1.21
 [1.1.20]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.19...v1.1.20

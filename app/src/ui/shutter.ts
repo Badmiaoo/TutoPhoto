@@ -733,10 +733,14 @@ export class Shutter {
     return { min: Math.hypot(nx, nz, dy), max: Math.hypot(fx, fz, dy) };
   }
 
-  /** Bulletin de la vue affichée, sous la légende. */
+  /**
+   * Bulletin de la vue affichée, sous la légende. Sa liste est refaite : le lien de fiche qui avait le focus disparaît, et
+   * le focus passe à « Revenir au viseur », comme dans keepFocus (issue #372).
+   */
   private showBulletin(): void {
     const shot = this.displayed();
     if (!shot) return;
+    const hadFocus = this.el.reviewBulletin.contains(document.activeElement);
     renderBulletin(this.el.reviewBulletin, shot.bulletin, {
       exposureOffset: Math.log2(shot.settings.exposure),
       focusDistance: shot.photo.focusDistance,
@@ -744,6 +748,7 @@ export class Shutter {
       longSideMm: Math.max(shot.settings.body.sensorWidthMm, shot.settings.body.sensorHeightMm),
       names: this.description.names,
     });
+    if (hadFocus) this.el.reviewBack.focus({ preventScroll: true });
   }
 
   /**
@@ -958,9 +963,10 @@ export class Shutter {
    * chaque changement de taille de la fenêtre : tourné, un téléphone peut passer d'une mise en page à l'autre.
    */
   /**
-   * Focus tombé sur la page à la fermeture d'une fenêtre dont le bouton d'ouverture, dans le panneau, ne peut pas le
-   * reprendre. Inerte, sous l'écran de revue qui couvre tout l'écran : le focus passe à « Revenir au viseur » (contrôle
-   * final de la version 0.4.10, F9). Grisé par un calcul : il y passera à l'ouverture de l'écran de revue (issue #366).
+   * Focus tombé sur la page à la fermeture d'une fenêtre dont le bouton d'ouverture ne peut pas le reprendre. Inerte,
+   * sous l'écran de revue qui couvre tout l'écran : le focus passe à « Revenir au viseur » (contrôle final de la version
+   * 0.4.10, F9). Grisé par un calcul : il y passera à l'ouverture de l'écran de revue (issue #366). Disparu, un lien de
+   * fiche du bulletin que la photo suivante a refait : il y passe aussi (issue #372).
    */
   keepFocusInReview(): void {
     // À l'événement « close », le focus peut être encore sur un élément de la fenêtre fermée ; il tombe sur la page
@@ -971,6 +977,7 @@ export class Shutter {
     if (!stranded) return;
     if (this.el.canvas.inert) this.el.reviewBack.focus({ preventScroll: true });
     else if (!this.panel.isEnabled()) this.refocusFrom = active ?? document.body;
+    else if (!this.el.review.hidden) this.el.reviewBack.focus({ preventScroll: true });
   }
 
   private updateCovered(): void {
