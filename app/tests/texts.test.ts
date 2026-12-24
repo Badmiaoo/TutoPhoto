@@ -42,3 +42,16 @@ test("noms de Sony (version 1.0.128) : ceux du manuel de l'A6000, et ce qui rest
   setNameBrand("canon");
   assert.equal(t("releaseSingle"), "Vue par vue");
 });
+
+test("note de l'aperçu : les réglages des trois boîtiers du simulateur, sous leur nom français, quelle que soit la marque", () => {
+  for (const brand of ["canon", "nikon", "sony"] as const) {
+    setNameBrand(brand);
+    const named = t("previewNote").match(/L'EOS.*?(?= proposent)/)?.[0];
+    assert.equal(
+      named,
+      "L'EOS\u00a0R50 («\u00a0Afficher simulation\u00a0»), le Sony A6000 («\u00a0Affichage Live View\u00a0») et le Nikon Z 6 (réglage d8, «\u00a0Appliquer réglages à visée écran\u00a0»)",
+      brand,
+    );
+  }
+  setNameBrand("canon");
+});

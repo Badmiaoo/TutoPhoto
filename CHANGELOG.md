@@ -12,6 +12,18 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.1.17] - 2026-12-24
+
+La note de la fenêtre « Aperçu » du simulateur nomme le Sony A6000, le Sony du simulateur, à la place de l'A7 III, qui n'y est plus depuis la version 0.3.80 (issue #312).
+
+### Corrigé
+
+- `app/src/texts.ts`, `previewNote` : l'A6000 a le même réglage, sous le même nom français, « Affichage Live View » ; page du manuel d'aide de Sony relue le 24 décembre 2026. Un test rapide contrôle les trois boîtiers et les trois réglages que cite la note, pour chaque marque affichée.
+
+### Modifié
+
+- `data/sources.yaml` : l'entrée de cette page pour l'A6000 remplace celle de l'A7 III, qui n'est plus citée.
+
 ## [1.1.16] - 2026-12-24
 
 Le paquet claude-kit passe de la version 0.20.0 à la 0.34.0. Rien ne change pour qui utilise le simulateur.
@@ -6026,6 +6038,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.1.17]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.16...v1.1.17
 [1.1.16]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.15...v1.1.16
 [1.1.15]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.14...v1.1.15
 [1.1.14]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.13...v1.1.14
