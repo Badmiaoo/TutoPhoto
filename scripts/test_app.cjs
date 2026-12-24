@@ -201,6 +201,10 @@
 //   mesurée à l'œil de son instant, que l'animation de Sophia déplace : la légende de chacune nomme l'œil, les deux
 //   points visés diffèrent, la valeur de chacune se relit sur sa photo, et les deux valeurs diffèrent (Sujet 50,
 //   version 0.4.20) ;
+// - avec --photo, focus au clavier (issue #308) : pendant le compte du retardateur, le focus mis sur un autre bouton du
+//   panneau, puis sur la case « Sur trépied », que le calcul grise, et, dans le défi SIT-28, laissé sur « Déclencher »,
+//   grisé dès le compte, est sur « Revenir au viseur » à l'ouverture de l'écran de revue, et non sur la page ; témoin,
+//   un bouton de l'en-tête, jamais grisé, le garde, sauf si l'écran de revue le couvre ;
 // - mise au point (MAP-04, MAP-05, MAP-09) : AF-S et point sélectif par défaut, comme le Z 6, lus juste après le
 //   chargement, avant tout réglage de la mise au point (constat INT-05 de l'audit, version 0.3.64) ; depuis AF-C en
 //   zone automatique, AF-S et point sélectif par la fenêtre « Mise au point » (étape « AF-S, zone L et AF-C ») ; en zone
@@ -3873,6 +3877,71 @@ async function runProfile(browser, name, base, say, report) {
           "après la rafale : un glissé sur le viseur tourne l'appareil (commandes rattachées après le calcul)",
           Number.isFinite(yawRest) && Math.abs(yawDragged - yawRest) > 0.01,
           `glissé de 120 px sur le viseur ; orientation de l'appareil (vue de dessus) : ${yawRest.toFixed(5)} rad avant, ${yawDragged.toFixed(5)} rad après, écart de ${(yawDragged - yawRest).toFixed(5)} rad`,
+        );
+      },
+    },
+    {
+      id: "focus-clavier",
+      name: "focus au clavier pendant un calcul",
+      simulator: true,
+      photo: true,
+      // Issue #308 : le panneau et la case « Sur trépied » sont grisés pendant un calcul, et tout le compte du retardateur
+      // dans le défi SIT-28 ; l'élément qui avait le focus le perdait, et il tombait sur la page. Seul « Déclencher », au
+      // départ d'un calcul, était suivi (version 0.4.7). f/22 sans aperçu : une photo rapide à calculer.
+      start: () => ({ exposureMode: "A", autoIso: true, aperture: 24, release: "timer", timerDelay: 2, previewDepthOfField: false, previewBalance: false }),
+      run: async () => {
+        const active = () => page.evaluate(() => document.activeElement?.id || document.activeElement?.tagName || "rien");
+        // Déclenche au clavier, déplace le focus pendant le compte, puis lit où il est une fois l'écran de revue ouvert.
+        const shoot = async (move) => {
+          await page.focus("#shutter-button");
+          await page.keyboard.press("Enter");
+          await page.waitForFunction(() => /\d s$/.test(document.getElementById("shutter-button").textContent), null, { timeout: 30000 });
+          await move();
+          const during = await active();
+          await page.waitForFunction(() => !document.getElementById("review").hidden && document.getElementById("progress").hidden && !document.getElementById("review-bulletin").hidden, null, { timeout: 300000 });
+          await page.waitForTimeout(300);
+          const after = await active();
+          await page.evaluate(() => document.getElementById("review-back").click());
+          return { during, after };
+        };
+        const panel = await shoot(() => page.keyboard.press("Shift+Tab"));
+        const tripod = await shoot(() => page.focus("#top-view-tripod"));
+        const header = await shoot(() => page.focus("#challenge-button"));
+        // Sur téléphone, l'écran de revue couvre l'en-tête, rendu inerte : le focus passe alors à « Revenir au viseur ».
+        const covers = await page.evaluate(() => {
+          const review = document.getElementById("review");
+          review.hidden = false;
+          const fixed = getComputedStyle(review).position === "fixed";
+          review.hidden = true;
+          return fixed;
+        });
+        await page.click("#challenge-button");
+        await page.check('#challenge-dialog input[name="challenge"][value="SIT-28"]');
+        await page.click("#challenge-close");
+        const alone = await shoot(async () => undefined);
+        await page.click("#challenge-button");
+        await page.check('#challenge-dialog input[name="challenge"][value="none"]');
+        await page.click("#challenge-close");
+        const said = (r) => `${r.during} pendant le compte, ${r.after} à l'écran de revue`;
+        check(
+          "focus au clavier : un autre bouton du panneau, grisé par le calcul, le rend à « Revenir au viseur » (issue #308)",
+          panel.during === "loupe-button" && panel.after === "review-back",
+          said(panel),
+        );
+        check(
+          "focus au clavier : la case « Sur trépied », grisée par le calcul, le rend à « Revenir au viseur » (issue #308)",
+          tripod.during === "top-view-tripod" && tripod.after === "review-back",
+          said(tripod),
+        );
+        check(
+          "focus au clavier, défi SIT-28 : « Déclencher », grisé dès le compte, le rend à « Revenir au viseur » (issue #308)",
+          alone.after === "review-back",
+          said(alone),
+        );
+        check(
+          "focus au clavier : témoin, un bouton de l'en-tête, jamais grisé, garde le focus tant que l'écran de revue ne le couvre pas",
+          header.during === "challenge-button" && header.after === (covers ? "review-back" : "challenge-button"),
+          `${said(header)} ; écran de revue ${covers ? "sur tout l'écran" : "à côté de l'en-tête"}`,
         );
       },
     },
