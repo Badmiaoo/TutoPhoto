@@ -12,6 +12,15 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.1.31] - 2026-12-25
+
+Le paquet claude-kit passe de la version 0.39.1 à la 0.40.0. Rien ne change pour qui utilise le simulateur.
+
+### Modifié
+
+- Une chaîne `/kit-maintaining` arrivée à la limite de sessions ouvertes attend qu'une place se libère, au lieu de s'arrêter : elle donne une fois la limite et les titres des sessions ouvertes, puis vérifie toutes les 55 minutes. Taper `/kit-maintaining` fait vérifier tout de suite, `stop` arrête l'attente.
+- Une chaîne qui attend ne compte pas pour les autres sessions : la liste peut montrer plus de six sessions ouvertes. Une chaîne déjà en cours garde la version avec laquelle elle a démarré.
+
 ## [1.1.30] - 2026-12-25
 
 Le paquet claude-kit passe de la version 0.38.0 à la 0.39.1. Rien ne change pour qui utilise le simulateur.
@@ -6178,6 +6187,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.1.31]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.30...v1.1.31
 [1.1.30]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.29...v1.1.30
 [1.1.29]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.28...v1.1.29
 [1.1.28]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.27...v1.1.28
