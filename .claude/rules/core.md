@@ -19,7 +19,7 @@ rules name another language. If a request breaks a rule here, name the rule and 
 - Before a command that can drop work (`reset --hard`, `checkout` or `restore` of paths, `clean`,
   `branch -D` or `-f`, `rebase`, a force-push, `pull` without `--ff-only`), check what it would
   lose (status, stashes, unpushed commits); if any of it exists nowhere else, say what and wait
-  for the user's go.
+  for the user's go. In the cloud only a force-push needs it: commit or stash needed work first.
 - Before a write beyond your working tree (an infrastructure command that changes state, a cloud
   call that creates, changes, deletes or invokes, an API write, an issue, a comment, a message),
   read the target's current state and check the account or workspace. Show the plan, diff or exact
@@ -91,9 +91,8 @@ rules name another language. If a request breaks a rule here, name the rule and 
 - Filter a run whose result line is enough (tests, linters); give a subagent one whose output
   needs reading (wide searches, a plan no apply follows). It returns counts, each failure and
   what a plan replaces or destroys.
-- Give each subagent or session the model your instructions set for its role (analysis, plans and
-  reviews; executing a written plan; small tool tasks), else the session's; each
-  model keeps its own cache, so a new model means a new session.
+- Give each subagent or session the model your instructions set for its role, else the session's;
+  each model keeps its own cache, so a new model means a new session.
 - Before calling done a change of yours to several files that could break something, have it
   reviewed in a fresh context that loads the project's instructions (not Explore or Plan), from
   the diff and the acceptance criteria: one full review, more only if the user asks.

@@ -12,6 +12,17 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.1.32] - 2026-12-25
+
+Le paquet claude-kit passe de la version 0.40.0 à la 0.42.1. Rien ne change pour qui utilise le simulateur.
+
+### Modifié
+
+- Dans une session cloud, le garde git ne demande plus rien pour le git local : `reset --hard`, `checkout` ou `restore` de chemins, `clean` et `branch -D` passent sans question. Une session peut donc jeter par erreur son propre travail non commité sans prévenir.
+- Dans une session cloud, la suppression d'une branche ou d'un tag sur le dépôt distant est désormais refusée, avec la raison, au lieu d'être demandée.
+- Dans une session cloud, il ne demande plus rien avant le push simple d'une branche que la même commande crée, ni avant un essai à blanc (`--dry-run` ou `-n` en premier). Un push forcé et un tag demandent toujours ; un push sur la branche principale reste refusé.
+- Le garde git lit les options d'une commande comme git, et le garde du relecteur en lecture seule juge une option quelle que soit son écriture : il refuse quelques formes de plus qui écrivent ou exécutent, et laisse passer des lectures qu'il refusait à tort.
+
 ## [1.1.31] - 2026-12-25
 
 Le paquet claude-kit passe de la version 0.39.1 à la 0.40.0. Rien ne change pour qui utilise le simulateur.
@@ -6187,6 +6198,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.1.32]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.31...v1.1.32
 [1.1.31]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.30...v1.1.31
 [1.1.30]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.29...v1.1.30
 [1.1.29]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.28...v1.1.29

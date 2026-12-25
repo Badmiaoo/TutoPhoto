@@ -22,14 +22,19 @@ before it too. A git alias or a script that
 pushes stays out of its sight. It denies, with the form to use instead, a push that `git -C`, `--git-dir` or
 `GIT_DIR` takes to another place, so that it is judged where it runs; it denies `git add -p` (no terminal: it
 stages blind) and a push with `--no-verify`; it refuses a push to the default branch and asks before any other push,
-except, in a cloud session, a plain push of the branch the session is on or of branches that the clone knows, unless
-`xargs` adds to it words that this hook cannot read. A variable in a push is read when the command writes its value
+except, in a cloud session, a plain push of the branch the session is on, of branches that the clone knows or that
+the command creates with `checkout -b` or `switch -c` (to a remote of the clone, and a `claude/` one unless the clone
+records the default branch), and a dry run whose first word says so, unless `xargs` adds to it words that this hook
+cannot read. In a cloud session, it also refuses a deletion on the remote,
+which the proxy of the session rejects. A variable in a push is read when the command writes its value
 once, before anything else can change it. Only the other machine knows the branch of a push that `ssh` runs: one that
 names the default branch is refused, any other is asked about, with a `-C` or in a cloud session too. It
 asks before a commit message that skips CI, and refuses one that carries the proof of the checks. The
 permission rules allow the local forms that can throw work away (`reset --hard`, `clean`, `checkout` and
-`restore` of paths, `branch -D`): it asks before one of them when uncommitted changes, untracked files or
-commits no other ref holds would go, and stays silent when nothing would, or when `ssh` runs it. It counts them
+`restore` of paths, `branch -D`): outside a cloud session, it asks before one of them when uncommitted changes,
+untracked files or commits no other ref holds would go, and stays silent when nothing would, or when `ssh` runs
+it. In a cloud session it says nothing of them: the work there is the session's own, and nobody is there to
+answer. It counts them
 where the command stands and in the repository that `--git-dir`, `--work-tree`, `GIT_DIR` or `GIT_WORK_TREE` names,
 the last value of a variable that the command sets for others, as by `export`, included. To count
 them in another repository than the one it is installed in, it has git leave aside the filters, the hooks,
@@ -2722,13 +2727,19 @@ def _run_pre_commit(root: Path, paths: list[str]) -> int:
     return 0
 
 
+def _names(arg: str, *options: str) -> bool:
+    """Whether `arg` is one of the long `options`, whole or cut short as git reads it, its value after `=` aside."""
+    name = arg.partition('=')[0]
+    return len(name) > 2 and any(option.startswith(name) for option in options)
+
+
 def _arg_given(args: list[str], long: str, short: str = '') -> bool:
     """Whether the options before any `--` hold `long`, or the short flag `short` alone or in a
     cluster such as `-Ap`."""
     for arg in args:
         if arg == '--':
             return False
-        if arg == long or (short and re.fullmatch(r'-[a-zA-Z]*' + short + r'[a-zA-Z]*', arg)):
+        if _names(arg, long) or (short and re.fullmatch(r'-[a-zA-Z]*' + short + r'[a-zA-Z]*', arg)):
             return True
     return False
 
@@ -2766,7 +2777,7 @@ def _split_args(args: list[str],
             skip = False
         elif arg.startswith('-'):
             options.append(arg)
-            skip = arg in valued
+            skip = arg in valued or ('=' not in arg and _names(arg, *valued))
         else:
             words.append(arg)
     return options, words, paths
@@ -2849,6 +2860,11 @@ def _lost_work(subcommand: str, directory: Path, args: list[str], options_of_git
     short = ''.join(option[1:] for option in options if not option.startswith('--'))
     lost: list[str] = []
 
+    def given(long: str) -> bool:
+        return any(_names(option, long) for option in options)
+
+    patching = '-p' in flags or given('--patch')
+
     def look(*query: str) -> subprocess.CompletedProcess:
         """What git answers. Elsewhere, only a query that reads no file of the work tree goes this way."""
         return _git(directory, *options_of_git, *query, env=None if own else _starting_nothing())
@@ -2889,35 +2905,35 @@ def _lost_work(subcommand: str, directory: Path, args: list[str], options_of_git
         if count.isdigit() and count != '0':
             lost.append(f'{_plural(int(count), "commit")} that {holder}')
 
-    if subcommand == 'reset' and '--hard' in flags:
+    if subcommand == 'reset' and given('--hard'):
         uncommitted([], whole=True)
         target = words[0] if words else 'HEAD'
         commits(target, [f'{target}..HEAD', '--not', '--remotes'], 'no remote holds')
-    elif subcommand == 'clean' and there and 'n' not in short and '--dry-run' not in flags:
-        forced = 'f' in short or '--force' in flags or look(
+    elif subcommand == 'clean' and there and 'n' not in short and not given('--dry-run'):
+        forced = 'f' in short or given('--force') or look(
             'config', '--get', '--type=bool', 'clean.requireForce'
         ).stdout.strip() == 'false'
         would = told('clean', '--dry-run',
-                     *(arg for arg in args if arg not in ('-i', '--interactive'))) if forced else ''
+                     *(arg for arg in args if arg != '-i' and not _names(arg, '--interactive'))) if forced else ''
         removed = sum(line.startswith('Would remove ') for line in would.splitlines())
         if removed:
             lost.append(_plural(removed, 'untracked path'))
-    elif subcommand == 'checkout' and not {'-p', '--patch'} & flags:
+    elif subcommand == 'checkout' and not patching:
         is_commit = bool(words) and names_a_commit(words[0])
         # Paths after `--`, a first word that is no commit (`git checkout .`), or paths after one.
         targets = paths if paths is not None else words[1:] if is_commit else words
-        forced = '--force' in flags or any(re.match('-[^-bB]*f', option) for option in options)  # `-bf`: a branch
+        forced = given('--force') or any(re.match('-[^-bB]*f', option) for option in options)  # `-bf`: a branch
         if targets or forced:
             uncommitted(targets, whole=is_commit or not targets)
-    elif subcommand == 'restore' and not {'-p', '--patch'} & flags:
+    elif subcommand == 'restore' and not patching:
         letters = ''.join(option[1:].partition('s')[0] for option in options if not option.startswith('--'))
-        staged, worktree = 'S' in letters or '--staged' in flags, 'W' in letters or '--worktree' in flags
+        staged, worktree = 'S' in letters or given('--staged'), 'W' in letters or given('--worktree')
         source = any(re.match('-[a-zA-Z]*s|--so', option) for option in options)
         targets = paths if paths is not None else words
         if targets and (worktree or not staged):  # --staged alone unstages: the content stays
             uncommitted(targets, whole=staged or source)
     elif subcommand == 'branch' and ('D' in short or (
-            ('d' in short or '--delete' in flags) and ('f' in short or '--force' in flags))):
+            ('d' in short or given('--delete')) and ('f' in short or given('--force')))):
         for name in words:
             commits(f'refs/heads/{name}', [f'refs/heads/{name}', '--not', f'--exclude=refs/heads/{name}', '--all'],
                     f'only `{name}` holds')
@@ -2925,7 +2941,7 @@ def _lost_work(subcommand: str, directory: Path, args: list[str], options_of_git
 
 
 # Options of `git push` that take their value as the next word.
-PUSH_VALUE_OPTIONS = {'-o', '--push-option', '--repo', '--receive-pack', '--exec'}
+PUSH_VALUE_OPTIONS = {'-o', '--push-option', '--repo', '--receive-pack', '--exec', '--recurse-submodules'}
 # Options that make a push more than an update of the named branches.
 PUSH_WIDE = {'--force', '--force-with-lease', '--force-if-includes', '--delete', '--tags',
              '--follow-tags', '--mirror', '--all', '--branches', '--prune'}
@@ -2933,6 +2949,9 @@ PUSH_WIDE = {'--force', '--force-with-lease', '--force-if-includes', '--delete',
 READABLE = re.compile(r'(?:[\w.@/-]+:)?(?:refs/heads/)?(?!refs/)[\w.@/#+-]+')
 FALLBACK_DEFAULT_BRANCHES = {'main', 'master'}
 PUSH_QUESTION = 'A push publishes the work: confirm the branch and the remote (kit-git-guard).'
+REFUSED_DELETION = ('Blocked: a cloud session cannot delete a branch or a tag on the remote, its proxy refuses it. '
+                    'Leave it and name it to the user: GitHub deletes a merged branch where the setting of the '
+                    'repository says so (git.md).')
 
 
 def _default_branches(directory: Path) -> set[str]:
@@ -2980,6 +2999,42 @@ def _with_values(args: list[str], values: dict[str, str]) -> list[str]:
     return given
 
 
+def _loop_values(text: str) -> dict[str, list[str]]:
+    """The words of each `for` of `text` whose variable nothing else there names, all of them plain text."""
+    values = {}
+    for words, _ in _all_segments(text):
+        read = _given_back(words)
+        start = _command_start(read)
+        if read[start:start + 1] != ['for'] or read[start + 2:start + 3] != ['in']:
+            continue
+        name, given = read[start + 1], read[start + 3:]
+        if not name.isidentifier() or not given:  # an empty `for` never runs: its variable keeps what it held
+            continue
+        unused = re.sub(rf'\$(?:{name}\b|\{{{name}\}})', '', text)
+        if len(re.findall(rf'(?<![\w-]){name}\b', unused)) == 1 and not any(map(EXPANDED.search, given)):
+            values[name] = given
+    return values
+
+
+def _is_dry_run(args: list[str], loops: dict[str, list[str]]) -> bool:
+    """Whether a push of `args` surely publishes nothing: `--dry-run` or `-n` comes first, where no option can take
+    it for its value, and no later word takes it back or pushes the submodules, with any value of `loops`."""
+    if not args or not (args[0] == '-n' or _names(args[0], '--dry-run')):
+        return False
+    names = [name for name in dict.fromkeys(a or b for arg in args for a, b in VARIABLE.findall(arg)) if name in loops]
+    if math.prod(len(loops[name]) for name in names) > MAX_VALUES:
+        return False
+    for chosen in product(*(loops[name] for name in names)):
+        words = _with_values(args, dict(zip(names, chosen)))
+        if any(map(EXPANDED.search, words)) or any(_names(word, '--no-dry-run') for word in words):
+            return False
+        for word, following in zip(words, [*words[1:], '']):
+            name, equals, value = word.partition('=')
+            if _names(name, '--recurse-submodules') and (value if equals else following) not in ('check', 'no'):
+                return False
+    return True
+
+
 def _knows_default_branch(directory: Path) -> bool:
     """Whether `_default_branches` tells the default branch rather than guesses it: a cloud clone does not record it."""
     names = _default_branches(directory)
@@ -2993,56 +3048,109 @@ def _knows_branch(directory: Path, remote: str, name: str) -> bool:
                for ref in (f'refs/heads/{name}', f'refs/remotes/{remote}/{name}'))
 
 
-def _push_targets(directory: Path, args: list[str], remote: bool) -> tuple[list[str], bool]:
-    """The branches a push updates, and whether it is a plain update of the current branch alone, or of
-    branches that the clone knows, in words that all read as written: no force, deletion or tags. The other
-    machine alone knows the current branch of a `remote` push: it comes as '', and that push is never plain."""
-    words, wide, skip = [], False, False
+# The options that make `checkout` or `switch` create a branch: the letter, last of a cluster, the name attached or
+# not, and the long forms.
+BRANCH_MAKERS = {'checkout': (re.compile(r'-[fmqt]*[bB](.*)'), ()),
+                 'switch': (re.compile(r'-[fmqt]*[cC](.*)'), ('--create', '--force-create'))}
+
+
+def _made_branch(subcommand: str, args: list[str]) -> str:
+    """The branch that `git <subcommand> <args>` creates, '' when it creates none that this reads."""
+    if subcommand not in BRANCH_MAKERS:
+        return ''
+    short, long = BRANCH_MAKERS[subcommand]
+    for arg, following in zip(args, [*args[1:], '']):
+        if arg == '--':
+            break
+        if cluster := short.fullmatch(arg):
+            return cluster[1] or following
+        name, equals, value = arg.partition('=')
+        if name != '--force' and _names(name, *long):
+            return value if equals else following
+    return ''
+
+
+def _resolves(directory: Path, name: str) -> bool:
+    return _git(directory, 'rev-parse', '--verify', '--quiet', name).returncode == 0
+
+
+def _push_targets(directory: Path, args: list[str], remote: bool,
+                  made: Collection[str] = ()) -> tuple[list[str], bool, bool]:
+    """The branches a push updates, whether it is a plain update of the current branch alone, or of
+    branches that the clone knows or that the command creates before it (`made`), in words that all read as written: no
+    force, deletion or tags, and whether it deletes on the remote. The other machine alone knows the current branch of a `remote` push: it comes as '',
+    and that push is never plain."""
+    words, deletes, skip = [], False, False
+    # `on-demand` and `only` push the commits of the submodules to their remotes too.
+    wide = any((value if equals else following) not in ('check', 'no')
+               for (name, equals, value), following in zip((arg.partition('=') for arg in args), [*args[1:], ''])
+               if _names(name, '--recurse-submodules'))
     for arg in args:
         if skip:
             skip = False
-        elif arg in PUSH_VALUE_OPTIONS:
+        elif arg in PUSH_VALUE_OPTIONS or ('=' not in arg and _names(arg, *PUSH_VALUE_OPTIONS)):
             skip = True
         elif arg.startswith('--'):
-            wide = wide or arg.split('=', 1)[0] in PUSH_WIDE
+            wide = wide or _names(arg, *PUSH_WIDE)
+            deletes = deletes or _names(arg, '--delete')
         elif arg.startswith('-') and len(arg) > 1:
+            letters, takes_value, value = arg[1:].partition('o')  # what follows `-o` is its value
             wide = wide or bool(set(arg[1:]) & {'f', 'd'})
+            deletes = deletes or 'd' in letters
+            skip = bool(takes_value) and not value
         else:
             words.append(arg)
     current = '' if remote else _git(directory, 'rev-parse', '--abbrev-ref', 'HEAD').stdout.strip()
-    targets = []
+    targets, renamed = [], set()  # `renamed` are fed by another name, which can be a tag
     for refspec in words[1:] or ['HEAD']:
         if refspec.startswith('+'):
             wide, refspec = True, refspec[1:]
         source, colon, destination = refspec.partition(':')
         if colon and not source:
-            wide = True  # `:branch` deletes it
+            wide = True
+            deletes = deletes or bool(destination)  # `:branch` deletes it, `:` alone pushes the matching ones
         name = destination or source
         targets.append(current if name in ('HEAD', '@') else name.removeprefix('refs/heads/'))
+        if source not in ('HEAD', '@') and source.removeprefix('refs/heads/') != targets[-1]:
+            renamed.add(targets[-1])
     if wide or remote:
-        return targets, False
+        return targets, False, deletes
     if all(target == current for target in targets):
-        return targets, True
-    return targets, (all(map(READABLE.fullmatch, args)) and _knows_default_branch(directory)
-                     and all(target == current or _knows_branch(directory, words[0], target) for target in targets))
+        return targets, True, deletes
+    # A name that means nothing yet can only push what the command creates, not a tag.
+    new = {target for target in set(targets) & set(made) - renamed if not _resolves(directory, target)}
+    if new and words[0] not in _git(directory, 'remote').stdout.split():
+        new = set()
+    # A cloud session names its own branches `claude/`. Any other new name may be the default, unless the clone records it.
+    recorded = _default_branches(directory) != FALLBACK_DEFAULT_BRANCHES
+    known = _knows_default_branch(directory)
+    plain = all(map(READABLE.fullmatch, args)) and all(
+        target == current or (target in new and (recorded or target.startswith('claude/')))
+        or (known and _knows_branch(directory, words[0], target)) for target in targets)
+    return targets, plain, deletes
 
 
 def judge(command: str, cwd: Path) -> tuple[list[str], list[str]]:
     """(denials, questions) for the git commands of `command`, of the shell strings in it and of
     the substitutions in its quoted words."""
     denials, questions = [], []
+    cloud = os.environ.get('CLAUDE_CODE_REMOTE') == 'true'
     found = placed_texts(command, cwd)
     exported = _exported(found)
     for text, via, here in found:
         calls = git_calls(text, here, remote=True, exported=exported)
-        settled = _settled_values(text) if any(call[0] == 'push' for call in calls) else {}
+        pushes = any(call[0] == 'push' for call in calls)
+        settled = _settled_values(text) if pushes else {}
+        loops = _loop_values(text) if pushes and cloud else {}
+        made: set[str] = set()  # the branches that the calls read so far create
         for subcommand, directories, args, moves, _, pairs in calls:
             remote = via == REMOTE or moves is None
             if remote:
                 moves = []  # a `cd` before the push would tell no more about that machine
             places = _existing(directories, cwd)
-            if subcommand == 'push':
+            if subcommand == 'push' or cloud and subcommand in BRANCH_MAKERS:  # a terminal counts what they drop
                 args = _with_values(args, settled)
+            made.add(_made_branch(subcommand, args))
             if moves and subcommand == 'push':
                 denials.append(_redirect(moves, subcommand, args))
             if subcommand in ('add', 'stage') and (_arg_given(args, '--patch', 'p')
@@ -3054,18 +3162,23 @@ def judge(command: str, cwd: Path) -> tuple[list[str], list[str]]:
                                'the remote. Fix what the hook reports, then push without it.')
             # A directory of the other machine names none here, even where one has its name.
             for where in ([here] if remote else places) if subcommand == 'push' and not moves else []:
-                targets, plain = _push_targets(where, args, remote)
+                targets, plain, deletes = _push_targets(where, args, remote, made)
                 protected = sorted(set(targets) & _default_branches(where))
                 if protected:
                     denials.append(f'Blocked: this pushes to the default branch `{protected[0]}`. '
                                    'Push your own branch and open a pull request instead '
                                    '(core.md, Confirm first).')
-                elif not (plain and os.environ.get('CLAUDE_CODE_REMOTE') == 'true'):
+                elif cloud and not remote and _is_dry_run(args, loops):
+                    continue
+                elif deletes and cloud and not remote:
+                    denials.append(REFUSED_DELETION)
+                elif not (plain and cloud):
                     questions.append(PUSH_QUESTION)
-            repositories = [*((where, ()) for where in places),
-                            *((where, options) for there, options in pairs for where in _existing((there,), cwd))]
-            for lost in filter(None, (_lost_work(subcommand, where, args, options)
-                                      for where, options in repositories if not remote)):
+            # Local work: a cloud session's is its own, and nobody there answers (core.md, Confirm first).
+            repositories = [] if cloud or remote else [
+                *((where, ()) for where in places),
+                *((where, options) for there, options in pairs for where in _existing((there,), cwd))]
+            for lost in filter(None, (_lost_work(subcommand, where, args, options) for where, options in repositories)):
                 questions.append(f'`git {subcommand}` would discard {lost}: confirm, or commit '
                                  'or stash it first (kit-git-guard).')
         # Words that `xargs` takes from elsewhere can name any branch, or force the push.
