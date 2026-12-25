@@ -109,6 +109,9 @@
 //   dedans et relâché sur lui ; à
 //   l'horizontale et à 320 × 664 px, l'écran de revue couvre tout l'écran, la photo y fait au moins 90 % de la largeur
 //   du cadre, et « Revenir au viseur » et « Enregistrer la photo » sont visibles sans le faire défiler ;
+//   à chaque taille, la bande « Calcul de la photo… » tient dans la fenêtre et ne couvre rien du viseur (issue #272), lue
+//   au départ d'un vrai calcul à 750 × 340 et 320 × 664 px, affichée à la main aux trois autres ; le même contrôle est
+//   fait sur la première photo de chaque profil ; avant le calcul, la bande n'est pas affichée ;
 // - la fiche SIT-05 a un bouton « Jouer le défi » (simulateur/?defi=SIT-05), et le simulateur ouvert à l'adresse
 //   simulateur?defi=SIT-06, sans la barre finale, ajoute la barre, montre la progression du chargement et a le
 //   défi SIT-06 choisi ; tout fichier compté par la progression est chargé par la scène (version 0.3.55) ; le
@@ -1285,6 +1288,59 @@ function layoutState() {
   return { main: main.h, mainW: main.w, frame: `${Math.round(frame.w)} × ${Math.round(frame.h)}`, frameW: frame.w, frameH: frame.h, shutter: `${shutter.x.toFixed(1)},${shutter.y.toFixed(1)},${shutter.w.toFixed(1)}×${shutter.h.toFixed(1)}`, faults };
 }
 
+/**
+ * Boxes of the « Calcul de la photo… » band and of what it must leave visible (issue #272), read in the page: kept in
+ * window.routineBand. With `wait`, read when the band next appears, at the start of a real computation, whatever its
+ * length; otherwise at once, the band shown by hand and hidden again (its place depends on the style sheet only).
+ */
+function readBand(wait) {
+  const band = document.getElementById("progress");
+  const read = () => {
+    const b = band.getBoundingClientRect();
+    const covered = (e) => {
+      const r = e.getBoundingClientRect();
+      const w = Math.min(b.right, r.right) - Math.max(b.left, r.left);
+      const h = Math.min(b.bottom, r.bottom) - Math.max(b.top, r.top);
+      return w > 0.5 && h > 0.5 ? Math.round(h) : 0;
+    };
+    window.routineBand = {
+      size: `${Math.round(b.width)} × ${Math.round(b.height)}`,
+      place: `${Math.round(b.left)}, ${Math.round(b.top)}`,
+      drawn: b.width > 0 && b.height > 0,
+      inWindow: b.left >= 0 && b.top >= 0 && b.right <= innerWidth && b.bottom <= innerHeight,
+      viewfinder: covered(document.querySelector("main")),
+      readout: covered(document.getElementById("af-badge")),
+      marker: covered(document.getElementById("focus-marker")),
+    };
+  };
+  window.routineBand = null;
+  // Nothing is computed yet: a style that sets `display` could leave the band on screen in spite of `hidden`. Read now,
+  // the review screen closed: open, the rules of the band are others.
+  window.routineBandIdle = getComputedStyle(band).display;
+  if (!wait) {
+    band.hidden = false;
+    read();
+    band.hidden = true;
+    return;
+  }
+  const observer = new MutationObserver(() => {
+    if (band.hidden) return;
+    observer.disconnect();
+    read();
+  });
+  observer.observe(band, { attributes: true, attributeFilter: ["hidden"] });
+}
+
+/** The band is whole in the window and off the viewfinder, so off the focus readout and the focus marker, and not drawn before (issue #272). */
+async function checkBand(page, check, label) {
+  const [b, idle] = await page.evaluate(() => [window.routineBand, window.routineBandIdle]);
+  check(
+    `${label}bande « Calcul de la photo… » entière dans la fenêtre et hors du viseur, absente hors d'un calcul (issue #272)`,
+    Boolean(b) && b.drawn && b.inWindow && b.viewfinder === 0 && idle === "none",
+    b ? `${idle === "none" ? "absente" : `affichée (${idle})`} avant le calcul ; bande de ${b.size} px en (${b.place}), ${b.inWindow ? "dans la fenêtre" : "hors de la fenêtre"} ; px de haut couverts : viseur ${b.viewfinder}, indicateur de mise au point ${b.readout}, repère ${b.marker}` : "bande jamais affichée",
+  );
+}
+
 async function checkPhoneLayout(browser, base, check) {
   const context = await browser.newContext({ ...devices["iPhone 14 landscape"] });
   const page = await context.newPage();
@@ -1378,9 +1434,11 @@ async function checkPhoneLayout(browser, base, check) {
   };
   const review = async (label) => {
     const before = await page.evaluate(layoutState);
+    await page.evaluate(readBand, true);
     await page.evaluate(() => document.getElementById("shutter-button").click());
     await page.waitForFunction(() => !document.getElementById("review").hidden && document.getElementById("progress").hidden && document.getElementById("review-image").complete, null, { timeout: 300000 });
     await page.waitForTimeout(400);
+    await checkBand(page, check, `${label} : `);
     const r = await page.evaluate(() => {
       const box = (id) => document.getElementById(id).getBoundingClientRect();
       const visible = (b) => b.top >= 0 && b.bottom <= innerHeight && b.left >= 0 && b.right <= innerWidth;
@@ -1445,6 +1503,11 @@ async function checkPhoneLayout(browser, base, check) {
       await page.waitForTimeout(400);
       const first = await cycle(label);
       check(`${label} : viseur assez grand (INT-04)`, first.main >= 0.35 * height, `${first.main.toFixed(1)} px de haut, fenêtre de ${height} px`);
+      // At 320 px, review() reads it below, on a real computation.
+      if (width !== 320) {
+        await page.evaluate(readBand, false);
+        await checkBand(page, check, `${label} : `);
+      }
       await overlays(label);
     }
     // Fenêtres (INT-20), à 320 × 664 px : « Fermer » visible sans faire défiler ; rouverte, la fenêtre est en haut ;
@@ -2477,8 +2540,10 @@ async function runProfile(browser, name, base, say, report) {
         const centreBox = await page.locator("#frame").boundingBox();
         await g.tap(centreBox.x + centreBox.width / 2, centreBox.y + centreBox.height / 2);
         await page.waitForTimeout(500);
+        await page.evaluate(readBand, true);
         await g.tapElement("#shutter-button");
         await page.waitForFunction(() => !document.getElementById("review").hidden && document.getElementById("review-image").complete, null, { timeout: 300000 });
+        await checkBand(page, check, "photo : ");
         const photo = await page.evaluate(() => {
           const img = document.getElementById("review-image");
           if (!img.naturalWidth) return { mean: 0, caption: document.getElementById("review-caption").textContent };
