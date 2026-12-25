@@ -8,10 +8,11 @@ The rules are in `CLAUDE.md` and the core; the steps before a commit are in skil
 - To fix someone else's pull request, create a branch from their up-to-date branch and open a pull request that targets their branch; push to their branch, or rewrite it, only with the user's explicit agreement.
 - An `origin` URL can embed a token: print `git remote -v` only through `sed -E 's#//[^@]*@#//#g'`.
 - `git add -p` does not work without a terminal: it stages blindly or nothing, with exit 0.
+- The git guard asks before a command that would lose local work (`reset --hard`, `clean`, `checkout` or `restore` of paths, `branch -D`) in a terminal only: in a cloud session, nothing stops it.
 
 ## Branches
 - A branch lives as long as its pull request: once merged, it is deleted. The repository does it at the merge when its setting says so (GitHub: Settings, General, "Automatically delete head branches"); Renovate deletes its own.
-- Where the setting is off, delete your merged branch in a terminal, `git push origin --delete <branch>`, once its pull request is merged: `gh pr list --state merged --head <branch>` tells it. A squash leaves the commits of the branch out of the default branch, so `git branch -r --merged` no longer lists it. A cloud session cannot, since the proxy refuses a branch deletion: it names the branch it leaves.
+- Where the setting is off, delete your merged branch in a terminal, `git push origin --delete <branch>`, once its pull request is merged: `gh pr list --state merged --head <branch>` tells it. A squash leaves the commits of the branch out of the default branch, so `git branch -r --merged` no longer lists it. A cloud session cannot, since the proxy refuses a branch deletion, and the git guard refuses it before: the session names the branch it leaves.
 - A branch whose pull request is not merged holds commits found nowhere else: it is not deleted without the user's go. The commits of a pull request, merged or closed, stay readable from it.
 
 ## pre-commit

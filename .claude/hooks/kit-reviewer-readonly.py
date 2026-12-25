@@ -18,6 +18,7 @@ import json
 import re
 import shlex
 import sys
+from collections.abc import Collection
 from pathlib import Path
 
 REVIEWER = 'kit-reviewer'
@@ -25,8 +26,7 @@ GIT_READS = {'status', 'diff', 'log', 'show', 'rev-parse', 'rev-list', 'ls-files
              'blame', 'describe', 'cat-file', 'merge-base', 'shortlog', 'grep', 'diff-tree',
              'name-rev', 'for-each-ref', 'show-ref', 'whatchanged', 'range-diff', 'fetch',
              'ls-remote', 'check-ignore'}
-API_BODY_FLAGS = {'-f', '-F', '--field', '--raw-field'}
-# What reads a file or a stream. sed, awk, find, sort, uniq, yq and rg can also write or run a
+# What reads a file or a stream. sed, awk, find, sort, uniq, yq, rg and file can also write or run a
 # command: `_reader_writes` refuses those forms.
 READERS = {'cat', 'head', 'tail', 'wc', 'ls', 'find', 'grep', 'rg', 'diff', 'sort', 'uniq', 'cut',
            'tr', 'jq', 'yq', 'stat', 'file', 'echo', 'printf', 'test', '[', 'sed', 'awk'}
@@ -72,40 +72,117 @@ def _api_writes(args: list[str]) -> bool:
     is given as GET, and a GraphQL document that holds a mutation writes whatever the method."""
     method, body = None, False
     for index, arg in enumerate(args):
+        cluster = _letters(arg, 'XFfHpqt')  # `-iXDELETE`, `-fbody=x`
         if arg == '--input' or arg.startswith('--input='):
             return True
-        if arg in API_BODY_FLAGS or arg.startswith(('--field=', '--raw-field=')):
+        if arg in ('--field', '--raw-field') or arg.startswith(('--field=', '--raw-field=')) or cluster[-1:] in ('f', 'F'):
             body = True
-        if arg in ('-X', '--method') and index + 1 < len(args):
+        attached = arg[len(cluster) + 1:].removeprefix('=') if cluster.endswith('X') else ''
+        if attached:
+            method = attached
+        elif (arg == '--method' or cluster.endswith('X')) and index + 1 < len(args):
             method = args[index + 1]
         elif arg.startswith('--method='):
             method = arg.split('=', 1)[1]
-        elif arg.startswith('-X') and len(arg) > 2:
-            method = arg[2:]
     if method is not None and method.upper() != 'GET':
         return True
-    if 'graphql' in args and any('mutation' in arg.lower() for arg in args):
+    # The document of `@file` cannot be read here.
+    if 'graphql' in args and any('mutation' in arg.lower() or '=@' in arg for arg in args):
         return True
     return body and method is None and 'graphql' not in args
 
 
-BRANCH_WRITES = {'-d', '-D', '--delete', '-m', '-M', '--move', '-c', '-C', '--copy', '-u',
-                 '--set-upstream-to', '--unset-upstream', '-f', '--force', '--edit-description'}
-BRANCH_LISTS = {'-l', '--list', '-a', '--all', '-r', '--remotes', '--show-current', '-v', '-vv',
+# The short letters and the long options that write, and those with which a name given to `branch` or `tag` is a
+# pattern to list. With `-v`, `--sort` or `--format` alone, git creates that name.
+BRANCH_WRITES = ('dDmMcCuf', ('--delete', '--move', '--copy', '--set-upstream-to', '--unset-upstream', '--force',
+                              '--edit-description'))
+BRANCH_LISTS = {'-l', '--list', '-a', '--all', '-r', '--remotes', '--show-current',
                 '--contains', '--no-contains', '--merged', '--no-merged', '--points-at'}
 CONFIG_READS = {'--get', '--get-all', '--get-regexp', '--get-urlmatch', '-l', '--list'}
-TAG_WRITES = {'-a', '-s', '-u', '-d', '--delete', '-f', '--force', '-m', '-F', '--annotate', '--sign',
-              '--file', '--message', '-v', '--verify'}
-TAG_LISTS = {'-l', '--list', '-n', '--contains', '--no-contains', '--merged', '--no-merged',
-             '--points-at', '--sort', '--format', '--column'}
+TAG_WRITES = ('asudfmFve', ('--delete', '--force', '--annotate', '--sign', '--file', '--message', '--verify',
+                            '--local-user', '--edit', '--cleanup', '--trailer'))
+TAG_LISTS = {'-l', '--list', '-n', '--contains', '--no-contains', '--merged', '--no-merged', '--points-at'}
+# Their value may be the next word, which is then no name and no option.
+LISTING_VALUES = ('--sort', '--format')
+# What takes a pattern to search for in `git log` and `git diff`.
+PICKAXES = ('-S', '-G', '--grep')
+# pytest takes these whole, and writes a file with them; `--basetemp` empties the folder it names.
+PYTEST_WRITES = ('--basetemp', '--junitxml', '--junit-xml', '--log-file', '--debug')
+# gawk: a program or a library from a file, a profile, a pretty print, a dump or a debugger.
+AWK_WRITE_LONGS = ('--file', '--exec', '--include', '--load', '--pretty-print', '--profile', '--dump-variables',
+                   '--debug')
 
 
-def _is_git_read(subcommand: str, args: list[str]) -> bool:
+def _letters(arg: str, valued: str = '') -> str:
+    """The letters of `arg` read as a cluster of short options, up to the first of `valued`, which takes the rest
+    as its value; '' when `arg` is no such cluster."""
+    if not arg.startswith('-') or arg.startswith('--'):
+        return ''
+    end = next((at for at, letter in enumerate(arg[1:], 1) if letter in valued), len(arg))
+    return arg[1:end + 1]
+
+
+def _holds(args: list[str], guard, letters: str, longs: Collection[str] = (), valued: str = '') -> bool:
+    """Whether `args` give one of the short `letters`, alone or in a cluster, or one of the `longs`, whole or cut
+    short."""
+    return any(set(letters) & set(_letters(arg, valued)) or guard._names(arg, *longs) for arg in args)
+
+
+def _own_words(args: list[str], guard, longs: Collection[str] = (), letters: str = '') -> list[str]:
+    """`args` without each next word that an option takes as its value: one of `longs`, or a letter of `letters`
+    that ends a cluster. That word is no option, whatever it starts with."""
+    # A long option cut short takes a value this cannot follow: none is then skipped for a long one.
+    if any(guard._names(arg, *longs) and '=' not in arg and arg not in longs for arg in args):
+        longs = ()
+    kept, skip = [], False
+    for arg in args:
+        if skip:
+            skip = False
+            continue
+        kept.append(arg)
+        cluster = _letters(arg, letters)
+        skip = arg in longs or (len(cluster) == len(arg) - 1 and cluster[-1:] in set(letters))
+    return kept
+
+
+def _attached(args: list[str], guard, letter: str, long: str, valued: str) -> list[str]:
+    """The values written in the same word as the option `-<letter>` or `long`."""
+    return ([arg.partition(letter)[2] for arg in args if _letters(arg, valued).endswith(letter)]
+            + [arg.partition('=')[2] for arg in args if guard._names(arg, long)])
+
+
+def _git_option(subcommand: str, args: list[str], guard) -> str:
+    """The option with which a git command that reads writes a file or runs a program; '' when it has none."""
+    options = args[:args.index('--')] if '--' in args else args
+    if subcommand == 'grep':  # it has no `--output`, and `-e` or `-f` takes the next word
+        opens = _holds(_own_words(options, guard, letters='ef'), guard, 'O', ('--open-files-in-pager',), 'efABCm')
+        return '-O' if opens else ''
+    for before, arg, after in zip(['', *options], options, [*args[1:], '']):
+        # `-S --output` with no file name after it searches for that word.
+        if arg.partition('=')[0] == '--output' and not (arg == '--output' and before in PICKAXES and after in ('', '--')):
+            return '--output'
+    if subcommand in ('fetch', 'ls-remote') and _holds(options, guard, '', ('--upload-pack', '--exec')):
+        return '--upload-pack'
+    # Tags deleted or overwritten, or the branch's configuration written. `--prune` alone is ordinary.
+    if subcommand == 'fetch':
+        return next((arg for arg in options if _holds([arg], guard, 'Pf', ('--force', '--set-upstream'), 'jo')
+                     or len(arg) > len('--prune') and guard._names(arg, '--prune-tags')), '')
+    return ''
+
+
+def _lists_only(args: list[str], guard, writes: tuple[str, tuple[str, ...]], lists: set[str]) -> bool:
+    """Whether `git branch` or `git tag` given `args` creates, changes and deletes nothing."""
+    own = _own_words(args, guard, LISTING_VALUES)
+    names = [arg for arg in own if not arg.startswith('-')]
+    flags = {arg.split('=', 1)[0] for arg in own if arg.startswith('-')}
+    return not _holds(own, guard, *writes, valued='n') and (not names or bool(flags & lists))
+
+
+def _is_git_read(subcommand: str, args: list[str], guard) -> bool:
     """Whether `git <subcommand> <args>` only reads, for the subcommands that do both."""
     positional = [a for a in args if not a.startswith('-')]
     if subcommand == 'branch':
-        flags = {a.split('=', 1)[0] for a in args if a.startswith('-')}
-        return not flags & BRANCH_WRITES and (not positional or bool(flags & BRANCH_LISTS))
+        return _lists_only(args, guard, BRANCH_WRITES, BRANCH_LISTS)
     if subcommand == 'remote':
         return not positional or positional[0] in ('show', 'get-url')
     if subcommand == 'stash':
@@ -115,8 +192,7 @@ def _is_git_read(subcommand: str, args: list[str]) -> bool:
         return bool({a.split('=', 1)[0] for a in args} & CONFIG_READS) or (
             len(positional) == 1 and len(args) == 1)
     if subcommand == 'tag':
-        flags = {a.split('=', 1)[0] for a in args if a.startswith('-')}
-        return not flags & TAG_WRITES and (not positional or bool(flags & TAG_LISTS))
+        return _lists_only(args, guard, TAG_WRITES, TAG_LISTS)
     if subcommand == 'reflog':
         return not positional or positional[0] in ('show', 'exists')
     if subcommand == 'worktree':
@@ -178,10 +254,6 @@ def recorded_tests(guard, cwd: Path) -> list[list[str]]:
             + tests_in(_default_branch_file(guard, cwd, '.claude/rules/project.md')))
 
 
-def _short_options(args: list[str]) -> str:
-    return ''.join(arg[1:] for arg in args if arg.startswith('-') and not arg.startswith('--'))
-
-
 def _reader_writes(name: str, args: list[str], guard, tests: list[list[str]]) -> str | None:
     """The form, as words, when a command of READERS is given something that writes or runs."""
     scripts = [arg for arg in args if not arg.startswith('-')]
@@ -196,35 +268,52 @@ def _reader_writes(name: str, args: list[str], guard, tests: list[list[str]]) ->
                 if inner is not None:
                     return f'find {arg} {inner}'
     elif name == 'sed':
-        if 'i' in _short_options(args) or any(a.split('=', 1)[0] == '--in-place' for a in args):
+        if _holds(args, guard, 'i', ('--in-place',), 'efil'):
             return 'sed -i'
-        if '-f' in args or any(SED_WRITES.search(script) for script in scripts):
+        given = scripts + _attached(args, guard, 'e', '--expression', 'efil')
+        if _holds(args, guard, 'f', ('--file',), 'efil') or any(map(SED_WRITES.search, given)):
             return 'sed with a script file or a w or e command'
     elif name == 'awk':
-        if '-f' in args or 'inplace' in args or any(AWK_WRITES.search(s) for s in scripts):
+        valued = 'FveEfilopdDLW'
+        given = scripts + _attached(args, guard, 'e', '--source', valued)
+        own = _own_words(args, guard, ('--field-separator', '--assign'), 'Fv')
+        if (_holds(own, guard, 'fEilopdDW', AWK_WRITE_LONGS, valued) or 'inplace' in args
+                or any(map(AWK_WRITES.search, given))):
             return 'awk with a script file, an output to a file or a command'
-    elif name == 'sort' and ('o' in _short_options(args)
-                             or any(a.split('=', 1)[0] == '--output' for a in args)):
-        return 'sort -o'
-    elif name == 'uniq' and len(scripts) > 1:
+    elif name == 'sort':
+        if _holds(args, guard, 'o', ('--output',), 'okSTt'):
+            return 'sort -o'
+        if _holds(args, guard, '', ('--compress-program',)):
+            return 'sort --compress-program'
+    elif name == 'uniq' and len(scripts) + args.count('-') > 1:  # `-` is the input, then a file is the output
         return 'uniq <input> <output>'
-    elif name == 'yq' and {'-i', '--inplace', '--in-place', '-s', '--split-exp'} & set(args):
+    elif name == 'yq' and _holds(args, guard, 'is', ('--inplace', '--in-place', '--split-exp', '--split-exp-file'),
+                                 'opI'):
         return 'yq -i'
-    elif name == 'rg' and any(a.split('=', 1)[0] == '--pre' for a in args):
-        return 'rg --pre'
+    elif name == 'file' and _holds(args, guard, 'C', ('--compile',), 'mFePf'):
+        return 'file -C'
+    elif name == 'rg':
+        return next((f'rg {a}' for a in (arg.split('=', 1)[0] for arg in args) if a in ('--pre', '--hostname-bin')), None)
     return None
+
+
+def _pytest_writes(args: list[str]) -> str | None:
+    """The form, as words, when pytest is given an option that writes a file or empties a folder."""
+    return next((f'pytest {name}' for name in (arg.partition('=')[0] for arg in args) if name in PYTEST_WRITES), None)
 
 
 def _check_refused(name: str, args: list[str]) -> str | None:
     """The form, as words, when a check is asked for more than checking; '' when `name` is none."""
     words = [arg for arg in args if not arg.startswith('-')]
     verb = words[0] if words else ''
-    if name == 'pytest' or name == 'shellcheck':
+    if name == 'pytest':
+        return _pytest_writes(args)
+    if name == 'shellcheck':
         return None
     if re.fullmatch(r'python[\d.]*', name):
         for index, arg in enumerate(args):
             if arg == '-m':
-                return None if args[index + 1:index + 2] == ['pytest'] else f'{name} -m'
+                return _pytest_writes(args[index + 2:]) if args[index + 1:index + 2] == ['pytest'] else f'{name} -m'
             if arg == '-c' or not arg.startswith('-'):
                 break
         return f'{name} without `-m pytest`'
@@ -262,8 +351,11 @@ def _refused_from(words: list[str], start: int, guard, tests: list[list[str]]) -
     timed = next((at for at, word in enumerate(words[:start]) if Path(word).name == 'time'), start)
     if any(TIME_OUTPUT.match(word) for word in words[timed + 1:start]):
         return 'time -o'
-    if start >= len(words) or any(words[start:start + len(test)] == test for test in tests):
+    if start >= len(words):
         return None
+    for test in tests:
+        if words[start:start + len(test)] == test:  # what the record holds is the project's choice, what follows is not
+            return _pytest_writes(words[start + len(test):]) if any(Path(word).name == 'pytest' for word in test) else None
     # So may the name itself: `$X/cat` with X='rm f' runs rm.
     if words[start] not in ('[', '[[') and EXPANDED.search(words[start]):
         return words[start]
@@ -273,9 +365,13 @@ def _refused_from(words: list[str], start: int, guard, tests: list[list[str]]) -
         return None
     if name == 'git':
         call = guard._git_call(words, start, Path('.'))
-        if call is not None and call[0] not in GIT_READS and not _is_git_read(call[0], call[2]):
-            return f'git {call[0]}'
-        return None
+        if call is None:
+            return None
+        subcommand, given = call[0], call[2]
+        if subcommand not in GIT_READS and not _is_git_read(subcommand, given, guard):
+            return f'git {subcommand}'
+        option = _git_option(subcommand, given, guard)
+        return f'git {subcommand} {option}' if option else None
     if name == 'gh':
         positional = [a for a in args if not a.startswith('-')]
         if positional[:1] == ['api']:
