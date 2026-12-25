@@ -25,7 +25,8 @@ Approved, in auto mode, in the main conversation of a cloud session:
 One creation is approved for each demand the session received: the instruction it opened with, a call
 of the skill the user typed, and a report `done` or `waiting` of a session it created itself, one for
 each such session. A report is read from the fields the harness gives a notification, its sender from
-the start of the message and its line from the end. A call counts unless the permission mode refused
+the start of the message and its line from the end. A demand has no end: a coordinator that waits
+hours for a place still has the one it did not use. A call counts unless the permission mode refused
 it. The transcript can lag behind the conversation, so each approval is first recorded in a file of
 its own beside it, in the session's folder.
 
