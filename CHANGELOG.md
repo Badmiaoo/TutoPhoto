@@ -12,6 +12,20 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.1.28] - 2026-12-25
+
+L'étape « bougé de la main » de la routine ne dépend plus du hasard (issue #356). Rien ne change pour qui utilise le simulateur.
+
+### Corrigé
+
+- Au 200 mm à 1/8 s, l'étape compare une photo à main levée et une photo sur trépied, prises au même instant de la scène ; cet instant dépendait du temps écoulé depuis le chargement. Vers 17 s de son animation, Sophia bouge si vite que la photo sur trépied est floue elle aussi, et le contrôle échouait sans défaut du simulateur. L'instant est maintenant choisi, 12,5 s, et la mise au point toujours faite sur Sophia, au lieu de rester parfois sur le fond.
+- Relevé sur le profil ordinateur, de 0 à 17,5 s, tous les 0,5 s : seuls 17 et 17,5 s échouent. À 12,5 s, le rapport de netteté vaut 0,12, pour un seuil de 0,7 inchangé.
+
+### Ajouté
+
+- L'étape vérifie d'abord que la photo sur trépied est faite sur Sophia et assez nette : en échec à 17,5 s. Le contrôle du bougé donne ses deux rapports, et échoue toujours si les deux photos sont faites sur trépied.
+- `app/src/routineAccess.ts` : avec `?routine` dans l'adresse seulement, la routine place l'horloge de la scène à un instant choisi ; un test rapide le vérifie.
+
 ## [1.1.27] - 2026-12-25
 
 Sur téléphone, « Limites et lecture » ouvert dans l'indicateur d'équilibre ne recouvre plus le bouton « Vue de dessus » quand cette vue est repliée (issue #286).
@@ -6146,6 +6160,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.1.28]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.27...v1.1.28
 [1.1.27]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.26...v1.1.27
 [1.1.26]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.25...v1.1.26
 [1.1.25]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.24...v1.1.25
