@@ -20,5 +20,10 @@ description: Holds the instruction files of Claude Code to what makes them follo
   `blockReadsOutsideWorkingDirectories` keep the workstation's own configuration out; a throwaway
   HOME loses a login stored there. `--permission-mode`, `--allowedTools` and `--max-turns` bound
   what the run may do, and `--output-format json` gives a result a script can read.
+- Put the trial repository outside the session's scratchpad, in a folder of its own from
+  `mktemp -d /var/tmp/trial.XXXXXX`: Claude Code loads no instruction file from a scratchpad,
+  neither `CLAUDE.md` nor `.claude/rules/`, and the output of the run does not say so. Give each
+  run `--debug-file <log>`, then play `grep -F '[CLAUDE.md] not loading' <log>` before trusting
+  it: a line it prints names a place left unread, and such a run judged nothing.
 - Before merging, run `/doctor prompt-audit`. `/doctor` also proposes cuts in a checked-in
   `CLAUDE.md`, and `/skill-doctor` lists the skills that go unused and what they cost.

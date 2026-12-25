@@ -56,8 +56,9 @@ another chain holds and says nothing of it.
 Then run `python3 .claude/kit/queue.py` once, and treat the one thing its first line names. It reads
 the pull requests and the issues for you: list none yourself, but for the issues of the same cause
 ("An issue"). It claims what it names, so that several chains, one per call of this skill, work at
-once on different things. When another chain merged in between, it says that the checkout is behind,
-and names and claims nothing: run the command it gives, then the queue again.
+once on different things, within the limit of open sessions, six by default, that
+`.claude/reference/sessions.md` gives. When another chain merged in between, the queue says that the
+checkout is behind, and names and claims nothing: run the command it gives, then the queue again.
 
 - Before marking a pull request of yours ready, claim its number
   (`python3 .claude/kit/queue.py --claim <number>`): the queue of another chain would name it.

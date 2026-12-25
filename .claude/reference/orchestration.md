@@ -25,4 +25,5 @@ A subject that takes more than one task runs this way (core, Sessions). A questi
 
 ## Several sessions
 - In the cloud, a subject too big for one session belongs in a Project, which the user starts: each of its threads reads `CLAUDE.md`, the rules and the skills, and neither the hooks nor the permission rules.
+- Every session open on the repository counts against one limit, six by default: before a `create_session`, count them (`.claude/reference/sessions.md`, "How many sessions at once").
 - From a terminal, send a task to the cloud only when the user asks: `claude --cloud "<task>"`.

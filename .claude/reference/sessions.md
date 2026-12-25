@@ -34,10 +34,19 @@ The rules are in the core (Confirm first, Sessions). This memo holds the cycle a
 - To create a session, pass `source_url`, the repository (`gh api repos/{owner}/{repo} --jq .html_url`), and `effort`, the `effortLevel` of `.claude/settings.json`: `create_session` inherits neither, and for the effort this line is the standing instruction its description asks for. Pass no `model`: the new session takes yours. Where the call is refused for `effort`, create the session without it and say so; where it is refused for the repository, create none: tell the user and wait.
 - The hook `.claude/hooks/kit-approve-hand-over.py` approves the two calls of a chain, which auto mode may refuse otherwise, written as here. `create_session`, by a coordinator, with `prompt`, `source_url`, `effort` and a `title` of one line of 120 characters at most: one for each call of the skill by the user, one for the instruction it opened with, and one for each of its working sessions that reports `done` or `waiting`. `send_message`, by a working session, with `session_id` `@parent` and its report as `message`, once. Any other call, wording or parameter is left to the permission mode.
 
+### How many sessions at once
+At most six sessions are open at once on a repository, by default. Every session created in the last seven days and not archived counts: one that works, one that waits for the user, a coordinator, one the user opened. A session with several repositories counts on each.
+
+Before each `create_session`, have a Haiku subagent count them: `list_sessions` with `mine` true and `limit` 100, page after page until `has_more` is false or the rows were created more than seven days ago, then `get_session` on each that counts, to read its repository; an older row is left out, even on a page it read. It returns the number of those open on this repository, with the title of each.
+
+Give it the ids to leave out, those of the sessions about to archive themselves: the one whose report is `done`; yourself, when you create your successor; the coordinator that created you, when you coordinate after a renewal. A session that reports `waiting` stays open, so it counts.
+
+Create only where the number is below the limit: five or less, for six. At the limit, create none: a coordinator ends its chain, and any other session tells the user and stays open; both give the limit and the titles of the open sessions. A count that fails is no place left: create none, end the chain where you coordinate one, and say what failed.
+
 ### The coordinator of a chain
 The session in which the user calls skill `kit-maintaining`, where it has the tool `create_session`, coordinates the chain, and so does one whose instruction has the coordinator line, or no role line. A coordinator treats nothing, claims nothing and runs no queue, but for two commands, each from a checkout it has just updated (`git fetch origin <default branch> && git switch --detach FETCH_HEAD`): `python3 .claude/kit/queue.py --list`, when it ends the chain, and `python3 .claude/kit/queue.py --keep <number>`, when the user keeps a pull request for themselves, as in "do not merge it, I will handle it"; it then tells them it is kept. A working session that already has that pull request does not read this: it says so, for the user to tell that session too.
 
-At your start, unless your depth is 7, create one working session, with a `title` of one line and this instruction as `prompt`, then set your wake-up and end your turn:
+At your start, unless your depth is 7, count the open sessions ("How many sessions at once"). Where a place is left, create one working session, with a `title` of one line and this instruction as `prompt`, then set your wake-up and end your turn:
 
 ```text
 The user started this chain of sessions by calling /kit-maintaining, on <YYYY-MM-DD>, in these words:
@@ -48,7 +57,7 @@ You are a working session of this chain: treat one thing and report to @parent.
 The words and the date are those of the user's message that started the chain, copied whole as typed, `/kit-maintaining` included, and handed on unchanged: a go passed on counts only with the user's words (core, Confirm first).
 
 On a report from a working session you created, the first it sends:
-- `done` or `waiting`: create the next working session, or end the chain where its stop is reached;
+- `done` or `waiting`: end the chain where its stop is reached; otherwise count the open sessions ("How many sessions at once"), then create the next working session, or end the chain where no place is left;
 - `nothing left`: end the chain; that session archives itself, and you tell the user what waits for them;
 - `stopped`: end the chain, and give the user the title of that session: it stayed open, with what it has to tell them.
 
@@ -63,7 +72,7 @@ On a wake-up, once the next one is set, read the working session you created las
 
 The user's call may ask for a stop, in free words, such as `stop after 5 sessions`: count the working sessions you create against it. The user stops a running chain by typing `stop` in the coordinator, which then ends it, or by archiving the coordinator: the running session finishes its thing, and nothing follows.
 
-Renewal: after ten working sessions, or the number the user's call gives, a coordinator at depth 5 at most creates the next coordinator instead of the next working session, on the report after which it would create one, never while a session works. Title it `Kit maintaining: coordinator`, with this instruction:
+Renewal: after ten working sessions, or the number the user's call gives, a coordinator at depth 5 at most creates the next coordinator instead of the next working session, on the report after which it would create one, never while a session works, and after the same count ("How many sessions at once"). Title it `Kit maintaining: coordinator`, with this instruction:
 
 ```text
 The user started this chain of sessions by calling /kit-maintaining, on <YYYY-MM-DD>, in these words:
@@ -75,7 +84,7 @@ You coordinate this chain. Working sessions left before its stop: <left>.
 
 To end the chain, cancel your wake-up, update your checkout and run `python3 .claude/kit/queue.py --list`: it writes nothing and prints what waits for the user, by number. Tell the user why the chain ends, with every line it prints; where it fails, with what it answered and the things the reports named `waiting`. Stay open, where they find the message: `/kit-maintaining`, typed there, makes the chain go on, and nothing else does. Send the coordinator that created you nothing: it is archived.
 
-Several chains may work at once, one per call: a report goes to `@parent`, so never to another chain, and each working session holds what `.claude/kit/queue.py` claimed for it, with `--wait` while it waits for the user's answer, and releases it once treated.
+Several chains may work at once, one per call, within the limit of open sessions they share ("How many sessions at once"): a report goes to `@parent`, so never to another chain, and each working session holds what `.claude/kit/queue.py` claimed for it, with `--wait` while it waits for the user's answer, and releases it once treated.
 
 ### The end of a working session
 A working session treats one thing and creates no session. Once that thing is treated, or can go no further:
@@ -99,6 +108,6 @@ Report of a working session: <done | waiting | nothing left | stopped>. Thing: <
 A refused report is not sent another way: tell the user, cancel your wake-up and stay open; the coordinator sees the silence.
 
 ### A hand-over outside such a chain
-- If the user is there, tell them to run `/clear`. Otherwise create the next session yourself, with the instruction to resume from `docs/STATE.md`, then archive yourself.
+- If the user is there, tell them to run `/clear`. Otherwise count the open sessions ("How many sessions at once") and, where a place is left, create the next session yourself, with the instruction to resume from `docs/STATE.md`, then archive yourself.
 - With nothing left to do, no pull request, no issue and nothing in the work queue of `docs/STATE.md`, say so to the user in the session and stop: create no next session, cancel the wake-up, and do not archive the session, where they find the message. Nothing starts the work again but the user.
 - A session another one created sends an archived creator nothing: read its status first, as in step 2 above.
