@@ -1,4 +1,4 @@
-version 0.38.0
+version 0.39.1
 modules github
 3c0e4a41eb00c3da440d26fe2275822194cd753df22e5738a2312551bb1c89e0  .claude/agents/kit-planner.md
 0b085424df3b911a9acaeaa110bcc25d33f1cf1d30698a8bcdab2d25b2c4aaa5  .claude/agents/kit-reviewer.md
@@ -12,7 +12,7 @@ ce250920e0d160e2b210d19908a2e886bbc815499d556efc0f58a7702d5c816b  .claude/hooks/
 b59cc4b1af3a8b5a0dd5fee7c45e436f8ebefcc1b3aae5a3811594bcd020a9b6  .claude/hooks/kit-reviewer-readonly.py
 4b6e2d10d6a9c4f55e898c0fce9998c1ab00919690c61085e9dc42c29949b408  .claude/hooks/kit-run-hook.py
 8626387a3301c0aee7b0ca141609a2c5e1fe16370a74fad08308411ce1b2e3ec  .claude/kit/BASE
-8ca1b0be262e3278f47eb53b592f649318b926a5ce9d6a4ceca65ce4e8be8629  .claude/kit/VERSION
+3ea8fcffa701c5795c9f99483f5fd7a21a85a77e5b5921b9423fa1a2398be637  .claude/kit/VERSION
 fc52ae09e7ac2d6a4ea4a8826398c6b190c09ab13fa2b93109c68ee67c9bd382  .claude/kit/catch-up.py
 dbac5c955b3e4f9837625bf2a7e8978918abcb2ebaf46352b00b7abd681f00a7  .claude/kit/checks.py
 98a53caef765fe733a3002598f84bd66189605c0da788ca47f4947eb454be674  .claude/kit/github-target.json
@@ -45,9 +45,9 @@ a24bbd6f40a376f9c3ab3ad3f95af6739ef6fc59851a4e800ced2fa6f5d0e2df  .claude/kit/te
 eaaed254cea6df1602e9232a4631f0db8988b43104ae3b3c8fe7263029d0a61f  .claude/kit/version-level.sh
 f2a40b265c04555482c4731384c087f6a7dd997402fa60e3ae51ae6bcb023353  .claude/reference/git.md
 11dbcb54ce666b8dd3ecf11cfd435987dd1b3234b98038e37570d29a907506ca  .claude/reference/github.md
-264d8aca7184437abda1b4464bdc3b910467ed3cffa0c6136b02410c3949cafd  .claude/reference/orchestration.md
+59be5d646ad98e3fd0597b9b9d28a6f9b09df9425c81bf73ef2bfddf058b2989  .claude/reference/orchestration.md
 b864a14fd6b96e853c20e9c5cb47aae7b95d8f91acb8758d2bd7168a6e0f1bb3  .claude/reference/review-patterns.md
-5c21443eab5dc00e374f47f0a17487ae1de7ff94dbb37c21cf4b5d98b6509179  .claude/reference/sessions.md
+ca17228c7771f0d23176b46a0c2dcd63acdebe7726c972e6c5e72452afe25811  .claude/reference/sessions.md
 c67dbaa2615056a5516cb3b1a7e61ee7877794d7473e200900c4a3d5c2eafc8e  .claude/rules/code.md
 a746375bade0131dd6418fd4e56cfd49d4337832954f8a712113c7caae93f1d3  .claude/rules/core.md
 73f12f5831838830e7810a1299d0919fcf5c8c42dd08d62d2483f97fa490e52f  .claude/rules/docs.md
@@ -67,11 +67,11 @@ dc29f9e53d33602155006b2239eeb24b6f63929f2cac12266c5078e129b03d75  .claude/skills
 0789dd2d1c11ec44d84b9c1233bb1f88418c7c47813b99a82985db3639f491eb  .claude/skills/kit-designing-interfaces/references/resources.md
 781afe912e8b2a7bcd693b9b872fbf4ede6623b03353af7d2f9193592c531c96  .claude/skills/kit-designing-interfaces/references/sources.md
 b264cfda4d6ac20c951a72236d3c71df669ded224c317a30eb2804ac136960ae  .claude/skills/kit-designing-interfaces/references/visual.md
-3ce39592b8fff5e55c10b243ff52082270231ced34babe24e98721cf7072a69b  .claude/skills/kit-maintaining/SKILL.md
+0a4b48f2456cda7071c9d42ca85f19f9f5c82a9ac6a5334fcea074aa4c741384  .claude/skills/kit-maintaining/SKILL.md
 bd16fff47349526d1e655708804ee551d35a2e105bf2239b767cde6f937d517f  .claude/skills/kit-opening-pull-requests/SKILL.md
 841a828d421ce53f0aa6202f66a389615164b8b3028174fbd63f064ccf9f3d16  .claude/skills/kit-reviewing-changes/SKILL.md
 a2f3ac1e6b141bb082adb11c675e40b0c9f799d02c4b5154b334281e21fdaf6e  .claude/skills/kit-verifying-commits/SKILL.md
-56634b4fa04b15eb3ca6686fc817ae2d3f81402809232905609ec1f885a0b8c8  .claude/skills/kit-writing-instructions/SKILL.md
+20faaa9a7d0594dd9700bc9a589aa36dc50aea627b15ee7cae2493c7f6efe720  .claude/skills/kit-writing-instructions/SKILL.md
 3962a3f5eb9d2771d8dc77c1f14097385bf4efc90572d22b0a218fcf24c8f607  .claude/skills/kit-writing-issues/SKILL.md
 3b88c5612a66b351b7a0b0720430ea723e7fb3a078b8f07ba71adb7eaf1d8d39  .claude/skills/kit-writing-python/SKILL.md
 0ca324c2a8e702a6db72e63418c1febe115793a2927eeb037d9d5591f0de54d8  .claude/skills/kit-writing-shell/SKILL.md
