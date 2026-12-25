@@ -124,9 +124,9 @@ contributor: an older one there lacks `--wait` or `--keep`, and its release leav
 ## What the call allows
 
 - On a pull request of another contributor whose branch is in the repository: reviewing it,
-  bringing its branch up to date and pushing it, requesting changes, withdrawing your own request
-  once it is answered, and merging it with a squash once the review does not block and CI is
-  green.
+  requesting changes, withdrawing your own request once it is answered and, once the user said yes
+  in this session to merging that one, bringing its branch up to date, pushing it and merging it
+  with a squash once CI is green.
 - On a ready pull request opened by the account you post with, one that a former session left or
   that the user opened by hand: reviewing it, bringing its branch up to date, fixing it there,
   pushing it, and merging it with a squash once the review does not block and CI is green.
@@ -178,14 +178,20 @@ What still blocks or stays open after that, or a fix that needs a choice of the 
    The queue skips the pull request until its author pushes or answers.
    After re-review 2, post nothing: what still blocks or stays open goes to the user, with both
    attempts ("What waits for the user").
-3. Nothing blocks and no point stays open: run `python3 .claude/kit/catch-up.py`, which merges
-   the default branch and gives the pull request its new version. Of the lines of
+3. Nothing blocks and no point stays open. Another contributor's is merged only on the user's yes:
+   hold it with `--wait` and ask them in the session ("What waits for the user"), with its link,
+   its author and what the review found. Their yes covers this pull request at the commit you
+   reviewed: review what its author pushed since, then ask again. On a no, `--keep` it. Before a
+   yes, push nothing on it. Then, as for your own, run `python3 .claude/kit/catch-up.py`, which
+   merges the default branch and gives the pull request its new version. Of the lines of
    `docs/STATE.md` it prints, put back only what still holds. Play the checks
    (`python3 .claude/kit/checks.py run`) and push.
 4. Withdraw each request for changes of yours that the author answered:
    `gh api -X PUT repos/{owner}/{repo}/pulls/<number>/reviews/<id>/dismissals -f message="Fixed in <sha>." -f event=DISMISS`.
 5. Merge once CI is green on the last commit, as skill `kit-opening-pull-requests` says for your
-   own pull request, from step 4 of its "Merging, in a cloud session".
+   own pull request, from step 4 of its "Merging, in a cloud session". The merge guard asks the
+   user again about another contributor's: hold it with `--wait` before that call, since the
+   answer can outlast a claim.
 
 On another contributor's pull request, a conflict `catch-up.py` cannot settle, a changelog to which
 the branch does not add one section, at its head, and a check that fails once the branch is up to

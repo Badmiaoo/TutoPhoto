@@ -22,8 +22,9 @@ before it too. A git alias or a script that
 pushes stays out of its sight. It denies, with the form to use instead, a push that `git -C`, `--git-dir` or
 `GIT_DIR` takes to another place, so that it is judged where it runs; it denies `git add -p` (no terminal: it
 stages blind) and a push with `--no-verify`; it refuses a push to the default branch and asks before any other push,
-except, in a cloud session, a plain push of the branch the session is on, unless `xargs` adds to it words
-that this hook cannot read. Only the other machine knows the branch of a push that `ssh` runs: one that
+except, in a cloud session, a plain push of the branch the session is on or of branches that the clone knows, unless
+`xargs` adds to it words that this hook cannot read. A variable in a push is read when the command writes its value
+once, before anything else can change it. Only the other machine knows the branch of a push that `ssh` runs: one that
 names the default branch is refused, any other is asked about, with a `-C` or in a cloud session too. It
 asks before a commit message that skips CI, and refuses one that carries the proof of the checks. The
 permission rules allow the local forms that can throw work away (`reset --hard`, `clean`, `checkout` and
@@ -2928,6 +2929,8 @@ PUSH_VALUE_OPTIONS = {'-o', '--push-option', '--repo', '--receive-pack', '--exec
 # Options that make a push more than an update of the named branches.
 PUSH_WIDE = {'--force', '--force-with-lease', '--force-if-includes', '--delete', '--tags',
              '--follow-tags', '--mirror', '--all', '--branches', '--prune'}
+# A word of a push that the shell hands to git as written: nothing in it expands, nor names a ref but a branch.
+READABLE = re.compile(r'(?:[\w.@/-]+:)?(?:refs/heads/)?(?!refs/)[\w.@/#+-]+')
 FALLBACK_DEFAULT_BRANCHES = {'main', 'master'}
 PUSH_QUESTION = 'A push publishes the work: confirm the branch and the remote (kit-git-guard).'
 
@@ -2939,10 +2942,61 @@ def _default_branches(directory: Path) -> set[str]:
     return {head.split('/', 1)[1]} if '/' in head else set(FALLBACK_DEFAULT_BRANCHES)
 
 
+def _settled_values(text: str) -> dict[str, str]:
+    """The variables whose value the shell surely holds each time `text` reads them: written there once, in plain
+    text, by an assignment alone, before the first use and before any block or condition. Any other mention of the
+    name, as in `read B` or `for B in`, may change the value, so that variable is left out."""
+    segments = _all_segments(text)
+    values: dict[str, str] = {}
+    substitutions = 0
+    for index, (words, operator) in enumerate(segments):
+        substitutions += (operator == '$(') - (operator == '$)')
+        if substitutions or operator == '$)':
+            continue  # what a `$(...)` runs changes no variable of the shell
+        if operator in BLOCKS or words and words[0] in TIMED:
+            break
+        if not words or not all(map(ASSIGNMENT.fullmatch, words)):
+            continue
+        before, after = (segments[near][1] if 0 <= near < len(segments) else ';' for near in (index - 1, index + 1))
+        if before in (';', '\n') and after in (';', '\n', '&&'):
+            values |= {given[1]: given[2] for given in map(WRITTEN_VALUE.fullmatch, words) if given}
+    settled = {}
+    for name, value in values.items():
+        uses = re.compile(rf'\$(?:{name}\b|\{{{name}\}})')
+        written = re.search(rf'\b{name}=', text)
+        used = uses.search(text)
+        mentions = re.findall(rf'(?<![\w-]){name}\b', uses.sub('', text))
+        if len(mentions) == 1 and written and (not used or written.start() < used.start()):
+            settled[name] = value
+    return settled
+
+
+def _with_values(args: list[str], values: dict[str, str]) -> list[str]:
+    """`args` with `values` for their variables, split on blanks as the shell does: `$O` may hold several options."""
+    given: list[str] = []
+    for arg in args:
+        read = VARIABLE.sub(lambda name: values.get(name[1] or name[2], name[0]), arg)
+        given += [arg] if read == arg else read.split()
+    return given
+
+
+def _knows_default_branch(directory: Path) -> bool:
+    """Whether `_default_branches` tells the default branch rather than guesses it: a cloud clone does not record it."""
+    names = _default_branches(directory)
+    return names != FALLBACK_DEFAULT_BRANCHES or any(
+        _git(directory, 'show-ref', '--verify', '--quiet', f'refs/remotes/origin/{name}').returncode == 0 for name in names)
+
+
+def _knows_branch(directory: Path, remote: str, name: str) -> bool:
+    """Whether the clone holds a branch `name`, its own or one of `remote`: a tag or a mistyped name is none."""
+    return any(_git(directory, 'show-ref', '--verify', '--quiet', ref).returncode == 0
+               for ref in (f'refs/heads/{name}', f'refs/remotes/{remote}/{name}'))
+
+
 def _push_targets(directory: Path, args: list[str], remote: bool) -> tuple[list[str], bool]:
-    """The branches a push updates, and whether it is a plain update of the current branch alone:
-    no force, deletion, tags or other branch. The other machine alone knows the current branch of a
-    `remote` push: it comes as '', and that push is never plain."""
+    """The branches a push updates, and whether it is a plain update of the current branch alone, or of
+    branches that the clone knows, in words that all read as written: no force, deletion or tags. The other
+    machine alone knows the current branch of a `remote` push: it comes as '', and that push is never plain."""
     words, wide, skip = [], False, False
     for arg in args:
         if skip:
@@ -2965,7 +3019,12 @@ def _push_targets(directory: Path, args: list[str], remote: bool) -> tuple[list[
             wide = True  # `:branch` deletes it
         name = destination or source
         targets.append(current if name in ('HEAD', '@') else name.removeprefix('refs/heads/'))
-    return targets, not (wide or remote) and all(target == current for target in targets)
+    if wide or remote:
+        return targets, False
+    if all(target == current for target in targets):
+        return targets, True
+    return targets, (all(map(READABLE.fullmatch, args)) and _knows_default_branch(directory)
+                     and all(target == current or _knows_branch(directory, words[0], target) for target in targets))
 
 
 def judge(command: str, cwd: Path) -> tuple[list[str], list[str]]:
@@ -2976,11 +3035,14 @@ def judge(command: str, cwd: Path) -> tuple[list[str], list[str]]:
     exported = _exported(found)
     for text, via, here in found:
         calls = git_calls(text, here, remote=True, exported=exported)
+        settled = _settled_values(text) if any(call[0] == 'push' for call in calls) else {}
         for subcommand, directories, args, moves, _, pairs in calls:
             remote = via == REMOTE or moves is None
             if remote:
                 moves = []  # a `cd` before the push would tell no more about that machine
             places = _existing(directories, cwd)
+            if subcommand == 'push':
+                args = _with_values(args, settled)
             if moves and subcommand == 'push':
                 denials.append(_redirect(moves, subcommand, args))
             if subcommand in ('add', 'stage') and (_arg_given(args, '--patch', 'p')

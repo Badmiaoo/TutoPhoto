@@ -76,7 +76,7 @@ Outside the case below, never merge on your own conclusion.
 ## Merging, in a cloud session
 
 Only there, never in a thread of a Project, and only your own pull request, or another
-contributor's under skill `kit-maintaining` (`.claude/reference/sessions.md`):
+contributor's once the user said yes, in this session, to merging that one:
 
 1. Its description is up to date, `CHANGELOG.md` is headed by the section of its version,
    `docs/STATE.md` says the state as it will be, its branch holds the up-to-date default branch,
