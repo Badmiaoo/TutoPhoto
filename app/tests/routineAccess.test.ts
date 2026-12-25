@@ -42,12 +42,15 @@ function targets() {
     },
   };
   const camera = { rotation: { x: 0.06, y: 0, z: 0 }, cameraRotation: { x: 0, y: 0 }, movement };
-  return { calls, store, settings, eye, eyeAt, camera, movement };
+  // Horloge de la scène de test : les instants où elle a été placée.
+  const instants: number[] = [];
+  const time = { release: (at: number) => void instants.push(at) };
+  return { calls, store, settings, eye, eyeAt, camera, movement, time, instants };
 }
 
 test("remise au départ : un seul appel au magasin, avec les écarts demandés, et l'appareil au départ", () => {
   const t = targets();
-  const access = routineAccess({ settings: t.settings, eye: t.eye, camera: t.camera });
+  const access = routineAccess(t);
   // Ce qu'une étape a pu changer : des réglages, la place de l'appareil, son orientation et son élan.
   t.store.set({ iso: 18, focusMode: "continuous", grid: "thirds", reviewDisplay: "highlights" });
   t.eye.set(-6, 0);
@@ -73,7 +76,7 @@ test("remise au départ : un seul appel au magasin, avec les écarts demandés, 
 
 test("remise au départ : un réglage refusé lève une exception, sans rien changer", () => {
   const t = targets();
-  const access = routineAccess({ settings: t.settings, eye: t.eye, camera: t.camera });
+  const access = routineAccess(t);
   t.store.set({ iso: 18 });
   t.camera.rotation.y = 0.65;
   assert.throws(() => access.reset({ iso: -1 }));
@@ -83,7 +86,7 @@ test("remise au départ : un réglage refusé lève une exception, sans rien cha
 
 test("orientation : lacet, tangage et rotation de la dernière image", () => {
   const t = targets();
-  const access = routineAccess({ settings: t.settings, eye: t.eye, camera: t.camera });
+  const access = routineAccess(t);
   t.camera.rotation.x = -0.3;
   t.camera.rotation.y = 0.2;
   t.movement.rotationDeltaCurrentFrame.x = 0.003;
@@ -92,4 +95,13 @@ test("orientation : lacet, tangage et rotation de la dernière image", () => {
   assert.equal(pose.yaw, 0.2);
   assert.equal(pose.pitch, -0.3);
   assert.ok(Math.abs(pose.turning - 0.005) < 1e-12);
+});
+
+test("horloge de la scène : placée à l'instant demandé, et à lui seul", () => {
+  const t = targets();
+  const access = routineAccess(t);
+  access.reset();
+  assert.deepEqual(t.instants, []);
+  access.sceneTime(12.5);
+  assert.deepEqual(t.instants, [12.5]);
 });
