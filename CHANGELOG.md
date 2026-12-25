@@ -6121,6 +6121,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.1.25]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.24...v1.1.25
 [1.1.24]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.23...v1.1.24
 [1.1.23]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.22...v1.1.23
 [1.1.22]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.21...v1.1.22
