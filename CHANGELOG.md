@@ -12,7 +12,7 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
-## [1.1.24] - 2026-12-24
+## [1.1.25] - 2026-12-25
 
 Pendant le calcul d'une photo, l'indicateur de mise au point et le repère restent visibles (issue #272).
 
@@ -25,6 +25,16 @@ Pendant le calcul d'une photo, l'indicateur de mise au point et le repère reste
 ### Ajouté
 
 - La routine contrôle que la bande tient dans la fenêtre et ne couvre rien du viseur : cinq tailles de téléphone et de tablette (étape `mise-en-page`), et la première photo de chaque profil ; et qu'elle ne s'affiche pas hors d'un calcul. En échec sans la correction, réussi avec elle (Chromium ; ni Safari ni un vrai téléphone : essai T7).
+
+## [1.1.24] - 2026-12-25
+
+Le paquet claude-kit passe de la version 0.35.0 à la 0.38.0. Rien ne change pour qui utilise le simulateur.
+
+### Modifié
+
+- En session cloud, le push simple d'une branche que le clone connaît passe sans question. Le push sur la branche par défaut reste refusé ; un push forcé, une suppression, des tags ou une branche inconnue demandent toujours une approbation.
+- En session cloud en mode auto, le garde de fusion approuve la fusion d'une pull request du propriétaire dont la CI est verte, quand le squash est seul dans sa commande et nomme le dernier commit. Une pull request qui touche `.claude/` ou `.github/`, qui vient d'un fork ou qui garde une demande de changements reste soumise au mode auto.
+- Quel que soit le mode, la fusion de la pull request d'un contributeur ou d'un robot demande l'accord du propriétaire, et `/kit-maintaining` demande avant de fusionner celle d'un contributeur.
 
 ## [1.1.23] - 2026-12-24
 
@@ -6116,6 +6126,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.1.25]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.24...v1.1.25
 [1.1.24]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.23...v1.1.24
 [1.1.23]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.22...v1.1.23
 [1.1.22]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.21...v1.1.22
