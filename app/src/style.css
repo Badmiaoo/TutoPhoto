@@ -875,6 +875,29 @@ dialog fieldset label {
   margin: 0 0 0.4rem;
 }
 
+/* While a photo is computed, the review screen closed, the band sits at the bottom of the window, over the greyed
+   panel, and never over the viewfinder: at the bottom of the viewfinder it hid the focus readout, up to 900 px wide at
+   least, and a focus marker placed low in the frame, whatever the width, hence no width threshold (issue #272). What
+   it covers is of no use during a computation: the focus hint, and in landscape the disabled shutter button. `fixed`
+   takes it out of the `overflow: hidden` of main. Without :has() (Safari before 15.4 [mdn-bcd-8-1-10-layout]), it
+   stays at the bottom of the viewfinder. */
+main:has(> .review[hidden]) > .progress {
+  position: fixed;
+  left: 0.5rem;
+  right: 0.5rem;
+  bottom: 0.2rem;
+  width: auto;
+  max-width: 28rem;
+  margin-inline: auto;
+  transform: none;
+}
+
+/* The focus hint under the band, hidden for that time: a band narrower than the panel cut its sentence. It keeps its
+   place, so nothing moves. */
+body:has(> main > .review[hidden]):has(> main > .progress:not([hidden])) .focus-hint {
+  visibility: hidden;
+}
+
 /* Piste sans fond, bordée d'un trait en --discret ; la partie remplie, en --texte, se détache du fond du calque
    (constat INT-18 de l'audit, version 0.4.7) : avant, remplie en --texte sur une piste en --discret, 2,48:1 en thème
    clair et 2,12:1 en thème sombre ; le trait de la piste est à 6,30:1 et 7,23:1 sur le fond, la partie remplie à
@@ -890,6 +913,25 @@ dialog fieldset label {
   height: 100%;
   width: 0;
   background: var(--texte);
+}
+
+/* Wide window: the focus hint takes one line, so the band does too, to stay below the shutter button. `:not([hidden])`:
+   without it, this `display` would win over the rule that hides the band. */
+@media (min-width: 701px) and (min-height: 501px) {
+  main:has(> .review[hidden]) > .progress:not([hidden]) {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding-block: 0.3rem;
+  }
+
+  main:has(> .review[hidden]) > .progress > p {
+    margin: 0;
+  }
+
+  main:has(> .review[hidden]) > .progress > .progress-track {
+    flex: 1;
+  }
 }
 
 /* Revue de la photo. */
@@ -1158,7 +1200,7 @@ dialog fieldset label {
    bas à droite), ni la pastille de l'aperçu (en haut, au centre), sur un écran large. Depuis la version 0.4.10, la loupe et
    la pastille de mise au point sont aussi en bas à gauche : le calque les couvre, et ses chiffres restent lisibles. Sur un téléphone, il couvre une bonne part du viseur
    (docs/outillage.md, « Affichage de diagnostic »). Placé dans la page juste avant l'écran de revue, au même
-   z-index (1), il passe sous lui, sous la bande « Calcul de la photo… » (2), sous la ligne des problèmes et les
+   z-index (1), il passe sous lui, sous la bande « Calcul de la loupe… » (2), sous la ligne des problèmes et les
    messages de la scène (3), et au-dessus de la vue de dessus et de l'indicateur d'équilibre. Il ne prend pas les
    touchers : le viseur se touche à travers lui. */
 .diagnostic-view {
@@ -1381,6 +1423,12 @@ dialog fieldset label {
     overflow-y: auto;
     border-top: 0;
     border-left: 1px solid var(--discret);
+  }
+
+  /* The panel is beside the viewfinder: the band keeps to its width (20rem). */
+  main:has(> .review[hidden]) > .progress {
+    left: auto;
+    width: 19rem;
   }
 
   /* Pour un navigateur sans requêtes de conteneur : les molettes sur deux colonnes dans le panneau de 20rem. */

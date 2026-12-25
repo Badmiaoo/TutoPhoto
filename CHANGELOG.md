@@ -12,6 +12,20 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.1.26] - 2026-12-25
+
+Pendant le calcul d'une photo, l'indicateur de mise au point et le repère restent visibles (issue #272).
+
+### Corrigé
+
+- `app/src/style.css` : la bande « Calcul de la photo… » couvrait le bas du viseur : l'indicateur de mise au point, sur téléphone et jusqu'à 900 px de large au moins, et un repère posé bas dans le cadre, sur ordinateur aussi. Elle est maintenant au bas de la fenêtre, sur le panneau grisé, à toutes les tailles ; sur une fenêtre large, elle tient sur une ligne.
+- La consigne « touche le viseur… », sans effet pendant un calcul, est masquée pendant ce temps, sans que rien ne bouge. Téléphone tenu à l'horizontale, la bande couvre « Déclencher », grisé.
+- Sans changement : la bande « Calcul de la loupe… », et un navigateur sans `:has()` (Safari avant la version 15.4), où la bande reste en bas du viseur.
+
+### Ajouté
+
+- La routine contrôle que la bande tient dans la fenêtre et ne couvre rien du viseur : cinq tailles de téléphone et de tablette (étape `mise-en-page`), et la première photo de chaque profil ; et qu'elle ne s'affiche pas hors d'un calcul. En échec sans la correction, réussi avec elle (Chromium ; ni Safari ni un vrai téléphone : essai T7).
+
 ## [1.1.25] - 2026-12-25
 
 L'issue #301 est fermée sans changement du code, par décision de Julien : ce n'était pas un défaut.
@@ -6120,6 +6134,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.1.26]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.25...v1.1.26
 [1.1.25]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.24...v1.1.25
 [1.1.24]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.23...v1.1.24
 [1.1.23]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.22...v1.1.23
