@@ -12,7 +12,7 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
-## [1.1.25] - 2026-12-25
+## [1.1.26] - 2026-12-25
 
 Sur téléphone, « Limites et lecture » ouvert dans l'indicateur d'équilibre ne recouvre plus le bouton « Vue de dessus » quand cette vue est repliée (issue #286).
 
@@ -23,6 +23,14 @@ Sur téléphone, « Limites et lecture » ouvert dans l'indicateur d'équilibre 
 ### Ajouté
 
 - L'étape `mise-en-page` joue ce cas à cinq tailles de fenêtre : en échec à trois d'entre elles sans la correction, réussi avec elle (Chromium ; ni Safari ni un vrai téléphone). Elle contrôle aussi qu'après un toucher du viseur l'indication « verrouillée à » s'affiche en entier, hors du bloc « Vue de dessus » (ce défaut-là était corrigé depuis la version 0.4.10), et qu'à 360 × 512 px, viseur très bas, l'indicateur replié garde son triangle entier.
+
+## [1.1.25] - 2026-12-25
+
+L'issue #301 est fermée sans changement du code, par décision de Julien : ce n'était pas un défaut.
+
+### Modifié
+
+- `docs/STATE.md` ne cite plus l'issue #301 parmi les questions qui attendent Julien.
 
 ## [1.1.24] - 2026-12-25
 
@@ -6124,6 +6132,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.1.26]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.25...v1.1.26
 [1.1.25]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.24...v1.1.25
 [1.1.24]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.23...v1.1.24
 [1.1.23]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.22...v1.1.23
