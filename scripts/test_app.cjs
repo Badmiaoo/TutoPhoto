@@ -3075,7 +3075,8 @@ async function runProfile(browser, name, base, say, report) {
       // Bougé de la main (MVT-02 ; version 1.1.0 ; app/src/camera/shake.ts, docs/specifications/bouge-main.md) : à
       // main levée aux réglages de départ, la ligne du bulletin, la légende, et l'orientation du viseur rendue après la
       // photo ; au 200 mm à 1/8 s (f/22, ISO 100), le flou moyen de 23,3 px, « au-delà » et la fiche MVT-02, une photo
-      // nettement moins nette que sur trépied, aux mêmes réglages ; sur trépied, « aucun ».
+      // nettement moins nette que sur trépied, aux mêmes réglages, au même instant choisi de la scène et à la même mise au
+      // point (issue #356) ; sur trépied, « aucun ».
       id: "bouge",
       name: "bougé de la main",
       simulator: true,
@@ -3158,15 +3159,25 @@ async function runProfile(browser, name, base, say, report) {
         // Les deux photos au même instant de la scène : l'horloge de la scène avance de engine.getDeltaTime() (scene.ts),
         // tiré de performance.now, figé ici le temps des deux photos, comme dans scripts/compare_builds.cjs. Les
         // personnages bougent pendant la pose de 1/8 s de la même façon sur les deux photos ; seul le bougé les sépare.
-        // La seconde garde la distance que l'AF ponctuel a verrouillée à la première.
-        await page.evaluate((changes) => window.__tutophotoRoutine.reset(changes), { ...long, tripod: false });
+        // L'instant est choisi (issue #356) : Sophia, qui remplit le cadre au 200 mm, bouge parfois si vite que la photo
+        // sur trépied n'a presque plus de bord franc à comparer. Relevé le 25 décembre 2026 (profil ordinateur), de 0 à
+        // 17,5 s de sa boucle de 20,4 s, tous les 0,5 s : le contrôle de netteté n'échoue qu'à 17 et 17,5 s ; à 12,5 s,
+        // 0,419 et 0,285 % de bords francs sur trépied, rapports de 0,12 et 0,50.
+        // La mise au point aussi : un passage par l'AF-C lève le verrou de la photo d'avant, resté parfois sur le fond
+        // (26,7 m) ; la première photo fait alors le point sur Sophia (6,5 m), et la seconde garde sa distance.
+        await page.evaluate((changes) => {
+          window.__tutophotoRoutine.reset({ ...changes, focusMode: "continuous" });
+          window.__tutophotoRoutine.reset(changes);
+        }, { ...long, tripod: false });
         await page.waitForTimeout(500);
-        await page.evaluate(() => {
+        await page.evaluate((instant) => {
           const real = performance.now.bind(performance);
           const frozen = real();
           window.__realNow = real;
           performance.now = () => frozen;
-        });
+          window.__tutophotoRoutine.sceneTime(instant);
+        }, 12.5);
+        await page.waitForTimeout(500);
         const hand = await shootShake("main-200");
         check(
           "bougé au 200 mm à 1/8 s : au-delà du flou acceptable, moyenne 23,3 px, la fiche MVT-02",
@@ -3184,12 +3195,22 @@ async function runProfile(browser, name, base, say, report) {
           /^Flou de bougé\u00a0: aucun, sur trépied/.test(tripod.line) && / · sur trépied · /.test(tripod.caption) && tripod.px === "0",
           `${tripod.line} ; ${tripod.caption.slice(0, 90)}`,
         );
+        const percent = (edges) => `${(100 * edges.x).toFixed(3)} et ${(100 * edges.y).toFixed(3)} %`;
+        const focusedAt = (caption) => Number(/ (\d+,\d)\sm(?!\p{L})/u.exec(caption)?.[1].replace(",", "."));
+        // Témoin du contrôle suivant : sans lui, un mauvais instant ou une mise au point sur le fond passerait pour un défaut
+        // du bougé (issue #356). Au même relevé, mise au point sur Sophia : 0,419 % en x à 12,5 s, 0,004 % à 17,5 s.
+        check(
+          "bougé : au 200 mm à 1/8 s, la photo sur trépied est faite sur Sophia et assez nette pour la comparaison",
+          tripod.edges.x > 0.002 && Math.abs(focusedAt(tripod.caption) - 6.5) <= 0.3 && focusedAt(hand.caption) === focusedAt(tripod.caption),
+          `pixels de bord franc en x et en y : ${percent(tripod.edges)} ; mise au point à ${focusedAt(hand.caption)} m à main levée, ${focusedAt(tripod.caption)} m sur trépied`,
+        );
+        const ratios = [hand.edges.x / tripod.edges.x, hand.edges.y / tripod.edges.y];
         check(
           "bougé : au 200 mm à 1/8 s, au même instant de la scène, la photo à main levée est nettement moins nette que sur trépied",
-          // Sans bougé, les deux photos ne diffèrent que par le bruit : un rapport proche de 1. Relevé le 13 décembre 2026,
-          // graine 20261212 : 0,45 (ordinateur), 0,28 (iPhone), 0,49 (WebGL 1), dans la direction la plus étalée.
-          Math.min(hand.edges.x / tripod.edges.x, hand.edges.y / tripod.edges.y) < 0.7,
-          `pixels de bord franc en x et en y : ${(100 * hand.edges.x).toFixed(3)} et ${(100 * hand.edges.y).toFixed(3)} % à main levée, ${(100 * tripod.edges.x).toFixed(3)} et ${(100 * tripod.edges.y).toFixed(3)} % sur trépied`,
+          // Sans bougé, les deux photos ne diffèrent que par le bruit : un rapport proche de 1. Le seuil porte sur la direction
+          // la plus étalée.
+          Math.min(...ratios) < 0.7,
+          `rapports en x et en y : ${ratios.map((r) => r.toFixed(2)).join(" et ")} ; pixels de bord franc : ${percent(hand.edges)} à main levée, ${percent(tripod.edges)} sur trépied`,
         );
       },
     },

@@ -3,9 +3,10 @@
 // « ?routine » dans l'adresse : main.ts pose alors window.__tutophotoRoutine. Au début de chaque étape, la routine y
 // remet les réglages de départ par un seul appel au magasin de réglages (camera/settings.ts), avec les écarts que
 // l'étape demande, et l'appareil à sa place et à son orientation de départ, sans élan ; elle y lit aussi l'orientation
-// de l'appareil, dont la page ne montre que le lacet (vue de dessus). Sans le paramètre, rien n'est posé ; avec lui,
-// le simulateur se comporte de même tant que la routine n'appelle rien. Le module ne touche ni à la page ni au rendu,
-// et les tests rapides l'essaient sans navigateur (app/tests/routineAccess.test.ts).
+// de l'appareil, dont la page ne montre que le lacet (vue de dessus), et place l'horloge de la scène à un instant choisi
+// (issue #356). Sans le paramètre, rien n'est posé ; avec lui, le simulateur se comporte de même tant que la routine
+// n'appelle rien. Le module ne touche ni à la page ni au rendu, et les tests rapides l'essaient sans navigateur
+// (app/tests/routineAccess.test.ts).
 
 import { initialSettings, type Settings } from "./camera/settings";
 import { forceSeed } from "./camera/shake";
@@ -20,7 +21,7 @@ export function routineRequested(search: string): boolean {
 
 /**
  * Ce que l'accès touche : le magasin de réglages, la position de l'œil sur le sol (scene.ts, EyeControl ; celle que
- * remet aussi « Retour au départ » de la vue de dessus) et la caméra de Babylon.js, son orientation (rotation, en
+ * remet aussi « Retour au départ » de la vue de dessus), l'horloge de la scène (scene.ts, SceneTimeControl) et la caméra de Babylon.js, son orientation (rotation, en
  * radians : x le tangage, positif vers le bas ; y le lacet) et son élan. Dans Babylon.js 9.35.0 (lu dans
  * targetCamera.pure.js, cameraMovement.js, Inputs/freeCameraMouseInput.js et Inputs/freeCameraTouchInput.js), les
  * entrées écrivent dans cameraRotation : celle de la souris y ajoute ce que le pointeur a parcouru depuis son
@@ -37,6 +38,7 @@ export interface RoutineTargets {
     cameraRotation: { x: number; y: number };
     movement: { resetRotationVelocity(): void; rotationDeltaCurrentFrame: { x: number; y: number } };
   };
+  time: { release(time: number): void };
 }
 
 /**
@@ -61,6 +63,11 @@ export interface RoutineAccess {
   pose(): RoutinePose;
   /** Graine du bougé de la main de chaque prise suivante (camera/shake.ts, forceSeed ; version 1.1.0) ; null : tirée. */
   shakeSeed(seed: number | null): void;
+  /**
+   * Place l'horloge de la scène à l'instant donné, en secondes ; elle continue de là (issue #356). Les personnages et
+   * le chien n'ont que cette horloge : au même instant, ils ont la même pose et la même place.
+   */
+  sceneTime(seconds: number): void;
 }
 
 /**
@@ -68,7 +75,7 @@ export interface RoutineAccess {
  * orientation est celle de départ (scene.ts, setTarget).
  */
 export function routineAccess(targets: RoutineTargets): RoutineAccess {
-  const { settings, eye, camera } = targets;
+  const { settings, eye, camera, time } = targets;
   const start = { x: camera.rotation.x, y: camera.rotation.y, z: camera.rotation.z };
   return {
     initial: () => initialSettings(),
@@ -88,5 +95,6 @@ export function routineAccess(targets: RoutineTargets): RoutineAccess {
       turning: Math.hypot(camera.movement.rotationDeltaCurrentFrame.x, camera.movement.rotationDeltaCurrentFrame.y),
     }),
     shakeSeed: (seed) => forceSeed(seed),
+    sceneTime: (seconds) => time.release(seconds),
   };
 }
