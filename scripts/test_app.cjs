@@ -100,7 +100,10 @@
 //   correction, défi, libellés du déclencheur pendant une rafale et un compte à rebours, aperçu coupé, loupe à 100 %),
 //   puis le retour aux réglages de départ, ne déplacent ni le viseur, ni le cadre (même sens, même grand côté à 1,5 px
 //   près), ni le déclencheur ; aucun libellé n'est coupé, les pastilles restent dans le viseur et hors du bloc « Vue de dessus », la
-//   page ne défile pas en largeur ; tenu droit, le viseur fait au moins 35 % de la hauteur de la fenêtre ; à
+//   page ne défile pas en largeur ; après un toucher du viseur, l'indication « verrouillée à » est entière et hors de ce
+//   bloc ; l'indicateur d'équilibre déplié et « Limites et lecture » ouvert, le bouton « Vue de dessus » et le triangle
+//   reçoivent le toucher et le texte défile jusqu'au bout, et, à 360 × 512 px, l'indicateur replié
+//   garde son triangle entier (issue #286) ; tenu droit, le viseur fait au moins 35 % de la hauteur de la fenêtre ; à
 //   320 × 664 px, les fenêtres « Mise au point », « Aperçu » et « Exposition » montrent « Fermer » sans défiler, se
 //   rouvrent en haut, se ferment par un toucher sur le fond (écran tactile émulé) et pas par un appui de souris commencé
 //   dedans et relâché sur lui ; à
@@ -108,6 +111,10 @@
 //   du cadre, et « Revenir au viseur » et « Enregistrer la photo » sont visibles sans le faire défiler ; à
 //   320 × 568 px (iPhone SE émulé), la vue de dessus dépliée reste dans le viseur, et un toucher de son bouton, que
 //   l'en-tête ne couvre pas, la replie (issue #285) ;
+//   à chacune des cinq tailles jouées en entier, la bande « Calcul de la photo… » tient dans la fenêtre et ne couvre
+//   rien du viseur (issue #272), lue au départ d'un vrai calcul à 750 × 340 et 320 × 664 px, affichée à la main aux
+//   trois autres ; le même contrôle est fait sur la première photo de chaque profil ; avant le calcul, la bande n'est
+//   pas affichée ;
 // - la fiche SIT-05 a un bouton « Jouer le défi » (simulateur/?defi=SIT-05), et le simulateur ouvert à l'adresse
 //   simulateur?defi=SIT-06, sans la barre finale, ajoute la barre, montre la progression du chargement et a le
 //   défi SIT-06 choisi ; tout fichier compté par la progression est chargé par la scène (version 0.3.55) ; le
@@ -1285,6 +1292,59 @@ function layoutState() {
   return { main: main.h, mainW: main.w, frame: `${Math.round(frame.w)} × ${Math.round(frame.h)}`, frameW: frame.w, frameH: frame.h, shutter: `${shutter.x.toFixed(1)},${shutter.y.toFixed(1)},${shutter.w.toFixed(1)}×${shutter.h.toFixed(1)}`, faults };
 }
 
+/**
+ * Boxes of the « Calcul de la photo… » band and of what it must leave visible (issue #272), read in the page: kept in
+ * window.routineBand. With `wait`, read when the band next appears, at the start of a real computation, whatever its
+ * length; otherwise at once, the band shown by hand and hidden again (its place depends on the style sheet only).
+ */
+function readBand(wait) {
+  const band = document.getElementById("progress");
+  const read = () => {
+    const b = band.getBoundingClientRect();
+    const covered = (e) => {
+      const r = e.getBoundingClientRect();
+      const w = Math.min(b.right, r.right) - Math.max(b.left, r.left);
+      const h = Math.min(b.bottom, r.bottom) - Math.max(b.top, r.top);
+      return w > 0.5 && h > 0.5 ? Math.round(h) : 0;
+    };
+    window.routineBand = {
+      size: `${Math.round(b.width)} × ${Math.round(b.height)}`,
+      place: `${Math.round(b.left)}, ${Math.round(b.top)}`,
+      drawn: b.width > 0 && b.height > 0,
+      inWindow: b.left >= 0 && b.top >= 0 && b.right <= innerWidth && b.bottom <= innerHeight,
+      viewfinder: covered(document.querySelector("main")),
+      readout: covered(document.getElementById("af-badge")),
+      marker: covered(document.getElementById("focus-marker")),
+    };
+  };
+  window.routineBand = null;
+  // Nothing is computed yet: a style that sets `display` could leave the band on screen in spite of `hidden`. Read now,
+  // the review screen closed: open, the rules of the band are others.
+  window.routineBandIdle = getComputedStyle(band).display;
+  if (!wait) {
+    band.hidden = false;
+    read();
+    band.hidden = true;
+    return;
+  }
+  const observer = new MutationObserver(() => {
+    if (band.hidden) return;
+    observer.disconnect();
+    read();
+  });
+  observer.observe(band, { attributes: true, attributeFilter: ["hidden"] });
+}
+
+/** The band is whole in the window and off the viewfinder, so off the focus readout and the focus marker, and not drawn before (issue #272). */
+async function checkBand(page, check, label) {
+  const [b, idle] = await page.evaluate(() => [window.routineBand, window.routineBandIdle]);
+  check(
+    `${label}bande « Calcul de la photo… » entière dans la fenêtre et hors du viseur, absente hors d'un calcul (issue #272)`,
+    Boolean(b) && b.drawn && b.inWindow && b.viewfinder === 0 && idle === "none",
+    b ? `${idle === "none" ? "absente" : `affichée (${idle})`} avant le calcul ; bande de ${b.size} px en (${b.place}), ${b.inWindow ? "dans la fenêtre" : "hors de la fenêtre"} ; px de haut couverts : viseur ${b.viewfinder}, indicateur de mise au point ${b.readout}, repère ${b.marker}` : "bande jamais affichée",
+  );
+}
+
 async function checkPhoneLayout(browser, base, check) {
   const context = await browser.newContext({ ...devices["iPhone 14 landscape"] });
   const page = await context.newPage();
@@ -1322,11 +1382,67 @@ async function checkPhoneLayout(browser, base, check) {
     );
     return states[0];
   };
+  // Indication de mise au point après un toucher du viseur, puis indicateur d'équilibre déplié, « Limites et lecture »
+  // ouvert et défilé jusqu'en bas (issue #286).
+  const overlays = async (label) => {
+    const target = await page.evaluate(() => {
+      const f = document.getElementById("frame").getBoundingClientRect();
+      return { x: f.x + f.width / 2, y: f.y + f.height / 2 };
+    });
+    await page.touchscreen.tap(target.x, target.y);
+    const locked = await page
+      .waitForFunction(() => /verrouillée à \d+,\d\sm$/.test(document.getElementById("af-badge").textContent), null, { timeout: 60000 })
+      .then(() => true)
+      .catch(() => false);
+    const badge = await page.evaluate(() => {
+      const e = document.getElementById("af-badge");
+      const b = e.getBoundingClientRect();
+      const m = document.querySelector("main").getBoundingClientRect();
+      const t = document.getElementById("top-view").getBoundingClientRect();
+      const inside = b.left >= m.left && b.right <= m.right && b.top >= m.top && b.bottom <= m.bottom;
+      const whole = e.scrollWidth <= e.clientWidth + 1 && e.scrollHeight <= e.clientHeight + 1;
+      return { text: e.textContent, inside, whole, clear: b.right <= t.left || b.bottom <= t.top };
+    });
+    check(
+      `${label} : après un toucher du viseur, « verrouillée à » en entier, hors du bloc « Vue de dessus » (issue #286)`,
+      locked && badge.inside && badge.whole && badge.clear,
+      `« ${badge.text} », ${badge.inside ? "dans le" : "hors du"} viseur, ${badge.whole ? "entière" : "coupée"}, ${badge.clear ? "à côté" : "sous"} du bloc`,
+    );
+    await page.evaluate(() => {
+      const balance = document.getElementById("balance");
+      if (balance.classList.contains("collapsed")) document.getElementById("balance-toggle").click();
+      balance.querySelector("details").open = true;
+    });
+    await page.waitForTimeout(200);
+    const open = await page.evaluate(() => {
+      const balance = document.getElementById("balance");
+      const hit = (id) => {
+        const r = document.getElementById(id).getBoundingClientRect();
+        return [0.1, 0.5, 0.9].every((k) => document.elementFromPoint(r.x + r.width / 2, r.y + r.height * k)?.closest(`#${id}`));
+      };
+      const top = hit("top-view-toggle");
+      balance.scrollTop = balance.scrollHeight;
+      const end = document.getElementById("balance-note").getBoundingClientRect().bottom <= balance.getBoundingClientRect().bottom + 0.5;
+      return { top, end, fold: hit("balance-toggle"), height: balance.clientHeight, content: balance.scrollHeight };
+    });
+    check(
+      `${label} : « Limites et lecture » ouvert, « Vue de dessus » reçoit le toucher, le texte défile jusqu'au bout, le triangle reste touchable (issue #286)`,
+      open.top && open.end && open.fold,
+      `indicateur de ${open.height} px pour ${open.content} px de contenu ; « Vue de dessus » ${open.top ? "touchable" : "recouvert"} ; fin du texte ${open.end ? "visible" : "cachée"} ; triangle ${open.fold ? "touchable" : "hors d'atteinte"}`,
+    );
+    await page.evaluate(() => {
+      const balance = document.getElementById("balance");
+      balance.querySelector("details").open = false;
+      document.getElementById("balance-toggle").click();
+    });
+  };
   const review = async (label) => {
     const before = await page.evaluate(layoutState);
+    await page.evaluate(readBand, true);
     await page.evaluate(() => document.getElementById("shutter-button").click());
     await page.waitForFunction(() => !document.getElementById("review").hidden && document.getElementById("progress").hidden && document.getElementById("review-image").complete, null, { timeout: 300000 });
     await page.waitForTimeout(400);
+    await checkBand(page, check, `${label} : `);
     const r = await page.evaluate(() => {
       const box = (id) => document.getElementById(id).getBoundingClientRect();
       const visible = (b) => b.top >= 0 && b.bottom <= innerHeight && b.left >= 0 && b.right <= innerWidth;
@@ -1386,6 +1502,7 @@ async function checkPhoneLayout(browser, base, check) {
       `panneau ${start.panelBeside ? "à droite" : "pas à droite"} ; cadre de ${Math.round(start.frameH)} px de haut pour ${start.vh} ; vue de dessus ${start.topCollapsed ? "repliée" : "dépliée"}, indicateur ${start.balanceCollapsed ? "replié" : "déplié"} ; bouton ${start.toggleInside ? "dans le viseur" : "hors du viseur"}`,
     );
     await cycle("à l'horizontale (750 × 340)");
+    await overlays("à l'horizontale (750 × 340)");
     await review("à l'horizontale (750 × 340)");
     for (const [width, height, label] of [[390, 664, "droit (390 × 664)"], [412, 839, "droit (412 × 839)"], [600, 960, "droit (600 × 960)"], [320, 664, "droit (320 × 664)"]]) {
       await page.setViewportSize({ width, height });
@@ -1393,6 +1510,12 @@ async function checkPhoneLayout(browser, base, check) {
       await page.waitForTimeout(400);
       const first = await cycle(label);
       check(`${label} : viseur assez grand (INT-04)`, first.main >= 0.35 * height, `${first.main.toFixed(1)} px de haut, fenêtre de ${height} px`);
+      // At 320 px, review() reads it below, on a real computation.
+      if (width !== 320) {
+        await page.evaluate(readBand, false);
+        await checkBand(page, check, `${label} : `);
+      }
+      await overlays(label);
     }
     // Fenêtres (INT-20), à 320 × 664 px : « Fermer » visible sans faire défiler ; rouverte, la fenêtre est en haut ;
     // un toucher sur le fond la ferme, un doigt posé dedans et levé sur le fond ne la ferme pas.
@@ -1476,6 +1599,22 @@ async function checkPhoneLayout(browser, base, check) {
       "droit (320 × 568) : vue de dessus dépliée dans le viseur, son bouton sous l'en-tête et repliée par un toucher (issue #285)",
       small.unfolded && small.topInside && small.toggleInside && small.reached && folded,
       `viseur de ${Math.round(small.main)} px de haut ; vue de dessus ${small.unfolded ? "dépliée" : "repliée"}, ${small.topInside ? "dans le viseur" : "hors du viseur"} ; bouton à ${Math.round(small.gap)} px du bas de l'en-tête, ${small.reached ? "au point visé" : "recouvert"} ; vue ${folded ? "repliée" : "restée dépliée"} après le toucher`,
+    );
+    // Viseur très bas (87 px de haut) : la hauteur maximale de l'indicateur garde un plancher (relecture de l'issue #286).
+    await page.setViewportSize({ width: 360, height: 512 });
+    await page.waitForTimeout(400);
+    const low = await page.evaluate(() => {
+      const balance = document.getElementById("balance");
+      const b = balance.getBoundingClientRect();
+      const t = document.getElementById("balance-toggle").getBoundingClientRect();
+      const m = document.querySelector("main").getBoundingClientRect();
+      const touch = [0.1, 0.5, 0.9].every((k) => document.elementFromPoint(t.x + t.width / 2, t.y + t.height * k)?.closest("#balance-toggle"));
+      return { collapsed: balance.classList.contains("collapsed"), whole: t.top >= b.top && t.bottom <= b.bottom + 0.5 && b.bottom <= m.bottom, touch, main: m.height, height: b.height };
+    });
+    check(
+      "droit (360 × 512) : indicateur d'équilibre replié, triangle entier et touchable dans un viseur très bas (issue #286)",
+      low.collapsed && low.whole && low.touch,
+      `viseur de ${Math.round(low.main)} px de haut, indicateur ${low.collapsed ? "replié" : "déplié"} de ${Math.round(low.height)} px, triangle ${low.whole ? "entier" : "coupé"}, ${low.touch ? "touchable" : "hors d'atteinte"}`,
     );
   } catch (error) {
     check("mise en page sur téléphone : déroulement", false, String(error).split("\n").slice(0, 8).join(" ⏎ "));
@@ -2442,8 +2581,10 @@ async function runProfile(browser, name, base, say, report) {
         const centreBox = await page.locator("#frame").boundingBox();
         await g.tap(centreBox.x + centreBox.width / 2, centreBox.y + centreBox.height / 2);
         await page.waitForTimeout(500);
+        await page.evaluate(readBand, true);
         await g.tapElement("#shutter-button");
         await page.waitForFunction(() => !document.getElementById("review").hidden && document.getElementById("review-image").complete, null, { timeout: 300000 });
+        await checkBand(page, check, "photo : ");
         const photo = await page.evaluate(() => {
           const img = document.getElementById("review-image");
           if (!img.naturalWidth) return { mean: 0, caption: document.getElementById("review-caption").textContent };
@@ -2975,7 +3116,8 @@ async function runProfile(browser, name, base, say, report) {
       // Bougé de la main (MVT-02 ; version 1.1.0 ; app/src/camera/shake.ts, docs/specifications/bouge-main.md) : à
       // main levée aux réglages de départ, la ligne du bulletin, la légende, et l'orientation du viseur rendue après la
       // photo ; au 200 mm à 1/8 s (f/22, ISO 100), le flou moyen de 23,3 px, « au-delà » et la fiche MVT-02, une photo
-      // nettement moins nette que sur trépied, aux mêmes réglages ; sur trépied, « aucun ».
+      // nettement moins nette que sur trépied, aux mêmes réglages, au même instant choisi de la scène et à la même mise au
+      // point (issue #356) ; sur trépied, « aucun ».
       id: "bouge",
       name: "bougé de la main",
       simulator: true,
@@ -3058,15 +3200,25 @@ async function runProfile(browser, name, base, say, report) {
         // Les deux photos au même instant de la scène : l'horloge de la scène avance de engine.getDeltaTime() (scene.ts),
         // tiré de performance.now, figé ici le temps des deux photos, comme dans scripts/compare_builds.cjs. Les
         // personnages bougent pendant la pose de 1/8 s de la même façon sur les deux photos ; seul le bougé les sépare.
-        // La seconde garde la distance que l'AF ponctuel a verrouillée à la première.
-        await page.evaluate((changes) => window.__tutophotoRoutine.reset(changes), { ...long, tripod: false });
+        // L'instant est choisi (issue #356) : Sophia, qui remplit le cadre au 200 mm, bouge parfois si vite que la photo
+        // sur trépied n'a presque plus de bord franc à comparer. Relevé le 25 décembre 2026 (profil ordinateur), de 0 à
+        // 17,5 s de sa boucle de 20,4 s, tous les 0,5 s : le contrôle de netteté n'échoue qu'à 17 et 17,5 s ; à 12,5 s,
+        // 0,419 et 0,285 % de bords francs sur trépied, rapports de 0,12 et 0,50.
+        // La mise au point aussi : un passage par l'AF-C lève le verrou de la photo d'avant, resté parfois sur le fond
+        // (26,7 m) ; la première photo fait alors le point sur Sophia (6,5 m), et la seconde garde sa distance.
+        await page.evaluate((changes) => {
+          window.__tutophotoRoutine.reset({ ...changes, focusMode: "continuous" });
+          window.__tutophotoRoutine.reset(changes);
+        }, { ...long, tripod: false });
         await page.waitForTimeout(500);
-        await page.evaluate(() => {
+        await page.evaluate((instant) => {
           const real = performance.now.bind(performance);
           const frozen = real();
           window.__realNow = real;
           performance.now = () => frozen;
-        });
+          window.__tutophotoRoutine.sceneTime(instant);
+        }, 12.5);
+        await page.waitForTimeout(500);
         const hand = await shootShake("main-200");
         check(
           "bougé au 200 mm à 1/8 s : au-delà du flou acceptable, moyenne 23,3 px, la fiche MVT-02",
@@ -3084,12 +3236,22 @@ async function runProfile(browser, name, base, say, report) {
           /^Flou de bougé\u00a0: aucun, sur trépied/.test(tripod.line) && / · sur trépied · /.test(tripod.caption) && tripod.px === "0",
           `${tripod.line} ; ${tripod.caption.slice(0, 90)}`,
         );
+        const percent = (edges) => `${(100 * edges.x).toFixed(3)} et ${(100 * edges.y).toFixed(3)} %`;
+        const focusedAt = (caption) => Number(/ (\d+,\d)\sm(?!\p{L})/u.exec(caption)?.[1].replace(",", "."));
+        // Témoin du contrôle suivant : sans lui, un mauvais instant ou une mise au point sur le fond passerait pour un défaut
+        // du bougé (issue #356). Au même relevé, mise au point sur Sophia : 0,419 % en x à 12,5 s, 0,004 % à 17,5 s.
+        check(
+          "bougé : au 200 mm à 1/8 s, la photo sur trépied est faite sur Sophia et assez nette pour la comparaison",
+          tripod.edges.x > 0.002 && Math.abs(focusedAt(tripod.caption) - 6.5) <= 0.3 && focusedAt(hand.caption) === focusedAt(tripod.caption),
+          `pixels de bord franc en x et en y : ${percent(tripod.edges)} ; mise au point à ${focusedAt(hand.caption)} m à main levée, ${focusedAt(tripod.caption)} m sur trépied`,
+        );
+        const ratios = [hand.edges.x / tripod.edges.x, hand.edges.y / tripod.edges.y];
         check(
           "bougé : au 200 mm à 1/8 s, au même instant de la scène, la photo à main levée est nettement moins nette que sur trépied",
-          // Sans bougé, les deux photos ne diffèrent que par le bruit : un rapport proche de 1. Relevé le 13 décembre 2026,
-          // graine 20261212 : 0,45 (ordinateur), 0,28 (iPhone), 0,49 (WebGL 1), dans la direction la plus étalée.
-          Math.min(hand.edges.x / tripod.edges.x, hand.edges.y / tripod.edges.y) < 0.7,
-          `pixels de bord franc en x et en y : ${(100 * hand.edges.x).toFixed(3)} et ${(100 * hand.edges.y).toFixed(3)} % à main levée, ${(100 * tripod.edges.x).toFixed(3)} et ${(100 * tripod.edges.y).toFixed(3)} % sur trépied`,
+          // Sans bougé, les deux photos ne diffèrent que par le bruit : un rapport proche de 1. Le seuil porte sur la direction
+          // la plus étalée.
+          Math.min(...ratios) < 0.7,
+          `rapports en x et en y : ${ratios.map((r) => r.toFixed(2)).join(" et ")} ; pixels de bord franc : ${percent(hand.edges)} à main levée, ${percent(tripod.edges)} sur trépied`,
         );
       },
     },

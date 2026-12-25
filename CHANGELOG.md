@@ -12,7 +12,7 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
-## [1.1.26] - 2026-12-25
+## [1.1.29] - 2026-12-25
 
 La routine vérifie le bouton « Vue de dessus » sur un petit téléphone (issue #285). Rien ne change pour qui utilise le simulateur.
 
@@ -20,6 +20,46 @@ La routine vérifie le bouton « Vue de dessus » sur un petit téléphone (issu
 
 - L'étape `mise-en-page` (profil iPhone) joue la taille 320 × 568 px, celle de l'iPhone SE émulé : la vue de dessus dépliée reste dans le viseur, et un toucher de son bouton, que l'en-tête ne couvre pas, la replie. Le contrôle réussit sur le site actuel et échoue si la correction de la version 0.4.10 est retirée (Chromium ; ni Safari ni un vrai téléphone).
 - À cette taille, le viseur fait 143 px de haut, 25 % de la fenêtre, que la vue de dessus soit dépliée ou non. Julien garde cet état (25 décembre 2026) : le seuil de 35 % n'y est pas contrôlé.
+
+## [1.1.28] - 2026-12-25
+
+L'étape « bougé de la main » de la routine ne dépend plus du hasard (issue #356). Rien ne change pour qui utilise le simulateur.
+
+### Corrigé
+
+- Au 200 mm à 1/8 s, l'étape compare une photo à main levée et une photo sur trépied, prises au même instant de la scène ; cet instant dépendait du temps écoulé depuis le chargement. Vers 17 s de son animation, Sophia bouge si vite que la photo sur trépied est floue elle aussi, et le contrôle échouait sans défaut du simulateur. L'instant est maintenant choisi, 12,5 s, et la mise au point toujours faite sur Sophia, au lieu de rester parfois sur le fond.
+- Relevé sur le profil ordinateur, de 0 à 17,5 s, tous les 0,5 s : seuls 17 et 17,5 s échouent. À 12,5 s, le rapport de netteté vaut 0,12, pour un seuil de 0,7 inchangé.
+
+### Ajouté
+
+- L'étape vérifie d'abord que la photo sur trépied est faite sur Sophia et assez nette : en échec à 17,5 s. Le contrôle du bougé donne ses deux rapports, et échoue toujours si les deux photos sont faites sur trépied.
+- `app/src/routineAccess.ts` : avec `?routine` dans l'adresse seulement, la routine place l'horloge de la scène à un instant choisi ; un test rapide le vérifie.
+
+## [1.1.27] - 2026-12-25
+
+Sur téléphone, « Limites et lecture » ouvert dans l'indicateur d'équilibre ne recouvre plus le bouton « Vue de dessus » quand cette vue est repliée (issue #286).
+
+### Corrigé
+
+- `app/src/style.css` : fenêtre de 700 px de large ou de 500 px de haut au plus, l'indicateur s'arrête au-dessus du bloc « Vue de dessus » replié, et son texte défile ; le triangle, qui le replie, reste en haut. Sur l'iPhone 14 émulé, le texte passait sur le bouton, qui ne recevait plus le toucher. Choix de Julien, entre cette forme, l'affichage d'avant et un indicateur sorti du viseur. Inchangé : la vue de dessus dépliée en même temps que l'indicateur, son bouton reste recouvert (issue #378).
+
+### Ajouté
+
+- L'étape `mise-en-page` joue ce cas à cinq tailles de fenêtre : en échec à trois d'entre elles sans la correction, réussi avec elle (Chromium ; ni Safari ni un vrai téléphone). Elle contrôle aussi qu'après un toucher du viseur l'indication « verrouillée à » s'affiche en entier, hors du bloc « Vue de dessus » (ce défaut-là était corrigé depuis la version 0.4.10), et qu'à 360 × 512 px, viseur très bas, l'indicateur replié garde son triangle entier.
+
+## [1.1.26] - 2026-12-25
+
+Pendant le calcul d'une photo, l'indicateur de mise au point et le repère restent visibles (issue #272).
+
+### Corrigé
+
+- `app/src/style.css` : la bande « Calcul de la photo… » couvrait le bas du viseur : l'indicateur de mise au point, sur téléphone et jusqu'à 900 px de large au moins, et un repère posé bas dans le cadre, sur ordinateur aussi. Elle est maintenant au bas de la fenêtre, sur le panneau grisé, à toutes les tailles ; sur une fenêtre large, elle tient sur une ligne.
+- La consigne « touche le viseur… », sans effet pendant un calcul, est masquée pendant ce temps, sans que rien ne bouge. Téléphone tenu à l'horizontale, la bande couvre « Déclencher », grisé.
+- Sans changement : la bande « Calcul de la loupe… », et un navigateur sans `:has()` (Safari avant la version 15.4), où la bande reste en bas du viseur.
+
+### Ajouté
+
+- La routine contrôle que la bande tient dans la fenêtre et ne couvre rien du viseur : cinq tailles de téléphone et de tablette (étape `mise-en-page`), et la première photo de chaque profil ; et qu'elle ne s'affiche pas hors d'un calcul. En échec sans la correction, réussi avec elle (Chromium ; ni Safari ni un vrai téléphone : essai T7).
 
 ## [1.1.25] - 2026-12-25
 
@@ -6129,6 +6169,9 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.1.29]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.28...v1.1.29
+[1.1.28]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.27...v1.1.28
+[1.1.27]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.26...v1.1.27
 [1.1.26]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.25...v1.1.26
 [1.1.25]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.24...v1.1.25
 [1.1.24]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.23...v1.1.24
