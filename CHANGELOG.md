@@ -12,6 +12,15 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.1.29] - 2026-12-25
+
+La routine vérifie le bouton « Vue de dessus » sur un petit téléphone (issue #285). Rien ne change pour qui utilise le simulateur.
+
+### Ajouté
+
+- L'étape `mise-en-page` (profil iPhone) joue la taille 320 × 568 px, celle de l'iPhone SE émulé : la vue de dessus dépliée reste dans le viseur, et un toucher de son bouton, que l'en-tête ne couvre pas, la replie. Le contrôle réussit sur le site actuel et échoue si la correction de la version 0.4.10 est retirée (Chromium ; ni Safari ni un vrai téléphone).
+- À cette taille, le viseur fait 143 px de haut, 25 % de la fenêtre, que la vue de dessus soit dépliée ou non. Julien garde cet état (25 décembre 2026) : le seuil de 35 % n'y est pas contrôlé.
+
 ## [1.1.28] - 2026-12-25
 
 L'étape « bougé de la main » de la routine ne dépend plus du hasard (issue #356). Rien ne change pour qui utilise le simulateur.
@@ -6160,6 +6169,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.1.29]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.28...v1.1.29
 [1.1.28]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.27...v1.1.28
 [1.1.27]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.26...v1.1.27
 [1.1.26]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.25...v1.1.26

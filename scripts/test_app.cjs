@@ -108,10 +108,13 @@
 //   rouvrent en haut, se ferment par un toucher sur le fond (écran tactile émulé) et pas par un appui de souris commencé
 //   dedans et relâché sur lui ; à
 //   l'horizontale et à 320 × 664 px, l'écran de revue couvre tout l'écran, la photo y fait au moins 90 % de la largeur
-//   du cadre, et « Revenir au viseur » et « Enregistrer la photo » sont visibles sans le faire défiler ;
-//   à chaque taille, la bande « Calcul de la photo… » tient dans la fenêtre et ne couvre rien du viseur (issue #272), lue
-//   au départ d'un vrai calcul à 750 × 340 et 320 × 664 px, affichée à la main aux trois autres ; le même contrôle est
-//   fait sur la première photo de chaque profil ; avant le calcul, la bande n'est pas affichée ;
+//   du cadre, et « Revenir au viseur » et « Enregistrer la photo » sont visibles sans le faire défiler ; à
+//   320 × 568 px (iPhone SE émulé), la vue de dessus dépliée reste dans le viseur, et un toucher de son bouton, que
+//   l'en-tête ne couvre pas, la replie (issue #285) ;
+//   à chacune des cinq tailles jouées en entier, la bande « Calcul de la photo… » tient dans la fenêtre et ne couvre
+//   rien du viseur (issue #272), lue au départ d'un vrai calcul à 750 × 340 et 320 × 664 px, affichée à la main aux
+//   trois autres ; le même contrôle est fait sur la première photo de chaque profil ; avant le calcul, la bande n'est
+//   pas affichée ;
 // - la fiche SIT-05 a un bouton « Jouer le défi » (simulateur/?defi=SIT-05), et le simulateur ouvert à l'adresse
 //   simulateur?defi=SIT-06, sans la barre finale, ajoute la barre, montre la progression du chargement et a le
 //   défi SIT-06 choisi ; tout fichier compté par la progression est chargé par la scène (version 0.3.55) ; le
@@ -1201,9 +1204,10 @@ async function checkFloatRender(browser, contextOptions, base, check, webgl1) {
 // Mise en page sur téléphone (Sujet 42, version 0.4.10 ; constats INT-04, INT-12, INT-03, INT-11, INT-17, INT-20 et
 // INT-14 de l'audit). Un contexte à part, ouvert par le profil iphone : le simulateur chargé téléphone tenu à
 // l'horizontale (iPhone 14 émulé, 750 × 340 px), puis la même page à 390 × 664 px (tenu droit), 412 × 839 px (taille du
-// Pixel 7 émulé), 600 × 960 px et 320 × 664 px. À chaque taille, des gestes qui changent les textes de l'en-tête et du panneau, puis
-// leur retour : le viseur, le cadre et le déclencheur ne doivent pas bouger, aucun libellé ne doit être coupé, les
-// pastilles doivent rester dans le viseur et hors du bloc « Vue de dessus ». Puis les fenêtres et l'écran de revue.
+// Pixel 7 émulé), 600 × 960 px et 320 × 664 px. À chacune de ces tailles, des gestes qui changent les textes de
+// l'en-tête et du panneau, puis leur retour : le viseur, le cadre et le déclencheur ne doivent pas bouger, aucun
+// libellé ne doit être coupé, les pastilles doivent rester dans le viseur et hors du bloc « Vue de dessus ». Puis les
+// fenêtres, l'écran de revue et, à 320 × 568 px, le bouton « Vue de dessus ».
 // Le chargement à l'horizontale vérifie aussi ce qu'un téléphone tenu ainsi montre au départ ; la page tournée ensuite
 // garde la vue de dessus et l'indicateur d'équilibre comme ils étaient, comme un vrai téléphone qu'on tourne.
 const LAYOUT_STEPS = [
@@ -1454,6 +1458,22 @@ async function checkPhoneLayout(browser, base, check) {
     await page.evaluate(() => document.getElementById("review-back").click());
     await page.waitForFunction(() => document.getElementById("review").hidden, null, { timeout: 60000 });
   };
+  const framePlaced = async () => {
+    // Le cadre n'est replacé qu'au rendu suivant (ResizeObserver, puis le moteur, puis le panneau), qui prend plus d'une
+    // demi-seconde dans la CI : on attend qu'il remplisse la zone du viseur sur un de ses côtés (relecture de la
+    // version 0.4.10, R7).
+    await page.waitForFunction(
+      () => {
+        const m = document.querySelector("main").getBoundingClientRect();
+        const f = document.getElementById("frame").getBoundingClientRect();
+        // Le cadre d'avant peut remplir la nouvelle zone sur un côté et la dépasser sur l'autre : il doit aussi y tenir
+        // (contrôle final de la version 0.4.10, F7).
+        return (Math.abs(f.width - m.width) < 1 || Math.abs(f.height - m.height) < 1) && f.width <= m.width + 1 && f.height <= m.height + 1;
+      },
+      null,
+      { timeout: 60000 },
+    );
+  };
   try {
     await page.goto(`${base}/simulateur/`);
     const loaded = await page
@@ -1486,20 +1506,7 @@ async function checkPhoneLayout(browser, base, check) {
     await review("à l'horizontale (750 × 340)");
     for (const [width, height, label] of [[390, 664, "droit (390 × 664)"], [412, 839, "droit (412 × 839)"], [600, 960, "droit (600 × 960)"], [320, 664, "droit (320 × 664)"]]) {
       await page.setViewportSize({ width, height });
-      // Le cadre n'est replacé qu'au rendu suivant (ResizeObserver, puis le moteur, puis le panneau), qui prend plus d'une
-      // demi-seconde dans la CI : on attend qu'il remplisse la zone du viseur sur un de ses côtés (relecture de la
-      // version 0.4.10, R7).
-      await page.waitForFunction(
-        () => {
-          const m = document.querySelector("main").getBoundingClientRect();
-          const f = document.getElementById("frame").getBoundingClientRect();
-          // Le cadre d'avant peut remplir la nouvelle zone sur un côté et la dépasser sur l'autre : il doit aussi y tenir
-          // (contrôle final de la version 0.4.10, F7).
-          return (Math.abs(f.width - m.width) < 1 || Math.abs(f.height - m.height) < 1) && f.width <= m.width + 1 && f.height <= m.height + 1;
-        },
-        null,
-        { timeout: 60000 },
-      );
+      await framePlaced();
       await page.waitForTimeout(400);
       const first = await cycle(label);
       check(`${label} : viseur assez grand (INT-04)`, first.main >= 0.35 * height, `${first.main.toFixed(1)} px de haut, fenêtre de ${height} px`);
@@ -1559,6 +1566,40 @@ async function checkPhoneLayout(browser, base, check) {
       dialogs.map((d) => `${d.id} : ${d.taller ? "plus haute que l'écran" : "tient dans l'écran"}, « Fermer » ${d.closeVisible ? "visible" : "caché"}, rouverte à ${Math.round(d.reopened)} px, ${d.closedByBackdrop ? "fermée" : "pas fermée"} par un toucher sur le fond, ${d.keptOpen ? "ouverte" : "fermée"} après un appui relâché sur le fond`).join(" ; "),
     );
     await review("droit (320 × 664)");
+    // Vue de dessus dépliée à 320 × 568 px (iPhone SE émulé, issue #285) : son bouton passait sous l'en-tête, qui prenait
+    // les touchers. Le toucher n'est fait que si le bouton est au point visé : il suivrait sinon un lien de l'en-tête.
+    await page.setViewportSize({ width: 320, height: 568 });
+    await framePlaced();
+    await page.evaluate(() => {
+      if (document.getElementById("top-view").classList.contains("collapsed")) document.getElementById("top-view-toggle").click();
+    });
+    await page.waitForTimeout(400);
+    const small = await page.evaluate(() => {
+      const main = document.querySelector("main").getBoundingClientRect();
+      const top = document.getElementById("top-view").getBoundingClientRect();
+      const toggle = document.getElementById("top-view-toggle");
+      const b = toggle.getBoundingClientRect();
+      const x = b.left + b.width / 2;
+      const y = b.top + b.height / 2;
+      return {
+        x,
+        y,
+        unfolded: toggle.getAttribute("aria-expanded") === "true",
+        topInside: top.top >= main.top - 0.5 && top.bottom <= main.bottom + 0.5,
+        toggleInside: b.top >= main.top && b.bottom <= main.bottom,
+        reached: document.elementFromPoint(x, y) === toggle,
+        gap: b.top - document.getElementById("header").getBoundingClientRect().bottom,
+        main: main.height,
+      };
+    });
+    if (small.reached) await page.touchscreen.tap(small.x, small.y);
+    await page.waitForTimeout(150);
+    const folded = await page.evaluate(() => document.getElementById("top-view").classList.contains("collapsed"));
+    check(
+      "droit (320 × 568) : vue de dessus dépliée dans le viseur, son bouton sous l'en-tête et repliée par un toucher (issue #285)",
+      small.unfolded && small.topInside && small.toggleInside && small.reached && folded,
+      `viseur de ${Math.round(small.main)} px de haut ; vue de dessus ${small.unfolded ? "dépliée" : "repliée"}, ${small.topInside ? "dans le viseur" : "hors du viseur"} ; bouton à ${Math.round(small.gap)} px du bas de l'en-tête, ${small.reached ? "au point visé" : "recouvert"} ; vue ${folded ? "repliée" : "restée dépliée"} après le toucher`,
+    );
     // Viseur très bas (87 px de haut) : la hauteur maximale de l'indicateur garde un plancher (relecture de l'issue #286).
     await page.setViewportSize({ width: 360, height: 512 });
     await page.waitForTimeout(400);
