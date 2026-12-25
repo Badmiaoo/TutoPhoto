@@ -761,12 +761,25 @@ dialog fieldset label {
   font-size: 0.78rem;
 }
 
+/* Petit écran (seuils du repli au départ, ui/balance.ts) : l'indicateur s'arrête au-dessus du bloc « Vue de dessus »
+   replié, et son texte défile. « Limites et lecture » ouvert, il passait sur le bouton « Vue de dessus », qui ne recevait
+   plus le toucher (iPhone 14 émulé, issue #286). 5rem : les marges du haut et du bas (0,5rem chacune), le bloc replié
+   (54 px, soit 3,4rem) et l'écart entre les deux. */
+@media (max-width: 700px), (max-height: 500px) {
+  .balance {
+    max-height: calc(100% - 5rem);
+  }
+}
+
 .balance[hidden],
 .balance.collapsed .balance-text {
   display: none;
 }
 
+/* Collant : le texte défile, le triangle qui le replie reste en haut. */
 .balance-toggle {
+  position: sticky;
+  top: 0;
   flex: none;
   padding: 0;
   border: 0;

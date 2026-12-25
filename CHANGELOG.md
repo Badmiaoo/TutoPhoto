@@ -12,6 +12,18 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.1.25] - 2026-12-25
+
+Sur téléphone, « Limites et lecture » ouvert dans l'indicateur d'équilibre ne recouvre plus le bouton « Vue de dessus » quand cette vue est repliée (issue #286).
+
+### Corrigé
+
+- `app/src/style.css` : fenêtre de 700 px de large ou de 500 px de haut au plus, l'indicateur s'arrête au-dessus du bloc « Vue de dessus » replié, et son texte défile ; le triangle, qui le replie, reste en haut. Sur l'iPhone 14 émulé, le texte passait sur le bouton, qui ne recevait plus le toucher. Choix de Julien, entre cette forme, l'affichage d'avant et un indicateur sorti du viseur. Inchangé : la vue de dessus dépliée en même temps que l'indicateur, son bouton reste en partie dessous.
+
+### Ajouté
+
+- L'étape `mise-en-page` joue ce cas à cinq tailles de fenêtre : en échec à trois d'entre elles sans la correction, réussi avec elle (Chromium ; ni Safari ni un vrai téléphone). Elle contrôle aussi qu'après un toucher du viseur l'indication « verrouillée à » s'affiche en entier, hors du bloc « Vue de dessus » : ce défaut-là était corrigé depuis la version 0.4.10.
+
 ## [1.1.24] - 2026-12-25
 
 Le paquet claude-kit passe de la version 0.35.0 à la 0.38.0. Rien ne change pour qui utilise le simulateur.

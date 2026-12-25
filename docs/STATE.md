@@ -30,7 +30,7 @@ Avant cette file, les issues ouvertes, `quick-win` d'abord, la plus ancienne en 
 
 ## Ce qui attend Julien
 
-- **Les issues** : les questions posées en commentaire des issues `needs-info` (#285, #286, #301). À trancher, sans rien changer en attendant : #273, contenu dans #316 ; #304, qui ne se produit plus avec le seul boîtier (6018 × 4021 pixels par les deux calculs).
+- **Les issues** : les questions posées en commentaire des issues `needs-info` (#285, #301). À trancher, sans rien changer en attendant : #273, contenu dans #316 ; #304, qui ne se produit plus avec le seul boîtier (6018 × 4021 pixels par les deux calculs).
 - **L'essai T21** : les chiffres de `simulateur/?diagnostic` sur ton téléphone ; il ouvre le Sujet 40. **L'essai T29** : l'iPhone qui s'arrête au chargement. Les autres essais : `docs/tests-a-faire-faire.md`.
 - **Les retraits de la version 1.0.134** : tu peux revenir sur chacun (liste dans la pull request 268), et sur les changements de `CLAUDE.md` qu'elle fait (chemins, table des pages, phrases sur `REPRISE.md` et l'audit retirés).
 - **L'essai T32** (version 1.0.135) : l'alerte des zones sous-exposées sur ton téléphone ; **l'essai T33** (version 1.1.0) : le bougé de la main sur ton téléphone (`docs/tests-a-faire-faire.md`).

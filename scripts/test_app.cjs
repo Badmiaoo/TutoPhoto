@@ -100,7 +100,9 @@
 //   correction, défi, libellés du déclencheur pendant une rafale et un compte à rebours, aperçu coupé, loupe à 100 %),
 //   puis le retour aux réglages de départ, ne déplacent ni le viseur, ni le cadre (même sens, même grand côté à 1,5 px
 //   près), ni le déclencheur ; aucun libellé n'est coupé, les pastilles restent dans le viseur et hors du bloc « Vue de dessus », la
-//   page ne défile pas en largeur ; tenu droit, le viseur fait au moins 35 % de la hauteur de la fenêtre ; à
+//   page ne défile pas en largeur ; après un toucher du viseur, l'indication « verrouillée à » est entière et hors de ce
+//   bloc ; l'indicateur d'équilibre déplié et « Limites et lecture » ouvert, le bouton « Vue de dessus » et le triangle
+//   reçoivent le toucher et le texte défile jusqu'au bout (issue #286) ; tenu droit, le viseur fait au moins 35 % de la hauteur de la fenêtre ; à
 //   320 × 664 px, les fenêtres « Mise au point », « Aperçu » et « Exposition » montrent « Fermer » sans défiler, se
 //   rouvrent en haut, se ferment par un toucher sur le fond (écran tactile émulé) et pas par un appui de souris commencé
 //   dedans et relâché sur lui ; à
@@ -1319,6 +1321,60 @@ async function checkPhoneLayout(browser, base, check) {
     );
     return states[0];
   };
+  // Indication de mise au point après un toucher du viseur, puis indicateur d'équilibre déplié, « Limites et lecture »
+  // ouvert et défilé jusqu'en bas (issue #286).
+  const overlays = async (label) => {
+    const target = await page.evaluate(() => {
+      const f = document.getElementById("frame").getBoundingClientRect();
+      return { x: f.x + f.width / 2, y: f.y + f.height / 2 };
+    });
+    await page.touchscreen.tap(target.x, target.y);
+    const locked = await page
+      .waitForFunction(() => /verrouillée à \d+,\d\sm$/.test(document.getElementById("af-badge").textContent), null, { timeout: 60000 })
+      .then(() => true)
+      .catch(() => false);
+    const badge = await page.evaluate(() => {
+      const e = document.getElementById("af-badge");
+      const b = e.getBoundingClientRect();
+      const m = document.querySelector("main").getBoundingClientRect();
+      const t = document.getElementById("top-view").getBoundingClientRect();
+      const inside = b.left >= m.left && b.right <= m.right && b.top >= m.top && b.bottom <= m.bottom;
+      const whole = e.scrollWidth <= e.clientWidth + 1 && e.scrollHeight <= e.clientHeight + 1;
+      return { text: e.textContent, inside, whole, clear: b.right <= t.left || b.bottom <= t.top };
+    });
+    check(
+      `${label} : après un toucher du viseur, « verrouillée à » en entier, hors du bloc « Vue de dessus » (issue #286)`,
+      locked && badge.inside && badge.whole && badge.clear,
+      `« ${badge.text} », ${badge.inside ? "dans le" : "hors du"} viseur, ${badge.whole ? "entière" : "coupée"}, ${badge.clear ? "à côté" : "sous"} du bloc`,
+    );
+    await page.evaluate(() => {
+      const balance = document.getElementById("balance");
+      if (balance.classList.contains("collapsed")) document.getElementById("balance-toggle").click();
+      balance.querySelector("details").open = true;
+    });
+    await page.waitForTimeout(200);
+    const open = await page.evaluate(() => {
+      const balance = document.getElementById("balance");
+      const hit = (id) => {
+        const r = document.getElementById(id).getBoundingClientRect();
+        return [0.1, 0.5, 0.9].every((k) => document.elementFromPoint(r.x + r.width / 2, r.y + r.height * k)?.closest(`#${id}`));
+      };
+      const top = hit("top-view-toggle");
+      balance.scrollTop = balance.scrollHeight;
+      const end = document.getElementById("balance-note").getBoundingClientRect().bottom <= balance.getBoundingClientRect().bottom + 0.5;
+      return { top, end, fold: hit("balance-toggle"), height: balance.clientHeight, content: balance.scrollHeight };
+    });
+    check(
+      `${label} : « Limites et lecture » ouvert, « Vue de dessus » reçoit le toucher, le texte défile jusqu'au bout, le triangle reste touchable (issue #286)`,
+      open.top && open.end && open.fold,
+      `indicateur de ${open.height} px pour ${open.content} px de contenu ; « Vue de dessus » ${open.top ? "touchable" : "recouvert"} ; fin du texte ${open.end ? "visible" : "cachée"} ; triangle ${open.fold ? "touchable" : "hors d'atteinte"}`,
+    );
+    await page.evaluate(() => {
+      const balance = document.getElementById("balance");
+      balance.querySelector("details").open = false;
+      document.getElementById("balance-toggle").click();
+    });
+  };
   const review = async (label) => {
     const before = await page.evaluate(layoutState);
     await page.evaluate(() => document.getElementById("shutter-button").click());
@@ -1367,6 +1423,7 @@ async function checkPhoneLayout(browser, base, check) {
       `panneau ${start.panelBeside ? "à droite" : "pas à droite"} ; cadre de ${Math.round(start.frameH)} px de haut pour ${start.vh} ; vue de dessus ${start.topCollapsed ? "repliée" : "dépliée"}, indicateur ${start.balanceCollapsed ? "replié" : "déplié"} ; bouton ${start.toggleInside ? "dans le viseur" : "hors du viseur"}`,
     );
     await cycle("à l'horizontale (750 × 340)");
+    await overlays("à l'horizontale (750 × 340)");
     await review("à l'horizontale (750 × 340)");
     for (const [width, height, label] of [[390, 664, "droit (390 × 664)"], [412, 839, "droit (412 × 839)"], [600, 960, "droit (600 × 960)"], [320, 664, "droit (320 × 664)"]]) {
       await page.setViewportSize({ width, height });
@@ -1387,6 +1444,7 @@ async function checkPhoneLayout(browser, base, check) {
       await page.waitForTimeout(400);
       const first = await cycle(label);
       check(`${label} : viseur assez grand (INT-04)`, first.main >= 0.35 * height, `${first.main.toFixed(1)} px de haut, fenêtre de ${height} px`);
+      await overlays(label);
     }
     // Fenêtres (INT-20), à 320 × 664 px : « Fermer » visible sans faire défiler ; rouverte, la fenêtre est en haut ;
     // un toucher sur le fond la ferme, un doigt posé dedans et levé sur le fond ne la ferme pas.
