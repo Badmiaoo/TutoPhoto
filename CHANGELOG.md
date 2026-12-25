@@ -18,11 +18,11 @@ Sur téléphone, « Limites et lecture » ouvert dans l'indicateur d'équilibre 
 
 ### Corrigé
 
-- `app/src/style.css` : fenêtre de 700 px de large ou de 500 px de haut au plus, l'indicateur s'arrête au-dessus du bloc « Vue de dessus » replié, et son texte défile ; le triangle, qui le replie, reste en haut. Sur l'iPhone 14 émulé, le texte passait sur le bouton, qui ne recevait plus le toucher. Choix de Julien, entre cette forme, l'affichage d'avant et un indicateur sorti du viseur. Inchangé : la vue de dessus dépliée en même temps que l'indicateur, son bouton reste en partie dessous.
+- `app/src/style.css` : fenêtre de 700 px de large ou de 500 px de haut au plus, l'indicateur s'arrête au-dessus du bloc « Vue de dessus » replié, et son texte défile ; le triangle, qui le replie, reste en haut. Sur l'iPhone 14 émulé, le texte passait sur le bouton, qui ne recevait plus le toucher. Choix de Julien, entre cette forme, l'affichage d'avant et un indicateur sorti du viseur. Inchangé : la vue de dessus dépliée en même temps que l'indicateur, son bouton reste recouvert (issue #378).
 
 ### Ajouté
 
-- L'étape `mise-en-page` joue ce cas à cinq tailles de fenêtre : en échec à trois d'entre elles sans la correction, réussi avec elle (Chromium ; ni Safari ni un vrai téléphone). Elle contrôle aussi qu'après un toucher du viseur l'indication « verrouillée à » s'affiche en entier, hors du bloc « Vue de dessus » : ce défaut-là était corrigé depuis la version 0.4.10.
+- L'étape `mise-en-page` joue ce cas à cinq tailles de fenêtre : en échec à trois d'entre elles sans la correction, réussi avec elle (Chromium ; ni Safari ni un vrai téléphone). Elle contrôle aussi qu'après un toucher du viseur l'indication « verrouillée à » s'affiche en entier, hors du bloc « Vue de dessus » (ce défaut-là était corrigé depuis la version 0.4.10), et qu'à 360 × 512 px, viseur très bas, l'indicateur replié garde son triangle entier.
 
 ## [1.1.24] - 2026-12-25
 
@@ -6124,6 +6124,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.1.25]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.24...v1.1.25
 [1.1.24]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.23...v1.1.24
 [1.1.23]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.22...v1.1.23
 [1.1.22]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.21...v1.1.22

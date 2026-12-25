@@ -102,7 +102,8 @@
 //   près), ni le déclencheur ; aucun libellé n'est coupé, les pastilles restent dans le viseur et hors du bloc « Vue de dessus », la
 //   page ne défile pas en largeur ; après un toucher du viseur, l'indication « verrouillée à » est entière et hors de ce
 //   bloc ; l'indicateur d'équilibre déplié et « Limites et lecture » ouvert, le bouton « Vue de dessus » et le triangle
-//   reçoivent le toucher et le texte défile jusqu'au bout (issue #286) ; tenu droit, le viseur fait au moins 35 % de la hauteur de la fenêtre ; à
+//   reçoivent le toucher et le texte défile jusqu'au bout, et, à 360 × 512 px, l'indicateur replié
+//   garde son triangle entier (issue #286) ; tenu droit, le viseur fait au moins 35 % de la hauteur de la fenêtre ; à
 //   320 × 664 px, les fenêtres « Mise au point », « Aperçu » et « Exposition » montrent « Fermer » sans défiler, se
 //   rouvrent en haut, se ferment par un toucher sur le fond (écran tactile émulé) et pas par un appui de souris commencé
 //   dedans et relâché sur lui ; à
@@ -1495,6 +1496,22 @@ async function checkPhoneLayout(browser, base, check) {
       dialogs.map((d) => `${d.id} : ${d.taller ? "plus haute que l'écran" : "tient dans l'écran"}, « Fermer » ${d.closeVisible ? "visible" : "caché"}, rouverte à ${Math.round(d.reopened)} px, ${d.closedByBackdrop ? "fermée" : "pas fermée"} par un toucher sur le fond, ${d.keptOpen ? "ouverte" : "fermée"} après un appui relâché sur le fond`).join(" ; "),
     );
     await review("droit (320 × 664)");
+    // Viseur très bas (87 px de haut) : la hauteur maximale de l'indicateur garde un plancher (relecture de l'issue #286).
+    await page.setViewportSize({ width: 360, height: 512 });
+    await page.waitForTimeout(400);
+    const low = await page.evaluate(() => {
+      const balance = document.getElementById("balance");
+      const b = balance.getBoundingClientRect();
+      const t = document.getElementById("balance-toggle").getBoundingClientRect();
+      const m = document.querySelector("main").getBoundingClientRect();
+      const touch = [0.1, 0.5, 0.9].every((k) => document.elementFromPoint(t.x + t.width / 2, t.y + t.height * k)?.closest("#balance-toggle"));
+      return { collapsed: balance.classList.contains("collapsed"), whole: t.top >= b.top && t.bottom <= b.bottom + 0.5 && b.bottom <= m.bottom, touch, main: m.height, height: b.height };
+    });
+    check(
+      "droit (360 × 512) : indicateur d'équilibre replié, triangle entier et touchable dans un viseur très bas (issue #286)",
+      low.collapsed && low.whole && low.touch,
+      `viseur de ${Math.round(low.main)} px de haut, indicateur ${low.collapsed ? "replié" : "déplié"} de ${Math.round(low.height)} px, triangle ${low.whole ? "entier" : "coupé"}, ${low.touch ? "touchable" : "hors d'atteinte"}`,
+    );
   } catch (error) {
     check("mise en page sur téléphone : déroulement", false, String(error).split("\n").slice(0, 8).join(" ⏎ "));
   } finally {
