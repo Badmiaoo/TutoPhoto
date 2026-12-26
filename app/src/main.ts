@@ -13,7 +13,7 @@ import { SettingsStore, browserStorage, readSettings } from "./camera/settings";
 import { routineAccess, routineRequested } from "./routineAccess";
 import { BalanceIndicator } from "./ui/balance";
 import { TopView } from "./ui/topView";
-import { foldEachOther, smallScreen } from "./ui/smallScreen";
+import { foldAll, foldEachOther, smallScreen } from "./ui/smallScreen";
 import { ChallengePicker } from "./ui/challenges";
 import { FicheDialog } from "./ui/ficheDialog";
 import { ReviewInfo } from "./ui/reviewInfo";
@@ -230,6 +230,9 @@ function renderStatus(): void {
     renderedStatus = key;
     if (reload) status.replaceChildren(statusMessage, statusDetail, " ", reloadButton);
     else status.replaceChildren(statusMessage, statusDetail);
+    status.classList.toggle("failed", reload);
+    // An unfolded block would hide the failure when it comes (issue #291).
+    if (reload) foldAll(smallScreen(), [topView, balance]);
   }
   status.hidden = statusKey === null && !contextLost;
 }

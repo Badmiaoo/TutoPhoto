@@ -90,7 +90,9 @@
 //   contexte WebGL » et une ligne des textures inchangée, restauration comprise ; pour l'exception sans perte,
 //   l'affichage de diagnostic reste affiché sans cette ligne ;
 // - file not received (issue #289), in a context of its own, desktop profile only: one file of a model is cut, the
-//   message names the model in French, without any path, with « Recharger », and the console keeps the path;
+//   message names the model in French, without any path, with « Recharger », and the console keeps the path; at the sizes
+//   of a phone, it leaves the folded triangle of the balance indicator reachable, and an unfolded block comes in front of
+//   it (issue #291);
 // - textures allégées (version 0.4.15), dans un contexte à part : ouvert avec « ?diagnostic=textures-legeres », le
 //   simulateur charge sa scène, l'affichage de diagnostic dit les textures allégées, de 30 à 150 Mio demandés (de
 //   200 à 600 Mio dans le témoin de l'affichage de diagnostic) et la limite du processeur graphique remise après le
@@ -816,30 +818,120 @@ async function checkNoWebgl(browser, contextOptions, base, check) {
   }
 }
 
+/** Phones held upright then sideways; at 915 × 412 the message covered a part of the triangle only. */
+const FAILURE_SIZES = [[390, 664], [320, 568], [360, 512], [750, 340], [568, 320], [915, 412]];
+
+/**
+ * In the page: what the failure message covers. A button is clicked only where it is at its centre, as a finger would.
+ * `room` is false where the viewfinder (87 px high at 360 × 512) holds no unfolded block.
+ */
+function failureLayout(room) {
+  const $ = (id) => document.getElementById(id);
+  const faults = [];
+  const reached = (node, spots) => {
+    const r = node.getBoundingClientRect();
+    return spots.every((x) => spots.every((y) => node.contains(document.elementFromPoint(r.x + r.width * x, r.y + r.height * y))));
+  };
+  const touch = (id) => {
+    if (!reached($(id), [0.5])) return faults.push(`${id} recouvert`);
+    $(id).click();
+  };
+  const expect = (label, balance, topView) => {
+    const state = ["balance", "top-view"].map((id) => !$(id).classList.contains("collapsed"));
+    if (state[0] !== balance || state[1] !== topView) faults.push(`${label} : indicateur ${state[0] ? "déplié" : "replié"}, vue de dessus ${state[1] ? "dépliée" : "repliée"}`);
+  };
+  const reload = document.querySelector("#status button");
+  if (!reached($("balance-toggle"), [0.1, 0.5, 0.9])) faults.push("triangle recouvert");
+  reload.scrollIntoView({ block: "nearest" });
+  if (!reached(reload, [0.5])) faults.push("« Recharger » hors d'atteinte");
+  // Lower than 200 px, one more line, from a wider font or a longer name, is enough to make it scroll.
+  if (document.querySelector("main").clientHeight > 200 && $("status").scrollHeight > $("status").clientHeight + 1) faults.push("message à faire défiler");
+  $("status").scrollTop = 0;
+  if (!room) return faults;
+  const opaque = (id) => {
+    if (!/^rgb\(/.test(getComputedStyle($(id)).backgroundColor)) faults.push(`${id} déplié : le message se lit au travers`);
+  };
+  touch("balance-toggle");
+  expect("triangle touché", true, false);
+  opaque("balance");
+  for (const id of ["balance-title", "balance-noise"]) {
+    $(id).scrollIntoView({ block: "nearest" });
+    if (!reached($(id), [0.5])) faults.push(`${id} recouvert, indicateur déplié`);
+  }
+  $("balance").scrollTop = 0;
+  touch("balance-toggle");
+  expect("triangle touché deux fois", false, false);
+  // Unfolded by the code: at 320 × 568 the message, as before, covers this button while both blocks are folded.
+  $("top-view-toggle").click();
+  opaque("top-view");
+  if (!reached($("top-view-toggle"), [0.1, 0.5, 0.9])) faults.push("« Vue de dessus » dépliée, son bouton recouvert");
+  touch("top-view-toggle");
+  expect("« Vue de dessus » touchée deux fois", false, false);
+  return faults;
+}
+
 /**
  * One file of a model cut (issue #289), in a context of its own: the message names the model in French, never the path,
- * which stays in the console.
+ * which stays in the console. The page opens at the size of a phone, and the file is cut once the balance indicator is
+ * unfolded: the message folds it. Then, at each size of FAILURE_SIZES, the message is off the folded triangle, and the
+ * indicator, then the top view, unfold in front of it (issue #291).
  */
 async function checkMissingFile(browser, contextOptions, base, check) {
   const file = "dennis_posed_004/scene.bin";
-  const context = await browser.newContext(contextOptions);
+  const context = await browser.newContext({ ...contextOptions, viewport: { width: 390, height: 664 } });
   try {
     const page = await context.newPage();
     const logged = [];
     page.on("console", (message) => {
       if (message.type() === "error") logged.push(message.text());
     });
-    await page.route(`**/${file}`, (route) => route.abort());
+    let cut;
+    const unfolded = new Promise((resolve) => (cut = resolve));
+    await page.route(`**/${file}`, async (route) => {
+      await unfolded;
+      await route.abort();
+    });
     await page.goto(`${base}/simulateur/`);
+    const opened = await page
+      .waitForFunction(
+        () => {
+          const balance = document.getElementById("balance");
+          if (balance.classList.contains("collapsed") && document.getElementById("balance-title").textContent) document.getElementById("balance-toggle").click();
+          return !balance.classList.contains("collapsed") && document.querySelector("#status button") === null;
+        },
+        null,
+        { timeout: 60000 },
+      )
+      .then(() => true)
+      .catch(() => false);
+    cut();
     await page
       .waitForFunction(() => document.querySelector("#status button") !== null, null, { timeout: 300000 })
       .catch(() => undefined);
+    const folded = await page.evaluate(() => ["balance", "top-view"].every((id) => document.getElementById(id).classList.contains("collapsed")));
     const text = await page.evaluate(() => document.getElementById("status").textContent);
     const inConsole = logged.some((line) => line.includes(`${file} :`));
     check(
       "fichier non reçu : le message nomme l'élément en français, sans chemin, avec « Recharger » ; le chemin est dans la console",
       /^Un fichier de la scène n'a pas été reçu \(élément concerné\u00a0: Dennis\)\. Le viseur peut être incomplet, et les photos échouer\. Vérifie ta connexion\. Version du site\u00a0: \d+\.\d+\.\d+\. Recharger$/.test(text) && inConsole,
       `« ${text} » ; chemin dans la console : ${inConsole ? "oui" : "non"}`,
+    );
+    check(
+      "fichier non reçu, petit écran : l'indicateur d'équilibre, déplié pendant le chargement, se replie à l'arrivée du message (issue #291)",
+      opened && folded,
+      `${opened ? "déplié" : "jamais déplié"} avant la coupure, ${folded ? "replié" : "déplié"} après`,
+    );
+    const faults = [];
+    for (const [width, height] of FAILURE_SIZES) {
+      await page.setViewportSize({ width, height });
+      await page.waitForTimeout(500);
+      const found = await page.evaluate(failureLayout, height > 520 || width > 520);
+      faults.push(...found.map((fault) => `${width} × ${height} : ${fault}`));
+    }
+    check(
+      "fichier non reçu, petit écran : le message laisse le triangle de l'indicateur d'équilibre et « Recharger » touchables ; l'indicateur puis la vue de dessus se déplient devant lui, et se replient (issue #291)",
+      faults.length === 0,
+      faults.length ? faults.slice(0, 8).join(" ; ") : `${FAILURE_SIZES.length} tailles sans défaut`,
     );
   } finally {
     await context.close();

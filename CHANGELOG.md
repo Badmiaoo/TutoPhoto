@@ -12,6 +12,16 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.1.43] - 2026-12-26
+
+Fichier de la scène non reçu, sur téléphone : le message laisse libre le triangle replié de l'indicateur d'équilibre (issue #291). Vérifié : deux tests rapides et l'étape « fichier non reçu » de la routine, à six tailles de téléphone, en échec sur la version 1.1.42 (Chromium ; ni Safari ni un vrai téléphone).
+
+### Corrigé
+
+- Dans une fenêtre de 700 px de large ou de 500 px de haut au plus, le message d'échec commence à droite du triangle, qu'il couvrait jusqu'au rechargement de la page : il y est plus étroit de 64 px, et souvent plus haut d'une ligne ou deux. La hauteur du viseur ne change pas.
+- L'indicateur d'équilibre et la vue de dessus s'y déplient devant le message, sur un fond opaque, et il revient quand on les replie. Un bloc déplié pendant le chargement se replie à l'arrivée du message, pour ne pas le cacher.
+- Le message de l'affichage interrompu (contexte WebGL perdu) reçoit la même correction.
+
 ## [1.1.42] - 2026-12-26
 
 Navigateur sans WebGL : le message dit quoi faire, d'après des pages de Khronos et de Google, au lieu de donner seulement la cause (issue #290). Vérifié : un test rapide et l'étape « sans WebGL » de la routine, qui échouent sur l'ancien texte.
@@ -6300,6 +6310,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.1.43]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.42...v1.1.43
 [1.1.42]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.41...v1.1.42
 [1.1.41]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.40...v1.1.41
 [1.1.40]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.39...v1.1.40
