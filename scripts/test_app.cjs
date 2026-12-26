@@ -116,7 +116,7 @@
 //   l'en-tête ne couvre pas, la replie (issue #285) ;
 //   sur un petit téléphone tenu à l'horizontale (568 × 320 et 640 × 360 px), les mêmes onze gestes, le cadre horizontal,
 //   le viseur plus large que le panneau et le déclencheur entier à l'écran (issue #287) ;
-//   à chacune de ces sept tailles, la bande « Calcul de la photo… » tient dans la fenêtre et ne couvre
+//   à chacune des sept tailles où ces gestes sont joués, la bande « Calcul de la photo… » tient dans la fenêtre et ne couvre
 //   rien du viseur (issue #272), lue au départ d'un vrai calcul à 750 × 340 et 320 × 664 px, affichée à la main aux
 //   cinq autres ; le même contrôle est fait sur la première photo de chaque profil ; avant le calcul, la bande n'est
 //   pas affichée ;
