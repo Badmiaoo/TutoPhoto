@@ -228,13 +228,22 @@ test("SIT-01 : l'œil de Sophia net, et rien de net à plus de 1 m derrière lui
   const closed = judge(8, [sophia, bench, fabienne, walker]);
   assert.equal(closed[0].ok, true);
   assert.equal(closed[1].ok, false);
-  assert.equal(closed[1].values.sharp, "bench");
+  assert.deepEqual(closed[1].values, { sharp: "bench" });
+  assert.deepEqual(closed[1].notions, ["NET-01", "NET-06"]);
   // f/22 : zone jusqu'à l'infini ; le fond photo, à 500 m, est net aussi.
   const deep = judge(apertureValue(24), [sophia, bench]);
   assert.equal(deep[1].values.sharp, "bench, backdrop");
   // Sophia nette mais hors du cadre (x = 50 × 5 / 6,6 ≈ 37,9 mm, pour un demi-côté de 17,95 mm) : l'œil ne compte pas.
-  const aside = judge(8, [thing("sophia", [[5, 0, 6.6]])]);
-  assert.equal(aside[0].ok, false);
+  // Le fond n'est alors pas jugé : manqué, sans nommer ce qui reste net ni donner de fiche à revoir, qu'il soit flou
+  // (f/1.4) ou net (f/8, le banc), Sophia à côté du cadre ou derrière l'appareil (issue #391).
+  const notJudged = { key: "backgroundBlurred", ok: false, values: {}, notions: [] };
+  for (const eye of [[5, 0, 6.6], [0, 0, -6.6]] as [number, number, number][]) {
+    for (const aperture of [apertureValue(0), 8]) {
+      const out = judge(aperture, [thing("sophia", [eye]), bench]);
+      assert.equal(out[0].ok, false);
+      assert.deepEqual(out[1], notJudged, `œil en ${eye.join(", ")}, f/${aperture}`);
+    }
+  }
   // Seuil de 1 m : à f/8, la poubelle à 0,9 m derrière Sophia ne compte pas, le banc à 1,1 m derrière compte.
   const threshold = judge(8, [sophia, thing("bin", [[0.5, 0, 7.5]]), thing("bench", [[-0.5, 0, 7.7]])]);
   assert.equal(threshold[1].values.sharp, "bench");
@@ -257,8 +266,9 @@ test("SIT-01 : l'œil de Sophia net, et rien de net à plus de 1 m derrière lui
   }
   // Sans Sophia dans les mesures, ni l'un ni l'autre critère ne passe.
   const absent = judge(apertureValue(0), [bench]);
-  assert.deepEqual(absent.map((c) => c.ok), [false, false]);
+  assert.equal(absent[0].ok, false);
   assert.ok(Number.isNaN(absent[0].values.depth));
+  assert.deepEqual(absent[1], notJudged);
 });
 
 test("SIT-05 : les yeux des quatre personnages dans le cadre et nets ; les manqués nommés", () => {

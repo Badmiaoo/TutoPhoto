@@ -12,6 +12,14 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.1.36] - 2026-12-26
+
+Défi SIT-01 : quand Sophia est hors du cadre, le bulletin ne félicite plus pour le fond (issue #391). Vérifié : un test rapide, qui échoue sur la version 1.1.35, et le site construit, avant et après.
+
+### Corrigé
+
+- Sophia hors du cadre, à côté ou derrière l'appareil : « fond derrière Sophia hors de la zone nette » est manqué d'office, sans dire ce qui reste net, et « À revoir » ne donne plus NET-06, la fiche du fond. Avant, le bulletin pouvait écrire « Réussi » pour un portrait sans Sophia. Sophia dans le cadre : rien ne change.
+
 ## [1.1.35] - 2026-12-26
 
 Le simulateur ouvert en AF One-Shot et en AF zone complète, réglages gardés d'une visite précédente, ne choisit plus de sujet avant le toucher (issue #277). Vérifié : un test rapide, et un contrôle de la routine (étape « memoire ») qui échoue sur la version 1.1.34.
@@ -6226,6 +6234,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.1.36]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.35...v1.1.36
 [1.1.35]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.34...v1.1.35
 [1.1.34]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.33...v1.1.34
 [1.1.33]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.32...v1.1.33
