@@ -14,7 +14,7 @@ const NAMES: Record<string, MessageKey> = {
   alaskan_malamute: "thingDog",
 };
 
-/** What a file of the scene shows, in the words of the bulletin; a path without a name is given as it is. */
+/** What a file of the scene shows, in the words of the bulletin where it has one; a path without a name is given as it is. */
 export function sceneFileName(path: string): string {
   const key = NAMES[path] ?? NAMES[path.split("/")[0]];
   return key ? t(key) : path;

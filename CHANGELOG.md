@@ -18,7 +18,7 @@ Fichier de la scène non reçu : le message dit en français ce qui manque, au l
 
 ### Corrigé
 
-- « Un fichier de la scène n'a pas été reçu (élément concerné : Dennis). », et non plus « (dennis_posed_004/scene.bin) » : chaque fichier que charge la scène a le nom du bulletin (le banc, la poubelle, le promeneur, le chien, le fond photo…), et un test refuse un modèle ajouté sans nom. Le chemin reste dans la console du navigateur.
+- « Un fichier de la scène n'a pas été reçu (élément concerné : Dennis). », et non plus « (dennis_posed_004/scene.bin) » : chaque fichier que charge la scène a un nom français, celui du bulletin quand il en a un (le banc, la poubelle, le promeneur, le chien, le fond photo…), et un test refuse un modèle ajouté sans nom. Le chemin reste dans la console du navigateur.
 - Chargement de plus de 60 s : « en attente : » donne ces mêmes noms, chacun une fois, au lieu de plusieurs « scene.bin ».
 
 ## [1.1.38] - 2026-12-26
