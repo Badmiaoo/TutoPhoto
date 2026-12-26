@@ -47,16 +47,19 @@ export interface ResetTargets {
   /** Rend l'appareil à sa place et à sa direction (startPose). */
   backToStart(): void;
   panel: { isEnabled(): boolean; resetView(): void };
+  /** Une prise commence avant que le panneau soit grisé : elle attend d'abord la mise au point (ui/shutter.ts). */
+  shutter: { isShooting(): boolean };
   autofocus: { restart(): void };
   challenges: { choose(id: null): void };
 }
 
 /**
- * Tout l'état du simulateur au départ, sauf les noms affichés, une préférence du lecteur. Rien pendant le calcul d'une
- * photo, comme « Retour au départ » : la fin du calcul rendrait à l'appareil l'orientation de la photo. Faux dans ce cas.
+ * Tout l'état du simulateur au départ, sauf les noms affichés, une préférence du lecteur. Rien pendant une prise ou
+ * le calcul d'une photo : la fin rendrait à l'appareil l'orientation de la photo et verrouillerait la mise au point. Faux
+ * dans ce cas.
  */
-export function resetToStart({ settings, backToStart, panel, autofocus, challenges }: ResetTargets): boolean {
-  if (!panel.isEnabled()) return false;
+export function resetToStart({ settings, backToStart, panel, shutter, autofocus, challenges }: ResetTargets): boolean {
+  if (!panel.isEnabled() || shutter.isShooting()) return false;
   challenges.choose(null);
   settings.set({ ...initialSettings(), names: settings.get("names") });
   backToStart();

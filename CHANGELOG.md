@@ -27,7 +27,7 @@ Un exercice peut repartir d'un état connu (issue #274) : le simulateur garde le
 
 ### Modifié
 
-- Quinze fiches ne demandent plus de retourner l'appareil à la main après « Retour au départ ».
+- Quatorze fiches ne demandent plus de retourner l'appareil à la main après « Retour au départ ».
 
 ## [1.1.34] - 2026-12-26
 

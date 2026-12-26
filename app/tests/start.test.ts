@@ -39,7 +39,7 @@ const LEFT_BEHIND: Settings = {
 };
 
 /** Simulateur de test : l'appareil à l'orientation que scene.ts donne au départ, et l'état que chaque partie tient. */
-function simulator(enabled = true) {
+function simulator({ enabled = true, shooting = false } = {}) {
   const storage = memory();
   const settings = new SettingsStore(storage);
   const eye = { x: 0, z: 0, set: (x: number, z: number) => void Object.assign(eye, { x, z }) };
@@ -54,6 +54,7 @@ function simulator(enabled = true) {
     settings,
     backToStart: startPose({ eye, camera }),
     panel: { isEnabled: () => enabled, resetView: () => void (state.viewAtStart = true) },
+    shutter: { isShooting: () => shooting },
     autofocus: { restart: () => void (state.focusAtStart = true) },
     challenges: { choose: (id: null) => void (state.challenge = id) },
   };
@@ -98,10 +99,15 @@ test("« Tout remettre au départ » : tout l'état revient, sauf les noms affic
   assert.deepEqual(s.state, { challenge: null, viewAtStart: true, focusAtStart: true });
 });
 
-test("« Tout remettre au départ » pendant une photo : refusé, rien ne change", () => {
-  const s = simulator(false);
-  s.play();
-  const before = { pose: s.pose(), settings: { ...s.settings.all() }, state: { ...s.state } };
-  assert.equal(resetToStart(s.targets), false);
-  assert.deepEqual({ pose: s.pose(), settings: { ...s.settings.all() }, state: { ...s.state } }, before);
-});
+for (const [moment, options] of [
+  ["pendant le calcul d'une photo", { enabled: false }],
+  ["au début d'une prise, avant que le panneau soit grisé", { shooting: true }],
+] as const) {
+  test(`« Tout remettre au départ » ${moment} : refusé, rien ne change`, () => {
+    const s = simulator(options);
+    s.play();
+    const before = { pose: s.pose(), settings: { ...s.settings.all() }, state: { ...s.state } };
+    assert.equal(resetToStart(s.targets), false);
+    assert.deepEqual({ pose: s.pose(), settings: { ...s.settings.all() }, state: { ...s.state } }, before);
+  });
+}

@@ -629,7 +629,7 @@ function startSimulator(engine: Engine): void {
     backToStart,
   );
   // « Tout remettre au départ » (issue #274), dans la fenêtre « Boîtier simulé » ; sa réponse s'efface avec la fenêtre.
-  const resetTargets = { settings, backToStart, panel, autofocus, challenges };
+  const resetTargets = { settings, backToStart, panel, shutter, autofocus, challenges };
   const resetSaid = element("start-reset-said");
   element("start-reset").addEventListener("click", () => {
     resetSaid.textContent = t(resetToStart(resetTargets) ? "startResetDone" : "startResetBusy");

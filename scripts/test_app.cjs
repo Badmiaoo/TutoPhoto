@@ -4325,6 +4325,11 @@ async function runProfile(browser, name, base, say, report) {
         });
         // Ce qui doit revenir : tout sauf la mémoire, comparée plus bas à ses valeurs de départ, et l'orientation, à 0,001 rad près.
         const visible = ({ storage, pose: _pose, ...rest }) => JSON.stringify(rest);
+        // Verrou qu'une photo d'une étape précédente a pu laisser, levé par un passage en AF Servo : l'exercice pose le sien.
+        await page.evaluate(() => {
+          for (const mode of ["continuous", "single"]) document.querySelector(`#af-dialog input[name=focusMode][value=${mode}]`).click();
+        });
+        await page.waitForFunction(() => !document.getElementById("focus-marker").classList.contains("locked"), null, { timeout: 30000 });
         const before = await state();
         // Un exercice : 18 mm, le bas du cadre touché (le sol, vers 5 m, se verrouille), puis le reste.
         await clicks('[data-dial="focal"][data-step="-1"]', 3);
