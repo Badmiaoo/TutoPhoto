@@ -12,6 +12,20 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.1.38] - 2026-12-26
+
+Vue de dessus : Fabienne et Percy, qu'elle porte, ont chacun leur cercle, côte à côte (issue #283). Au 70 mm et à f/1.4, le point sur Sophia, Fabienne est cerclée de vert et Percy reste blanc, comme le dit le bulletin de la photo.
+
+### Corrigé
+
+- Avant, un seul cercle valait pour les deux et n'était vert que si les deux étaient nets, sans que rien à l'écran le dise : Fabienne, nette, paraissait floue. Choix de Julien, entre un cercle par personne, une légende sous la carte et un demi-contour vert.
+- Les deux cercles sont plus petits que les autres (0,25 m de rayon au lieu de 0,35 m) et décalés de 25 cm de leur vraie place, où ils se confondraient ; la netteté se juge toujours sur leurs vrais yeux.
+- Le nom accessible de la carte et les fiches NET-01, CMP-06 et MAP-08 suivent ; NET-01 dit qu'un cercle flou reste « blanc », et non « gris ».
+
+### Ajouté
+
+- Une étape de la routine, « vue-de-dessus-groupe », qui échoue sur la version 1.1.37, et l'essai T34 (`docs/tests-a-faire-faire.md`).
+
 ## [1.1.37] - 2026-12-26
 
 Défi SIT-06 : quand le chien est hors du cadre, le bulletin ne le dit plus figé (issue #281).
@@ -6248,6 +6262,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.1.38]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.37...v1.1.38
 [1.1.37]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.36...v1.1.37
 [1.1.36]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.35...v1.1.36
 [1.1.35]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.34...v1.1.35
