@@ -12,7 +12,7 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
-## [1.1.38] - 2026-12-26
+## [1.1.39] - 2026-12-26
 
 Sur téléphone, déplier l'indicateur d'équilibre replie la vue de dessus, et inversement : le bouton « Vue de dessus » reçoit toujours le toucher (issue #378).
 
@@ -23,6 +23,14 @@ Sur téléphone, déplier l'indicateur d'équilibre replie la vue de dessus, et 
 ### Ajouté
 
 - L'étape `mise-en-page` touche un bouton puis l'autre à cinq tailles de fenêtre : en échec aux cinq sans la correction, le bouton étant recouvert à trois d'entre elles, réussi avec elle (Chromium ; ni Safari ni un vrai téléphone). Quatre tests rapides couvrent la règle, fenêtre réduite et grand écran compris.
+
+## [1.1.38] - 2026-12-26
+
+Défi SIT-01 : quand l'œil de Sophia est hors du cadre, le bulletin ne félicite plus pour le fond (issue #391). Vérifié : un test rapide, qui échoue sur la version 1.1.35, et le site construit, avant et après.
+
+### Corrigé
+
+- Œil de Sophia hors du cadre, sur le côté, en haut ou derrière l'appareil : « fond derrière Sophia hors de la zone nette » est manqué d'office, sans dire ce qui reste net, et « À revoir » ne donne plus NET-06, la fiche du fond. Avant, le bulletin pouvait écrire « Réussi » pour un portrait sans son regard, ou sans Sophia. Son œil dans le cadre : rien ne change.
 
 ## [1.1.37] - 2026-12-26
 
@@ -6260,6 +6268,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.1.39]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.38...v1.1.39
 [1.1.38]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.37...v1.1.38
 [1.1.37]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.36...v1.1.37
 [1.1.36]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.35...v1.1.36
