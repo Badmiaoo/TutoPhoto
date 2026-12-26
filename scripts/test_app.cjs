@@ -4332,6 +4332,8 @@ async function runProfile(browser, name, base, say, report) {
         await g.tap(frameBox.x + frameBox.width / 2, frameBox.y + 0.92 * frameBox.height);
         await page.waitForFunction(() => document.getElementById("focus-marker").classList.contains("locked"), null, { timeout: 30000 }).catch(() => undefined);
         const lockedText = await afText();
+        // Lu avant la loupe, qui amène le point au centre d'un petit viseur.
+        const pointCentred = (await state()).centred;
         await turnAway();
         const map = await page.locator("#top-view-map").boundingBox();
         await g.tap(map.x + ((7 + 8) / 16) * map.width, map.y + ((6.6 + 15) / 22) * map.height);
@@ -4371,11 +4373,11 @@ async function runProfile(browser, name, base, say, report) {
           .then((handle) => handle.jsonValue())
           .catch(() => null);
         const after = await state();
-        const left = Object.keys(before).filter((key) => !["storage", "pose"].includes(key) && JSON.stringify(played[key]) === JSON.stringify(before[key]));
+        const left = Object.keys(before).filter((key) => !["storage", "pose", "centred"].includes(key) && JSON.stringify(played[key]) === JSON.stringify(before[key]));
         check(
           "tout remettre au départ : l'exercice joué avant laisse chaque partie ailleurs qu'au départ",
-          left.length === 0 && !samePose(played.pose, before.pose) && lockedMetres(lockedText) < 5.5,
-          `inchangé : ${left.join(", ") || "rien"} ; ${poseText(played.pose)} ; ${lockedText}`,
+          left.length === 0 && before.centred && !pointCentred && !samePose(played.pose, before.pose) && lockedMetres(lockedText) < 5.5,
+          `inchangé : ${left.join(", ") || "rien"} ; point ${pointCentred ? "au centre" : "déplacé"} ; ${poseText(played.pose)} ; ${lockedText}`,
         );
         check(
           "tout remettre au départ : réglages, aperçu, défi, trépied, loupe, point, place et direction reviennent, les noms choisis restent (issue #274)",
