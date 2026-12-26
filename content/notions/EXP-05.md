@@ -16,7 +16,7 @@ La molette « Vitesse » va de 30 s à 1/4000 s par tiers de cran, comme l'EOS R
 
 ## Exercice
 
-En mode M, sans ISO auto, à ISO 100 et avec la correction d'exposition à « ±0,0 IL », règle f/4 et 1/400 s, puis passe à f/8 : l'indicateur descend de deux IL, de −0,2 à −2,2 IL. Retrouve l'exposition de départ par la seule vitesse. Sur la molette « Vitesse », « + » allonge la pose et « − » la raccourcit. Réponse : 1/100 s, l'indicateur revient à −0,2 IL ; la pose est quatre fois plus longue, car f/4 → f/8 fait deux crans, soit quatre fois moins de lumière.
+En mode M, sans ISO auto, à ISO 100 et avec la correction d'exposition à « ±0,0 IL », règle f/4 et 1/400 s, puis passe à f/8 : l'indicateur descend de deux IL, de −0,2 à −2,2 IL. Retrouve l'exposition de départ par la seule vitesse. Sur la molette « Vitesse », « + » raccourcit la pose et « − » l'allonge. Réponse : 1/100 s, l'indicateur revient à −0,2 IL ; la pose est quatre fois plus longue, car f/4 → f/8 fait deux crans, soit quatre fois moins de lumière.
 
 ## Situation réelle
 

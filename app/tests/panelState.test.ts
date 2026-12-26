@@ -16,10 +16,12 @@ import {
   compensationText,
   currentSettings,
   dialLabel,
+  dialStep,
   exposureSummary,
   limitSentence,
   previewShows,
   resolvedExposure,
+  type Dial,
 } from "../src/ui/panel/state";
 
 const indexOf = (label: (i: number) => string, size: number, wanted: string): number => {
@@ -50,6 +52,36 @@ test("molettes : « f/5.6 » avec le point (D5), « 1/100 s », une pose longue 
   assert.equal(dialLabel("shutter", { ...exposure, shutter: shutterIndexOf("30") }, 0), "30 s");
   assert.equal(dialLabel("iso", exposure, 0), "800");
   for (const [i, mm] of FOCAL_LENGTHS.entries()) assert.equal(dialLabel("focal", exposure, i), `${mm} mm`);
+});
+
+test("boutons des molettes : « + » va vers une vitesse plus rapide (issue #275), un nombre f, un ISO et une focale plus grands", () => {
+  const start = settings({ exposureMode: "M", aperture: aperture("8"), shutter: shutterIndexOf("1/100"), iso: iso("100"), focalIndex: FOCAL_LENGTHS.indexOf(50) });
+  const after = (dial: Dial, ...deltas: number[]) => {
+    const s = deltas.reduce((current, delta) => ({ ...current, ...dialStep(current, dial, delta) }), start);
+    return dialLabel(dial, s, s.focalIndex);
+  };
+  assert.equal(after("shutter", 1), "1/125 s");
+  assert.equal(after("shutter", 1, 1, 1), "1/200 s");
+  assert.equal(after("shutter", -1), "1/80 s");
+  assert.equal(after("aperture", 1), "f/9");
+  assert.equal(after("aperture", -1), "f/7.1");
+  assert.equal(after("iso", 1), "125");
+  assert.equal(after("focal", 1), "70 mm");
+  assert.equal(after("focal", -1), "35 mm");
+});
+
+test("boutons des molettes : rien ne dépasse le bout de l'échelle, ni ne change ce que règle l'appareil", () => {
+  const fastest = settings({ exposureMode: "M", shutter: shutterIndexOf("1/4000") });
+  const slowest = settings({ exposureMode: "M", shutter: shutterIndexOf("30") });
+  assert.deepEqual(dialStep(fastest, "shutter", 1), { shutter: shutterIndexOf("1/4000") });
+  assert.deepEqual(dialStep(slowest, "shutter", -1), { shutter: shutterIndexOf("30") });
+  assert.deepEqual(dialStep(settings({ exposureMode: "A" }), "shutter", 1), {});
+  assert.deepEqual(dialStep(settings({ exposureMode: "S" }), "aperture", 1), {});
+});
+
+test("noms des boutons de la vitesse : « + » dit plus rapide et pose plus courte, « − » plus lente et pose plus longue", () => {
+  assert.match(t("shutterIncrease"), /plus rapide.*pose plus courte/);
+  assert.match(t("shutterDecrease"), /plus lente.*pose plus longue/);
 });
 
 test("résumé de la photo : mode, ouverture, vitesse, ISO, correction s'il y en a une, focale", () => {

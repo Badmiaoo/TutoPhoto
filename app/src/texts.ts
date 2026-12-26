@@ -37,15 +37,15 @@ const messages = {
   decrease: "moins",
   increase: "plus",
   // Effet de chaque bouton de molette, dans son nom accessible et son infobulle (constat INT-16 de l'audit, version
-  // 0.4.7) : « + » augmente le nombre affiché (nombre f, durée de pose, ISO, focale), ce qui ferme le diaphragme et
-  // allonge la pose ; les noms « Ouverture : plus » et « Vitesse : plus » disaient l'inverse. Les signes sont des
+  // 0.4.7) : « + » augmente le nombre f, ce qui ferme le diaphragme, la vitesse, ce qui raccourcit la pose (issue #275 ;
+  // il l'allongeait avant), l'ISO et la focale ; « Ouverture : plus » seul disait l'inverse. Les signes sont des
   // symboles, pas des textes affichés au sens du critère « Label in Name » [wcag-22-label-in-name-understanding] : le
   // nom dit l'effet, après le mot du signe, gardé pour qui le prononce. Ouvertures, vitesses et
   // ISO vont par tiers de cran (camera/exposure.ts) ; les focales suivent la liste de l'objectif virtuel.
   apertureDecrease: "ouvrir d'un tiers de cran (nombre f plus petit)",
   apertureIncrease: "fermer d'un tiers de cran (nombre f plus grand)",
-  shutterDecrease: "pose plus courte d'un tiers de cran",
-  shutterIncrease: "pose plus longue d'un tiers de cran",
+  shutterDecrease: "plus lente d'un tiers de cran (pose plus longue)",
+  shutterIncrease: "plus rapide d'un tiers de cran (pose plus courte)",
   isoDecrease: "sensibilité plus basse d'un tiers de cran",
   isoIncrease: "sensibilité plus élevée d'un tiers de cran",
   // Avec l'ISO auto, les boutons changent la valeur choisie, que l'appareil peut ne pas retenir : en M, il règle la

@@ -22,7 +22,7 @@ Les molettes « Ouverture », « Vitesse » et « ISO » de TutoPhoto vont toute
 Ouvre la fenêtre « Exposition » en touchant le bouton de l'indicateur, choisis « M : Exposition manuelle », décoche « AUTO » sous « Sensibilité ISO » et règle la correction à « ±0,0 IL ».
 
 - Règle f/8, 1/100 s et ISO 100 : l'indicateur affiche −0,2 IL.
-- Raccourcis la pose de 2 IL : combien de clics « − » sur la molette « Vitesse », et quelle vitesse ? Que dit l'indicateur ?
+- Raccourcis la pose de 2 IL : combien de clics « + » sur la molette « Vitesse », et quelle vitesse ? Que dit l'indicateur ?
 - Rattrape ces 2 IL par l'ouverture seule : combien de clics, et quelle ouverture ?
 - Reviens à f/8 : comment rattraper les mêmes 2 IL par l'ISO ?
 
