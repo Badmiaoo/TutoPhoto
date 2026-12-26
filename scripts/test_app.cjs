@@ -179,7 +179,7 @@
 //   dans la zone nette ; l'appareil reculé de 4 m en touchant la carte mesure de 3,5 à 4,5 m de plus, et « Retour
 //   au départ » le ramène, à 0,3 m près ;
 // - vue de dessus, groupe (issue #283) : au 70 mm et à f/1.4, le point sur Sophia, le cercle de Fabienne est vert et
-//   celui de Percy blanc ; à f/8, les quatre cercles du groupe sont verts ;
+//   celui de Percy blanc, et aucun cercle du groupe n'en couvre un autre ; à f/8, les quatre sont verts ;
 // - avec --photo : la photo se calcule et n'est pas noire, sa légende commence par le mode et les réglages
 //   (« M · f/8 · 1/4000 s · ISO 6400 · 50 mm »), le bulletin qui la suit donne l'exposition et la zone nette, et le
 //   bruit au point visé mesuré sur la photo, dont la valeur se relit sur les pixels de la photo, aux bornes de
@@ -2289,13 +2289,24 @@ async function runProfile(browser, name, base, say, report) {
         const open = await group(openExpected);
         const badge = await page.evaluate(() => document.getElementById("af-badge").textContent.trim());
         if (outDir) await page.screenshot({ path: path.join(outDir, `${name}-vue-de-dessus-groupe.png`), timeout: 120000 });
+        // Deux cercles superposés se liraient comme une seule personne : l'écart des centres vaut au moins la somme des rayons.
+        const overlaps = await page.evaluate(() => {
+          const circles = [...document.querySelectorAll("#top-view-map .top-things .person")].filter((e) => ["dennis", "sophia", "fabienne", "percy"].includes(e.dataset.id));
+          const at = (e, name) => Number(e.getAttribute(name));
+          return circles.flatMap((a, i) =>
+            circles
+              .slice(i + 1)
+              .filter((b) => Math.hypot(at(a, "cx") - at(b, "cx"), at(a, "cy") - at(b, "cy")) < at(a, "r") + at(b, "r") - 0.001)
+              .map((b) => `${a.dataset.id} et ${b.dataset.id}`),
+          );
+        });
         await page.evaluate((changes) => window.__tutophotoRoutine.reset(changes), { tripod: true, ...groupAtF14, aperture: 15 });
         const closedExpected = "dennis vert, sophia vert, fabienne vert, percy vert";
         const closed = await group(closedExpected);
         check(
           "vue de dessus : un cercle par personne du groupe, Fabienne nette et Percy non à f/1.4, tous nets à f/8",
-          open === openExpected && closed === closedExpected,
-          `f/1.4 : ${open} (${badge}) ; f/8 : ${closed}`,
+          open === openExpected && closed === closedExpected && overlaps.length === 0,
+          `f/1.4 : ${open} (${badge}) ; f/8 : ${closed} ; superposés : ${overlaps.join(", ") || "aucun"}`,
         );
         await page.click("#challenge-button");
         await page.check('#challenge-dialog input[name="challenge"][value="none"]');

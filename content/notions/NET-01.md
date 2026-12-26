@@ -8,7 +8,7 @@ Les quatre leviers se lisent dans la formule de la zone nette (q = c × N × (S 
 
 ## Simulateur
 
-La profondeur de champ se voit dans le viseur (aperçu réglable), sur la photo calculée, et dans la vue de dessus, qui dessine la zone nette entre deux plans perpendiculaires à l'axe et cercle de vert les sujets qui y sont. Comme le bulletin de la photo, elle juge les yeux des personnages et du chien, pas leur position au sol : les yeux sont jusqu'à 20 cm plus près de l'appareil, si bien qu'un cercle peut rester blanc alors que son centre est dans la bande verte. Fabienne et Percy, qu'elle porte, ont chacun leur cercle, dessinés côte à côte : au 70 mm et à f/1.4, le point sur Sophia, celui de Fabienne est vert et celui de Percy reste blanc. L'indicateur d'équilibre et le bulletin donnent les limites en mètres.
+La profondeur de champ se voit dans le viseur (aperçu réglable), sur la photo calculée, et dans la vue de dessus, qui dessine la zone nette entre deux plans perpendiculaires à l'axe et cercle de vert les sujets qui y sont. Comme le bulletin de la photo, elle juge les yeux des personnages et du chien, pas leur position au sol : les yeux sont jusqu'à 20 cm plus près de l'appareil, si bien qu'un cercle peut rester blanc alors que son centre est dans la bande verte. Fabienne et Percy, qu'elle porte, ont chacun leur cercle, côte à côte, à 25 cm de leur vraie place, une approximation pour les distinguer : au 70 mm et à f/1.4, le point sur Sophia, celui de Fabienne est vert et celui de Percy reste blanc. L'indicateur d'équilibre et le bulletin donnent les limites en mètres.
 
 ## Exercice
 
