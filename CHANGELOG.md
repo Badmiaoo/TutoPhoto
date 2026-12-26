@@ -12,6 +12,14 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.1.43] - 2026-12-26
+
+Photo de fond non reçue : le parc est remplacé par un gris uni, et non plus par un damier rouge et noir (issue #292). Vérifié : l'étape « fichier non reçu » de la routine, qui échoue sur la version 1.1.42, dans le viseur et sur une photo.
+
+### Corrigé
+
+- `app/src/scene.ts` : Babylon.js met de lui-même un damier à la place d'une image non reçue ; le simulateur le retire. Le gris est à 18 % en lumière linéaire, le niveau moyen que vise une exposition automatique : il s'éclaircit et s'assombrit avec les réglages, comme la photo du parc. La nuance est un choix de TutoPhoto. Le message et « Recharger » ne changent pas.
+
 ## [1.1.42] - 2026-12-26
 
 Navigateur sans WebGL : le message dit quoi faire, d'après des pages de Khronos et de Google, au lieu de donner seulement la cause (issue #290). Vérifié : un test rapide et l'étape « sans WebGL » de la routine, qui échouent sur l'ancien texte.
@@ -6300,6 +6308,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.1.43]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.42...v1.1.43
 [1.1.42]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.41...v1.1.42
 [1.1.41]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.40...v1.1.41
 [1.1.40]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.39...v1.1.40
