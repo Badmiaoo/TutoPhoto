@@ -45,6 +45,7 @@ Les décisions de Julien encore en vigueur, datées et citées ; rien d'autre (`
 - **5 décembre 2026** : l'alerte des zones sous-exposées est gardée : « On la garde et pour les boitiers ou tu as pas la doc tu même la même chose que le boîtier Sony . Le but est d'avoir un effet visuelle pour apprendre. » D28 : « situations: all » (fait). D20 : « Ajouter un critère » d'exposition aux défis (fait, version 1.0.129). Pas de grille 9 × 9.
 - **19 décembre 2026** : à la question « Pour #280 et #307, je fais les changements recommandés ? », « Oui les deux ». Le critère « œil net » du défi SIT-01 renvoie aussi à MAP-04, qui explique le verrouillage de l'AF One-Shot (fait, version 1.1.9) ; les grilles de cadrage se tracent comme la zone couverte par l'autofocus, en blanc à 85 % et en noir à 65 % au lieu de 70 % et 35 % (issue #307 ; fait, version 1.1.10).
 - **26 décembre 2026** : à la question « Que doit faire le bouton « + » ? » de la molette « Vitesse », « Aller plus vite » : « + » raccourcit la pose et « − » l'allonge, à l'inverse d'avant (issue #275, fait).
+- **26 décembre 2026** : sur téléphone, le message d'échec couvrait le triangle de l'indicateur d'équilibre ; à la question « Que doit faire ce message ? », « Se décaler à droite » : l'indicateur et la vue de dessus se déplient devant lui (issue #291, fait).
 
 ## Le recadrage du 5 décembre 2026
 
