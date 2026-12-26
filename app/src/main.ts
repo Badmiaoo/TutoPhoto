@@ -223,7 +223,11 @@ function renderStatus(): void {
   // Réécrit seulement quand le texte change (relecture du Sujet 10) : pendant une perte du contexte en cours de
   // chargement, la mise à jour de chaque seconde retirait et remettait « Recharger », qui perdait le focus. La zone
   // vivante n'est réécrite que quand son message change, pas à chaque seconde du compteur.
-  if (statusMessage.textContent !== message) statusMessage.textContent = message;
+  if (statusMessage.textContent !== message) {
+    statusMessage.textContent = message;
+    // An unfolded block would hide the failure when it comes (issue #291).
+    if (reload) foldAll(smallScreen(), [topView, balance]);
+  }
   if (statusDetail.textContent !== detail) statusDetail.textContent = detail;
   const key = reload ? "R" : "-";
   if (key !== renderedStatus) {
@@ -231,8 +235,6 @@ function renderStatus(): void {
     if (reload) status.replaceChildren(statusMessage, statusDetail, " ", reloadButton);
     else status.replaceChildren(statusMessage, statusDetail);
     status.classList.toggle("failed", reload);
-    // An unfolded block would hide the failure when it comes (issue #291).
-    if (reload) foldAll(smallScreen(), [topView, balance]);
   }
   status.hidden = statusKey === null && !contextLost;
 }

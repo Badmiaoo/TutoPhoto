@@ -842,11 +842,9 @@ function failureLayout(room) {
   };
   const reload = document.querySelector("#status button");
   if (!reached($("balance-toggle"), [0.1, 0.5, 0.9])) faults.push("triangle recouvert");
-  reload.scrollIntoView({ block: "nearest" });
   if (!reached(reload, [0.5])) faults.push("« Recharger » hors d'atteinte");
   // Lower than 200 px, one more line, from a wider font or a longer name, is enough to make it scroll.
   if (document.querySelector("main").clientHeight > 200 && $("status").scrollHeight > $("status").clientHeight + 1) faults.push("message à faire défiler");
-  $("status").scrollTop = 0;
   if (!room) return faults;
   const opaque = (id) => {
     if (!/^rgb\(/.test(getComputedStyle($(id)).backgroundColor)) faults.push(`${id} déplié : le message se lit au travers`);

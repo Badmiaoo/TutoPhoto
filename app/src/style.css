@@ -140,6 +140,13 @@ main {
     overflow-y: auto;
   }
 
+  /* « Recharger » stays in view at the bottom while the text scrolls under it. */
+  .status.failed button {
+    position: sticky;
+    bottom: 0;
+    background: var(--fond);
+  }
+
   /* 4.5rem: left margin (0.5rem), folded indicator (3.5rem) and the gap between the two. */
   .balance.collapsed:not([hidden]) ~ .status.failed {
     left: 4.5rem;
@@ -156,6 +163,8 @@ main {
   main:has(> .status.failed) > #balance:not(.collapsed),
   main:has(> .status.failed) > #top-view:not(.collapsed) {
     background: #1c1c1c;
+    /* In the dark theme, the message has almost the same colour. */
+    box-shadow: 0 0 0 1px rgb(255 255 255 / 0.4);
   }
 }
 

@@ -18,8 +18,8 @@ Fichier de la scène non reçu, sur téléphone : le message laisse libre le tri
 
 ### Corrigé
 
-- Dans une fenêtre de 700 px de large ou de 500 px de haut au plus, le message d'échec commence à droite du triangle, qu'il couvrait jusqu'au rechargement de la page : il y est plus étroit de 64 px, et souvent plus haut d'une ligne ou deux. La hauteur du viseur ne change pas.
-- L'indicateur d'équilibre et la vue de dessus s'y déplient devant le message, sur un fond opaque, et il revient quand on les replie. Un bloc déplié pendant le chargement se replie à l'arrivée du message, pour ne pas le cacher.
+- Dans une fenêtre de 700 px de large ou de 500 px de haut au plus, le message d'échec commence à droite du triangle, qu'il couvrait jusqu'au rechargement de la page : il y est jusqu'à 64 px plus étroit, et plus haut d'une à deux lignes le plus souvent, de quatre environ à 568 × 320. La hauteur du viseur ne change pas. Dans un viseur trop bas pour le texte (87 px à 360 × 512), le texte défile et « Recharger » reste en vue.
+- L'indicateur d'équilibre et la vue de dessus s'y déplient devant le message, sur un fond opaque, et il revient quand on les replie. Un bloc déplié se replie à l'arrivée du message, pour ne pas le cacher.
 - Le message de l'affichage interrompu (contexte WebGL perdu) reçoit la même correction.
 
 ## [1.1.42] - 2026-12-26
