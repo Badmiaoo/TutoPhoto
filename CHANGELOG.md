@@ -12,6 +12,15 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.1.35] - 2026-12-26
+
+Le simulateur ouvert en AF One-Shot et en AF zone complète, réglages gardés d'une visite précédente, ne choisit plus de sujet avant le toucher (issue #277). Vérifié : un test rapide, et un contrôle de la routine (étape « memoire ») qui échoue sur la version 1.1.34.
+
+### Corrigé
+
+- À cette ouverture, le repère de mise au point reste blanc au centre du cadre, et la pastille ne dit que la distance (« One-Shot · Zone complète · 26,7 m »). Avant, une mesure faite au chargement le posait sur le sujet le plus proche, souvent le sol, ou sur un visage. Le toucher et la photo choisissent leur sujet comme avant.
+- Fiche MAP-09 : « Simulateur » ne décrit plus cette exception.
+
 ## [1.1.34] - 2026-12-26
 
 Le paquet claude-kit passe de la version 0.42.1 à la 0.45.0. Rien ne change pour qui utilise le simulateur.
@@ -6217,6 +6226,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.1.35]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.34...v1.1.35
 [1.1.34]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.33...v1.1.34
 [1.1.33]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.32...v1.1.33
 [1.1.32]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.31...v1.1.32
