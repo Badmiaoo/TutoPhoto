@@ -12,7 +12,7 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
-## [1.1.39] - 2026-12-26
+## [1.1.40] - 2026-12-26
 
 Sur téléphone, déplier l'indicateur d'équilibre replie la vue de dessus, et inversement : le bouton « Vue de dessus » reçoit toujours le toucher (issue #378).
 
@@ -23,6 +23,20 @@ Sur téléphone, déplier l'indicateur d'équilibre replie la vue de dessus, et 
 ### Ajouté
 
 - L'étape `mise-en-page` touche un bouton puis l'autre à cinq tailles de fenêtre : en échec aux cinq sans la correction, le bouton étant recouvert à trois d'entre elles, réussi avec elle (Chromium ; ni Safari ni un vrai téléphone). Quatre tests rapides couvrent la règle, fenêtre réduite et grand écran compris.
+
+## [1.1.39] - 2026-12-26
+
+Vue de dessus : Fabienne et Percy, qu'elle porte, ont chacun leur cercle, côte à côte (issue #283). Au 70 mm et à f/1.4, le point sur Sophia, Fabienne est cerclée de vert et Percy reste blanc, comme le dit le bulletin de la photo.
+
+### Corrigé
+
+- Avant, un seul cercle valait pour les deux et n'était vert que si les deux étaient nets, sans que rien à l'écran le dise : Fabienne, nette, paraissait floue. Choix de Julien, entre un cercle par personne, une légende sous la carte et un demi-contour vert.
+- Les deux cercles sont plus petits que les autres (0,25 m de rayon au lieu de 0,35 m) et décalés de 25 cm de leur vraie place, où ils se confondraient ; la netteté se juge toujours sur leurs vrais yeux.
+- Le nom accessible de la carte et les fiches NET-01, CMP-06 et MAP-08 suivent ; NET-01 dit qu'un cercle flou reste « blanc », et non « gris ».
+
+### Ajouté
+
+- Une étape de la routine, « vue-de-dessus-groupe », qui échoue sur la version 1.1.37, et l'essai T34 (`docs/tests-a-faire-faire.md`).
 
 ## [1.1.38] - 2026-12-26
 
@@ -6268,6 +6282,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.1.40]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.39...v1.1.40
 [1.1.39]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.38...v1.1.39
 [1.1.38]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.37...v1.1.38
 [1.1.37]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.36...v1.1.37
