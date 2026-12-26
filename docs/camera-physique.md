@@ -360,7 +360,8 @@ Dans TutoPhoto (`app/src/camera/autofocus.ts`) :
   - toucher le viseur mesure la distance au point touché et la verrouille jusqu'au toucher suivant, comme si le déclencheur restait à mi-course entre les photos ;
   - le repère du point passe au vert, comme le collimateur du Z 6 ;
   - recadrer après le toucher garde la distance : c'est la mise au point suivie d'un recadrage ;
-  - sans toucher depuis le passage en AF-S, l'objectif reste à la distance précédente ; la photo fait alors le point au déclenchement, et cette distance reste verrouillée.
+  - sans toucher depuis le passage en AF-S, l'objectif reste à la distance précédente ; la photo fait alors le point au déclenchement, et cette distance reste verrouillée ;
+  - à l'ouverture en AF-S, une première lecture place l'objectif à la distance du point de mise au point, sans choisir de sujet en zone automatique (en zone large, à celle du sujet le plus proche de la zone).
 - **AF-C** : la distance est relue au point choisi toutes les 200 ms, comme si le déclencheur était tenu à mi-course en permanence. La photo mesure la distance au déclenchement.
 - **Affichage** : le viseur indique le mode et la distance (« AF-S · verrouillée à 6,5 m »), la légende de la photo aussi. La distance affichée est une aide à l'apprentissage ; les pages lues n'en parlent pas.
 - **Exemple de SIT-06** : en AF-S, toucher le chien qui court verrouille sa distance ; s'il change de distance avant le déclenchement, il sort de la zone nette. En AF-C, la mise au point le suit.
