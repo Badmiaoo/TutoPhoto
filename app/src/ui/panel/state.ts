@@ -10,6 +10,7 @@
 import { BODY, type Body } from "../../camera/bodies";
 import {
   FOCAL_LENGTHS,
+  SCALES,
   apertureLabel,
   apertureValue,
   isoLabel,
@@ -89,6 +90,25 @@ export function dialLabel(dial: Dial, settings: ExposureSettings, focalIndex: nu
       return isoLabel(settings.iso);
     case "focal":
       return `${FOCAL_LENGTHS[focalIndex]} mm`;
+  }
+}
+
+/**
+ * Réglage que change un appui sur un bouton de molette : delta vaut −1 pour « − », +1 pour « + ». Rien ({}) sur la
+ * molette que règle l'appareil : l'ouverture en S, la vitesse en A.
+ */
+export function dialStep(s: Settings, dial: Dial, delta: number): Partial<Settings> {
+  const clamp = (value: number, size: number) => Math.min(size - 1, Math.max(0, value));
+  switch (dial) {
+    case "aperture":
+      return s.exposureMode === "S" ? {} : { aperture: clamp(s.aperture + delta, SCALES.aperture) };
+    case "shutter":
+      // L'échelle des vitesses va de 30 s à 1/4000 s : « + » va vers la vitesse plus rapide (issue #275).
+      return s.exposureMode === "A" ? {} : { shutter: clamp(s.shutter + delta, SCALES.shutter) };
+    case "iso":
+      return { iso: clamp(s.iso + delta, SCALES.iso) };
+    case "focal":
+      return { focalIndex: clamp(s.focalIndex + delta, FOCAL_LENGTHS.length) };
   }
 }
 
