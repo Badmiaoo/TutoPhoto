@@ -120,7 +120,9 @@
 //   simulateur?defi=SIT-06, sans la barre finale, ajoute la barre, montre la progression du chargement et a le
 //   défi SIT-06 choisi ; tout fichier compté par la progression est chargé par la scène (version 0.3.55) ; le
 //   paramètre ?defi= est retiré de l'adresse une fois mémorisé, et après « Aucun défi » puis un rechargement, le
-//   bouton dit « Défis » (constat COD-03, version 0.3.72) ;
+//   bouton dit « Défis » (constat COD-03, version 0.3.72) ; à ce rechargement, en AF-S et en zone automatique gardées,
+//   aucun sujet n'est choisi avant le toucher : la pastille ne dit que la distance, le repère est blanc au centre du
+//   cadre (issue #277) ;
 // - mémoire des réglages (magasin de réglages, constat ARC-02, version 0.4.9) : des réglages mémorisés, changés dans
 //   les fenêtres avant ce chargement pour le défi SIT-06 (mode A, correction +0,7 IL, ISO auto coupé,
 //   plafond ISO 1600, vitesse minimale 1/60 s, rafale à faible vitesse, retardateur de 2 s, One-Shot, « Élargir zone AF : autour »,
@@ -4490,6 +4492,12 @@ async function runProfile(browser, name, base, say, report) {
         await page.click("#challenge-button");
         await page.check('#challenge-dialog input[name="challenge"][value="none"]');
         await page.click("#challenge-close");
+        // Automatic area with face and eye detection, kept by this reload in AF-S (issue #277, checked below).
+        await page.evaluate(() => {
+          for (const [name, value] of [["focusMode", "single"], ["areaMode", "auto"], ["detection", "faceEye"]]) {
+            document.querySelector(`#af-dialog input[name=${name}][value=${value}]`).click();
+          }
+        });
         await page.reload();
         await page.waitForFunction(() => (document.getElementById("challenge-button")?.textContent ?? "") !== "", null, { timeout: 60000 }).catch(() => undefined);
         const afterReload = await page.evaluate(() => ({
@@ -4501,6 +4509,33 @@ async function runProfile(browser, name, base, say, report) {
           "défi de l'adresse, puis « Aucun défi » et rechargement : le choix fait dans la page reste (COD-03)",
           afterReload.text === "Défis" && afterReload.saved === "none" && afterReload.address === "/simulateur/",
           `bouton « ${afterReload.text} » ; tutophoto.defi : ${afterReload.saved} ; adresse rechargée : ${afterReload.address}`,
+        );
+        // Issue #277: opened in AF-S and in the automatic area, the simulator chooses no subject before a touch. The badge
+        // says 5,0 m until the first reading: waiting for another distance keeps this check from passing before it.
+        await page.waitForFunction(() => document.getElementById("status").hidden, null, { timeout: 300000 }).catch(() => undefined);
+        await page
+          .waitForFunction(() => !/ 5,0\sm$/.test(document.getElementById("af-badge")?.textContent ?? " 5,0 m"), null, { timeout: 60000 })
+          .catch(() => undefined);
+        const opened = await page.evaluate(() => {
+          const marker = document.getElementById("focus-marker");
+          const at = marker.getBoundingClientRect();
+          const frame = document.getElementById("frame").getBoundingClientRect();
+          return {
+            badge: document.getElementById("af-badge").textContent,
+            shown: !marker.hidden,
+            classes: marker.className,
+            x: (at.left + at.width / 2 - frame.left) / frame.width,
+            y: (at.top + at.height / 2 - frame.top) / frame.height,
+          };
+        });
+        check(
+          "ouverture en AF-S et en zone automatique gardées : aucun sujet choisi avant le toucher, repère blanc au centre du cadre (issue #277)",
+          /^One-Shot · Zone complète · (?!5,0)\d+,\d\sm$/.test(opened.badge) &&
+            opened.shown &&
+            !/detected|locked/.test(opened.classes) &&
+            Math.abs(opened.x - 0.5) <= 0.01 &&
+            Math.abs(opened.y - 0.5) <= 0.01,
+          `pastille « ${opened.badge} » ; repère ${opened.shown ? "affiché" : "caché"}, classes « ${opened.classes} », à ${(opened.x * 100).toFixed(1)} % et ${(opened.y * 100).toFixed(1)} % du cadre`,
         );
       },
     },
