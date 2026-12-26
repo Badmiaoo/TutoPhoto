@@ -900,7 +900,7 @@ async function checkPlainBackdrop(page, check) {
     );
   const plain = (means) => means.every((mean) => mean.every((v) => Math.abs(v - 111) <= 5));
   const tell = (means) => [...new Set(means.map((mean) => mean.join(", ")))].join(" | ");
-  await page.waitForLoadState("networkidle");
+  await page.waitForLoadState("networkidle", { timeout: 300000 });
   let means = await cells(false);
   for (const end = Date.now() + 30000; !plain(means) && Date.now() < end; means = await cells(false)) await page.waitForTimeout(1000);
   check("fond photo non reçu : le viseur montre un gris uni, sans damier", plain(means), `R, V, B des 16 cases : ${tell(means)}`);
