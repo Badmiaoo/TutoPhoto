@@ -7,7 +7,8 @@
 //   le déclencheur est tenu à mi-course. Ici, toucher le viseur joue le rôle de la mi-course : la distance
 //   est mesurée au point touché, puis verrouillée jusqu'au toucher suivant, comme si le déclencheur restait
 //   à mi-course entre les photos. Sans toucher depuis le passage en AF-S, la photo fait le point au
-//   déclenchement, et cette distance reste verrouillée.
+//   déclenchement, et cette distance reste verrouillée. À l'ouverture, une première lecture place l'objectif, sans
+//   choisir de sujet en zone automatique (camera/focusReading.ts, issue #277).
 // - AF-C (continu) : la mise au point suit le sujet tant que le déclencheur est à mi-course. Ici, la
 //   distance est relue au point choisi toutes les 200 ms, comme si le déclencheur était tenu à mi-course en
 //   permanence ; la photo mesure la distance au déclenchement.
@@ -45,6 +46,7 @@ import { DepthRenderer } from "@babylonjs/core/Rendering/depthRenderer";
 import { RenderTargetTexture } from "@babylonjs/core/Materials/Textures/renderTargetTexture";
 import { depthOrGround, type GroundInfo } from "./optics";
 import { detectFaces, nearestFace, type CanvasPoint, type DetectionView, type FaceSubject } from "./faces";
+import { ownReading, type OwnReading } from "./focusReading";
 import type { FocusMode, SettingsStore } from "./settings";
 
 export interface Rect {
@@ -96,7 +98,7 @@ export class Autofocus {
   /** Mesures en cours, l'une après l'autre. */
   private queue: Promise<void> = Promise.resolve();
   private measuring = false;
-  /** Faux tant qu'aucune mesure n'a abouti : la première se fait aussi en AF-S, pour placer l'objectif. */
+  /** False until a reading succeeds: the first one is made in AF-S too, to place the lens (camera/focusReading.ts). */
   private measuredOnce = false;
   private readonly listeners: (() => void)[] = [];
   /** Zone automatique : sujet suivi, choix à refaire après un toucher, toucher sans visage. */
@@ -152,7 +154,8 @@ export class Autofocus {
       }
     });
     setInterval(() => {
-      if ((this.mode() === "continuous" || !this.measuredOnce) && !this.measuring && !this.suspended) void this.measure();
+      const reading = ownReading(this.mode(), this.measuredOnce);
+      if (reading && !this.measuring && !this.suspended) void this.measure(undefined, reading);
     }, FOCUS_REFRESH_MS);
     // Passage en AF-S : l'objectif reste à la distance courante, sans verrou. Passage en AF-C : plus de verrou.
     settings.subscribe((changed) => {
@@ -262,13 +265,18 @@ export class Autofocus {
     this.depthMap().refreshRate = this.everyFrame ? 1 : RenderTargetTexture.REFRESHRATE_RENDER_ONCE;
   }
 
-  /** Mesure au point choisi, après les mesures en cours ; done est appelé si la mesure a abouti. */
-  private measure(done?: () => void): Promise<void> {
+  /**
+   * Reads the distance at the chosen point, after the readings under way; done is called if the reading succeeded.
+   * reading: "rest" for the first reading in AF-S (camera/focusReading.ts).
+   */
+  private measure(done?: () => void, reading: OwnReading = "focus"): Promise<void> {
     this.queue = this.queue
       .then(async () => {
+        // A touch or a photo queued before this reading has placed the lens: its distance stays.
+        if (reading === "rest" && ownReading(this.mode(), this.measuredOnce) !== "rest") return;
         this.measuring = true;
         try {
-          const result = await this.read();
+          const result = await this.read(reading);
           if (result === null) return;
           this.focusDistance = result.distance;
           this.focusTarget = result.target;
@@ -285,10 +293,10 @@ export class Autofocus {
 
   /**
    * Distance de mise au point, lue dans une image rendue après la demande (la projection a pu changer avec la
-   * loupe) : au point choisi, plus petite distance de la zone large, ou zone automatique. Null si la lecture
-   * échoue.
+   * loupe) : au point choisi, plus petite distance de la zone large, ou zone automatique (au point de mise au
+   * point, sans choisir de sujet, pour la première lecture en AF-S). Null si la lecture échoue.
    */
-  private async read(): Promise<{ distance: number; target: FocusTarget | null } | null> {
+  private async read(reading: OwnReading): Promise<{ distance: number; target: FocusTarget | null } | null> {
     if (this.suspended) return null;
     const map = this.depthMap();
     map.resetRefreshCounter();
@@ -297,9 +305,10 @@ export class Autofocus {
     const size = map.getSize();
     if (!size.width || !size.height) return null;
     const area = this.focusArea();
-    if (!area.auto) {
+    if (!area.auto || reading === "rest") {
       this.wasAuto = false;
-      const distance = area.zone ? ((await this.nearestIn(area.zone))?.distance ?? null) : await this.depthAt(area.point);
+      const zone = area.auto ? null : area.zone;
+      const distance = zone ? ((await this.nearestIn(zone))?.distance ?? null) : await this.depthAt(area.point);
       return distance === null ? null : { distance, target: null };
     }
     return this.readAuto(area, area.auto);
