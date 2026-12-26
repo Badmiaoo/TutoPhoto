@@ -68,3 +68,10 @@ test("note de l'écran de revue : le clignotement n'est attribué qu'à l'A7 III
   }
   setNameBrand("canon");
 });
+
+test("no WebGL: the message says what to do (issue #290)", () => {
+  assert.equal(
+    t("noWebgl"),
+    "Ce navigateur ne permet pas d'afficher la scène 3D (WebGL indisponible). Mets-le à jour, puis redémarre-le. Si rien ne change, essaie un autre navigateur. Sur un ordinateur, vérifie aussi que l'accélération matérielle est activée dans les paramètres du navigateur, et mets à jour le pilote de la carte graphique.",
+  );
+});
