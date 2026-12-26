@@ -14,6 +14,7 @@ import { routineAccess, routineRequested } from "./routineAccess";
 import { resetToStart, startPose } from "./start";
 import { BalanceIndicator } from "./ui/balance";
 import { TopView } from "./ui/topView";
+import { foldEachOther, smallScreen } from "./ui/smallScreen";
 import { ChallengePicker } from "./ui/challenges";
 import { FicheDialog } from "./ui/ficheDialog";
 import { ReviewInfo } from "./ui/reviewInfo";
@@ -628,6 +629,7 @@ function startSimulator(engine: Engine): void {
     { get: () => settings.get("tripod"), set: (on) => settings.set({ tripod: on }) },
     backToStart,
   );
+  foldEachOther(smallScreen(), topView, balance);
   // « Tout remettre au départ » (issue #274), dans la fenêtre « Boîtier simulé » ; sa réponse s'efface avec la fenêtre.
   const resetTargets = { settings, backToStart, panel, shutter, autofocus, challenges };
   const resetSaid = element("start-reset-said");

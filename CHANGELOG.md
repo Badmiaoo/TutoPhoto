@@ -29,6 +29,18 @@ Un exercice peut repartir d'un état connu (issue #274) : le simulateur garde le
 
 - Quatorze fiches ne demandent plus de retourner l'appareil à la main après « Retour au départ ».
 
+## [1.1.41] - 2026-12-26
+
+Sur téléphone, déplier l'indicateur d'équilibre replie la vue de dessus, et inversement : le bouton « Vue de dessus » reçoit toujours le toucher (issue #378).
+
+### Corrigé
+
+- `app/src/ui/smallScreen.ts` : dans une fenêtre de 700 px de large ou de 500 px de haut au plus, les deux blocs ne sont plus jamais dépliés ensemble. Ils ne tiennent pas tous les deux dans le viseur, et l'indicateur passait sur le bouton « Vue de dessus ». Choix de Julien, entre cette forme, la vue de dessus devant l'indicateur et l'affichage d'avant. Une fenêtre réduite avec les deux dépliés garde la vue de dessus. Sur grand écran, rien ne change.
+
+### Ajouté
+
+- L'étape `mise-en-page` touche un bouton puis l'autre à cinq tailles de fenêtre : en échec aux cinq sans la correction, le bouton étant recouvert à trois d'entre elles, réussi avec elle (Chromium ; ni Safari ni un vrai téléphone). Quatre tests rapides couvrent la règle, fenêtre réduite et grand écran compris.
+
 ## [1.1.40] - 2026-12-26
 
 Fichier de la scène non reçu : le message dit en français ce qui manque, au lieu d'un chemin en anglais (issue #289). Vérifié : des tests rapides, qui échouent sur l'ancien comportement, et une étape nouvelle de la routine, qui coupe un fichier dans le site construit.
@@ -6296,7 +6308,8 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
-[1.2.0]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.40...v1.2.0
+[1.2.0]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.41...v1.2.0
+[1.1.41]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.40...v1.1.41
 [1.1.40]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.39...v1.1.40
 [1.1.39]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.38...v1.1.39
 [1.1.38]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.37...v1.1.38
