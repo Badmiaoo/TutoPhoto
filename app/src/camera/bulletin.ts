@@ -133,7 +133,7 @@ export interface Criterion {
   ok: boolean;
   /** Valeurs à afficher. */
   values: Record<string, number | string>;
-  /** Notions à revoir si le critère échoue ; aucune s'il est manqué sans avoir été jugé. */
+  /** Notions à revoir si le critère échoue ; vide quand il n'y en a pas à donner (SIT-06, chien hors du cadre). */
   notions: string[];
 }
 

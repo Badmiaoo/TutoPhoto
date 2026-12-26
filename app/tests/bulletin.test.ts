@@ -296,6 +296,7 @@ test("SIT-06 : le chien dans le cadre, net et figé", () => {
   const slow = run(1 / 500, 0);
   assert.deepEqual(ok(slow), [["runnerInFrame", true], ["runnerSharp", true], ["runnerFrozen", false]]);
   assert.deepEqual(slow[1].values, { depth: 8 });
+  assert.deepEqual(slow[1].notions, ["MAP-04", "MAP-05", "NET-01"]);
   assertClose(slow[2].values.px as number, ((50 * 3.5) / 8 / 500) * (1500 / z6.sensorWidthMm), 1e-9, "traînée du chien, en pixels");
   assert.deepEqual(slow[2].notions, ["MVT-01", "BOI-08", "MES-10"]);
   // Hors du cadre, ni la netteté ni le figé ne sont jugés : manqués, sans valeur ni fiche à revoir (issue #281), à une
