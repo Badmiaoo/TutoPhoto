@@ -103,7 +103,8 @@
 //   page ne défile pas en largeur ; après un toucher du viseur, l'indication « verrouillée à » est entière et hors de ce
 //   bloc ; l'indicateur d'équilibre déplié et « Limites et lecture » ouvert, le bouton « Vue de dessus » et le triangle
 //   reçoivent le toucher et le texte défile jusqu'au bout, et, à 360 × 512 px, l'indicateur replié
-//   garde son triangle entier (issue #286) ; tenu droit, le viseur fait au moins 35 % de la hauteur de la fenêtre ; à
+//   garde son triangle entier (issue #286) ; un toucher de « Vue de dessus » déplie la vue et replie l'indicateur, un
+//   toucher du triangle fait l'inverse, et le bouton reste touchable dans les deux cas (issue #378) ; tenu droit, le viseur fait au moins 35 % de la hauteur de la fenêtre ; à
 //   320 × 664 px, les fenêtres « Mise au point », « Aperçu » et « Exposition » montrent « Fermer » sans défiler, se
 //   rouvrent en haut, se ferment par un toucher sur le fond (écran tactile émulé) et pas par un appui de souris commencé
 //   dedans et relâché sur lui ; à
@@ -1430,10 +1431,36 @@ async function checkPhoneLayout(browser, base, check) {
       open.top && open.end && open.fold,
       `indicateur de ${open.height} px pour ${open.content} px de contenu ; « Vue de dessus » ${open.top ? "touchable" : "recouvert"} ; fin du texte ${open.end ? "visible" : "cachée"} ; triangle ${open.fold ? "touchable" : "hors d'atteinte"}`,
     );
+    // Un bloc déplié replie l'autre (issue #378) : de l'indicateur déplié à la vue de dessus, puis retour, par des
+    // touchers au centre des boutons, faits seulement si le bouton est au point visé.
+    await page.evaluate(() => (document.querySelector("#balance details").open = false));
+    const swaps = [];
+    for (const id of ["top-view-toggle", "balance-toggle"]) {
+      const at = await page.evaluate((id) => {
+        const r = document.getElementById(id).getBoundingClientRect();
+        const x = r.x + r.width / 2;
+        const y = r.y + r.height / 2;
+        return { x, y, reached: Boolean(document.elementFromPoint(x, y)?.closest(`#${id}`)) };
+      }, id);
+      if (at.reached) await page.touchscreen.tap(at.x, at.y);
+      await page.waitForTimeout(200);
+      const after = await page.evaluate(() => {
+        const unfolded = (id) => !document.getElementById(id).classList.contains("collapsed");
+        const r = document.getElementById("top-view-toggle").getBoundingClientRect();
+        const button = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2);
+        return { topView: unfolded("top-view"), balance: unfolded("balance"), button: button?.id === "top-view-toggle" };
+      });
+      swaps.push({ id, reached: at.reached, ...after });
+    }
+    check(
+      `${label} : déplier la vue de dessus replie l'indicateur d'équilibre, et inversement ; « Vue de dessus » reçoit le toucher dans les deux cas (issue #378)`,
+      swaps.every((s) => s.reached && s.button && s.topView === (s.id === "top-view-toggle") && s.balance === (s.id === "balance-toggle")),
+      swaps.map((s) => `toucher de ${s.id} ${s.reached ? "reçu" : "non reçu"} : vue de dessus ${s.topView ? "dépliée" : "repliée"}, indicateur ${s.balance ? "déplié" : "replié"}, « Vue de dessus » ${s.button ? "touchable" : "recouvert"}`).join(" ; "),
+    );
     await page.evaluate(() => {
-      const balance = document.getElementById("balance");
-      balance.querySelector("details").open = false;
-      document.getElementById("balance-toggle").click();
+      for (const id of ["top-view", "balance"]) {
+        if (!document.getElementById(id).classList.contains("collapsed")) document.getElementById(`${id}-toggle`).click();
+      }
     });
   };
   const review = async (label) => {

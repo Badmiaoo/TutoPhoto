@@ -33,6 +33,7 @@ import { blurLimitMm, eyeLevelField, halfFieldTangent, sharpZone } from "../came
 import { judgedPoints, LANDMARKS, PHOTOGRAPHER_PLACE, type EyeControl, type Photographer } from "../scene";
 import { t } from "../texts";
 import type { CameraPanel } from "./cameraPanel";
+import { smallScreen, type Foldable } from "./smallScreen";
 
 /** Zone où l'appareil peut aller, en mètres (x vers la droite, z vers le groupe). */
 export const MOVE_AREA = { minX: -6, maxX: 6, minZ: -6, maxZ: 5 } as const;
@@ -60,8 +61,9 @@ interface TopViewElements {
   tripodNote: HTMLElement;
 }
 
-export class TopView {
+export class TopView implements Foldable {
   private expanded: boolean;
+  onUnfold = () => {};
   private readonly layers: Record<"area" | "zone" | "field" | "focus" | "things" | "camera", SVGGElement>;
 
   constructor(
@@ -80,7 +82,7 @@ export class TopView {
     // Replié sur petit écran, comme l'indicateur d'équilibre : fenêtre de 700 px de large ou moins, ou de 500 px de haut
     // ou moins, comme un téléphone tenu à l'horizontale. Déplié dans un tel viseur, il en couvrait la droite, son bouton
     // hors de la page (constat INT-03 de l'audit : iPhone 14 émulé, 750 × 340 px ; version 0.4.10).
-    this.expanded = window.matchMedia("(min-width: 701px) and (min-height: 501px)").matches;
+    this.expanded = !smallScreen().matches;
     el.map.setAttribute("viewBox", `${MAP.minX} ${-MAP.maxZ} ${MAP.maxX - MAP.minX} ${MAP.maxZ - MAP.minZ}`);
     const group = (name: string) => {
       const g = document.createElementNS(NS, "g");
@@ -98,6 +100,7 @@ export class TopView {
     el.toggle.addEventListener("click", () => {
       this.expanded = !this.expanded;
       this.draw();
+      if (this.expanded) this.onUnfold();
     });
     el.map.addEventListener("click", (e) => this.moveTo(e.clientX, e.clientY));
     el.reset.addEventListener("click", () => {
@@ -117,6 +120,15 @@ export class TopView {
   }
 
   applyTexts(): void {
+    this.draw();
+  }
+
+  isExpanded(): boolean {
+    return this.expanded;
+  }
+
+  fold(): void {
+    this.expanded = false;
     this.draw();
   }
 

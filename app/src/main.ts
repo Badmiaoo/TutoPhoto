@@ -13,6 +13,7 @@ import { SettingsStore, browserStorage, readSettings } from "./camera/settings";
 import { routineAccess, routineRequested } from "./routineAccess";
 import { BalanceIndicator } from "./ui/balance";
 import { TopView } from "./ui/topView";
+import { foldEachOther, smallScreen } from "./ui/smallScreen";
 import { ChallengePicker } from "./ui/challenges";
 import { FicheDialog } from "./ui/ficheDialog";
 import { ReviewInfo } from "./ui/reviewInfo";
@@ -624,6 +625,7 @@ function startSimulator(engine: Engine): void {
     },
     { get: () => settings.get("tripod"), set: (on) => settings.set({ tripod: on }) },
   );
+  foldEachOther(smallScreen(), topView, balance);
   ready
     .then((waiting) => {
       sceneLoading = false;
