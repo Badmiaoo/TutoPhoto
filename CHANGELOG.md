@@ -12,6 +12,14 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.1.33] - 2026-12-26
+
+Les issues #273 et #304 sont fermées sans changement du code, par décision de Julien : la première répétait #316, qui reprend sa mesure à refaire ; le défaut de la seconde ne peut plus se produire avec le seul boîtier simulé.
+
+### Modifié
+
+- `docs/STATE.md` ne cite plus les issues #273 et #304 parmi ce qui attend Julien.
+
 ## [1.1.32] - 2026-12-25
 
 Le paquet claude-kit passe de la version 0.40.0 à la 0.42.1. Rien ne change pour qui utilise le simulateur.
@@ -6198,6 +6206,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.1.33]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.32...v1.1.33
 [1.1.32]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.31...v1.1.32
 [1.1.31]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.30...v1.1.31
 [1.1.30]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.29...v1.1.30
