@@ -452,7 +452,12 @@ const messages = {
   startProgress: "Chargement à ce moment : {progress}.",
   creditsUnavailable:
     "Crédits indisponibles : la liste des éléments de la scène (scenes/parc/scene.json) n'a pas pu être chargée. Recharge la page pour réessayer.",
-  noWebgl: "Ce navigateur ne permet pas d'afficher la scène 3D (WebGL indisponible).",
+  // The page cannot tell a browser without WebGL from one that turned it off, so the advice covers both (issue #290):
+  // up-to-date browser [google-maps-3d-fr], restart [google-meet-webgl-fr], another browser and graphics driver
+  // [khronos-get-webgl], hardware acceleration [google-maps-js-webgl-support]. The setting is described, not quoted:
+  // no primary source read gives its current French name in Chrome.
+  noWebgl:
+    "Ce navigateur ne permet pas d'afficher la scène 3D (WebGL indisponible). Mets-le à jour, puis redémarre-le. Si rien ne change, essaie un autre navigateur. Sur un ordinateur, vérifie aussi que l'accélération matérielle est activée dans les paramètres du navigateur, et mets à jour le pilote de la carte graphique.",
   // Affichage de diagnostic, ouvert par « ?diagnostic » dans l'adresse (constat ARC-06 de l'audit, version 0.3.88 ;
   // diagnosticModel.ts, ui/diagnosticView.ts). Les capacités et l'extension gardent leur nom technique : c'est celui que
   // relèvent Julien et les testeurs, et que cite docs/outillage.md.

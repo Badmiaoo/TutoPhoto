@@ -580,6 +580,26 @@ sources:
     label: "Khronos, WebGL Specification, brouillon de l'éditeur (« Editor's Draft », dont l'en-tête dit de ne le citer que comme un travail en cours) : « WebGLBuffer createBuffer(); », sans valeur nulle (l. 1839 ; sans le point-virgule, l. 2423) ; « A WebGLObject created while the context is lost (e.g. a WebGLBuffer via createBuffer()) begins life with its invalidated flag set » (l. 3748-3750) ; isContextLost() « Return true if the webgl context lost flag is set » (l. 3585-3586) ; appeler preventDefault() sur l'événement webglcontextlost « enables the webglcontextrestored event to be delivered » (l. 3752-3755) (dépôt KhronosGroup/WebGL, commit 3944321, fichier specs/latest/1.0/index.html ; lu le 22 novembre 2026)"
     url: "https://raw.githubusercontent.com/KhronosGroup/WebGL/39443210f7f81db4773eb104facadfb85d05dfa4/specs/latest/1.0/index.html"
     read: 2026-11-22
+  - id: khronos-get-webgl
+    group: "Outils"
+    label: "Khronos, page d'essai de WebGL, get.webgl.org (page sans date) : navigateur qui connaît WebGL sans pouvoir l'ouvrir, « While your browser seems to support WebGL, it is disabled or unavailable. If possible, please ensure that you are running the latest drivers for your video card. » ; navigateur sans WebGL, « You may want to download one of the following browsers to view WebGL content. » (lu le 26 décembre 2026)"
+    url: "https://get.webgl.org/"
+    read: 2026-12-26
+  - id: google-maps-js-webgl-support
+    group: "Outils"
+    label: "Google, Maps JavaScript API, page « Support » des cartes vectorielles et de WebGL (« Last updated 2026-12-16 UTC ») : « To enable hardware acceleration in Chrome and Microsoft Edge, open Settings, select System, and ensure that Use hardware acceleration when available is enabled. » ; « Please update the browser and GPU driver to the latest version before reporting the bug. » ; dans Safari, « this setting is enabled automatically in macOS version 10.15 or newer » (lu le 26 décembre 2026)"
+    url: "https://developers.google.com/maps/documentation/javascript/webgl/support"
+    read: 2026-12-26
+  - id: google-maps-3d-fr
+    group: "Outils"
+    label: "Google, Aide Google Maps, « Examiner la configuration système et de navigateur requise pour Google Maps » (page sans date) : pour les images 3D, « vous devez utiliser la dernière version de l'un de ces navigateurs » (Google Chrome, Firefox, Safari, Microsoft Edge) ; le navigateur peut bloquer « la technologie WebGL utilisée pour créer des images en 3D » (lu le 26 décembre 2026)"
+    url: "https://support.google.com/maps/answer/3096703?hl=fr&co=GENIE.Platform%3DDesktop"
+    read: 2026-12-26
+  - id: google-meet-webgl-fr
+    group: "Outils"
+    label: "Google, Aide Google Meet, « Modifier les arrière-plans et les effets dans Google Meet », ordinateur (aucune date relevée) : « Votre navigateur peut désactiver WebGL si l'appareil : est instable ; provoque des plantages » ; « Dans certains cas, il peut être utile de mettre à jour les pilotes de carte graphique ou de redémarrer votre navigateur. » (lu le 26 décembre 2026)"
+    url: "https://support.google.com/meet/answer/10058482?hl=fr"
+    read: 2026-12-26
   - id: webkit-safari-7624-webgl-context
     group: "Outils"
     label: "WebKit, branche safari-7624-branch (commit 0f8c679), Source/WebCore/html/canvas/WebGLRenderingContextBase.cpp : à la création d'un contexte, « if (renderingContext->m_context->isContextLost()) renderingContext->forceContextLost(); » (l. 484-485), la page reçoit donc un contexte déjà perdu quand le contexte graphique sous-jacent l'est ; createBuffer() : « if (isContextLost()) return nullptr; return WebGLBuffer::create(*this); » (l. 1333-1338) ; même createBuffer() dans les branches safari-7618-branch (commit db53560, l. 1298-1303), safari-7619-branch (commit f475628, l. 1351-1356), safari-7620-branch (commit 2747c8e, l. 1313-1318), safari-7621-branch (commit 5541584, l. 1314-1319), safari-7622-branch (commit dea318e, l. 1318-1323) et safari-7623-branch (commit fcddc1c, l. 1322-1327) ; fichier Source/WebCore/html/canvas/WebGLBuffer.cpp de la branche safari-7624-branch, WebGLBuffer::create rend nullptr quand le contexte graphique ne crée pas le tampon (« if (!object) return nullptr; », l. 38-44) ; restauration, dans WebGLRenderingContextBase.cpp de la branche safari-7624-branch : la perte forcée à la création est du mode RealLostContext (l. 5519-5521), et à l'envoi de l'événement de la perte, « restoreRequested = event->defaultPrevented(); if (… mode == RealLostContext && … restoreRequested) maybeRestoreContextSoon(); » (l. 5213-5215) ; la restauration crée un contexte neuf et envoie l'événement webglcontextrestored (l. 5253-5261), et, si elle échoue, recommence (l. 5276-5277) après « secondsBetweenRestoreAttempts { 1_s } » (l. 189) (lu le 22 novembre 2026). Quelle version de Safari et d'iOS porte chaque branche : je ne sais pas."

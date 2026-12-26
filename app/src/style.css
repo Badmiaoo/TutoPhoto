@@ -184,6 +184,13 @@ body.no-webgl #challenge-button {
   display: none;
 }
 
+/* A phone held sideways keeps 20rem for the camera panel, hidden here: at 568 × 320 px the message was cut at the bottom
+   (issue #290). It takes the whole width, and scrolls if larger text still makes it too tall. */
+body.no-webgl main {
+  grid-column: 1 / -1;
+  overflow-y: auto;
+}
+
 /* Démarrage arrêté (version 0.4.4, main.ts, failStart) : restent le message, avec « Recharger », et la ligne des
    problèmes, l'un sous l'autre en haut de main ; placés en haut du viseur comme d'habitude, la ligne des problèmes
    couvrait le message et son bouton (essai de la routine, iPhone 14 émulé). Le canevas, le panneau du boîtier, dont
