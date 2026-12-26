@@ -12,6 +12,15 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.1.40] - 2026-12-26
+
+Fichier de la scène non reçu : le message dit en français ce qui manque, au lieu d'un chemin en anglais (issue #289). Vérifié : des tests rapides, qui échouent sur l'ancien comportement, et une étape nouvelle de la routine, qui coupe un fichier dans le site construit.
+
+### Corrigé
+
+- « Un fichier de la scène n'a pas été reçu (élément concerné : Dennis). », et non plus « (dennis_posed_004/scene.bin) » : chaque fichier que charge la scène a un nom français, celui du bulletin quand il en a un (le banc, la poubelle, le promeneur, le chien, le fond photo…), et un test refuse un modèle ajouté sans nom. Le chemin reste dans la console du navigateur.
+- Chargement de plus de 60 s : « en attente : » donne ces mêmes noms, chacun une fois, au lieu de plusieurs « scene.bin ».
+
 ## [1.1.39] - 2026-12-26
 
 Vue de dessus : Fabienne et Percy, qu'elle porte, ont chacun leur cercle, côte à côte (issue #283). Au 70 mm et à f/1.4, le point sur Sophia, Fabienne est cerclée de vert et Percy reste blanc, comme le dit le bulletin de la photo.
@@ -6270,6 +6279,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.1.40]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.39...v1.1.40
 [1.1.39]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.38...v1.1.39
 [1.1.38]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.37...v1.1.38
 [1.1.37]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.36...v1.1.37

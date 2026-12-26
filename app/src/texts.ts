@@ -197,11 +197,13 @@ const messages = {
   thingSophia: "Sophia",
   thingFabienne: "Fabienne",
   thingPercy: "Percy",
+  thingFabiennePercy: "Fabienne et Percy",
   thingWalker: "le promeneur",
   thingDog: "le chien",
   thingBench: "le banc",
   thingBin: "la poubelle",
   thingBackdrop: "le fond photo",
+  thingLighting: "l'éclairage",
   thingYou: "toi",
   critEyeSharp: "œil de Sophia dans le cadre et dans la zone nette",
   critBackgroundBlurred: "fond derrière Sophia hors de la zone nette",
@@ -427,7 +429,7 @@ const messages = {
   loadingMissing: "en attente : {files}",
   loadError: "La scène n'a pas pu être chargée.",
   loadErrorFile:
-    "Un fichier de la scène n'a pas été reçu ({file}). Le viseur peut être incomplet, et les photos échouer. Vérifie ta connexion.",
+    "Un fichier de la scène n'a pas été reçu (élément concerné : {file}). Le viseur peut être incomplet, et les photos échouer. Vérifie ta connexion.",
   reload: "Recharger",
   contextLost: "Affichage 3D interrompu par le navigateur. Il peut reprendre seul ; sinon, recharge la page.",
   // Démarrage arrêté (version 0.4.4, demande de Julien du 22 novembre 2026 ; main.ts, startOrFail) : contexte WebGL

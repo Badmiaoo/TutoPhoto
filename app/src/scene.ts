@@ -222,8 +222,8 @@ export interface ParkScene {
 }
 
 /**
- * Fichier de la scène qui n'a pas pu être chargé (version 0.3.70, constat COD-06 de l'audit) : son nom est dit dans le
- * message d'échec du chargement.
+ * A file of the scene that could not be loaded: the message of the loading says what it shows (sceneFiles.ts), and the
+ * console its path.
  */
 export class SceneFileError extends Error {
   constructor(
