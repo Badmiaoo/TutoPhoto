@@ -133,7 +133,7 @@ export interface Criterion {
   ok: boolean;
   /** Valeurs à afficher. */
   values: Record<string, number | string>;
-  /** Notions à revoir si le critère échoue ; vide quand il n'y en a pas à donner (SIT-06, chien hors du cadre). */
+  /** Notions à revoir si le critère échoue ; vide quand le sujet de SIT-01 ou de SIT-06, hors du cadre, n'est pas jugé. */
   notions: string[];
 }
 
@@ -256,14 +256,22 @@ export function judgeChallenge(id: ChallengeId, b: Bulletin, scene: ChallengeSce
   const get = (thing: string) => b.measures.find((m) => m.id === thing);
   if (id === "SIT-01") {
     const portrait = get(roles.portrait);
-    const eyeOk = Boolean(portrait && portrait.inFrame && portrait.sharp);
-    const behind = b.measures.filter((m) => portrait && m.id !== roles.portrait && m.inFrame && m.depth > portrait.depth + BEHIND_M);
+    const eye: Criterion = {
+      key: "eyeSharp",
+      ok: Boolean(portrait?.inFrame && portrait.sharp),
+      values: { depth: portrait?.depth ?? NaN },
+      notions: ["MAP-04", "MAP-06", "MAP-09", "NET-01"],
+    };
+    // Sans l'œil dans le cadre, le fond n'est pas jugé : manqué d'office, sans valeur, et sans fiche à revoir, qui ferait
+    // changer une ouverture peut-être bonne.
+    if (!portrait?.inFrame) return [eye, { key: "backgroundBlurred", ok: false, values: {}, notions: [] }];
+    const behind = b.measures.filter((m) => m.id !== roles.portrait && m.inFrame && m.depth > portrait.depth + BEHIND_M);
     const sharpBehind = behind.filter((m) => m.sharp).map((m) => m.id);
     // Le fond photo, vu à backdropDistanceM, est flou si la limite lointaine est en deçà.
     if (b.far >= backdropDistanceM) sharpBehind.push(BACKDROP_ID);
     return [
-      { key: "eyeSharp", ok: eyeOk, values: { depth: portrait?.depth ?? NaN }, notions: ["MAP-04", "MAP-06", "MAP-09", "NET-01"] },
-      { key: "backgroundBlurred", ok: Boolean(portrait) && sharpBehind.length === 0, values: { sharp: sharpBehind.join(", ") }, notions: ["NET-01", "NET-06"] },
+      eye,
+      { key: "backgroundBlurred", ok: sharpBehind.length === 0, values: { sharp: sharpBehind.join(", ") }, notions: ["NET-01", "NET-06"] },
     ];
   }
   if (id === "SIT-05") {
