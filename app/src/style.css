@@ -892,7 +892,7 @@ dialog fieldset label {
 /* While a photo is computed, the review screen closed, the band sits at the bottom of the window, over the greyed
    panel, and never over the viewfinder: at the bottom of the viewfinder it hid the focus readout, up to 900 px wide at
    least, and a focus marker placed low in the frame, whatever the width, hence no width threshold (issue #272). What
-   it covers is of no use during a computation: the focus hint, and in landscape the disabled shutter button. `fixed`
+   it covers is of no use during a computation: the focus hint, and in landscape the last row of disabled buttons. `fixed`
    takes it out of the `overflow: hidden` of main. Without :has() (Safari before 15.4 [mdn-bcd-8-1-10-layout]), it
    stays at the bottom of the viewfinder. */
 main:has(> .review[hidden]) > .progress {
@@ -1451,7 +1451,7 @@ body:has(> main > .review[hidden]):has(> main > .progress:not([hidden])) .focus-
     width: calc(var(--panel-width) - 1rem);
   }
 
-  /* Two columns, for a browser without container queries too. */
+  /* The two columns of a narrow panel, closer rows. */
   .dials {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     row-gap: 0.25rem;
@@ -1461,30 +1461,11 @@ body:has(> main > .review[hidden]):has(> main > .progress:not([hidden])) .focus-
     gap: 0;
   }
 
-  /* Four rows, in the order of the page: the shutter button shares the last one with the loupe. Written here whole, for a
-     browser without container queries too. */
+  /* The six columns of a narrow panel (container rules above), in four rows, in the order of the page: the shutter button
+     shares the last one with the loupe. */
   .meter-row {
-    display: grid;
-    grid-template-columns: repeat(6, minmax(0, 1fr));
-    grid-auto-rows: minmax(2.4rem, auto);
     gap: 0.25rem;
     margin-top: 0.3rem;
-  }
-
-  .meter {
-    align-self: center;
-    min-width: 0;
-    margin: 0 0.7rem;
-  }
-
-  .meter-row > button {
-    min-width: 0;
-    min-height: 0;
-    height: 100%;
-    margin: 0;
-    padding: 0.1rem 0.25rem;
-    font-size: 0.8rem;
-    line-height: 1.12;
   }
 
   .meter,

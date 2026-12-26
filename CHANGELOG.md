@@ -19,7 +19,7 @@ Petit téléphone tenu à l'horizontale : le cadre du viseur est de nouveau plus
 ### Corrigé
 
 - `app/src/style.css` : à droite du viseur, le panneau va de 17 à 20rem selon la largeur de la fenêtre (20rem avant), ses rangées sont resserrées et le déclencheur partage la ligne de la loupe. À 568 × 320 px (iPhone SE émulé), le cadre passe de 189 × 283 px, vertical, à 296 × 198 px, et le bas du déclencheur de 329 à 309 px ; à 640 × 360 px, le cadre passe de 216 × 323 à 365 × 244 px. La nouvelle disposition des boutons vaut pour tous les téléphones tenus à l'horizontale ; tenu droit, rien ne change.
-- Reste à faire défiler : le panneau d'une fenêtre de moins de 309 px de haut, ou avec un texte agrandi par le navigateur (dès 125 % à 568 × 320 px).
+- Le déclencheur demande encore de faire défiler le panneau dans une fenêtre de moins de 309 px de haut, et à 568 × 320 px dès que le navigateur agrandit le texte (essayé à 17 px au lieu de 16) ; le cadre y redevient alors vertical.
 
 ### Ajouté
 
