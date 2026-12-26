@@ -288,19 +288,29 @@ test("SIT-05 : les yeux des quatre personnages dans le cadre et nets ; les manqu
 });
 
 test("SIT-06 : le chien dans le cadre, net et figé", () => {
-  const run = (shutterSeconds: number, x: number) =>
-    judgeChallenge("SIT-06", measureShot({ ...geometry({ shutterSeconds, focusDistance: 8 }), things: [thing("jim", [[x, 0.3, 8]], [3.5, 0, 0])] }, null), PARK_SCENE);
+  const run = (shutterSeconds: number, x: number, z = 8) =>
+    judgeChallenge("SIT-06", measureShot({ ...geometry({ shutterSeconds, focusDistance: 8 }), things: [thing("jim", [[x, 0.3, z]], [3.5, 0, 0])] }, null), PARK_SCENE);
   const ok = (criteria: ReturnType<typeof run>) => criteria.map((c) => [c.key, c.ok]);
   assert.deepEqual(ok(run(1 / 1000, 0)), [["runnerInFrame", true], ["runnerSharp", true], ["runnerFrozen", true]]);
-  assert.deepEqual(ok(run(1 / 500, 0)), [["runnerInFrame", true], ["runnerSharp", true], ["runnerFrozen", false]]);
-  // Chien hors du cadre (x = 50 × 5 / 8 ≈ 31 mm) : ni dans le cadre, ni net. Le critère « figé » n'est pas jugé ici :
-  // qu'il réussisse alors est un défaut connu (constat B17 de la relecture de la version 0.3.68, issues « defaut »
-  // du dépôt), que ce test ne fige pas.
-  const outside = run(1 / 1000, 5);
-  assert.deepEqual(outside.slice(0, 2).map((c) => [c.key, c.ok]), [["runnerInFrame", false], ["runnerSharp", false]]);
+  // Dans le cadre et pas figé : la traînée (50 × 3,5 / 8 / 500 = 0,044 mm) et les fiches du figé sont données.
+  const slow = run(1 / 500, 0);
+  assert.deepEqual(ok(slow), [["runnerInFrame", true], ["runnerSharp", true], ["runnerFrozen", false]]);
+  assert.deepEqual(slow[1].values, { depth: 8 });
+  assertClose(slow[2].values.px as number, ((50 * 3.5) / 8 / 500) * (1500 / z6.sensorWidthMm), 1e-9, "traînée du chien, en pixels");
+  assert.deepEqual(slow[2].notions, ["MVT-01", "BOI-08", "MES-10"]);
+  // Hors du cadre, ni la netteté ni le figé ne sont jugés : manqués, sans valeur ni fiche à revoir (issue #281), à une
+  // vitesse qui figerait le chien comme à une vitesse trop lente.
+  const notJudged = [
+    { key: "runnerInFrame", ok: false, values: {}, notions: ["MAP-04", "BOI-12"] },
+    { key: "runnerSharp", ok: false, values: {}, notions: [] },
+    { key: "runnerFrozen", ok: false, values: {}, notions: [] },
+  ];
+  // À côté du cadre (x = 50 × 5 / 8 ≈ 31 mm), puis derrière l'appareil.
+  assert.deepEqual(run(1 / 1000, 5), notJudged);
+  assert.deepEqual(run(1 / 500, 5), notJudged);
+  assert.deepEqual(run(1 / 1000, 0, -8), notJudged);
   // Sans le chien dans les mesures : rien ne passe.
-  const none = judgeChallenge("SIT-06", measureShot({ ...geometry(), things: [] }, null), PARK_SCENE);
-  assert.deepEqual(none.map((c) => c.ok), [false, false, false]);
+  assert.deepEqual(judgeChallenge("SIT-06", measureShot({ ...geometry(), things: [] }, null), PARK_SCENE), notJudged);
 });
 
 test("scène factice : les critères jugent les sujets qui tiennent les rôles que donne la scène, pas les noms du parc", () => {
@@ -337,7 +347,7 @@ test("scène factice : les critères jugent les sujets qui tiennent les rôles q
   const geometry8 = { shutterSeconds: 1 / 1000, focusDistance: 8 };
   const keys = (criteria: ReturnType<typeof judgeChallenge>) => criteria.map((c) => [c.key, c.ok]);
   assert.deepEqual(keys(judgeChallenge("SIT-06", shot(runners, geometry8), fake)), [["runnerInFrame", true], ["runnerSharp", true], ["runnerFrozen", true]]);
-  assert.deepEqual(keys(judgeChallenge("SIT-06", shot(runners, geometry8), PARK_SCENE)).slice(0, 2), [["runnerInFrame", false], ["runnerSharp", false]]);
+  assert.deepEqual(keys(judgeChallenge("SIT-06", shot(runners, geometry8), PARK_SCENE)), [["runnerInFrame", false], ["runnerSharp", false], ["runnerFrozen", false]]);
 });
 
 test("défis : critère d'exposition à 1/3 d'IL près (D20, version 1.0.129)", () => {
