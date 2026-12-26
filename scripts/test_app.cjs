@@ -785,8 +785,8 @@ async function checkNoWebgl(browser, contextOptions, base, check) {
         errors.length === 0,
       `« ${r.text} » ; de ${r.top} à ${r.bottom} px sur ${r.height} ; rendu en son centre : ${r.hit ? "oui" : "non"} ; opacité ${r.opacity} ; autres éléments affichés : ${r.shown.join(", ") || "aucun"} ; canevas : ${r.canvas} ; bouton « Défis » : ${r.challenges} ; erreurs : ${errors.join(" | ") || "aucune"}`,
     );
-    // Small phones, upright then sideways (issue #290): main cuts what overflows, so the end of the message would be
-    // lost without a word. No scene is loaded here, so every profile can play the four sizes.
+    // Small phones, upright then sideways (issue #290): the whole message must show without scrolling. No scene is
+    // loaded here, so every profile can play the four sizes.
     const sizes = [];
     for (const [width, height] of [[320, 568], [360, 512], [750, 340], [568, 320]]) {
       await page.setViewportSize({ width, height });
