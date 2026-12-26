@@ -12,7 +12,7 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
-## [1.1.37] - 2026-12-26
+## [1.1.38] - 2026-12-26
 
 Sur téléphone, déplier l'indicateur d'équilibre replie la vue de dessus, et inversement : le bouton « Vue de dessus » reçoit toujours le toucher (issue #378).
 
@@ -23,6 +23,14 @@ Sur téléphone, déplier l'indicateur d'équilibre replie la vue de dessus, et 
 ### Ajouté
 
 - L'étape `mise-en-page` touche un bouton puis l'autre à cinq tailles de fenêtre : en échec aux cinq sans la correction, le bouton étant recouvert à trois d'entre elles, réussi avec elle (Chromium ; ni Safari ni un vrai téléphone). Quatre tests rapides couvrent la règle, fenêtre réduite et grand écran compris.
+
+## [1.1.37] - 2026-12-26
+
+Défi SIT-06 : quand le chien est hors du cadre, le bulletin ne le dit plus figé (issue #281).
+
+### Corrigé
+
+- Chien hors du cadre, à côté ou derrière l'appareil : « chien dans la zone nette » et « chien figé » sont manqués d'office, sans distance ni traînée, et « À revoir » ne donne plus que les fiches du cadrage du chien (MAP-04, BOI-12), avec celles de l'exposition si elle est manquée. Avant, le bulletin pouvait écrire « Réussi : chien figé » pour un chien absent de la photo, ou renvoyer aux fiches de la vitesse. Chien dans le cadre : rien ne change.
 
 ## [1.1.36] - 2026-12-26
 
@@ -6252,6 +6260,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.1.38]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.37...v1.1.38
 [1.1.37]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.36...v1.1.37
 [1.1.36]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.35...v1.1.36
 [1.1.35]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.34...v1.1.35
