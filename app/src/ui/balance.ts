@@ -47,6 +47,7 @@ import { measureThing } from "../camera/bulletin";
 import type { FaceSubject } from "../camera/faces";
 import { judgedPoints, type ThingNames } from "../scene";
 import type { CameraPanel } from "./cameraPanel";
+import { smallScreen, type Foldable } from "./smallScreen";
 import { t } from "../texts";
 
 const REFRESH_MS = 300;
@@ -71,8 +72,10 @@ interface BalanceElements {
   note: HTMLElement;
 }
 
-export class BalanceIndicator {
+export class BalanceIndicator implements Foldable {
   private enabled = true;
+  private expanded: boolean;
+  onUnfold = () => {};
   private busy = false;
   /** Dernier état de la vitesse, pour le triangle entre les deux temps du rafraîchissement. */
   private lastMotion: Status = "neutral";
@@ -105,17 +108,28 @@ export class BalanceIndicator {
     // Petit écran : le triangle seul au départ ; un toucher affiche ou masque les lignes. Comme pour la vue de dessus,
     // une fenêtre de 500 px de haut ou moins (téléphone tenu à l'horizontale) est un petit écran : déplié, l'indicateur
     // couvrait la gauche du viseur et en débordait (constat INT-03 de l'audit, version 0.4.10).
-    let collapsed = !window.matchMedia("(min-width: 701px) and (min-height: 501px)").matches;
-    const apply = () => {
-      el.root.classList.toggle("collapsed", collapsed);
-      el.toggle.setAttribute("aria-expanded", String(!collapsed));
-    };
+    this.expanded = !smallScreen().matches;
     el.toggle.addEventListener("click", () => {
-      collapsed = !collapsed;
-      apply();
+      this.expanded = !this.expanded;
+      this.applyFold();
+      if (this.expanded) this.onUnfold();
     });
-    apply();
+    this.applyFold();
     this.applyTexts();
+  }
+
+  isExpanded(): boolean {
+    return this.expanded;
+  }
+
+  fold(): void {
+    this.expanded = false;
+    this.applyFold();
+  }
+
+  private applyFold(): void {
+    this.el.root.classList.toggle("collapsed", !this.expanded);
+    this.el.toggle.setAttribute("aria-expanded", String(this.expanded));
   }
 
   applyTexts(): void {

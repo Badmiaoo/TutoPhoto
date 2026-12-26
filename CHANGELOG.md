@@ -12,7 +12,7 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
-## [1.1.41] - 2026-12-26
+## [1.1.42] - 2026-12-26
 
 Petit téléphone tenu à l'horizontale : le cadre du viseur est de nouveau plus large que haut, et le déclencheur se voit sans faire défiler le panneau (issue #287).
 
@@ -24,6 +24,18 @@ Petit téléphone tenu à l'horizontale : le cadre du viseur est de nouveau plus
 ### Ajouté
 
 - Routine, mise en page sur téléphone (profil iphone) : les deux tailles de l'issue, avec le sens du cadre, le déclencheur à l'écran et la bande de calcul ; à toutes les tailles, aucun bouton du panneau n'en couvre un autre. L'essai T27 demande si le déclencheur se voit sur un vrai téléphone, barres du navigateur affichées.
+
+## [1.1.41] - 2026-12-26
+
+Sur téléphone, déplier l'indicateur d'équilibre replie la vue de dessus, et inversement : le bouton « Vue de dessus » reçoit toujours le toucher (issue #378).
+
+### Corrigé
+
+- `app/src/ui/smallScreen.ts` : dans une fenêtre de 700 px de large ou de 500 px de haut au plus, les deux blocs ne sont plus jamais dépliés ensemble. Ils ne tiennent pas tous les deux dans le viseur, et l'indicateur passait sur le bouton « Vue de dessus ». Choix de Julien, entre cette forme, la vue de dessus devant l'indicateur et l'affichage d'avant. Une fenêtre réduite avec les deux dépliés garde la vue de dessus. Sur grand écran, rien ne change.
+
+### Ajouté
+
+- L'étape `mise-en-page` touche un bouton puis l'autre à cinq tailles de fenêtre : en échec aux cinq sans la correction, le bouton étant recouvert à trois d'entre elles, réussi avec elle (Chromium ; ni Safari ni un vrai téléphone). Quatre tests rapides couvrent la règle, fenêtre réduite et grand écran compris.
 
 ## [1.1.40] - 2026-12-26
 
@@ -6292,6 +6304,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.1.42]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.41...v1.1.42
 [1.1.41]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.40...v1.1.41
 [1.1.40]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.39...v1.1.40
 [1.1.39]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.38...v1.1.39
