@@ -12,6 +12,23 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.2.0] - 2026-12-26
+
+Un exercice peut repartir d'un état connu (issue #274) : le simulateur garde les réglages d'une visite à l'autre, et rien ne permettait de les remettre au départ.
+
+### Ajouté
+
+- « Tout remettre au départ », en bas de la fenêtre « Boîtier simulé » : les réglages, l'aperçu, la mise au point, la loupe, la place et la direction de l'appareil reviennent comme à la première visite, et le défi en cours est quitté. Les noms choisis (Canon, Nikon ou Sony) et les photos déjà prises restent. Pendant une photo en cours, le bouton ne change rien et le dit.
+- `docs/tests-a-faire-faire.md` : l'essai T34, sur un vrai téléphone.
+
+### Corrigé
+
+- « Retour au départ », sur la vue de dessus, remet aussi la direction de l'appareil, pas seulement sa place. Les réglages ne changent pas.
+
+### Modifié
+
+- Quinze fiches ne demandent plus de retourner l'appareil à la main après « Retour au départ ».
+
 ## [1.1.34] - 2026-12-26
 
 Le paquet claude-kit passe de la version 0.42.1 à la 0.45.0. Rien ne change pour qui utilise le simulateur.
@@ -6217,6 +6234,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.2.0]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.34...v1.2.0
 [1.1.34]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.33...v1.1.34
 [1.1.33]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.32...v1.1.33
 [1.1.32]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.31...v1.1.32

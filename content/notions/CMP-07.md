@@ -14,7 +14,7 @@
 Dans TutoPhoto, l'appareil reste à 1,6 m du sol : le fond du parc est une photo à 360° prise d'un seul point, et une autre hauteur décollerait les personnages de son sol (choix de TutoPhoto). Tu ne peux donc ni te baisser ni monter, mais tu peux :
 
 - **choisir l'angle** : glisse dans le viseur vers le bas pour pencher l'appareil vers le sol, vers le haut pour le pencher vers le ciel ; il s'arrête à 40° de chaque côté. Au départ, il penche déjà de 3° vers le bas. L'écran n'affiche pas l'angle : regarde où tombe l'horizon dans le cadre ;
-- **changer de place** : touche la vue de dessus pour déplacer l'appareil ; il garde son orientation et son angle, et « Retour au départ » le remet à sa place sans toucher à l'angle.
+- **changer de place** : touche la vue de dessus pour déplacer l'appareil ; il garde son orientation et son angle ; « Retour au départ » le remet à sa place et dans sa direction de départ.
 
 Le chien, les yeux à 0,67 m du sol, est donc toujours vu d'au-dessus : selon ta place, de 13° sous l'horizontale au plus près de sa course (4 m) à 3° au plus loin (18,6 m). Calcul de TutoPhoto : l'angle vaut atan((1,6 − 0,67) ÷ distance).
 

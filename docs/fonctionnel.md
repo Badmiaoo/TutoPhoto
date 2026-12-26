@@ -16,18 +16,18 @@ Toutes les fiches portent « en relecture » : aucune n'est encore relue par Jul
 Un viseur dans une scène de parc : un fond photographié à 360°, des personnages et un chien en 3D. Un seul boîtier, un hybride à capteur APS-C, celui du Canon EOS R50, et un objectif virtuel de 18 à 200 mm ouvrant à f/1.4.
 
 - **Molettes** : ouverture, vitesse (de 30 s à 1/4000 s), ISO, focale, par des boutons − et +.
-- **Boîtier simulé** : les noms des modes et des menus de Canon (par défaut), de Nikon (Z 6) ou de Sony (A6000) ; seuls les noms changent.
+- **Boîtier simulé** : les noms des modes et des menus de Canon (par défaut), de Nikon (Z 6) ou de Sony (A6000) ; seuls les noms changent. « Tout remettre au départ », dans la même fenêtre, remet le simulateur comme à la première visite, sauf ces noms et les photos déjà prises.
 - **Exposition** : modes M, Av et Tv, correction d'exposition, ISO auto ; un indicateur d'exposition.
 - **Mise au point** : One-Shot ou Servo ; 1 collimateur, Élargir zone AF, Élargir zone AF : autour, AF zone complète ; détection des personnes (avec ou sans l'œil) ou des animaux. Toucher le viseur choisit le point.
 - **Mode d'acquisition** : vue par vue, trois rafales, retardateur.
 - **Aperçu dans le viseur** : un interrupteur général et quatre effets (luminosité, bruit, profondeur de champ approchée, indicateur d'équilibre), et une grille de cadrage (tiers, seize cases, vingt-quatre cases, tiers et diagonales).
 - **Indicateur d'équilibre** : un triangle qui dit ce que les réglages font au point visé : zone nette, traînée d'un sujet qui bouge, bruit.
-- **Vue de dessus** : la zone nette sur une carte ; on y déplace l'appareil, « Avancer » et « Reculer » de 10 cm, « Retour au départ » ; la case « Sur trépied » (décochée au départ, non mémorisée).
+- **Vue de dessus** : la zone nette sur une carte ; on y déplace l'appareil, « Avancer » et « Reculer » de 10 cm, « Retour au départ » (sa place et sa direction, pas les réglages) ; la case « Sur trépied » (décochée au départ, non mémorisée).
 - **Loupe** du viseur, jusqu'à 100 %.
 - **Déclencher** calcule la photo, à main levée avec le bougé d'une main moyenne (norme CIPA, approximation dite à l'écran), sur trépied sans bougé. L'écran de revue la montre avec son bulletin (exposition, zone nette, bruit, flou de bougé au point visé, traînée des sujets, notions à revoir), une loupe à 100 %, « Infos » (photo seule ; histogrammes, avec les zones surexposées qui clignotent en noir et les zones au noir complet en blanc ; hautes lumières) et « Enregistrer la photo ».
 - **Défis** (fenêtre « Défis ») : SIT-01 (le regard de Sophia net, le fond flou), SIT-05 (le groupe net), SIT-06 (le chien dans le cadre, net et figé), SIT-V2-02 (Sophia au 24 et au 85 mm, à la même taille, l'œil net ; « Comparer » montre la photo prise à l'autre focale), SIT-28 (autoportrait au retardateur). Chaque défi juge aussi l'exposition, à 1/3 d'IL près, une approximation que l'écran dit.
 - **Crédits** : auteurs et licences des modèles, version du site, lien vers la page des licences.
-- Le simulateur garde certains réglages d'une visite à l'autre (mode, mise au point, déclenchement, aperçu, noms, défi), pas les molettes.
+- Le simulateur garde certains réglages d'une visite à l'autre (mode, mise au point, déclenchement, aperçu, noms, défi), pas les molettes ; « Tout remettre au départ » les efface, sauf les noms.
 
 Ce que le simulateur dit ne pas simuler : le mode P, les poses longues (BULB), le choix du mode de mesure (toute la scène vaut 12,5 IL), la diffraction. Il n'a ni stabilisation, ni balance des blancs, ni flash ; les défis ne jugent pas encore le bougé (`docs/STATE.md`).
 

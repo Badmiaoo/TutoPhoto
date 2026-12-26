@@ -67,6 +67,12 @@ const messages = {
   namesSony: "Sony, ceux du manuel de l'A6000",
   namesNote:
     "Seuls les noms changent : le capteur, les cadences de la rafale, les délais du retardateur, la zone couverte par l'autofocus et le comportement restent ceux de l'EOS\u00a0R50 dans TutoPhoto. Les noms des trois grandes marques sont comparés dans la fiche BOI-27.",
+  // Bouton de la même fenêtre qui remet tout au départ (issue #274, start.ts), sa note, et ce qu'il répond.
+  startReset: "Tout remettre au départ",
+  startResetNote:
+    "Remet le simulateur comme à la première visite : les réglages, l'aperçu, la mise au point, la place et la direction de l'appareil ; le défi en cours est quitté. Les noms choisis plus haut et les photos déjà prises restent.",
+  startResetDone: "C'est fait : tout est revenu au départ.",
+  startResetBusy: "Pas pendant une photo en cours : attends qu'elle s'affiche, puis touche de nouveau ce bouton.",
   // Dans la note du capteur de la fenêtre « Boîtier simulé » : « Canon EOS R50, APS-C de 22,3 × 14,9 mm ».
   // Trait d'union insécable (\u2011) dans « APS-C » : « APS- » puis « C » se coupaient (iPhone SE émulé).
   apsc: "APS\u2011C",
