@@ -27,6 +27,7 @@ import {
   lightTexturesRequested,
   missingFloatRender,
 } from "./diagnosticModel";
+import { sceneFileName, waitingNames } from "./sceneFiles";
 import { setNameBrand, t } from "./texts";
 import { siteVersion } from "./version";
 
@@ -96,8 +97,7 @@ function loadingProgress(): string {
   if (missing.length === 0) return ` ${fill(t("loadingPreparing"))}`;
   let text = ` ${fill(t("loadingProgress")).replace("{done}", String(Math.round(received / MIB))).replace("{total}", String(Math.round(total / MIB)))}`;
   if (seconds >= MISSING_AFTER_S) {
-    const names = missing.slice(0, 3).map((f) => f.path.split("/").pop());
-    text += ` · ${t("loadingMissing").replace("{files}", names.join(", ") + (missing.length > 3 ? "…" : ""))}`;
+    text += ` · ${t("loadingMissing").replace("{files}", waitingNames(missing.map((f) => f.path)))}`;
   }
   return text;
 }
@@ -128,7 +128,7 @@ const loadingTimer = window.setInterval(() => {
  */
 type StartFailure = "startContextLost" | "startContextLostLoading" | "startError";
 let statusKey: "loading" | "loadError" | StartFailure | null = "loading";
-/** Fichier nommé par l'échec du chargement, s'il est connu (version 0.3.70). */
+/** Path of the file that failed to load, if known: the message gives its French name (sceneFiles.ts). */
 let failedFile: string | null = null;
 /** Contexte WebGL perdu, en attente de sa restauration (version 0.3.70, constat COD-12 de l'audit). */
 let contextLost = false;
@@ -213,7 +213,7 @@ function renderStatus(): void {
   } else if (contextLost) {
     message = withVersion(t("contextLost"));
   } else if (statusKey === "loadError") {
-    message = withVersion(failedFile ? t("loadErrorFile").replace("{file}", failedFile) : t("loadError"));
+    message = withVersion(failedFile ? t("loadErrorFile").replace("{file}", sceneFileName(failedFile)) : t("loadError"));
   } else {
     message = statusKey === "loading" ? t("loading") : "";
     detail = statusKey === "loading" ? loadingProgress() : "";
@@ -650,8 +650,7 @@ function startSimulator(engine: Engine): void {
         return;
       }
       statusKey = "loadError";
-      // Chemin relatif au dossier de la scène (relecture du Sujet 10) : cinq modèles ont un scene.bin, et le nom seul
-      // ne disait pas lequel manquait.
+      // The path stays in the console, written above with the error, for a diagnosis.
       if (error instanceof SceneFileError) failedFile = error.file;
       void filesSettled
         .then(() => whenSceneReady(scene))
