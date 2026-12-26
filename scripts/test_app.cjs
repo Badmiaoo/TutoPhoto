@@ -87,6 +87,8 @@
 //   diagnostic reste affiché, sous la ligne des problèmes, avec la ligne « Textures relevées avant la perte du
 //   contexte WebGL » et une ligne des textures inchangée, restauration comprise ; pour l'exception sans perte,
 //   l'affichage de diagnostic reste affiché sans cette ligne ;
+// - file not received (issue #289), in a context of its own, desktop profile only: one file of a model is cut, the
+//   message names the model in French, without any path, with « Recharger », and the console keeps the path;
 // - textures allégées (version 0.4.15), dans un contexte à part : ouvert avec « ?diagnostic=textures-legeres », le
 //   simulateur charge sa scène, l'affichage de diagnostic dit les textures allégées, de 30 à 150 Mio demandés (de
 //   200 à 600 Mio dans le témoin de l'affichage de diagnostic) et la limite du processeur graphique remise après le
@@ -181,6 +183,8 @@
 // - « Tout remettre au départ » (issue #274), dans la fenêtre « Boîtier simulé », après un exercice qui a changé les
 //   molettes, l'exposition, le déclenchement, la zone AF, l'aperçu, la grille, le trépied, la loupe, le défi, la place et la
 //   direction, et verrouillé la mise au point : tout revient, la mémoire du navigateur comprise, sauf les noms choisis ;
+// - vue de dessus, groupe (issue #283) : au 70 mm et à f/1.4, le point sur Sophia, le cercle de Fabienne est vert et
+//   celui de Percy blanc, et aucun cercle du groupe n'en couvre un autre ; à f/8, les quatre sont verts ;
 // - avec --photo : la photo se calcule et n'est pas noire, sa légende commence par le mode et les réglages
 //   (« M · f/8 · 1/4000 s · ISO 6400 · 50 mm »), le bulletin qui la suit donne l'exposition et la zone nette, et le
 //   bruit au point visé mesuré sur la photo, dont la valeur se relit sur les pixels de la photo, aux bornes de
@@ -782,6 +786,36 @@ async function checkNoWebgl(browser, contextOptions, base, check) {
         r.challenges === "none" &&
         errors.length === 0,
       `« ${r.text} » ; de ${r.top} à ${r.bottom} px sur ${r.height} ; rendu en son centre : ${r.hit ? "oui" : "non"} ; opacité ${r.opacity} ; autres éléments affichés : ${r.shown.join(", ") || "aucun"} ; canevas : ${r.canvas} ; bouton « Défis » : ${r.challenges} ; erreurs : ${errors.join(" | ") || "aucune"}`,
+    );
+  } finally {
+    await context.close();
+  }
+}
+
+/**
+ * One file of a model cut (issue #289), in a context of its own: the message names the model in French, never the path,
+ * which stays in the console.
+ */
+async function checkMissingFile(browser, contextOptions, base, check) {
+  const file = "dennis_posed_004/scene.bin";
+  const context = await browser.newContext(contextOptions);
+  try {
+    const page = await context.newPage();
+    const logged = [];
+    page.on("console", (message) => {
+      if (message.type() === "error") logged.push(message.text());
+    });
+    await page.route(`**/${file}`, (route) => route.abort());
+    await page.goto(`${base}/simulateur/`);
+    await page
+      .waitForFunction(() => document.querySelector("#status button") !== null, null, { timeout: 300000 })
+      .catch(() => undefined);
+    const text = await page.evaluate(() => document.getElementById("status").textContent);
+    const inConsole = logged.some((line) => line.includes(`${file} :`));
+    check(
+      "fichier non reçu : le message nomme l'élément en français, sans chemin, avec « Recharger » ; le chemin est dans la console",
+      /^Un fichier de la scène n'a pas été reçu \(élément concerné\u00a0: Dennis\)\. Le viseur peut être incomplet, et les photos échouer\. Vérifie ta connexion\. Version du site\u00a0: \d+\.\d+\.\d+\. Recharger$/.test(text) && inConsole,
+      `« ${text} » ; chemin dans la console : ${inConsole ? "oui" : "non"}`,
     );
   } finally {
     await context.close();
@@ -2108,6 +2142,9 @@ async function runProfile(browser, name, base, say, report) {
     await page.waitForTimeout(500);
   };
 
+  // Réglages de l'étape « vue-de-dessus-groupe » : 70 mm, f/1.4, l'autofocus sur les yeux.
+  const groupAtF14 = { autoIso: false, focalIndex: 5, aperture: 0, focusMode: "continuous", areaMode: "auto", detection: "faceEye", previewDepthOfField: false };
+
   // Les étapes, dans l'ordre du parcours d'une seule traite des versions 0.3.46 à 0.4.18 : « simulator » pour celles
   // qui jouent dans le simulateur, « fresh » pour celle qui lit l'état d'une page neuve, « photo » pour celles qui
   // demandent --photo, « only » pour les profils qui la jouent ; start donne les écarts aux réglages de départ (s0, ceux
@@ -2120,6 +2157,7 @@ async function runProfile(browser, name, base, say, report) {
     { id: "sans-webgl", name: "sans WebGL", run: () => checkNoWebgl(browser, contextOptions, base, check) },
     { id: "flottants", name: "rendu en flottants", run: () => checkFloatRender(browser, contextOptions, base, check, Boolean(noWebgl2)) },
     { id: "demarrage-arrete", name: "démarrage arrêté", run: () => checkLostAtStart(browser, contextOptions, base, check, Boolean(noWebgl2)) },
+    { id: "fichier-manquant", name: "fichier non reçu", only: ["ordinateur"], run: () => checkMissingFile(browser, contextOptions, base, check) },
     { id: "textures-legeres", name: "textures allégées", run: () => checkLightTextures(browser, contextOptions, base, check, Boolean(noWebgl2)) },
     // Mise en page sur téléphone, dans un contexte à part (Sujet 42, version 0.4.10) : profil iphone seulement, pour ne
     // charger la scène qu'une fois de plus.
@@ -2298,6 +2336,67 @@ async function runProfile(browser, name, base, say, report) {
         await page.check('#af-dialog input[name="focusMode"][value="single"]');
         await page.check('#af-dialog input[name="areaMode"][value="point"]');
         await page.click("#af-close");
+        if (topCollapsed) await page.click("#top-view-toggle");
+      },
+    },
+    {
+      id: "vue-de-dessus-groupe",
+      name: "vue de dessus, groupe",
+      simulator: true,
+      // Un cercle par personne du groupe (issue #283). Au 70 mm et à f/1.4, le point sur Sophia, la zone nette va de 6,3 à
+      // 6,8 m environ : Fabienne y est, Percy, qu'elle porte, et Dennis sont juste devant (content/situations/SIT-05.md).
+      // Leur cercle commun restait blanc, comme si Fabienne était floue. Défi SIT-V2-02 : Sophia y tient la pose, à
+      // 6,57 m. À f/8, tout le groupe est net ; l'ouverture y va par un seul réglage du magasin, 15 clics de molette étant
+      // lents en rendu logiciel.
+      start: () => groupAtF14,
+      run: async () => {
+        const topCollapsed = !(await page.locator("#top-view-map").isVisible());
+        if (topCollapsed) await page.click("#top-view-toggle");
+        await page.click("#challenge-button");
+        await page.check('#challenge-dialog input[name="challenge"][value="SIT-V2-02"]');
+        await page.click("#challenge-close");
+        // Cercles du groupe, de gauche à droite, une fois l'état attendu dessiné (la carte se redessine toutes les 250 ms).
+        const group = async (expected) => {
+          const read = () => {
+            const ids = ["dennis", "sophia", "fabienne", "percy"];
+            return [...document.querySelectorAll("#top-view-map .top-things .person")]
+              .filter((e) => ids.includes(e.dataset.id))
+              .sort((a, b) => Number(a.getAttribute("cx")) - Number(b.getAttribute("cx")))
+              .map((e) => `${e.dataset.id} ${e.classList.contains("sharp") ? "vert" : "blanc"}`)
+              .join(", ");
+          };
+          await page.waitForFunction(`(${read})() === ${JSON.stringify(expected)}`, null, { timeout: 30000 }).catch(() => undefined);
+          return page.evaluate(read);
+        };
+        await page
+          .waitForFunction(() => /^Servo · Zone complète · œil · 6,6\sm$/.test(document.getElementById("af-badge").textContent.trim()), null, { timeout: 30000 })
+          .catch(() => undefined);
+        const openExpected = "dennis blanc, sophia vert, fabienne vert, percy blanc";
+        const open = await group(openExpected);
+        const badge = await page.evaluate(() => document.getElementById("af-badge").textContent.trim());
+        if (outDir) await page.screenshot({ path: path.join(outDir, `${name}-vue-de-dessus-groupe.png`), timeout: 120000 });
+        // Deux cercles superposés se liraient comme une seule personne : l'écart des centres vaut au moins la somme des rayons.
+        const overlaps = await page.evaluate(() => {
+          const circles = [...document.querySelectorAll("#top-view-map .top-things .person")].filter((e) => ["dennis", "sophia", "fabienne", "percy"].includes(e.dataset.id));
+          const at = (e, name) => Number(e.getAttribute(name));
+          return circles.flatMap((a, i) =>
+            circles
+              .slice(i + 1)
+              .filter((b) => Math.hypot(at(a, "cx") - at(b, "cx"), at(a, "cy") - at(b, "cy")) < at(a, "r") + at(b, "r") - 0.001)
+              .map((b) => `${a.dataset.id} et ${b.dataset.id}`),
+          );
+        });
+        await page.evaluate((changes) => window.__tutophotoRoutine.reset(changes), { tripod: true, ...groupAtF14, aperture: 15 });
+        const closedExpected = "dennis vert, sophia vert, fabienne vert, percy vert";
+        const closed = await group(closedExpected);
+        check(
+          "vue de dessus : un cercle par personne du groupe, Fabienne nette et Percy non à f/1.4, tous nets à f/8",
+          open === openExpected && closed === closedExpected && overlaps.length === 0,
+          `f/1.4 : ${open} (${badge}) ; f/8 : ${closed} ; superposés : ${overlaps.join(", ") || "aucun"}`,
+        );
+        await page.click("#challenge-button");
+        await page.check('#challenge-dialog input[name="challenge"][value="none"]');
+        await page.click("#challenge-close");
         if (topCollapsed) await page.click("#top-view-toggle");
       },
     },

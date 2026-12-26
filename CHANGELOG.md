@@ -19,7 +19,7 @@ Un exercice peut repartir d'un état connu (issue #274) : le simulateur garde le
 ### Ajouté
 
 - « Tout remettre au départ », en bas de la fenêtre « Boîtier simulé » : les réglages, l'aperçu, la mise au point, la loupe, la place et la direction de l'appareil reviennent comme à la première visite, et le défi en cours est quitté. Les noms choisis (Canon, Nikon ou Sony) et les photos déjà prises restent. Pendant une photo en cours, le bouton ne change rien et le dit.
-- `docs/tests-a-faire-faire.md` : l'essai T34, sur un vrai téléphone.
+- `docs/tests-a-faire-faire.md` : l'essai T35, sur un vrai téléphone.
 
 ### Corrigé
 
@@ -28,6 +28,37 @@ Un exercice peut repartir d'un état connu (issue #274) : le simulateur garde le
 ### Modifié
 
 - Quatorze fiches ne demandent plus de retourner l'appareil à la main après « Retour au départ ».
+
+## [1.1.40] - 2026-12-26
+
+Fichier de la scène non reçu : le message dit en français ce qui manque, au lieu d'un chemin en anglais (issue #289). Vérifié : des tests rapides, qui échouent sur l'ancien comportement, et une étape nouvelle de la routine, qui coupe un fichier dans le site construit.
+
+### Corrigé
+
+- « Un fichier de la scène n'a pas été reçu (élément concerné : Dennis). », et non plus « (dennis_posed_004/scene.bin) » : chaque fichier que charge la scène a un nom français, celui du bulletin quand il en a un (le banc, la poubelle, le promeneur, le chien, le fond photo…), et un test refuse un modèle ajouté sans nom. Le chemin reste dans la console du navigateur.
+- Chargement de plus de 60 s : « en attente : » donne ces mêmes noms, chacun une fois, au lieu de plusieurs « scene.bin ».
+
+## [1.1.39] - 2026-12-26
+
+Vue de dessus : Fabienne et Percy, qu'elle porte, ont chacun leur cercle, côte à côte (issue #283). Au 70 mm et à f/1.4, le point sur Sophia, Fabienne est cerclée de vert et Percy reste blanc, comme le dit le bulletin de la photo.
+
+### Corrigé
+
+- Avant, un seul cercle valait pour les deux et n'était vert que si les deux étaient nets, sans que rien à l'écran le dise : Fabienne, nette, paraissait floue. Choix de Julien, entre un cercle par personne, une légende sous la carte et un demi-contour vert.
+- Les deux cercles sont plus petits que les autres (0,25 m de rayon au lieu de 0,35 m) et décalés de 25 cm de leur vraie place, où ils se confondraient ; la netteté se juge toujours sur leurs vrais yeux.
+- Le nom accessible de la carte et les fiches NET-01, CMP-06 et MAP-08 suivent ; NET-01 dit qu'un cercle flou reste « blanc », et non « gris ».
+
+### Ajouté
+
+- Une étape de la routine, « vue-de-dessus-groupe », qui échoue sur la version 1.1.37, et l'essai T34 (`docs/tests-a-faire-faire.md`).
+
+## [1.1.38] - 2026-12-26
+
+Défi SIT-01 : quand l'œil de Sophia est hors du cadre, le bulletin ne félicite plus pour le fond (issue #391). Vérifié : un test rapide, qui échoue sur la version 1.1.35, et le site construit, avant et après.
+
+### Corrigé
+
+- Œil de Sophia hors du cadre, sur le côté, en haut ou derrière l'appareil : « fond derrière Sophia hors de la zone nette » est manqué d'office, sans dire ce qui reste net, et « À revoir » ne donne plus NET-06, la fiche du fond. Avant, le bulletin pouvait écrire « Réussi » pour un portrait sans son regard, ou sans Sophia. Son œil dans le cadre : rien ne change.
 
 ## [1.1.37] - 2026-12-26
 
@@ -6265,7 +6296,10 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
-[1.2.0]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.37...v1.2.0
+[1.2.0]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.40...v1.2.0
+[1.1.40]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.39...v1.1.40
+[1.1.39]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.38...v1.1.39
+[1.1.38]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.37...v1.1.38
 [1.1.37]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.36...v1.1.37
 [1.1.36]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.35...v1.1.36
 [1.1.35]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.34...v1.1.35

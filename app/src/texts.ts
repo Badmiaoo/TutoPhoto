@@ -203,11 +203,13 @@ const messages = {
   thingSophia: "Sophia",
   thingFabienne: "Fabienne",
   thingPercy: "Percy",
+  thingFabiennePercy: "Fabienne et Percy",
   thingWalker: "le promeneur",
   thingDog: "le chien",
   thingBench: "le banc",
   thingBin: "la poubelle",
   thingBackdrop: "le fond photo",
+  thingLighting: "l'éclairage",
   thingYou: "toi",
   critEyeSharp: "œil de Sophia dans le cadre et dans la zone nette",
   critBackgroundBlurred: "fond derrière Sophia hors de la zone nette",
@@ -275,7 +277,7 @@ const messages = {
   bulletinCompareSame: "Sophia à la même distance sur les deux photos ({d} m) : rapporté à elle, le fond photo garde sa taille.",
   topViewTitle: "Vue de dessus",
   topViewLabel:
-    "Vue de dessus : l'appareil, le champ de l'objectif, le plan de mise au point et la zone nette ; personnages et objets, cerclés de vert quand la photo les jugerait nets, sur leurs yeux pour les personnages et le chien ; le cercle commun à Fabienne et Percy, quand les deux le sont. Le vert ne dit que la netteté, pas si le sujet est dans le cadre. Dans le défi SIT-28, ta place, devant le banc, en cercle pointillé.",
+    "Vue de dessus : l'appareil, le champ de l'objectif, le plan de mise au point et la zone nette ; personnages et objets, cerclés de vert quand la photo les jugerait nets, sur leurs yeux pour les personnages et le chien ; Fabienne et Percy, qu'elle porte, ont chacun leur cercle, côte à côte. Le vert ne dit que la netteté, pas si le sujet est dans le cadre. Dans le défi SIT-28, ta place, devant le banc, en cercle pointillé.",
   topViewZone: "Zone nette :",
   topViewMove: "Touche la carte pour déplacer l'appareil.",
   topViewReset: "Retour au départ",
@@ -433,7 +435,7 @@ const messages = {
   loadingMissing: "en attente : {files}",
   loadError: "La scène n'a pas pu être chargée.",
   loadErrorFile:
-    "Un fichier de la scène n'a pas été reçu ({file}). Le viseur peut être incomplet, et les photos échouer. Vérifie ta connexion.",
+    "Un fichier de la scène n'a pas été reçu (élément concerné : {file}). Le viseur peut être incomplet, et les photos échouer. Vérifie ta connexion.",
   reload: "Recharger",
   contextLost: "Affichage 3D interrompu par le navigateur. Il peut reprendre seul ; sinon, recharge la page.",
   // Démarrage arrêté (version 0.4.4, demande de Julien du 22 novembre 2026 ; main.ts, startOrFail) : contexte WebGL

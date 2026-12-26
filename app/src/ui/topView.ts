@@ -14,8 +14,9 @@
 //   marqués nets ceux que le bulletin de la photo jugerait nets (camera/bulletin.ts, measureThing ; constat FMA-12,
 //   version 0.3.69) : profondeur le long de l'axe de visée de l'appareil (z de la caméra, inclinaison comprise) du
 //   point jugé le plus proche, dans la zone nette. Points jugés : les yeux des personnages et du chien, un point à
-//   0,5 m du sol pour le banc et la poubelle. Le cercle commun à Fabienne et Percy est vert si les deux sont nets.
-//   Les yeux sont jusqu'à 20 cm plus près de l'appareil que la position au sol : un cercle peut rester gris
+//   0,5 m du sol pour le banc et la poubelle. Fabienne, qui porte Percy, et lui ont chacun leur cercle, côte à côte
+//   (scene.ts, Landmark.pair).
+//   Les yeux sont jusqu'à 20 cm plus près de l'appareil que la position au sol : un cercle peut rester blanc
 //   alors que son centre est dans la bande de la zone nette.
 // - Déplacement (NET-06) : toucher la carte place l'appareil, dans une zone choisie pour TutoPhoto, de 12 m sur
 //   11 m : devant les personnages (jusqu'à 5 m de l'appareil de départ vers eux, 1,5 m avant le groupe) et sur le
@@ -226,7 +227,7 @@ export class TopView {
 
     // Personnages, objets, promeneur et chien : dessinés à leur position au sol, jugés sur les points que juge le
     // bulletin (camera/bulletin.ts, measureThing) : les yeux des personnages et du chien, un point à 0,5 m du sol
-    // pour le banc et la poubelle ; un cercle commun à deux personnages est vert si les deux sont nets.
+    // pour le banc et la poubelle.
     const geometry = {
       view: this.camera.getViewMatrix(),
       focalMm: s.focalMm,
@@ -238,14 +239,13 @@ export class TopView {
       portrait: s.frame.portrait,
     };
     const sharpAt = (id: string, points: Vector3[]) => measureThing({ id, points, velocity: Vector3.Zero() }, geometry).sharp;
-    // Un repère commun à plusieurs personnages juge chacun d'eux (Landmark.judged, que donne la scène).
-    const judged = (id: string, kind: string, ground: { x: number; z: number }, who: readonly string[] = [id]) =>
-      kind === "object" ? sharpAt(id, [new Vector3(ground.x, 0.5, ground.z)]) : who.every((one) => sharpAt(one, judgedPoints(this.subjects, one, ground)));
+    const judged = (id: string, kind: string, ground: { x: number; z: number }) =>
+      kind === "object" ? sharpAt(id, [new Vector3(ground.x, 0.5, ground.z)]) : sharpAt(id, judgedPoints(this.subjects, id, ground));
     // Nature et dessin de chaque repère, que donne la scène (scene.ts : Landmark.kind et footprint, et la nature des
-    // sujets en mouvement, time.movers() ; version 0.4.22) : jusque-là, ce fichier reconnaissait le chien, le banc et le
-    // repère de Fabienne et Percy à leur identifiant.
-    const things: { id: string; kind: string; x: number; z: number; sharp: boolean; footprint?: { width: number; depth: number } }[] = [
-      ...LANDMARKS.map((l) => ({ id: l.id, kind: l.kind, x: l.x, z: l.z, footprint: l.footprint, sharp: judged(l.id, l.kind, l, l.judged) })),
+    // sujets en mouvement, time.movers() ; version 0.4.22) : jusque-là, ce fichier reconnaissait le chien et le banc à
+    // leur identifiant. Un repère décalé (Landmark.pair) est jugé à sa vraie place.
+    const things: { id: string; kind: string; x: number; z: number; sharp: boolean; radius?: number; footprint?: { width: number; depth: number } }[] = [
+      ...LANDMARKS.map((l) => ({ id: l.id, kind: l.kind, x: l.x + (l.pair?.dx ?? 0), z: l.z, radius: l.pair?.radius, footprint: l.footprint, sharp: judged(l.id, l.kind, l) })),
       ...this.time.movers().map((m) => ({ id: m.id, kind: m.kind, x: m.position.x, z: m.position.z, sharp: judged(m.id, m.kind, { x: m.position.x, z: m.position.z }) })),
     ];
     // Défi SIT-28 : ta place, en cercle pointillé, verte quand tes yeux, tourné vers l'appareil, y seraient nets.
@@ -266,9 +266,11 @@ export class TopView {
       } else {
         shape.setAttribute("cx", String(thing.x));
         shape.setAttribute("cy", String(-thing.z));
-        shape.setAttribute("r", thing.kind === "object" ? "0.3" : "0.35");
+        shape.setAttribute("r", String(thing.radius ?? (thing.kind === "object" ? 0.3 : 0.35)));
       }
       shape.setAttribute("class", `${thing.kind}${sharp ? " sharp" : ""}`);
+      // Lu par la routine (scripts/test_app.cjs), pour savoir de qui est chaque cercle.
+      shape.dataset.id = thing.id;
       return shape;
     });
     this.layers.things.replaceChildren(...shapes);
