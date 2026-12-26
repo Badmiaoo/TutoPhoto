@@ -87,6 +87,8 @@
 //   diagnostic reste affiché, sous la ligne des problèmes, avec la ligne « Textures relevées avant la perte du
 //   contexte WebGL » et une ligne des textures inchangée, restauration comprise ; pour l'exception sans perte,
 //   l'affichage de diagnostic reste affiché sans cette ligne ;
+// - file not received (issue #289), in a context of its own, desktop profile only: one file of a model is cut, the
+//   message names the model in French, without any path, with « Recharger », and the console keeps the path;
 // - textures allégées (version 0.4.15), dans un contexte à part : ouvert avec « ?diagnostic=textures-legeres », le
 //   simulateur charge sa scène, l'affichage de diagnostic dit les textures allégées, de 30 à 150 Mio demandés (de
 //   200 à 600 Mio dans le témoin de l'affichage de diagnostic) et la limite du processeur graphique remise après le
@@ -783,6 +785,36 @@ async function checkNoWebgl(browser, contextOptions, base, check) {
         r.challenges === "none" &&
         errors.length === 0,
       `« ${r.text} » ; de ${r.top} à ${r.bottom} px sur ${r.height} ; rendu en son centre : ${r.hit ? "oui" : "non"} ; opacité ${r.opacity} ; autres éléments affichés : ${r.shown.join(", ") || "aucun"} ; canevas : ${r.canvas} ; bouton « Défis » : ${r.challenges} ; erreurs : ${errors.join(" | ") || "aucune"}`,
+    );
+  } finally {
+    await context.close();
+  }
+}
+
+/**
+ * One file of a model cut (issue #289), in a context of its own: the message names the model in French, never the path,
+ * which stays in the console.
+ */
+async function checkMissingFile(browser, contextOptions, base, check) {
+  const file = "dennis_posed_004/scene.bin";
+  const context = await browser.newContext(contextOptions);
+  try {
+    const page = await context.newPage();
+    const logged = [];
+    page.on("console", (message) => {
+      if (message.type() === "error") logged.push(message.text());
+    });
+    await page.route(`**/${file}`, (route) => route.abort());
+    await page.goto(`${base}/simulateur/`);
+    await page
+      .waitForFunction(() => document.querySelector("#status button") !== null, null, { timeout: 300000 })
+      .catch(() => undefined);
+    const text = await page.evaluate(() => document.getElementById("status").textContent);
+    const inConsole = logged.some((line) => line.includes(`${file} :`));
+    check(
+      "fichier non reçu : le message nomme l'élément en français, sans chemin, avec « Recharger » ; le chemin est dans la console",
+      /^Un fichier de la scène n'a pas été reçu \(élément concerné\u00a0: Dennis\)\. Le viseur peut être incomplet, et les photos échouer\. Vérifie ta connexion\. Version du site\u00a0: \d+\.\d+\.\d+\. Recharger$/.test(text) && inConsole,
+      `« ${text} » ; chemin dans la console : ${inConsole ? "oui" : "non"}`,
     );
   } finally {
     await context.close();
@@ -2107,6 +2139,7 @@ async function runProfile(browser, name, base, say, report) {
     { id: "sans-webgl", name: "sans WebGL", run: () => checkNoWebgl(browser, contextOptions, base, check) },
     { id: "flottants", name: "rendu en flottants", run: () => checkFloatRender(browser, contextOptions, base, check, Boolean(noWebgl2)) },
     { id: "demarrage-arrete", name: "démarrage arrêté", run: () => checkLostAtStart(browser, contextOptions, base, check, Boolean(noWebgl2)) },
+    { id: "fichier-manquant", name: "fichier non reçu", only: ["ordinateur"], run: () => checkMissingFile(browser, contextOptions, base, check) },
     { id: "textures-legeres", name: "textures allégées", run: () => checkLightTextures(browser, contextOptions, base, check, Boolean(noWebgl2)) },
     // Mise en page sur téléphone, dans un contexte à part (Sujet 42, version 0.4.10) : profil iphone seulement, pour ne
     // charger la scène qu'une fois de plus.

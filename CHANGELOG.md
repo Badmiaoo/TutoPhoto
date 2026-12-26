@@ -12,7 +12,7 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
-## [1.1.40] - 2026-12-26
+## [1.1.41] - 2026-12-26
 
 Petit téléphone tenu à l'horizontale : le cadre du viseur est de nouveau plus large que haut, et le déclencheur se voit sans faire défiler le panneau (issue #287).
 
@@ -24,6 +24,15 @@ Petit téléphone tenu à l'horizontale : le cadre du viseur est de nouveau plus
 ### Ajouté
 
 - Routine, mise en page sur téléphone (profil iphone) : les deux tailles de l'issue, avec le sens du cadre, le déclencheur à l'écran et la bande de calcul ; à toutes les tailles, aucun bouton du panneau n'en couvre un autre. L'essai T27 demande si le déclencheur se voit sur un vrai téléphone, barres du navigateur affichées.
+
+## [1.1.40] - 2026-12-26
+
+Fichier de la scène non reçu : le message dit en français ce qui manque, au lieu d'un chemin en anglais (issue #289). Vérifié : des tests rapides, qui échouent sur l'ancien comportement, et une étape nouvelle de la routine, qui coupe un fichier dans le site construit.
+
+### Corrigé
+
+- « Un fichier de la scène n'a pas été reçu (élément concerné : Dennis). », et non plus « (dennis_posed_004/scene.bin) » : chaque fichier que charge la scène a un nom français, celui du bulletin quand il en a un (le banc, la poubelle, le promeneur, le chien, le fond photo…), et un test refuse un modèle ajouté sans nom. Le chemin reste dans la console du navigateur.
+- Chargement de plus de 60 s : « en attente : » donne ces mêmes noms, chacun une fois, au lieu de plusieurs « scene.bin ».
 
 ## [1.1.39] - 2026-12-26
 
@@ -6283,6 +6292,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.1.41]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.40...v1.1.41
 [1.1.40]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.39...v1.1.40
 [1.1.39]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.38...v1.1.39
 [1.1.38]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.37...v1.1.38
