@@ -14,11 +14,11 @@ Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré
 
 ## [1.1.36] - 2026-12-26
 
-Défi SIT-01 : quand Sophia est hors du cadre, le bulletin ne félicite plus pour le fond (issue #391). Vérifié : un test rapide, qui échoue sur la version 1.1.35, et le site construit, avant et après.
+Défi SIT-01 : quand l'œil de Sophia est hors du cadre, le bulletin ne félicite plus pour le fond (issue #391). Vérifié : un test rapide, qui échoue sur la version 1.1.35, et le site construit, avant et après.
 
 ### Corrigé
 
-- Sophia hors du cadre, à côté ou derrière l'appareil : « fond derrière Sophia hors de la zone nette » est manqué d'office, sans dire ce qui reste net, et « À revoir » ne donne plus NET-06, la fiche du fond. Avant, le bulletin pouvait écrire « Réussi » pour un portrait sans Sophia. Sophia dans le cadre : rien ne change.
+- Œil de Sophia hors du cadre, sur le côté, en haut ou derrière l'appareil : « fond derrière Sophia hors de la zone nette » est manqué d'office, sans dire ce qui reste net, et « À revoir » ne donne plus NET-06, la fiche du fond. Avant, le bulletin pouvait écrire « Réussi » pour un portrait sans son regard, ou sans Sophia. Son œil dans le cadre : rien ne change.
 
 ## [1.1.35] - 2026-12-26
 

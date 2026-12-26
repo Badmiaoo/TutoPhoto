@@ -235,9 +235,9 @@ test("SIT-01 : l'œil de Sophia net, et rien de net à plus de 1 m derrière lui
   assert.equal(deep[1].values.sharp, "bench, backdrop");
   // Sophia nette mais hors du cadre (x = 50 × 5 / 6,6 ≈ 37,9 mm, pour un demi-côté de 17,95 mm) : l'œil ne compte pas.
   // Le fond n'est alors pas jugé : manqué, sans nommer ce qui reste net ni donner de fiche à revoir, qu'il soit flou
-  // (f/1.4) ou net (f/8, le banc), Sophia à côté du cadre ou derrière l'appareil (issue #391).
+  // (f/1.4) ou net (f/8, le banc), l'œil à côté du cadre, au-dessus ou derrière l'appareil (issue #391).
   const notJudged = { key: "backgroundBlurred", ok: false, values: {}, notions: [] };
-  for (const eye of [[5, 0, 6.6], [0, 0, -6.6]] as [number, number, number][]) {
+  for (const eye of [[5, 0, 6.6], [0, 2, 6.6], [0, 0, -6.6]] as [number, number, number][]) {
     for (const aperture of [apertureValue(0), 8]) {
       const out = judge(aperture, [thing("sophia", [eye]), bench]);
       assert.equal(out[0].ok, false);
@@ -264,6 +264,9 @@ test("SIT-01 : l'œil de Sophia net, et rien de net à plus de 1 m derrière lui
     // La distance du fond est celle que donne l'appelant (version 0.3.87) : un fond vu à 600 m reste flou à 510 m.
     assert.equal(judgeChallenge("SIT-01", b, { ...PARK_SCENE, backdropDistanceM: 600 })[1].values.sharp, "", `${farM} m, fond à 600 m`);
   }
+  // L'œil dans le cadre mais flou (à 4 m, f/1.4, mise au point à 6,6 m) : le fond reste jugé, et réussi.
+  const blurred = judge(apertureValue(0), [thing("sophia", [[0, 0, 4]]), bench]);
+  assert.deepEqual(blurred.map((c) => c.ok), [false, true]);
   // Sans Sophia dans les mesures, ni l'un ni l'autre critère ne passe.
   const absent = judge(apertureValue(0), [bench]);
   assert.equal(absent[0].ok, false);
