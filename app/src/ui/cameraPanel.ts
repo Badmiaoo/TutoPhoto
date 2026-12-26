@@ -17,7 +17,7 @@ import type { Engine } from "@babylonjs/core/Engines/engine";
 import type { Scene } from "@babylonjs/core/scene";
 import type { UniversalCamera } from "@babylonjs/core/Cameras/universalCamera";
 import { BODY } from "../camera/bodies";
-import { FOCAL_LENGTHS, SCALES, apertureValue, isoLabel, isoValue } from "../camera/exposure";
+import { FOCAL_LENGTHS, apertureValue, isoLabel, isoValue } from "../camera/exposure";
 import type { ResolvedExposure } from "../camera/exposureModes";
 import type { ViewfinderNoise } from "../camera/noise";
 import type { ViewfinderDepthOfField } from "../camera/viewfinderDof";
@@ -25,7 +25,7 @@ import type { Autofocus, FocusArea, Rect } from "../camera/autofocus";
 import type { SettingKey, Settings, SettingsStore } from "../camera/settings";
 import type { BalanceIndicator } from "./balance";
 import { t, type MessageKey } from "../texts";
-import { currentSettings, dialLabel, limitText, previewShows, resolvedExposure, type CurrentSettings, type Dial } from "./panel/state";
+import { currentSettings, dialLabel, dialStep, limitText, previewShows, resolvedExposure, type CurrentSettings, type Dial } from "./panel/state";
 import { ViewfinderView, type Point } from "./panel/view";
 import { ViewfinderLoupe } from "./panel/loupe";
 import { BodyDialog } from "./panel/bodyDialog";
@@ -71,7 +71,7 @@ const REFRESH: Record<SettingKey, "panel" | "release" | "focus" | "none"> = {
 
 /**
  * Effet de chaque bouton de molette, « − » puis « + », pour son nom accessible et son infobulle (constat INT-16 de
- * l'audit, version 0.4.7). Voir step() : « + » augmente le nombre f, la durée de pose, l'ISO et la focale.
+ * l'audit, version 0.4.7). Voir dialStep() (panel/state.ts) : « + » augmente le nombre f, la vitesse, l'ISO et la focale.
  */
 const DIAL_EFFECTS: Record<Dial, { decrease: MessageKey; increase: MessageKey }> = {
   aperture: { decrease: "apertureDecrease", increase: "apertureIncrease" },
@@ -291,16 +291,10 @@ export class CameraPanel {
     return BODY;
   }
 
-  /** « + » augmente la valeur affichée : nombre f, durée de pose, ISO, focale. */
+  /** « + » augmente le nombre f, la vitesse (pose plus courte), l'ISO et la focale. */
   private step(dial: Dial, delta: number): void {
-    const clamp = (value: number, size: number) => Math.min(size - 1, Math.max(0, value));
     const s = this.settings.all();
-    // En S, l'appareil choisit l'ouverture ; en A, la vitesse.
-    if (dial === "aperture" && s.exposureMode !== "S") this.settings.set({ aperture: clamp(s.aperture + delta, SCALES.aperture) });
-    // L'échelle des vitesses va de 30 s à 1/4000 s : une pose plus longue est un indice plus petit.
-    if (dial === "shutter" && s.exposureMode !== "A") this.settings.set({ shutter: clamp(s.shutter - delta, SCALES.shutter) });
-    if (dial === "iso") this.settings.set({ iso: clamp(s.iso + delta, SCALES.iso) });
-    if (dial === "focal") this.settings.set({ focalIndex: clamp(s.focalIndex + delta, FOCAL_LENGTHS.length) });
+    this.settings.set(dialStep(s, dial, delta));
     // Au bout d'une échelle, rien ne change et le magasin ne prévient personne : le panneau est redessiné quand même,
     // comme avant le magasin de réglages, et la valeur récrite dans sa zone vivante (relecture de la version 0.4.9, R3).
     if (this.settings.all() === s) this.update();
@@ -322,8 +316,7 @@ export class CameraPanel {
       output.title =
         dial === "iso" && resolved.isoAltered ? `${tr("isoChosen")}\u00a0: ${isoLabel(s.iso)}` : resolved.flashing === dial ? limitText(s, resolved) : "";
       for (const button of box.querySelectorAll<HTMLButtonElement>("button[data-step]")) button.disabled = !this.enabled || byCamera;
-      // Nom et infobulle : la molette, le signe affiché, puis l'effet (constat INT-16 de l'audit, version 0.4.7). Les
-      // signes ne changent pas : « + » augmente le nombre affiché pour les quatre molettes.
+      // Nom et infobulle : la molette, le signe affiché, puis l'effet (constat INT-16 de l'audit, version 0.4.7).
       const effects = dial === "iso" && s.autoIso ? AUTO_ISO_EFFECTS : DIAL_EFFECTS[dial];
       for (const [step, sign, effect] of [["-1", "decrease", effects.decrease], ["1", "increase", effects.increase]] as const) {
         const button = box.querySelector<HTMLButtonElement>(`[data-step="${step}"]`)!;

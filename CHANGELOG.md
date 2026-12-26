@@ -12,6 +12,20 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.1.35] - 2026-12-26
+
+Sur la molette « Vitesse », « + » va maintenant vers une vitesse plus rapide : depuis 1/100 s, trois « + » donnent 1/200 s. Avant, « + » allongeait la pose : si tu en avais pris l'habitude, les deux boutons sont inversés (issue #275).
+
+### Corrigé
+
+- `dialStep` (`app/src/ui/panel/state.ts`, sorti de `app/src/ui/cameraPanel.ts`) : le sens de la vitesse est inversé, celui de l'ouverture, de l'ISO et de la focale ne change pas. Choix de Julien, entre ce sens, des mots à la place des signes et le sens d'avant. Au-dessus de 0,3 s, « + » fait baisser la durée affichée (30 s, puis 25 s).
+- Le nom accessible et l'infobulle des deux boutons disent « plus rapide d'un tiers de cran (pose plus courte) » et « plus lente d'un tiers de cran (pose plus longue) ».
+- Les fiches EXP-03, EXP-04 et EXP-05 et les essais T6, T23 et T24 suivent le nouveau sens.
+
+### Ajouté
+
+- Trois tests rapides : le sens des quatre molettes, le bout de l'échelle des vitesses et la molette que règle l'appareil, le nom des boutons de la vitesse. Le premier et le troisième échouent avec le sens d'avant. La routine clique dans le nouveau sens.
+
 ## [1.1.34] - 2026-12-26
 
 Le paquet claude-kit passe de la version 0.42.1 à la 0.45.0. Rien ne change pour qui utilise le simulateur.
@@ -6217,6 +6231,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.1.35]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.34...v1.1.35
 [1.1.34]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.33...v1.1.34
 [1.1.33]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.32...v1.1.33
 [1.1.32]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.31...v1.1.32
