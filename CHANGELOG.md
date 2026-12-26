@@ -12,6 +12,15 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.1.41] - 2026-12-26
+
+Navigateur sans WebGL : le message dit quoi faire, d'après des pages de Khronos et de Google, au lieu de donner seulement la cause (issue #290). Vérifié : un test rapide et l'étape « sans WebGL » de la routine, qui échouent sur l'ancien texte.
+
+### Corrigé
+
+- « Ce navigateur ne permet pas d'afficher la scène 3D (WebGL indisponible). » est suivi de la consigne : mettre le navigateur à jour, le redémarrer, en essayer un autre ; sur un ordinateur, vérifier l'accélération matérielle et mettre à jour le pilote de la carte graphique. Les quatre sources, lues le 26 décembre 2026, sont dans `data/sources.yaml`. Le réglage n'est pas cité mot pour mot : aucune source primaire lue ne donne son nom français actuel dans Chrome.
+- Petit téléphone tenu à l'horizontale (568 × 320) : ce message prend toute la largeur. Sinon, il était coupé en bas, à côté de la place gardée pour le panneau du boîtier, pourtant masqué.
+
 ## [1.1.40] - 2026-12-26
 
 Fichier de la scène non reçu : le message dit en français ce qui manque, au lieu d'un chemin en anglais (issue #289). Vérifié : des tests rapides, qui échouent sur l'ancien comportement, et une étape nouvelle de la routine, qui coupe un fichier dans le site construit.
@@ -6279,6 +6288,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.1.41]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.40...v1.1.41
 [1.1.40]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.39...v1.1.40
 [1.1.39]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.38...v1.1.39
 [1.1.38]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.37...v1.1.38

@@ -59,7 +59,9 @@
 //   lisible, c'est-à-dire affiché dans la fenêtre, avec son texte et la version du site, rendu par
 //   document.elementFromPoint en son centre, et aucun autre élément de main n'est affiché (le voile du cadre, qui ne
 //   prend pas les touchers, le couvrait sans que elementFromPoint le voie) ; le canevas est masqué (constat COD-11 de
-//   l'audit, version 0.3.70), le bouton « Défis » de l'en-tête aussi, et la page n'a aucune erreur ;
+//   l'audit, version 0.3.70), le bouton « Défis » de l'en-tête aussi, et la page n'a aucune erreur ; le message dit quoi
+//   faire, mot pour mot, et tient en entier dans la fenêtre d'un petit téléphone, droit (320 × 568, 360 × 512) et à
+//   l'horizontale (750 × 340, 568 × 320) (issue #290) ;
 // - affichage de diagnostic et capacités de rendu en flottants (constats ARC-06 et ARC-13 de l'audit, version 0.3.88),
 //   dans deux contextes à part : témoin, capacités du navigateur telles quelles, simulateur ouvert avec
 //   « ?diagnostic=densite-complete » et scène chargée : l'affichage donne la version du site, WebGL 2 (WebGL 1 sur le
@@ -771,9 +773,8 @@ async function checkNoWebgl(browser, contextOptions, base, check) {
       };
     });
     check(
-      "sans WebGL : message lisible, rectangle de la scène masqué",
-      /WebGL indisponible/.test(r.text) &&
-        /Version du site\u00a0: \d+\.\d+\.\d+\.$/.test(r.text) &&
+      "sans WebGL : message lisible, qui dit quoi faire, rectangle de la scène masqué",
+      /^Ce navigateur ne permet pas d'afficher la scène 3D \(WebGL indisponible\)\. Mets-le à jour, puis redémarre-le\. Si rien ne change, essaie un autre navigateur\. Sur un ordinateur, vérifie aussi que l'accélération matérielle est activée dans les paramètres du navigateur, et mets à jour le pilote de la carte graphique\. Version du site\u00a0: \d+\.\d+\.\d+\.$/.test(r.text) &&
         r.top >= 0 &&
         r.bottom <= r.height &&
         r.hit &&
@@ -783,6 +784,31 @@ async function checkNoWebgl(browser, contextOptions, base, check) {
         r.challenges === "none" &&
         errors.length === 0,
       `« ${r.text} » ; de ${r.top} à ${r.bottom} px sur ${r.height} ; rendu en son centre : ${r.hit ? "oui" : "non"} ; opacité ${r.opacity} ; autres éléments affichés : ${r.shown.join(", ") || "aucun"} ; canevas : ${r.canvas} ; bouton « Défis » : ${r.challenges} ; erreurs : ${errors.join(" | ") || "aucune"}`,
+    );
+    // Small phones, upright then sideways (issue #290): main cuts what overflows, so the end of the message would be
+    // lost without a word. No scene is loaded here, so every profile can play the four sizes.
+    const sizes = [];
+    for (const [width, height] of [[320, 568], [360, 512], [750, 340], [568, 320]]) {
+      await page.setViewportSize({ width, height });
+      sizes.push(
+        await page.evaluate(() => {
+          const message = document.getElementById("no-webgl");
+          const box = message.getBoundingClientRect();
+          const hit = document.elementFromPoint(box.left + box.width / 2, box.top + box.height / 2);
+          const top = Math.round(box.top);
+          const bottom = Math.round(box.bottom);
+          const header = Math.round(document.querySelector(".bar").getBoundingClientRect().bottom);
+          return {
+            ok: top >= header && bottom <= innerHeight && box.left >= 0 && box.right <= innerWidth && hit !== null && message.contains(hit),
+            text: `${innerWidth} × ${innerHeight} : de ${top} à ${bottom} px, en-tête jusqu'à ${header}`,
+          };
+        }),
+      );
+    }
+    check(
+      "sans WebGL : message entier dans la fenêtre d'un petit téléphone, droit et à l'horizontale",
+      sizes.every((size) => size.ok),
+      sizes.map((size) => `${size.text}${size.ok ? "" : " (NON)"}`).join(" ; "),
     );
   } finally {
     await context.close();

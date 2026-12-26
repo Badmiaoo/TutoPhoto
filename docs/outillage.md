@@ -51,7 +51,7 @@ Versions de `app/package-lock.json` ; Playwright, de `.github/workflows/routine.
 ## Tests sur ordinateur et sur mobile
 
 - Script : `node scripts/test_app.cjs --photo`, depuis la racine, sur le site construit. `--profils ordinateur` ne lance qu'un profil ; `--etapes <nom>` ne joue que les étapes nommées ; `--pages` ne joue que les pages. La liste des contrôles est en tête du script.
-- Profils : ordinateur (1280 × 800), Android (Pixel 7 émulé), iPhone (iPhone 14 émulé, avec la mise en page sur téléphone à cinq tailles, et un contrôle à chacune de deux plus petites, 320 × 568 et 360 × 512), ordinateur sans WebGL 2. Sur les profils de téléphone, les gestes du viseur, de la carte, de la photo et du déclencheur sont des touchers émulés.
+- Profils : ordinateur (1280 × 800), Android (Pixel 7 émulé), iPhone (iPhone 14 émulé, avec la mise en page sur téléphone à cinq tailles, et un contrôle à chacune de deux plus petites, 320 × 568 et 360 × 512), ordinateur sans WebGL 2. Sur les quatre, l'étape « sans WebGL » mesure aussi son message à 320 × 568, 360 × 512, 750 × 340 et 568 × 320. Sur les profils de téléphone, les gestes du viseur, de la carte, de la photo et du déclencheur sont des touchers émulés.
 - Accès de la routine : avec `?routine` dans l'adresse seulement, `window.__tutophotoRoutine` (`app/src/routineAccess.ts`) remet les réglages et l'appareil au départ, lit l'orientation de l'appareil, pose la graine du bougé de la main et place l'horloge de la scène à un instant choisi.
 - Playwright et son Chromium sont installés hors du dépôt, donnés à Node.js par `NODE_PATH` ; la version est `PLAYWRIGHT_VERSION` de `routine.yml`.
 - Dans la CI (`routine.yml`, le lancement complet) : un job joue les contrôles du référentiel, la construction, les tests rapides et les pages seules ; un job par profil joue le scénario, en parallèle. Il tourne pour la pull request d'un robot, pour une version majeure, où le job `kit-checks` le lance, et à la main ; chaque job porte cette condition, et un job sauté compte comme réussi ([github-actions-skipped-job-success](https://raw.githubusercontent.com/github/docs/6dd875c27b0a1262bb71679e979059c80ff8de72/content/actions/how-tos/write-workflows/choose-when-workflows-run/control-jobs-with-conditions.md)).
@@ -65,7 +65,7 @@ Node.js 22 (`node-version: "22"` des workflows, que `actions/setup-node` cherche
 
 ## Navigateurs et appareils
 
-Le simulateur crée un moteur WebGL 2, ou WebGL 1.
+Le simulateur crée un moteur WebGL 2, ou WebGL 1. Sans l'un ni l'autre, un message dit quoi faire ; ses sources sont à côté de son texte (`noWebgl`, `app/src/texts.ts`).
 
 ### Rendu en flottants : une exigence de l'appareil
 
