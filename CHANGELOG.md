@@ -12,13 +12,27 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
-## [1.1.36] - 2026-12-26
+## [1.1.37] - 2026-12-26
 
 Défi SIT-06 : quand le chien est hors du cadre, le bulletin ne le dit plus figé (issue #281).
 
 ### Corrigé
 
 - Chien hors du cadre, à côté ou derrière l'appareil : « chien dans la zone nette » et « chien figé » sont manqués d'office, sans distance ni traînée, et « À revoir » ne donne plus que les fiches du cadrage du chien (MAP-04, BOI-12), avec celles de l'exposition si elle est manquée. Avant, le bulletin pouvait écrire « Réussi : chien figé » pour un chien absent de la photo, ou renvoyer aux fiches de la vitesse. Chien dans le cadre : rien ne change.
+
+## [1.1.36] - 2026-12-26
+
+Sur la molette « Vitesse », « + » va maintenant vers une vitesse plus rapide : depuis 1/100 s, trois « + » donnent 1/200 s. Avant, « + » allongeait la pose : si tu en avais pris l'habitude, les deux boutons sont inversés (issue #275).
+
+### Corrigé
+
+- `dialStep` (`app/src/ui/panel/state.ts`, sorti de `app/src/ui/cameraPanel.ts`) : le sens de la vitesse est inversé, celui de l'ouverture, de l'ISO et de la focale ne change pas. Choix de Julien, entre ce sens, des mots à la place des signes et le sens d'avant. Au-dessus de 0,3 s, « + » fait baisser la durée affichée (30 s, puis 25 s).
+- Le nom accessible et l'infobulle des deux boutons disent « plus rapide d'un tiers de cran (pose plus courte) » et « plus lente d'un tiers de cran (pose plus longue) ».
+- Les fiches EXP-03, EXP-04 et EXP-05 et les essais T6, T23 et T24 suivent le nouveau sens.
+
+### Ajouté
+
+- Trois tests rapides : le sens des quatre molettes, le bout de l'échelle des vitesses et la molette que règle l'appareil, le nom des boutons de la vitesse. Les trois échouent avec le sens d'avant. La routine clique dans le nouveau sens.
 
 ## [1.1.35] - 2026-12-26
 
@@ -6234,6 +6248,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.1.37]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.36...v1.1.37
 [1.1.36]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.35...v1.1.36
 [1.1.35]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.34...v1.1.35
 [1.1.34]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.33...v1.1.34

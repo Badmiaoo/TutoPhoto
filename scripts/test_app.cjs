@@ -52,7 +52,7 @@
 // - accessibilité, lue dans les attributs de la page et non dans l'arbre d'accessibilité (Sujet 38, version 0.4.7 ;
 //   constats INT-08, INT-15 et INT-16 de l'audit) : le viseur a tabindex 0, à sa place dans l'ordre de tabulation ;
 //   chacune des quatre valeurs de molette est nommée par le nom de sa molette ; le « + » de l'ouverture dit « fermer »,
-//   celui de la vitesse « pose plus longue » ; les noms des boutons de l'indicateur et de la mise au point commencent
+//   celui de la vitesse « pose plus courte » ; les noms des boutons de l'indicateur et de la mise au point commencent
 //   par leur texte, et le premier n'est plus une zone vivante ; la zone vivante du message de la scène est le seul
 //   message (#status-message), sans le compteur du chargement ;
 // - sans WebGL (getContext rend null pour webgl et webgl2, dans un contexte à part) : le message du simulateur est
@@ -2158,7 +2158,7 @@ async function runProfile(browser, name, base, say, report) {
             a11y.outputs.length === 4 &&
             a11y.outputs.every((n) => n !== "") &&
             /fermer/.test(a11y.aperture) &&
-            /pose plus longue/.test(a11y.shutter) &&
+            /pose plus courte/.test(a11y.shutter) &&
             a11y.meter.text !== "" &&
             a11y.meter.label.startsWith(a11y.meter.text) &&
             !a11y.meter.live &&
@@ -2265,7 +2265,7 @@ async function runProfile(browser, name, base, say, report) {
         await setDof(false);
         await clicks('[data-dial="focal"][data-step="1"]', 4);
         await clicks('[data-dial="aperture"][data-step="-1"]', 15);
-        await clicks('[data-dial="shutter"][data-step="-1"]', 14);
+        await clicks('[data-dial="shutter"][data-step="1"]', 14);
         // Les deux mesures doivent comparer le même fond. Appareil au point de départ, ce n'était pas toujours le cas :
         // la tête de Sophia (animée, presque dans le plan de netteté) et le promeneur (à 12,5 m, x de −5 à 5 m) passent
         // dans la zone mesurée, et l'horloge de la scène avance entre les deux mesures. Selon l'instant, le contrôle
@@ -2333,10 +2333,10 @@ async function runProfile(browser, name, base, say, report) {
             return region;
           };
           await press('[data-dial="aperture"][data-step="1"]', 24);
-          await press('[data-dial="shutter"][data-step="1"]', 24);
+          await press('[data-dial="shutter"][data-step="-1"]', 24);
           const reference = await shootRegion();
           await press('[data-dial="aperture"][data-step="-1"]', 24);
-          await press('[data-dial="shutter"][data-step="-1"]', 24);
+          await press('[data-dial="shutter"][data-step="1"]', 24);
           const wide = await shootRegion();
           const focusMatch = /(?:mise au point|verrouillée) à (\d+,\d) m/.exec(wide.caption);
           const focusM = focusMatch ? Number(focusMatch[1].replace(",", ".")) : NaN;
@@ -2384,7 +2384,7 @@ async function runProfile(browser, name, base, say, report) {
         // l'aperçu de la profondeur de champ coupé.
         await setDof(false);
         for (let i = 0; i < 18; i++) await page.click('[data-dial="iso"][data-step="1"]');
-        for (let i = 0; i < 16; i++) await page.click('[data-dial="shutter"][data-step="-1"]');
+        for (let i = 0; i < 16; i++) await page.click('[data-dial="shutter"][data-step="1"]');
         await page.waitForTimeout(800);
         const noisy = await frameNoise(page);
         check("bruit du viseur à ISO 6400", Math.max(...noisy) > 0.3, noisy.map((v) => v.toFixed(2)).join(" / "));
@@ -2444,7 +2444,7 @@ async function runProfile(browser, name, base, say, report) {
         );
         // M, 1/100 s, ISO auto, correction +1 IL : ISO 15 + 35 − 46,5 = 3,5 → ISO 200 ; l'indicateur montre l'écart à
         // l'exposition visée, −0,2 IL.
-        await clicks('[data-dial="shutter"][data-step="1"]', 16);
+        await clicks('[data-dial="shutter"][data-step="-1"]', 16);
         await setExposure({ mode: "M", compensation: 3 });
         const mIso = await dialState("iso");
         const mMeter = await meterText();
@@ -2988,7 +2988,7 @@ async function runProfile(browser, name, base, say, report) {
           await g.tapElement("#shutter-button");
           await page.waitForFunction(() => !document.getElementById("review").hidden && document.getElementById("progress").hidden && document.getElementById("review-image").complete, null, { timeout: 300000 });
         };
-        await clicks('[data-dial="shutter"][data-step="1"]', 8);
+        await clicks('[data-dial="shutter"][data-step="-1"]', 8);
         await shoot();
         // La photo suivante s'ouvre en haut de l'écran de revue (constat INT-17 de l'audit, version 0.3.59). Sur le
         // profil iphone, avec la police de la CI (viseur de 238 px), « Infos » a fait défiler l'écran de revue de la
@@ -3064,7 +3064,7 @@ async function runProfile(browser, name, base, say, report) {
           `sans le réglage : animation « ${blinking.animation} », ${blinking.running} en cours ; avec : « ${still.animation} », ${still.running} en cours, opacité ${still.opacity}, bouton « ${still.button} », « ${still.text.split(". ").pop()} » ; réglage rendu : « ${blinkingAgain.animation} », ${blinkingAgain.running} en cours`,
         );
         await page.click("#review-back");
-        await clicks('[data-dial="shutter"][data-step="-1"]', 8);
+        await clicks('[data-dial="shutter"][data-step="1"]', 8);
         await clicks('[data-dial="iso"][data-step="-1"]', 11);
         // L'affichage « hautes lumières » est gardé pour la photo suivante : sans zone écrêtée, rien ne clignote.
         await shoot();
