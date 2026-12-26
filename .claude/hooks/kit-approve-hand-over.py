@@ -7,8 +7,8 @@ has no effect there ("Configure cloud environments", "What carries over from you
 not tell a call of the chain from any other message or session. An approval by a hook of a settings
 file "can skip the classifier" ("Configure permissions", "Hook approvals in auto mode").
 
-A chain has two roles, which the instruction a session opened with tells apart: a coordinator has one
-working session created at a time, and a working session treats one thing and reports. An instruction
+A chain has two roles, which the instruction a session opened with tells apart: a coordinator has
+working sessions created, one call at a time, and a working session treats one thing and reports. An instruction
 with no line of role, as written before the chain had a coordinator, makes a coordinator; so is the
 session the user started, once they have called the skill there.
 
@@ -22,13 +22,24 @@ Approved, in auto mode, in the main conversation of a cloud session:
 - `send_message` of the one line of the report to `@parent`, the session that created the sender, once,
   from a working session. All but the outcome and the thing is fixed, so it carries no instruction.
 
-One creation is approved for each demand the session received: the instruction it opened with, a call
-of the skill the user typed, and a report `done` or `waiting` of a session it created itself, one for
-each such session. A report is read from the fields the harness gives a notification, its sender from
-the start of the message and its line from the end. A demand has no end: a coordinator that waits
-hours for a place still has the one it did not use. A call counts unless the permission mode refused
-it. The transcript can lag behind the conversation, so each approval is first recorded in a file of
-its own beside it, in the session's folder.
+A demand is the instruction the session opened with, a call of the skill the user typed, or the first
+report `done` or `waiting` of a session it created, placed where the session read it. A report is read from
+the fields the harness gives a notification, its sender from the start of the message and its line from the
+end.
+
+The creations approved in all are those made before the last demand and one more, so that demands left unused
+do not add up. A demand has no end: a coordinator that waits hours for a place still has the one it did not use.
+
+A working session is approved in a group where this round counted the queue: the session's own Bash call of
+`queue.py --count`, that command alone, with no error, its result starting with the line of the count. The
+call comes after the last demand, the last notifications read and the last message of the user, with no
+session created since that demand; of several such calls, the last decides. In place of the one more, the
+count then allows as many as it gives, no more than leave MOST_OPEN of the sessions created before the last
+demand open, those that reported `done` or `nothing left` aside, and always one when it gives any. The next
+coordinator is never part of a group.
+
+A call counts unless the permission mode refused it. The transcript can lag behind the conversation, so
+each approval is first recorded in a file of its own beside it, in the session's folder.
 
 Any other call gets no decision, and neither does one this hook cannot judge: the permission mode
 decides, as without it. The reason goes to stderr, which Claude Code writes to its debug log. The
@@ -56,7 +67,7 @@ CHAIN = re.compile(
     rf'(?: ({re.escape(WORKING)}|You coordinate this chain\. '
     r'Working sessions left before its stop: (?:\d+|no stop)\.))?')
 REPORT = re.compile(r'Report of a working session: (done|waiting|nothing left|stopped)\. '
-                    r'Thing: (?:#\d+|development|none)\.')
+                    r'Thing: (?:#\d+|(?:dependabot|code-scanning)-\d+|development|none)\.')
 # How the user calls the skill: its command, or the sentence they paste where commands are not offered.
 CALL = re.compile(
     r'/kit-maintaining(?: .+)?|The user started this chain of sessions by calling /kit-maintaining\. '
@@ -71,6 +82,13 @@ TITLE = re.compile(r'[^\r\n]{1,120}')
 REFUSED = re.compile(r'Permission for this action was denied by |Claude requested permissions to use ')
 CROSS_SESSION = re.compile(r'<cross-session-message from-session="([^"]*)">(.*)</cross-session-message>', re.DOTALL)
 GIT_TIMEOUT_SECONDS = 10
+MOST_OPEN = 5  # a group stops at this many sessions open, one creation always excepted
+COUNT_COMMAND = 'python3 .claude/kit/queue.py --count'
+# No other parameter of Bash: one can run the command elsewhere than in the session.
+COUNT_PARAMETERS = {'command', 'description', 'timeout'}
+TAKEABLE = re.compile(r'Things to take: ([0-9]+)\.(?:\n|\Z)')  # the first line of the count, TO_TAKE in queue.py
+AGAIN = 'this session has already made that call as often as it was asked to'
+NONE_LEFT = 'the count of the queue for this round leaves no creation to approve'
 
 
 class Instruction(NamedTuple):
@@ -90,6 +108,13 @@ def _instruction(text: str) -> Instruction | None:
     return Instruction(match[1], match[2].strip(), match[3]) if match else None
 
 
+def _queued_by_user(entry: dict) -> bool:
+    """Whether the entry is a message the user sent while the session was at work, which is recorded apart."""
+    queued = entry.get('attachment')
+    return isinstance(queued, dict) and queued.get('type') == 'queued_command' and not queued.get('isMeta') \
+        and (queued.get('commandMode') == 'prompt' or (queued.get('origin') or {}).get('kind') == 'human')
+
+
 def _entries(transcript: Path) -> list[dict]:
     entries = []
     for line in transcript.read_text(encoding='utf-8', errors='replace').splitlines():
@@ -97,8 +122,12 @@ def _entries(transcript: Path) -> list[dict]:
             entry = json.loads(line)
         except ValueError:
             continue  # a line cut short, as the last one while it is being written
-        if isinstance(entry, dict) and not entry.get('isSidechain') and isinstance(entry.get('message'), dict):
+        if not isinstance(entry, dict) or entry.get('isSidechain'):
+            continue
+        if isinstance(entry.get('message'), dict):
             entries.append(entry)
+        elif _queued_by_user(entry):
+            entries.append({'queuedByUser': True, 'message': {}})  # only its place counts
     return entries
 
 
@@ -133,8 +162,22 @@ def _typed(entry: dict) -> str:
     return _flat(' '.join(part for part in command.groups() if part) if command else text)
 
 
+def _placed(entries: list[dict], tool: str) -> Iterator[tuple[int, dict]]:
+    """Each call of `tool`, with the position of its entry."""
+    for position, entry in enumerate(entries):
+        for block in _blocks([entry], 'tool_use'):
+            if block.get('name') == tool:
+                yield position, block
+
+
 def _calls(entries: list[dict], tool: str) -> dict[str, dict]:
-    return {str(block.get('id')): block for block in _blocks(entries, 'tool_use') if block.get('name') == tool}
+    return {str(block.get('id')): block for _, block in _placed(entries, tool)}
+
+
+def _refused(entries: list[dict]) -> set[str]:
+    """The id of each call the permission mode refused."""
+    return {str(block.get('tool_use_id')) for block in _blocks(entries, 'tool_result')
+            if block.get('is_error') and REFUSED.match(_text(block.get('content')))}
 
 
 def _created(entries: list[dict]) -> set[str]:
@@ -150,11 +193,11 @@ def _created(entries: list[dict]) -> set[str]:
     return created
 
 
-def _reports(entries: list[dict]) -> Iterator[tuple[str, str]]:
-    """The sender and the outcome of each report among the notifications the session read. They come
-    from the fields of the harness: the text of a result, or of a message, can hold anything."""
+def _reports(entries: list[dict]) -> Iterator[tuple[int, str, str]]:
+    """The position, the sender and the outcome of each report among the notifications the session read.
+    They come from the fields of the harness: the text of a result, or of a message, can hold anything."""
     reads = _calls(entries, 'ReadNotifications')
-    for entry in entries:
+    for position, entry in enumerate(entries):
         result = entry.get('toolUseResult')
         if not isinstance(result, dict) or not any(block.get('tool_use_id') in reads
                                                    for block in _blocks([entry], 'tool_result')):
@@ -164,34 +207,73 @@ def _reports(entries: list[dict]) -> Iterator[tuple[str, str]]:
             if message and notification.get('origin') == 'mcp_send_message':
                 report = REPORT.fullmatch(message[2].strip().rsplit('\n', 1)[-1].strip())
                 if report:
-                    yield message[1], report[1]
+                    yield position, message[1], report[1]
 
 
-def _creations_asked(entries: list[dict], first: dict | None, opening: Instruction | None) -> int:
-    """One for the instruction the session opened with, one for each call of the skill the user typed,
-    one for each session it created that reported done or waiting."""
-    told = sum(bool(CALL.fullmatch(_typed(entry))) or (entry is first and opening is not None) for entry in entries)
-    ended = {sender for sender, outcome in _reports(entries) if outcome in ('done', 'waiting')}
-    return told + len(ended & _created(entries))
+def _demands(entries: list[dict], first: dict | None, opening: Instruction | None) -> list[int]:
+    """The position of each demand for a creation: the instruction the session opened with, each call of
+    the skill the user typed, the first done or waiting report of each session it created."""
+    told = [position for position, entry in enumerate(entries)
+            if CALL.fullmatch(_typed(entry)) or (entry is first and opening is not None)]
+    created = _created(entries)
+    ended: dict[str, int] = {}
+    for position, sender, outcome in _reports(entries):
+        if outcome in ('done', 'waiting') and sender in created:
+            ended.setdefault(sender, position)
+    return told + list(ended.values())
+
+
+def _things_counted(entries: list[dict], demand: int, made: list[int]) -> int | None:
+    """How many things to take the count of the queue of this round gave, None without such a count.
+    `demand` is the position of the last demand, `made` those of the creations."""
+    reads = _calls(entries, 'ReadNotifications')
+    heard = [position for position, entry in enumerate(entries)
+             if _typed(entry) or entry.get('queuedByUser')
+             or any(block.get('tool_use_id') in reads for block in _blocks([entry], 'tool_result'))]
+    since = max([demand, *heard])
+    until = min((position for position in made if position > demand), default=len(entries))
+    counts = [str(block.get('id')) for position, block in _placed(entries, 'Bash')
+              if since < position < until and (block.get('input') or {}).get('command') == COUNT_COMMAND
+              and block['input'].keys() <= COUNT_PARAMETERS]
+    for result in _blocks(entries, 'tool_result'):
+        if counts and result.get('tool_use_id') == counts[-1] and not result.get('is_error'):
+            line = TAKEABLE.match(_text(result.get('content')))
+            return int(line[1]) if line else None
+    return None
+
+
+def _allowed(entries: list[dict], demands: list[int], current: str, *, grouped: bool) -> tuple[int, str]:
+    """How many creations this session may have made in all, and why there is none once it has."""
+    if not demands:
+        return 0, AGAIN
+    demand = max(demands)
+    out = _refused(entries) | {current}
+    made = [position for position, block in _placed(entries, CREATE) if str(block.get('id')) not in out]
+    before = sum(position < demand for position in made)
+    things = _things_counted(entries, demand, made) if grouped else None
+    if things is None:
+        return before + 1, AGAIN
+    over = {sender for _, sender, outcome in _reports(entries) if outcome in ('done', 'nothing left')}
+    still_open = before - len(over & _created(entries))
+    return before + min(things, max(1, MOST_OPEN - still_open)), NONE_LEFT
 
 
 def _is_report(call: dict) -> bool:
     return call.get('session_id') == PARENT and bool(REPORT.fullmatch(str(call.get('message'))))
 
 
-def _granted(records: Path, entries: list[dict], event: dict, demands: int) -> bool:
+def _granted(records: Path, entries: list[dict], event: dict, total: int) -> bool:
     """Take one of the approvals the session has left for this call, if any. A file created only when
     it does not exist keeps two calls of one message from taking the same one."""
     tool, current = event['tool_name'], str(event.get('tool_use_id'))
-    refused = {str(block.get('tool_use_id')) for block in _blocks(entries, 'tool_result')
-               if block.get('is_error') and REFUSED.match(_text(block.get('content')))}
+    refused = _refused(entries)
     # Of the messages sent before, only a report takes the approval of the report.
     made = {identifier for identifier, block in _calls(entries, tool).items()
             if tool == CREATE or _is_report(block.get('input') or {})} - {current}
     name = tool.rpartition('__')[2]
     records.mkdir(parents=True, exist_ok=True)
     recorded = {path.read_text(encoding='utf-8') for path in records.glob(f'{name}-*')}
-    for number in range(demands + len(recorded & refused) - len(made - refused - recorded)):
+    for number in range(total + len(recorded & refused) - len(made - refused - recorded)):
         try:
             with open(records / f'{name}-{number}', 'x', encoding='utf-8') as record:
                 record.write(current)
@@ -263,9 +345,13 @@ def why_not(event: dict, project: Path, *, cloud: bool) -> str | None:
     refused = _why_not_send(call, opening) if tool == SEND else _why_not_create(call, entries, opening, project)
     if refused:
         return refused
-    demands = 1 if tool == SEND else _creations_asked(entries, first, opening)
-    granted = _granted(transcript.with_suffix('') / 'kit-hand-over', entries, event, demands)
-    return None if granted else 'this session has already made that call as often as it was asked to'
+    total, spent = 1, AGAIN  # the report: once
+    if tool == CREATE:
+        grouped = _instruction(call['prompt']).role == WORKING  # never the next coordinator
+        total, spent = _allowed(entries, _demands(entries, first, opening), str(event.get('tool_use_id')),
+                                grouped=grouped)
+    granted = _granted(transcript.with_suffix('') / 'kit-hand-over', entries, event, total)
+    return None if granted else spent
 
 
 def main() -> int:

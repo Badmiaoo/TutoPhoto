@@ -97,9 +97,9 @@ rules name another language. If a request breaks a rule here, name the rule and 
   reviewed in a fresh context that loads the project's instructions (not Explore or Plan), from
   the diff and the acceptance criteria: one full review, more only if the user asks.
 - A subject of more than one task runs as an orchestration: one session writes the plan
-  and its cost; after the user's go, another executes it. Fan out several agents or sessions,
-  or run a workflow, only once the user knows that cost and agrees; the next session, one at a
-  time, needs no go.
+  and its cost; after the user's go, another executes it. Fan out agents or sessions, or run a
+  workflow, only once the user knows that cost and agrees; the next session and a chain they
+  called need no go.
 
 ## Compact instructions
 When compacting, keep the files changed, the checks run and their results, and the user's decisions.

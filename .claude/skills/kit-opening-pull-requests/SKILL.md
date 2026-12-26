@@ -62,9 +62,9 @@ included, calls for a new run. Never write that commit by hand. A check the decl
 
 Everything is corrected while the pull request is a draft: a push costs nothing there, and no
 job runs. It is marked ready once, when it is complete: each event on a ready pull request
-starts the package's check. A ready pull request takes one push only, complete, to fix a red
-check or to bring its branch up to date, and its title and its description are not touched
-again.
+starts the package's check. A ready pull request takes one push, complete, to fix a red check
+or to bring its branch up to date, and one more for each merge that overtakes it after that,
+since several sessions merge at once; its title and its description are not touched again.
 
 ## Can it be merged?
 
@@ -91,11 +91,11 @@ contributor's once the user said yes, in this session, to merging that one:
    the package's check (`.github/workflows/kit-checks.yml`) passed unless a bot opened the pull
    request. A check still running is waited for; a skipped check judged nothing. The package's
    check absent or only skipped on the last commit of a ready pull request three minutes after it
-   was marked ready or pushed: it did not start on this commit. Where the branch conflicts with
-   its base, on which GitHub starts no workflow, leave it ready and push it once, up to date
-   (`python3 .claude/kit/catch-up.py`, then `checks.py run`); else return your own pull request
-   to draft and take step 3 again, once. A run of an earlier commit, played again, judges that
-   commit again. Still without it, merging waits for the user.
+   was marked ready or pushed: it did not start on this commit. Where the branch conflicts with its
+   base, on which GitHub starts no workflow, leave it ready and push it up to date, once for each
+   merge that overtakes it (`python3 .claude/kit/catch-up.py`, then `checks.py run`); else return
+   your own pull request to draft and take step 3 again, once. A run of an earlier commit, played
+   again, judges that commit again. Still without it, merging waits for the user.
 5. Merge it with a squash, never a merge commit, naming its last commit so that a branch that
    moved is refused, and read the result back: merged, on the default branch.
 6. Check that the tag of the version is there, then end as `.claude/reference/sessions.md` says

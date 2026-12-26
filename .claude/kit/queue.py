@@ -1,29 +1,43 @@
 """claude-kit: say what a maintaining session treats next, and hold it for that session.
 
     python3 .claude/kit/queue.py
-    python3 .claude/kit/queue.py --claim <number>
-    python3 .claude/kit/queue.py --wait <number>
-    python3 .claude/kit/queue.py --release <number>
-    python3 .claude/kit/queue.py --keep <number>
+    python3 .claude/kit/queue.py --claim <thing>
+    python3 .claude/kit/queue.py --wait <thing>
+    python3 .claude/kit/queue.py --release <thing>
+    python3 .claude/kit/queue.py --keep <thing>
     python3 .claude/kit/queue.py --list
+    python3 .claude/kit/queue.py --count
 
-It reads the open pull requests and issues of the repository through `gh api`, REST only, as a
+A thing is the number of a pull request or of an issue, the name of an alert, or `development`.
+
+It reads the open alerts, pull requests and issues of the repository through `gh api`, REST only, as a
 cloud session can, and prints the next thing to treat in a few lines: the session pays for those
 lines, not for the lists (skill `kit-maintaining`).
 
-Pull requests come first, the oldest first. A draft and a bot's are skipped, and so is one that
+The open alerts of the tab Security and quality come first, the most severe, then the oldest, those of
+one cause together: the same package, the same rule, or no version that fixes them. One that an open
+pull request of Renovate updates is passed over until its checks fail. A source that cannot be read is
+named, never counted as empty, and what only the user can treat, a leaked secret, is counted for them.
+An alert goes by its source and its number, as in `dependabot-12`: nothing printed or claimed names its
+package, its file or its rule.
+
+Pull requests come next, the oldest first. A draft and a bot's are skipped, and so is one that
 waits for its author: the last request for changes a session made there, in a review that carries
 MARKER, still stands on the last commit, and nobody answered since, in a comment or in the text of a
-review. One that comes from a fork, or that touches `.claude/` or `.github/`, is the user's: it is
-named and never treated. Then come the open issues nobody is assigned to and no open pull request
+review. One that comes from a fork is the user's, and so are one whose branch has an unusual name
+and one of the account the session posts with to which another account pushed, or may have, or that
+touches `.claude/` or `.github/`: it is named and never treated. Another of that account is named
+with the commit judged here, the only one to check out: a later push may be anyone's. Another
+contributor's is named to be reviewed from its diff: nothing of its branch is checked out or run
+before the user's yes. Then come the open issues nobody is assigned to and no open pull request
 names: the oldest `quick-win`, else the oldest to size, alone, since a session takes one thing, else
 the oldest `medium`, else the oldest `complex`. An issue that GitHub says is blocked by an open
 issue is skipped, whatever its size, and listed as waiting for it. A NEEDS_INFO or a `complex` issue
 whose last comment carries MARKER waits for an answer and is skipped too; on another issue, that
 comment holds nothing back. A comment that ends with NOTE, on a line of its own with no MARKER after
 it, asks nothing: it is passed over, there and on a pull request. With nothing left, the work is
-development, and the issues skipped for want of an answer are listed. The issue labelled REPORT holds
-what the session reports to the user: it is named when it exists, and never treated.
+development, and the issues skipped for want of an answer are listed. The issue labelled REPORT
+holds what the session reports to the user: it is named when it exists, and never treated.
 
 Several sessions work at once, each on its own thing: in a cloud session, what the queue names is
 claimed on the branch CLAIMS of origin, and what is claimed there is skipped. A claim is an empty
@@ -33,8 +47,8 @@ WAITING and counts for seven days: past that, the thing is named again with a li
 is held as a wait again, an issue even where a pull request that no session holds names it. What the
 queue cannot name then, such as a draft, stays listed. No reason is ever written there. A push there
 is never forced: of two sessions that write at once, one is refused, reads again and chooses again.
-Development is claimed as a thing of its own. Outside
-a cloud session nothing is written, since a push waits for the user's go.
+Development is claimed as a thing of its own. A claim or a wait
+on an alert holds those of its cause. Outside a cloud session nothing is written, since a push waits for the user's go.
 
 What the user keeps for themselves is held by a claim that says WAITING and KEPT, with no end: it is
 listed, never named. A claim or a wait ends it, a release does not: a session releases what it was
@@ -42,6 +56,10 @@ given, whatever the user answered.
 
 `--list` says what waits for the user, past what a session could treat: a coordinator ends its chain
 with it. It writes nothing, and refuses a checkout that is behind.
+
+`--count` says how many sessions, one after the other, would each be given something, and names it by
+kind. Development counts as one, only when nothing else is left and nobody holds it. Like `--list`,
+it writes nothing and refuses a checkout that is behind.
 
 It names nothing from a checkout that lacks the last commit of origin's default branch, since an
 older version of it may not know what is claimed, and prints the command that updates it. `--claim`,
@@ -58,7 +76,9 @@ import secrets
 import subprocess
 import sys
 import time
+from functools import lru_cache
 from typing import NamedTuple
+from urllib.parse import quote
 
 REPOSITORY = 'repos/{owner}/{repo}'  # gh fills the two placeholders from the remote
 MARKER = '<!-- kit-maintaining -->'
@@ -67,6 +87,7 @@ SIZES = ('quick-win', 'medium', 'complex')
 NEEDS_INFO = 'needs-info'
 REPORT = 'for-the-user'
 GUARDED = ('.claude/', '.github/')
+PLAIN_BRANCH = re.compile(r'\w[\w./#@+=,-]*')  # the session writes the name in its commands
 REQUESTS = ('CHANGES_REQUESTED', 'DISMISSED')  # the states of a request for changes: it stands, or it was withdrawn
 PAGE = 100
 CLAIMS = 'refs/heads/claude/queue-claims'  # on origin, never checked out
@@ -76,16 +97,47 @@ USERS = 'For the user, not to treat'
 ASKED = 'Waiting for an answer to their last comment'
 WAITING = 'waiting'  # after its thing, so that a queue.py without waits reads a claim
 KEPT = 'kept'  # after WAITING, so that a queue.py without keeps reads a wait
-# A thing is '#<number>' or DEVELOPMENT.
-ENTRY = re.compile(rf'(claim|release) (#\d+|{DEVELOPMENT})( {WAITING})?( {KEPT})?(?: |$)')
+ALERT = r'(?:dependabot|code-scanning)-\d+'  # no '#': an issue can have the same number
+# A thing is '#<number>', an ALERT or DEVELOPMENT.
+ENTRY = re.compile(rf'(claim|release) (#\d+|{ALERT}|{DEVELOPMENT})( {WAITING})?( {KEPT})?(?: |$)')
 DEFAULT_BRANCH = re.compile(r'^ref: refs/heads/(\S+)\tHEAD\n([0-9a-f]+)\tHEAD$', re.MULTILINE)  # ls-remote --symref
 CLAIM_SECONDS = 3 * 60 * 60
 WAIT_SECONDS = 7 * 24 * 60 * 60
 TRIES = 5
+TO_TAKE = 'Things to take: {}.'
+ALERTS = {'dependabot': 'dependabot/alerts?state=open', 'code-scanning': 'code-scanning/alerts?state=open'}
+# Counted, never treated: only the user revokes a secret, and no answer of code quality was ever seen.
+USERS_ALERTS = {'secret-scanning': 'secret-scanning/alerts?state=open&hide_secret=true',
+                'code-quality': 'code-quality/findings?state=open'}
+# The worst first: the levels of a weakness, then those of a rule of code scanning that has none.
+SEVERITIES = ('critical', 'high', 'medium', 'low', 'error', 'warning', 'note')
+RENOVATE = 'renovate[bot]'
+RENOVATES = 'Alerts left to Renovate, and to the user where it does not merge'  # it merges no major update
+NEXT_PAGE = re.compile(r'\?([^<>]*)>; rel="next"')
+SUPERSEDED = ('skipped', 'cancelled')  # what a run says when another one of the same check stands for it
+NOT_FAILED = (None, 'success', 'neutral', 'skipped')
 
 
 class Stop(Exception):
     """An error that ends the run, with what to do."""
+
+
+class Alert(NamedTuple):
+    """An open alert a session can treat."""
+    thing: str
+    severity: str
+    created: str
+    cause: str  # what one change treats: never printed, it names the package or the rule
+    package: str  # '' where no update fixes it
+
+
+class Alerts(NamedTuple):
+    """What the tab Security and quality holds."""
+    things: list[str]  # all that are open, held or not
+    causes: list[list[Alert]]  # what a session can take, the worst first, those of one cause together
+    failing: dict[str, int]  # the pull request of Renovate that updates an alert and fails
+    others: list[str]  # the lines on what is left to Renovate and to the user
+    unread: list[str]  # the lines on what could not be read
 
 
 class Claims(NamedTuple):
@@ -110,16 +162,26 @@ def _run(command: list[str]) -> subprocess.CompletedProcess:
         raise Stop(f'{command[0]} did not run ({error}): install it, or put it on the PATH.') from error
 
 
-def _api(path: str) -> object:
-    """The JSON `gh api <path>` answers."""
-    result = _run(['gh', 'api', path])
+def _gh(path: str, *options: str) -> str:
+    """What `gh api <path>` prints."""
+    result = _run(['gh', 'api', path, *options])
     if result.returncode != 0:
         lines = (result.stderr or result.stdout).strip().splitlines()
         raise Stop(f'gh api {path} failed: {lines[-1] if lines else result.returncode}')
+    return result.stdout
+
+
+def _json(path: str, text: str) -> object:
+    """The JSON that `text`, the answer of `path`, is."""
     try:
-        return json.loads(result.stdout)
+        return json.loads(text)
     except ValueError as error:
         raise Stop(f'gh api {path} did not answer JSON ({error}).') from error
+
+
+def _api(path: str) -> object:
+    """The JSON `gh api <path>` answers."""
+    return _json(path, _gh(path))
 
 
 def _said(result: subprocess.CompletedProcess) -> str:
@@ -217,6 +279,118 @@ def _pages(path: str) -> list[dict]:
         page += 1
 
 
+def _cursor_pages(path: str) -> list[dict]:
+    """Every item of a list of alerts, which refuses `page`: the header `Link` alone gives what follows."""
+    place, _, query = f'{REPOSITORY}/{path}'.partition('?')
+    query = f'{query}&per_page={PAGE}'.lstrip('&')
+    items: list[dict] = []
+    while query:
+        head, _, body = _gh(f'{place}?{query}', '-i').partition('\n\n')
+        batch = _json(place, body)
+        if not isinstance(batch, list):
+            raise Stop(f'gh api {place} answered no list.')
+        items += batch
+        following = NEXT_PAGE.search(head)
+        # Its query alone: the address may give the repository by its id, which the proxy does not know.
+        query = following[1] if following else ''
+    return items
+
+
+def _alert(source: str, item: dict) -> Alert:
+    """The alert that `item`, an answer of `source`, describes."""
+    thing, created = f'{source}-{item["number"]}', item['created_at']
+    if source == 'code-scanning':
+        rule = item['rule']
+        severity = rule.get('security_severity_level') or rule.get('severity') or ''
+        return Alert(thing, severity, created, f'rule {rule["id"] or thing}', '')
+    package, severity = item['dependency']['package'], item['security_advisory']['severity']
+    if item['security_vulnerability']['first_patched_version'] is None:
+        return Alert(thing, severity, created, 'no fix', '')
+    return Alert(thing, severity, created, f'package {package["ecosystem"]} {package["name"]}', package['name'])
+
+
+def _rank(alert: Alert) -> tuple[int, str, str]:
+    """The place of `alert`: the most severe first, then the oldest."""
+    known = alert.severity in SEVERITIES
+    return SEVERITIES.index(alert.severity) if known else len(SEVERITIES), alert.created, alert.thing
+
+
+def _renovates(package: str, pulls: list[dict]) -> list[dict]:
+    """The pull requests of Renovate whose table of updates has a row on `package`."""
+    row = re.compile(rf'^\| *\[?{re.escape(package)}[\] |]', re.MULTILINE | re.IGNORECASE)
+    return [pull for pull in pulls if pull['user']['login'] == RENOVATE and row.search(pull.get('body') or '')]
+
+
+@lru_cache(maxsize=None)
+def _fails(sha: str) -> bool:
+    """Whether a check of commit `sha` failed: one that runs did not, nor one whose newest run passed."""
+    place = f'{REPOSITORY}/commits/{sha}'
+    newest: dict[str, tuple[bool, int, str | None]] = {}
+    for run in _api(f'{place}/check-runs?per_page={PAGE}')['check_runs']:
+        # A run that another one replaced says nothing while that other one is there.
+        this = (run['conclusion'] not in SUPERSEDED, run['id'], run['conclusion'])
+        if run['name'] not in newest or this[:2] > newest[run['name']][:2]:
+            newest[run['name']] = this
+    if any(conclusion not in NOT_FAILED for _, _, conclusion in newest.values()):
+        return True
+    return _api(f'{place}/status')['state'] in ('failure', 'error')
+
+
+def read_alerts(pulls: list[dict], claims: Claims) -> Alerts:
+    """The open alerts: what a session can take, what is left to others and what could not be read."""
+    alerts: list[Alert] = []
+    users, unread = [], []
+    for source, path in {**ALERTS, **USERS_ALERTS}.items():
+        try:
+            items = _cursor_pages(path)
+            if source in ALERTS:
+                alerts += [_alert(source, item) for item in items]
+            elif items:
+                users.append(f'{len(items)} of {source}')
+        except Stop as error:
+            unread.append(f'Alerts not read, {source}: {str(error).rpartition(" failed: ")[2]}')
+        except (KeyError, TypeError, AttributeError):
+            unread.append(f'Alerts not read, {source}: GitHub gave them in a form this script does not know.')
+    alerts.sort(key=_rank)
+    held = {alert.cause for alert in alerts if alert.thing in {*claims.taken, *claims.waiting}}
+    causes: dict[str, list[Alert]] = {}
+    failing: dict[str, int] = {}
+    with_another, renovates = [], []
+    for alert in alerts:
+        if alert.thing in claims.held:
+            continue
+        if alert.cause in held:
+            with_another.append(alert.thing)
+            continue
+        updates = _renovates(alert.package, pulls) if alert.package else []
+        going = [pull for pull in updates if not _fails(pull['head']['sha'])]
+        if going:
+            renovates.append(f'{alert.thing} (#{going[0]["number"]})')
+            continue
+        if updates:
+            failing[alert.thing] = updates[0]['number']
+        causes.setdefault(alert.cause, []).append(alert)
+    return Alerts([alert.thing for alert in alerts], list(causes.values()), failing, [
+        *_line('Alerts held with another of the same cause', with_another), *_line(RENOVATES, renovates),
+        *_line('Alerts for the user, not to treat', users)], unread)
+
+
+def _next_alert(cause: list[Alert], failing: dict[str, int], claims: Claims) -> tuple[str, str]:
+    """(the alert that stands for those of `cause`, the line on it and on them)."""
+    things = [alert.thing for alert in cause]
+    # One whose wait ran out stands for its cause: it is held as a wait again, and its question asked again.
+    thing = next((each for each in things if each in claims.overdue), things[0])
+    severity = next(alert.severity for alert in cause if alert.thing == thing)
+    line = f'Next: alert {thing} ({severity or "no severity"})'
+    others = [each for each in things if each != thing]
+    if others:
+        line += f', with {", ".join(others)} of the same cause'
+    line += '.'
+    if thing in failing:
+        line += f' Pull request #{failing[thing]} of Renovate updates it and fails its checks.'
+    return thing, line
+
+
 def _marked(item: dict) -> bool:
     return MARKER in (item.get('body') or '')
 
@@ -254,16 +428,61 @@ def waits_for_author(pull: dict) -> bool:
     return True
 
 
+@lru_cache(maxsize=None)
+def _account() -> str:
+    """The login of the account the session posts with."""
+    account = _api('user')
+    if not isinstance(account, dict) or not account.get('login'):
+        raise Stop('gh api user named no account.')
+    return account['login']
+
+
+def _by_another(pull: dict) -> bool:
+    """Whether another account than the session's opened `pull`."""
+    return pull['user']['login'] != _account()
+
+
+def pushed_by_another(pull: dict) -> str:
+    """Why `pull`, opened by the session's account, may hold what another one pushed to its branch, else ''."""
+    # GitHub's record of the pushes, the newest first: the author a commit names is whoever wrote it there.
+    # It is paged by a cursor, so `_pages` cannot read it.
+    branch = quote(pull['head']['ref'], safe='/')
+    record = _api(f'{REPOSITORY}/activity?ref=refs/heads/{branch}&per_page={PAGE}')
+    if not isinstance(record, list):
+        raise Stop(f'gh api {REPOSITORY}/activity answered no list.')
+    pushes = [entry for entry in record if entry['activity_type'] != 'branch_deletion']
+    if any((entry['actor'] or {}).get('login') != _account() for entry in pushes):
+        return 'another account pushed to it'
+    whole = (len(record) < PAGE and any(entry['activity_type'] == 'branch_creation' for entry in pushes)
+             and any(entry['after'] == pull['head']['sha'] for entry in pushes))
+    return '' if whole else 'who pushed to it is not known'
+
+
+def guarded_folder(pull: dict) -> str:
+    """The first folder of GUARDED where `pull` changes a file, else ''."""
+    for changed in _pages(f'{REPOSITORY}/pulls/{pull["number"]}/files'):
+        # A file moved out of the folder is missing there on that branch: its former name counts.
+        for name in (changed['filename'], changed.get('previous_filename', '')):
+            for prefix in GUARDED:
+                if name.startswith(prefix):
+                    return prefix
+    return ''
+
+
 def for_the_user(pull: dict) -> str:
-    """Why `pull` is the user's to merge, else ''."""
+    """Why `pull` is the user's to treat, else ''."""
     head = pull['head'].get('repo')
     if head is None or head['full_name'] != pull['base']['repo']['full_name']:
         return 'comes from a fork'
-    for changed in _pages(f'{REPOSITORY}/pulls/{pull["number"]}/files'):
-        for prefix in GUARDED:
-            if changed['filename'].startswith(prefix):
-                return f'touches {prefix}'
-    return ''
+    if not PLAIN_BRANCH.fullmatch(pull['head']['ref']):
+        return 'has an unusual branch name'
+    if _by_another(pull):
+        return ''
+    pushed = pushed_by_another(pull)
+    if pushed:
+        return pushed
+    folder = guarded_folder(pull)
+    return f'touches {folder}' if folder else ''
 
 
 def waits_for_an_answer(issue: dict) -> bool:
@@ -318,17 +537,22 @@ def _line(label: str, things: list[str]) -> list[str]:
     return [f'{label}: {", ".join(things)}.'] if things else []
 
 
+def _size(issue: dict) -> str:
+    """The first label of SIZES that `issue` carries, '' when it is still to size."""
+    labels = _labels(issue)
+    return next((size for size in SIZES if size in labels), '')
+
+
 def next_issue(issues: list[dict]) -> tuple[str, str, list[str]]:
     """(the next issue to treat or to size, the line on it, []), else ('', '', those that wait for an answer)."""
     by_size: dict[str, list[dict]] = {size: [] for size in SIZES}
     to_size, waiting = [], []
     for issue in issues:
-        labels = _labels(issue)
-        if NEEDS_INFO in labels and waits_for_an_answer(issue):
+        if NEEDS_INFO in _labels(issue) and waits_for_an_answer(issue):
             waiting.append(issue['number'])
             continue
-        size = next((size for size in SIZES if size in labels), None)
-        if size is None:
+        size = _size(issue)
+        if not size:
             to_size.append(issue)
         else:
             by_size[size].append(issue)
@@ -394,13 +618,20 @@ def choose(claims: Claims) -> tuple[str, list[str]]:
     bots = sum(pull['user']['type'] == 'Bot' and not pull['draft'] for pull in pulls)
     taken = [f'#{pull["number"]}' for pull in pulls
              if _open_to_a_session(pull) and f'#{pull["number"]}' in claims.taken]
-    open_things = [f'#{pull["number"]}' for pull in pulls]
-    found, users, authors = next_pull(pulls, claims.held)
+    alerts = read_alerts(pulls, claims)
+    taken = [*(each for each in alerts.things if each in claims.taken), *taken]
+    open_things = [*alerts.things, *(f'#{pull["number"]}' for pull in pulls)]
+    # Nothing is read past the alert to treat, nor past the pull request.
+    found, users, authors = (None, [], []) if alerts.causes else next_pull(pulls, claims.held)
     lines = [*_line(USERS, users), *_line('Waiting for their author', authors)]
-    if found is not None:
+    if alerts.causes:
+        thing, first = _next_alert(alerts.causes[0], alerts.failing, claims)
+    elif found is not None:
         thing = f'#{found["number"]}'
         first = (f'Next: pull request #{found["number"]} "{found["title"]}" by '
-                 f'{found["user"]["login"]}, branch {found["head"]["ref"]}.')
+                 f'{found["user"]["login"]}, branch {found["head"]["ref"]}')
+        first += (": review it from its diff, without checking out its branch before the user's yes."
+                  if _by_another(found) else f': check it out only at the commit {found["head"]["sha"]}.')
     else:
         listed, issues = _issues(pulls, claims)
         # Those a pull request names too: a wait on one of them is still the user's to see.
@@ -426,7 +657,7 @@ def choose(claims: Claims) -> tuple[str, list[str]]:
         head.append(f'It waited for the user\'s answer since {_day(claims.overdue[thing])} and none is recorded: '
                     'ask the user again before you settle or merge anything.')
     return thing, [*head, f'Open pull requests: {len(pulls)}, of which {drafts} draft and {bots} from a bot.',
-                   *lines]
+                   *lines, *alerts.others, *alerts.unread]
 
 
 def what_waits() -> list[str]:
@@ -434,15 +665,42 @@ def what_waits() -> list[str]:
     require_up_to_date()
     claims = read_claims()
     pulls = _pages(OPEN_PULLS)
+    alerts = read_alerts(pulls, claims)
     listed, issues = _issues(pulls, claims)
     # One at a time: `next_pull` and `next_issue` stop at the first thing to treat.
     users = [each for pull in pulls for each in next_pull([pull], claims.held)[1]]
     asked = [each for issue in issues
              if f'#{issue["number"]}' not in claims.held and not waits_for_another_issue(issue)
              for each in next_issue([issue])[2] if each not in claims.overdue]
-    things = [f'#{each["number"]}' for each in [*pulls, *listed]]
-    return [*_line(USERS, users), *_line(ASKED, asked), *_held_lines(claims, things)] or [
-        'Nothing waits for the user.']
+    things = [*alerts.things, *(f'#{each["number"]}' for each in [*pulls, *listed])]
+    waits = [*_line(USERS, users), *_line(ASKED, asked), *_held_lines(claims, things), *alerts.others]
+    return [*(waits or ['Nothing waits for the user.']), *alerts.unread]
+
+
+def what_can_be_taken() -> list[str]:
+    """How many sessions, one after the other, would be given something, and what, a line for each kind."""
+    require_up_to_date()
+    claims = read_claims()
+    pulls = _pages(OPEN_PULLS)
+    alerts = read_alerts(pulls, claims)
+    # One at a time, as in `what_waits`, so that what `next_pull` and `next_issue` decide is followed.
+    takeable = [f'#{pull["number"]}' for pull in pulls if next_pull([pull], claims.held)[0]]
+    # Held before the issues are read: a wait that ran out on an issue they name is not a second thing.
+    claims.taken.update(takeable)
+    by_size: dict[str, list[str]] = {size: [] for size in ('quick-win', '', 'medium', 'complex')}
+    for issue in _issues(pulls, claims)[1]:
+        if f'#{issue["number"]}' not in claims.held and not waits_for_another_issue(issue):
+            thing = next_issue([issue])[0]
+            if thing:
+                by_size[_size(issue)].append(thing)
+    count = len(alerts.causes) + len(takeable) + sum(map(len, by_size.values()))
+    lines = [*_line('Alerts', [_next_alert(cause, alerts.failing, claims)[0] for cause in alerts.causes]),
+             *_line('Pull requests', takeable)]
+    for size, things in by_size.items():
+        lines += _line(f'Issues, {size or "to size"}', things)
+    if not count and DEVELOPMENT not in claims.held:
+        count, lines = 1, ['Development: docs/STATE.md.']
+    return [TO_TAKE.format(count), *lines, *alerts.others, *alerts.unread]
 
 
 def take_next(cloud: bool) -> list[str]:
@@ -487,28 +745,33 @@ def _thing(word: str) -> str:
     number = word.removeprefix('#')
     if number.isdecimal():
         return f'#{int(number)}'
-    if word == DEVELOPMENT:
+    if word == DEVELOPMENT or re.fullmatch(ALERT, word):
         return word
-    raise argparse.ArgumentTypeError(f'{word!r} is neither a number nor `{DEVELOPMENT}`')
+    raise argparse.ArgumentTypeError(f'{word!r} is neither a number, nor an alert such as `dependabot-12`, '
+                                     f'nor `{DEVELOPMENT}`')
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description='Say what a maintaining session treats next, and claim it.')
     action = parser.add_mutually_exclusive_group()
     action.add_argument('--claim', type=_thing, metavar='THING',
-                        help='claim a number the queue did not name, or claim it again')
+                        help='claim a thing the queue did not name, or claim it again')
     action.add_argument('--wait', type=_thing, metavar='THING',
                         help='hold for seven days what waits for the answer of the user')
     action.add_argument('--release', type=_thing, metavar='THING', help='release what is treated')
     action.add_argument('--keep', type=_thing, metavar='THING',
                         help='leave to the user, with no end, what they keep for themselves')
     action.add_argument('--list', action='store_true', help='say what waits for the user, and write nothing')
+    action.add_argument('--count', action='store_true',
+                        help='say how many things sessions can take, and write nothing')
     args = parser.parse_args()
     cloud = os.environ.get('CLAUDE_CODE_REMOTE') == 'true'
     asked = {verb: thing for verb, thing in vars(args).items() if thing}
     try:
         if args.list:
             print('\n'.join(what_waits()))
+        elif args.count:
+            print('\n'.join(what_can_be_taken()))
         elif not asked:
             print('\n'.join(take_next(cloud)))
         elif cloud:

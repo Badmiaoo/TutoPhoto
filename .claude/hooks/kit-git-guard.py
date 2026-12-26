@@ -2905,6 +2905,17 @@ def _lost_work(subcommand: str, directory: Path, args: list[str], options_of_git
         if count.isdigit() and count != '0':
             lost.append(f'{_plural(int(count), "commit")} that {holder}')
 
+    def holds_the_ignored_names() -> bool:
+        """Whether this clone holds each `.gitignore` that a sparse checkout leaves out of a folder that is there: git
+        then reads it in the index. From 2.45 on, a git kept from fetching takes one that the clone lacks for an
+        empty one, and lists the wrong paths without an error."""
+        listed = told('ls-files', '-t', '--stage', '-z', '--full-name', '--', ':(top,glob)**/.gitignore')
+        left_out = [entry.split('\t', 1) for entry in listed.split('\0') if entry.startswith('S ')]
+        needed = {about.split()[2] for about, path in left_out if os.path.isdir((root / path).parent)}
+        if needed:
+            told('rev-list', '--objects', '--no-walk', *sorted(needed))  # fails on one that is not there
+        return not lost
+
     if subcommand == 'reset' and given('--hard'):
         uncommitted([], whole=True)
         target = words[0] if words else 'HEAD'
@@ -2913,8 +2924,11 @@ def _lost_work(subcommand: str, directory: Path, args: list[str], options_of_git
         forced = 'f' in short or given('--force') or look(
             'config', '--get', '--type=bool', 'clean.requireForce'
         ).stdout.strip() == 'false'
+        # With `-x`, git reads no `.gitignore`; an `x` after `-e` is a pattern.
+        reads_none = own or any(re.match('-[^-e]*x', option) for option in options)
         would = told('clean', '--dry-run',
-                     *(arg for arg in args if arg != '-i' and not _names(arg, '--interactive'))) if forced else ''
+                     *(arg for arg in args if arg != '-i' and not _names(arg, '--interactive'))
+                     ) if forced and (reads_none or holds_the_ignored_names()) else ''
         removed = sum(line.startswith('Would remove ') for line in would.splitlines())
         if removed:
             lost.append(_plural(removed, 'untracked path'))

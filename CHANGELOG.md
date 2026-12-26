@@ -12,6 +12,17 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.1.34] - 2026-12-26
+
+Le paquet claude-kit passe de la version 0.42.1 à la 0.45.0. Rien ne change pour qui utilise le simulateur.
+
+### Modifié
+
+- Une chaîne `/kit-maintaining` traite d'abord les alertes ouvertes de l'onglet « Security and quality » de GitHub, avant les pull requests, les issues et le développement. Une session fusionne son correctif dès que la CI est verte, sans le demander, même un correctif dans le code du dépôt : personne ne le relit avant la fusion. Une alerte qu'aucune version ne corrige, ou dont le correctif demande un choix, est signalée à l'utilisateur, et aucune session n'écarte une alerte.
+- Une chaîne a maintenant plusieurs sessions de travail à la fois, cinq au plus pour les siennes, selon le nombre de choses à prendre et de places libres : elles consomment les limites d'usage plus vite. `stop`, tapé dans la session qui coordonne, arrête la chaîne.
+- Une chaîne relit aussi la pull request d'un contributeur qui touche `.claude/` ou `.github/`, d'après son diff : rien n'en est exécuté ni fusionné sans l'accord de l'utilisateur. Une pull request prête du compte des sessions à laquelle un autre compte a poussé est laissée à l'utilisateur.
+- Le garde git demande avant un `git clean` dans un cas rare où il pouvait laisser jeter du travail sans question : un clone à la fois partiel et creux, avec git 2.45 ou plus.
+
 ## [1.1.33] - 2026-12-26
 
 Les issues #273 et #304 sont fermées sans changement du code, par décision de Julien : la première répétait #316, qui reprend sa mesure à refaire ; le défaut de la seconde ne peut plus se produire avec le seul boîtier simulé.
@@ -6206,6 +6217,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.1.34]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.33...v1.1.34
 [1.1.33]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.32...v1.1.33
 [1.1.32]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.31...v1.1.32
 [1.1.31]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.30...v1.1.31

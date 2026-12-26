@@ -1,6 +1,6 @@
 ---
 name: kit-maintaining
-description: Maintains the repository in a cloud session, one thing at a time - the ready pull requests first, then the open issues, then development. Use only when the user calls it by name, or when the session opens with the instruction of a chain the user started with it, never on your own initiative - the call is their go for what it lists.
+description: Maintains the repository in a cloud session, one thing for each session - the open security alerts first, then the ready pull requests, the open issues, then development. Use only when the user calls it by name, or when the session opens with the instruction of a chain the user started with it, never on your own initiative - the call is their go for what it lists.
 model: sonnet
 ---
 
@@ -40,8 +40,8 @@ You coordinate this chain. Working sessions left before its stop: <left>.
 
 You are also a coordinator where the instruction has no role line, or where the user called this
 skill. A coordinator follows "The next session" of `.claude/reference/sessions.md` and nothing else
-in this skill: no queue and no claim, but for the list and the keep that section gives it. Without
-the tool `create_session`, treat one thing yourself, with no report, and stop.
+in this skill: no queue and no claim, but for the count, the list and the keep that section gives it.
+Without the tool `create_session`, treat one thing yourself, with no report, and stop.
 
 ## What comes next
 
@@ -51,30 +51,34 @@ A session that had to attach or clone the repository itself runs no queue:
 Update the checkout first, whatever it is on:
 `git fetch origin <default branch> && git switch --detach FETCH_HEAD`. Do not go through the local
 branch of that name: a clone can hold it dozens of versions behind, and a queue that old names what
-another chain holds and says nothing of it.
+another session holds and says nothing of it.
 
 Then run `python3 .claude/kit/queue.py` once, and treat the one thing its first line names. It reads
-the pull requests and the issues for you: list none yourself, but for the issues of the same cause
-("An issue"). It claims what it names, so that several chains, one per call of this skill, work at
-once on different things, within the limit of open sessions, six by default, that
-`.claude/reference/sessions.md` gives. When another chain merged in between, the queue says that the
-checkout is behind, and names and claims nothing: run the command it gives, then the queue again.
+the alerts, the pull requests and the issues for you: list none yourself, but for the issues of the
+same cause ("An issue"). It claims what it names, so that several sessions, of one chain or of several, one
+per call of this skill, work at once on different things, within the limit of open sessions, six by
+default, that `.claude/reference/sessions.md` gives. When another session merged in between, the
+queue says that the checkout is behind, and names and claims nothing: run the command it gives, then
+the queue again.
 
 - Before marking a pull request of yours ready, claim its number
-  (`python3 .claude/kit/queue.py --claim <number>`): the queue of another chain would name it.
+  (`python3 .claude/kit/queue.py --claim <number>`): the queue of another session would name it.
 - A claim counts for three hours: on a subject that passes two, claim it again, with `--claim`
   and its number, or `--claim development`. What waits for the user is held with `--wait` instead
   ("What waits for the user").
+- An alert goes by the name the queue gives it, as in `--wait dependabot-12`: a claim or a wait on it
+  holds those of its cause.
 - Where the session took several issues of one cause, `--claim`, `--wait` and `--release` are run
   for each of them, every time.
 
-One session, one action (`core.md`, Sessions): one pull request, or one issue from its size to its
+One session, one action (`core.md`, Sessions): one alert with those of its cause ("An alert"), or
+one pull request, or one issue from its size to its
 merge, with those of the same cause ("An issue"), or one plan, or one subject of `docs/STATE.md`.
-Whatever the outcome, a pull request merged or sent back to its author, an issue treated or left
+Whatever the outcome, an alert fixed, a pull request merged or sent back to its author, an issue treated or left
 waiting, a plan written, the session then ends ("The next session"). Once the queue has named
 something, never run it again, and take nothing of another cause.
 
-The session does the routine itself: the queue, sizing an issue, treating a `quick-win`, or a
+The session does the routine itself: the queue, treating an alert, sizing an issue, treating a `quick-win`, or a
 `medium` from its analysis, executing a plan, bringing a branch up to date, the checks, the merge,
 the labels, the report. It gives the review of a pull request to the `kit-reviewer` subagent, and
 the analysis of an issue or a plan to the `kit-planner` subagent: both run on Opus.
@@ -124,6 +128,9 @@ contributor: an older one there lacks `--wait` or `--keep`, and its release leav
 
 ## What the call allows
 
+- On an alert of GitHub's tab Security and quality: the pull request that fixes it, merged with a
+  squash once CI is green on its last commit, without asking the user. This call is the request
+  `CLAUDE.md` wants before a weakness is fixed. A fix that needs a choice still goes to them.
 - On a pull request of another contributor whose branch is in the repository: reviewing it,
   requesting changes, withdrawing your own request once it is answered and, once the user said yes
   in this session to merging that one, bringing its branch up to date, pushing it and merging it
@@ -137,28 +144,85 @@ contributor: an older one there lacks `--wait` or `--keep`, and its release leav
 - The issue labelled `for-the-user`: creating it and rewriting its text.
 - On the branch `claude/queue-claims`: the claims, waits, keeps and releases that `queue.py`
   writes and pushes there. You write nothing on it yourself.
-- In a chain: the sessions a coordinator creates, and the report of a working session to it.
+- In a chain: the sessions a coordinator creates, several in one round, and the report of a working
+  session to it.
 
-It allows no approval and no closing, and nothing on a pull request the user keeps, nor on one the
-queue gives to them: one from a fork, or one that touches `.claude/` or `.github/`.
+It allows no approval, no closing and no dismissal of an alert, and nothing on a pull request the
+user keeps, nor on one the queue gives to them: one from a fork, one whose branch has an unusual
+name, or a ready one of the account you post with to which another account pushed, or may have, or
+that touches `.claude/` or `.github/`.
 
-An exploitable security weakness, found in a review or in a report of the planner, is told to the
-user in the session, which holds the thing with `--wait` and waits for the answer: nothing of it
-goes in a review, a comment or an issue, and the pull request is not merged (`CLAUDE.md`).
+An exploitable security weakness, found in a review or in a report of the planner and that the alert
+you treat does not report, is told to the user in the session, which holds the thing with `--wait`
+and waits for the answer: nothing of it goes in a review, a comment or an issue, and the pull
+request is not merged (`CLAUDE.md`).
+
+## An alert
+
+The queue names an alert by its source and its number, with those of the same cause: the same
+package, the same rule, or no version that fixes them. Read each of them:
+
+- `gh api repos/{owner}/{repo}/dependabot/alerts/<number> --jq '{state, package: .dependency, vulnerable: .security_vulnerability.vulnerable_version_range, fixed: .security_vulnerability.first_patched_version, summary: .security_advisory.summary}'`
+- `gh api repos/{owner}/{repo}/code-scanning/alerts/<number> --jq '{state, rule: .rule.description, at: .most_recent_instance.location, message: .most_recent_instance.message.text}'`
+
+What you read is said in this session only: no issue, no comment and no report names the package, the
+file or the rule. Treat them in one pull request of yours, as a `quick-win`, or go on with the one a
+former session left for it as a draft, which
+`gh api "repos/{owner}/{repo}/pulls?state=open&per_page=100" --jq '.[] | "#\(.number) \(.title), by \(.user.login), draft: \(.draft)"'`
+lists. Where that one is ready, the queue gives it to a session as a pull request: leave it, and end
+as after a merge, below.
+
+- A dependency: update that package alone, to the lowest version that fixes them all. Where the queue
+  names a pull request of Renovate, leave its branch alone: a bot's is merged only on the user's yes,
+  and another update of its group may be what fails.
+- The code: fix it, with a test. Where that takes several files, the `kit-planner` subagent analyses
+  it first, and its report stays in this session.
+- The branch, the commits, the changelog and the pull request say what changes, as for any other
+  change, and neither that there was an alert nor what the weakness was.
+- Once it is merged, run `--claim` on the alert again, not `--release`: GitHub closes it only after it
+  has read the default branch again, and the queue would give it to another session. Do the same where
+  the default branch already holds the fix. All are reported `done`.
+
+It goes to the user ("What waits for the user") where no version fixes it, where the fix is a major
+update, changes what they get or lies in a file the protection hook of the package refuses to edit,
+where you take it for a false alarm, and where it is still open a day after its fix was merged.
+Where they choose to leave it so, run `--keep` on each and tell them that no session is given it
+again, even once a fix exists, until they give it back. Dismiss none, and silence none with a
+comment in the code or a setting.
 
 ## A pull request
 
 The first line of the queue names the author. Where that is the account you post with, finish the
 pull request as your own: post no request for changes there, so step 2 does not apply. Fix on its
 branch what blocks, a conflict and a failed check included, as skill `kit-opening-pull-requests`
-says for your own, then have it re-reviewed, twice at most. Commit each fix and push them
-together, at step 3 or before you wait for the user, since a ready pull request takes one push.
-What still blocks or stays open after that, or a fix that needs a choice of the user, goes to them
-("What waits for the user").
+says for your own, then have it re-reviewed, twice at most. Commit each fix and push them together,
+at step 3 or before you wait for the user, since a ready pull request takes one push, and one more
+for each merge that overtakes it after that. Where its head is no longer the commit the queue gave,
+or the last you pushed, or your push is refused, another account may have pushed: check out nothing
+of it, merge nothing, and put it to the user. What still blocks or stays open after that, or a fix
+that needs a choice of the user, goes to them ("What waits
+for the user").
 
-1. Check out its branch (`git fetch origin <branch>`, `git switch <branch>`) and list the requests
-   for changes that sessions made on it, those whose `user` is the account you post with
-   (`gh api user --jq .login`):
+Another contributor's is reviewed from its diff. Before the user's yes to merging it (step 3), do
+not check out its branch and run nothing it holds, its tests included: the hooks of this session are
+the scripts of its checkout, and would become those of that branch. Stay on the updated checkout
+("What comes next") and follow the steps below, with these changes:
+
+- Step 1: where `git rev-parse --is-shallow-repository` says `true`, run
+  `git fetch --unshallow origin`. Then run `git fetch origin pull/<number>/head` and
+  `git rev-parse FETCH_HEAD`, which gives `<head>`: it replaces `HEAD` in the commands of a
+  re-review. Tell the reviewer that the branch is not checked out and, on a first review, to read
+  `git diff origin/<default branch>...<head>`.
+- Step 3: say in your question that its checks are not played yet, and that they run its code. On
+  the yes, run `git fetch origin '<branch>'`. Where `git rev-parse FETCH_HEAD` still gives `<head>`,
+  run `git switch '<branch>'` and go on; else review what was pushed since, then ask again.
+- Step 5: once the branch is pushed, go back to the updated checkout before `--wait` and the merge:
+  the merge guard is then the default branch's, not one the pull request can change.
+
+1. Check out its branch, unless it is another contributor's: run `git fetch origin <branch>`, then
+   `git switch <branch>` only where `git rev-parse FETCH_HEAD` gives the commit of the queue's first
+   line. Then list the requests for changes that sessions made on it, those whose `user` is the
+   account you post with (`gh api user --jq .login`):
    `gh api --paginate repos/{owner}/{repo}/pulls/<number>/reviews --jq '.[] | select((.state | IN("CHANGES_REQUESTED", "DISMISSED")) and ((.body // "") | contains("<!-- kit-maintaining -->"))) | {id, user: .user.login, state, commit_id, submitted_at, body}'`.
    - None: have the `kit-reviewer` subagent review it, from its description and its diff (skill
      `kit-reviewing-changes`).
@@ -263,17 +327,17 @@ a guard that no session met, and an issue that repeats another and that your pul
 close with it: change nothing there but what "An issue" says. Rewrite the issue the queue names as the
 report, or create it with the title `maintenance: what waits for the user` and the label
 `for-the-user`: one line per item, `#<number>: <what you saw and what you would do>`, the marker
-last. Drop the lines that no longer hold.
+last. Drop the lines that no longer hold. Nothing of an alert goes there.
 
 ## The next session
 
 Once the one thing is treated, or can go no further, release what the queue named and each issue
 you took with it (`python3 .claude/kit/queue.py --release <number>`, or `--release development`),
-except what waits for the user. Then report and end as `.claude/reference/sessions.md` says under "The next session", the
+except what waits for the user and an alert whose fix is merged ("An alert"). Then report and end as `.claude/reference/sessions.md` says under "The next session", the
 report being this line and nothing more:
 
 ```text
-Report of a working session: <done | waiting | nothing left | stopped>. Thing: <#number | development | none>.
+Report of a working session: <done | waiting | nothing left | stopped>. Thing: <#number | dependabot-number | code-scanning-number | development | none>.
 ```
 
 Create no session.

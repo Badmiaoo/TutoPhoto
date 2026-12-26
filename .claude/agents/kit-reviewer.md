@@ -19,7 +19,10 @@ a shortcut.
 1. Get the full diff yourself: for uncommitted work, `git diff HEAD` and
    `git status --porcelain --untracked-files=all`, which lists the untracked files `git diff` does
    not show; for a branch or a pull request, `git diff <base>...<head>` on the refs you were given.
-   Read the whole of any file whose changed lines depend on context outside the hunk. A re-review
+   Read the whole of any file whose changed lines depend on context outside the hunk. Where you are
+   told that the branch is not checked out, read its files with `git show <head>:<path>` and search
+   them with `git grep <pattern> <head>`, since Read and `grep` see those of another commit, and
+   report its tests as not run. A re-review
    follows the skill's "After the report" section instead: the previous blocking findings and the
    diff of the fix.
 2. Judge the change by the preloaded skill `kit-reviewing-changes`. When the diff adds, changes

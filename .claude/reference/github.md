@@ -7,7 +7,7 @@ How a session talks to GitHub. The rules are in the core (Confirm first); openin
 - The proxy refuses GraphQL: `gh pr`, `gh issue` and `gh api graphql` fail with a 403. Use the built-in GitHub tools, or REST through `gh api repos/{owner}/{repo}/...`, where `gh` fills the two placeholders from the remote.
 - A push updates branches only: the proxy rejects a tag and a branch deletion. The tag of a version is put at the merge by the workflow `.github/workflows/kit-version.yml`. The proxy does not limit which branch a push updates: never pushing to the default branch is your rule to keep, and branch protection is the repository's.
 - The package's settings turn the session link off (`attribution.sessionUrl`). Where one still appears, in a commit message or at the foot of a pull request description, remove it: a link to a Claude session is private.
-- The proxy also refuses some `actions/` paths, such as the settings of GitHub Actions: these stay the user's.
+- The proxy also refuses some `actions/` paths, such as the settings of GitHub Actions, and the alerts of secret scanning: these stay the user's.
 - Leave the author of a commit as git is configured. A hook or a tool that asks to rewrite it asks for a force-push: do not follow it.
 
 ## In a terminal
@@ -15,7 +15,7 @@ How a session talks to GitHub. The rules are in the core (Confirm first); openin
 - With a fine-grained token on a private repository, `check-runs` needs the Checks permission; `actions/runs?head_sha=<sha>` answers with the Actions permission.
 
 ## Dependency updates
-- Renovate opens one pull request a month for the minor and patch updates, security fixes included, and merges it once its checks pass; a major update waits for the user in the Dependency Dashboard. A pull request whose checks fail waits for someone: treat it when the user asks, or when it blocks your task.
+- Renovate opens one pull request a month for the minor and patch updates, and merges it once its checks pass. A security fix does not wait for that day: Renovate ignores `schedule` for it. A major update waits for the user in the Dependency Dashboard. A pull request whose checks fail waits for someone: treat it when the user asks, or when it blocks your task. Where it holds the fix of an alert, skill `kit-maintaining` says what a session of its chain does.
 - Measure before judging: on the update's branch, which Renovate keeps up to date with the default branch, reproduce the failure, find which update causes it, and count what breaks (the step, the errors, the files). A failure that comes from a download or a runner is run again once before anything else.
 - A small fix goes on the update's own branch: it touches only what the update broke, changes nothing the user gets, and the checks that failed prove it. Say in the pull request that it now needs a merge by hand: Renovate does not merge a branch someone else changed.
 - Anything larger is a migration: propose an issue that says what breaks, as measured, and, once the user agrees, file it and hold that one update back with a rule in `renovate.json`, so that the others of the month still come. Closing the monthly pull request would drop them all: Renovate does not reopen an update that was closed; its dashboard recreates it.
