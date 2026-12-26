@@ -12,6 +12,19 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.1.38] - 2026-12-26
+
+Petit téléphone tenu à l'horizontale : le cadre du viseur est de nouveau plus large que haut, et le déclencheur se voit sans faire défiler le panneau (issue #287).
+
+### Corrigé
+
+- `app/src/style.css` : à droite du viseur, le panneau va de 17 à 20rem selon la largeur de la fenêtre (20rem avant), ses rangées sont resserrées et le déclencheur partage la ligne de la loupe. À 568 × 320 px (iPhone SE émulé), le cadre passe de 189 × 283 px, vertical, à 296 × 198 px, et le bas du déclencheur de 329 à 309 px ; à 640 × 360 px, le cadre passe de 216 × 323 à 365 × 244 px. La nouvelle disposition des boutons vaut pour tous les téléphones tenus à l'horizontale ; tenu droit, rien ne change.
+- Reste à faire défiler : le panneau d'une fenêtre de moins de 309 px de haut, ou avec un texte agrandi par le navigateur (dès 125 % à 568 × 320 px).
+
+### Ajouté
+
+- Routine, mise en page sur téléphone (profil iphone) : les deux tailles de l'issue, avec le sens du cadre, le déclencheur à l'écran et la bande de calcul ; à toutes les tailles, aucun bouton du panneau n'en couvre un autre. L'essai T27 demande si le déclencheur se voit sur un vrai téléphone, barres du navigateur affichées.
+
 ## [1.1.37] - 2026-12-26
 
 Défi SIT-06 : quand le chien est hors du cadre, le bulletin ne le dit plus figé (issue #281).
@@ -6248,6 +6261,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.1.38]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.37...v1.1.38
 [1.1.37]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.36...v1.1.37
 [1.1.36]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.35...v1.1.36
 [1.1.35]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.34...v1.1.35

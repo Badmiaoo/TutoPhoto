@@ -1403,11 +1403,16 @@ body:has(> main > .review[hidden]):has(> main > .progress:not([hidden])) .focus-
    viseur ne faisait que 78 px de haut et le cadre 117 × 78 px sur l'iPhone 14 émulé, 750 × 340 px (constat INT-03 de
    l'audit). Le panneau défile s'il est plus haut que la fenêtre. Le critère « Orientation » du WCAG 2.2 demande que le
    contenu ne se limite pas à une orientation qui n'est pas essentielle [wcag-22-orientation] : on ne demande pas de tenir
-   le téléphone droit. */
+   le téléphone droit.
+   Le panneau va de 17 à 20rem selon la largeur de la fenêtre, et ses rangées sont resserrées (issue #287) : à 20rem, il
+   prenait plus de la moitié d'une fenêtre de 568 × 320 px (iPhone SE émulé), où le cadre était vertical (189 × 283 px)
+   et le déclencheur coupé (de 291 à 329 px) ; le cadre y fait 296 × 198 px et le déclencheur finit à 309 px. Dans une
+   fenêtre plus basse, le panneau défile toujours. */
 @media (orientation: landscape) and (max-height: 500px) {
   body {
+    --panel-width: clamp(17rem, 43vw, 20rem);
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 20rem;
+    grid-template-columns: minmax(0, 1fr) var(--panel-width);
     grid-template-rows: auto minmax(0, 1fr);
   }
 
@@ -1437,17 +1442,83 @@ body:has(> main > .review[hidden]):has(> main > .progress:not([hidden])) .focus-
     overflow-y: auto;
     border-top: 0;
     border-left: 1px solid var(--discret);
+    padding-top: 0.25rem;
   }
 
-  /* The panel is beside the viewfinder: the band keeps to its width (20rem). */
+  /* The panel is beside the viewfinder: the band keeps to its width. */
   main:has(> .review[hidden]) > .progress {
     left: auto;
-    width: 19rem;
+    width: calc(var(--panel-width) - 1rem);
   }
 
-  /* Pour un navigateur sans requêtes de conteneur : les molettes sur deux colonnes dans le panneau de 20rem. */
+  /* Two columns, for a browser without container queries too. */
   .dials {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 0.25rem;
+  }
+
+  .dial {
+    gap: 0;
+  }
+
+  /* Four rows, in the order of the page: the shutter button shares the last one with the loupe. Written here whole, for a
+     browser without container queries too. */
+  .meter-row {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-auto-rows: minmax(2.4rem, auto);
+    gap: 0.25rem;
+    margin-top: 0.3rem;
+  }
+
+  .meter {
+    align-self: center;
+    min-width: 0;
+    margin: 0 0.7rem;
+  }
+
+  .meter-row > button {
+    min-width: 0;
+    min-height: 0;
+    height: 100%;
+    margin: 0;
+    padding: 0.1rem 0.25rem;
+    font-size: 0.8rem;
+    line-height: 1.12;
+  }
+
+  .meter,
+  .meter-value,
+  #body-button,
+  #preview-button,
+  #af-button,
+  #release-button {
+    grid-column: span 3;
+  }
+
+  #loupe-button {
+    grid-column: span 2;
+  }
+
+  .shutter-button {
+    grid-column: span 4;
+  }
+}
+
+/* Panel narrower than 20rem (46.5em = 20rem / 0.43): the dials tighten, or their buttons would overlap. */
+@media (orientation: landscape) and (max-height: 500px) and (max-width: 46.5em) {
+  .panel {
+    padding-inline: 0.5rem;
+  }
+
+  .dial-row {
+    gap: 0.1rem;
+  }
+
+  .dial-row output {
+    min-width: 3.5rem;
+    font-size: 0.85rem;
+    white-space: nowrap;
   }
 }
 

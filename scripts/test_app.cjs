@@ -111,9 +111,11 @@
 //   du cadre, et « Revenir au viseur » et « Enregistrer la photo » sont visibles sans le faire défiler ; à
 //   320 × 568 px (iPhone SE émulé), la vue de dessus dépliée reste dans le viseur, et un toucher de son bouton, que
 //   l'en-tête ne couvre pas, la replie (issue #285) ;
-//   à chacune des cinq tailles jouées en entier, la bande « Calcul de la photo… » tient dans la fenêtre et ne couvre
+//   sur un petit téléphone tenu à l'horizontale (568 × 320 et 640 × 360 px), les mêmes onze gestes, le cadre horizontal,
+//   le viseur plus large que le panneau et le déclencheur entier à l'écran (issue #287) ;
+//   à chacune de ces sept tailles, la bande « Calcul de la photo… » tient dans la fenêtre et ne couvre
 //   rien du viseur (issue #272), lue au départ d'un vrai calcul à 750 × 340 et 320 × 664 px, affichée à la main aux
-//   trois autres ; le même contrôle est fait sur la première photo de chaque profil ; avant le calcul, la bande n'est
+//   cinq autres ; le même contrôle est fait sur la première photo de chaque profil ; avant le calcul, la bande n'est
 //   pas affichée ;
 // - la fiche SIT-05 a un bouton « Jouer le défi » (simulateur/?defi=SIT-05), et le simulateur ouvert à l'adresse
 //   simulateur?defi=SIT-06, sans la barre finale, ajoute la barre, montre la progression du chargement et a le
@@ -1205,10 +1207,10 @@ async function checkFloatRender(browser, contextOptions, base, check, webgl1) {
 
 // Mise en page sur téléphone (Sujet 42, version 0.4.10 ; constats INT-04, INT-12, INT-03, INT-11, INT-17, INT-20 et
 // INT-14 de l'audit). Un contexte à part, ouvert par le profil iphone : le simulateur chargé téléphone tenu à
-// l'horizontale (iPhone 14 émulé, 750 × 340 px), puis la même page à 390 × 664 px (tenu droit), 412 × 839 px (taille du
-// Pixel 7 émulé), 600 × 960 px et 320 × 664 px. À chacune de ces tailles, des gestes qui changent les textes de
+// l'horizontale (iPhone 14 émulé, 750 × 340 px), puis la même page à 568 × 320 (iPhone SE émulé) et 640 × 360 px, encore
+// à l'horizontale, à 390 × 664 px (tenu droit), 412 × 839 px (taille du Pixel 7 émulé), 600 × 960 px et 320 × 664 px. À chacune de ces tailles, des gestes qui changent les textes de
 // l'en-tête et du panneau, puis leur retour : le viseur, le cadre et le déclencheur ne doivent pas bouger, aucun
-// libellé ne doit être coupé, les pastilles doivent rester dans le viseur et hors du bloc « Vue de dessus ». Puis les
+// libellé ne doit être coupé, aucun bouton du panneau n'en couvre un autre, les pastilles doivent rester dans le viseur et hors du bloc « Vue de dessus ». Puis les
 // fenêtres, l'écran de revue et, à 320 × 568 px, le bouton « Vue de dessus ».
 // Le chargement à l'horizontale vérifie aussi ce qu'un téléphone tenu ainsi montre au départ ; la page tournée ensuite
 // garde la vue de dessus et l'indicateur d'équilibre comme ils étaient, comme un vrai téléphone qu'on tourne.
@@ -1280,6 +1282,11 @@ function layoutState() {
   for (const e of document.querySelectorAll("#camera-panel button, .bar a, .bar button")) {
     if (e.offsetParent && (e.scrollHeight > e.clientHeight + 1 || e.scrollWidth > e.clientWidth + 1)) faults.push(`libellé coupé : « ${e.textContent} »`);
   }
+  // Two buttons of the panel one over the other: a dial wider than its column (issue #287).
+  const buttons = [...document.querySelectorAll("#camera-panel button")].map((e) => ({ name: e.getAttribute("aria-label") || e.textContent, ...box(e) }));
+  buttons.forEach((a, i) => {
+    for (const b of buttons.slice(i + 1)) if (meets(a, b)) faults.push(`boutons l'un sur l'autre : « ${a.name} » et « ${b.name} »`);
+  });
   for (const id of ["preview-badge", "af-badge", "loupe-badge"]) {
     const e = document.getElementById(id);
     if (e.hidden) continue;
@@ -1506,6 +1513,18 @@ async function checkPhoneLayout(browser, base, check) {
     await cycle("à l'horizontale (750 × 340)");
     await overlays("à l'horizontale (750 × 340)");
     await review("à l'horizontale (750 × 340)");
+    // Small phones held sideways (issue #287): the panel took more than half of the width, the frame was vertical and, at
+    // 320 px of height, the shutter button was cut (cycle() reads that it is whole on the screen).
+    for (const [width, height] of [[568, 320], [640, 360]]) {
+      const label = `à l'horizontale (${width} × ${height})`;
+      await page.setViewportSize({ width, height });
+      await framePlaced();
+      await page.waitForTimeout(400);
+      const first = await cycle(label);
+      check(`${label} : cadre horizontal, viseur plus large que le panneau (issue #287)`, first.frameW > first.frameH && first.mainW > width / 2, `cadre de ${first.frame} px, viseur de ${Math.round(first.mainW)} px de large sur ${width}`);
+      await page.evaluate(readBand, false);
+      await checkBand(page, check, `${label} : `);
+    }
     for (const [width, height, label] of [[390, 664, "droit (390 × 664)"], [412, 839, "droit (412 × 839)"], [600, 960, "droit (600 × 960)"], [320, 664, "droit (320 × 664)"]]) {
       await page.setViewportSize({ width, height });
       await framePlaced();
