@@ -24,7 +24,7 @@ Sur la molette « Vitesse », « + » va maintenant vers une vitesse plus rapide
 
 ### Ajouté
 
-- Trois tests rapides : le sens des quatre molettes, le bout de l'échelle des vitesses et la molette que règle l'appareil, le nom des boutons de la vitesse. Le premier et le troisième échouent avec le sens d'avant. La routine clique dans le nouveau sens.
+- Trois tests rapides : le sens des quatre molettes, le bout de l'échelle des vitesses et la molette que règle l'appareil, le nom des boutons de la vitesse. Les trois échouent avec le sens d'avant. La routine clique dans le nouveau sens.
 
 ## [1.1.34] - 2026-12-26
 
