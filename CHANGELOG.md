@@ -12,13 +12,21 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
-## [1.1.37] - 2026-12-26
+## [1.1.38] - 2026-12-26
 
 Défi SIT-01 : quand l'œil de Sophia est hors du cadre, le bulletin ne félicite plus pour le fond (issue #391). Vérifié : un test rapide, qui échoue sur la version 1.1.35, et le site construit, avant et après.
 
 ### Corrigé
 
 - Œil de Sophia hors du cadre, sur le côté, en haut ou derrière l'appareil : « fond derrière Sophia hors de la zone nette » est manqué d'office, sans dire ce qui reste net, et « À revoir » ne donne plus NET-06, la fiche du fond. Avant, le bulletin pouvait écrire « Réussi » pour un portrait sans son regard, ou sans Sophia. Son œil dans le cadre : rien ne change.
+
+## [1.1.37] - 2026-12-26
+
+Défi SIT-06 : quand le chien est hors du cadre, le bulletin ne le dit plus figé (issue #281).
+
+### Corrigé
+
+- Chien hors du cadre, à côté ou derrière l'appareil : « chien dans la zone nette » et « chien figé » sont manqués d'office, sans distance ni traînée, et « À revoir » ne donne plus que les fiches du cadrage du chien (MAP-04, BOI-12), avec celles de l'exposition si elle est manquée. Avant, le bulletin pouvait écrire « Réussi : chien figé » pour un chien absent de la photo, ou renvoyer aux fiches de la vitesse. Chien dans le cadre : rien ne change.
 
 ## [1.1.36] - 2026-12-26
 
@@ -6248,6 +6256,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.1.38]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.37...v1.1.38
 [1.1.37]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.36...v1.1.37
 [1.1.36]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.35...v1.1.36
 [1.1.35]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.34...v1.1.35

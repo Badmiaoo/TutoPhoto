@@ -133,7 +133,7 @@ export interface Criterion {
   ok: boolean;
   /** Valeurs à afficher. */
   values: Record<string, number | string>;
-  /** Notions à revoir si le critère échoue ; vide quand il n'y en a pas à donner (SIT-01, l'œil de Sophia hors du cadre). */
+  /** Notions à revoir si le critère échoue ; vide quand le sujet de SIT-01 ou de SIT-06, hors du cadre, n'est pas jugé. */
   notions: string[];
 }
 
@@ -283,10 +283,13 @@ export function judgeChallenge(id: ChallengeId, b: Bulletin, scene: ChallengeSce
   // (judgeSelfPortrait) : ui/shutter.ts les appelle.
   if (id === "SIT-V2-02" || id === "SIT-28") return [];
   const runner = get(roles.runner);
+  // Hors du cadre, ni la netteté ni le figé ne sont jugés : manqués d'office, sans valeur, et sans fiche à revoir, qui
+  // ferait changer une vitesse peut-être bonne.
+  const seen = runner?.inFrame ? runner : undefined;
   return [
-    { key: "runnerInFrame", ok: Boolean(runner?.inFrame), values: {}, notions: ["MAP-04", "BOI-12"] },
-    { key: "runnerSharp", ok: Boolean(runner?.inFrame && runner.sharp), values: { depth: runner?.depth ?? NaN }, notions: ["MAP-04", "MAP-05", "NET-01"] },
-    { key: "runnerFrozen", ok: Boolean(runner?.frozen), values: { px: runner?.trailPx ?? NaN }, notions: ["MVT-01", "BOI-08", "MES-10"] },
+    { key: "runnerInFrame", ok: Boolean(seen), values: {}, notions: ["MAP-04", "BOI-12"] },
+    { key: "runnerSharp", ok: Boolean(seen?.sharp), values: seen ? { depth: seen.depth } : {}, notions: seen ? ["MAP-04", "MAP-05", "NET-01"] : [] },
+    { key: "runnerFrozen", ok: Boolean(seen?.frozen), values: seen ? { px: seen.trailPx } : {}, notions: seen ? ["MVT-01", "BOI-08", "MES-10"] : [] },
   ];
 }
 
