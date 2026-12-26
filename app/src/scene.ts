@@ -145,21 +145,27 @@ export interface Landmark {
   z: number;
   /** Dessiné en rectangle, de cette largeur (x) et de cette profondeur (z), en mètres ; sinon en cercle. */
   footprint?: { width: number; depth: number };
-  /** Repère commun à plusieurs personnages : ceux qu'il faut juger (vert si tous sont nets) ; sinon le repère seul. */
-  judged?: readonly string[];
+  /**
+   * Cercle d'un personnage qui partage sa place avec un autre : dessiné à dx mètres de x (positif vers la droite de la
+   * carte), de ce rayon, en mètres. Le chargement et le jugement de la netteté gardent x.
+   */
+  pair?: { dx: number; radius: number };
 }
 
 /**
  * Objets et personnages immobiles de la scène, aux positions où ils sont chargés. Le promeneur et le chien
- * bougent : leur position vient de time.movers(). Le rectangle du banc et le repère commun de Fabienne et Percy étaient
- * écrits dans ui/topView.ts jusqu'à la version 0.4.21.
+ * bougent : leur position vient de time.movers(). Le rectangle du banc était écrit dans
+ * ui/topView.ts jusqu'à la version 0.4.21. Fabienne porte Percy : un seul modèle, une seule place, mais un cercle
+ * chacun, côte à côte dans l'ordre du viseur (issue #283). Leurs vraies places se confondraient sur la carte ; le
+ * décalage et le rayon sont choisis pour TutoPhoto.
  */
 export const LANDMARKS: readonly Landmark[] = [
   { id: "bench", kind: "object", x: -3.4, z: 8, footprint: { width: 1.6, depth: 0.5 } },
   { id: "bin", kind: "object", x: 3.2, z: 10.5 },
   { id: "dennis", kind: "person", x: -1.0, z: 6.5 },
   { id: "sophia", kind: "person", x: -0.2, z: 6.6 },
-  { id: "fabienne-percy", kind: "person", x: 0.75, z: 6.5, judged: ["fabienne", "percy"] },
+  { id: "fabienne", kind: "person", x: 0.75, z: 6.5, pair: { dx: -0.25, radius: 0.25 } },
+  { id: "percy", kind: "person", x: 0.75, z: 6.5, pair: { dx: 0.25, radius: 0.25 } },
 ];
 const place = (id: string): Landmark => LANDMARKS.find((l) => l.id === id)!;
 
@@ -475,7 +481,7 @@ export function createScene(engine: Engine, canvas: HTMLCanvasElement): ParkScen
       for (const group of result.animationGroups) animate(group, "sophia");
       boneEyes("sophia", result.transformNodes);
     }),
-    load("fabienne_percy_posed_001/scene.gltf", place("fabienne-percy").x, place("fabienne-percy").z, Math.PI, CM).then(({ holder }) => {
+    load("fabienne_percy_posed_001/scene.gltf", place("fabienne").x, place("fabienne").z, Math.PI, CM).then(({ holder }) => {
       subjects.push({ id: "fabienne", kind: "human", eyes: localEyes(holder, [[10.071, 151.36, 9.096]]), eyeSpacing: ADULT_SPACING });
       const percy = localEyes(holder, [
         [4.106, 152.09, 15.159],

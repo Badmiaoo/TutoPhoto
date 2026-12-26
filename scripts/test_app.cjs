@@ -180,6 +180,8 @@
 // - vue de dessus (NET-01, NET-06), en AF-C, zone automatique et détection des yeux : la carte montre des sujets
 //   dans la zone nette ; l'appareil reculé de 4 m en touchant la carte mesure de 3,5 à 4,5 m de plus, et « Retour
 //   au départ » le ramène, à 0,3 m près ;
+// - vue de dessus, groupe (issue #283) : au 70 mm et à f/1.4, le point sur Sophia, le cercle de Fabienne est vert et
+//   celui de Percy blanc, et aucun cercle du groupe n'en couvre un autre ; à f/8, les quatre sont verts ;
 // - avec --photo : la photo se calcule et n'est pas noire, sa légende commence par le mode et les réglages
 //   (« M · f/8 · 1/4000 s · ISO 6400 · 50 mm »), le bulletin qui la suit donne l'exposition et la zone nette, et le
 //   bruit au point visé mesuré sur la photo, dont la valeur se relit sur les pixels de la photo, aux bornes de
@@ -2103,6 +2105,9 @@ async function runProfile(browser, name, base, say, report) {
     await page.waitForTimeout(500);
   };
 
+  // Réglages de l'étape « vue-de-dessus-groupe » : 70 mm, f/1.4, l'autofocus sur les yeux.
+  const groupAtF14 = { autoIso: false, focalIndex: 5, aperture: 0, focusMode: "continuous", areaMode: "auto", detection: "faceEye", previewDepthOfField: false };
+
   // Les étapes, dans l'ordre du parcours d'une seule traite des versions 0.3.46 à 0.4.18 : « simulator » pour celles
   // qui jouent dans le simulateur, « fresh » pour celle qui lit l'état d'une page neuve, « photo » pour celles qui
   // demandent --photo, « only » pour les profils qui la jouent ; start donne les écarts aux réglages de départ (s0, ceux
@@ -2278,6 +2283,67 @@ async function runProfile(browser, name, base, say, report) {
         await page.check('#af-dialog input[name="focusMode"][value="single"]');
         await page.check('#af-dialog input[name="areaMode"][value="point"]');
         await page.click("#af-close");
+        if (topCollapsed) await page.click("#top-view-toggle");
+      },
+    },
+    {
+      id: "vue-de-dessus-groupe",
+      name: "vue de dessus, groupe",
+      simulator: true,
+      // Un cercle par personne du groupe (issue #283). Au 70 mm et à f/1.4, le point sur Sophia, la zone nette va de 6,3 à
+      // 6,8 m environ : Fabienne y est, Percy, qu'elle porte, et Dennis sont juste devant (content/situations/SIT-05.md).
+      // Leur cercle commun restait blanc, comme si Fabienne était floue. Défi SIT-V2-02 : Sophia y tient la pose, à
+      // 6,57 m. À f/8, tout le groupe est net ; l'ouverture y va par un seul réglage du magasin, 15 clics de molette étant
+      // lents en rendu logiciel.
+      start: () => groupAtF14,
+      run: async () => {
+        const topCollapsed = !(await page.locator("#top-view-map").isVisible());
+        if (topCollapsed) await page.click("#top-view-toggle");
+        await page.click("#challenge-button");
+        await page.check('#challenge-dialog input[name="challenge"][value="SIT-V2-02"]');
+        await page.click("#challenge-close");
+        // Cercles du groupe, de gauche à droite, une fois l'état attendu dessiné (la carte se redessine toutes les 250 ms).
+        const group = async (expected) => {
+          const read = () => {
+            const ids = ["dennis", "sophia", "fabienne", "percy"];
+            return [...document.querySelectorAll("#top-view-map .top-things .person")]
+              .filter((e) => ids.includes(e.dataset.id))
+              .sort((a, b) => Number(a.getAttribute("cx")) - Number(b.getAttribute("cx")))
+              .map((e) => `${e.dataset.id} ${e.classList.contains("sharp") ? "vert" : "blanc"}`)
+              .join(", ");
+          };
+          await page.waitForFunction(`(${read})() === ${JSON.stringify(expected)}`, null, { timeout: 30000 }).catch(() => undefined);
+          return page.evaluate(read);
+        };
+        await page
+          .waitForFunction(() => /^Servo · Zone complète · œil · 6,6\sm$/.test(document.getElementById("af-badge").textContent.trim()), null, { timeout: 30000 })
+          .catch(() => undefined);
+        const openExpected = "dennis blanc, sophia vert, fabienne vert, percy blanc";
+        const open = await group(openExpected);
+        const badge = await page.evaluate(() => document.getElementById("af-badge").textContent.trim());
+        if (outDir) await page.screenshot({ path: path.join(outDir, `${name}-vue-de-dessus-groupe.png`), timeout: 120000 });
+        // Deux cercles superposés se liraient comme une seule personne : l'écart des centres vaut au moins la somme des rayons.
+        const overlaps = await page.evaluate(() => {
+          const circles = [...document.querySelectorAll("#top-view-map .top-things .person")].filter((e) => ["dennis", "sophia", "fabienne", "percy"].includes(e.dataset.id));
+          const at = (e, name) => Number(e.getAttribute(name));
+          return circles.flatMap((a, i) =>
+            circles
+              .slice(i + 1)
+              .filter((b) => Math.hypot(at(a, "cx") - at(b, "cx"), at(a, "cy") - at(b, "cy")) < at(a, "r") + at(b, "r") - 0.001)
+              .map((b) => `${a.dataset.id} et ${b.dataset.id}`),
+          );
+        });
+        await page.evaluate((changes) => window.__tutophotoRoutine.reset(changes), { tripod: true, ...groupAtF14, aperture: 15 });
+        const closedExpected = "dennis vert, sophia vert, fabienne vert, percy vert";
+        const closed = await group(closedExpected);
+        check(
+          "vue de dessus : un cercle par personne du groupe, Fabienne nette et Percy non à f/1.4, tous nets à f/8",
+          open === openExpected && closed === closedExpected && overlaps.length === 0,
+          `f/1.4 : ${open} (${badge}) ; f/8 : ${closed} ; superposés : ${overlaps.join(", ") || "aucun"}`,
+        );
+        await page.click("#challenge-button");
+        await page.check('#challenge-dialog input[name="challenge"][value="none"]');
+        await page.click("#challenge-close");
         if (topCollapsed) await page.click("#top-view-toggle");
       },
     },
