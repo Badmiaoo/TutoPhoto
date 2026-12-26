@@ -12,7 +12,7 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
-## [1.1.38] - 2026-12-26
+## [1.1.39] - 2026-12-26
 
 Petit téléphone tenu à l'horizontale : le cadre du viseur est de nouveau plus large que haut, et le déclencheur se voit sans faire défiler le panneau (issue #287).
 
@@ -24,6 +24,14 @@ Petit téléphone tenu à l'horizontale : le cadre du viseur est de nouveau plus
 ### Ajouté
 
 - Routine, mise en page sur téléphone (profil iphone) : les deux tailles de l'issue, avec le sens du cadre, le déclencheur à l'écran et la bande de calcul ; à toutes les tailles, aucun bouton du panneau n'en couvre un autre. L'essai T27 demande si le déclencheur se voit sur un vrai téléphone, barres du navigateur affichées.
+
+## [1.1.38] - 2026-12-26
+
+Défi SIT-01 : quand l'œil de Sophia est hors du cadre, le bulletin ne félicite plus pour le fond (issue #391). Vérifié : un test rapide, qui échoue sur la version 1.1.35, et le site construit, avant et après.
+
+### Corrigé
+
+- Œil de Sophia hors du cadre, sur le côté, en haut ou derrière l'appareil : « fond derrière Sophia hors de la zone nette » est manqué d'office, sans dire ce qui reste net, et « À revoir » ne donne plus NET-06, la fiche du fond. Avant, le bulletin pouvait écrire « Réussi » pour un portrait sans son regard, ou sans Sophia. Son œil dans le cadre : rien ne change.
 
 ## [1.1.37] - 2026-12-26
 
@@ -6261,6 +6269,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.1.39]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.38...v1.1.39
 [1.1.38]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.37...v1.1.38
 [1.1.37]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.36...v1.1.37
 [1.1.36]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.35...v1.1.36
