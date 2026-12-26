@@ -12,7 +12,7 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
-## [1.1.40] - 2026-12-26
+## [1.1.41] - 2026-12-26
 
 Sur téléphone, déplier l'indicateur d'équilibre replie la vue de dessus, et inversement : le bouton « Vue de dessus » reçoit toujours le toucher (issue #378).
 
@@ -23,6 +23,15 @@ Sur téléphone, déplier l'indicateur d'équilibre replie la vue de dessus, et 
 ### Ajouté
 
 - L'étape `mise-en-page` touche un bouton puis l'autre à cinq tailles de fenêtre : en échec aux cinq sans la correction, le bouton étant recouvert à trois d'entre elles, réussi avec elle (Chromium ; ni Safari ni un vrai téléphone). Quatre tests rapides couvrent la règle, fenêtre réduite et grand écran compris.
+
+## [1.1.40] - 2026-12-26
+
+Fichier de la scène non reçu : le message dit en français ce qui manque, au lieu d'un chemin en anglais (issue #289). Vérifié : des tests rapides, qui échouent sur l'ancien comportement, et une étape nouvelle de la routine, qui coupe un fichier dans le site construit.
+
+### Corrigé
+
+- « Un fichier de la scène n'a pas été reçu (élément concerné : Dennis). », et non plus « (dennis_posed_004/scene.bin) » : chaque fichier que charge la scène a un nom français, celui du bulletin quand il en a un (le banc, la poubelle, le promeneur, le chien, le fond photo…), et un test refuse un modèle ajouté sans nom. Le chemin reste dans la console du navigateur.
+- Chargement de plus de 60 s : « en attente : » donne ces mêmes noms, chacun une fois, au lieu de plusieurs « scene.bin ».
 
 ## [1.1.39] - 2026-12-26
 
@@ -6282,6 +6291,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.1.41]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.40...v1.1.41
 [1.1.40]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.39...v1.1.40
 [1.1.39]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.38...v1.1.39
 [1.1.38]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.37...v1.1.38
