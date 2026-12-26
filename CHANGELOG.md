@@ -12,6 +12,18 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.1.43] - 2026-12-26
+
+Manifeste de la scène non reçu : la fenêtre « Crédits » garde sa liste et le chargement garde ses Mio, au lieu d'une phrase en puce et des secondes seules (issue #293). Vérifié : une étape nouvelle de la routine, en échec sur l'ancienne construction, réussie sur la nouvelle.
+
+### Corrigé
+
+- La construction met `scene.json` dans le code du simulateur, comme la version du site : la fenêtre « Crédits » et la progression du chargement ne le demandent plus au réseau. L'attribution des œuvres sous CC BY s'affiche donc même quand la connexion est mauvaise. Le message « Crédits indisponibles » n'a plus de cas où s'afficher : il est retiré. Le fichier reste publié à la même adresse, mais l'accueil ne le télécharge plus d'avance.
+
+### Ajouté
+
+- L'étape `manifeste-manquant`, sur le profil ordinateur : `scene.json` coupé et un fichier de la scène retenu, la progression doit donner les Mio reçus et leur total, et la fenêtre « Crédits » chaque élément avec ses deux liens (Chromium ; ni Safari ni un vrai téléphone).
+
 ## [1.1.42] - 2026-12-26
 
 Navigateur sans WebGL : le message dit quoi faire, d'après des pages de Khronos et de Google, au lieu de donner seulement la cause (issue #290). Vérifié : un test rapide et l'étape « sans WebGL » de la routine, qui échouent sur l'ancien texte.
@@ -6300,6 +6312,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.1.43]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.42...v1.1.43
 [1.1.42]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.41...v1.1.42
 [1.1.41]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.40...v1.1.41
 [1.1.40]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.39...v1.1.40

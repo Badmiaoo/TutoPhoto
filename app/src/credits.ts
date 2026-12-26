@@ -1,4 +1,4 @@
-// Crédits de la scène : auteurs, licences et adresses d'origine, lus dans scene.json.
+// Credits of the scene: authors, licences and original addresses, from scene.json, which the build puts in the code.
 // Les licences CC BY exigent d'attribuer l'œuvre ; on attribue aussi les éléments CC0, par courtoisie.
 // La fenêtre donne aussi la version du site, au-dessus de la liste des crédits (version 0.3.59), et, sous la liste, le
 // code de tiers du simulateur, avec un lien vers la page des licences (version 0.4.14, décision D13).
@@ -26,16 +26,18 @@ export interface SceneManifest {
   assets: SceneAsset[];
 }
 
+declare const __TUTOPHOTO_SCENE__: SceneManifest;
+
+/**
+ * Manifest of the park scene (public/scenes/parc/scene.json), put here by the build ("define" in vite.config.ts) and
+ * not fetched (issue #293): the CC BY licences ask for the attribution, which must show even when the network fails.
+ */
+export const SCENE_MANIFEST: SceneManifest = __TUTOPHOTO_SCENE__;
+
 const LICENSE_NAMES: Record<SceneAsset["license"], string> = {
   "CC0-1.0": "CC0 1.0",
   "CC-BY-4.0": "CC BY 4.0",
 };
-
-export async function loadManifest(url: string): Promise<SceneManifest> {
-  const response = await fetch(url);
-  if (!response.ok) throw new Error(`${url} : ${response.status}`);
-  return (await response.json()) as SceneManifest;
-}
 
 function link(href: string, text: string): HTMLAnchorElement {
   const a = document.createElement("a");
@@ -66,16 +68,6 @@ export function renderCredits(list: HTMLElement, manifest: SceneManifest): void 
     }
     list.append(item);
   }
-}
-
-/**
- * Manifeste non reçu : les licences CC BY de la scène demandent l'attribution, la fenêtre dit donc pourquoi la liste
- * manque, au lieu de rester vide (version 0.3.70, constat COD-06 de l'audit).
- */
-export function renderCreditsUnavailable(list: HTMLElement): void {
-  const item = document.createElement("li");
-  item.textContent = t("creditsUnavailable");
-  list.replaceChildren(item);
 }
 
 /**
