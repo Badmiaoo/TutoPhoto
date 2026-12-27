@@ -29,6 +29,19 @@ Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré
 - L'étape `photo` de la routine compare les pixels affichés aux histogrammes mesurés avant l'encodage, pour la photo et pour la loupe, et contrôle le type et le nom du fichier enregistré.
 - L'essai T36 (`docs/tests-a-faire-faire.md`) : enregistrer une photo et faire deux rafales sur un vrai téléphone. T18 demande maintenant de comparer aussi la force du grain.
 
+## [1.2.5] - 2026-12-27
+
+Sur l'accueil, les fiches et la page des licences, une ligne ne commence plus par « : », « ; », « ? », « ! » ou un guillemet fermant (issue #296). Vérifié : un contrôle nouveau lit les 184 pages construites, en échec sur l'ancienne construction (12 860 espaces ordinaires), réussi sur la nouvelle ; aucun débordement à 320 px de large sur l'accueil, les fiches et les licences (Chromium ; ni Safari ni un vrai téléphone, essai T15).
+
+### Corrigé
+
+- La construction des pages pose les espaces insécables de la ponctuation, avec la même fonction que le simulateur (`app/src/frenchSpaces.ts`) ; les fiches de `content/` gardent des espaces ordinaires.
+- Cinq messages techniques du simulateur (photo, fichier de la scène, réglages) prennent la même espace avant « : ».
+
+### Ajouté
+
+- Étape « pages » de la routine : le contrôle « espaces de la ponctuation, toutes les pages ». Trois tests rapides de la fonction des espaces.
+
 ## [1.2.4] - 2026-12-27
 
 Dans le simulateur, un nombre ne se sépare plus de son unité en fin de ligne, ni un nom de boîtier ou de mode en deux (« Z 6 », « EOS R50 », « 85 mm », « ISO 100 », « mode A », « en Av » ; issue #298). Vérifié : des tests rapides, un contrôle nouveau de la routine, et la mise en page du panneau à cinq tailles de téléphone, de 320 à 568 px de large, la même qu'avant (Chromium ; ni Safari ni un vrai téléphone, essai T15).
@@ -6434,7 +6447,8 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
-[1.3.0]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.2.4...v1.3.0
+[1.3.0]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.2.5...v1.3.0
+[1.2.5]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.2.4...v1.2.5
 [1.2.4]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.2.3...v1.2.4
 [1.2.3]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.2.2...v1.2.3
 [1.2.2]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.2.1...v1.2.2
