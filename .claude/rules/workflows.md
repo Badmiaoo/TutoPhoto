@@ -14,9 +14,10 @@ paths:
   cancel the run that starts when the pull request is marked ready, and nothing plays. No job
   runs on a draft: what a pull request makes public at once, its title and its description, is
   checked by the session before it writes them, and by the job once the pull request is ready.
-- GitHub Actions plays no check of the project on a pull request: a session has played them where
-  the change was made, and a minute on a runner is billed. On a pull request it runs the package's
-  own workflow (`.github/workflows/kit-checks.yml`), which reads the proof that they were played.
+- On a pull request, GitHub Actions plays no check of the project that a session has played where
+  the change was made: a minute on a runner is billed. It runs the package's own workflow
+  (`.github/workflows/kit-checks.yml`), which reads the proof that they were played. A bot's pull
+  request and, with `full_for_contributors`, a contributor's play the whole suite instead.
 - `.github/checks.json` declares the checks of the project. `checks` lists them, each with its
   `name` and the command a session runs from the root of the repository (`run`). `always` plays
   it for every change; `paths` plays it, for a patch, only when a changed file matches one of its
@@ -24,7 +25,9 @@ paths:
   an empty list matches nothing; `full_only` keeps it for the whole suite. Beside the list:
   `docs`, the paths that count as documentation with `docs/`, the Markdown files of the root,
   `LICENSE` and the package's own files; `manifests`, the files whose version number alone does
-  not count as a change; `full`, the file name of the workflow that plays the whole suite.
+  not count as a change; `full`, the file name of the workflow that plays the whole suite;
+  `tests`, an object with `files` (the patterns of the test files) and `run` (a command that takes
+  test files at its end); `full_for_contributors`, `true` or `false`.
 - `python3 .claude/kit/checks.py run` plays the checks a change needs, on a working tree that
   holds nothing uncommitted, and records them in the message of an empty commit, the last of the
   branch: the proof. Nothing else writes that commit, and a commit after it calls for a new run.
@@ -40,10 +43,26 @@ paths:
   which its own repository tests: they count as documentation.
   `.claude/kit/version-level.sh` gives the level.
 - The whole suite, `full_only` checks included, runs on GitHub Actions in the workflow `full`
-  names: for a pull request of a bot, such as the monthly one of the dependencies; for a major
-  version, where the package's workflow launches it once the proof is read; and on demand
-  (`workflow_dispatch`). Each of its jobs carries that condition: nothing starts for another pull
-  request.
+  names: for a pull request of a bot, such as the monthly one of the dependencies, or of any
+  contributor with `full_for_contributors`; for a major version, where the package's workflow
+  launches it once the proof is read, unless it already runs for that contributor's; and on demand
+  (`workflow_dispatch`). Each of its jobs
+  carries that condition, so that nothing starts for another pull request:
+  `github.event_name == 'workflow_dispatch' || (github.event.pull_request.draft == false &&
+  github.event.pull_request.user.type == 'Bot')`. With the key, the last test is
+  `github.event.pull_request.user.login != github.repository_owner`, which covers a bot.
+- `full_for_contributors` needs `full`: the package's workflow then asks no proof of a pull
+  request whose author is not the repository's owner. The base branch's value alone counts, so the
+  key applies from the pull request after the one that adds it. It starts nothing by itself:
+  without that condition in the workflow, nobody plays those checks. In a repository an
+  organization owns, no author is the owner: every pull request that is not a bot's counts as a
+  contributor's.
+- `python3 .claude/kit/checks.py red` plays, with `tests.run`, the test files a change adds or
+  modifies on the code it started from. Exit 1: everything passes there, so no test run
+  shows what the change does. Exit 0: something failed, or there was nothing to run; an error of
+  the runner (a missing module, a file it cannot collect) exits 0 too and is no red test, so read
+  which. Exit 2: the script could not run. It runs the change's code where it is called: in a
+  session, never on a contributor's pull request.
 - The merge runs no check again on the default branch: the pull request was judged on that code,
   brought up to date first. Only the version tag runs there.
 - A step that plays several checks reports each failure by its name, as an annotation

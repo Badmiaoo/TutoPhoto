@@ -43,6 +43,7 @@ NOT_OFFERED = re.compile(r'upgrade to|must be enabled|is not enabled|not availab
 MANIFESTS = ('package.json', 'pyproject.toml', 'requirements.txt', 'Pipfile', 'pom.xml', 'build.gradle',
              'build.gradle.kts', 'go.mod', 'Cargo.toml', 'Gemfile', 'composer.json', 'Dockerfile')
 PINNED = re.compile(r'@[0-9a-f]{40}$')
+ON_DEFAULT_BRANCH = {'ref_name': {'include': ['~DEFAULT_BRANCH'], 'exclude': []}}
 OK, SET, UNAVAILABLE, REFUSED, MANUAL, FAILED = 'as targeted', 'to set', 'unavailable here', 'refused', 'by hand', 'failed'
 
 
@@ -178,6 +179,34 @@ def declined(status: int, answer: Any, needs: str = '') -> tuple[str, str]:
     if status in (401, 403):
         return REFUSED, f'the token is not allowed to (HTTP {status}: {said})' + (f'; it needs {needs}' if needs else '')
     return FAILED, f'HTTP {status}: {said}'
+
+
+def refusal_of(answer: Any) -> str:
+    """All GitHub says of a write it refused: its message and the errors beside it."""
+    errors = (answer.get('errors') if isinstance(answer, dict) else None) or []
+    return '; '.join(str(part) for part in [message(answer), *errors] if part)
+
+
+def branch_ruleset(found: list[dict[str, Any]], name: str) -> dict[str, Any] | None:
+    """The branch ruleset of that name in a list, whatever its case."""
+    return next((r for r in found if (r.get('name') or '').lower() == name.lower() and r.get('target') == 'branch'), None)
+
+
+def updates_differences(held: dict[str, Any], body: dict[str, Any]) -> list[str]:
+    """How the ruleset of the branch's updates differs from the one to send; empty when it does not."""
+    found = []
+    if held.get('enforcement') != body['enforcement']:
+        found.append(f'enforcement {held.get("enforcement")}')
+    if (held.get('conditions') or {}).get('ref_name') != body['conditions']['ref_name']:
+        found.append('it does not cover the default branch')
+    rules = [rule.get('type') for rule in held.get('rules') or []]
+    if rules != [rule['type'] for rule in body['rules']]:
+        found.append(f'rules {", ".join(rules) or "none"}')
+    actors = [{key: actor.get(key) for key in ('actor_type', 'actor_id', 'bypass_mode')}
+              for actor in held.get('bypass_actors') or []]
+    if len(actors) != len(body['bypass_actors']) or any(actor not in actors for actor in body['bypass_actors']):
+        found.append('its bypass list differs')
+    return found
 
 
 class Audit:
@@ -525,10 +554,20 @@ class Audit:
             self.say(SET, f'Pages deployment branches: {", ".join(names) or "any"} -> {self.branch}, set')
 
     def ruleset(self) -> None:
-        target = self.target['ruleset']
-        found = self.read(f'ruleset {target["name"]}', '/rulesets?includes_parents=false', paged=True)
+        """The rulesets of the default branch: the target's rules, and who may update it."""
+        main, updates = self.target['ruleset']['name'], self.target['updates_ruleset']['name']
+        # An organization has no owner account to name; with no collaborator, nobody else is to be kept out.
+        owner_only = bool(self.project.get('collaborators')) and (self.repo.get('owner') or {}).get('type') == 'User'
+        label = f'rulesets {main} and {updates}' if owner_only else f'ruleset {main}'
+        found = self.read(label, '/rulesets?includes_parents=false', paged=True)
         if found is None:
             return
+        self.main_ruleset(found)
+        if owner_only:
+            self.updates_ruleset(found)
+
+    def main_ruleset(self, found: list[dict[str, Any]]) -> None:
+        target = self.target['ruleset']
         managed: list[dict[str, Any]] = []
         if target.get('deletion'):
             managed.append({'type': 'deletion'})
@@ -546,10 +585,9 @@ class Audit:
             managed.append({'type': 'required_status_checks', 'parameters': {
                 'strict_required_status_checks_policy': strict,
                 'required_status_checks': [{'context': check} for check in checks]}})
-        existing = next((r for r in found if (r.get('name') or '').lower() == target['name'].lower()
-                         and r.get('target') == 'branch'), None)
+        existing = branch_ruleset(found, target['name'])
         body = {'name': target['name'], 'target': 'branch', 'enforcement': 'active',
-                'conditions': {'ref_name': {'include': ['~DEFAULT_BRANCH'], 'exclude': []}}, 'rules': managed}
+                'conditions': ON_DEFAULT_BRANCH, 'rules': managed}
         if existing is None:
             self.setting(f'ruleset {target["name"]}', 'none', 'active on the default branch',
                          lambda: self.gh.call('POST', f'{self.base}/rulesets', body))
@@ -598,6 +636,73 @@ class Audit:
         body = dict(body, name=full.get('name'), rules=wanted, bypass_actors=[])
         self.setting(f'ruleset {full.get("name")}', ', '.join(differences), 'as targeted',
                      lambda: self.gh.call('PUT', f'{self.base}/rulesets/{existing.get("id")}', body))
+
+    def ruleset_at(self, label: str, path: str) -> dict[str, Any] | None:
+        """A ruleset read whole, or None once the reason it was not is reported."""
+        status, found = self.gh.get(path)
+        if status == 200 and isinstance(found, dict):
+            return found
+        state, why = declined(status, found, self.gh.needs)
+        self.say(state, f'{label}: {why}')
+        return None
+
+    def updates_ruleset(self, found: list[dict[str, Any]]) -> None:
+        """Only the owner, and Renovate where it is used, update the default branch, through a pull request."""
+        target = self.target['updates_ruleset']
+        label = f'ruleset {target["name"]}'
+        owner = {'actor_type': 'User', 'actor_id': self.repo['owner']['id'], 'bypass_mode': target['bypass_mode']}
+        actors = [owner]
+        if 'renovate.json' in self.root or 'renovate.json' in self.github_dir:
+            actors.append({'actor_type': 'Integration', 'actor_id': target['renovate_app_id'],
+                           'bypass_mode': target['bypass_mode']})
+        body = {'name': target['name'], 'target': 'branch', 'enforcement': 'active',
+                'conditions': ON_DEFAULT_BRANCH, 'rules': [{'type': 'update'}], 'bypass_actors': actors}
+        existing = branch_ruleset(found, target['name'])
+        method, path, full = 'POST', f'{self.base}/rulesets', None
+        change = f'{label}: none -> active on the default branch'
+        if existing is not None:
+            method, path = 'PUT', f'{path}/{existing.get("id")}'
+            full = self.ruleset_at(label, path)
+            if full is None:
+                return
+            # GitHub returns the list to a token with write access to the ruleset only: absent is not empty.
+            if 'bypass_actors' not in full:
+                self.say(REFUSED, f'{label}: GitHub does not show who can bypass it to this token; '
+                                  'it needs the administration of the repository')
+                return
+            differences = updates_differences(full, body)
+            if not differences:
+                self.say(OK, f'{label}: active on the default branch')
+                return
+            change = f'{label}: {", ".join(differences)} -> as targeted'
+        if not self.go:
+            self.say(SET, change)
+            return
+        status, answer = self.gh.call(method, path, body)
+        by_hand = ''
+        if status == 422 and len(actors) > 1:
+            # GitHub refuses an app that has no access to the repository: the branch is closed to the others without it.
+            by_hand = (f'{label}: Renovate cannot bypass it (GitHub answers "{refusal_of(answer)}"): '
+                       'give the Renovate app access to the repository, then run again')
+            body = dict(body, bypass_actors=[owner])
+            if full is not None and not updates_differences(full, body):
+                self.say(MANUAL, by_hand)
+                return
+            status, answer = self.gh.call(method, path, body)
+        if not 200 <= status < 300:
+            state, why = declined(status, answer, self.gh.needs)
+            self.say(state, f'{label}: {why}')
+            return
+        held = self.ruleset_at(label, path if method == 'PUT' else f'{path}/{(answer or {}).get("id")}')
+        if held is None:
+            return
+        left = updates_differences(held, body)
+        if left:
+            self.say(FAILED, f'{label}: GitHub took the write and still answers {", ".join(left)}')
+            return
+        self.say(SET, f'{change}, set' + (' with the owner alone' if by_hand else ''))
+        if by_hand:
+            self.say(MANUAL, by_hand)
 
     def access(self) -> None:
         people = self.read('collaborators', '/collaborators?affiliation=direct', paged=True)
