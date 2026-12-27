@@ -923,6 +923,13 @@ function failureLayout(room) {
 }
 
 /**
+ * Longest wait for the load event of a page that starts the simulator, in ms. Software rendering delays that event: on a
+ * slow machine it came after 21 s for one simulator, and after 38 s for the two that checkMissingFile loads at once, past
+ * the 30 s that Playwright allows by default (issue #413).
+ */
+const LOAD_TIMEOUT_MS = 300000;
+
+/**
  * Manifest of the scene cut (issue #293), in a context of its own: the loading progress and the credits window do not
  * depend on the network. One file of the scene is held without an answer, so that the loading is still in progress
  * when the text is read, whatever the speed of the machine.
@@ -936,6 +943,7 @@ async function checkMissingManifest(browser, contextOptions, base, check) {
     const bytes = loaded.filter((file) => !file.path.endsWith(".txt")).reduce((sum, file) => sum + file.bytes, 0);
     const total = Math.round(bytes / 2 ** 20);
     const page = await context.newPage();
+    page.setDefaultNavigationTimeout(LOAD_TIMEOUT_MS);
     await page.route("**/scenes/parc/scene.json", (route) => route.abort());
     await page.route("**/dennis_posed_004/scene.bin", () => undefined);
     await page.goto(`${base}/simulateur/`);
@@ -1034,7 +1042,7 @@ async function checkMissingFile(browser, contextOptions, base, check) {
         });
         if (!phone) cut(); // the page's load event waits for the background photo: held, it would never come
         // Two scenes load at once: past the 30 s Playwright allows by default on a slow machine.
-        await page.goto(`${base}/simulateur/`, { timeout: 300000 });
+        await page.goto(`${base}/simulateur/`, { timeout: LOAD_TIMEOUT_MS });
         const unfolded = phone && (await unfoldWhileLoading(page));
         cut();
         await page
@@ -1205,6 +1213,7 @@ async function checkLostAtStart(browser, contextOptions, base, check, webgl1) {
         { webgl1, mode },
       );
       const page = await context.newPage();
+      page.setDefaultNavigationTimeout(LOAD_TIMEOUT_MS);
       const errors = [];
       page.on("pageerror", (error) => errors.push(`page : ${error.message}`));
       // Avec l'affichage de diagnostic pour l'exception sans perte (contrôle final de la version 0.4.15, F1) et pour la
@@ -1345,6 +1354,7 @@ async function checkLightTextures(browser, contextOptions, base, check, webgl1) 
       });
     }
     const page = await context.newPage();
+    page.setDefaultNavigationTimeout(LOAD_TIMEOUT_MS);
     const errors = [];
     page.on("pageerror", (error) => errors.push(`page : ${error.message}`));
     page.on("console", (message) => {
@@ -1434,6 +1444,7 @@ async function checkFloatRender(browser, contextOptions, base, check, webgl1) {
         { webgl1, mask: masked ? mask : [] },
       );
       const page = await context.newPage();
+      page.setDefaultNavigationTimeout(LOAD_TIMEOUT_MS);
       const errors = [];
       page.on("pageerror", (error) => errors.push(`page : ${error.message}`));
       page.on("console", (message) => {
@@ -3703,6 +3714,12 @@ async function runProfile(browser, name, base, say, report) {
           await page.waitForFunction(() => document.getElementById("review").hidden, null, { timeout: 60000 });
           return shot;
         };
+        // Point de mise au point ramené au centre du cadre : la remise au départ (app/src/routineAccess.ts) remet les
+        // réglages et la place de l'appareil, pas ce point, que l'étape « profondeur de champ » laisse sur le sol, en bas
+        // du cadre ; au 200 mm, les photos se faisaient alors sur le sol, à 17,1 m, et non sur Sophia (issue #409).
+        const centreBox = await page.locator("#frame").boundingBox();
+        await g.tap(centreBox.x + centreBox.width / 2, centreBox.y + centreBox.height / 2);
+        await page.waitForTimeout(500);
         const hold = await page.evaluate(() => ({ checked: document.getElementById("top-view-tripod").checked, label: document.getElementById("top-view-tripod-label").textContent }));
         check("bougé : case « Sur trépied » décochée à main levée", !hold.checked && /Sur trépied/.test(hold.label), `${hold.label} : ${hold.checked ? "cochée" : "décochée"}`);
         await page.evaluate(() => window.__tutophotoRoutine.shakeSeed(20261212));

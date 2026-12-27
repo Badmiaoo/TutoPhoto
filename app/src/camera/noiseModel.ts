@@ -3,9 +3,10 @@
 // bruit, seuils de l'indicateur d'équilibre. La même loi est écrite deux fois, côte à côte dans ce fichier : en
 // TypeScript (noiseSigma), pour l'indicateur d'équilibre (ui/balance.ts), et en GLSL (NOISE_GLSL), pour le viseur
 // (camera/noise.ts) et la photo (camera/photo.ts). Les tests rapides vérifient la première sur des valeurs
-// (app/tests/noiseModel.test.ts), et de la seconde seulement le texte de ses lignes ; à l'exécution, la routine de
-// test (scripts/test_app.cjs) ne vérifie le bruit qu'en gros : visible à ISO 6400, absent quand l'aperçu est coupé ;
-// à la loupe à 50 %, bruit du vert sous 85 % de celui du rouge ; à densité 2, tiré par pixel CSS.
+// (app/tests/noiseModel.test.ts), et de la seconde le texte de ses lignes et, calculées avec ses constantes, les cases
+// de la texture que lisent des pixels voisins ; à l'exécution, la routine de test (scripts/test_app.cjs) ne vérifie le
+// bruit qu'en gros : visible à ISO 6400, absent quand l'aperçu est coupé ; à la loupe à 50 %, bruit du vert sous 85 %
+// de celui du rouge ; à densité 2, tiré par pixel CSS.
 //
 // Bruit numérique physique (docs/camera-physique.md ; décisions du 9 novembre 2026 : bruit coloré selon la matrice de
 // Bayer, bruit brut sans réduction, dans le viseur et sur la photo).
@@ -156,10 +157,13 @@ uniform vec3 noisePhotosites;
 uniform vec4 noiseOffsets;
 // Deux lectures de la texture de tirages gaussiens, la seconde tournée de 37 degrés, pour casser la
 // répétition du motif ; la somme de deux tirages indépendants, divisée par racine de 2, reste gaussienne.
+// La seconde est aussi écartée de 1,3 : au-delà de 1 / cos 37° = 1,2521, un pas d'un pixel avance de plus d'une case,
+// et deux pixels voisins ne lisent jamais le même tirage (sans écart, 8 % des paires le lisaient).
 vec3 gaussianAt(vec2 pixel) {
   const float c = 0.79863551;
   const float s = 0.60181502;
-  vec2 rotated = vec2(c * pixel.x - s * pixel.y, s * pixel.x + c * pixel.y);
+  const float spread = 1.3;
+  vec2 rotated = spread * vec2(c * pixel.x - s * pixel.y, s * pixel.x + c * pixel.y);
   vec3 a = texture2D(noiseSampler, (pixel + noiseOffsets.xy) / ${NOISE_TILE.toFixed(1)}).rgb;
   vec3 b = texture2D(noiseSampler, (rotated + noiseOffsets.zw) / ${NOISE_TILE.toFixed(1)}).rgb;
   return (a + b) * 0.70710678;

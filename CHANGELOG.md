@@ -12,7 +12,7 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
-## [1.2.9] - 2026-12-27
+## [1.2.11] - 2026-12-27
 
 Dans l'en-tête du simulateur, le bouton des défis dit ce qu'on photographie : « Défi portrait », « Défi groupe », « Défi chien », « Défi distance » ou « Défi selfie », au lieu de l'identifiant seul (« Défi SIT-05 » ; issue #295). Vérifié : deux tests rapides, la routine, et l'en-tête avec chacun des cinq défis à 320, 568, 768 et 1280 px de large, sans débordement ni changement de hauteur (Chromium ; ni Safari ni un vrai téléphone).
 
@@ -24,6 +24,27 @@ Dans l'en-tête du simulateur, le bouton des défis dit ce qu'on photographie : 
 ### Modifié
 
 - Routine : le nom du bouton et son infobulle, avec le défi SIT-06 puis sans défi, et le lien de la fiche MVT-02 sont contrôlés ; la mise en page sur téléphone se joue avec le nom le plus large, « Défi distance ».
+
+## [1.2.10] - 2026-12-27
+
+Routine : l'étape « bougé de la main » donne le même résultat jouée juste après l'étape « profondeur de champ » ou seule (issue #409). Rien ne change dans le simulateur. Vérifié : les deux étapes à la suite, en échec avant la correction (mise au point à 17,1 m), réussies deux fois après (6,5 m) ; l'étape seule, réussie.
+
+### Corrigé
+
+- `scripts/test_app.cjs` : l'étape `bouge` ramène d'abord le point de mise au point au centre du cadre. La remise au départ entre deux étapes remet les réglages et la place de l'appareil, pas ce point, que l'étape `profondeur-de-champ` laisse sur le sol, en bas du cadre.
+
+## [1.2.9] - 2026-12-27
+
+Dans le viseur, et dans le calcul de la photo, le bruit de deux pixels voisins n'est plus lié (issue #303) : le grain garde la même force. Sur la photo affichée, le JPEG adoucit encore le grain et lie des pixels voisins (issue #302). Vérifié : un test rapide nouveau, en échec sur l'ancien calcul, et une mesure dans le viseur du site construit, où la moyenne de 2 × 2 pixels garde de 0,499 à 0,502 du bruit d'un pixel, au lieu de 0,517 à 0,519 (0,500 attendu ; Chromium en rendu logiciel, pas de vraie carte graphique ; la photo n'a pas été mesurée).
+
+### Corrigé
+
+- La seconde lecture de la texture des tirages est écartée de 1,3 en plus d'être tournée de 37° (`gaussianAt`, `app/src/camera/noiseModel.ts`) : elle tombait sur le même tirage pour 8 % des paires de pixels voisins.
+- Routine : quatre étapes de plus laissent 300 s, et non 30, à la page du simulateur pour se charger, comme « fichier non reçu » depuis la version 1.2.7 (issue #413). Sur une machine lente, elles en mettaient jusqu'à 25.
+
+### Ajouté
+
+- Deux tests rapides : les tirages que lisent des pixels voisins, jusqu'à 8 pixels d'écart, et la répétition du motif du bruit.
 
 ## [1.2.8] - 2026-12-27
 
@@ -6474,6 +6495,8 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.2.11]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.2.10...v1.2.11
+[1.2.10]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.2.9...v1.2.10
 [1.2.9]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.2.8...v1.2.9
 [1.2.8]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.2.7...v1.2.8
 [1.2.7]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.2.6...v1.2.7
