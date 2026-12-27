@@ -11,6 +11,7 @@ import { ViewfinderDepthOfField } from "./camera/viewfinderDof";
 import { Autofocus } from "./camera/autofocus";
 import { SettingsStore, browserStorage, readSettings } from "./camera/settings";
 import { routineAccess, routineRequested } from "./routineAccess";
+import { resetToStart, startPose } from "./start";
 import { BalanceIndicator } from "./ui/balance";
 import { TopView } from "./ui/topView";
 import { foldEachOther, smallScreen } from "./ui/smallScreen";
@@ -444,6 +445,8 @@ function startSimulator(engine: Engine): void {
     setNameBrand(settings.get("names"));
     applyTexts();
   });
+  // Avant tout geste : l'orientation de la caméra est encore celle de départ (start.ts).
+  const backToStart = startPose({ eye, camera });
   // Accès de la routine de test (routineAccess.ts ; Sujet 49 du plan de corrections, version 0.4.19), avec « ?routine »
   // dans l'adresse seulement : posé ici, avant tout geste, il garde l'orientation de départ de la caméra.
   if (routineRequested(window.location.search)) Object.assign(window, { __tutophotoRoutine: routineAccess({ settings, eye, camera, time }) });
@@ -614,8 +617,16 @@ function startSimulator(engine: Engine): void {
       tripodNote: element("top-view-tripod-note"),
     },
     { get: () => settings.get("tripod"), set: (on) => settings.set({ tripod: on }) },
+    backToStart,
   );
   foldEachOther(smallScreen(), topView, balance);
+  // « Tout remettre au départ » (issue #274), dans la fenêtre « Boîtier simulé » ; sa réponse s'efface avec la fenêtre.
+  const resetTargets = { settings, backToStart, panel, shutter, autofocus, challenges };
+  const resetSaid = element("start-reset-said");
+  element("start-reset").addEventListener("click", () => {
+    resetSaid.textContent = t(resetToStart(resetTargets) ? "startResetDone" : "startResetBusy");
+  });
+  element("body-dialog").addEventListener("close", () => (resetSaid.textContent = ""));
   ready
     .then((waiting) => {
       sceneLoading = false;

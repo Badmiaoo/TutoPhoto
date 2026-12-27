@@ -9,13 +9,13 @@
 ## Simulateur
 
 - **Le zoom** : les boutons « Focale », de 18 à 200 mm. Plus la focale est longue, moins le cadre en montre : à une distance D, il montre D × côté du capteur ÷ focale, ce qui découle de la formule de l'angle de champ, α = 2 × arctan(côté ÷ (2 × focale)), pour une mise au point à l'infini ([Wikipedia, « Angle of view (photography) », révision 1382676604](https://en.wikipedia.org/w/index.php?title=Angle_of_view_%28photography%29&oldid=1382676604), source secondaire, relue le 5 décembre 2026).
-- **Le pas en avant** : « Touche la carte pour déplacer l'appareil », sur la vue de dessus ; « Retour au départ » le remet à sa place.
+- **Le pas en avant** : « Touche la carte pour déplacer l'appareil », sur la vue de dessus ; « Retour au départ » le remet à sa place, dans sa direction de départ.
 - **L'orientation** : TutoPhoto n'a pas de bouton pour tourner l'appareil ; le cadre suit la forme de l'écran. Il est vertical quand la zone du viseur est plus haute que large (un téléphone tenu debout, ou, sur un ordinateur, une fenêtre de navigateur étroite), horizontal sinon.
 - **Le format** : TutoPhoto n'a pas ce réglage ; ses photos ont les proportions du capteur, 22,3 × 14,9 mm, environ 3:2.
 
 ## Exercice
 
-Trois cadrages de la même scène pour trois intentions. Choisis le mode Av à f/8, ISO 100 avec l'ISO auto activé et la correction d'exposition à « ±0,0 IL ». Touche « Retour au départ » sur la vue de dessus et, si tu as tourné l'appareil, fais glisser le viseur jusqu'à revoir le groupe au milieu du cadre. Pour chaque photo, touche un visage pour faire le point, parcours les bords du cadre, puis déclenche.
+Trois cadrages de la même scène pour trois intentions. Choisis le mode Av à f/8, ISO 100 avec l'ISO auto activé et la correction d'exposition à « ±0,0 IL ». Touche « Retour au départ » sur la vue de dessus. Pour chaque photo, touche un visage pour faire le point, parcours les bords du cadre, puis déclenche.
 
 - **Montrer le lieu.** Cadre horizontal, focale à 18 mm. Le groupe est petit au milieu ; le banc entre à gauche, des poubelles à droite, les arbres du parc tout autour.
 - **Montrer le groupe.** Cadre horizontal, focale à 50 mm. Le groupe remplit le cadre ; le banc et les poubelles en sont sortis. Au départ, le bord du bas coupe le bas des jambes : pour voir les pieds en entier, fais glisser le viseur pour baisser un peu l'appareil, d'environ 2°. Le chien et le promeneur passent parfois dans le cadre : attends qu'ils en soient sortis, ou garde-les si tu veux montrer la vie du parc.

@@ -259,6 +259,13 @@ export class CameraPanel {
     return this.view.focusPointInFrame();
   }
 
+  /** Vue de départ : point de mise au point au centre, sans loupe ; l'autofocus n'est pas appelé (il verrouillerait). */
+  resetView(): void {
+    this.view.setFocusPoint({ x: 0.5, y: 0.5 });
+    this.loupe.off();
+    this.applyView();
+  }
+
   /** Remet la projection du viseur (et la loupe) après le calcul d'une photo, qui la remplace. */
   restoreView(): void {
     this.applyView();

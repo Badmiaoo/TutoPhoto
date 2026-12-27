@@ -13,7 +13,7 @@ Trois des moyens de la fiche sont dans TutoPhoto : la focale (boutons « Focale 
 
 ## Exercice
 
-Un portrait de Sophia, la femme au haut blanc, au milieu du groupe : d'abord chargé, puis simplifié. Choisis le mode Av, ISO 100 avec l'ISO auto activé et la correction d'exposition à « ±0,0 IL » ; garde « AF One-Shot » et « 1 collimateur AF ». Touche « Retour au départ » sur la vue de dessus et, si tu as tourné l'appareil, fais glisser le viseur jusqu'à revoir le groupe au milieu du cadre. Pour chaque photo, touche le visage de Sophia pour faire le point, vérifie que le bandeau sous le viseur indique « verrouillée à » environ 6,5 m, parcours les bords du cadre, puis déclenche.
+Un portrait de Sophia, la femme au haut blanc, au milieu du groupe : d'abord chargé, puis simplifié. Choisis le mode Av, ISO 100 avec l'ISO auto activé et la correction d'exposition à « ±0,0 IL » ; garde « AF One-Shot » et « 1 collimateur AF ». Touche « Retour au départ » sur la vue de dessus. Pour chaque photo, touche le visage de Sophia pour faire le point, vérifie que le bandeau sous le viseur indique « verrouillée à » environ 6,5 m, parcours les bords du cadre, puis déclenche.
 
 - **Chargé.** Cadre horizontal, 18 mm, f/8. Le cadre montre le banc à gauche, des poubelles à droite, les voisins de Sophia, parfois le promeneur, et les arbres du parc ; la zone nette va de 1,7 m à l'infini : tout est net, tout dispute l'attention à Sophia.
 - **Ouvrir seulement.** Même cadre, f/1.4. La zone nette se resserre (de 4,3 m à 13,4 m), mais le fond reste presque aussi lisible : au grand-angle, ouvrir ne suffit pas.

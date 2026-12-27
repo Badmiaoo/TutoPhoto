@@ -105,16 +105,19 @@ export class ChallengePicker {
     }
     el.button.addEventListener("click", () => openDialog(el.dialog));
     for (const input of el.dialog.querySelectorAll<HTMLInputElement>("input[name=challenge]")) {
-      input.addEventListener("change", () => {
-        this.active = input.value === "none" ? null : (input.value as ChallengeId);
-        try {
-          window.localStorage.setItem(STORAGE_KEY, input.value);
-        } catch {
-          // Sans stockage, le choix vaut pour la page en cours.
-        }
-        this.update();
-        this.onChange(this.active);
-      });
+      input.addEventListener("change", () => this.choose(input.value === "none" ? null : (input.value as ChallengeId)));
+    }
+    this.update();
+    this.onChange(this.active);
+  }
+
+  /** Défi choisi, ou null pour l'entraînement libre : mémorisé, affiché, puis annoncé (onChange). */
+  choose(id: ChallengeId | null): void {
+    this.active = id;
+    try {
+      window.localStorage.setItem(STORAGE_KEY, id ?? "none");
+    } catch {
+      // Sans stockage, le choix vaut pour la page en cours.
     }
     this.update();
     this.onChange(this.active);

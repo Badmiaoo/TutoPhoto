@@ -10,6 +10,7 @@
 
 import { initialSettings, type Settings } from "./camera/settings";
 import { forceSeed } from "./camera/shake";
+import { startPose, type PoseTargets } from "./start";
 
 /** Paramètre de l'adresse qui pose l'accès : « simulateur/?routine ». */
 export const ROUTINE_PARAMETER = "routine";
@@ -20,24 +21,13 @@ export function routineRequested(search: string): boolean {
 }
 
 /**
- * Ce que l'accès touche : le magasin de réglages, la position de l'œil sur le sol (scene.ts, EyeControl ; celle que
- * remet aussi « Retour au départ » de la vue de dessus), l'horloge de la scène (scene.ts, SceneTimeControl) et la caméra de Babylon.js, son orientation (rotation, en
- * radians : x le tangage, positif vers le bas ; y le lacet) et son élan. Dans Babylon.js 9.35.0 (lu dans
- * targetCamera.pure.js, cameraMovement.js, Inputs/freeCameraMouseInput.js et Inputs/freeCameraTouchInput.js), les
- * entrées écrivent dans cameraRotation : celle de la souris y ajoute ce que le pointeur a parcouru depuis son
- * événement d'avant ; celle du toucher y écrit, à chaque image, l'écart du doigt à son point d'appui. À chaque
- * image, la caméra le verse dans son système de mouvement (movement), qui garde l'élan (une vitesse que l'inertie
- * fait décroître) et donne la rotation de l'image (rotationDeltaCurrentFrame), puis remet cameraRotation à zéro.
- * L'élan se coupe par movement.resetRotationVelocity().
+ * Ce que l'accès touche : le magasin de réglages, la place et l'orientation de l'appareil (start.ts, celles que remet
+ * aussi « Retour au départ » de la vue de dessus), la rotation de l'image en cours, que donne le système de mouvement de
+ * la caméra (rotationDeltaCurrentFrame), et l'horloge de la scène (scene.ts, SceneTimeControl).
  */
-export interface RoutineTargets {
+export interface RoutineTargets extends PoseTargets {
   settings: { set(changes: Partial<Settings>): void };
-  eye: { set(x: number, z: number): void };
-  camera: {
-    rotation: { x: number; y: number; z: number };
-    cameraRotation: { x: number; y: number };
-    movement: { resetRotationVelocity(): void; rotationDeltaCurrentFrame: { x: number; y: number } };
-  };
+  camera: PoseTargets["camera"] & { movement: { rotationDeltaCurrentFrame: { x: number; y: number } } };
   time: { release(time: number): void };
 }
 
@@ -75,19 +65,13 @@ export interface RoutineAccess {
  * orientation est celle de départ (scene.ts, setTarget).
  */
 export function routineAccess(targets: RoutineTargets): RoutineAccess {
-  const { settings, eye, camera, time } = targets;
-  const start = { x: camera.rotation.x, y: camera.rotation.y, z: camera.rotation.z };
+  const { settings, camera, time } = targets;
+  const backToStart = startPose(targets);
   return {
     initial: () => initialSettings(),
     reset(changes = {}) {
       settings.set({ ...initialSettings(), ...changes });
-      eye.set(0, 0);
-      camera.rotation.x = start.x;
-      camera.rotation.y = start.y;
-      camera.rotation.z = start.z;
-      camera.cameraRotation.x = 0;
-      camera.cameraRotation.y = 0;
-      camera.movement.resetRotationVelocity();
+      backToStart();
     },
     pose: () => ({
       yaw: camera.rotation.y,

@@ -112,7 +112,7 @@
 //   reçoivent le toucher et le texte défile jusqu'au bout, et, à 360 × 512 px, l'indicateur replié
 //   garde son triangle entier (issue #286) ; un toucher de « Vue de dessus » déplie la vue et replie l'indicateur, un
 //   toucher du triangle fait l'inverse, et le bouton reste touchable dans les deux cas (issue #378) ; tenu droit, le viseur fait au moins 35 % de la hauteur de la fenêtre ; à
-//   320 × 664 px, les fenêtres « Mise au point », « Aperçu » et « Exposition » montrent « Fermer » sans défiler, se
+//   320 × 664 px, les fenêtres « Mise au point », « Aperçu », « Exposition » et « Boîtier simulé » montrent « Fermer » sans défiler, se
 //   rouvrent en haut, se ferment par un toucher sur le fond (écran tactile émulé) et pas par un appui de souris commencé
 //   dedans et relâché sur lui ; à
 //   l'horizontale et à 320 × 664 px, l'écran de revue couvre tout l'écran, la photo y fait au moins 90 % de la largeur
@@ -187,7 +187,10 @@
 //   l'indicateur montre −0,2 IL ;
 // - vue de dessus (NET-01, NET-06), en AF-C, zone automatique et détection des yeux : la carte montre des sujets
 //   dans la zone nette ; l'appareil reculé de 4 m en touchant la carte mesure de 3,5 à 4,5 m de plus, et « Retour
-//   au départ » le ramène, à 0,3 m près ;
+//   au départ » le ramène, à 0,3 m près ; tourné puis déplacé, il y retrouve aussi sa direction (issue #274) ;
+// - « Tout remettre au départ » (issue #274), dans la fenêtre « Boîtier simulé », après un exercice qui a changé les
+//   molettes, l'exposition, le déclenchement, la zone AF, l'aperçu, la grille, le trépied, la loupe, le défi, la place et la
+//   direction, et verrouillé la mise au point : tout revient, la mémoire du navigateur comprise, sauf les noms choisis ;
 // - vue de dessus, groupe (issue #283) : au 70 mm et à f/1.4, le point sur Sophia, le cercle de Fabienne est vert et
 //   celui de Percy blanc, et aucun cercle du groupe n'en couvre un autre ; à f/8, les quatre sont verts ;
 // - avec --photo : la photo se calcule et n'est pas noire, sa légende commence par le mode et les réglages
@@ -1744,7 +1747,7 @@ async function checkPhoneLayout(browser, base, check) {
     // Fenêtres (INT-20), à 320 × 664 px : « Fermer » visible sans faire défiler ; rouverte, la fenêtre est en haut ;
     // un toucher sur le fond la ferme, un doigt posé dedans et levé sur le fond ne la ferme pas.
     const dialogs = [];
-    for (const [button, id, close] of [["af-button", "af-dialog", "af-close"], ["preview-button", "preview-dialog", "preview-close"], ["meter-value", "exposure-dialog", "exposure-close"]]) {
+    for (const [button, id, close] of [["af-button", "af-dialog", "af-close"], ["preview-button", "preview-dialog", "preview-close"], ["meter-value", "exposure-dialog", "exposure-close"], ["body-button", "body-dialog", "body-close"]]) {
       await page.evaluate((b) => document.getElementById(b).click(), button);
       await page.waitForTimeout(200);
       const shown = await page.evaluate(({ id, close }) => {
@@ -1785,7 +1788,7 @@ async function checkPhoneLayout(browser, base, check) {
     }
     const bad = dialogs.filter((d) => !d.open || !d.closeVisible || d.reopened !== 0 || !d.closedByBackdrop || !d.keptOpen);
     check(
-      "droit (320 × 664) : fenêtres « Mise au point », « Aperçu » et « Exposition » : « Fermer » visible sans faire défiler, rouvertes en haut, fermées par un toucher sur le fond, pas par un appui de souris commencé dedans et relâché sur lui (INT-20)",
+      "droit (320 × 664) : fenêtres « Mise au point », « Aperçu », « Exposition » et « Boîtier simulé » : « Fermer » visible sans faire défiler, rouvertes en haut, fermées par un toucher sur le fond, pas par un appui de souris commencé dedans et relâché sur lui (INT-20)",
       bad.length === 0 && dialogs.some((d) => d.taller),
       dialogs.map((d) => `${d.id} : ${d.taller ? "plus haute que l'écran" : "tient dans l'écran"}, « Fermer » ${d.closeVisible ? "visible" : "caché"}, rouverte à ${Math.round(d.reopened)} px, ${d.closedByBackdrop ? "fermée" : "pas fermée"} par un toucher sur le fond, ${d.keptOpen ? "ouverte" : "fermée"} après un appui relâché sur le fond`).join(" ; "),
     );
@@ -2211,6 +2214,40 @@ async function runProfile(browser, name, base, say, report) {
     }
     return current;
   };
+  // Tourne l'appareil par des glissés de 120 px vers la droite et vers le bas depuis le centre du viseur, dix au plus,
+  // jusqu'à 0,1 rad de lacet et 0,02 rad de tangage au moins (au doigt, un glissé tourne bien moins qu'à la souris) ; rend
+  // l'orientation, l'élan éteint.
+  const turnAway = async () => {
+    const from = await settledPose();
+    const box = await page.locator("#frame").boundingBox();
+    const cx = box.x + box.width / 2;
+    const cy = box.y + box.height / 2;
+    let turned = from;
+    for (let n = 0; n < 10 && !(Math.abs(turned.yaw - from.yaw) > 0.1 && Math.abs(turned.pitch - from.pitch) > 0.02); n++) {
+      await g.down(cx, cy);
+      for (let i = 1; i <= 10; i++) await g.move(cx + 12 * i, cy + 6 * i);
+      await g.up();
+      turned = await settledPose();
+    }
+    return turned;
+  };
+  // Même orientation, à 0,001 rad près.
+  const samePose = (a, b) => Math.abs(a.yaw - b.yaw) < 0.001 && Math.abs(a.pitch - b.pitch) < 0.001;
+  const poseText = (p) => `lacet ${p.yaw.toFixed(3)}, tangage ${p.pitch.toFixed(3)}`;
+  // Réglages mémorisés, choix des fenêtres et textes des boutons (étapes « tout remettre au départ » et « mémoire »).
+  const memoryState = () =>
+    page.evaluate(() => ({
+      storage: Object.fromEntries(["tutophoto.boitier", "tutophoto.apercu", "tutophoto.revue"].map((key) => [key, localStorage.getItem(key)])),
+      inputs: [
+        ...document.querySelectorAll(
+          "#exposure-dialog input, #exposure-dialog select, #release-dialog input, #release-dialog select, #af-dialog input, #body-dialog input, #preview-dialog input",
+        ),
+      ]
+        .map((e) => `${e.name}=${e.type === "radio" || e.type === "checkbox" ? (e.checked ? e.value : "") : e.value}`)
+        .filter((text) => !text.endsWith("="))
+        .join(" "),
+      buttons: ["body-button", "af-button", "release-button", "review-info"].map((id) => document.getElementById(id)?.textContent ?? "").join(" | "),
+    }));
   // État de la page, pour le contrôle du déroulement d'une étape arrêtée par une exception : dans la CI, il n'y a ni
   // écran ni capture ; le message garde le journal d'appel de Playwright (ce qu'il attendait de l'élément) et cet état,
   // lu en 10 secondes au plus au cas où la page ne répondrait plus.
@@ -2467,6 +2504,22 @@ async function runProfile(browser, name, base, say, report) {
           "vue de dessus : appareil reculé de 4 m, puis ramené",
           sharpCount > 0 && fromBack - fromStart > 3.5 && fromBack - fromStart < 4.5 && Math.abs(fromReset - fromStart) < 0.3,
           `${fromStart} m au départ, ${fromBack} m reculé, ${fromReset} m ramené ; ${sharpCount} sujets dans la zone nette`,
+        );
+        // « Retour au départ » remet aussi la direction (issue #274) : avant, l'appareil tourné restait tourné.
+        const poseStart = await settledPose();
+        const poseTurned = await turnAway();
+        // Au-delà de la zone permise : l'appareil va à son coin. La carte est mesurée de nouveau : la note qui la suit a
+        // changé de hauteur.
+        const corner = await page.locator("#top-view-map").boundingBox();
+        await g.tap(corner.x + ((7 + 8) / 16) * corner.width, corner.y + ((6.6 + 15) / 22) * corner.height);
+        await cameraAt(6, -6);
+        await page.click("#top-view-reset");
+        await cameraAt(0, 0);
+        const poseBack = await settledPose();
+        check(
+          "vue de dessus : « Retour au départ » remet la place et la direction de l'appareil",
+          !samePose(poseTurned, poseStart) && samePose(poseBack, poseStart),
+          `au départ : ${poseText(poseStart)} ; tourné : ${poseText(poseTurned)} ; après « Retour au départ » : ${poseText(poseBack)}`,
         );
         await page.click("#af-button");
         await page.check('#af-dialog input[name="focusMode"][value="single"]');
@@ -4551,6 +4604,117 @@ async function runProfile(browser, name, base, say, report) {
       },
     },
     {
+      id: "depart",
+      name: "tout remettre au départ",
+      simulator: true,
+      start: () => ({ tripod: false }),
+      run: async () => {
+        // Issue #274 : un exercice joué après un autre partait de l'état qu'il avait laissé. L'état de référence est celui
+        // du début de l'étape, avec les noms de Nikon, que la remise au départ doit garder. L'horloge de la scène continue :
+        // la distance mesurée au centre du cadre n'est pas comparée, seulement refaite.
+        const topCollapsed = !(await page.locator("#top-view-map").isVisible());
+        if (topCollapsed) await page.click("#top-view-toggle");
+        await page.evaluate(() => document.querySelector("#body-dialog input[name=names][value=nikon]").click());
+        const state = async () => ({
+          ...(await memoryState()),
+          dials: await page.evaluate(() => [...document.querySelectorAll("#camera-panel output")].map((o) => o.textContent).join(" ")),
+          ...(await page.evaluate(() => {
+            const frame = document.getElementById("frame").getBoundingClientRect();
+            const marker = document.getElementById("focus-marker").getBoundingClientRect();
+            return {
+              tripod: document.getElementById("top-view-tripod").checked,
+              loupe: document.getElementById("loupe-button").getAttribute("aria-pressed"),
+              challenge: document.getElementById("challenge-button").textContent,
+              locked: document.getElementById("focus-marker").classList.contains("locked"),
+              centred: Math.hypot(marker.x + marker.width / 2 - frame.x - frame.width / 2, marker.y + marker.height / 2 - frame.y - frame.height / 2) < 2,
+            };
+          })),
+          pose: await settledPose(),
+        });
+        // Ce qui doit revenir : tout sauf la mémoire, comparée plus bas à ses valeurs de départ, et l'orientation, à 0,001 rad près.
+        const visible = ({ storage, pose: _pose, ...rest }) => JSON.stringify(rest);
+        // Verrou qu'une photo d'une étape précédente a pu laisser, levé par un passage en AF Servo : l'exercice pose le sien.
+        await page.evaluate(() => {
+          for (const mode of ["continuous", "single"]) document.querySelector(`#af-dialog input[name=focusMode][value=${mode}]`).click();
+        });
+        await page.waitForFunction(() => !document.getElementById("focus-marker").classList.contains("locked"), null, { timeout: 30000 });
+        const before = await state();
+        // Un exercice : 18 mm, le bas du cadre touché (le sol, vers 5 m, se verrouille), puis le reste.
+        await clicks('[data-dial="focal"][data-step="-1"]', 3);
+        const frameBox = await page.locator("#frame").boundingBox();
+        await g.tap(frameBox.x + frameBox.width / 2, frameBox.y + 0.92 * frameBox.height);
+        await page.waitForFunction(() => document.getElementById("focus-marker").classList.contains("locked"), null, { timeout: 30000 }).catch(() => undefined);
+        const lockedText = await afText();
+        // Lu avant la loupe, qui amène le point au centre d'un petit viseur.
+        const pointCentred = (await state()).centred;
+        await turnAway();
+        const map = await page.locator("#top-view-map").boundingBox();
+        await g.tap(map.x + ((7 + 8) / 16) * map.width, map.y + ((6.6 + 15) / 22) * map.height);
+        await cameraAt(6, -6);
+        await page.evaluate(() => {
+          const radio = (dialog, name, value) => document.querySelector(`#${dialog} input[name=${name}][value=${value}]`).click();
+          const click = (selector) => document.querySelector(selector).click();
+          click('[data-dial="aperture"][data-step="1"]');
+          click('[data-dial="iso"][data-step="1"]');
+          radio("exposure-dialog", "exposureMode", "A");
+          const compensation = document.querySelector("#exposure-dialog select[name=compensation]");
+          compensation.value = "2";
+          compensation.dispatchEvent(new Event("change"));
+          click("#exposure-dialog input[name=autoIso]");
+          radio("release-dialog", "release", "cl");
+          radio("af-dialog", "areaMode", "wideL");
+          radio("preview-dialog", "grid", "thirds");
+          click("#preview-dialog input[type=checkbox][value=noise]");
+          click("#top-view-tripod");
+          radio("challenge-dialog", "challenge", "SIT-05");
+          click("#loupe-button");
+        });
+        const played = await state();
+        await page.click("#body-button");
+        await page.click("#start-reset");
+        const said = await page.evaluate(() => document.getElementById("start-reset-said").textContent);
+        if (outDir) await page.screenshot({ path: path.join(outDir, `${name}-depart.png`), timeout: 120000 });
+        await page.click("#body-close");
+        await cameraAt(0, 0);
+        // Une nouvelle mesure, sans verrou : le groupe est à plus de 5,5 m du départ, le sol touché plus haut en est à moins.
+        const measured = await page
+          .waitForFunction(() => {
+            const text = document.getElementById("af-badge").textContent;
+            const m = /(\d+[,.]\d)\sm$/.exec(text);
+            return !/verrouillée/.test(text) && m && Number(m[1].replace(",", ".")) > 5.5 ? text : false;
+          }, null, { timeout: 30000 })
+          .then((handle) => handle.jsonValue())
+          .catch(() => null);
+        const after = await state();
+        const left = Object.keys(before).filter((key) => !["storage", "pose", "centred"].includes(key) && JSON.stringify(played[key]) === JSON.stringify(before[key]));
+        check(
+          "tout remettre au départ : l'exercice joué avant laisse chaque partie ailleurs qu'au départ",
+          left.length === 0 && before.centred && !pointCentred && !samePose(played.pose, before.pose) && lockedMetres(lockedText) < 5.5,
+          `inchangé : ${left.join(", ") || "rien"} ; point ${pointCentred ? "au centre" : "déplacé"} ; ${poseText(played.pose)} ; ${lockedText}`,
+        );
+        check(
+          "tout remettre au départ : réglages, aperçu, défi, trépied, loupe, point, place et direction reviennent, les noms choisis restent (issue #274)",
+          visible(after) === visible(before) && samePose(after.pose, before.pose) && /^C'est fait\s: tout est revenu au départ\.$/.test(said),
+          `« ${said} » ; ${visible(after) === visible(before) ? "même état" : `avant : ${visible(before)} ; après : ${visible(after)}`} ; ${poseText(before.pose)} au départ, ${poseText(after.pose)} après`,
+        );
+        check("tout remettre au départ : mise au point déverrouillée et mesurée de nouveau, en AF-S", measured !== null, `${lockedText} avant ; ${measured ?? (await afText())} après`);
+        const saved = await page.evaluate(() =>
+          Object.fromEntries(["boitier", "apercu", "revue", "defi"].map((key) => [key, localStorage.getItem(`tutophoto.${key}`)])),
+        );
+        const box = JSON.parse(saved.boitier ?? "{}");
+        const preview = JSON.parse(saved.apercu ?? "{}");
+        check(
+          "tout remettre au départ : la visite suivante repart de là (mémoire du navigateur)",
+          saved.defi === "none" &&
+            JSON.stringify([box.exposureMode, box.compensation, box.autoIso, box.release, box.areaMode, box.noms]) === JSON.stringify(["M", 0, true, "single", "point", "nikon"]) &&
+            preview.grid === "none" &&
+            preview.noise === true,
+          JSON.stringify(saved),
+        );
+        if (topCollapsed) await page.click("#top-view-toggle");
+      },
+    },
+    {
       id: "memoire",
       name: "mémoire des réglages et défi de l'adresse",
       simulator: true,
@@ -4569,19 +4733,6 @@ async function runProfile(browser, name, base, say, report) {
         // changés ici dans les fenêtres, par le code de la page (un clic de Playwright prend plusieurs secondes en rendu
         // logiciel), doivent être relus au chargement qui suit. Choisis pour ne rien coûter au rendu de la suite : AF-S, bruit
         // et profondeur de champ du viseur coupés. Le relevé des fenêtres et des boutons, avant et après, doit être le même.
-        const memoryState = () =>
-          page.evaluate(() => ({
-            storage: Object.fromEntries(["tutophoto.boitier", "tutophoto.apercu", "tutophoto.revue"].map((key) => [key, localStorage.getItem(key)])),
-            inputs: [
-              ...document.querySelectorAll(
-                "#exposure-dialog input, #exposure-dialog select, #release-dialog input, #release-dialog select, #af-dialog input, #body-dialog input, #preview-dialog input",
-              ),
-            ]
-              .map((e) => `${e.name}=${e.type === "radio" || e.type === "checkbox" ? (e.checked ? e.value : "") : e.value}`)
-              .filter((text) => !text.endsWith("="))
-              .join(" "),
-            buttons: ["body-button", "af-button", "release-button", "review-info"].map((id) => document.getElementById(id)?.textContent ?? "").join(" | "),
-          }));
         await page.evaluate(() => {
           const radio = (dialog, name, value) => document.querySelector(`#${dialog} input[name=${name}][value=${value}]`).click();
           const choose = (dialog, name, value) => {
