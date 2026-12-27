@@ -12,6 +12,19 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.2.9] - 2026-12-27
+
+Dans le viseur, et dans le calcul de la photo, le bruit de deux pixels voisins n'est plus lié (issue #303) : le grain garde la même force. Sur la photo affichée, le JPEG adoucit encore le grain et lie des pixels voisins (issue #302). Vérifié : un test rapide nouveau, en échec sur l'ancien calcul, et une mesure dans le viseur du site construit, où la moyenne de 2 × 2 pixels garde de 0,499 à 0,502 du bruit d'un pixel, au lieu de 0,517 à 0,519 (0,500 attendu ; Chromium en rendu logiciel, pas de vraie carte graphique ; la photo n'a pas été mesurée).
+
+### Corrigé
+
+- La seconde lecture de la texture des tirages est écartée de 1,3 en plus d'être tournée de 37° (`gaussianAt`, `app/src/camera/noiseModel.ts`) : elle tombait sur le même tirage pour 8 % des paires de pixels voisins.
+- Routine : quatre étapes de plus laissent 300 s, et non 30, à la page du simulateur pour se charger, comme « fichier non reçu » depuis la version 1.2.7 (issue #413). Sur une machine lente, elles en mettaient jusqu'à 25.
+
+### Ajouté
+
+- Deux tests rapides : les tirages que lisent des pixels voisins, jusqu'à 8 pixels d'écart, et la répétition du motif du bruit.
+
 ## [1.2.8] - 2026-12-27
 
 Le paquet claude-kit passe de la version 0.51.0 à la 0.52.0. Rien ne change pour qui utilise le simulateur.
@@ -6461,6 +6474,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.2.9]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.2.8...v1.2.9
 [1.2.8]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.2.7...v1.2.8
 [1.2.7]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.2.6...v1.2.7
 [1.2.6]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.2.5...v1.2.6
