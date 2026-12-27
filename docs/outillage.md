@@ -22,6 +22,7 @@ Versions de `app/package-lock.json` ; Playwright, de `.github/workflows/routine.
 - `cd app && npm ci && npm run build` : vérification des types (`tsconfig.json` pour `src/`, `tsconfig.node.json` pour les configurations de Vite), simulateur, activité de LUM-02, licences, puis accueil et fiches (`app/scripts/build-pages.mjs`, qui échoue sur un balisage de fiche qu'il ne connaît pas). Le site va dans `app/dist/`.
 - Un seul fichier JavaScript pour le simulateur (`inlineDynamicImports`, `app/vite.config.ts`) : réparti en fichiers chargés à la demande, le site s'était bloqué au chargement sur le téléphone de Julien le 9 novembre 2026 (version 0.3.25).
 - Version du site : le numéro du premier titre de version de `CHANGELOG.md`, lu par `app/scripts/version.mjs` ; l'accueil, la fenêtre « Crédits », l'affichage de diagnostic et les messages d'échec l'écrivent.
+- Manifeste de la scène : `app/vite.config.ts` met `app/public/scenes/parc/scene.json` dans le code du simulateur, comme la version. La fenêtre « Crédits » et la progression du chargement ne dépendent donc pas du réseau (issue #293). Un manifeste modifié demande une nouvelle construction.
 - Organisation du site : l'accueil à la racine ; le simulateur sous `simulateur/` ; les fiches sous `fiches/`, une page statique par fiche ; les activités sous `activites/<ID>/`. Une seule langue, le français.
 - Viseur calculé à la densité de l'écran plafonnée à 2 pixels par pixel CSS (version 0.3.53, à juger par Julien : essai T2).
 
