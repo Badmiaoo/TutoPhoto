@@ -14,7 +14,7 @@ Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré
 
 ## [1.2.4] - 2026-12-27
 
-En AF-S et en zone automatique, le repère de mise au point reste sur ce qui est mis au point quand on tourne le téléphone, change la focale ou ouvre la loupe (issue #299). Vérifié : trois tests rapides et une étape nouvelle de la routine, en échec sur la version 1.2.2, réussie sur celle-ci, sur ordinateur et Pixel 7 émulé (Chromium ; ni Safari ni un vrai téléphone).
+En AF-S et en zone automatique, le repère de mise au point reste sur ce qui est mis au point quand on tourne le téléphone, change la focale ou ouvre la loupe (issue #299). Vérifié : quatre tests rapides et une étape nouvelle de la routine, en échec sur la version 1.2.2, réussie sur celle-ci, sur ordinateur et Pixel 7 émulé (Chromium ; ni Safari ni un vrai téléphone).
 
 ### Corrigé
 
@@ -24,7 +24,7 @@ En AF-S et en zone automatique, le repère de mise au point reste sur ce qui est
 
 ### Ajouté
 
-- L'étape `repere-rotation`, sur les quatre profils : un point verrouillé loin du centre, la fenêtre tournée, puis la focale changée.
+- L'étape `repere-rotation`, sur les quatre profils : un point verrouillé loin du centre, la fenêtre tournée, la loupe ouverte, puis la focale changée.
 
 ## [1.2.3] - 2026-12-27
 
