@@ -12,6 +12,19 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.2.11] - 2026-12-27
+
+Bruit numérique (issue #318) : l'addition du bruit photonique et du bruit de lecture n'est plus une hypothèse de TutoPhoto, elle vient de la norme EMVA 1288. Les fiches disent ce que le bruit du simulateur a d'approché. Le calcul du bruit ne change pas.
+
+### Modifié
+
+- `data/sources.yaml` : la norme EMVA 1288, version 4.0 « Linear » (16 juin 2021), section 2.4 ; la page du bruit de lecture de Claff et « Film speed », relues le 27 décembre 2026. `app/src/camera/noiseModel.ts` (commentaires) et `docs/camera-physique.md` citent la norme, et la page dit ce que pèse la réduction du bruit que Claff signale pour l'EOS R50.
+- Fiche EXP-08 : le rapport signal sur bruit ne compte que le vert, le grain est tiré selon une loi normale, et les mesures de l'EOS R50 portent déjà, à certains ISO, une réduction du bruit.
+
+### Corrigé
+
+- Fiches EXP-08 et BOI-18 : elles disaient « brut » un bruit dont les mesures portent parfois une réduction. Fiches EXP-01, EXP-06 et EXP-08 : un seul capteur est simulé, pas plusieurs.
+
 ## [1.2.10] - 2026-12-27
 
 Routine : l'étape « bougé de la main » donne le même résultat jouée juste après l'étape « profondeur de champ » ou seule (issue #409). Rien ne change dans le simulateur. Vérifié : les deux étapes à la suite, en échec avant la correction (mise au point à 17,1 m), réussies deux fois après (6,5 m) ; l'étape seule, réussie.
@@ -6482,6 +6495,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.2.11]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.2.10...v1.2.11
 [1.2.10]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.2.9...v1.2.10
 [1.2.9]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.2.8...v1.2.9
 [1.2.8]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.2.7...v1.2.8
