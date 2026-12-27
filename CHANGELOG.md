@@ -24,6 +24,7 @@ Bruit numérique (issue #318) : l'addition du bruit photonique et du bruit de le
 ### Corrigé
 
 - Fiches EXP-08 et BOI-18 : elles disaient « brut » un bruit dont les mesures portent parfois une réduction. Fiches EXP-01, EXP-06 et EXP-08 : un seul capteur est simulé, pas plusieurs.
+- Indicateur d'équilibre, « Limites et lecture » : la note disait le bougé de la main « non simulé ». La photo le simule depuis la version 1.1.0 ; l'indicateur ne le compte pas, le bulletin le donne.
 
 ## [1.2.10] - 2026-12-27
 

@@ -367,7 +367,7 @@ const messages = {
   balanceNoiseUnknown: "bruit non mesuré",
   balanceClipped: "hautes lumières écrêtées au point visé",
   balanceNote:
-    "Sommets du triangle : ouverture en haut, vitesse en bas à gauche, ISO en bas à droite. Point au centre : rien ne dépasse les limites. Il part vers l'ISO quand le bruit dépasse, vers la vitesse quand le sujet visé laisse une traînée ; la profondeur de champ est indiquée sans jugement. Limites : flou acceptable égal à la diagonale du capteur divisée par 1500 (0,029 mm en plein format) ; rapport signal/bruit de 40:1 (excellent) et 10:1 (acceptable), pour une photo d'environ 21 cm de large vue à 25 cm. Bougé de la main non simulé.",
+    "Sommets du triangle : ouverture en haut, vitesse en bas à gauche, ISO en bas à droite. Point au centre : rien ne dépasse les limites. Il part vers l'ISO quand le bruit dépasse, vers la vitesse quand le sujet visé laisse une traînée ; la profondeur de champ est indiquée sans jugement. Limites : flou acceptable égal à la diagonale du capteur divisée par 1500 (0,029 mm en plein format) ; rapport signal/bruit de 40:1 (excellent) et 10:1 (acceptable), pour une photo d'environ 21 cm de large vue à 25 cm. Le bougé de la main n'est pas compté ici : le bulletin de la photo le donne.",
   and: " et ",
   loupe: "Loupe",
   problemError: "Erreur",
