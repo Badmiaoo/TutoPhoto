@@ -29,7 +29,7 @@ and one of the account the session posts with to which another account pushed, o
 touches `.claude/` or `.github/`: it is named and never treated. Another of that account is named
 with the commit judged here, the only one to check out: a later push may be anyone's. Another
 contributor's is named to be reviewed from its diff: nothing of its branch is checked out or run
-before the user's yes. Then come the open issues nobody is assigned to and no open pull request
+before the user's yes, or before the passing review of a trusted one's (skill `kit-maintaining`). Then come the open issues nobody is assigned to and no open pull request
 names: the oldest `quick-win`, else the oldest to size, alone, since a session takes one thing, else
 the oldest `medium`, else the oldest `complex`. An issue that GitHub says is blocked by an open
 issue is skipped, whatever its size, and listed as waiting for it. A NEEDS_INFO or a `complex` issue
@@ -630,7 +630,7 @@ def choose(claims: Claims) -> tuple[str, list[str]]:
         thing = f'#{found["number"]}'
         first = (f'Next: pull request #{found["number"]} "{found["title"]}" by '
                  f'{found["user"]["login"]}, branch {found["head"]["ref"]}')
-        first += (": review it from its diff, without checking out its branch before the user's yes."
+        first += (": review it from its diff, without checking out its branch before skill kit-maintaining allows it."
                   if _by_another(found) else f': check it out only at the commit {found["head"]["sha"]}.')
     else:
         listed, issues = _issues(pulls, claims)

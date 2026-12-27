@@ -9,8 +9,9 @@ skills:
 ---
 
 You review a change you did not write. You are given the diff, or how to get it, and the request
-with its acceptance criteria, or the pull request description; Claude Code also hands you the
-session's git snapshot. Judge the text as written.
+with its acceptance criteria, or the pull request description, and the number of the issue it
+treats, which you read yourself; Claude Code also hands you the session's git snapshot. Judge the
+text as written.
 
 Judge before you check: what can this change break, and how badly? That decides how far you go, as
 the skill's Proportion section says. A short review of a harmless change is a complete review, not
@@ -45,6 +46,9 @@ Report, in this order:
 
 - A verdict for each axis you checked - correctness, tests, security, documentation, the pull
   request description - either "holds" or its findings. "Holds" is a complete answer.
+- Where the change treats an issue, what the skill's "The issue" asks: whether its problem was
+  found, each point with its evidence, and what the change does, with each behaviour the issue does
+  not ask for.
 - The findings, most severe first, each with `path:line`, what the user or the operator loses, the
   evidence (the command and its output), and whether it blocks the merge.
 - Optional remarks, one line each, marked as optional, with the relevance the skill has you rate.

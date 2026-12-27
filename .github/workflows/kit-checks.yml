@@ -2,7 +2,8 @@ name: kit-checks
 
 # The checks every repository of the package shares, in one job: GitHub bills each job by the
 # minute it starts, so its checks cost what one costs. No check of the project plays here: a
-# session played them where the change was made, and this job reads the proof. The default branch
+# session played them where the change was made, and this job reads the proof; a contributor's,
+# with "full_for_contributors", plays in the workflow "full" names instead. The default branch
 # requires this job where the github module sets its ruleset.
 on:
   pull_request:
@@ -60,27 +61,36 @@ jobs:
           fi
           echo "v$version is new."
       # The list of what the change needs comes from the declaration of the base branch
-      # (.github/checks.json): a pull request does not change what it must play.
+      # (.github/checks.json): a pull request does not change what it must play. Where it declares
+      # "full_for_contributors", GitHub plays the checks of an author who is not the owner.
       - name: The checks the change needs were played
         id: proof
         if: ${{ !cancelled() }}
+        env:
+          CONTRIBUTOR: ${{ github.event.pull_request.user.login != github.repository_owner }}
         run: |
-          if ! python3 .claude/kit/checks.py verify --base "$BASE_SHA" --head "$HEAD_SHA" > "$RUNNER_TEMP/checks.log" 2>&1; then
+          contributor=()
+          if [ "$CONTRIBUTOR" = true ]; then contributor=(--contributor); fi
+          if ! python3 .claude/kit/checks.py verify --base "$BASE_SHA" --head "$HEAD_SHA" "${contributor[@]}" > "$RUNNER_TEMP/checks.log" 2>&1; then
             echo "::error title=checks::$(tr '\n' ' ' < "$RUNNER_TEMP/checks.log" | cut -c1-900)"
             exit 1
           fi
           cat "$RUNNER_TEMP/checks.log"
       # A major version plays the whole suite on a fresh runner, on the branch of the pull request.
       # Not without the proof of what a session plays: the suite would run on a change known to
-      # lack it. Not when the title or the description is edited: the code has not moved.
+      # lack it. Not when the title or the description is edited: the code has not moved. Not for a
+      # contributor's whose checks GitHub plays: the suite already runs on that pull request.
       - name: A major version launches the whole suite
         if: ${{ !cancelled() && steps.proof.outcome == 'success' && github.event.action != 'edited' }}
         env:
           GH_TOKEN: ${{ github.token }}
           HEAD_REF: ${{ github.event.pull_request.head.ref }}
+          CONTRIBUTOR: ${{ github.event.pull_request.user.login != github.repository_owner }}
         run: |
           set -euo pipefail
-          full=$(python3 .claude/kit/checks.py full --base "$BASE_SHA")
+          contributor=()
+          if [ "$CONTRIBUTOR" = true ]; then contributor=(--contributor); fi
+          full=$(python3 .claude/kit/checks.py full --base "$BASE_SHA" "${contributor[@]}")
           if [ -n "$full" ]; then
             gh workflow run "$full" --ref "$HEAD_REF"
             echo "::notice title=checks::A major version: $full is launched on $HEAD_REF."
