@@ -236,7 +236,7 @@ export class SceneFileError extends Error {
     readonly file: string,
     cause: unknown,
   ) {
-    super(`${file} : ${cause instanceof Error ? cause.message : String(cause ?? "échec du chargement")}`);
+    super(`${file}\u00a0: ${cause instanceof Error ? cause.message : String(cause ?? "échec du chargement")}`);
     this.name = "SceneFileError";
   }
 }
