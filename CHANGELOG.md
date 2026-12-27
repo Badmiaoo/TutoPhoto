@@ -12,7 +12,7 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
-## [1.2.8] - 2026-12-27
+## [1.2.9] - 2026-12-27
 
 Dans l'en-tête du simulateur, le bouton des défis dit ce qu'on photographie : « Défi portrait », « Défi groupe », « Défi chien », « Défi distance » ou « Défi selfie », au lieu de l'identifiant seul (« Défi SIT-05 » ; issue #295). Vérifié : deux tests rapides, la routine, et l'en-tête avec chacun des cinq défis à 320, 568, 768 et 1280 px de large, sans débordement ni changement de hauteur (Chromium ; ni Safari ni un vrai téléphone).
 
@@ -24,6 +24,14 @@ Dans l'en-tête du simulateur, le bouton des défis dit ce qu'on photographie : 
 ### Modifié
 
 - Routine : le nom du bouton et son infobulle, avec le défi SIT-06 puis sans défi, et le lien de la fiche MVT-02 sont contrôlés ; la mise en page sur téléphone se joue avec le nom le plus large, « Défi distance ».
+
+## [1.2.8] - 2026-12-27
+
+Le paquet claude-kit passe de la version 0.51.0 à la 0.52.0. Rien ne change pour qui utilise le simulateur.
+
+### Modifié
+
+- Seuls `.claude/kit/VERSION` et `.claude/kit/MANIFEST` changent.
 
 ## [1.2.7] - 2026-12-27
 
@@ -6466,6 +6474,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.2.9]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.2.8...v1.2.9
 [1.2.8]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.2.7...v1.2.8
 [1.2.7]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.2.6...v1.2.7
 [1.2.6]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.2.5...v1.2.6
