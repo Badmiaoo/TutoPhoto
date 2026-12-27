@@ -19,7 +19,9 @@ test("a number, or its placeholder, stays with its unit", () => {
   assert.equal(shown("ISO 100 (ISO 12232)"), "ISO_100 (ISO_12232)");
 });
 
-test("a mode, a zone or a drive speed keeps its letter", () => {
+test("a mode, a zone or a drive speed keeps its letters", () => {
+  assert.equal(shown("En Av et en Tv, le mode Av"), "En_Av et en_Tv, le mode_Av");
+  assert.equal(shown("Continu Lo, Continu Mid, Continu Hi ; en Lo"), "Continu_Lo, Continu_Mid, Continu_Hi\u202f; en_Lo");
   assert.equal(shown("(mode A) En M, en S ; Zone L, Continu H (étendu)"), "(mode_A) En_M, en_S\u202f; Zone_L, Continu_H (étendu)");
 });
 
@@ -36,6 +38,7 @@ test("what is no such group keeps its ordinary spaces", () => {
     "Zone AF",
     "Mode AF",
     "en AF-C",
+    "en Avant",
     "en A7",
     "ISO auto",
     "ISO AUTO Maximum",
@@ -51,8 +54,8 @@ test("a second pass changes nothing", () => {
 });
 
 test("no text of the three brands can split such a group", () => {
-  // Written apart from the conversion, on purpose: any digit or placeholder before a short unit, any lone capital.
-  const breakable = /[\d}] (?:[mcµ]?m|px|m?s|(?:d['’])?IL|Mio|vps|%)(?![\p{L}\p{N}'’])|ISO \d|EOS R?\d|Z 6|A7 III|(?:[Mm]odes?|[Ee]n|Zone|Continu) [A-Z](?![\p{L}\p{N}'’])/u;
+  // Written apart from the conversion, on purpose: any digit or placeholder before a short unit, any lone capital or short mode name.
+  const breakable = /[\d}] (?:[mcµ]?m|px|m?s|(?:d['’])?IL|Mio|vps|%)(?![\p{L}\p{N}'’])|ISO \d|EOS R?\d|Z 6|A7 III|(?:[Mm]odes?|[Ee]n|Zone|Continu) (?:[A-Z]|Av|Tv|Lo|Mid|Hi)(?![\p{L}\p{N}'’])/u;
   const left: string[] = [];
   let read = 0;
   for (const brand of ["canon", "nikon", "sony"] as const) {

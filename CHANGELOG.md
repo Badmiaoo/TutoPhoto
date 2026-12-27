@@ -14,7 +14,7 @@ Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré
 
 ## [1.2.3] - 2026-12-27
 
-Dans le simulateur, un nombre ne se sépare plus de son unité en fin de ligne, ni un nom de boîtier ou de mode en deux (« Z 6 », « EOS R50 », « 85 mm », « ISO 100 », « mode A » ; issue #298). Vérifié : des tests rapides, un contrôle nouveau de la routine, et la mise en page du panneau à cinq tailles de téléphone, de 320 à 568 px de large, la même qu'avant (Chromium ; ni Safari ni un vrai téléphone, essai T15).
+Dans le simulateur, un nombre ne se sépare plus de son unité en fin de ligne, ni un nom de boîtier ou de mode en deux (« Z 6 », « EOS R50 », « 85 mm », « ISO 100 », « mode A », « en Av » ; issue #298). Vérifié : des tests rapides, un contrôle nouveau de la routine, et la mise en page du panneau à cinq tailles de téléphone, de 320 à 568 px de large, la même qu'avant (Chromium ; ni Safari ni un vrai téléphone, essai T15).
 
 ### Corrigé
 
@@ -23,7 +23,7 @@ Dans le simulateur, un nombre ne se sépare plus de son unité en fin de ligne, 
 
 ### Ajouté
 
-- Routine : le contrôle « groupes insécables » lit tous les textes de la page, sur l'écran de revue, après un défi et sous les noms des trois marques. Sept tests rapides de la conversion, dont un lit toutes les clés de `texts.ts`.
+- Routine : le contrôle « groupes insécables » lit les textes de la page, sauf la fiche, les options des listes et les titres des crédits, sur l'écran de revue, après un défi et sous les noms des trois marques. Sept tests rapides de la conversion, dont un lit toutes les clés de `texts.ts`.
 
 ## [1.2.2] - 2026-12-27
 

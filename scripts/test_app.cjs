@@ -142,6 +142,8 @@
 //   sans la marque depuis la version 1.0.125 (un seul boîtier) ni la cadence de Continu L depuis la version 1.0.126, dans le même ordre, puis relus au chargement (fenêtres, boutons du boîtier, de la mise au point et du
 //   déclenchement, bouton « Infos ») ; pendant le chargement, rien n'est écrit dans ces trois clés (écritures comptées
 //   par un script posé avant lui) ;
+// - no group a line could split (issue #298) in the simulator's texts, with --photo on the review screen and after a challenge,
+//   and under the names of the three brands: a number and its unit, a camera name, a mode and its letters;
 // - l'activité LUM-02 (activites/LUM-02/) : la fiche y mène ; l'exemple « Grande fenêtre » (120 cm à 200 cm) donne une
 //   pénombre de 120 × 50 / 200 = 30 cm ; la bonne réponse à la première question est saluée ; pas de défilement horizontal ;
 //   source à 150 cm et à 20 cm : pénombre de 30 × 70 / 20 + 150 × 50 / 20 = 480 cm de haut, dite « au-delà du mur
@@ -1492,12 +1494,12 @@ async function checkFloatRender(browser, contextOptions, base, check, webgl1) {
 
 /**
  * Groups a line could split in the simulator's texts, shown or hidden, closed windows included (issue #298): a number and
- * its unit, « ISO 100 », a camera name, a mode and its letter, with an ordinary space. Left out: the fiche, the titles of
+ * its unit, « ISO 100 », a camera name, a mode and its letters, with an ordinary space. Left out: the fiche, the titles of
  * the credits, which are their authors', and the options of the lists, which never wrap.
  */
 async function checkGroups(page, check, when) {
   const read = await page.evaluate(() => {
-    const group = /[\d}] (?:[mcµ]?m|px|m?s|(?:d['’])?IL|Mio|vps|%)(?![\p{L}\p{N}'’])|ISO \d|EOS R?\d|Z 6|A7 III|(?:[Mm]odes?|[Ee]n|Zone|Continu) [A-Z](?![\p{L}\p{N}'’])/u;
+    const group = /[\d}] (?:[mcµ]?m|px|m?s|(?:d['’])?IL|Mio|vps|%)(?![\p{L}\p{N}'’])|ISO \d|EOS R?\d|Z 6|A7 III|(?:[Mm]odes?|[Ee]n|Zone|Continu) (?:[A-Z]|Av|Tv|Lo|Mid|Hi)(?![\p{L}\p{N}'’])/u;
     const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
     const left = [];
     let texts = 0;
@@ -5068,7 +5070,7 @@ async function runProfile(browser, name, base, say, report) {
             "noms affichés : ceux du Sony A6000 choisis dans la fenêtre, mémorisés, avec ce qui reste de l'EOS R50 dit comme tel (1.0.128)",
             /^A · /.test(sony.meter) &&
               /^AF-S · Zone · /.test(sony.badge) &&
-              sony.buttons === "AF-S · Zone | Continu Lo · 3\u00a0vps" &&
+              sony.buttons === "AF-S · Zone | Continu\u00a0Lo · 3\u00a0vps" &&
               sony.legends === "Mode mise au point | Entraînement | Sélecteur de mode | ISO AUTO Maximum" &&
               /cadences de l'EOS\u00a0R50, pas celles de l'A6000/.test(sony.note) &&
               savedSony === "sony",

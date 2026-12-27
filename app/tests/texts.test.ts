@@ -31,7 +31,7 @@ test("noms de Sony (version 1.0.128) : ceux du manuel de l'A6000, et ce qui rest
   );
   assert.deepEqual(
     [t("releaseTitle"), t("releaseSingle"), t("releaseCHX"), t("releaseCLShort"), t("maxIso"), t("detectionLegend")],
-    ["Entraînement", "Prise de vue unique", "Prise de vue en continu\u00a0: Hi", "Continu Lo", "ISO AUTO Maximum", "Sourire/Dét. visage"],
+    ["Entraînement", "Prise de vue unique", "Prise de vue en continu\u00a0: Hi", "Continu\u00a0Lo", "ISO AUTO Maximum", "Sourire/Dét. visage"],
   );
   // Sans équivalent sur l'A6000 : le nom de l'EOS R50, dit comme tel.
   assert.match(t("areaWideS"), /nom de l'EOS\u00a0R50, sans équivalent sur l'A6000/);
