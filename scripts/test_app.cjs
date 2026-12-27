@@ -47,6 +47,8 @@
 //   « Télécharger les ressources du simulateur » remplit sa barre et donne un bilan sans échec (version 0.3.51) ;
 // - une fiche (NET-01) s'affiche sans défilement horizontal, avec le bandeau de relecture tant qu'elle n'est pas
 //   listée dans data/relecture.yaml, et son bouton mène au simulateur ;
+// - aucune page construite ne garde une espace ordinaire avant « : », « ; », « ? », « ! » ni dans des guillemets
+//   (issue #296) ;
 // - le simulateur (simulateur/) a un lien vers l'accueil et son propre titre, « Simulateur · TutoPhoto » (INT-19,
 //   version 0.3.73) ;
 // - accessibilité, lue dans les attributs de la page et non dans l'arbre d'accessibilité (Sujet 38, version 0.4.7 ;
@@ -593,20 +595,20 @@ function blurDiameter(reference, photo, margin) {
   return curvature > 0 ? d0 + (0.25 * (left[1] - right[1])) / curvature : d0;
 }
 
+/** Pages HTML du site construit. */
+function htmlPages(root) {
+  return fs
+    .readdirSync(root, { recursive: true, withFileTypes: true })
+    .filter((entry) => entry.isFile() && entry.name.endsWith(".html"))
+    .map((entry) => path.join(entry.parentPath, entry.name));
+}
+
 /**
  * Liens internes des pages HTML du site construit : fichier visé présent, ancre portée par un seul élément de la
  * page visée (un identifiant en double fait viser le premier, peut-être masqué : INT-01, Sujet 13).
  */
 function checkLinks(root) {
-  const pages = [];
-  const walk = (dir) => {
-    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
-      const full = path.join(dir, entry.name);
-      if (entry.isDirectory()) walk(full);
-      else if (entry.name.endsWith(".html")) pages.push(full);
-    }
-  };
-  walk(root);
+  const pages = htmlPages(root);
   const broken = [];
   let links = 0;
   for (const file of pages) {
@@ -635,6 +637,41 @@ function checkLinks(root) {
   }];
 }
 
+/**
+ * Espaces ordinaires avant « : », « ; », « ? », « ! » ou dans des guillemets, dans le texte et les attributs lus de chaque
+ * page construite (issue #296) : une ligne pourrait y commencer par la ponctuation.
+ */
+async function checkSpaces(page, base, check) {
+  const urls = htmlPages(dist).map((file) => path.relative(dist, file).split(path.sep).join("/"));
+  await page.goto(`${base}/`);
+  const read = await page.evaluate(async (list) => {
+    const left = [];
+    let pages = 0;
+    for (const url of list) {
+      const response = await fetch(url);
+      if (!response.ok) continue;
+      const doc = new DOMParser().parseFromString(await response.text(), "text/html");
+      pages++;
+      doc.querySelectorAll("script, style").forEach((node) => node.remove());
+      const texts = [doc.documentElement.textContent];
+      for (const name of ["content", "aria-label", "title", "alt"]) {
+        doc.querySelectorAll(`[${name}]`).forEach((node) => texts.push(node.getAttribute(name)));
+      }
+      for (const text of texts) {
+        for (const m of text.matchAll(/\s[:;?!»]|«\s/g)) {
+          if (!/[\u00a0\u202f]/.test(m[0])) left.push(`${url} « ${text.slice(Math.max(0, m.index - 20), m.index + 10).trim()} »`);
+        }
+      }
+    }
+    return { pages, count: left.length, first: left.slice(0, 5) };
+  }, urls);
+  check(
+    "espaces de la ponctuation, toutes les pages",
+    read.pages === urls.length && read.pages > 0 && read.count === 0,
+    `${read.pages} page(s) lue(s) sur ${urls.length}, ${read.count} espace(s) ordinaire(s)${read.count ? ` : ${read.first.join(" ; ")}` : ""}`,
+  );
+}
+
 /** Fiche relue dans data/relecture.yaml (même forme de ligne que app/scripts/build-pages.mjs). */
 function isReviewed(id) {
   const text = fs.readFileSync(path.join(__dirname, "..", "data", "relecture.yaml"), "utf8");
@@ -644,6 +681,7 @@ function isReviewed(id) {
 /** Accueil et fiche, avant le simulateur. */
 async function checkPages(page, base, name, check) {
   const overflow = () => page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+  await checkSpaces(page, base, check);
   // Lecture de l'accueil : langue de la page, fiches listées, premier titre de porte, restes d'un choix de langue.
   const readHome = () =>
     page.evaluate(() => ({
@@ -681,7 +719,7 @@ async function checkPages(page, base, name, check) {
     .catch(() => ({ text: "", value: 0, errors: -1 }));
   check(
     "accueil : téléchargement des ressources du simulateur",
-    /^Téléchargé : \d+,\d Mio en .*, débit moyen \d+,\d Mbit\/s\./.test(prefetch.text) && prefetch.value === 100 && prefetch.errors === 0,
+    /^Téléchargé\u00a0: \d+,\d Mio en .*, débit moyen \d+,\d Mbit\/s\./.test(prefetch.text) && prefetch.value === 100 && prefetch.errors === 0,
     `${prefetch.text.slice(0, 90)} ; barre ${Math.round(prefetch.value)} % ; ${prefetch.errors} échec(s)`,
   );
   if (outDir) await page.screenshot({ path: path.join(outDir, `${name}-accueil.png`), fullPage: true });
@@ -1002,7 +1040,7 @@ async function checkMissingFile(browser, contextOptions, base, check) {
           .waitForFunction(() => document.querySelector("#status button") !== null, null, { timeout: 300000 })
           .catch(() => undefined);
         const text = await page.evaluate(() => document.getElementById("status").textContent);
-        const inConsole = logged.some((line) => line.includes(`${file} :`));
+        const inConsole = logged.some((line) => line.includes(`${file}\u00a0:`));
         const expected = `Un fichier de la scène n'a pas été reçu (élément concerné\u00a0: ${name}). Le viseur peut être incomplet, et les photos échouer. Vérifie ta connexion. Version du site\u00a0: `;
         check(
           `fichier non reçu (${name}) : le message nomme l'élément en français, sans chemin, avec « Recharger » ; le chemin est dans la console`,

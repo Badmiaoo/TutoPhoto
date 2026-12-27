@@ -335,8 +335,8 @@ export class SettingsStore {
     const next = { ...this.state } as Record<SettingKey, unknown>;
     const changed = new Set<SettingKey>();
     for (const [key, value] of Object.entries(changes) as [SettingKey, unknown][]) {
-      if (!Object.prototype.hasOwnProperty.call(SETTINGS, key)) throw new Error(`Réglage inconnu : ${key}`);
-      if (!SETTINGS[key].valid(value)) throw new Error(`Valeur refusée pour le réglage ${key} : ${JSON.stringify(value)}`);
+      if (!Object.prototype.hasOwnProperty.call(SETTINGS, key)) throw new Error(`Réglage inconnu\u00a0: ${key}`);
+      if (!SETTINGS[key].valid(value)) throw new Error(`Valeur refusée pour le réglage ${key}\u00a0: ${JSON.stringify(value)}`);
       if (next[key] === value) continue;
       next[key] = value;
       changed.add(key);

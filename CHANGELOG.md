@@ -12,7 +12,7 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
-## [1.2.5] - 2026-12-27
+## [1.2.6] - 2026-12-27
 
 En AF-S et en zone automatique, le repère de mise au point reste sur ce qui est mis au point quand on tourne le téléphone, change la focale ou ouvre la loupe (issue #299). Vérifié : quatre tests rapides et une étape nouvelle de la routine, en échec sur la version 1.2.2, réussie sur celle-ci, sur ordinateur et Pixel 7 émulé (Chromium ; ni Safari ni un vrai téléphone).
 
@@ -25,6 +25,19 @@ En AF-S et en zone automatique, le repère de mise au point reste sur ce qui est
 ### Ajouté
 
 - L'étape `repere-rotation`, sur les quatre profils : un point verrouillé loin du centre, la fenêtre tournée, la loupe ouverte, puis la focale changée.
+
+## [1.2.5] - 2026-12-27
+
+Sur l'accueil, les fiches et la page des licences, une ligne ne commence plus par « : », « ; », « ? », « ! » ou un guillemet fermant (issue #296). Vérifié : un contrôle nouveau lit les 184 pages construites, en échec sur l'ancienne construction (12 860 espaces ordinaires), réussi sur la nouvelle ; aucun débordement à 320 px de large sur l'accueil, les fiches et les licences (Chromium ; ni Safari ni un vrai téléphone, essai T15).
+
+### Corrigé
+
+- La construction des pages pose les espaces insécables de la ponctuation, avec la même fonction que le simulateur (`app/src/frenchSpaces.ts`) ; les fiches de `content/` gardent des espaces ordinaires.
+- Cinq messages techniques du simulateur (photo, fichier de la scène, réglages) prennent la même espace avant « : ».
+
+### Ajouté
+
+- Étape « pages » de la routine : le contrôle « espaces de la ponctuation, toutes les pages ». Trois tests rapides de la fonction des espaces.
 
 ## [1.2.4] - 2026-12-27
 
@@ -6431,6 +6444,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.2.6]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.2.5...v1.2.6
 [1.2.5]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.2.4...v1.2.5
 [1.2.4]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.2.3...v1.2.4
 [1.2.3]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.2.2...v1.2.3
