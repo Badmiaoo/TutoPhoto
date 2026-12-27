@@ -26,7 +26,7 @@ the user relaxes, in the session. Propose the replacement; the user writes it.
   using the skill `kit-reviewing-changes`; reread a one-file change that cannot break anything
   yourself.
 - Models by role: Opus analyses, plans and reviews; Sonnet executes a written plan; Haiku does small
-  tool tasks (searches, lookups, formatting). Under `opusplan`, the start model, plan mode is only
+  tool tasks. Under `opusplan`, the start model, plan mode is only
   for a new plan, one Sonnet can run alone: files, steps, decisions, checks.
 - The prompt cache lasts five minutes, or an hour where the setting asks for it: before handing back
   for a longer wait, propose `/compact` with what to keep.

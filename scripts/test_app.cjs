@@ -91,10 +91,11 @@
 //   l'affichage de diagnostic reste affiché sans cette ligne ;
 // - manifest of the scene cut (issue #293), in a context of its own, desktop profile only: the loading progress still
 //   gives the Mio received and their total, and the credits window the whole list, with the two links of each element;
-// - file not received (issue #289), in a context of its own, desktop profile only: one file of a model is cut, the
-//   message names the model in French, without any path, with « Recharger », and the console keeps the path; at the sizes
-//   of a phone, it leaves the folded triangle of the balance indicator reachable, and an unfolded block comes in front of
-//   it (issue #291);
+// - file not received (issues #289 and #292), desktop profile only, one context for each file cut, a model's and the
+//   background photo: the message names the thing in French, without any path, with « Recharger », and the console keeps
+//   the path; without the background photo, the viewfinder and a photo show a plain grey, not Babylon.js's checkerboard;
+//   at the sizes of a phone, the message leaves the folded triangle of the balance indicator reachable, and an unfolded
+//   block comes in front of it (issue #291);
 // - textures allégées (version 0.4.15), dans un contexte à part : ouvert avec « ?diagnostic=textures-legeres », le
 //   simulateur charge sa scène, l'affichage de diagnostic dit les textures allégées, de 30 à 150 Mio demandés (de
 //   200 à 600 Mio dans le témoin de l'affichage de diagnostic) et la limite du processeur graphique remise après le
@@ -120,9 +121,11 @@
 //   du cadre, et « Revenir au viseur » et « Enregistrer la photo » sont visibles sans le faire défiler ; à
 //   320 × 568 px (iPhone SE émulé), la vue de dessus dépliée reste dans le viseur, et un toucher de son bouton, que
 //   l'en-tête ne couvre pas, la replie (issue #285) ;
-//   à chacune des cinq tailles jouées en entier, la bande « Calcul de la photo… » tient dans la fenêtre et ne couvre
+//   sur un petit téléphone tenu à l'horizontale (568 × 320 et 640 × 360 px), les mêmes onze gestes, le cadre horizontal,
+//   le viseur plus large que le panneau et le déclencheur entier à l'écran (issue #287) ;
+//   à chacune des sept tailles où ces gestes sont joués, la bande « Calcul de la photo… » tient dans la fenêtre et ne couvre
 //   rien du viseur (issue #272), lue au départ d'un vrai calcul à 750 × 340 et 320 × 664 px, affichée à la main aux
-//   trois autres ; le même contrôle est fait sur la première photo de chaque profil ; avant le calcul, la bande n'est
+//   cinq autres ; le même contrôle est fait sur la première photo de chaque profil ; avant le calcul, la bande n'est
 //   pas affichée ;
 // - la fiche SIT-05 a un bouton « Jouer le défi » (simulateur/?defi=SIT-05), et le simulateur ouvert à l'adresse
 //   simulateur?defi=SIT-06, sans la barre finale, ajoute la barre, montre la progression du chargement et a le
@@ -914,72 +917,153 @@ async function checkMissingManifest(browser, contextOptions, base, check) {
   }
 }
 
+/** Unfolds the balance indicator while the scene loads; false when it stays folded, or when the failure came first. */
+async function unfoldWhileLoading(page) {
+  return page
+    .waitForFunction(
+      () => {
+        const balance = document.getElementById("balance");
+        if (balance.classList.contains("collapsed") && document.getElementById("balance-title").textContent) document.getElementById("balance-toggle").click();
+        return !balance.classList.contains("collapsed") && document.querySelector("#status button") === null;
+      },
+      null,
+      { timeout: 60000 },
+    )
+    .then(() => true, () => false);
+}
+
 /**
- * One file of a model cut (issue #289), in a context of its own: the message names the model in French, never the path,
- * which stays in the console. The page opens at the size of a phone, and the file is cut once the balance indicator is
- * unfolded: the message folds it. Then, at each size of FAILURE_SIZES, the message is off the folded triangle, and the
- * indicator, then the top view, unfold in front of it (issue #291).
+ * The failure message on a phone (issue #291): it folded the indicator unfolded before; then, at each size of
+ * FAILURE_SIZES, it is off the folded triangle, and the indicator, then the top view, unfold in front of it.
+ */
+async function checkPhoneMessage(page, check, unfolded) {
+  const folded = await page.evaluate(() => ["balance", "top-view"].every((id) => document.getElementById(id).classList.contains("collapsed")));
+  check(
+    "fichier non reçu, petit écran : l'indicateur d'équilibre, déplié pendant le chargement, se replie à l'arrivée du message (issue #291)",
+    unfolded && folded,
+    `${unfolded ? "déplié" : "jamais déplié"} avant la coupure, ${folded ? "replié" : "déplié"} après`,
+  );
+  const faults = [];
+  for (const [width, height] of FAILURE_SIZES) {
+    await page.setViewportSize({ width, height });
+    await page.waitForTimeout(500);
+    const found = await page.evaluate(failureLayout, height > 520 || width > 520);
+    faults.push(...found.map((fault) => `${width} × ${height} : ${fault}`));
+  }
+  check(
+    "fichier non reçu, petit écran : le message laisse le triangle de l'indicateur d'équilibre et « Recharger » touchables ; l'indicateur puis la vue de dessus se déplient devant lui, et se replient (issue #291)",
+    faults.length === 0,
+    faults.length ? faults.slice(0, 8).join(" ; ") : `${FAILURE_SIZES.length} tailles sans défaut`,
+  );
+}
+
+/**
+ * One file of the scene cut, each in a context of its own: the message names the thing in French, never the path, which
+ * stays in the console (issue #289). Without the background photo (issue #292), the top of the frame, where nothing but
+ * the background shows at the start, is a plain grey in the viewfinder and in a photo. The page without a model opens at
+ * the size of a phone, and its file is cut once the balance indicator is unfolded, for checkPhoneMessage (issue #291).
  */
 async function checkMissingFile(browser, contextOptions, base, check) {
-  const file = "dennis_posed_004/scene.bin";
-  const context = await browser.newContext({ ...contextOptions, viewport: { width: 390, height: 664 } });
-  try {
-    const page = await context.newPage();
-    const logged = [];
-    page.on("console", (message) => {
-      if (message.type() === "error") logged.push(message.text());
-    });
-    let cut;
-    const unfolded = new Promise((resolve) => (cut = resolve));
-    await page.route(`**/${file}`, async (route) => {
-      await unfolded;
-      await route.abort();
-    });
-    await page.goto(`${base}/simulateur/`);
-    const opened = await page
-      .waitForFunction(
-        () => {
-          const balance = document.getElementById("balance");
-          if (balance.classList.contains("collapsed") && document.getElementById("balance-title").textContent) document.getElementById("balance-toggle").click();
-          return !balance.classList.contains("collapsed") && document.querySelector("#status button") === null;
-        },
-        null,
-        { timeout: 60000 },
-      )
-      .then(() => true)
-      .catch(() => false);
-    cut();
-    await page
-      .waitForFunction(() => document.querySelector("#status button") !== null, null, { timeout: 300000 })
-      .catch(() => undefined);
-    const folded = await page.evaluate(() => ["balance", "top-view"].every((id) => document.getElementById(id).classList.contains("collapsed")));
-    const text = await page.evaluate(() => document.getElementById("status").textContent);
-    const inConsole = logged.some((line) => line.includes(`${file} :`));
-    check(
-      "fichier non reçu : le message nomme l'élément en français, sans chemin, avec « Recharger » ; le chemin est dans la console",
-      /^Un fichier de la scène n'a pas été reçu \(élément concerné\u00a0: Dennis\)\. Le viseur peut être incomplet, et les photos échouer\. Vérifie ta connexion\. Version du site\u00a0: \d+\.\d+\.\d+\. Recharger$/.test(text) && inConsole,
-      `« ${text} » ; chemin dans la console : ${inConsole ? "oui" : "non"}`,
+  const cases = [
+    { file: "dennis_posed_004/scene.bin", name: "Dennis", phone: true },
+    { file: "autumn_hockey/autumn_hockey.jpg", name: "le fond photo", backdrop: true },
+  ];
+  await Promise.all(
+    cases.map(async ({ file, name, backdrop, phone }) => {
+      const context = await browser.newContext(phone ? { ...contextOptions, viewport: { width: 390, height: 664 } } : contextOptions);
+      try {
+        const page = await context.newPage();
+        const logged = [];
+        page.on("console", (message) => {
+          if (message.type() === "error") logged.push(message.text());
+        });
+        let cut;
+        const ready = new Promise((resolve) => (cut = resolve));
+        await page.route(`**/${file}`, async (route) => {
+          await ready;
+          await route.abort();
+        });
+        if (!phone) cut(); // the page's load event waits for the background photo: held, it would never come
+        await page.goto(`${base}/simulateur/`);
+        const unfolded = phone && (await unfoldWhileLoading(page));
+        cut();
+        await page
+          .waitForFunction(() => document.querySelector("#status button") !== null, null, { timeout: 300000 })
+          .catch(() => undefined);
+        const text = await page.evaluate(() => document.getElementById("status").textContent);
+        const inConsole = logged.some((line) => line.includes(`${file} :`));
+        const expected = `Un fichier de la scène n'a pas été reçu (élément concerné\u00a0: ${name}). Le viseur peut être incomplet, et les photos échouer. Vérifie ta connexion. Version du site\u00a0: `;
+        check(
+          `fichier non reçu (${name}) : le message nomme l'élément en français, sans chemin, avec « Recharger » ; le chemin est dans la console`,
+          text.startsWith(expected) && /^\d+\.\d+\.\d+\. Recharger$/.test(text.slice(expected.length)) && inConsole,
+          `« ${text} » ; chemin dans la console : ${inConsole ? "oui" : "non"}`,
+        );
+        if (backdrop) await checkPlainBackdrop(page, check);
+        if (phone) await checkPhoneMessage(page, check, unfolded);
+      } finally {
+        await context.close();
+      }
+    }),
+  );
+}
+
+/**
+ * Mean colour of 8 × 2 cells at the top of the frame (5 to 95 % of its width, 2 to 12 % of its height), in the
+ * viewfinder then in a photo. Expected: 18 % grey in linear light (PLAIN_BACKDROP, app/src/scene.ts) at the −1/6 EV of
+ * the starting settings, 255 × (0.18 × 2^(−1/6))^(1/2.2) ≈ 111, within 5.
+ */
+async function checkPlainBackdrop(page, check) {
+  const cells = (fromPhoto) =>
+    page.evaluate(
+      (fromPhoto) =>
+        new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(() => {
+          const source = document.getElementById(fromPhoto ? "review-image" : "scene");
+          const copy = document.createElement("canvas");
+          copy.width = fromPhoto ? source.naturalWidth : source.width;
+          copy.height = fromPhoto ? source.naturalHeight : source.height;
+          const g = copy.getContext("2d");
+          g.drawImage(source, 0, 0);
+          let area = { left: 0, top: 0, width: copy.width, height: copy.height };
+          if (!fromPhoto) {
+            const frame = document.getElementById("frame").getBoundingClientRect();
+            const box = source.getBoundingClientRect();
+            const sx = copy.width / box.width;
+            const sy = copy.height / box.height;
+            area = { left: (frame.left - box.left) * sx, top: (frame.top - box.top) * sy, width: frame.width * sx, height: frame.height * sy };
+          }
+          const w = Math.floor((0.9 * area.width) / 8);
+          const h = Math.floor((0.1 * area.height) / 2);
+          const means = [];
+          for (let row = 0; row < 2; row++) {
+            for (let column = 0; column < 8; column++) {
+              const x = Math.round(area.left + 0.05 * area.width + column * w);
+              const y = Math.round(area.top + 0.02 * area.height + row * h);
+              const d = g.getImageData(x, y, w, h).data;
+              const sums = [0, 0, 0];
+              for (let i = 0; i < d.length; i += 4) for (let c = 0; c < 3; c++) sums[c] += d[i + c];
+              means.push(sums.map((v) => Math.round((4 * v) / d.length)));
+            }
+          }
+          resolve(means);
+        }))),
+      fromPhoto,
     );
-    check(
-      "fichier non reçu, petit écran : l'indicateur d'équilibre, déplié pendant le chargement, se replie à l'arrivée du message (issue #291)",
-      opened && folded,
-      `${opened ? "déplié" : "jamais déplié"} avant la coupure, ${folded ? "replié" : "déplié"} après`,
-    );
-    const faults = [];
-    for (const [width, height] of FAILURE_SIZES) {
-      await page.setViewportSize({ width, height });
-      await page.waitForTimeout(500);
-      const found = await page.evaluate(failureLayout, height > 520 || width > 520);
-      faults.push(...found.map((fault) => `${width} × ${height} : ${fault}`));
-    }
-    check(
-      "fichier non reçu, petit écran : le message laisse le triangle de l'indicateur d'équilibre et « Recharger » touchables ; l'indicateur puis la vue de dessus se déplient devant lui, et se replient (issue #291)",
-      faults.length === 0,
-      faults.length ? faults.slice(0, 8).join(" ; ") : `${FAILURE_SIZES.length} tailles sans défaut`,
-    );
-  } finally {
-    await context.close();
-  }
+  const plain = (means) => means.every((mean) => mean.every((v) => Math.abs(v - 111) <= 5));
+  const tell = (means) => [...new Set(means.map((mean) => mean.join(", ")))].join(" | ");
+  await page.waitForLoadState("networkidle", { timeout: 300000 });
+  let means = await cells(false);
+  for (const end = Date.now() + 30000; !plain(means) && Date.now() < end; means = await cells(false)) await page.waitForTimeout(1000);
+  check("fond photo non reçu : le viseur montre un gris uni, sans damier", plain(means), `R, V, B des 16 cases : ${tell(means)}`);
+  await page.evaluate(() => document.getElementById("shutter-button").click());
+  const taken = await page
+    .waitForFunction(
+      () => !document.getElementById("review").hidden && document.getElementById("progress").hidden && document.getElementById("review-image").complete && document.getElementById("review-image").naturalWidth > 0,
+      null,
+      { timeout: 600000 },
+    )
+    .then(() => true, () => false);
+  const photo = taken ? await cells(true) : [];
+  check("fond photo non reçu : la photo se prend, sur le même gris uni", taken && plain(photo), taken ? `R, V, B des 16 cases : ${tell(photo)}` : "aucune photo");
 }
 
 /**
@@ -1402,10 +1486,10 @@ async function checkFloatRender(browser, contextOptions, base, check, webgl1) {
 
 // Mise en page sur téléphone (Sujet 42, version 0.4.10 ; constats INT-04, INT-12, INT-03, INT-11, INT-17, INT-20 et
 // INT-14 de l'audit). Un contexte à part, ouvert par le profil iphone : le simulateur chargé téléphone tenu à
-// l'horizontale (iPhone 14 émulé, 750 × 340 px), puis la même page à 390 × 664 px (tenu droit), 412 × 839 px (taille du
-// Pixel 7 émulé), 600 × 960 px et 320 × 664 px. À chacune de ces tailles, des gestes qui changent les textes de
+// l'horizontale (iPhone 14 émulé, 750 × 340 px), puis la même page à 568 × 320 (iPhone SE émulé) et 640 × 360 px, encore
+// à l'horizontale, à 390 × 664 px (tenu droit), 412 × 839 px (taille du Pixel 7 émulé), 600 × 960 px et 320 × 664 px. À chacune de ces tailles, des gestes qui changent les textes de
 // l'en-tête et du panneau, puis leur retour : le viseur, le cadre et le déclencheur ne doivent pas bouger, aucun
-// libellé ne doit être coupé, les pastilles doivent rester dans le viseur et hors du bloc « Vue de dessus ». Puis les
+// libellé ne doit être coupé, aucun bouton du panneau n'en couvre un autre, les pastilles doivent rester dans le viseur et hors du bloc « Vue de dessus ». Puis les
 // fenêtres, l'écran de revue et, à 320 × 568 px, le bouton « Vue de dessus ».
 // Le chargement à l'horizontale vérifie aussi ce qu'un téléphone tenu ainsi montre au départ ; la page tournée ensuite
 // garde la vue de dessus et l'indicateur d'équilibre comme ils étaient, comme un vrai téléphone qu'on tourne.
@@ -1477,6 +1561,11 @@ function layoutState() {
   for (const e of document.querySelectorAll("#camera-panel button, .bar a, .bar button")) {
     if (e.offsetParent && (e.scrollHeight > e.clientHeight + 1 || e.scrollWidth > e.clientWidth + 1)) faults.push(`libellé coupé : « ${e.textContent} »`);
   }
+  // Two buttons of the panel one over the other: a dial wider than its column (issue #287).
+  const buttons = [...document.querySelectorAll("#camera-panel button")].map((e) => ({ name: e.getAttribute("aria-label") || e.textContent, ...box(e) }));
+  buttons.forEach((a, i) => {
+    for (const b of buttons.slice(i + 1)) if (meets(a, b)) faults.push(`boutons l'un sur l'autre : « ${a.name} » et « ${b.name} »`);
+  });
   for (const id of ["preview-badge", "af-badge", "loupe-badge"]) {
     const e = document.getElementById(id);
     if (e.hidden) continue;
@@ -1729,6 +1818,18 @@ async function checkPhoneLayout(browser, base, check) {
     await cycle("à l'horizontale (750 × 340)");
     await overlays("à l'horizontale (750 × 340)");
     await review("à l'horizontale (750 × 340)");
+    // Small phones held sideways (issue #287): the panel took more than half of the width, the frame was vertical and, at
+    // 320 px of height, the shutter button was cut (cycle() reads that it is whole on the screen).
+    for (const [width, height] of [[568, 320], [640, 360]]) {
+      const label = `à l'horizontale (${width} × ${height})`;
+      await page.setViewportSize({ width, height });
+      await framePlaced();
+      await page.waitForTimeout(400);
+      const first = await cycle(label);
+      check(`${label} : cadre horizontal, viseur plus large que le panneau (issue #287)`, first.frameW > first.frameH && first.mainW > width / 2, `cadre de ${first.frame} px, viseur de ${Math.round(first.mainW)} px de large sur ${width}`);
+      await page.evaluate(readBand, false);
+      await checkBand(page, check, `${label} : `);
+    }
     for (const [width, height, label] of [[390, 664, "droit (390 × 664)"], [412, 839, "droit (412 × 839)"], [600, 960, "droit (600 × 960)"], [320, 664, "droit (320 × 664)"]]) {
       await page.setViewportSize({ width, height });
       await framePlaced();

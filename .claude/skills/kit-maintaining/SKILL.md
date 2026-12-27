@@ -40,8 +40,28 @@ You coordinate this chain. Working sessions left before its stop: <left>.
 
 You are also a coordinator where the instruction has no role line, or where the user called this
 skill. A coordinator follows "The next session" of `.claude/reference/sessions.md` and nothing else
-in this skill: no queue and no claim, but for the count, the list and the keep that section gives it.
+in this skill but "The variable of the environments", where the user called it: no queue and no claim, but for the count, the list and the keep that section gives it.
 Without the tool `create_session`, treat one thing yourself, with no report, and stop.
+
+## The variable of the environments
+
+Only the session in which the user called this skill does this, at each call they type there, before
+the round or the queue that follows. The plugin `security-guidance` of the user's account has Opus
+review their code, on their usage, wherever `ENABLE_CODE_SECURITY_REVIEW` is not `0`. The `env` block
+of the settings sets it, but not in a Project thread, nor in a session with several repositories: each
+cloud environment has to hold it too. Finding it in this session therefore says nothing of the
+environment.
+
+1. Call `list_environments` with `limit` 100, then `get_environment` with the `environment_id` of each
+   one that is `active` and of kind `anthropic_cloud`. `environment_variable_names` lists the names it
+   holds, never their values, and is `null` where it holds none.
+2. Tell the user each environment that lacks it, by its name, with the line to add,
+   `ENABLE_CODE_SECURITY_REVIEW=0`, and where: the environment selector of a new session on
+   claude.ai/code, the settings icon at the right of the environment's row, **Environment variables**,
+   **Save changes**. Where none lacks it, say so in one line, and that no tool shows its value.
+
+Change no environment yourself. Then go on, without waiting for an answer: this holds back no round
+and no queue. A tool that is absent or a call that fails: say that the check was not made, and go on.
 
 ## What comes next
 
@@ -132,9 +152,10 @@ contributor: an older one there lacks `--wait` or `--keep`, and its release leav
   squash once CI is green on its last commit, without asking the user. This call is the request
   `CLAUDE.md` wants before a weakness is fixed. A fix that needs a choice still goes to them.
 - On a pull request of another contributor whose branch is in the repository: reviewing it,
-  requesting changes, withdrawing your own request once it is answered and, once the user said yes
-  in this session to merging that one, bringing its branch up to date, pushing it and merging it
-  with a squash once CI is green.
+  posting that review, requesting changes, withdrawing your own request once it is answered and,
+  once the user said yes in this session to merging that one, or for a trusted contributor's that
+  `.claude/reference/github.md` lets merge unasked, bringing its branch up to date, pushing it and
+  merging it with a squash once CI is green.
 - On a ready pull request opened by the account you post with, one that a former session left or
   that the user opened by hand: reviewing it, bringing its branch up to date, fixing it there,
   pushing it, and merging it with a squash once the review does not block and CI is green.
@@ -203,19 +224,26 @@ of it, merge nothing, and put it to the user. What still blocks or stays open af
 that needs a choice of the user, goes to them ("What waits
 for the user").
 
-Another contributor's is reviewed from its diff. Before the user's yes to merging it (step 3), do
-not check out its branch and run nothing it holds, its tests included: the hooks of this session are
+Another contributor's is reviewed from its diff. Before the user's yes to merging it (step 3), or
+before the passing review of a trusted contributor's (`.claude/reference/github.md`, "A
+contributor's pull request"), do not check out its branch and run nothing it holds, its tests included: the hooks of this session are
 the scripts of its checkout, and would become those of that branch. Stay on the updated checkout
 ("What comes next") and follow the steps below, with these changes:
 
 - Step 1: where `git rev-parse --is-shallow-repository` says `true`, run
   `git fetch --unshallow origin`. Then run `git fetch origin pull/<number>/head` and
   `git rev-parse FETCH_HEAD`, which gives `<head>`: it replaces `HEAD` in the commands of a
-  re-review. Tell the reviewer that the branch is not checked out and, on a first review, to read
+  re-review. Tell the reviewer that the branch is not checked out and to read
   `git diff origin/<default branch>...<head>`.
-- Step 3: say in your question that its checks are not played yet, and that they run its code. On
-  the yes, run `git fetch origin '<branch>'`. Where `git rev-parse FETCH_HEAD` still gives `<head>`,
-  run `git switch '<branch>'` and go on; else review what was pushed since, then ask again.
+- Step 3: say in your question that its checks are not played yet, and that they run its code.
+  Where GitHub plays them (step 3 below), say instead that, on a yes, this session checks out its branch
+  and runs the hooks and scripts it holds; and, where the pull request changes `.github/` or a script
+  the workflow `full` names runs, that GitHub's run is its own version's and proves nothing alone.
+  On the yes, run `git fetch origin '<branch>'`. Where
+  `git rev-parse FETCH_HEAD` still gives `<head>`, run `git switch '<branch>'` and go on; else
+  review what was pushed since, then ask again.
+- A trusted contributor's that needs no yes (step 3): once its review passes, check out its branch
+  the same way, at `<head>` only.
 - Step 5: once the branch is pushed, go back to the updated checkout before `--wait` and the merge:
   the merge guard is then the default branch's, not one the pull request can change.
 
@@ -224,8 +252,8 @@ the scripts of its checkout, and would become those of that branch. Stay on the 
    line. Then list the requests for changes that sessions made on it, those whose `user` is the
    account you post with (`gh api user --jq .login`):
    `gh api --paginate repos/{owner}/{repo}/pulls/<number>/reviews --jq '.[] | select((.state | IN("CHANGES_REQUESTED", "DISMISSED")) and ((.body // "") | contains("<!-- kit-maintaining -->"))) | {id, user: .user.login, state, commit_id, submitted_at, body}'`.
-   - None: have the `kit-reviewer` subagent review it, from its description and its diff (skill
-     `kit-reviewing-changes`).
+   - None: have the `kit-reviewer` subagent review it, from its description, its diff and the
+     issue it closes (skill `kit-reviewing-changes`).
    - One or two: it comes back, for re-review 1 or 2 (same skill, "After the report"). Give the
      reviewer that number, the `body` of the last request, what was answered since, on the pull
      request and on its lines, and what was pushed since its `commit_id`:
@@ -234,29 +262,40 @@ the scripts of its checkout, and would become those of that branch. Stay on the 
      first. Where git does not know that commit, the author rewrote the branch: run
      `git fetch origin <commit_id>`, then
      `git range-diff --creation-factor=100 origin/<default branch> <commit_id> HEAD` instead.
+     On another contributor's, the reviewer also answers "The issue" of that skill again, from the
+     whole diff: the review you post says all of it.
    - Three or more: start no review and ask the user ("What waits for the user").
 2. A finding blocks, or a point of the review stays open after its pass at `max`: write the
    review in a file, friendly and in English: `@<author>` first, each blocking finding with its
-   evidence and what would lift it, each open point with what would settle it, the marker last.
+   evidence and what would lift it, each open point with what would settle it, the marker last. On
+   another contributor's, it also says of the issue what "A contributor's pull request" of
+   `.claude/reference/github.md` asks of a posted review.
    Post it with
    `gh api repos/{owner}/{repo}/pulls/<number>/reviews -f event=REQUEST_CHANGES -F body=@<file>`.
    The queue skips the pull request until its author pushes or answers.
    After re-review 2, post nothing: what still blocks or stays open goes to the user, with both
    attempts ("What waits for the user").
-3. Nothing blocks and no point stays open. Another contributor's is merged only on the user's yes:
-   hold it with `--wait` and ask them in the session ("What waits for the user"), with its link,
-   its author and what the review found. Their yes covers this pull request at the commit you
+3. Nothing blocks and no point stays open. On another contributor's, post the review as
+   `.claude/reference/github.md` says under "A contributor's pull request", its marker line before
+   yours, once what that section leaves to the user is answered. A trusted contributor's whose
+   author, branch and files meet that section needs no yes once that review is posted. Any other
+   contributor's is merged only on the user's yes: hold it with `--wait` and ask them in the session
+   ("What waits for the user"), with its link, its author and what the review found. Their yes covers this pull request at the commit you
    reviewed: review what its author pushed since, then ask again. On a no, `--keep` it. Before a
    yes, push nothing on it. Then, as for your own, run `python3 .claude/kit/catch-up.py`, which
    merges the default branch and gives the pull request its new version. Of the lines of
    `docs/STATE.md` it prints, put back only what still holds. Play the checks
-   (`python3 .claude/kit/checks.py run`) and push.
+   (`python3 .claude/kit/checks.py run`) and push. But on another contributor's whose author is
+   not the repository's owner, where the default branch's `.github/checks.json` declares
+   `full_for_contributors`, push without playing them: GitHub's run of the workflow `full` names,
+   on the last commit, is what proves them. It must have passed: a skipped run is no pass.
 4. Withdraw each request for changes of yours that the author answered:
    `gh api -X PUT repos/{owner}/{repo}/pulls/<number>/reviews/<id>/dismissals -f message="Fixed in <sha>." -f event=DISMISS`.
 5. Merge once CI is green on the last commit, as skill `kit-opening-pull-requests` says for your
-   own pull request, from step 4 of its "Merging, in a cloud session". The merge guard asks the
-   user again about another contributor's: hold it with `--wait` before that call, since the
-   answer can outlast a claim.
+   own pull request, from step 4 of its "Merging, in a cloud session". On a contributor's that the
+   push of step 3 moved, post the review again first, as that section says. The merge guard asks the user about another
+   contributor's that it does not let through: hold it with `--wait` before that call where it may,
+   since the answer can outlast a claim.
 
 On another contributor's pull request, a conflict `catch-up.py` cannot settle, a changelog to which
 the branch does not add one section, at its head, and a check that fails once the branch is up to
@@ -276,6 +315,8 @@ date, are findings that block: say them as in step 2, settle none by hand and pu
   To change a size later, read the issue's labels and send them all back in one call, the new size
   in the place of the old: `gh api -X PUT repos/{owner}/{repo}/issues/<number>/labels -f "labels[]=medium"`,
   with one more `-f "labels[]=<label>"` for each other label it has. PUT drops those you leave out.
+- Before you treat one, check that its problem exists on the default branch. Where it does not,
+  treat nothing and ask the user ("What waits for the user").
 - Unclear, or one that skill `kit-writing-issues` would not file, such as a gap of a guard that no
   session met: comment what is missing, in the language of the issue, and label it `needs-info`. Once
   its author answers, the queue gives it back: give it its size, and leave `needs-info` on it. Where

@@ -12,15 +12,48 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
-## [1.1.44] - 2026-12-27
+## [1.1.47] - 2026-12-27
 
 Fichier de la scène non reçu, sur téléphone : le message laisse libre le triangle replié de l'indicateur d'équilibre (issue #291). Vérifié : deux tests rapides et l'étape « fichier non reçu » de la routine, à six tailles de téléphone, en échec sur la version 1.1.42 (Chromium ; ni Safari ni un vrai téléphone).
 
 ### Corrigé
 
-- Dans une fenêtre de 700 px de large ou de 500 px de haut au plus, le message d'échec commence à droite du triangle, qu'il couvrait jusqu'au rechargement de la page : il y est jusqu'à 64 px plus étroit, et plus haut d'une à deux lignes le plus souvent, de quatre environ à 568 × 320. La hauteur du viseur ne change pas. Dans un viseur trop bas pour le texte (87 px à 360 × 512), le texte défile et « Recharger » reste en vue.
+- Dans une fenêtre de 700 px de large ou de 500 px de haut au plus, le message d'échec commence à droite du triangle, qu'il couvrait jusqu'au rechargement de la page : il y est jusqu'à 64 px plus étroit, et plus haut de deux lignes au plus, aux huit tailles mesurées. La hauteur du viseur ne change pas. Dans un viseur trop bas pour le texte (87 px à 360 × 512), le texte défile et « Recharger » reste en vue.
 - L'indicateur d'équilibre et la vue de dessus s'y déplient devant le message, sur un fond opaque, et il revient quand on les replie. Un bloc déplié se replie à l'arrivée du message, pour ne pas le cacher.
 - Le message de l'affichage interrompu (contexte WebGL perdu) reçoit la même correction.
+
+## [1.1.46] - 2026-12-27
+
+Petit téléphone tenu à l'horizontale : le cadre du viseur est de nouveau plus large que haut, et le déclencheur se voit sans faire défiler le panneau (issue #287).
+
+### Corrigé
+
+- `app/src/style.css` : à droite du viseur, le panneau va de 17 à 20rem selon la largeur de la fenêtre (20rem avant), ses rangées sont resserrées et le déclencheur partage la ligne de la loupe. À 568 × 320 px (iPhone SE émulé), le cadre passe de 189 × 283 px, vertical, à 296 × 198 px, et le bas du déclencheur de 329 à 309 px ; à 640 × 360 px, le cadre passe de 216 × 323 à 365 × 244 px. La nouvelle disposition des boutons vaut pour tous les téléphones tenus à l'horizontale ; tenu droit, rien ne change.
+- Le déclencheur demande encore de faire défiler le panneau dans une fenêtre de moins de 309 px de haut, et à 568 × 320 px dès que le navigateur agrandit le texte (essayé à 17 px au lieu de 16) ; le cadre y redevient alors vertical.
+
+### Ajouté
+
+- Routine, mise en page sur téléphone (profil iphone) : les deux tailles de l'issue, avec le sens du cadre, le déclencheur à l'écran et la bande de calcul ; à toutes les tailles, aucun bouton du panneau n'en couvre un autre. L'essai T27 demande si le déclencheur se voit sur un vrai téléphone, barres du navigateur affichées.
+
+## [1.1.45] - 2026-12-27
+
+Photo de fond non reçue : le parc est remplacé par un gris uni, et non plus par un damier rouge et noir (issue #292). Vérifié : l'étape « fichier non reçu » de la routine, qui échoue sans la correction, dans le viseur et sur une photo.
+
+### Corrigé
+
+- `app/src/scene.ts` : Babylon.js met de lui-même un damier à la place d'une image non reçue ; le simulateur le retire. Le gris est à 18 % en lumière linéaire, le niveau moyen que vise une exposition automatique : il s'éclaircit et s'assombrit avec les réglages, comme la photo du parc. La nuance est un choix de TutoPhoto. Le message et « Recharger » ne changent pas.
+
+## [1.1.44] - 2026-12-27
+
+Le paquet claude-kit passe de la version 0.45.0 à la 0.50.1. Rien ne change pour qui utilise le simulateur.
+
+### Modifié
+
+- Le paquet déclare le plugin `security-guidance` en mode gratuit : il avertit Claude devant un motif dangereux ou le commit d'une clé, et aucun modèle ne relit le code. La variable `ENABLE_CODE_SECURITY_REVIEW=0` est aussi à mettre dans les environnements cloud, et `/kit-maintaining` vérifie à chaque appel qu'elle y est.
+- Une session cloud fusionne sans le demander la pull request d'un contributeur de confiance (`trusted_contributors`), après une relecture contre son issue.
+- GitHub peut jouer les tests de la pull request d'un contributeur (`full_for_contributors`), et `checks.py red` dit si les tests d'un changement passent sans lui.
+- Sur un dépôt personnel qui déclare des collaborateurs, `github.py apply` pose un second ruleset, `Main updates`. La fusion du paquet ne change aucun réglage.
+- Une session joue toute la suite une seule fois, après le retour de la dernière relecture.
 
 ## [1.1.43] - 2026-12-26
 
@@ -6322,6 +6355,9 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.1.47]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.46...v1.1.47
+[1.1.46]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.45...v1.1.46
+[1.1.45]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.44...v1.1.45
 [1.1.44]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.43...v1.1.44
 [1.1.43]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.42...v1.1.43
 [1.1.42]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.41...v1.1.42
