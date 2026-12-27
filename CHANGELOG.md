@@ -14,7 +14,7 @@ Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré
 
 ## [1.2.6] - 2026-12-27
 
-Dans le viseur et sur la photo, le bruit de deux pixels voisins n'est plus lié (issue #303) : le grain garde la même force. Vérifié : un test rapide nouveau, en échec sur l'ancien calcul, et une mesure dans le viseur du site construit, où la moyenne de 2 × 2 pixels garde de 0,499 à 0,502 du bruit d'un pixel, au lieu de 0,517 à 0,519 (0,500 attendu ; Chromium en rendu logiciel, pas de vraie carte graphique ; la photo n'a pas été mesurée).
+Dans le viseur, et dans le calcul de la photo, le bruit de deux pixels voisins n'est plus lié (issue #303) : le grain garde la même force. Sur la photo affichée, le JPEG adoucit encore le grain et lie des pixels voisins (issue #302). Vérifié : un test rapide nouveau, en échec sur l'ancien calcul, et une mesure dans le viseur du site construit, où la moyenne de 2 × 2 pixels garde de 0,499 à 0,502 du bruit d'un pixel, au lieu de 0,517 à 0,519 (0,500 attendu ; Chromium en rendu logiciel, pas de vraie carte graphique ; la photo n'a pas été mesurée).
 
 ### Corrigé
 
