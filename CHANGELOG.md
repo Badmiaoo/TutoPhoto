@@ -12,7 +12,7 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
-## [1.2.3] - 2026-12-27
+## [1.2.4] - 2026-12-27
 
 Sur l'accueil, les fiches et la page des licences, une ligne ne commence plus par « : », « ; », « ? », « ! » ou un guillemet fermant (issue #296). Vérifié : un contrôle nouveau lit les 184 pages construites, en échec sur l'ancienne construction (12 860 espaces ordinaires), réussi sur la nouvelle ; aucun débordement à 320 px de large sur l'accueil, les fiches et les licences (Chromium ; ni Safari ni un vrai téléphone, essai T15).
 
@@ -24,6 +24,18 @@ Sur l'accueil, les fiches et la page des licences, une ligne ne commence plus pa
 ### Ajouté
 
 - Étape « pages » de la routine : le contrôle « espaces de la ponctuation, toutes les pages ». Trois tests rapides de la fonction des espaces.
+
+## [1.2.3] - 2026-12-27
+
+La couverture ne compte plus une section faite seulement de balisage que la construction des pages refuse (issue #300). Rien ne change sur le site, et les comptes du dépôt restent les mêmes. Vérifié : un test rapide, en échec avant la correction ; la sortie de `scripts/coverage.py` sur le dépôt, identique avant et après.
+
+### Corrigé
+
+- `scripts/coverage.py` : une section dont aucune ligne ne donne de texte (un titre de niveau 3, « **** », une puce sans texte…) ne fait plus compter une brique, ni une situation comme rédigée. Une section qui mêle du texte et une ligne refusée compte toujours, alors que la construction s'arrête (`docs/contenus.md`).
+
+### Ajouté
+
+- `app/tests/coverage.test.ts` : les mêmes fiches, lues par la construction des pages et par `scripts/coverage.py`, donnent le même résultat. `npm test` demande donc aussi `python3` et les paquets de `requirements.txt`.
 
 ## [1.2.2] - 2026-12-27
 
@@ -6405,6 +6417,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.2.4]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.2.3...v1.2.4
 [1.2.3]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.2.2...v1.2.3
 [1.2.2]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.2.1...v1.2.2
 [1.2.1]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.2.0...v1.2.1
