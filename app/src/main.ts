@@ -2,7 +2,7 @@ import "./style.css";
 import { Engine } from "@babylonjs/core/Engines/engine";
 import { createScene, SceneFileError } from "./scene";
 import { whenSceneReady } from "./camera/photo";
-import { loadManifest, renderCodeCredits, renderCredits, renderCreditsUnavailable, renderVersion } from "./credits";
+import { SCENE_MANIFEST, renderCodeCredits, renderCredits, renderVersion } from "./credits";
 import { CameraPanel } from "./ui/cameraPanel";
 import { Shutter } from "./ui/shutter";
 import { DOME_RADIUS, EYE_HEIGHT } from "./scene";
@@ -49,8 +49,6 @@ const status = element<HTMLParagraphElement>("status");
 const statusMessage = element<HTMLSpanElement>("status-message");
 const statusDetail = element<HTMLSpanElement>("status-detail");
 const diagnostic = element<HTMLParagraphElement>("diagnostic");
-// Le simulateur est sous simulateur/ depuis la version 0.3.46 : la scène est un dossier plus haut.
-const manifest = loadManifest("../scenes/parc/scene.json");
 
 /** Densité maximale de calcul du viseur, en pixels calculés par pixel CSS (version 0.3.53, choix de Julien). */
 const MAX_DEVICE_RATIO = 2;
@@ -59,7 +57,15 @@ const MAX_DEVICE_RATIO = 2;
 // distinguer un réseau lent, un fichier bloqué ou une scène reçue mais pas prête (chargement sans fin signalé par
 // Julien le 11 novembre 2026). Un fichier compte comme reçu quand le navigateur l'a reçu, d'après la Resource Timing
 // API (performance.getEntriesByType("resource"), voir isReceived()) ; sa taille est celle du manifeste.
-let sceneFiles: { path: string; bytes: number }[] = [];
+// Les textes de licence du manifeste (license.txt) ne sont pas chargés par la scène : comptés, ils restaient « en
+// attente » pour toujours, et « préparation » ne s'affichait jamais (corrigé en version 0.3.55 ; constaté dans
+// Chromium : après le chargement, ces fichiers sont les seuls absents de la Resource Timing API). Même règle que le
+// pré-téléchargement de l'accueil (app/scripts/build-pages.mjs). Un élément chargé à la demande (on_demand, le
+// photographe du défi SIT-28 ; version 1.0.131) n'est pas compté ici : il ne se charge pas avec la scène.
+const sceneFiles = SCENE_MANIFEST.assets
+  .filter((asset) => !asset.on_demand)
+  .flatMap((asset) => asset.files ?? [])
+  .filter((f) => !f.path.endsWith(".txt"));
 const MISSING_AFTER_S = 60;
 const MIB = 2 ** 20;
 
@@ -80,7 +86,6 @@ function isReceived(entry: PerformanceResourceTiming): boolean {
 
 function loadingProgress(): string {
   const seconds = Math.round(performance.now() / 1000);
-  if (sceneFiles.length === 0) return ` · ${seconds} s`;
   const loaded = new Set(
     (performance.getEntriesByType("resource") as PerformanceResourceTiming[]).filter(isReceived).map((e) => {
       try {
@@ -102,20 +107,6 @@ function loadingProgress(): string {
   }
   return text;
 }
-// Les textes de licence du manifeste (license.txt) ne sont pas chargés par la scène : comptés, ils restaient « en
-// attente » pour toujours, et « préparation » ne s'affichait jamais (corrigé en version 0.3.55 ; constaté dans
-// Chromium : après le chargement, ces fichiers sont les seuls absents de la Resource Timing API). Même règle que le
-// pré-téléchargement de l'accueil (app/scripts/build-pages.mjs). Un élément chargé à la demande (on_demand, le
-// photographe du défi SIT-28 ; version 1.0.131) n'est pas compté ici : il ne se charge pas avec la scène.
-manifest
-  .then(
-    (m) =>
-      (sceneFiles = m.assets
-        .filter((asset) => !asset.on_demand)
-        .flatMap((asset) => asset.files ?? [])
-        .filter((f) => !f.path.endsWith(".txt"))),
-  )
-  .catch(() => undefined);
 // Mise à jour de la progression chaque seconde, tant que la scène se charge.
 const loadingTimer = window.setInterval(() => {
   if (statusKey !== "loading") window.clearInterval(loadingTimer);
@@ -252,8 +243,7 @@ function applyTexts(): void {
   element("no-webgl").textContent = withVersion(t("noWebgl"));
   canvas.setAttribute("aria-label", t("sceneLabel"));
   renderStatus();
-  // Manifeste non reçu : la fenêtre le dit, au lieu d'une liste vide (version 0.3.70, constat COD-06 de l'audit).
-  manifest.then((m) => renderCredits(creditsList, m)).catch(() => renderCreditsUnavailable(creditsList));
+  renderCredits(creditsList, SCENE_MANIFEST);
   cameraPanel?.applyTexts();
   shutter?.applyTexts();
   balance?.applyTexts();
@@ -396,7 +386,7 @@ function failStart(key: StartFailure, engine: Engine | null): void {
   engine?.stopRenderLoop();
   const onRestored = (engine as unknown as { _onContextRestored?: (event: Event) => void } | null)?._onContextRestored;
   if (onRestored) canvas.removeEventListener("webglcontextrestored", onRestored);
-  if (key === "startContextLostLoading") stoppedProgress = loadingProgress().trim().replace(/^· /, "");
+  if (key === "startContextLostLoading") stoppedProgress = loadingProgress().trim();
   statusKey = key;
   document.body.classList.add("start-failed");
   // L'affichage de diagnostic, inséré avant l'écran de revue, passe sous la ligne des problèmes : le message reste en
