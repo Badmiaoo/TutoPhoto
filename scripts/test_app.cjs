@@ -4167,7 +4167,7 @@ async function runProfile(browser, name, base, say, report) {
           dogMotion ?? "chien non visé",
         );
         // Issue #311. The dog crosses the frame quickly: One-Shot is chosen in the page as soon as the badge names its eye.
-        // A reading under way can still end after that, hence the wait and the new tries.
+        // Readings under way can still end after that, hence the wait, the two equal texts and the new tries.
         let held = null;
         for (let i = 0; i < 5 && !held; i++) {
           await page.evaluate(() => document.querySelector('#af-dialog input[name="focusMode"][value="continuous"]').click());
@@ -4184,7 +4184,8 @@ async function runProfile(browser, name, base, say, report) {
             .catch(() => undefined);
           await page.waitForTimeout(1500);
           const text = await afText();
-          if (/^One-Shot · Zone complète · (œil|visage) · /.test(text)) held = text;
+          await page.waitForTimeout(1000);
+          if (/^One-Shot · Zone complète · (œil|visage) · /.test(text) && (await afText()) === text) held = text;
         }
         const named = await balanceLine("balance-motion", /chien\u00a0: /);
         await setAf("single", "point");
@@ -4208,7 +4209,7 @@ async function runProfile(browser, name, base, say, report) {
       id: "suivi-chien",
       name: "suivi du chien (FMA-23)",
       simulator: true,
-      // AF-C, zone automatique, détection des animaux, comme à la fin de l'étape « détection en zone automatique ».
+      // AF-C, zone automatique, détection des animaux.
       start: (s0) => ({ autoIso: false, previewDepthOfField: false, iso: s0.iso + 18, shutter: s0.shutter + 16, focusMode: "continuous", areaMode: "auto", detection: "animal" }),
       run: async () => {
         // Suivi du chien à découvert (FMA-23, version 0.3.66). L'appareil tourne vers la droite jusqu'à ce que le cadre
