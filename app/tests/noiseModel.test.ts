@@ -2,7 +2,8 @@
 // des tirages du viseur, paramètres du bruit, écart type et rapport signal sur bruit, seuils de l'indicateur
 // d'équilibre. Valeurs attendues : formules de l'en-tête du module, exemple de docs/camera-physique.md (« Bruit
 // numérique », Z 6 à ISO 6400), ou calcul écrit à côté du test. La loi écrite en GLSL (NOISE_GLSL) ne s'exécute pas
-// ici : le dernier test n'en vérifie que le texte ; à l'exécution, la routine de test (scripts/test_app.cjs) ne vérifie
+// ici : un test en vérifie le texte, un autre calcule, avec ses constantes, les cases de la texture que lisent des
+// pixels voisins ; à l'exécution, la routine de test (scripts/test_app.cjs) ne vérifie
 // le bruit qu'en gros (contrôle final de la version 0.3.87, F8 et F9).
 import { test } from "node:test";
 import assert from "node:assert/strict";
@@ -24,6 +25,7 @@ import {
   viewfinderNoiseGrid,
   type Channel,
 } from "../src/camera/noiseModel";
+import { mulberry32 } from "../src/camera/shake";
 import { PHOTO_LONG_SIDE, photoSize } from "../src/camera/optics";
 import { assertClose } from "./approx";
 
@@ -155,6 +157,13 @@ test("grille des tirages du viseur : par pixel calculé, sauf à densité supér
   assert.deepEqual(viewfinderNoiseGrid(z6, z6.effectivePixels / 3, 0.5), { imagePixels: (z6.effectivePixels / 3) * 0.25, cellScale: 0.5 });
 });
 
+/** Constante flottante de gaussianAt, lue dans le texte du GLSL. */
+function glslConstant(name: string): number {
+  const value = Number(new RegExp(`const float ${name} = ([\\d.]+);`).exec(NOISE_GLSL)?.[1]);
+  assert.ok(Number.isFinite(value), `constante ${name} dans NOISE_GLSL`);
+  return value;
+}
+
 test("la loi en GLSL est écrite comme celle en TypeScript, et ses uniformes sont déclarés", () => {
   // Texte seulement : le GLSL ne s'exécute pas ici. Ce test arrête un changement de la forme de la loi, de ses
   // constantes, de ses deux lectures des tirages, du type de ses uniformes ou de la façon d'ajouter le tirage ; la loi
@@ -168,10 +177,11 @@ test("la loi en GLSL est écrite comme celle en TypeScript, et ses uniformes son
   const tile = NOISE_TILE.toFixed(1);
   assert.ok(NOISE_GLSL.includes(`vec3 a = texture2D(noiseSampler, (pixel + noiseOffsets.xy) / ${tile}).rgb;`));
   assert.ok(NOISE_GLSL.includes(`vec3 b = texture2D(noiseSampler, (rotated + noiseOffsets.zw) / ${tile}).rgb;`));
-  // Deux tirages, le second lu sur une grille tournée de 37° (cos et sin de 37° à 1e-8 près), sommés et divisés par √2.
-  assert.ok(NOISE_GLSL.includes("vec2 rotated = vec2(c * pixel.x - s * pixel.y, s * pixel.x + c * pixel.y);"));
-  const c = Number(/const float c = ([\d.]+);/.exec(NOISE_GLSL)?.[1]);
-  const s = Number(/const float s = ([\d.]+);/.exec(NOISE_GLSL)?.[1]);
+  // Deux tirages, le second lu sur une grille tournée de 37° (cos et sin de 37° à 1e-8 près) et écartée (spread, test
+  // suivant), sommés et divisés par √2.
+  assert.ok(NOISE_GLSL.includes("vec2 rotated = spread * vec2(c * pixel.x - s * pixel.y, s * pixel.x + c * pixel.y);"));
+  const c = glslConstant("c");
+  const s = glslConstant("s");
   assertClose(c, Math.cos((37 * Math.PI) / 180), 1e-8, "cosinus de 37°");
   assertClose(s, Math.sin((37 * Math.PI) / 180), 1e-8, "sinus de 37°");
   const half = Number(/return \(a \+ b\) \* ([\d.]+);/.exec(NOISE_GLSL)?.[1]);
@@ -182,4 +192,92 @@ test("la loi en GLSL est écrite comme celle en TypeScript, et ses uniformes son
   // Types des uniformes : ceux des valeurs que donne camera/noise.ts (setFloat, setFloat, setFloat3, setFloat4).
   const typed = [...NOISE_GLSL.matchAll(/uniform (\w+) (\w+);/g)].map(([, type, name]) => `${type} ${name}`);
   assert.deepEqual(typed, ["sampler2D noiseSampler", "float noiseSaturation", "float noiseRead2", "vec3 noisePhotosites", "vec4 noiseOffsets"]);
+});
+
+const glslC = glslConstant("c");
+const glslS = glslConstant("s");
+
+/**
+ * Case de la texture que lit la seconde lecture de gaussianAt, calculée comme dans le shader, en flottants de 32 bits
+ * (Math.fround) : pixel tourné, écarté de spread, décalé, ramené à la texture qui se répète, lecture au plus proche.
+ */
+function secondRead(spread: number, x: number, y: number, offsetX: number, offsetY: number): number {
+  const f = Math.fround;
+  const c = f(glslC);
+  const s = f(glslS);
+  const cellOf = (rotated: number, offset: number): number => {
+    const u = f(f(f(f(spread) * rotated) + offset) / NOISE_TILE);
+    return Math.floor((u - Math.floor(u)) * NOISE_TILE);
+  };
+  return cellOf(f(f(c * x) - f(s * y)), offsetX) * NOISE_TILE + cellOf(f(f(s * x) + f(c * y)), offsetY);
+}
+
+/** Pixels (centres, à un entier + 0,5, dans une image de 6000 × 4000) et décalages au hasard, graine fixe. */
+function drawReads(count: number): { x: number; y: number; ox: number; oy: number }[] {
+  const random = mulberry32(303);
+  return Array.from({ length: count }, () => ({
+    x: Math.floor(random() * 6000) + 0.5,
+    y: Math.floor(random() * 4000) + 0.5,
+    ox: Math.fround(random() * NOISE_TILE),
+    oy: Math.fround(random() * NOISE_TILE),
+  }));
+}
+
+/** Part des paires de pixels écartés de (dx, dy) dont la seconde lecture tombe sur la même case. */
+function sharedReads(spread: number, dx: number, dy: number, count: number): number {
+  const same = drawReads(count).filter(
+    ({ x, y, ox, oy }) => secondRead(spread, x, y, ox, oy) === secondRead(spread, x + dx, y + dy, ox, oy),
+  );
+  return same.length / count;
+}
+
+/**
+ * Bruit de la moyenne de 2 × 2 pixels, rapporté à celui d'un pixel. La première lecture prend quatre cases différentes ;
+ * une case que la seconde lit n fois compte n² dans la variance. Un pixel : (a + b) / √2, de variance 1 ; la moyenne :
+ * (4 + Σ n²) / (2 × 16).
+ */
+function blockNoise(spread: number, count: number): number {
+  let variance = 0;
+  for (const { x, y, ox, oy } of drawReads(count)) {
+    const reads = new Map<number, number>();
+    for (const [i, j] of [[0, 0], [1, 0], [0, 1], [1, 1]]) {
+      const cell = secondRead(spread, x + i, y + j, ox, oy);
+      reads.set(cell, (reads.get(cell) ?? 0) + 1);
+    }
+    variance += (4 + [...reads.values()].reduce((sum, n) => sum + n * n, 0)) / 32;
+  }
+  return Math.sqrt(variance / count);
+}
+
+test("deux pixels voisins ne lisent jamais le même tirage : leur bruit est indépendant (issue #303)", () => {
+  // La mesure trouve le défaut sur la formule d'avant la version 1.2.6, sans écart (spread = 1) :
+  // (1 − cos 37°) × (1 − sin 37°) = 8,0 % des paires voisines, et 0,52 du bruit gardé au lieu de 0,50.
+  assertClose(sharedReads(1, 1, 0, 40000), 0.0802, 0.005, "paires en ligne, sans écart");
+  assertClose(sharedReads(1, 0, 1, 40000), 0.0802, 0.005, "paires en colonne, sans écart");
+  assertClose(blockNoise(1, 40000), 0.52, 0.002, "moyenne de 2 × 2, sans écart");
+  // Avec l'écart du shader : aucune paire, à tous les écarts jusqu'à 8 pixels.
+  const spread = glslConstant("spread");
+  assert.ok(spread * glslC > 1, "un pas d'un pixel avance de plus d'une case");
+  for (let dx = 0; dx <= 8; dx++) {
+    for (let dy = -8; dy <= 8; dy++) {
+      if (dx === 0 && dy <= 0) continue;
+      assert.equal(sharedReads(spread, dx, dy, 4000), 0, `écart (${dx}, ${dy})`);
+    }
+  }
+  assertClose(blockNoise(spread, 40000), 0.5, 1e-9, "moyenne de 2 × 2");
+});
+
+test("le motif du bruit ne se répète pas avec la texture : la seconde lecture ne revient pas en même temps que la première", () => {
+  // La première lecture se répète tous les NOISE_TILE pixels. Jusqu'à 10 répétitions dans chaque sens (5120 pixels, plus
+  // que la photo), la seconde est alors à une case au moins de son point de départ, dans un sens ou dans l'autre.
+  const spread = glslConstant("spread");
+  const toTile = (v: number): number => Math.abs(v - NOISE_TILE * Math.round(v / NOISE_TILE));
+  for (let m = -10; m <= 10; m++) {
+    for (let n = -10; n <= 10; n++) {
+      if (m === 0 && n === 0) continue;
+      const dx = spread * NOISE_TILE * (glslC * m - glslS * n);
+      const dy = spread * NOISE_TILE * (glslS * m + glslC * n);
+      assert.ok(Math.max(toTile(dx), toTile(dy)) > 1, `${m} × ${n} répétitions`);
+    }
+  }
 });

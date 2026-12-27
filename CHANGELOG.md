@@ -12,6 +12,18 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.2.6] - 2026-12-27
+
+Dans le viseur et sur la photo, le bruit de deux pixels voisins n'est plus lié (issue #303) : le grain garde la même force. Vérifié : un test rapide nouveau, en échec sur l'ancien calcul, et une mesure dans le viseur du site construit, où la moyenne de 2 × 2 pixels garde de 0,499 à 0,502 du bruit d'un pixel, au lieu de 0,517 à 0,519 (0,500 attendu ; Chromium en rendu logiciel, pas de vraie carte graphique ; la photo n'a pas été mesurée).
+
+### Corrigé
+
+- La seconde lecture de la texture des tirages est écartée de 1,3 en plus d'être tournée de 37° (`gaussianAt`, `app/src/camera/noiseModel.ts`) : elle tombait sur le même tirage pour 8 % des paires de pixels voisins.
+
+### Ajouté
+
+- Deux tests rapides : les tirages que lisent des pixels voisins, jusqu'à 8 pixels d'écart, et la répétition du motif du bruit.
+
 ## [1.2.5] - 2026-12-27
 
 Sur l'accueil, les fiches et la page des licences, une ligne ne commence plus par « : », « ; », « ? », « ! » ou un guillemet fermant (issue #296). Vérifié : un contrôle nouveau lit les 184 pages construites, en échec sur l'ancienne construction (12 860 espaces ordinaires), réussi sur la nouvelle ; aucun débordement à 320 px de large sur l'accueil, les fiches et les licences (Chromium ; ni Safari ni un vrai téléphone, essai T15).
@@ -6430,6 +6442,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.2.6]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.2.5...v1.2.6
 [1.2.5]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.2.4...v1.2.5
 [1.2.4]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.2.3...v1.2.4
 [1.2.3]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.2.2...v1.2.3
