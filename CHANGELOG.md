@@ -27,6 +27,7 @@ Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré
 ### Ajouté
 
 - L'étape `photo` de la routine compare les pixels affichés aux histogrammes mesurés avant l'encodage, pour la photo et pour la loupe, et contrôle le type et le nom du fichier enregistré.
+- L'étape `profondeur-de-champ` de la routine coupe le bruit du viseur, qui comptait dans la netteté mesurée : sur le profil Android, le rapport touchait le seuil de 0,6 (échec 3 fois sur 7). Il est à 0,49, seuil inchangé.
 - L'essai T36 (`docs/tests-a-faire-faire.md`) : enregistrer une photo et faire deux rafales sur un vrai téléphone. T18 demande maintenant de comparer aussi la force du grain.
 
 ## [1.2.5] - 2026-12-27

@@ -2767,7 +2767,9 @@ async function runProfile(browser, name, base, say, report) {
       id: "profondeur-de-champ",
       name: "profondeur de champ",
       simulator: true,
-      start: () => ({ autoIso: false }),
+      // The viewfinder's noise counts as sharpness, blurred or not: with it, the measure reached its threshold on the Android
+      // profile (0.80 to 0.82 against 1.34 to 1.38); without it, 0.41 against 0.84.
+      start: () => ({ autoIso: false, previewNoise: false }),
       run: async () => {
         // Point de mise au point verrouillé sur le sol, en bas du cadre, comme avant cette mesure dans le parcours d'une
         // seule traite : la mesure du viseur et la photo à grand flou se font avec lui.
