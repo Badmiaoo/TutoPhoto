@@ -33,6 +33,7 @@ import { measureThing } from "../camera/bulletin";
 import type { FaceSubject } from "../camera/faces";
 import { blurLimitMm, eyeLevelField, halfFieldTangent, sharpZone } from "../camera/optics";
 import { judgedPoints, LANDMARKS, PHOTOGRAPHER_PLACE, type EyeControl, type Photographer } from "../scene";
+import { simulatorSpaces } from "../frenchSpaces";
 import { t } from "../texts";
 import type { CameraPanel } from "./cameraPanel";
 import { smallScreen, type Foldable } from "./smallScreen";
@@ -289,6 +290,6 @@ export class TopView implements Foldable {
 
     const decimal = (value: number) => value.toFixed(1).replace(".", ",");
     const farText = Number.isFinite(zone.far) ? `${decimal(zone.far)} m` : "∞";
-    el.note.textContent = `${tr("topViewZone")} ${decimal(zone.near)} m – ${farText}. ${tr("topViewMove")}`;
+    el.note.textContent = simulatorSpaces(`${tr("topViewZone")} ${decimal(zone.near)} m – ${farText}. ${tr("topViewMove")}`);
   }
 }

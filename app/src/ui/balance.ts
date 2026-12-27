@@ -48,6 +48,7 @@ import type { FaceSubject } from "../camera/faces";
 import { judgedPoints, type ThingNames } from "../scene";
 import type { CameraPanel } from "./cameraPanel";
 import { smallScreen, type Foldable } from "./smallScreen";
+import { simulatorSpaces } from "../frenchSpaces";
 import { t } from "../texts";
 
 const REFRESH_MS = 300;
@@ -175,10 +176,10 @@ export class BalanceIndicator implements Foldable {
       // carte de profondeur, ensuite. Chaque écriture se fait après sa lecture : une photo commencée pendant
       // l'attente laisse l'affichage tel qu'il était (version 0.3.63), jusqu'au premier rafraîchissement après
       // le calcul. Entre les deux temps, le triangle garde le dernier état connu de la vitesse.
-      const isoText = s.labels.iso;
+      const isoText = simulatorSpaces(s.labels.iso);
       const green = await this.greenAt(point);
       if (green === "computing" || !this.panel.isEnabled()) return;
-      this.el.dof.textContent = dofText;
+      this.el.dof.textContent = simulatorSpaces(dofText);
       let noise: Status = "neutral";
       if (green === null) {
         this.el.noise.textContent = `${isoText} · ${tr("balanceNoiseUnknown")}`;
@@ -250,7 +251,7 @@ export class BalanceIndicator implements Foldable {
       } else {
         motionText = `${shutterText} · ${tr("balanceStill")}`;
       }
-      this.el.motion.textContent = motionText;
+      this.el.motion.textContent = simulatorSpaces(motionText);
       this.lastMotion = motion;
       this.draw(motion, noise);
     } finally {

@@ -8,6 +8,7 @@
 import { SCALES, isoLabel } from "../../camera/exposure";
 import { COMPENSATION_RANGE, type ExposureMode, type ResolvedExposure } from "../../camera/exposureModes";
 import { MAX_ISO_FIRST, type SettingsStore } from "../../camera/settings";
+import { simulatorSpaces } from "../../frenchSpaces";
 import { t } from "../../texts";
 import { openDialog } from "../dialogs";
 import { chosenExposure, compensationText, dialLabel, limitSentence, modeShort } from "./state";
@@ -53,7 +54,7 @@ export class ExposureDialog {
     const sign = indicator > 0.05 ? "+" : indicator < -0.05 ? "−" : "";
     const amount = Math.abs(indicator).toFixed(1);
     const correction = s.compensation !== 0 ? ` · ${tr("compensationShort")} ${compensationText(s.compensation)}` : "";
-    const meterText = `${modeShort(s.exposureMode)} · ${sign}${amount.replace(".", ",")} ${tr("meterUnit")}${correction}`;
+    const meterText = simulatorSpaces(`${modeShort(s.exposureMode)} · ${sign}${amount.replace(".", ",")} ${tr("meterUnit")}${correction}`);
     this.el.meterValue.textContent = meterText;
     this.el.meterValue.classList.toggle("flashing", resolved.flashing !== null);
     // Nom accessible : le texte affiché, puis ce que le bouton ouvre (constat INT-15 de l'audit, version 0.4.7) ; avant,
