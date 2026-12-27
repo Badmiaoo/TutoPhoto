@@ -12,6 +12,18 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.2.3] - 2026-12-27
+
+La couverture ne compte plus une section faite seulement de balisage que la construction des pages refuse (issue #300). Rien ne change sur le site, et les comptes du dépôt restent les mêmes. Vérifié : un test rapide, en échec avant la correction ; la sortie de `scripts/coverage.py` sur le dépôt, identique avant et après.
+
+### Corrigé
+
+- `scripts/coverage.py` : une section dont aucune ligne ne donne de texte (un titre de niveau 3, « **** », une puce sans texte…) ne fait plus compter une brique, ni une situation comme rédigée. Une section qui mêle du texte et une ligne refusée compte toujours, alors que la construction s'arrête (`docs/contenus.md`).
+
+### Ajouté
+
+- `app/tests/coverage.test.ts` : les mêmes fiches, lues par la construction des pages et par `scripts/coverage.py`, donnent le même résultat. `npm test` demande donc aussi `python3` et les paquets de `requirements.txt`.
+
 ## [1.2.2] - 2026-12-27
 
 Retardateur, écran de revue ouvert : la consigne « Touche la photo pour la voir à 100 % à cet endroit. » reste masquée pendant tout le compte à rebours, où ce toucher ne fait rien (issue #294). Vérifié : une étape nouvelle de la routine, en échec sur l'ancienne construction, réussie sur la nouvelle.
@@ -6392,6 +6404,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.2.3]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.2.2...v1.2.3
 [1.2.2]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.2.1...v1.2.2
 [1.2.1]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.2.0...v1.2.1
 [1.2.0]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.47...v1.2.0

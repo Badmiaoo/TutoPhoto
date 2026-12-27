@@ -33,7 +33,7 @@ cd app
 npm ci
 npm run dev      # serveur de développement
 npm run build    # types, simulateur, accueil et fiches dans app/dist/
-npm test         # tests rapides des formules
+npm test         # tests rapides ; demande aussi python3 et requirements.txt (plus bas)
 ```
 
 Routine de test du site construit, depuis la racine, avec Playwright et son Chromium installés hors du dépôt : `node scripts/test_app.cjs --photo` (ordinateur, Android, iPhone, WebGL 1, en rendu logiciel). Contrôles du référentiel :

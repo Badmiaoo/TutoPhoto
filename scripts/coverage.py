@@ -26,8 +26,8 @@ RECIPE = "Recette"
 
 
 def sections(ref, path):
-    """Titres des sections de niveau 2 d'une fiche dont le corps n'est pas vide ; aucun si le fichier n'existe pas. Un
-    fichier qui ne se lit pas (qui n'est pas en UTF-8) lève `referentiel.LectureImpossible`."""
+    """Titles of the level 2 sections of a fiche with at least one line that gives text; none when the file does not
+    exist. A file that cannot be read (not in UTF-8) raises `referentiel.LectureImpossible`."""
     if not path.is_file():
         return set()
     return referentiel.sections_de_fiche(referentiel.texte_de_fiche(path, ref.rel(path)))
