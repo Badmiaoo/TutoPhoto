@@ -184,7 +184,7 @@ body.no-webgl #challenge-button {
   display: none;
 }
 
-/* A phone held sideways keeps 20rem for the camera panel, hidden here: at 568 × 320 px the message was cut at the bottom
+/* A phone held sideways keeps a column for the camera panel, hidden here: at 568 × 320 px the message was cut at the bottom
    (issue #290). It takes the whole width, and scrolls if larger text still makes it too tall. */
 body.no-webgl main {
   grid-column: 1 / -1;
@@ -899,7 +899,7 @@ dialog fieldset label {
 /* While a photo is computed, the review screen closed, the band sits at the bottom of the window, over the greyed
    panel, and never over the viewfinder: at the bottom of the viewfinder it hid the focus readout, up to 900 px wide at
    least, and a focus marker placed low in the frame, whatever the width, hence no width threshold (issue #272). What
-   it covers is of no use during a computation: the focus hint, and in landscape the disabled shutter button. `fixed`
+   it covers is of no use during a computation: the focus hint, and in landscape the last row of disabled buttons. `fixed`
    takes it out of the `overflow: hidden` of main. Without :has() (Safari before 15.4 [mdn-bcd-8-1-10-layout]), it
    stays at the bottom of the viewfinder. */
 main:has(> .review[hidden]) > .progress {
@@ -1410,11 +1410,16 @@ body:has(> main > .review[hidden]):has(> main > .progress:not([hidden])) .focus-
    viseur ne faisait que 78 px de haut et le cadre 117 × 78 px sur l'iPhone 14 émulé, 750 × 340 px (constat INT-03 de
    l'audit). Le panneau défile s'il est plus haut que la fenêtre. Le critère « Orientation » du WCAG 2.2 demande que le
    contenu ne se limite pas à une orientation qui n'est pas essentielle [wcag-22-orientation] : on ne demande pas de tenir
-   le téléphone droit. */
+   le téléphone droit.
+   Le panneau va de 17 à 20rem selon la largeur de la fenêtre, et ses rangées sont resserrées (issue #287) : à 20rem, il
+   prenait plus de la moitié d'une fenêtre de 568 × 320 px (iPhone SE émulé), où le cadre était vertical (189 × 283 px)
+   et le déclencheur coupé (de 291 à 329 px) ; le cadre y fait 296 × 198 px et le déclencheur finit à 309 px. Dans une
+   fenêtre plus basse, le panneau défile toujours. */
 @media (orientation: landscape) and (max-height: 500px) {
   body {
+    --panel-width: clamp(17rem, 43vw, 20rem);
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 20rem;
+    grid-template-columns: minmax(0, 1fr) var(--panel-width);
     grid-template-rows: auto minmax(0, 1fr);
   }
 
@@ -1444,17 +1449,64 @@ body:has(> main > .review[hidden]):has(> main > .progress:not([hidden])) .focus-
     overflow-y: auto;
     border-top: 0;
     border-left: 1px solid var(--discret);
+    padding-top: 0.25rem;
   }
 
-  /* The panel is beside the viewfinder: the band keeps to its width (20rem). */
+  /* The panel is beside the viewfinder: the band keeps to its width. */
   main:has(> .review[hidden]) > .progress {
     left: auto;
-    width: 19rem;
+    width: calc(var(--panel-width) - 1rem);
   }
 
-  /* Pour un navigateur sans requêtes de conteneur : les molettes sur deux colonnes dans le panneau de 20rem. */
+  /* The two columns of a narrow panel, closer rows. */
   .dials {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 0.25rem;
+  }
+
+  .dial {
+    gap: 0;
+  }
+
+  /* The six columns of a narrow panel (container rules above), in four rows, in the order of the page: the shutter button
+     shares the last one with the loupe. */
+  .meter-row {
+    gap: 0.25rem;
+    margin-top: 0.3rem;
+  }
+
+  .meter,
+  .meter-value,
+  #body-button,
+  #preview-button,
+  #af-button,
+  #release-button {
+    grid-column: span 3;
+  }
+
+  #loupe-button {
+    grid-column: span 2;
+  }
+
+  .shutter-button {
+    grid-column: span 4;
+  }
+}
+
+/* Panel narrower than 20rem (46.5em = 20rem / 0.43): the dials tighten, or their buttons would overlap. */
+@media (orientation: landscape) and (max-height: 500px) and (max-width: 46.5em) {
+  .panel {
+    padding-inline: 0.5rem;
+  }
+
+  .dial-row {
+    gap: 0.1rem;
+  }
+
+  .dial-row output {
+    min-width: 3.5rem;
+    font-size: 0.85rem;
+    white-space: nowrap;
   }
 }
 

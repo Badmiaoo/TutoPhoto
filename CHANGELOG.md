@@ -12,6 +12,19 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.1.46] - 2026-12-27
+
+Petit téléphone tenu à l'horizontale : le cadre du viseur est de nouveau plus large que haut, et le déclencheur se voit sans faire défiler le panneau (issue #287).
+
+### Corrigé
+
+- `app/src/style.css` : à droite du viseur, le panneau va de 17 à 20rem selon la largeur de la fenêtre (20rem avant), ses rangées sont resserrées et le déclencheur partage la ligne de la loupe. À 568 × 320 px (iPhone SE émulé), le cadre passe de 189 × 283 px, vertical, à 296 × 198 px, et le bas du déclencheur de 329 à 309 px ; à 640 × 360 px, le cadre passe de 216 × 323 à 365 × 244 px. La nouvelle disposition des boutons vaut pour tous les téléphones tenus à l'horizontale ; tenu droit, rien ne change.
+- Le déclencheur demande encore de faire défiler le panneau dans une fenêtre de moins de 309 px de haut, et à 568 × 320 px dès que le navigateur agrandit le texte (essayé à 17 px au lieu de 16) ; le cadre y redevient alors vertical.
+
+### Ajouté
+
+- Routine, mise en page sur téléphone (profil iphone) : les deux tailles de l'issue, avec le sens du cadre, le déclencheur à l'écran et la bande de calcul ; à toutes les tailles, aucun bouton du panneau n'en couvre un autre. L'essai T27 demande si le déclencheur se voit sur un vrai téléphone, barres du navigateur affichées.
+
 ## [1.1.45] - 2026-12-27
 
 Photo de fond non reçue : le parc est remplacé par un gris uni, et non plus par un damier rouge et noir (issue #292). Vérifié : l'étape « fichier non reçu » de la routine, qui échoue sans la correction, dans le viseur et sur une photo.
@@ -6332,6 +6345,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.1.46]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.45...v1.1.46
 [1.1.45]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.44...v1.1.45
 [1.1.44]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.43...v1.1.44
 [1.1.43]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.42...v1.1.43
