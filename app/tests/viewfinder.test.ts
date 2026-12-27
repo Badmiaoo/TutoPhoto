@@ -11,7 +11,7 @@ import { BODY } from "../src/camera/bodies";
 import { FULL_FRAME_EXAMPLE } from "./fullFrameExample";
 import { FOCAL_LENGTHS } from "../src/camera/exposure";
 import { fieldOfView, pointAlong, rayThrough, windowProjection } from "../src/camera/optics";
-import { GRIDS, cameraFov, frameFor, gridLines, isGridKind, isWithin, viewProjection } from "../src/camera/viewfinder";
+import { GRIDS, WHOLE, aimedPoint, cameraFov, frameFor, gridLines, isGridKind, isWithin, viewProjection } from "../src/camera/viewfinder";
 import { assertClose } from "./approx";
 
 // Tailles de canevas : fenêtre du profil ordinateur de la routine (1280 × 800, scripts/test_app.cjs), prise ici comme
@@ -118,7 +118,21 @@ test("a direction kept from an upright phone: same place from the centre of the 
   assertClose(magnified.point.x, 0.5, 1e-12, "x in the magnifier");
   assertClose(magnified.point.y, 0.5, 1e-12, "y in the magnifier");
   // Out of the view at a long focal length.
-  assert.equal(isWithin(seen(upright, 200, NO_LOUPE, ray).point), false);
+  assert.equal(isWithin(seen(upright, 200, NO_LOUPE, ray).point, WHOLE), false);
+});
+
+test("where to measure: the target in the frame, the focus point once it is out, on the canvas beside the frame too", () => {
+  // Upright phone: the frame covers the canvas from 0.14 to 0.86 of its width. Touched at 90 % of the frame at 50 mm.
+  const [w, h] = [412, 445];
+  const frame = frameFor(w, h, BODY);
+  const seen = { left: frame.left / w, top: frame.top / h, right: (frame.left + frame.width) / w, bottom: (frame.top + frame.height) / h };
+  const touched = { x: (frame.left + 0.9 * frame.width) / w, y: 0.5 };
+  const ray = rayThrough(viewProjection(w, h, frame, BODY, 50, NO_LOUPE), touched);
+  assert.deepEqual(aimedPoint(touched, seen, { x: 0.5, y: 0.5 }), touched);
+  const at70 = pointAlong(viewProjection(w, h, frame, BODY, 70, NO_LOUPE), ray);
+  assert.ok(at70.x > seen.right && at70.x < 1, `still on the canvas: ${at70.x}`);
+  assert.deepEqual(aimedPoint(at70, seen, touched), touched);
+  assert.deepEqual(aimedPoint(null, seen, touched), touched);
 });
 
 test("isWithin: a point on the edge is in, a point beyond it is out", () => {

@@ -52,7 +52,7 @@ import {
 import { MOVE_AREA } from "./topView";
 import { blurAtPx, drawSeed, meanCenterBlurPx, shakePath, type ShakeGeometry } from "../camera/shake";
 import { PHOTO_LONG_SIDE } from "../camera/optics";
-import { isWithin } from "../camera/viewfinder";
+import { WHOLE, aimedPoint, isWithin } from "../camera/viewfinder";
 import type { FaceSubject } from "../camera/faces";
 import { EYE_HEIGHT, LANDMARKS, type EyeControl, type Photographer, type SceneDescription } from "../scene";
 import { renderBulletin } from "./challenges";
@@ -615,7 +615,7 @@ export class Shutter {
           focusDistance: measured ? this.autofocus.distance() : undefined,
           portrait: settings.frame.portrait,
           moment,
-          aim: aimed && isWithin(aimed) ? aimed : this.panel.focusPointInFrame(),
+          aim: aimedPoint(aimed, WHOLE, this.panel.focusPointInFrame()),
           shake: seed === null ? undefined : { seed, tau: moment.t0 - moments[0].t0 },
         };
         const series = moments.length > 1 ? { index: i, count: moments.length } : null;

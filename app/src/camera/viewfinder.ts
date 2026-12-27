@@ -68,17 +68,26 @@ export function viewProjection(
   return windowProjection(m, loupe.center, { x: loupe.zoom, y: loupe.zoom });
 }
 
-const WHOLE = { left: 0, top: 0, right: 1, bottom: 1 };
+type Place = { x: number; y: number };
+type Area = { left: number; top: number; right: number; bottom: number };
+
+/** The whole frame, or the whole image: both sides from 0 to 1. */
+export const WHOLE: Area = { left: 0, top: 0, right: 1, bottom: 1 };
 const EDGE_TOLERANCE = 0.002;
 
 /** True if a point is in a rectangle, both in fractions of the image; one on its edge, to a rounding or a pixel, is in. */
-export function isWithin(point: { x: number; y: number }, rect: { left: number; top: number; right: number; bottom: number } = WHOLE): boolean {
+export function isWithin(point: Place, rect: Area): boolean {
   return (
     point.x >= rect.left - EDGE_TOLERANCE &&
     point.x <= rect.right + EDGE_TOLERANCE &&
     point.y >= rect.top - EDGE_TOLERANCE &&
     point.y <= rect.bottom + EDGE_TOLERANCE
   );
+}
+
+/** Where to measure: at the target of the autofocus while it is in the area seen, else at the focus point. */
+export function aimedPoint(target: Place | null, seen: Area, focusPoint: Place): Place {
+  return target && isWithin(target, seen) ? target : focusPoint;
 }
 
 /**

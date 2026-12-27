@@ -261,7 +261,7 @@
 //   à 90 % × 100 % en point sélectif, le point ramené dedans (version 0.3.80) ;
 // - repère après une rotation (issue #299), en AF-S et zone automatique, un point verrouillé loin du centre : fenêtre
 //   tournée, le repère garde sa place par rapport au centre du cadre, en grands côtés du cadre, à 2 px près, et la
-//   pastille tient dans le viseur ; de 50 à 70 mm, il s'éloigne du centre de 1,4 fois ; en bout d'échelle, il est masqué ;
+//   pastille tient dans le viseur ; dans la loupe, il est au milieu ; de 50 à 70 mm, il s'éloigne du centre de 1,4 fois ; en bout d'échelle, il est masqué ;
 // - en fin de profil (constat INT-06 de l'audit, version 0.3.64) : aucun problème affiché à la fin du parcours, la
 //   ligne de diagnostic étant relue avant le rechargement du simulateur pour le défi SIT-06, qui l'efface, et après
 //   lui, et avant chaque rechargement de la page entre deux étapes (version 0.4.19) ; et aucune erreur de la page ni
@@ -4504,6 +4504,13 @@ async function runProfile(browser, name, base, say, report) {
           `avant : ${describe(before)} ; après : ${describe(after)}`,
         );
         check("rotation : pastille de mise au point entière dans le viseur", after.badgeIn, `fenêtre de ${turned.width} × ${turned.height}`);
+        // Magnifier, centred on the point touched: the marker is in the middle. Then no magnifier again.
+        const loupe = page.locator("#loupe-button");
+        await loupe.click();
+        await page.waitForTimeout(1000);
+        const magnified = await read();
+        check("repère en AF-S : au milieu de la loupe, centrée sur le point touché", !magnified.hidden && Math.hypot(magnified.x, magnified.y) * magnified.long <= 2, describe(magnified));
+        for (let i = 0; i < 3 && (await loupe.getAttribute("aria-pressed")) === "true"; i++) await loupe.click();
         await g.tapElement('[data-dial="focal"][data-step="1"]');
         await page.waitForTimeout(1000);
         const longer = await read();
