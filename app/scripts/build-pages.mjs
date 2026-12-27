@@ -20,6 +20,7 @@ import { existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSy
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { FICHE_ID } from "../src/ficheId.mjs";
+import { frenchSpaces } from "../src/frenchSpaces.ts";
 import { readVersion } from "./version.mjs";
 
 const app = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -331,18 +332,20 @@ footer { max-width: 44rem; margin: 0 auto; padding: 1rem; border-top: 1px solid 
 .prefetch-errors { color: var(--muted); font-size: 0.9rem; }
 `;
 
+// Les espaces de la ponctuation française se posent ici, sur le HTML fini : le texte voisin d'un gras ou d'un lien et les
+// lignes jointes d'un paragraphe sont couverts. Le script, lui, reste tel quel : son code contient des « ? » et des « : ».
 function page({ title, description, css, body, script = "" }) {
   return `<!doctype html>
 <html lang="fr">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>${escapeHtml(title)}</title>
-    <meta name="description" content="${escapeHtml(description)}" />
+    <title>${escapeHtml(frenchSpaces(title))}</title>
+    <meta name="description" content="${escapeHtml(frenchSpaces(description))}" />
     <link rel="stylesheet" href="${css}" />
   </head>
   <body>
-${body}
+${frenchSpaces(body)}
 ${script}
   </body>
 </html>
@@ -479,7 +482,7 @@ const PREFETCH_TEXT = {
 const PREFETCH_SCRIPT = `<script>
 (function () {
   var files = JSON.parse(document.getElementById("prefetch-files").textContent);
-  var t = ${JSON.stringify(PREFETCH_TEXT)};
+  var t = ${frenchSpaces(JSON.stringify(PREFETCH_TEXT))};
   var total = files.reduce(function (sum, f) { return sum + f.bytes; }, 0);
   var MIB = 1048576;
   var STALL_S = 15;

@@ -1,4 +1,5 @@
-// Espaces de la ponctuation française, pour les textes du simulateur (`texts.ts`) et de l'activité de LUM-02.
+// Espaces de la ponctuation française, pour les textes du simulateur (`texts.ts`), de l'activité de LUM-02, de l'accueil et
+// des fiches (`scripts/build-pages.mjs`, sur le HTML fini).
 
 /**
  * Espaces de la ponctuation française, posées ici pour tous les textes plutôt qu'écrites dans chacun : espace

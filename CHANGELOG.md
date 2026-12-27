@@ -12,6 +12,19 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.2.3] - 2026-12-27
+
+Sur l'accueil, les fiches et la page des licences, une ligne ne commence plus par « : », « ; », « ? », « ! » ou un guillemet fermant (issue #296). Vérifié : un contrôle nouveau lit les 184 pages construites, en échec sur l'ancienne construction (12 860 espaces ordinaires), réussi sur la nouvelle ; aucun débordement à 320 px de large sur l'accueil, les fiches et les licences (Chromium ; ni Safari ni un vrai téléphone, essai T15).
+
+### Corrigé
+
+- La construction des pages pose les espaces insécables de la ponctuation, avec la même fonction que le simulateur (`app/src/frenchSpaces.ts`) ; les fiches de `content/` gardent des espaces ordinaires.
+- Cinq messages techniques du simulateur (photo, fichier de la scène, réglages) prennent la même espace avant « : ».
+
+### Ajouté
+
+- Étape « pages » de la routine : le contrôle « espaces de la ponctuation, toutes les pages ». Trois tests rapides de la fonction des espaces.
+
 ## [1.2.2] - 2026-12-27
 
 Retardateur, écran de revue ouvert : la consigne « Touche la photo pour la voir à 100 % à cet endroit. » reste masquée pendant tout le compte à rebours, où ce toucher ne fait rien (issue #294). Vérifié : une étape nouvelle de la routine, en échec sur l'ancienne construction, réussie sur la nouvelle.
@@ -6392,6 +6405,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.2.3]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.2.2...v1.2.3
 [1.2.2]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.2.1...v1.2.2
 [1.2.1]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.2.0...v1.2.1
 [1.2.0]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.47...v1.2.0

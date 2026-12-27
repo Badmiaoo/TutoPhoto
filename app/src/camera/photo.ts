@@ -290,8 +290,8 @@ function whenCompiled(wrapper: EffectWrapper, timeoutMs = 20000): Promise<void> 
       const effect = wrapper.effect;
       if (effect.isReady()) return resolve();
       const error = effect.getCompilationError();
-      if (error) return reject(new Error(`${wrapper.name} : ${error.trim().split("\n").slice(0, 3).join(" ")}`));
-      if (performance.now() - started > timeoutMs) return reject(new Error(`${wrapper.name} : > ${timeoutMs / 1000} s`));
+      if (error) return reject(new Error(`${wrapper.name}\u00a0: ${error.trim().split("\n").slice(0, 3).join(" ")}`));
+      if (performance.now() - started > timeoutMs) return reject(new Error(`${wrapper.name}\u00a0: > ${timeoutMs / 1000} s`));
       setTimeout(check, 50);
     };
     check();

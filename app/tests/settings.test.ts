@@ -138,12 +138,12 @@ test("écriture refusée : réglage inconnu ou valeur refusée, une exception et
   const before = store.all();
   let calls = 0;
   store.subscribe(() => calls++);
-  assert.throws(() => store.set({ timerDelay: 5 }), /Valeur refusée pour le réglage timerDelay : 5/);
+  assert.throws(() => store.set({ timerDelay: 5 }), /Valeur refusée pour le réglage timerDelay\u00a0: 5/);
   // Une valeur valide avant une valeur refusée, dans la même écriture : rien n'est pris.
-  assert.throws(() => store.set({ timerDelay: 2, compensation: 1.5 }), /compensation : 1.5/);
+  assert.throws(() => store.set({ timerDelay: 2, compensation: 1.5 }), /compensation\u00a0: 1.5/);
   // La cadence de Continu L du Nikon Z 6 n'est plus un réglage depuis la version 1.0.126.
-  assert.throws(() => store.set({ clRate: 4 } as unknown as Partial<Settings>), /Réglage inconnu : clRate/);
-  assert.throws(() => store.set({ lang: "en" } as unknown as Partial<Settings>), /Réglage inconnu : lang/);
+  assert.throws(() => store.set({ clRate: 4 } as unknown as Partial<Settings>), /Réglage inconnu\u00a0: clRate/);
+  assert.throws(() => store.set({ lang: "en" } as unknown as Partial<Settings>), /Réglage inconnu\u00a0: lang/);
   assert.equal(store.all(), before);
   assert.deepEqual(store.all(), initialSettings());
   assert.equal(calls, 0);
