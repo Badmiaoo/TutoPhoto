@@ -3,8 +3,9 @@ name: kit-checks
 # The checks every repository of the package shares, in one job: GitHub bills each job by the
 # minute it starts, so its checks cost what one costs. No check of the project plays here: a
 # session played them where the change was made, and this job reads the proof; a contributor's,
-# with "full_for_contributors", plays in the workflow "full" names instead. The default branch
-# requires this job where the github module sets its ruleset.
+# with "full_for_contributors", plays in the workflow "full" names instead, which this job does not
+# wait for: its green says nothing of their tests. The default branch requires this job where the
+# github module sets its ruleset.
 on:
   pull_request:
     types: [opened, edited, synchronize, reopened, ready_for_review]
@@ -79,9 +80,12 @@ jobs:
       # A major version plays the whole suite on a fresh runner, on the branch of the pull request.
       # Not without the proof of what a session plays: the suite would run on a change known to
       # lack it. Not when the title or the description is edited: the code has not moved. Not for a
-      # contributor's whose checks GitHub plays: the suite already runs on that pull request.
+      # contributor's whose checks GitHub plays: the session that merges it starts the suite. Not from
+      # a fork: the suite already runs there, and its branch is not in the repository.
       - name: A major version launches the whole suite
-        if: ${{ !cancelled() && steps.proof.outcome == 'success' && github.event.action != 'edited' }}
+        if: >-
+          !cancelled() && steps.proof.outcome == 'success' && github.event.action != 'edited'
+          && github.event.pull_request.head.repo.full_name == github.repository
         env:
           GH_TOKEN: ${{ github.token }}
           HEAD_REF: ${{ github.event.pull_request.head.ref }}

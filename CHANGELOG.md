@@ -12,13 +12,57 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
-## [1.2.6] - 2026-12-27
+## [1.2.10] - 2026-12-27
 
 Routine : l'étape « bougé de la main » donne le même résultat jouée juste après l'étape « profondeur de champ » ou seule (issue #409). Rien ne change dans le simulateur. Vérifié : les deux étapes à la suite, en échec avant la correction (mise au point à 17,1 m), réussies deux fois après (6,5 m) ; l'étape seule, réussie.
 
 ### Corrigé
 
 - `scripts/test_app.cjs` : l'étape `bouge` ramène d'abord le point de mise au point au centre du cadre. La remise au départ entre deux étapes remet les réglages et la place de l'appareil, pas ce point, que l'étape `profondeur-de-champ` laisse sur le sol, en bas du cadre.
+
+## [1.2.9] - 2026-12-27
+
+Dans le viseur, et dans le calcul de la photo, le bruit de deux pixels voisins n'est plus lié (issue #303) : le grain garde la même force. Sur la photo affichée, le JPEG adoucit encore le grain et lie des pixels voisins (issue #302). Vérifié : un test rapide nouveau, en échec sur l'ancien calcul, et une mesure dans le viseur du site construit, où la moyenne de 2 × 2 pixels garde de 0,499 à 0,502 du bruit d'un pixel, au lieu de 0,517 à 0,519 (0,500 attendu ; Chromium en rendu logiciel, pas de vraie carte graphique ; la photo n'a pas été mesurée).
+
+### Corrigé
+
+- La seconde lecture de la texture des tirages est écartée de 1,3 en plus d'être tournée de 37° (`gaussianAt`, `app/src/camera/noiseModel.ts`) : elle tombait sur le même tirage pour 8 % des paires de pixels voisins.
+- Routine : quatre étapes de plus laissent 300 s, et non 30, à la page du simulateur pour se charger, comme « fichier non reçu » depuis la version 1.2.7 (issue #413). Sur une machine lente, elles en mettaient jusqu'à 25.
+
+### Ajouté
+
+- Deux tests rapides : les tirages que lisent des pixels voisins, jusqu'à 8 pixels d'écart, et la répétition du motif du bruit.
+
+## [1.2.8] - 2026-12-27
+
+Le paquet claude-kit passe de la version 0.51.0 à la 0.52.0. Rien ne change pour qui utilise le simulateur.
+
+### Modifié
+
+- Seuls `.claude/kit/VERSION` et `.claude/kit/MANIFEST` changent.
+
+## [1.2.7] - 2026-12-27
+
+En AF-S et en zone automatique, le repère de mise au point reste sur ce qui est mis au point quand on tourne le téléphone, change la focale ou ouvre la loupe (issue #299). Vérifié : quatre tests rapides et une étape nouvelle de la routine, en échec sur la version 1.2.2, réussie sur celle-ci, sur ordinateur et Pixel 7 émulé (Chromium ; ni Safari ni un vrai téléphone).
+
+### Corrigé
+
+- Le repère gardait sa place dans le viseur : téléphone couché, il passait de l'œil au menton de Sophia, et il quittait son visage de 50 à 70 mm. Il garde maintenant la direction de ce qui a été mis au point, et sa taille suit la focale et la loupe. Hors de la vue, il est masqué.
+- La ligne « bruit » du bulletin et l'indicateur d'équilibre lisaient cette même place : ils mesurent maintenant au repère, ou au point de mise au point si le repère est hors du cadre.
+- Inchangé : en AF-S, le repère ne suit ni un sujet qui bouge ni l'appareil qui tourne (issue #282).
+
+### Ajouté
+
+- L'étape `repere-rotation`, sur les quatre profils : un point verrouillé loin du centre, la fenêtre tournée, la loupe ouverte, puis la focale changée.
+
+## [1.2.6] - 2026-12-27
+
+Le paquet claude-kit passe de la version 0.50.1 à la 0.51.0. Rien ne change pour qui utilise le simulateur. Vérifié : les empreintes des fichiers listés par `MANIFEST` correspondent, et les 12 autres fichiers modifiés sont identiques à ceux de claude-kit 0.51.0.
+
+### Modifié
+
+- La routine de ce dépôt ne démarrait déjà d'elle-même que pour la pull request d'un robot : elle ne change pas.
+- Seule la pull request en cours de fusion est mise à jour avec la branche par défaut, une session à la fois : `queue.py --claim merge` prend le tour, `--release merge` le rend.
 
 ## [1.2.5] - 2026-12-27
 
@@ -6438,6 +6482,10 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.2.10]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.2.9...v1.2.10
+[1.2.9]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.2.8...v1.2.9
+[1.2.8]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.2.7...v1.2.8
+[1.2.7]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.2.6...v1.2.7
 [1.2.6]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.2.5...v1.2.6
 [1.2.5]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.2.4...v1.2.5
 [1.2.4]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.2.3...v1.2.4

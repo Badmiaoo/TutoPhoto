@@ -19,7 +19,8 @@ every pull request collides on, so that a session pays for no conflict a rule ca
 
 Any other conflict stops it: the merge is undone and the files are named. It commits the merge
 and pushes nothing: play the checks (`checks.py run`), then push; on another contributor's pull request
-whose checks GitHub plays (`full_for_contributors`), only push.
+whose checks GitHub plays (`full_for_contributors`), push without them, then start the workflow `full`
+names on the branch.
 """
 from __future__ import annotations
 
@@ -197,7 +198,8 @@ def catch_up(root: Path) -> int:
             print(f'  and {len(dropped) - LINES_SHOWN} more lines: git diff {fork[:12]} HEAD^ -- {STATE}')
     print('Next: python3 .claude/kit/checks.py run, then push.')
     if declared.get('full_for_contributors'):
-        print('On another contributor\'s pull request, push without it: GitHub plays its checks.')
+        print('On another contributor\'s pull request, push without it, then start '
+              f'{declared.get("full")} on the branch: a push plays no test.')
     return 0
 
 

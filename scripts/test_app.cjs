@@ -263,6 +263,9 @@
 //   zone mesure 90 % × 100 % du cadre avec le Canon EOS R50, seul boîtier depuis la version 1.0.125, grand et petit
 //   côtés échangés en cadre vertical ; elle passe à 100 % × 100 % en zone automatique, où un toucher en haut à droite reste où il est touché, et revient
 //   à 90 % × 100 % en point sélectif, le point ramené dedans (version 0.3.80) ;
+// - repère après une rotation (issue #299), en AF-S et zone automatique, un point verrouillé loin du centre : fenêtre
+//   tournée, le repère garde sa place par rapport au centre du cadre, en grands côtés du cadre, à 2 px près, et la
+//   pastille tient dans le viseur ; dans la loupe, il est au milieu ; de 50 à 70 mm, il s'éloigne du centre de 1,4 fois ; en bout d'échelle, il est masqué ;
 // - en fin de profil (constat INT-06 de l'audit, version 0.3.64) : aucun problème affiché à la fin du parcours, la
 //   ligne de diagnostic étant relue avant le rechargement du simulateur pour le défi SIT-06, qui l'efface, et après
 //   lui, et avant chaque rechargement de la page entre deux étapes (version 0.4.19) ; et aucune erreur de la page ni
@@ -920,6 +923,13 @@ function failureLayout(room) {
 }
 
 /**
+ * Longest wait for the load event of a page that starts the simulator, in ms. Software rendering delays that event: on a
+ * slow machine it came after 21 s for one simulator, and after 38 s for the two that checkMissingFile loads at once, past
+ * the 30 s that Playwright allows by default (issue #413).
+ */
+const LOAD_TIMEOUT_MS = 300000;
+
+/**
  * Manifest of the scene cut (issue #293), in a context of its own: the loading progress and the credits window do not
  * depend on the network. One file of the scene is held without an answer, so that the loading is still in progress
  * when the text is read, whatever the speed of the machine.
@@ -933,6 +943,7 @@ async function checkMissingManifest(browser, contextOptions, base, check) {
     const bytes = loaded.filter((file) => !file.path.endsWith(".txt")).reduce((sum, file) => sum + file.bytes, 0);
     const total = Math.round(bytes / 2 ** 20);
     const page = await context.newPage();
+    page.setDefaultNavigationTimeout(LOAD_TIMEOUT_MS);
     await page.route("**/scenes/parc/scene.json", (route) => route.abort());
     await page.route("**/dennis_posed_004/scene.bin", () => undefined);
     await page.goto(`${base}/simulateur/`);
@@ -1030,7 +1041,8 @@ async function checkMissingFile(browser, contextOptions, base, check) {
           await route.abort();
         });
         if (!phone) cut(); // the page's load event waits for the background photo: held, it would never come
-        await page.goto(`${base}/simulateur/`);
+        // Two scenes load at once: past the 30 s Playwright allows by default on a slow machine.
+        await page.goto(`${base}/simulateur/`, { timeout: LOAD_TIMEOUT_MS });
         const unfolded = phone && (await unfoldWhileLoading(page));
         cut();
         await page
@@ -1201,6 +1213,7 @@ async function checkLostAtStart(browser, contextOptions, base, check, webgl1) {
         { webgl1, mode },
       );
       const page = await context.newPage();
+      page.setDefaultNavigationTimeout(LOAD_TIMEOUT_MS);
       const errors = [];
       page.on("pageerror", (error) => errors.push(`page : ${error.message}`));
       // Avec l'affichage de diagnostic pour l'exception sans perte (contrôle final de la version 0.4.15, F1) et pour la
@@ -1341,6 +1354,7 @@ async function checkLightTextures(browser, contextOptions, base, check, webgl1) 
       });
     }
     const page = await context.newPage();
+    page.setDefaultNavigationTimeout(LOAD_TIMEOUT_MS);
     const errors = [];
     page.on("pageerror", (error) => errors.push(`page : ${error.message}`));
     page.on("console", (message) => {
@@ -1430,6 +1444,7 @@ async function checkFloatRender(browser, contextOptions, base, check, webgl1) {
         { webgl1, mask: masked ? mask : [] },
       );
       const page = await context.newPage();
+      page.setDefaultNavigationTimeout(LOAD_TIMEOUT_MS);
       const errors = [];
       page.on("pageerror", (error) => errors.push(`page : ${error.message}`));
       page.on("console", (message) => {
@@ -1845,22 +1860,6 @@ async function checkPhoneLayout(browser, base, check) {
     await page.evaluate(() => document.getElementById("review-back").click());
     await page.waitForFunction(() => document.getElementById("review").hidden, null, { timeout: 60000 });
   };
-  const framePlaced = async () => {
-    // Le cadre n'est replacé qu'au rendu suivant (ResizeObserver, puis le moteur, puis le panneau), qui prend plus d'une
-    // demi-seconde dans la CI : on attend qu'il remplisse la zone du viseur sur un de ses côtés (relecture de la
-    // version 0.4.10, R7).
-    await page.waitForFunction(
-      () => {
-        const m = document.querySelector("main").getBoundingClientRect();
-        const f = document.getElementById("frame").getBoundingClientRect();
-        // Le cadre d'avant peut remplir la nouvelle zone sur un côté et la dépasser sur l'autre : il doit aussi y tenir
-        // (contrôle final de la version 0.4.10, F7).
-        return (Math.abs(f.width - m.width) < 1 || Math.abs(f.height - m.height) < 1) && f.width <= m.width + 1 && f.height <= m.height + 1;
-      },
-      null,
-      { timeout: 60000 },
-    );
-  };
   try {
     await page.goto(`${base}/simulateur/`);
     const loaded = await page
@@ -1896,7 +1895,7 @@ async function checkPhoneLayout(browser, base, check) {
     for (const [width, height] of [[568, 320], [640, 360]]) {
       const label = `à l'horizontale (${width} × ${height})`;
       await page.setViewportSize({ width, height });
-      await framePlaced();
+      await framePlaced(page);
       await page.waitForTimeout(400);
       const first = await cycle(label);
       check(`${label} : cadre horizontal, viseur plus large que le panneau (issue #287)`, first.frameW > first.frameH && first.mainW > width / 2, `cadre de ${first.frame} px, viseur de ${Math.round(first.mainW)} px de large sur ${width}`);
@@ -1905,7 +1904,7 @@ async function checkPhoneLayout(browser, base, check) {
     }
     for (const [width, height, label] of [[390, 664, "droit (390 × 664)"], [412, 839, "droit (412 × 839)"], [600, 960, "droit (600 × 960)"], [320, 664, "droit (320 × 664)"]]) {
       await page.setViewportSize({ width, height });
-      await framePlaced();
+      await framePlaced(page);
       await page.waitForTimeout(400);
       const first = await cycle(label);
       check(`${label} : viseur assez grand (INT-04)`, first.main >= 0.35 * height, `${first.main.toFixed(1)} px de haut, fenêtre de ${height} px`);
@@ -1968,7 +1967,7 @@ async function checkPhoneLayout(browser, base, check) {
     // Vue de dessus dépliée à 320 × 568 px (iPhone SE émulé, issue #285) : son bouton passait sous l'en-tête, qui prenait
     // les touchers. Le toucher n'est fait que si le bouton est au point visé : il suivrait sinon un lien de l'en-tête.
     await page.setViewportSize({ width: 320, height: 568 });
-    await framePlaced();
+    await framePlaced(page);
     await page.evaluate(() => {
       if (document.getElementById("top-view").classList.contains("collapsed")) document.getElementById("top-view-toggle").click();
     });
@@ -2021,6 +2020,24 @@ async function checkPhoneLayout(browser, base, check) {
     check("mise en page sur téléphone : aucune erreur de la page ni de la console", errors.length === 0, errors.length ? errors.slice(0, 5).join(" | ") : "aucune");
     await context.close();
   }
+}
+
+/** Attend que le cadre du viseur soit replacé après un changement de taille de la fenêtre. */
+async function framePlaced(page) {
+  // Le cadre n'est replacé qu'au rendu suivant (ResizeObserver, puis le moteur, puis le panneau), qui prend plus d'une
+  // demi-seconde dans la CI : on attend qu'il remplisse la zone du viseur sur un de ses côtés (relecture de la
+  // version 0.4.10, R7).
+  await page.waitForFunction(
+    () => {
+      const m = document.querySelector("main").getBoundingClientRect();
+      const f = document.getElementById("frame").getBoundingClientRect();
+      // Le cadre d'avant peut remplir la nouvelle zone sur un côté et la dépasser sur l'autre : il doit aussi y tenir
+      // (contrôle final de la version 0.4.10, F7).
+      return (Math.abs(f.width - m.width) < 1 || Math.abs(f.height - m.height) < 1) && f.width <= m.width + 1 && f.height <= m.height + 1;
+    },
+    null,
+    { timeout: 60000 },
+  );
 }
 
 /**
@@ -4520,6 +4537,79 @@ async function runProfile(browser, name, base, say, report) {
         await setAf("continuous", "point");
         const centreBox = await page.locator("#frame").boundingBox();
         await g.tap(centreBox.x + centreBox.width / 2, centreBox.y + centreBox.height / 2);
+      },
+    },
+    {
+      id: "repere-rotation",
+      name: "repère après une rotation",
+      simulator: true,
+      // Detection off: the target is the point touched, far from the centre, where a place kept in the canvas would show.
+      start: () => ({ previewDepthOfField: false, focusMode: "single", areaMode: "auto", detection: "off" }),
+      run: async () => {
+        const upright = page.viewportSize();
+        // Turned: a phone's sides swapped; on a computer, a window taller than wide, above the 700 px of a small screen.
+        const turned = upright.width < 700 ? { width: upright.height, height: upright.width } : { width: 760, height: 1200 };
+        // Place of the marker from the centre of the frame, in long sides of the frame: that of a direction, whatever the canvas.
+        const read = () =>
+          page.evaluate(() => {
+            const f = document.getElementById("frame").getBoundingClientRect();
+            const marker = document.getElementById("focus-marker");
+            const m = marker.getBoundingClientRect();
+            const b = document.getElementById("af-badge").getBoundingClientRect();
+            const main = document.querySelector("main").getBoundingClientRect();
+            const long = Math.max(f.width, f.height);
+            return {
+              tall: f.height > f.width,
+              long,
+              x: (m.x + m.width / 2 - f.x - f.width / 2) / long,
+              y: (m.y + m.height / 2 - f.y - f.height / 2) / long,
+              hidden: marker.hidden,
+              text: document.getElementById("af-badge").textContent,
+              badgeIn: b.width > 0 && b.left >= main.left - 1 && b.right <= main.right + 1 && b.top >= main.top - 1 && b.bottom <= main.bottom + 1,
+            };
+          });
+        const same = (a, b, scale) => !b.hidden && Math.hypot(b.x - a.x * scale, b.y - a.y * scale) * b.long <= 2;
+        const describe = (r) => `${r.tall ? "vertical" : "horizontal"}, repère ${r.hidden ? "masqué" : `à ${r.x.toFixed(4)} ; ${r.y.toFixed(4)}`}, « ${r.text} »`;
+        const box = await page.locator("#frame").boundingBox();
+        await g.tap(box.x + 0.8 * box.width, box.y + 0.25 * box.height);
+        const locked = await waitBadge(/point touché · verrouillée à/, 30000);
+        const before = await read();
+        check("repère en AF-S : point touché verrouillé", locked !== null && !before.hidden, describe(before));
+        let after;
+        try {
+          await page.setViewportSize(turned);
+          await framePlaced(page);
+          after = await read();
+        } finally {
+          await page.setViewportSize(upright);
+          await framePlaced(page);
+        }
+        check(
+          "repère en AF-S : toujours sur ce qui est mis au point après une rotation, distance gardée (issue #299)",
+          // On the emulated iPhone the viewfinder is wider than tall both ways: the frame only changes size there.
+          (after.tall !== before.tall || name === "iphone") && same(before, after, 1) && after.text === before.text,
+          `avant : ${describe(before)} ; après : ${describe(after)}`,
+        );
+        check("rotation : pastille de mise au point entière dans le viseur", after.badgeIn, `fenêtre de ${turned.width} × ${turned.height}`);
+        // Magnifier, centred on the point touched: the marker is in the middle. Then no magnifier again.
+        const loupe = page.locator("#loupe-button");
+        await loupe.click();
+        await page.waitForTimeout(1000);
+        const magnified = await read();
+        check("repère en AF-S : au milieu de la loupe, centrée sur le point touché", !magnified.hidden && Math.hypot(magnified.x, magnified.y) * magnified.long <= 2, describe(magnified));
+        for (let i = 0; i < 3 && (await loupe.getAttribute("aria-pressed")) === "true"; i++) await loupe.click();
+        await g.tapElement('[data-dial="focal"][data-step="1"]');
+        await page.waitForTimeout(1000);
+        const longer = await read();
+        check("repère en AF-S : suit ce qui est mis au point de 50 à 70 mm", same(before, longer, 70 / 50), `50 mm : ${describe(before)} ; 70 mm : ${describe(longer)}`);
+        // At 200 mm the point leaves the frame.
+        for (let i = 0; i < 10; i++) await page.evaluate(() => document.querySelector('[data-dial="focal"][data-step="1"]').click());
+        await page.waitForTimeout(1000);
+        const out = await read();
+        check("repère en AF-S : masqué quand ce qui est mis au point sort du cadre", out.hidden, describe(out));
+        // The next steps expect the focus point in the centre, where the step « collimateurs » leaves it.
+        const centre = await page.locator("#frame").boundingBox();
+        await g.tap(centre.x + centre.width / 2, centre.y + centre.height / 2);
       },
     },
     {

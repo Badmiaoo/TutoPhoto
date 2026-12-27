@@ -44,7 +44,7 @@ import { Constants } from "@babylonjs/core/Engines/constants";
 import { Vector3 } from "@babylonjs/core/Maths/math.vector";
 import { DepthRenderer } from "@babylonjs/core/Rendering/depthRenderer";
 import { RenderTargetTexture } from "@babylonjs/core/Materials/Textures/renderTargetTexture";
-import { depthOrGround, type GroundInfo } from "./optics";
+import { depthOrGround, pointAlong, rayThrough, type GroundInfo } from "./optics";
 import { detectFaces, nearestFace, type CanvasPoint, type DetectionView, type FaceSubject } from "./faces";
 import { ownReading, type OwnReading } from "./focusReading";
 import type { FocusMode, SettingsStore } from "./settings";
@@ -67,6 +67,8 @@ export interface FocusArea {
   zone: Rect | null;
   /** Zone automatique : réglage de détection et échelle du cadre ; null pour les autres modes. */
   auto: DetectionView | null;
+  /** Projection of the viewfinder, magnifier included (camera/viewfinder.ts, viewProjection); null before the first layout. */
+  projection: readonly number[] | null;
 }
 
 /** Ce sur quoi la zone automatique a fait le point, pour le repère du viseur. */
@@ -77,6 +79,23 @@ export interface FocusTarget {
   point: CanvasPoint;
   /** Côté du repère, en fraction de la largeur du canevas ; 0 : taille de la feuille de style. */
   size: number;
+}
+
+/**
+ * Target as it is kept between two readings: its direction in the camera's frame and its width at z = 1. A place in the
+ * canvas would leave the subject when the phone is turned, the focal length changed or the magnifier opened, since AF-S
+ * reads nothing more once locked (issue #299).
+ */
+interface HeldTarget {
+  kind: FocusTarget["kind"];
+  id?: string;
+  ray: { x: number; y: number };
+  width: number;
+}
+
+function hold(target: FocusTarget, projection: readonly number[]): HeldTarget {
+  const { x, y } = rayThrough(projection, target.point);
+  return { kind: target.kind, id: target.id, ray: { x, y }, width: (target.size * 2) / projection[0] };
 }
 
 const FOCUS_REFRESH_MS = 200;
@@ -106,7 +125,7 @@ export class Autofocus {
   private reselect = false;
   private touchedWithoutFace = false;
   private wasAuto = false;
-  private focusTarget: FocusTarget | null = null;
+  private focusTarget: HeldTarget | null = null;
 
   /**
    * settings : magasin de réglages (camera/settings.ts), où se lit le mode de mise au point ; focusArea : point ou zone
@@ -192,9 +211,15 @@ export class Autofocus {
     return this.mode() === "single" && this.isLocked;
   }
 
-  /** Ce sur quoi la zone automatique a fait le point ; null dans les autres modes. */
+  /**
+   * What the automatic area focused on, where the viewfinder shows it now, out of the canvas perhaps; null in the other
+   * modes.
+   */
   target(): FocusTarget | null {
-    return this.focusTarget;
+    const held = this.focusTarget;
+    const projection = held && this.focusArea().projection;
+    if (!projection) return null;
+    return { kind: held.kind, id: held.id, point: pointAlong(projection, held.ray), size: (held.width * projection[0]) / 2 };
   }
 
   /**
@@ -310,7 +335,7 @@ export class Autofocus {
    * loupe) : au point choisi, plus petite distance de la zone large, ou zone automatique (au point de mise au
    * point, sans choisir de sujet, pour la première lecture en AF-S). Null si la lecture échoue.
    */
-  private async read(reading: OwnReading): Promise<{ distance: number; target: FocusTarget | null } | null> {
+  private async read(reading: OwnReading): Promise<{ distance: number; target: HeldTarget | null } | null> {
     if (this.suspended) return null;
     const map = this.depthMap();
     map.resetRefreshCounter();
@@ -325,7 +350,8 @@ export class Autofocus {
       const distance = zone ? ((await this.nearestIn(zone))?.distance ?? null) : await this.depthAt(area.point);
       return distance === null ? null : { distance, target: null };
     }
-    return this.readAuto(area, area.auto);
+    const found = await this.readAuto(area, area.auto);
+    return found && { distance: found.distance, target: area.projection && hold(found.target, area.projection) };
   }
 
   /** Zone automatique : visage suivi ou le plus proche du point ; sinon point touché ou sujet le plus proche. */
@@ -335,7 +361,9 @@ export class Autofocus {
       this.selectedId = null;
       this.touchedWithoutFace = false;
     }
-    const faces = await detectFaces(this.subjects, this.camera.getViewMatrix(), this.camera.getProjectionMatrix(), this.camera.minZ, view, (p) =>
+    // A copy: Babylon.js rewrites its matrix in place when the view changes, and the detection waits for pixels.
+    const projection = this.camera.getProjectionMatrix().clone();
+    const faces = await detectFaces(this.subjects, this.camera.getViewMatrix(), projection, this.camera.minZ, view, (p) =>
       this.depthsAround(p),
     );
     const reselect = this.reselect;
