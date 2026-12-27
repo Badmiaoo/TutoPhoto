@@ -94,6 +94,8 @@
 // - file not received (issues #289 and #292), desktop profile only, one context for each file cut, a model's and the
 //   background photo: the message names the thing in French, without any path, with « Recharger », and the console keeps
 //   the path; without the background photo, the viewfinder and a photo show a plain grey, not Babylon.js's checkerboard;
+//   at the sizes of a phone, the message leaves the folded triangle of the balance indicator reachable, and an unfolded
+//   block comes in front of it (issue #291);
 // - textures allégées (version 0.4.15), dans un contexte à part : ouvert avec « ?diagnostic=textures-legeres », le
 //   simulateur charge sa scène, l'affichage de diagnostic dit les textures allégées, de 30 à 150 Mio demandés (de
 //   200 à 600 Mio dans le témoin de l'affichage de diagnostic) et la limite du processeur graphique remise après le
@@ -824,6 +826,56 @@ async function checkNoWebgl(browser, contextOptions, base, check) {
   }
 }
 
+/** Phones held upright then sideways; at 915 × 412 the message covered a part of the triangle only. */
+const FAILURE_SIZES = [[390, 664], [320, 568], [360, 512], [750, 340], [568, 320], [915, 412]];
+
+/**
+ * In the page: what the failure message covers. A button is clicked only where it is at its centre, as a finger would.
+ * `room` is false where the viewfinder (87 px high at 360 × 512) holds no unfolded block.
+ */
+function failureLayout(room) {
+  const $ = (id) => document.getElementById(id);
+  const faults = [];
+  const reached = (node, spots) => {
+    const r = node.getBoundingClientRect();
+    return spots.every((x) => spots.every((y) => node.contains(document.elementFromPoint(r.x + r.width * x, r.y + r.height * y))));
+  };
+  const touch = (id) => {
+    if (!reached($(id), [0.5])) return faults.push(`${id} recouvert`);
+    $(id).click();
+  };
+  const expect = (label, balance, topView) => {
+    const state = ["balance", "top-view"].map((id) => !$(id).classList.contains("collapsed"));
+    if (state[0] !== balance || state[1] !== topView) faults.push(`${label} : indicateur ${state[0] ? "déplié" : "replié"}, vue de dessus ${state[1] ? "dépliée" : "repliée"}`);
+  };
+  const reload = document.querySelector("#status button");
+  if (!reached($("balance-toggle"), [0.1, 0.5, 0.9])) faults.push("triangle recouvert");
+  if (!reached(reload, [0.5])) faults.push("« Recharger » hors d'atteinte");
+  // Lower than 200 px, one more line, from a wider font or a longer name, is enough to make it scroll.
+  if (document.querySelector("main").clientHeight > 200 && $("status").scrollHeight > $("status").clientHeight + 1) faults.push("message à faire défiler");
+  if (!room) return faults;
+  const opaque = (id) => {
+    if (!/^rgb\(/.test(getComputedStyle($(id)).backgroundColor)) faults.push(`${id} déplié : le message se lit au travers`);
+  };
+  touch("balance-toggle");
+  expect("triangle touché", true, false);
+  opaque("balance");
+  for (const id of ["balance-title", "balance-noise"]) {
+    $(id).scrollIntoView({ block: "nearest" });
+    if (!reached($(id), [0.5])) faults.push(`${id} recouvert, indicateur déplié`);
+  }
+  $("balance").scrollTop = 0;
+  touch("balance-toggle");
+  expect("triangle touché deux fois", false, false);
+  // Unfolded by the code: at 320 × 568 the message, as before, covers this button while both blocks are folded.
+  $("top-view-toggle").click();
+  opaque("top-view");
+  if (!reached($("top-view-toggle"), [0.1, 0.5, 0.9])) faults.push("« Vue de dessus » dépliée, son bouton recouvert");
+  touch("top-view-toggle");
+  expect("« Vue de dessus » touchée deux fois", false, false);
+  return faults;
+}
+
 /**
  * Manifest of the scene cut (issue #293), in a context of its own: the loading progress and the credits window do not
  * depend on the network. One file of the scene is held without an answer, so that the loading is still in progress
@@ -868,27 +920,76 @@ async function checkMissingManifest(browser, contextOptions, base, check) {
   }
 }
 
+/** Unfolds the balance indicator while the scene loads; false when it stays folded, or when the failure came first. */
+async function unfoldWhileLoading(page) {
+  return page
+    .waitForFunction(
+      () => {
+        const balance = document.getElementById("balance");
+        if (balance.classList.contains("collapsed") && document.getElementById("balance-title").textContent) document.getElementById("balance-toggle").click();
+        return !balance.classList.contains("collapsed") && document.querySelector("#status button") === null;
+      },
+      null,
+      { timeout: 60000 },
+    )
+    .then(() => true, () => false);
+}
+
+/**
+ * The failure message on a phone (issue #291): it folded the indicator unfolded before; then, at each size of
+ * FAILURE_SIZES, it is off the folded triangle, and the indicator, then the top view, unfold in front of it.
+ */
+async function checkPhoneMessage(page, check, unfolded) {
+  const folded = await page.evaluate(() => ["balance", "top-view"].every((id) => document.getElementById(id).classList.contains("collapsed")));
+  check(
+    "fichier non reçu, petit écran : l'indicateur d'équilibre, déplié pendant le chargement, se replie à l'arrivée du message (issue #291)",
+    unfolded && folded,
+    `${unfolded ? "déplié" : "jamais déplié"} avant la coupure, ${folded ? "replié" : "déplié"} après`,
+  );
+  const faults = [];
+  for (const [width, height] of FAILURE_SIZES) {
+    await page.setViewportSize({ width, height });
+    await page.waitForTimeout(500);
+    const found = await page.evaluate(failureLayout, height > 520 || width > 520);
+    faults.push(...found.map((fault) => `${width} × ${height} : ${fault}`));
+  }
+  check(
+    "fichier non reçu, petit écran : le message laisse le triangle de l'indicateur d'équilibre et « Recharger » touchables ; l'indicateur puis la vue de dessus se déplient devant lui, et se replient (issue #291)",
+    faults.length === 0,
+    faults.length ? faults.slice(0, 8).join(" ; ") : `${FAILURE_SIZES.length} tailles sans défaut`,
+  );
+}
+
 /**
  * One file of the scene cut, each in a context of its own: the message names the thing in French, never the path, which
  * stays in the console (issue #289). Without the background photo (issue #292), the top of the frame, where nothing but
- * the background shows at the start, is a plain grey in the viewfinder and in a photo.
+ * the background shows at the start, is a plain grey in the viewfinder and in a photo. The page without a model opens at
+ * the size of a phone, and its file is cut once the balance indicator is unfolded, for checkPhoneMessage (issue #291).
  */
 async function checkMissingFile(browser, contextOptions, base, check) {
   const cases = [
-    { file: "dennis_posed_004/scene.bin", name: "Dennis" },
+    { file: "dennis_posed_004/scene.bin", name: "Dennis", phone: true },
     { file: "autumn_hockey/autumn_hockey.jpg", name: "le fond photo", backdrop: true },
   ];
   await Promise.all(
-    cases.map(async ({ file, name, backdrop }) => {
-      const context = await browser.newContext(contextOptions);
+    cases.map(async ({ file, name, backdrop, phone }) => {
+      const context = await browser.newContext(phone ? { ...contextOptions, viewport: { width: 390, height: 664 } } : contextOptions);
       try {
         const page = await context.newPage();
         const logged = [];
         page.on("console", (message) => {
           if (message.type() === "error") logged.push(message.text());
         });
-        await page.route(`**/${file}`, (route) => route.abort());
+        let cut;
+        const ready = new Promise((resolve) => (cut = resolve));
+        await page.route(`**/${file}`, async (route) => {
+          await ready;
+          await route.abort();
+        });
+        if (!phone) cut(); // the page's load event waits for the background photo: held, it would never come
         await page.goto(`${base}/simulateur/`);
+        const unfolded = phone && (await unfoldWhileLoading(page));
+        cut();
         await page
           .waitForFunction(() => document.querySelector("#status button") !== null, null, { timeout: 300000 })
           .catch(() => undefined);
@@ -901,6 +1002,7 @@ async function checkMissingFile(browser, contextOptions, base, check) {
           `« ${text} » ; chemin dans la console : ${inConsole ? "oui" : "non"}`,
         );
         if (backdrop) await checkPlainBackdrop(page, check);
+        if (phone) await checkPhoneMessage(page, check, unfolded);
       } finally {
         await context.close();
       }

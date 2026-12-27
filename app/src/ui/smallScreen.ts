@@ -28,3 +28,9 @@ export function foldEachOther(small: Pick<MediaQueryList, "matches" | "addEventL
     if (small.matches && kept.isExpanded()) other.fold();
   });
 }
+
+/** On a small screen, folds the blocks, when a failure message comes in their place; a block not created yet is null. */
+export function foldAll(small: Pick<MediaQueryList, "matches">, blocks: readonly (Pick<Foldable, "fold"> | null)[]): void {
+  if (!small.matches) return;
+  for (const block of blocks) block?.fold();
+}

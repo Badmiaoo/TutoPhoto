@@ -98,7 +98,8 @@ main {
   width: fit-content;
   max-width: 32rem;
   /* Au-dessus de l'indicateur d'équilibre et de la vue de dessus, qui couvraient le début du message d'échec et
-     pouvaient prendre le toucher de « Recharger » (version 0.3.70) ; la ligne de diagnostic reste au-dessus. */
+     pouvaient prendre le toucher de « Recharger » (version 0.3.70), sauf dépliés sur petit écran (plus bas) ; la ligne
+     de diagnostic reste au-dessus. */
   z-index: 3;
   margin: 0 auto;
   padding: 0.4rem 0.8rem;
@@ -127,6 +128,44 @@ main {
   color: inherit;
   font: inherit;
   cursor: pointer;
+}
+
+/* Small screen (thresholds of ui/smallScreen.ts): a failure message stays until the page is reloaded, and covered the
+   folded triangle of the balance indicator, which no longer received the touch (issue #291). It starts to the right of
+   the triangle, and an unfolded block comes in front of it: the message goes down rather than the block up, since the
+   review screen has the z-index of the blocks. It scrolls where the viewfinder is lower than its text. */
+@media (max-width: 700px), (max-height: 500px) {
+  .status.failed {
+    max-height: calc(100% - 1rem);
+    overflow-y: auto;
+  }
+
+  /* « Recharger » stays in view at the bottom while the text scrolls under it. */
+  .status.failed button {
+    position: sticky;
+    bottom: 0;
+    background: var(--fond);
+  }
+
+  /* 4.5rem: left margin (0.5rem), folded indicator (3.5rem) and the gap between the two. */
+  .balance.collapsed:not([hidden]) ~ .status.failed {
+    left: 4.5rem;
+  }
+
+  .balance:not(.collapsed):not([hidden]) ~ .status.failed,
+  .top-view:not(.collapsed) ~ .status.failed {
+    z-index: 0;
+  }
+
+  /* Opaque there: the text of the message showed through and mixed with that of the block. An id, since the rules of
+     the blocks come later in the file. Without :has() (Safari before 15.4 [mdn-bcd-8-1-10-layout]), the block stays
+     see-through. */
+  main:has(> .status.failed) > #balance:not(.collapsed),
+  main:has(> .status.failed) > #top-view:not(.collapsed) {
+    background: #1c1c1c;
+    /* In the dark theme, the message has almost the same colour. */
+    box-shadow: 0 0 0 1px rgb(255 255 255 / 0.4);
+  }
 }
 
 dialog {
