@@ -152,18 +152,17 @@ function sceneMib() {
 /**
  * Fichiers que charge le simulateur, pour le bouton « Télécharger les ressources du simulateur » de l'accueil
  * (proposé par Julien le 11 novembre 2026, option A : cache ordinaire du navigateur) : le code et la feuille de style
- * du simulateur, lus dans dist/simulateur/index.html, le manifeste de la scène et les fichiers qu'il liste, sauf les
- * textes de licence, que le simulateur ne charge pas. Adresses relatives à l'accueil, tailles en octets.
+ * du simulateur, lus dans dist/simulateur/index.html, et les fichiers que liste le manifeste de la scène, sauf les
+ * textes de licence, que le simulateur ne charge pas. Le manifeste lui-même est dans le code (vite.config.ts).
+ * Adresses relatives à l'accueil, tailles en octets.
  */
 function prefetchFiles() {
   const page = readFileSync(join(dist, "simulateur", "index.html"), "utf8");
   const assets = [...page.matchAll(/(?:src|href)="\.\.\/(assets\/[^"]+)"/g)].map((m) => m[1]);
   if (assets.length === 0) fail("dist/simulateur/index.html : code du simulateur introuvable");
-  const manifestPath = join(app, "public", "scenes", "parc", "scene.json");
-  const manifest = JSON.parse(readFileSync(manifestPath, "utf8"));
+  const manifest = JSON.parse(readFileSync(join(app, "public", "scenes", "parc", "scene.json"), "utf8"));
   const files = [
     ...assets.map((path) => ({ url: path, bytes: statSync(join(dist, path)).size })),
-    { url: "scenes/parc/scene.json", bytes: statSync(manifestPath).size },
     // Un élément chargé à la demande (on_demand, le photographe du défi SIT-28) est téléchargé aussi : le simulateur le
     // charge au premier choix du défi.
     ...manifest.assets
