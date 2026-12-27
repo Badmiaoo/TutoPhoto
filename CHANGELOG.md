@@ -12,6 +12,19 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.2.3] - 2026-12-27
+
+Dans le simulateur, un nombre ne se sépare plus de son unité en fin de ligne, ni un nom de boîtier ou de mode en deux (« Z 6 », « EOS R50 », « 85 mm », « ISO 100 », « mode A » ; issue #298). Vérifié : des tests rapides, un contrôle nouveau de la routine, et la mise en page du panneau à cinq tailles de téléphone, de 320 à 568 px de large, la même qu'avant (Chromium ; ni Safari ni un vrai téléphone, essai T15).
+
+### Corrigé
+
+- Tous les textes du simulateur prennent ces espaces insécables : ceux des tables sous les trois marques, les crédits, et ceux que le code compose (indicateur, molettes, légende et bulletin de la photo, vue de dessus, mode d'acquisition, boîtier). Avant, seules quelques notes les écrivaient à la main.
+- « Canon EOS R50 » peut encore passer à la ligne entre « Canon » et « EOS R50 », pour tenir dans un bouton étroit.
+
+### Ajouté
+
+- Routine : le contrôle « groupes insécables » lit tous les textes de la page, sur l'écran de revue, après un défi et sous les noms des trois marques. Sept tests rapides de la conversion, dont un lit toutes les clés de `texts.ts`.
+
 ## [1.2.2] - 2026-12-27
 
 Retardateur, écran de revue ouvert : la consigne « Touche la photo pour la voir à 100 % à cet endroit. » reste masquée pendant tout le compte à rebours, où ce toucher ne fait rien (issue #294). Vérifié : une étape nouvelle de la routine, en échec sur l'ancienne construction, réussie sur la nouvelle.
@@ -6392,6 +6405,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.2.3]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.2.2...v1.2.3
 [1.2.2]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.2.1...v1.2.2
 [1.2.1]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.2.0...v1.2.1
 [1.2.0]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.47...v1.2.0

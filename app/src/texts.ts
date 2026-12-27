@@ -6,7 +6,7 @@
 // les cadences, les délais du retardateur et le comportement restent ceux de l'EOS R50.
 
 import type { NameBrand } from "./camera/settings";
-import { frenchSpaces } from "./frenchSpaces";
+import { simulatorSpaces } from "./frenchSpaces";
 
 const messages = {
   subtitle: "Simulateur photo : la scène de parc, en construction",
@@ -623,11 +623,11 @@ const sonyNames = {
     "Noms du manuel du Sony A6000. En A et en S, l'appareil choisit la vitesse ou l'ouverture ; hors de ses limites, elle clignote. Avec l'ISO auto, la correction d'exposition s'applique aussi en M ; sans lui, en M, TutoPhoto ne déplace que l'indicateur, comme le Nikon Z\u00a06. L'ISO auto va de ISO\u00a0100 à « ISO AUTO Maximum », que TutoPhoto propose de ISO\u00a0400 à 6400, comme le réglage « Max. pour Auto » de l'EOS\u00a0R50 ; « ISO AUTO Minimum » n'est pas proposé. En A, l'ISO auto ne monte que si la vitesse passerait sous la vitesse minimale, un réglage du Nikon Z\u00a06 que le manuel de l'A6000 ne décrit pas. Limite de TutoPhoto : sa mesure de la lumière donne la même valeur où que tu vises (toute la scène vaut 12,5\u00a0IL), et tu ne peux pas choisir de mode de mesure. Non simulés : le mode\u00a0P, la pose longue (BULB).",
 } satisfies Partial<Record<MessageKey, string>>;
 
-export { frenchSpaces };
-
 const spacedTable = (table: Partial<Record<MessageKey, string>>) =>
-  Object.fromEntries(Object.entries(table).map(([key, text]) => [key, frenchSpaces(text)])) as Partial<Record<MessageKey, string>>;
+  Object.fromEntries(Object.entries(table).map(([key, text]) => [key, simulatorSpaces(text)])) as Partial<Record<MessageKey, string>>;
 const spaced = spacedTable(messages) as Record<MessageKey, string>;
+/** Every key of the table, for the test that reads all the texts. */
+export const messageKeys = Object.keys(messages) as MessageKey[];
 /** Noms propres à une marque, qui remplacent ceux de la table messages (Canon). */
 const BRAND_NAMES: Record<NameBrand, Partial<Record<MessageKey, string>>> = {
   canon: {},
