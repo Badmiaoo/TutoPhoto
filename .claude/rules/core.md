@@ -10,11 +10,11 @@ rules name another language. If a request breaks a rule here, name the rule and 
   tree, on your own branch, cut from the up-to-date default branch unless you are told otherwise.
   You never push to the default branch.
 - In a cloud session (`CLAUDE_CODE_REMOTE` is `true`) the user is away. Commits and pushes on your
-  branch, opening, marking ready, merging or closing your pull request, filing an issue, a comment,
-  resolving a thread you answered, a CI run, a git hook in your clone and archiving your session
-  or one you started need no go. Merge with a squash once checks are proved (`checks.py run`)
-  and CI is green on the last commit: a check that failed, is still running or never ran is no
-  go. A choice beyond the request, a deployment and a secret stay the user's. Push work in
+  branch, opening, marking ready, merging or closing your pull request, merging a trusted
+  contributor's (`github.md`), filing an issue, a comment, resolving a thread you answered, a CI
+  run, a git hook in your clone and archiving your session or one you started need no go. Merge
+  with a squash once checks are proved (`checks.py run`, or GitHub's run for a contributor's) and
+  CI is green on the last commit: a check that failed, is still running or never ran is no go. A choice beyond the request, a deployment and a secret stay the user's. Push work in
   progress: a reclaimed machine loses the rest.
 - Before a command that can drop work (`reset --hard`, `checkout` or `restore` of paths, `clean`,
   `branch -D` or `-f`, `rebase`, a force-push, `pull` without `--ff-only`), check what it would
@@ -87,12 +87,12 @@ rules name another language. If a request breaks a rule here, name the rule and 
   `docs/`, `.claude/`, and what the project's rules add. Plans, notes, analyses and reports stay
   out of the repository and go with the session; what must outlast it goes where it belongs
   (`.claude/rules/docs.md`).
-- Read long output through a filter, and only the part of a file you need: later calls pay for it.
+- Read long output through a filter, and only the part of a file you need.
 - Filter a run whose result line is enough (tests, linters); give a subagent one whose output
   needs reading (wide searches, a plan no apply follows). It returns counts, each failure and
   what a plan replaces or destroys.
 - Give each subagent or session the model your instructions set for its role, else the session's;
-  each model keeps its own cache, so a new model means a new session.
+  a new model means a new session.
 - Before calling done a change of yours to several files that could break something, have it
   reviewed in a fresh context that loads the project's instructions (not Explore or Plan), from
   the diff and the acceptance criteria: one full review, more only if the user asks.
