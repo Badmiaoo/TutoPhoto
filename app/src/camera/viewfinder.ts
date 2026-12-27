@@ -96,13 +96,14 @@ export function aimedPoint(target: Place | null, seen: Area, focusPoint: Place):
  * « Grilles de cadrage ».
  * - "thirds": two lines each way, at the thirds. Sony A6000, « Grille règle des tiers » [sony-a6000-grid-line-fr]: the
  *   number of lines is deduced from its text, « divise l'image en trois ». Canon EOS R50, « 3x3 ».
- * - "sixteen": three lines each way, at the quarters. An approximation: no manual of the simulator's cameras describes
- *   it, only an illustration of the Nikon D5600, which is not one of them [nikon-d5600-digitutor-framing-grid].
+ * - "sixteen": three lines each way, at the quarters. An approximation: no page read of the three cameras' manuals
+ *   describes it, only an illustration of the Nikon D5600, which is not one of them [nikon-d5600-digitutor-framing-grid].
  * - "twentyFour": Canon EOS R50, « 6x4 ». Six cells on the long side and four on the short one, as on the icon of the
  *   menu; the exact places are deduced, an approximation.
  * - "thirdsDiagonals": Canon EOS R50, « 3x3+diag ». Two diagonals from corner to corner, deduced from the icon of the
  *   menu, an approximation.
- * The manual of the EOS R50 shows its three values on a capture of the menu only [canon-eos-r50-shooting-info-display-fr].
+ * The manual of the EOS R50 shows the three values of its shooting grid on a capture of the menu only
+ * [canon-eos-r50-shooting-info-display-fr].
  * No grid by default, as on the Z 6 [nikon-z6-defaults] and the A6000 [sony-a6000-grid-line]. The manual of the Z 6
  * does not describe its grid [nikon-z6-d9]: it is not simulated.
  */

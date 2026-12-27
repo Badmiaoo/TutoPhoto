@@ -610,7 +610,7 @@ Décisions de Julien du 12 novembre 2026, sur les choix que Claude avait faits s
 - pas de grille sur la photo ni sur l'écran de revue ;
 - CMP-02 ajoutée au jalon de la V1 minimale et citée dans la fiche de SIT-01.
 
-Choix de TutoPhoto, non sourcés par un boîtier : l'aspect des traits (couleur, épaisseur, bord sombre), choisi pour la lisibilité, avec le contraste du WCAG pour seuil ; le sens de la grille « 6x4 » et le tracé des diagonales, déduits du nom et de l'icône de Canon.
+Choix de TutoPhoto, non sourcés par un boîtier : l'aspect des traits (couleur, épaisseur, bord sombre), choisi pour la lisibilité, avec le contraste du WCAG pour seuil ; la grille « Seize cases » ; la place exacte des lignes de la grille « 6x4 » et le tracé des diagonales, déduits du nom et de l'icône de Canon.
 
 Non simulé : le quadrillage du Z 6 (tracé non décrit) et son attribution à une commande ([réglage f2](https://onlinemanual.nikonimglib.com/z7_z6/en/09_menu_guide_05_f02.html) : « Press the control to turn the framing grid display on or off. ») ; « Square Grid » et « Diag. + Square Grid » de Sony (tracés non décrits). Les grilles des Canon EOS RP et EOS 2000D, boîtiers du simulateur jusqu'à la version 0.3.79, n'avaient pas été trouvées.
 

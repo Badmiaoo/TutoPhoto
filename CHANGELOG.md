@@ -18,7 +18,7 @@ La note des grilles, dans la fenêtre « Aperçu », ne cite plus que l'EOS R50,
 
 ### Corrigé
 
-- `app/src/texts.ts`, `gridNote` : elle citait l'A7 III et le D5600, sortis du simulateur à la version 0.3.80, et les EOS 850D et EOS R6, qui n'y ont jamais été. « 6x4 » et « 3x3+diag » viennent du menu de l'EOS R50, qui les montre par des icônes : leur tracé est dit approché. « Seize cases » n'est décrite par aucun des trois manuels : elle est dite approchée aussi.
+- `app/src/texts.ts`, `gridNote` : elle citait l'A7 III et le D5600, sortis du simulateur à la version 0.3.80, et les EOS 850D et EOS R6, qui n'y ont jamais été. « 6x4 » et « 3x3+diag » viennent du menu de l'EOS R50, qui les montre par des icônes : leur tracé est dit approché. « Seize cases » n'est décrite par aucune page lue des trois manuels : elle est dite approchée aussi.
 - Fiche CMP-02 et `docs/camera-physique.md` : les mêmes sources ; elles disaient le manuel de l'EOS R50 non lu pour les grilles.
 
 ### Ajouté

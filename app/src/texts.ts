@@ -168,7 +168,7 @@ const messages = {
   gridThirdsDiagonals: "Tiers et diagonales",
   // Sources of the grids: camera/viewfinder.ts, GRIDS.
   gridNote:
-    "La grille aide à cadrer ; TutoPhoto ne la dessine pas sur la photo. Les grilles sont les mêmes quels que soient les noms affichés. Tiers : « 3x3 » de l'EOS\u00a0R50 et « Grille règle des tiers » du Sony A6000. Vingt-quatre cases, et tiers et diagonales : « 6x4 » et « 3x3+diag » de l'EOS\u00a0R50, dont le manuel montre les icônes sans décrire le tracé ; celui de TutoPhoto, déduit de ces noms et de ces icônes, est une approximation. Le manuel du Nikon Z 6 dit seulement qu'un quadrillage s'affiche, sans le décrire. Seize cases : aucun de ces trois manuels ne décrit cette grille ; c'est une approximation de TutoPhoto.",
+    "La grille aide à cadrer ; TutoPhoto ne la dessine pas sur la photo. Les grilles sont les mêmes quels que soient les noms affichés. Tiers : « 3x3 » de l'EOS\u00a0R50 et « Grille règle des tiers » du Sony A6000. Vingt-quatre cases, et tiers et diagonales : « 6x4 » et « 3x3+diag » de l'EOS\u00a0R50, dont le manuel montre les icônes sans décrire le tracé ; celui de TutoPhoto, déduit de ces noms et de ces icônes, est une approximation. Le manuel du Nikon Z 6 dit seulement qu'un quadrillage s'affiche, sans le décrire. Seize cases : les pages lues de ces trois manuels ne décrivent pas cette grille ; c'est une approximation de TutoPhoto.",
   // Noms du manuel de l'EOS R50 [canon-eos-r50-drive-fr] (version 1.0.126 ; ceux du Nikon Z 6 avant). Les formes
   // courtes, pour le bouton, sont de TutoPhoto (le boîtier montre des icônes).
   releaseTitle: "Mode d'acquisition",
