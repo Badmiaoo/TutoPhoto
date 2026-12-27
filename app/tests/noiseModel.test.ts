@@ -250,7 +250,7 @@ function blockNoise(spread: number, count: number): number {
 }
 
 test("deux pixels voisins ne lisent jamais le même tirage : leur bruit est indépendant (issue #303)", () => {
-  // La mesure trouve le défaut sur la formule d'avant la version 1.2.6, sans écart (spread = 1) :
+  // La mesure trouve le défaut sur la formule d'avant l'issue #303, sans écart (spread = 1) :
   // (1 − cos 37°) × (1 − sin 37°) = 8,0 % des paires voisines, et 0,52 du bruit gardé au lieu de 0,50.
   assertClose(sharedReads(1, 1, 0, 40000), 0.0802, 0.005, "paires en ligne, sans écart");
   assertClose(sharedReads(1, 0, 1, 40000), 0.0802, 0.005, "paires en colonne, sans écart");
