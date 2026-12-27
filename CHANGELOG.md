@@ -12,7 +12,7 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
-## [1.2.6] - 2026-12-27
+## [1.2.7] - 2026-12-27
 
 En AF-S et en zone automatique, le repère de mise au point reste sur ce qui est mis au point quand on tourne le téléphone, change la focale ou ouvre la loupe (issue #299). Vérifié : quatre tests rapides et une étape nouvelle de la routine, en échec sur la version 1.2.2, réussie sur celle-ci, sur ordinateur et Pixel 7 émulé (Chromium ; ni Safari ni un vrai téléphone).
 
@@ -25,6 +25,15 @@ En AF-S et en zone automatique, le repère de mise au point reste sur ce qui est
 ### Ajouté
 
 - L'étape `repere-rotation`, sur les quatre profils : un point verrouillé loin du centre, la fenêtre tournée, la loupe ouverte, puis la focale changée.
+
+## [1.2.6] - 2026-12-27
+
+Le paquet claude-kit passe de la version 0.50.1 à la 0.51.0. Rien ne change pour qui utilise le simulateur. Vérifié : les empreintes des fichiers listés par `MANIFEST` correspondent, et les 12 autres fichiers modifiés sont identiques à ceux de claude-kit 0.51.0.
+
+### Modifié
+
+- La routine de ce dépôt ne démarrait déjà d'elle-même que pour la pull request d'un robot : elle ne change pas.
+- Seule la pull request en cours de fusion est mise à jour avec la branche par défaut, une session à la fois : `queue.py --claim merge` prend le tour, `--release merge` le rend.
 
 ## [1.2.5] - 2026-12-27
 
@@ -6444,6 +6453,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.2.7]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.2.6...v1.2.7
 [1.2.6]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.2.5...v1.2.6
 [1.2.5]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.2.4...v1.2.5
 [1.2.4]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.2.3...v1.2.4

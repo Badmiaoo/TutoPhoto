@@ -18,7 +18,7 @@ there; an error of the runner also exits 0, so read which one failed.
 
 With `--contributor`, for a pull request whose author is not the owner of the repository, `verify`
 asks for no proof where the base declares `full_for_contributors`: GitHub plays the checks. There `full`
-prints nothing: the suite already runs on that pull request.
+prints nothing: the session that merges it starts the suite.
 
 The declaration: `checks`, a list where each has a `name`, a `run` command, and may have `always`,
 `paths` (patterns; one that starts with `!` leaves files out) and `full_only`; beside it `docs`
@@ -341,8 +341,8 @@ def _plays_contributors(root: Path, base: str) -> bool:
 
 
 def full(root: Path, base: str, contributor: bool) -> int:
-    """Print the workflow that plays the whole suite, when the change is a major version and it
-    does not already run for the pull request."""
+    """Print the workflow that plays the whole suite, when the change is a major version and no
+    session starts it for that contributor's pull request."""
     if contributor and _plays_contributors(root, base):
         return 0
     path = root / DECLARATION

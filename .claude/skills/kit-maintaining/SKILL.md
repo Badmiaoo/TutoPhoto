@@ -163,8 +163,10 @@ contributor: an older one there lacks `--wait` or `--keep`, and its release leav
   user's answer, or that answers one on the plan; the labels `quick-win`, `medium`, `complex` and
   `needs-info`; writing or removing the dependency that makes it wait for another issue.
 - The issue labelled `for-the-user`: creating it and rewriting its text.
-- On the branch `claude/queue-claims`: the claims, waits, keeps and releases that `queue.py`
-  writes and pushes there. You write nothing on it yourself.
+- On the branch `claude/queue-claims`: the claims, the merge turn, waits, keeps and releases that
+  `queue.py` writes and pushes there. You write nothing on it yourself.
+- Where GitHub plays a contributor's checks: starting the workflow `full` names on the branch of
+  their pull request, as "A pull request" says.
 - In a chain: the sessions a coordinator creates, several in one round, and the report of a working
   session to it.
 
@@ -217,8 +219,9 @@ The first line of the queue names the author. Where that is the account you post
 pull request as your own: post no request for changes there, so step 2 does not apply. Fix on its
 branch what blocks, a conflict and a failed check included, as skill `kit-opening-pull-requests`
 says for your own, then have it re-reviewed, twice at most. Commit each fix and push them together,
-at step 3 or before you wait for the user, since a ready pull request takes one push, and one more
-for each merge that overtakes it after that. Where its head is no longer the commit the queue gave,
+at step 3 or before you wait for the user, since a ready pull request takes one push. It is brought
+up to date only at step 3, once you hold the merge turn: waiting for anything else, leave it behind
+the default branch. Where its head is no longer the commit the queue gave,
 or the last you pushed, or your push is refused, another account may have pushed: check out nothing
 of it, merge nothing, and put it to the user. What still blocks or stays open after that, or a fix
 that needs a choice of the user, goes to them ("What waits
@@ -238,7 +241,8 @@ the scripts of its checkout, and would become those of that branch. Stay on the 
 - Step 3: say in your question that its checks are not played yet, and that they run its code.
   Where GitHub plays them (step 3 below), say instead that, on a yes, this session checks out its branch
   and runs the hooks and scripts it holds; and, where the pull request changes `.github/` or a script
-  the workflow `full` names runs, that GitHub's run is its own version's and proves nothing alone.
+  the workflow `full` names runs, that the yes also starts that workflow as the branch has it, with
+  the repository's token and secrets, and that such a run proves nothing alone.
   On the yes, run `git fetch origin '<branch>'`. Where
   `git rev-parse FETCH_HEAD` still gives `<head>`, run `git switch '<branch>'` and go on; else
   review what was pushed since, then ask again.
@@ -282,17 +286,22 @@ the scripts of its checkout, and would become those of that branch. Stay on the 
    contributor's is merged only on the user's yes: hold it with `--wait` and ask them in the session
    ("What waits for the user"), with its link, its author and what the review found. Their yes covers this pull request at the commit you
    reviewed: review what its author pushed since, then ask again. On a no, `--keep` it. Before a
-   yes, push nothing on it. Then, as for your own, run `python3 .claude/kit/catch-up.py`, which
+   yes, push nothing on it. Then, as for your own, take the merge turn (skill
+   `kit-opening-pull-requests`, "Merging, in a cloud session"), a contributor's before you check out
+   its branch, and run `python3 .claude/kit/catch-up.py`, which
    merges the default branch and gives the pull request its new version. Of the lines of
    `docs/STATE.md` it prints, put back only what still holds. Play the checks
    (`python3 .claude/kit/checks.py run`) and push. But on another contributor's whose author is
    not the repository's owner, where the default branch's `.github/checks.json` declares
-   `full_for_contributors`, push without playing them: GitHub's run of the workflow `full` names,
-   on the last commit, is what proves them. It must have passed: a skipped run is no pass.
+   `full_for_contributors`, push without playing them, then, back on the updated checkout, start the
+   workflow `full` names on its branch and wait for it, as step 3 of that section says, its reading
+   of what the branch changes first: where it finds such a file and the user's yes did not name that
+   run, ask them. A push started nothing: that run, on the last commit, is what proves them. It must
+   have passed: a skipped run is no pass.
 4. Withdraw each request for changes of yours that the author answered:
    `gh api -X PUT repos/{owner}/{repo}/pulls/<number>/reviews/<id>/dismissals -f message="Fixed in <sha>." -f event=DISMISS`.
 5. Merge once CI is green on the last commit, as skill `kit-opening-pull-requests` says for your
-   own pull request, from step 4 of its "Merging, in a cloud session". On a contributor's that the
+   own pull request, from step 3 of its "Merging, in a cloud session", its merge turn released as it says there. On a contributor's that the
    push of step 3 moved, post the review again first, as that section says. The merge guard asks the user about another
    contributor's that it does not let through: hold it with `--wait` before that call where it may,
    since the answer can outlast a claim.
