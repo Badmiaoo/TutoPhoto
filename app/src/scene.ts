@@ -46,6 +46,12 @@ export const DOME_RADIUS = 500;
  * les deux montrent la même haie et les mêmes arbres.
  */
 const DOME_ROTATION = Math.PI / 2;
+/**
+ * Plain backdrop when the background photo is not received (issue #292): 18 % grey in linear light, the average level a
+ * standard automatic exposure aims at [wikipedia-film-speed], so that it raises no false alert of the highlights or of
+ * the shadows at the correct exposure. Choice of TutoPhoto.
+ */
+const PLAIN_BACKDROP = new Color3(0.18, 0.18, 0.18);
 
 /**
  * Ce que la scène dit d'elle-même au reste du simulateur (Sujet 53 du plan de corrections, refonte 8 du rapport
@@ -524,7 +530,14 @@ export function createScene(engine: Engine, canvas: HTMLCanvasElement): ParkScen
     }),
     new Promise<void>((resolve, reject) => {
       dome.onLoadObservable.addOnce(() => resolve());
-      dome.onLoadErrorObservable.addOnce((message) => reject(new SceneFileError("autumn_hockey/autumn_hockey.jpg", message)));
+      dome.onLoadErrorObservable.addOnce((message) => {
+        // Babylon.js then loads a red and black checkerboard into the same texture (_createTextureBase, abstractEngine):
+        // drop it. The sphere stays: without it, the depth map would put the background in front of everything.
+        dome.material.diffuseTexture = null;
+        dome.material.useRGBColor = false;
+        dome.material.primaryColor = PLAIN_BACKDROP;
+        reject(new SceneFileError("autumn_hockey/autumn_hockey.jpg", message));
+      });
     }),
     environmentLoaded,
   ];

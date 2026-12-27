@@ -12,6 +12,14 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.1.45] - 2026-12-27
+
+Photo de fond non reçue : le parc est remplacé par un gris uni, et non plus par un damier rouge et noir (issue #292). Vérifié : l'étape « fichier non reçu » de la routine, qui échoue sans la correction, dans le viseur et sur une photo.
+
+### Corrigé
+
+- `app/src/scene.ts` : Babylon.js met de lui-même un damier à la place d'une image non reçue ; le simulateur le retire. Le gris est à 18 % en lumière linéaire, le niveau moyen que vise une exposition automatique : il s'éclaircit et s'assombrit avec les réglages, comme la photo du parc. La nuance est un choix de TutoPhoto. Le message et « Recharger » ne changent pas.
+
 ## [1.1.44] - 2026-12-27
 
 Le paquet claude-kit passe de la version 0.45.0 à la 0.50.1. Rien ne change pour qui utilise le simulateur.
@@ -6324,6 +6332,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.1.45]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.44...v1.1.45
 [1.1.44]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.43...v1.1.44
 [1.1.43]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.42...v1.1.43
 [1.1.42]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.41...v1.1.42
