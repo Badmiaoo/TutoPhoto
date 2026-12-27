@@ -12,6 +12,14 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.2.10] - 2026-12-27
+
+Routine : l'étape « bougé de la main » donne le même résultat jouée juste après l'étape « profondeur de champ » ou seule (issue #409). Rien ne change dans le simulateur. Vérifié : les deux étapes à la suite, en échec avant la correction (mise au point à 17,1 m), réussies deux fois après (6,5 m) ; l'étape seule, réussie.
+
+### Corrigé
+
+- `scripts/test_app.cjs` : l'étape `bouge` ramène d'abord le point de mise au point au centre du cadre. La remise au départ entre deux étapes remet les réglages et la place de l'appareil, pas ce point, que l'étape `profondeur-de-champ` laisse sur le sol, en bas du cadre.
+
 ## [1.2.9] - 2026-12-27
 
 Dans le viseur, et dans le calcul de la photo, le bruit de deux pixels voisins n'est plus lié (issue #303) : le grain garde la même force. Sur la photo affichée, le JPEG adoucit encore le grain et lie des pixels voisins (issue #302). Vérifié : un test rapide nouveau, en échec sur l'ancien calcul, et une mesure dans le viseur du site construit, où la moyenne de 2 × 2 pixels garde de 0,499 à 0,502 du bruit d'un pixel, au lieu de 0,517 à 0,519 (0,500 attendu ; Chromium en rendu logiciel, pas de vraie carte graphique ; la photo n'a pas été mesurée).
@@ -6474,6 +6482,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.2.10]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.2.9...v1.2.10
 [1.2.9]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.2.8...v1.2.9
 [1.2.8]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.2.7...v1.2.8
 [1.2.7]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.2.6...v1.2.7

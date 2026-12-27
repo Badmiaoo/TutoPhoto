@@ -3712,6 +3712,12 @@ async function runProfile(browser, name, base, say, report) {
           await page.waitForFunction(() => document.getElementById("review").hidden, null, { timeout: 60000 });
           return shot;
         };
+        // Point de mise au point ramené au centre du cadre : la remise au départ (app/src/routineAccess.ts) remet les
+        // réglages et la place de l'appareil, pas ce point, que l'étape « profondeur de champ » laisse sur le sol, en bas
+        // du cadre ; au 200 mm, les photos se faisaient alors sur le sol, à 17,1 m, et non sur Sophia (issue #409).
+        const centreBox = await page.locator("#frame").boundingBox();
+        await g.tap(centreBox.x + centreBox.width / 2, centreBox.y + centreBox.height / 2);
+        await page.waitForTimeout(500);
         const hold = await page.evaluate(() => ({ checked: document.getElementById("top-view-tripod").checked, label: document.getElementById("top-view-tripod-label").textContent }));
         check("bougé : case « Sur trépied » décochée à main levée", !hold.checked && /Sur trépied/.test(hold.label), `${hold.label} : ${hold.checked ? "cochée" : "décochée"}`);
         await page.evaluate(() => window.__tutophotoRoutine.shakeSeed(20261212));
