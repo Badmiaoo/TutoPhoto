@@ -20,7 +20,7 @@ export function frenchSpaces(text: string): string {
 /**
  * Spaces of the simulator's texts: those of the punctuation, and the ones that keep a group on one line (issue #298), a
  * number or its placeholder with its unit, "ISO 100", a camera name, a mode and its letters. Apart from frenchSpaces, which
- * the pages are to run on finished HTML (#404), where a number and a letter can be an attribute. The tables of `texts.ts` go through it when
+ * the build of the pages runs on finished HTML, where a number and a letter can be an attribute. The tables of `texts.ts` go through it when
  * they load, a text composed in `ui/` when it is written in the page.
  */
 export function simulatorSpaces(text: string): string {
