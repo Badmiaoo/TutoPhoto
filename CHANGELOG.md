@@ -12,6 +12,15 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.2.6] - 2026-12-27
+
+Le paquet claude-kit passe de la version 0.50.1 à la 0.51.0. Rien ne change pour qui utilise le simulateur. Vérifié : les empreintes des fichiers listés par `MANIFEST` correspondent, et les 12 autres fichiers modifiés sont identiques à ceux de claude-kit 0.51.0.
+
+### Modifié
+
+- La routine de ce dépôt ne démarrait déjà d'elle-même que pour la pull request d'un robot : elle ne change pas.
+- Seule la pull request en cours de fusion est mise à jour avec la branche par défaut, une session à la fois : `queue.py --claim merge` prend le tour, `--release merge` le rend.
+
 ## [1.2.5] - 2026-12-27
 
 Sur l'accueil, les fiches et la page des licences, une ligne ne commence plus par « : », « ; », « ? », « ! » ou un guillemet fermant (issue #296). Vérifié : un contrôle nouveau lit les 184 pages construites, en échec sur l'ancienne construction (12 860 espaces ordinaires), réussi sur la nouvelle ; aucun débordement à 320 px de large sur l'accueil, les fiches et les licences (Chromium ; ni Safari ni un vrai téléphone, essai T15).
@@ -6430,6 +6439,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.2.6]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.2.5...v1.2.6
 [1.2.5]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.2.4...v1.2.5
 [1.2.4]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.2.3...v1.2.4
 [1.2.3]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.2.2...v1.2.3
