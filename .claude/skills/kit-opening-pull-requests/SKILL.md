@@ -23,10 +23,12 @@ approving one waits for it everywhere (`core.md`, Confirm first).
    in a terminal, push when the user asked for it. A refused push says why in its `remote:` lines:
    read them, and change nothing on the remote to get through.
 
-The checks of the change are played once it is complete, not at each push:
-`python3 .claude/kit/checks.py run`, on a working tree that holds nothing uncommitted, plays those
-the change needs (`.github/checks.json`) and, when all pass, records them in an empty commit, the
-proof the package's workflow reads on the pull request. A check that fails is fixed in a new
+The checks of the change are played once it is complete, not at each push. It is not complete while
+a review or a re-review you started has yet to return: a finding would add a commit, and the proof
+is about one tree. Until then, run only the tests of what changed (skill `kit-verifying-commits`).
+Then `python3 .claude/kit/checks.py run`, on a working tree that holds nothing uncommitted, plays
+those the change needs (`.github/checks.json`) and, when all pass, records them in an empty commit,
+the proof the package's workflow reads on the pull request. A check that fails is fixed in a new
 commit, and the command runs again. A commit after the proof, a merge of the default branch
 included, calls for a new run. Never write that commit by hand. A check the declaration marks
 `full_only` is not played here: name it under "Not verified".
@@ -76,24 +78,31 @@ Outside the case below, never merge on your own conclusion.
 ## Merging, in a cloud session
 
 Only there, never in a thread of a Project, and only your own pull request, or another
-contributor's once the user said yes, in this session, to merging that one:
+contributor's once the user said yes, in this session, to merging that one, or a trusted
+contributor's that lacks nothing (`.claude/reference/github.md`, "A contributor's pull request"):
 
 1. Its description is up to date, `CHANGELOG.md` is headed by the section of its version,
    `docs/STATE.md` says the state as it will be, its branch holds the up-to-date default branch,
    and its last commit is the proof of its checks, pushed (`python3 .claude/kit/checks.py run`).
    Where that command says there is nothing to play, it makes no commit: the change carries no
-   proof, and none is waited for.
+   proof, and none is waited for. Nor does another contributor's, where its author is not the
+   repository's owner and the default branch's `.github/checks.json` declares
+   `full_for_contributors`: do not play its checks, GitHub does (step 4).
 2. No choice that is the user's waits for an answer in it.
 3. Once `gh api repos/{owner}/{repo}/pulls/<number> --jq .head.sha` answers the commit you
    pushed, mark it ready: the checks do not run on a draft, and start now. Marked ready in the
    same command as the push, the check can judge the commit before it.
 4. CI is green on its last commit: every check completed, none failed, at least one passed, and
    the package's check (`.github/workflows/kit-checks.yml`) passed unless a bot opened the pull
-   request. A check still running is waited for; a skipped check judged nothing. The package's
-   check absent or only skipped on the last commit of a ready pull request three minutes after it
-   was marked ready or pushed: it did not start on this commit. Where the branch conflicts with its
+   request. Where GitHub plays a contributor's checks (step 1), the workflow `full` names has also
+   passed on that commit; where the pull request changes `.github/` or a script that workflow runs,
+   that run is its own version's and proves nothing alone: say so when you ask for the user's yes.
+   A check still running is waited for; a skipped check judged nothing.
+   The package's check absent or only skipped on the last commit of a ready pull request three
+   minutes after it was marked ready or pushed: it did not start on this commit. Where the branch conflicts with its
    base, on which GitHub starts no workflow, leave it ready and push it up to date, once for each
-   merge that overtakes it (`python3 .claude/kit/catch-up.py`, then `checks.py run`); else return
+   merge that overtakes it (`python3 .claude/kit/catch-up.py`, then `checks.py run`, which is not run
+   where GitHub plays a contributor's checks); else return
    your own pull request to draft and take step 3 again, once. A run of an earlier commit, played
    again, judges that commit again. Still without it, merging waits for the user.
 5. Merge it with a squash, never a merge commit, naming its last commit so that a branch that
