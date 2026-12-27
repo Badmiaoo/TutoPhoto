@@ -920,6 +920,13 @@ function failureLayout(room) {
 }
 
 /**
+ * Longest wait for the load event of a page that starts the simulator, in ms. Software rendering delays that event: on a
+ * slow machine it came after 21 s for one simulator, and after 38 s for the two that checkMissingFile loads at once, past
+ * the 30 s that Playwright allows by default (issue #413).
+ */
+const LOAD_TIMEOUT_MS = 300000;
+
+/**
  * Manifest of the scene cut (issue #293), in a context of its own: the loading progress and the credits window do not
  * depend on the network. One file of the scene is held without an answer, so that the loading is still in progress
  * when the text is read, whatever the speed of the machine.
@@ -933,6 +940,7 @@ async function checkMissingManifest(browser, contextOptions, base, check) {
     const bytes = loaded.filter((file) => !file.path.endsWith(".txt")).reduce((sum, file) => sum + file.bytes, 0);
     const total = Math.round(bytes / 2 ** 20);
     const page = await context.newPage();
+    page.setDefaultNavigationTimeout(LOAD_TIMEOUT_MS);
     await page.route("**/scenes/parc/scene.json", (route) => route.abort());
     await page.route("**/dennis_posed_004/scene.bin", () => undefined);
     await page.goto(`${base}/simulateur/`);
@@ -1019,6 +1027,7 @@ async function checkMissingFile(browser, contextOptions, base, check) {
       const context = await browser.newContext(phone ? { ...contextOptions, viewport: { width: 390, height: 664 } } : contextOptions);
       try {
         const page = await context.newPage();
+        page.setDefaultNavigationTimeout(LOAD_TIMEOUT_MS);
         const logged = [];
         page.on("console", (message) => {
           if (message.type() === "error") logged.push(message.text());
@@ -1201,6 +1210,7 @@ async function checkLostAtStart(browser, contextOptions, base, check, webgl1) {
         { webgl1, mode },
       );
       const page = await context.newPage();
+      page.setDefaultNavigationTimeout(LOAD_TIMEOUT_MS);
       const errors = [];
       page.on("pageerror", (error) => errors.push(`page : ${error.message}`));
       // Avec l'affichage de diagnostic pour l'exception sans perte (contrôle final de la version 0.4.15, F1) et pour la
@@ -1341,6 +1351,7 @@ async function checkLightTextures(browser, contextOptions, base, check, webgl1) 
       });
     }
     const page = await context.newPage();
+    page.setDefaultNavigationTimeout(LOAD_TIMEOUT_MS);
     const errors = [];
     page.on("pageerror", (error) => errors.push(`page : ${error.message}`));
     page.on("console", (message) => {
@@ -1430,6 +1441,7 @@ async function checkFloatRender(browser, contextOptions, base, check, webgl1) {
         { webgl1, mask: masked ? mask : [] },
       );
       const page = await context.newPage();
+      page.setDefaultNavigationTimeout(LOAD_TIMEOUT_MS);
       const errors = [];
       page.on("pageerror", (error) => errors.push(`page : ${error.message}`));
       page.on("console", (message) => {
