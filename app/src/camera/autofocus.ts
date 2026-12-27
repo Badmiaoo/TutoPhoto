@@ -233,6 +233,20 @@ export class Autofocus {
     this.notify();
   }
 
+  /**
+   * Comme au chargement : plus de verrou ni de sujet suivi, et une nouvelle mesure, en AF-S aussi. Après les mesures en
+   * cours : celle d'un toucher verrouillerait encore.
+   */
+  restart(): void {
+    this.queue = this.queue.then(() => {
+      this.isLocked = false;
+      this.reselect = false;
+      this.wasAuto = false;
+      this.measuredOnce = false;
+      this.notify();
+    });
+  }
+
   /** Fin des mesures en cours (avant le déclenchement). */
   settled(): Promise<void> {
     return this.queue;

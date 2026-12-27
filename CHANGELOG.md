@@ -12,7 +12,7 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
-## [1.1.44] - 2026-12-27
+## [1.2.1] - 2026-12-27
 
 Retardateur, écran de revue ouvert : la consigne « Touche la photo pour la voir à 100 % à cet endroit. » reste masquée pendant tout le compte à rebours, où ce toucher ne fait rien (issue #294). Vérifié : une étape nouvelle de la routine, en échec sur l'ancienne construction, réussie sur la nouvelle.
 
@@ -23,6 +23,64 @@ Retardateur, écran de revue ouvert : la consigne « Touche la photo pour la voi
 ### Ajouté
 
 - L'étape `retardateur-revue`, sur le profil ordinateur : pendant un compte, la consigne reste masquée après « Photo entière », « Vue suivante » et « Vue précédente », et un toucher de la photo ne lance aucun calcul ; la photo du retardateur est prise, et la consigne revient avec elle. « Comparer » n'y est pas joué (Chromium ; ni Safari ni un vrai appareil).
+
+## [1.2.0] - 2026-12-27
+
+Un exercice peut repartir d'un état connu (issue #274) : le simulateur garde les réglages d'une visite à l'autre, et rien ne permettait de les remettre au départ.
+
+### Ajouté
+
+- « Tout remettre au départ », en bas de la fenêtre « Boîtier simulé » : les réglages, l'aperçu, la mise au point, la loupe, la place et la direction de l'appareil reviennent comme à la première visite, et le défi en cours est quitté. Les noms choisis (Canon, Nikon ou Sony) et les photos déjà prises restent. Pendant une photo en cours, le bouton ne change rien et le dit.
+- `docs/tests-a-faire-faire.md` : l'essai T35, sur un vrai téléphone.
+
+### Corrigé
+
+- « Retour au départ », sur la vue de dessus, remet aussi la direction de l'appareil, pas seulement sa place. Les réglages ne changent pas.
+
+### Modifié
+
+- Quatorze fiches ne demandent plus de retourner l'appareil à la main après « Retour au départ ».
+
+## [1.1.47] - 2026-12-27
+
+Le contrôle du suivi du chien ne tombe plus au hasard sur Android : il vise d'après le champ réel de l'appareil (issue #276). Rien ne change dans le simulateur.
+
+### Corrigé
+
+- Routine, étape `suivi-chien` : l'appareil tournait à un lacet fixe, calculé pour un capteur plein format. Depuis le capteur APS-C (version 1.0.125), et dans le cadre vertical du profil Android, le chien ne passait plus qu'environ 0,6 s sur 5,7 dans le cadre, juste au seuil du contrôle, qui échouait une fois sur deux environ. Le lacet se déduit maintenant du champ que dessine la vue de dessus. Le seuil et le nombre de pertes admises ne changent pas.
+
+## [1.1.46] - 2026-12-27
+
+Petit téléphone tenu à l'horizontale : le cadre du viseur est de nouveau plus large que haut, et le déclencheur se voit sans faire défiler le panneau (issue #287).
+
+### Corrigé
+
+- `app/src/style.css` : à droite du viseur, le panneau va de 17 à 20rem selon la largeur de la fenêtre (20rem avant), ses rangées sont resserrées et le déclencheur partage la ligne de la loupe. À 568 × 320 px (iPhone SE émulé), le cadre passe de 189 × 283 px, vertical, à 296 × 198 px, et le bas du déclencheur de 329 à 309 px ; à 640 × 360 px, le cadre passe de 216 × 323 à 365 × 244 px. La nouvelle disposition des boutons vaut pour tous les téléphones tenus à l'horizontale ; tenu droit, rien ne change.
+- Le déclencheur demande encore de faire défiler le panneau dans une fenêtre de moins de 309 px de haut, et à 568 × 320 px dès que le navigateur agrandit le texte (essayé à 17 px au lieu de 16) ; le cadre y redevient alors vertical.
+
+### Ajouté
+
+- Routine, mise en page sur téléphone (profil iphone) : les deux tailles de l'issue, avec le sens du cadre, le déclencheur à l'écran et la bande de calcul ; à toutes les tailles, aucun bouton du panneau n'en couvre un autre. L'essai T27 demande si le déclencheur se voit sur un vrai téléphone, barres du navigateur affichées.
+
+## [1.1.45] - 2026-12-27
+
+Photo de fond non reçue : le parc est remplacé par un gris uni, et non plus par un damier rouge et noir (issue #292). Vérifié : l'étape « fichier non reçu » de la routine, qui échoue sans la correction, dans le viseur et sur une photo.
+
+### Corrigé
+
+- `app/src/scene.ts` : Babylon.js met de lui-même un damier à la place d'une image non reçue ; le simulateur le retire. Le gris est à 18 % en lumière linéaire, le niveau moyen que vise une exposition automatique : il s'éclaircit et s'assombrit avec les réglages, comme la photo du parc. La nuance est un choix de TutoPhoto. Le message et « Recharger » ne changent pas.
+
+## [1.1.44] - 2026-12-27
+
+Le paquet claude-kit passe de la version 0.45.0 à la 0.50.1. Rien ne change pour qui utilise le simulateur.
+
+### Modifié
+
+- Le paquet déclare le plugin `security-guidance` en mode gratuit : il avertit Claude devant un motif dangereux ou le commit d'une clé, et aucun modèle ne relit le code. La variable `ENABLE_CODE_SECURITY_REVIEW=0` est aussi à mettre dans les environnements cloud, et `/kit-maintaining` vérifie à chaque appel qu'elle y est.
+- Une session cloud fusionne sans le demander la pull request d'un contributeur de confiance (`trusted_contributors`), après une relecture contre son issue.
+- GitHub peut jouer les tests de la pull request d'un contributeur (`full_for_contributors`), et `checks.py red` dit si les tests d'un changement passent sans lui.
+- Sur un dépôt personnel qui déclare des collaborateurs, `github.py apply` pose un second ruleset, `Main updates`. La fusion du paquet ne change aucun réglage.
+- Une session joue toute la suite une seule fois, après le retour de la dernière relecture.
 
 ## [1.1.43] - 2026-12-26
 
@@ -6324,6 +6382,11 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.2.1]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.2.0...v1.2.1
+[1.2.0]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.47...v1.2.0
+[1.1.47]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.46...v1.1.47
+[1.1.46]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.45...v1.1.46
+[1.1.45]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.44...v1.1.45
 [1.1.44]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.43...v1.1.44
 [1.1.43]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.42...v1.1.43
 [1.1.42]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.41...v1.1.42

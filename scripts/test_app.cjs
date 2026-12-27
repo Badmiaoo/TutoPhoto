@@ -91,8 +91,9 @@
 //   l'affichage de diagnostic reste affiché sans cette ligne ;
 // - manifest of the scene cut (issue #293), in a context of its own, desktop profile only: the loading progress still
 //   gives the Mio received and their total, and the credits window the whole list, with the two links of each element;
-// - file not received (issue #289), in a context of its own, desktop profile only: one file of a model is cut, the
-//   message names the model in French, without any path, with « Recharger », and the console keeps the path;
+// - file not received (issues #289 and #292), desktop profile only, one context for each file cut, a model's and the
+//   background photo: the message names the thing in French, without any path, with « Recharger », and the console keeps
+//   the path; without the background photo, the viewfinder and a photo show a plain grey, not Babylon.js's checkerboard;
 // - textures allégées (version 0.4.15), dans un contexte à part : ouvert avec « ?diagnostic=textures-legeres », le
 //   simulateur charge sa scène, l'affichage de diagnostic dit les textures allégées, de 30 à 150 Mio demandés (de
 //   200 à 600 Mio dans le témoin de l'affichage de diagnostic) et la limite du processeur graphique remise après le
@@ -111,16 +112,18 @@
 //   reçoivent le toucher et le texte défile jusqu'au bout, et, à 360 × 512 px, l'indicateur replié
 //   garde son triangle entier (issue #286) ; un toucher de « Vue de dessus » déplie la vue et replie l'indicateur, un
 //   toucher du triangle fait l'inverse, et le bouton reste touchable dans les deux cas (issue #378) ; tenu droit, le viseur fait au moins 35 % de la hauteur de la fenêtre ; à
-//   320 × 664 px, les fenêtres « Mise au point », « Aperçu » et « Exposition » montrent « Fermer » sans défiler, se
+//   320 × 664 px, les fenêtres « Mise au point », « Aperçu », « Exposition » et « Boîtier simulé » montrent « Fermer » sans défiler, se
 //   rouvrent en haut, se ferment par un toucher sur le fond (écran tactile émulé) et pas par un appui de souris commencé
 //   dedans et relâché sur lui ; à
 //   l'horizontale et à 320 × 664 px, l'écran de revue couvre tout l'écran, la photo y fait au moins 90 % de la largeur
 //   du cadre, et « Revenir au viseur » et « Enregistrer la photo » sont visibles sans le faire défiler ; à
 //   320 × 568 px (iPhone SE émulé), la vue de dessus dépliée reste dans le viseur, et un toucher de son bouton, que
 //   l'en-tête ne couvre pas, la replie (issue #285) ;
-//   à chacune des cinq tailles jouées en entier, la bande « Calcul de la photo… » tient dans la fenêtre et ne couvre
+//   sur un petit téléphone tenu à l'horizontale (568 × 320 et 640 × 360 px), les mêmes onze gestes, le cadre horizontal,
+//   le viseur plus large que le panneau et le déclencheur entier à l'écran (issue #287) ;
+//   à chacune des sept tailles où ces gestes sont joués, la bande « Calcul de la photo… » tient dans la fenêtre et ne couvre
 //   rien du viseur (issue #272), lue au départ d'un vrai calcul à 750 × 340 et 320 × 664 px, affichée à la main aux
-//   trois autres ; le même contrôle est fait sur la première photo de chaque profil ; avant le calcul, la bande n'est
+//   cinq autres ; le même contrôle est fait sur la première photo de chaque profil ; avant le calcul, la bande n'est
 //   pas affichée ;
 // - la fiche SIT-05 a un bouton « Jouer le défi » (simulateur/?defi=SIT-05), et le simulateur ouvert à l'adresse
 //   simulateur?defi=SIT-06, sans la barre finale, ajoute la barre, montre la progression du chargement et a le
@@ -184,7 +187,10 @@
 //   l'indicateur montre −0,2 IL ;
 // - vue de dessus (NET-01, NET-06), en AF-C, zone automatique et détection des yeux : la carte montre des sujets
 //   dans la zone nette ; l'appareil reculé de 4 m en touchant la carte mesure de 3,5 à 4,5 m de plus, et « Retour
-//   au départ » le ramène, à 0,3 m près ;
+//   au départ » le ramène, à 0,3 m près ; tourné puis déplacé, il y retrouve aussi sa direction (issue #274) ;
+// - « Tout remettre au départ » (issue #274), dans la fenêtre « Boîtier simulé », après un exercice qui a changé les
+//   molettes, l'exposition, le déclenchement, la zone AF, l'aperçu, la grille, le trépied, la loupe, le défi, la place et la
+//   direction, et verrouillé la mise au point : tout revient, la mémoire du navigateur comprise, sauf les noms choisis ;
 // - vue de dessus, groupe (issue #283) : au 70 mm et à f/1.4, le point sur Sophia, le cercle de Fabienne est vert et
 //   celui de Percy blanc, et aucun cercle du groupe n'en couvre un autre ; à f/8, les quatre sont verts ;
 // - avec --photo : la photo se calcule et n'est pas noire, sa légende commence par le mode et les réglages
@@ -866,33 +872,102 @@ async function checkMissingManifest(browser, contextOptions, base, check) {
 }
 
 /**
- * One file of a model cut (issue #289), in a context of its own: the message names the model in French, never the path,
- * which stays in the console.
+ * One file of the scene cut, each in a context of its own: the message names the thing in French, never the path, which
+ * stays in the console (issue #289). Without the background photo (issue #292), the top of the frame, where nothing but
+ * the background shows at the start, is a plain grey in the viewfinder and in a photo.
  */
 async function checkMissingFile(browser, contextOptions, base, check) {
-  const file = "dennis_posed_004/scene.bin";
-  const context = await browser.newContext(contextOptions);
-  try {
-    const page = await context.newPage();
-    const logged = [];
-    page.on("console", (message) => {
-      if (message.type() === "error") logged.push(message.text());
-    });
-    await page.route(`**/${file}`, (route) => route.abort());
-    await page.goto(`${base}/simulateur/`);
-    await page
-      .waitForFunction(() => document.querySelector("#status button") !== null, null, { timeout: 300000 })
-      .catch(() => undefined);
-    const text = await page.evaluate(() => document.getElementById("status").textContent);
-    const inConsole = logged.some((line) => line.includes(`${file} :`));
-    check(
-      "fichier non reçu : le message nomme l'élément en français, sans chemin, avec « Recharger » ; le chemin est dans la console",
-      /^Un fichier de la scène n'a pas été reçu \(élément concerné\u00a0: Dennis\)\. Le viseur peut être incomplet, et les photos échouer\. Vérifie ta connexion\. Version du site\u00a0: \d+\.\d+\.\d+\. Recharger$/.test(text) && inConsole,
-      `« ${text} » ; chemin dans la console : ${inConsole ? "oui" : "non"}`,
+  const cases = [
+    { file: "dennis_posed_004/scene.bin", name: "Dennis" },
+    { file: "autumn_hockey/autumn_hockey.jpg", name: "le fond photo", backdrop: true },
+  ];
+  await Promise.all(
+    cases.map(async ({ file, name, backdrop }) => {
+      const context = await browser.newContext(contextOptions);
+      try {
+        const page = await context.newPage();
+        const logged = [];
+        page.on("console", (message) => {
+          if (message.type() === "error") logged.push(message.text());
+        });
+        await page.route(`**/${file}`, (route) => route.abort());
+        await page.goto(`${base}/simulateur/`);
+        await page
+          .waitForFunction(() => document.querySelector("#status button") !== null, null, { timeout: 300000 })
+          .catch(() => undefined);
+        const text = await page.evaluate(() => document.getElementById("status").textContent);
+        const inConsole = logged.some((line) => line.includes(`${file} :`));
+        const expected = `Un fichier de la scène n'a pas été reçu (élément concerné\u00a0: ${name}). Le viseur peut être incomplet, et les photos échouer. Vérifie ta connexion. Version du site\u00a0: `;
+        check(
+          `fichier non reçu (${name}) : le message nomme l'élément en français, sans chemin, avec « Recharger » ; le chemin est dans la console`,
+          text.startsWith(expected) && /^\d+\.\d+\.\d+\. Recharger$/.test(text.slice(expected.length)) && inConsole,
+          `« ${text} » ; chemin dans la console : ${inConsole ? "oui" : "non"}`,
+        );
+        if (backdrop) await checkPlainBackdrop(page, check);
+      } finally {
+        await context.close();
+      }
+    }),
+  );
+}
+
+/**
+ * Mean colour of 8 × 2 cells at the top of the frame (5 to 95 % of its width, 2 to 12 % of its height), in the
+ * viewfinder then in a photo. Expected: 18 % grey in linear light (PLAIN_BACKDROP, app/src/scene.ts) at the −1/6 EV of
+ * the starting settings, 255 × (0.18 × 2^(−1/6))^(1/2.2) ≈ 111, within 5.
+ */
+async function checkPlainBackdrop(page, check) {
+  const cells = (fromPhoto) =>
+    page.evaluate(
+      (fromPhoto) =>
+        new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(() => {
+          const source = document.getElementById(fromPhoto ? "review-image" : "scene");
+          const copy = document.createElement("canvas");
+          copy.width = fromPhoto ? source.naturalWidth : source.width;
+          copy.height = fromPhoto ? source.naturalHeight : source.height;
+          const g = copy.getContext("2d");
+          g.drawImage(source, 0, 0);
+          let area = { left: 0, top: 0, width: copy.width, height: copy.height };
+          if (!fromPhoto) {
+            const frame = document.getElementById("frame").getBoundingClientRect();
+            const box = source.getBoundingClientRect();
+            const sx = copy.width / box.width;
+            const sy = copy.height / box.height;
+            area = { left: (frame.left - box.left) * sx, top: (frame.top - box.top) * sy, width: frame.width * sx, height: frame.height * sy };
+          }
+          const w = Math.floor((0.9 * area.width) / 8);
+          const h = Math.floor((0.1 * area.height) / 2);
+          const means = [];
+          for (let row = 0; row < 2; row++) {
+            for (let column = 0; column < 8; column++) {
+              const x = Math.round(area.left + 0.05 * area.width + column * w);
+              const y = Math.round(area.top + 0.02 * area.height + row * h);
+              const d = g.getImageData(x, y, w, h).data;
+              const sums = [0, 0, 0];
+              for (let i = 0; i < d.length; i += 4) for (let c = 0; c < 3; c++) sums[c] += d[i + c];
+              means.push(sums.map((v) => Math.round((4 * v) / d.length)));
+            }
+          }
+          resolve(means);
+        }))),
+      fromPhoto,
     );
-  } finally {
-    await context.close();
-  }
+  const plain = (means) => means.every((mean) => mean.every((v) => Math.abs(v - 111) <= 5));
+  const tell = (means) => [...new Set(means.map((mean) => mean.join(", ")))].join(" | ");
+  await page.waitForLoadState("networkidle", { timeout: 300000 });
+  let means = await cells(false);
+  for (const end = Date.now() + 30000; !plain(means) && Date.now() < end; means = await cells(false)) await page.waitForTimeout(1000);
+  check("fond photo non reçu : le viseur montre un gris uni, sans damier", plain(means), `R, V, B des 16 cases : ${tell(means)}`);
+  await page.evaluate(() => document.getElementById("shutter-button").click());
+  const taken = await page
+    .waitForFunction(
+      () => !document.getElementById("review").hidden && document.getElementById("progress").hidden && document.getElementById("review-image").complete && document.getElementById("review-image").naturalWidth > 0,
+      null,
+      { timeout: 600000 },
+    )
+    .then(() => true, () => false);
+  const photo = taken ? await cells(true) : [];
+  check("fond photo non reçu : la photo se prend, sur le même gris uni", taken && plain(photo), taken ? `R, V, B des 16 cases : ${tell(photo)}` : "aucune photo");
 }
 
 /**
@@ -1315,10 +1390,10 @@ async function checkFloatRender(browser, contextOptions, base, check, webgl1) {
 
 // Mise en page sur téléphone (Sujet 42, version 0.4.10 ; constats INT-04, INT-12, INT-03, INT-11, INT-17, INT-20 et
 // INT-14 de l'audit). Un contexte à part, ouvert par le profil iphone : le simulateur chargé téléphone tenu à
-// l'horizontale (iPhone 14 émulé, 750 × 340 px), puis la même page à 390 × 664 px (tenu droit), 412 × 839 px (taille du
-// Pixel 7 émulé), 600 × 960 px et 320 × 664 px. À chacune de ces tailles, des gestes qui changent les textes de
+// l'horizontale (iPhone 14 émulé, 750 × 340 px), puis la même page à 568 × 320 (iPhone SE émulé) et 640 × 360 px, encore
+// à l'horizontale, à 390 × 664 px (tenu droit), 412 × 839 px (taille du Pixel 7 émulé), 600 × 960 px et 320 × 664 px. À chacune de ces tailles, des gestes qui changent les textes de
 // l'en-tête et du panneau, puis leur retour : le viseur, le cadre et le déclencheur ne doivent pas bouger, aucun
-// libellé ne doit être coupé, les pastilles doivent rester dans le viseur et hors du bloc « Vue de dessus ». Puis les
+// libellé ne doit être coupé, aucun bouton du panneau n'en couvre un autre, les pastilles doivent rester dans le viseur et hors du bloc « Vue de dessus ». Puis les
 // fenêtres, l'écran de revue et, à 320 × 568 px, le bouton « Vue de dessus ».
 // Le chargement à l'horizontale vérifie aussi ce qu'un téléphone tenu ainsi montre au départ ; la page tournée ensuite
 // garde la vue de dessus et l'indicateur d'équilibre comme ils étaient, comme un vrai téléphone qu'on tourne.
@@ -1390,6 +1465,11 @@ function layoutState() {
   for (const e of document.querySelectorAll("#camera-panel button, .bar a, .bar button")) {
     if (e.offsetParent && (e.scrollHeight > e.clientHeight + 1 || e.scrollWidth > e.clientWidth + 1)) faults.push(`libellé coupé : « ${e.textContent} »`);
   }
+  // Two buttons of the panel one over the other: a dial wider than its column (issue #287).
+  const buttons = [...document.querySelectorAll("#camera-panel button")].map((e) => ({ name: e.getAttribute("aria-label") || e.textContent, ...box(e) }));
+  buttons.forEach((a, i) => {
+    for (const b of buttons.slice(i + 1)) if (meets(a, b)) faults.push(`boutons l'un sur l'autre : « ${a.name} » et « ${b.name} »`);
+  });
   for (const id of ["preview-badge", "af-badge", "loupe-badge"]) {
     const e = document.getElementById(id);
     if (e.hidden) continue;
@@ -1642,6 +1722,18 @@ async function checkPhoneLayout(browser, base, check) {
     await cycle("à l'horizontale (750 × 340)");
     await overlays("à l'horizontale (750 × 340)");
     await review("à l'horizontale (750 × 340)");
+    // Small phones held sideways (issue #287): the panel took more than half of the width, the frame was vertical and, at
+    // 320 px of height, the shutter button was cut (cycle() reads that it is whole on the screen).
+    for (const [width, height] of [[568, 320], [640, 360]]) {
+      const label = `à l'horizontale (${width} × ${height})`;
+      await page.setViewportSize({ width, height });
+      await framePlaced();
+      await page.waitForTimeout(400);
+      const first = await cycle(label);
+      check(`${label} : cadre horizontal, viseur plus large que le panneau (issue #287)`, first.frameW > first.frameH && first.mainW > width / 2, `cadre de ${first.frame} px, viseur de ${Math.round(first.mainW)} px de large sur ${width}`);
+      await page.evaluate(readBand, false);
+      await checkBand(page, check, `${label} : `);
+    }
     for (const [width, height, label] of [[390, 664, "droit (390 × 664)"], [412, 839, "droit (412 × 839)"], [600, 960, "droit (600 × 960)"], [320, 664, "droit (320 × 664)"]]) {
       await page.setViewportSize({ width, height });
       await framePlaced();
@@ -1658,7 +1750,7 @@ async function checkPhoneLayout(browser, base, check) {
     // Fenêtres (INT-20), à 320 × 664 px : « Fermer » visible sans faire défiler ; rouverte, la fenêtre est en haut ;
     // un toucher sur le fond la ferme, un doigt posé dedans et levé sur le fond ne la ferme pas.
     const dialogs = [];
-    for (const [button, id, close] of [["af-button", "af-dialog", "af-close"], ["preview-button", "preview-dialog", "preview-close"], ["meter-value", "exposure-dialog", "exposure-close"]]) {
+    for (const [button, id, close] of [["af-button", "af-dialog", "af-close"], ["preview-button", "preview-dialog", "preview-close"], ["meter-value", "exposure-dialog", "exposure-close"], ["body-button", "body-dialog", "body-close"]]) {
       await page.evaluate((b) => document.getElementById(b).click(), button);
       await page.waitForTimeout(200);
       const shown = await page.evaluate(({ id, close }) => {
@@ -1699,7 +1791,7 @@ async function checkPhoneLayout(browser, base, check) {
     }
     const bad = dialogs.filter((d) => !d.open || !d.closeVisible || d.reopened !== 0 || !d.closedByBackdrop || !d.keptOpen);
     check(
-      "droit (320 × 664) : fenêtres « Mise au point », « Aperçu » et « Exposition » : « Fermer » visible sans faire défiler, rouvertes en haut, fermées par un toucher sur le fond, pas par un appui de souris commencé dedans et relâché sur lui (INT-20)",
+      "droit (320 × 664) : fenêtres « Mise au point », « Aperçu », « Exposition » et « Boîtier simulé » : « Fermer » visible sans faire défiler, rouvertes en haut, fermées par un toucher sur le fond, pas par un appui de souris commencé dedans et relâché sur lui (INT-20)",
       bad.length === 0 && dialogs.some((d) => d.taller),
       dialogs.map((d) => `${d.id} : ${d.taller ? "plus haute que l'écran" : "tient dans l'écran"}, « Fermer » ${d.closeVisible ? "visible" : "caché"}, rouverte à ${Math.round(d.reopened)} px, ${d.closedByBackdrop ? "fermée" : "pas fermée"} par un toucher sur le fond, ${d.keptOpen ? "ouverte" : "fermée"} après un appui relâché sur le fond`).join(" ; "),
     );
@@ -2125,6 +2217,40 @@ async function runProfile(browser, name, base, say, report) {
     }
     return current;
   };
+  // Tourne l'appareil par des glissés de 120 px vers la droite et vers le bas depuis le centre du viseur, dix au plus,
+  // jusqu'à 0,1 rad de lacet et 0,02 rad de tangage au moins (au doigt, un glissé tourne bien moins qu'à la souris) ; rend
+  // l'orientation, l'élan éteint.
+  const turnAway = async () => {
+    const from = await settledPose();
+    const box = await page.locator("#frame").boundingBox();
+    const cx = box.x + box.width / 2;
+    const cy = box.y + box.height / 2;
+    let turned = from;
+    for (let n = 0; n < 10 && !(Math.abs(turned.yaw - from.yaw) > 0.1 && Math.abs(turned.pitch - from.pitch) > 0.02); n++) {
+      await g.down(cx, cy);
+      for (let i = 1; i <= 10; i++) await g.move(cx + 12 * i, cy + 6 * i);
+      await g.up();
+      turned = await settledPose();
+    }
+    return turned;
+  };
+  // Même orientation, à 0,001 rad près.
+  const samePose = (a, b) => Math.abs(a.yaw - b.yaw) < 0.001 && Math.abs(a.pitch - b.pitch) < 0.001;
+  const poseText = (p) => `lacet ${p.yaw.toFixed(3)}, tangage ${p.pitch.toFixed(3)}`;
+  // Réglages mémorisés, choix des fenêtres et textes des boutons (étapes « tout remettre au départ » et « mémoire »).
+  const memoryState = () =>
+    page.evaluate(() => ({
+      storage: Object.fromEntries(["tutophoto.boitier", "tutophoto.apercu", "tutophoto.revue"].map((key) => [key, localStorage.getItem(key)])),
+      inputs: [
+        ...document.querySelectorAll(
+          "#exposure-dialog input, #exposure-dialog select, #release-dialog input, #release-dialog select, #af-dialog input, #body-dialog input, #preview-dialog input",
+        ),
+      ]
+        .map((e) => `${e.name}=${e.type === "radio" || e.type === "checkbox" ? (e.checked ? e.value : "") : e.value}`)
+        .filter((text) => !text.endsWith("="))
+        .join(" "),
+      buttons: ["body-button", "af-button", "release-button", "review-info"].map((id) => document.getElementById(id)?.textContent ?? "").join(" | "),
+    }));
   // État de la page, pour le contrôle du déroulement d'une étape arrêtée par une exception : dans la CI, il n'y a ni
   // écran ni capture ; le message garde le journal d'appel de Playwright (ce qu'il attendait de l'élément) et cet état,
   // lu en 10 secondes au plus au cas où la page ne répondrait plus.
@@ -2381,6 +2507,22 @@ async function runProfile(browser, name, base, say, report) {
           "vue de dessus : appareil reculé de 4 m, puis ramené",
           sharpCount > 0 && fromBack - fromStart > 3.5 && fromBack - fromStart < 4.5 && Math.abs(fromReset - fromStart) < 0.3,
           `${fromStart} m au départ, ${fromBack} m reculé, ${fromReset} m ramené ; ${sharpCount} sujets dans la zone nette`,
+        );
+        // « Retour au départ » remet aussi la direction (issue #274) : avant, l'appareil tourné restait tourné.
+        const poseStart = await settledPose();
+        const poseTurned = await turnAway();
+        // Au-delà de la zone permise : l'appareil va à son coin. La carte est mesurée de nouveau : la note qui la suit a
+        // changé de hauteur.
+        const corner = await page.locator("#top-view-map").boundingBox();
+        await g.tap(corner.x + ((7 + 8) / 16) * corner.width, corner.y + ((6.6 + 15) / 22) * corner.height);
+        await cameraAt(6, -6);
+        await page.click("#top-view-reset");
+        await cameraAt(0, 0);
+        const poseBack = await settledPose();
+        check(
+          "vue de dessus : « Retour au départ » remet la place et la direction de l'appareil",
+          !samePose(poseTurned, poseStart) && samePose(poseBack, poseStart),
+          `au départ : ${poseText(poseStart)} ; tourné : ${poseText(poseTurned)} ; après « Retour au départ » : ${poseText(poseBack)}`,
         );
         await page.click("#af-button");
         await page.check('#af-dialog input[name="focusMode"][value="single"]');
@@ -3838,16 +3980,22 @@ async function runProfile(browser, name, base, say, report) {
       start: (s0) => ({ autoIso: false, previewDepthOfField: false, iso: s0.iso + 18, shutter: s0.shutter + 16, focusMode: "continuous", areaMode: "auto", detection: "animal" }),
       run: async () => {
         // Suivi du chien à découvert (FMA-23, version 0.3.66). L'appareil tourne vers la droite jusqu'à ce que le cadre
-        // ne montre que la partie de la course du chien qu'aucun personnage ne cache (lacet de 0,55 à 0,7 rad, lu sur la
-        // vue de dessus : au 50 mm, le bord gauche du cadre coupe la course du chien vers x ≈ 1,9 m à 0,55 rad et
-        // x ≈ 2,7 m à 0,7 rad, et le groupe, à 6,5 m, ne le cache qu'en deçà de x ≈ 1,45 m). L'indicateur est noté à chaque changement, avec l'heure, pendant 60 s. Le chien y passe
-        // en séries de lectures « œil » ou « visage », séparées par de longues séries « sujet le plus proche » quand il
-        // est hors du cadre (environ 4,4 s d'horloge de la scène, contre 1,3 s dans le cadre). Une perte du chien à
-        // découvert est une série « sujet le plus proche » entre deux séries « œil » ou « visage », plus courte que la
-        // plus longue série « œil » ou « visage » : à cadence constante, une sortie du cadre dure plus de trois fois plus
-        // longtemps. Mesuré hors de la routine (serveur de développement, rendu logiciel, environ 3,3 images par seconde,
-        // même lacet de 0,6 rad) : avant la correction, 13 pertes en 57 s d'horloge de la scène, et le chien détecté sur
-        // 46 des 86 images où son œil était à découvert et dans la zone couverte ; après, aucune perte en 60 s, 96 sur 96
+        // ne montre que la partie de la course du chien qu'aucun personnage ne cache : le bord gauche du cadre coupe
+        // cette course (à 9 m, de x = −5 à 5 m, app/src/scene.ts) entre x = 1,9 et 3 m, puisque le groupe, à 6,5 m, ne
+        // le cache qu'en deçà de x ≈ 1,45 m, et le bord droit la coupe au-delà de 5,9 m, pour que le chien fasse
+        // demi-tour dans le cadre : ses yeux vont jusqu'à x ≈ 5,7 m, et leur sortie d'un instant compterait pour une
+        // perte. Le lacet se déduit du champ que dessine la vue de dessus : il dépend du capteur, de la focale et du
+        // sens du cadre, vertical sur le profil android. Un lacet fixe de 0,55 à 0,7 rad, calculé pour un capteur plein
+        // format, avait cessé de convenir avec le capteur APS-C de la version 1.0.125 : le chien ne passait plus
+        // qu'environ 0,6 s sur 5,7 dans le cadre vertical, et le contrôle échouait une fois sur deux (issue #276).
+        // L'indicateur est noté à chaque changement, avec l'heure, pendant 60 s. Le chien y passe en séries de lectures
+        // « œil » ou « visage », séparées par de longues séries « sujet le plus proche » quand il est hors du cadre (de
+        // 4 à 4,6 s d'horloge de la scène, contre 1,1 à 1,7 s dans le cadre). Une perte du chien à découvert est une
+        // série « sujet le plus proche » entre deux séries « œil » ou « visage », plus courte que la plus longue série
+        // « œil » ou « visage » : à cadence constante, une sortie du cadre dure plus de trois fois plus longtemps.
+        // Mesuré hors de la routine (serveur de développement, rendu logiciel, environ 3,3 images par seconde, même
+        // lacet de 0,6 rad) : avant la correction, 13 pertes en 57 s d'horloge de la scène, et le chien détecté sur 46
+        // des 86 images où son œil était à découvert et dans la zone couverte ; après, aucune perte en 60 s, 96 sur 96
         // (CHANGELOG.md, section 0.3.66). Le contrôle tolère une perte.
         // L'appareil est ramené ensuite à son lacet de départ.
         {
@@ -3896,8 +4044,20 @@ async function runProfile(browser, name, base, say, report) {
             }
             return current;
           };
+          // Demi-angle du champ, en radians, lu sur le triangle de la vue de dessus : bord gauche, appareil, bord droit.
+          const halfField = await page.evaluate(() => {
+            const points = document.querySelector("#top-view-map .top-field polygon")?.getAttribute("points");
+            if (!points) return NaN;
+            const [left, eye, right] = points.split(" ").map((point) => point.split(",").map(Number));
+            const angle = (edge) => Math.atan2(edge[0] - eye[0], -(edge[1] - eye[1]));
+            return (angle(right) - angle(left)) / 2;
+          });
+          const dogDepth = 9;
+          const toward = (x) => Math.atan(x / dogDepth);
+          const yawLow = Math.max(toward(1.9) + halfField, toward(5.9) - halfField);
+          const yawHigh = toward(3) + halfField;
           const yawStart = await readYaw();
-          const yawDog = await turnTo(0.55, 0.7);
+          const yawDog = await turnTo(yawLow, yawHigh);
           await page.evaluate(() => {
             window.routineBadges = [];
             const badge = document.getElementById("af-badge");
@@ -3923,15 +4083,15 @@ async function runProfile(browser, name, base, say, report) {
           const passes = runs.filter((r) => r[0]).length;
           const losses = runs.filter((r, i) => !r[0] && i > 0 && i + 1 < runs.length && r[1] < longestSeen).length;
           // Garde contre un faux vert : un chien vu un instant à l'entrée de chaque passage, puis perdu jusqu'à la sortie,
-          // ne compte aucune perte. Dans le cadre pendant environ 1,7 s d'horloge sur un aller-retour de 5,7 s, il doit être
-          // vu, dans la plus longue série, au moins 0,15 fois la plus longue série « perdu » (environ 0,4 attendu).
+          // ne compte aucune perte. Dans le cadre pendant 1,1 à 1,7 s d'horloge sur un aller-retour de 5,7 s, il doit être
+          // vu, dans la plus longue série, au moins 0,15 fois la plus longue série « perdu » (de 0,25 à 0,4 attendu).
           const longestLost = Math.max(0, ...runs.filter((r) => !r[0]).map((r) => r[1]));
           const yawBack = await turnTo(yawStart - 0.03, yawStart + 0.03);
           if (topClosed) await page.click("#top-view-toggle");
           check(
             "détection des animaux : le chien à découvert n'est pas lâché (FMA-23)",
-            yawDog >= 0.55 && yawDog <= 0.7 && passes >= 2 && losses <= 1 && longestSeen >= 0.15 * longestLost && Math.abs(yawBack - yawStart) <= 0.03,
-            `lacet ${yawDog.toFixed(3)} rad ; ${passes} série(s) « œil » ou « visage », la plus longue de ${(longestSeen / 1000).toFixed(1)} s (plus longue série « perdu » : ${(longestLost / 1000).toFixed(1)} s) ; ${losses} perte(s) à découvert ; séries : ${runs.map((r) => `${r[0] ? "vu" : "perdu"} ${(r[1] / 1000).toFixed(1)} s`).join(", ")} ; lacet ramené à ${yawBack.toFixed(3)} rad (départ ${yawStart.toFixed(3)})`,
+            yawDog >= yawLow && yawDog <= yawHigh && passes >= 2 && losses <= 1 && longestSeen >= 0.15 * longestLost && Math.abs(yawBack - yawStart) <= 0.03,
+            `lacet ${yawDog.toFixed(3)} rad (attendu de ${yawLow.toFixed(3)} à ${yawHigh.toFixed(3)}, demi-champ de ${halfField.toFixed(3)}) ; ${passes} série(s) « œil » ou « visage », la plus longue de ${(longestSeen / 1000).toFixed(1)} s (plus longue série « perdu » : ${(longestLost / 1000).toFixed(1)} s) ; ${losses} perte(s) à découvert ; séries : ${runs.map((r) => `${r[0] ? "vu" : "perdu"} ${(r[1] / 1000).toFixed(1)} s`).join(", ")} ; lacet ramené à ${yawBack.toFixed(3)} rad (départ ${yawStart.toFixed(3)})`,
           );
         }
       },
@@ -4520,6 +4680,117 @@ async function runProfile(browser, name, base, say, report) {
       },
     },
     {
+      id: "depart",
+      name: "tout remettre au départ",
+      simulator: true,
+      start: () => ({ tripod: false }),
+      run: async () => {
+        // Issue #274 : un exercice joué après un autre partait de l'état qu'il avait laissé. L'état de référence est celui
+        // du début de l'étape, avec les noms de Nikon, que la remise au départ doit garder. L'horloge de la scène continue :
+        // la distance mesurée au centre du cadre n'est pas comparée, seulement refaite.
+        const topCollapsed = !(await page.locator("#top-view-map").isVisible());
+        if (topCollapsed) await page.click("#top-view-toggle");
+        await page.evaluate(() => document.querySelector("#body-dialog input[name=names][value=nikon]").click());
+        const state = async () => ({
+          ...(await memoryState()),
+          dials: await page.evaluate(() => [...document.querySelectorAll("#camera-panel output")].map((o) => o.textContent).join(" ")),
+          ...(await page.evaluate(() => {
+            const frame = document.getElementById("frame").getBoundingClientRect();
+            const marker = document.getElementById("focus-marker").getBoundingClientRect();
+            return {
+              tripod: document.getElementById("top-view-tripod").checked,
+              loupe: document.getElementById("loupe-button").getAttribute("aria-pressed"),
+              challenge: document.getElementById("challenge-button").textContent,
+              locked: document.getElementById("focus-marker").classList.contains("locked"),
+              centred: Math.hypot(marker.x + marker.width / 2 - frame.x - frame.width / 2, marker.y + marker.height / 2 - frame.y - frame.height / 2) < 2,
+            };
+          })),
+          pose: await settledPose(),
+        });
+        // Ce qui doit revenir : tout sauf la mémoire, comparée plus bas à ses valeurs de départ, et l'orientation, à 0,001 rad près.
+        const visible = ({ storage, pose: _pose, ...rest }) => JSON.stringify(rest);
+        // Verrou qu'une photo d'une étape précédente a pu laisser, levé par un passage en AF Servo : l'exercice pose le sien.
+        await page.evaluate(() => {
+          for (const mode of ["continuous", "single"]) document.querySelector(`#af-dialog input[name=focusMode][value=${mode}]`).click();
+        });
+        await page.waitForFunction(() => !document.getElementById("focus-marker").classList.contains("locked"), null, { timeout: 30000 });
+        const before = await state();
+        // Un exercice : 18 mm, le bas du cadre touché (le sol, vers 5 m, se verrouille), puis le reste.
+        await clicks('[data-dial="focal"][data-step="-1"]', 3);
+        const frameBox = await page.locator("#frame").boundingBox();
+        await g.tap(frameBox.x + frameBox.width / 2, frameBox.y + 0.92 * frameBox.height);
+        await page.waitForFunction(() => document.getElementById("focus-marker").classList.contains("locked"), null, { timeout: 30000 }).catch(() => undefined);
+        const lockedText = await afText();
+        // Lu avant la loupe, qui amène le point au centre d'un petit viseur.
+        const pointCentred = (await state()).centred;
+        await turnAway();
+        const map = await page.locator("#top-view-map").boundingBox();
+        await g.tap(map.x + ((7 + 8) / 16) * map.width, map.y + ((6.6 + 15) / 22) * map.height);
+        await cameraAt(6, -6);
+        await page.evaluate(() => {
+          const radio = (dialog, name, value) => document.querySelector(`#${dialog} input[name=${name}][value=${value}]`).click();
+          const click = (selector) => document.querySelector(selector).click();
+          click('[data-dial="aperture"][data-step="1"]');
+          click('[data-dial="iso"][data-step="1"]');
+          radio("exposure-dialog", "exposureMode", "A");
+          const compensation = document.querySelector("#exposure-dialog select[name=compensation]");
+          compensation.value = "2";
+          compensation.dispatchEvent(new Event("change"));
+          click("#exposure-dialog input[name=autoIso]");
+          radio("release-dialog", "release", "cl");
+          radio("af-dialog", "areaMode", "wideL");
+          radio("preview-dialog", "grid", "thirds");
+          click("#preview-dialog input[type=checkbox][value=noise]");
+          click("#top-view-tripod");
+          radio("challenge-dialog", "challenge", "SIT-05");
+          click("#loupe-button");
+        });
+        const played = await state();
+        await page.click("#body-button");
+        await page.click("#start-reset");
+        const said = await page.evaluate(() => document.getElementById("start-reset-said").textContent);
+        if (outDir) await page.screenshot({ path: path.join(outDir, `${name}-depart.png`), timeout: 120000 });
+        await page.click("#body-close");
+        await cameraAt(0, 0);
+        // Une nouvelle mesure, sans verrou : le groupe est à plus de 5,5 m du départ, le sol touché plus haut en est à moins.
+        const measured = await page
+          .waitForFunction(() => {
+            const text = document.getElementById("af-badge").textContent;
+            const m = /(\d+[,.]\d)\sm$/.exec(text);
+            return !/verrouillée/.test(text) && m && Number(m[1].replace(",", ".")) > 5.5 ? text : false;
+          }, null, { timeout: 30000 })
+          .then((handle) => handle.jsonValue())
+          .catch(() => null);
+        const after = await state();
+        const left = Object.keys(before).filter((key) => !["storage", "pose", "centred"].includes(key) && JSON.stringify(played[key]) === JSON.stringify(before[key]));
+        check(
+          "tout remettre au départ : l'exercice joué avant laisse chaque partie ailleurs qu'au départ",
+          left.length === 0 && before.centred && !pointCentred && !samePose(played.pose, before.pose) && lockedMetres(lockedText) < 5.5,
+          `inchangé : ${left.join(", ") || "rien"} ; point ${pointCentred ? "au centre" : "déplacé"} ; ${poseText(played.pose)} ; ${lockedText}`,
+        );
+        check(
+          "tout remettre au départ : réglages, aperçu, défi, trépied, loupe, point, place et direction reviennent, les noms choisis restent (issue #274)",
+          visible(after) === visible(before) && samePose(after.pose, before.pose) && /^C'est fait\s: tout est revenu au départ\.$/.test(said),
+          `« ${said} » ; ${visible(after) === visible(before) ? "même état" : `avant : ${visible(before)} ; après : ${visible(after)}`} ; ${poseText(before.pose)} au départ, ${poseText(after.pose)} après`,
+        );
+        check("tout remettre au départ : mise au point déverrouillée et mesurée de nouveau, en AF-S", measured !== null, `${lockedText} avant ; ${measured ?? (await afText())} après`);
+        const saved = await page.evaluate(() =>
+          Object.fromEntries(["boitier", "apercu", "revue", "defi"].map((key) => [key, localStorage.getItem(`tutophoto.${key}`)])),
+        );
+        const box = JSON.parse(saved.boitier ?? "{}");
+        const preview = JSON.parse(saved.apercu ?? "{}");
+        check(
+          "tout remettre au départ : la visite suivante repart de là (mémoire du navigateur)",
+          saved.defi === "none" &&
+            JSON.stringify([box.exposureMode, box.compensation, box.autoIso, box.release, box.areaMode, box.noms]) === JSON.stringify(["M", 0, true, "single", "point", "nikon"]) &&
+            preview.grid === "none" &&
+            preview.noise === true,
+          JSON.stringify(saved),
+        );
+        if (topCollapsed) await page.click("#top-view-toggle");
+      },
+    },
+    {
       id: "memoire",
       name: "mémoire des réglages et défi de l'adresse",
       simulator: true,
@@ -4538,19 +4809,6 @@ async function runProfile(browser, name, base, say, report) {
         // changés ici dans les fenêtres, par le code de la page (un clic de Playwright prend plusieurs secondes en rendu
         // logiciel), doivent être relus au chargement qui suit. Choisis pour ne rien coûter au rendu de la suite : AF-S, bruit
         // et profondeur de champ du viseur coupés. Le relevé des fenêtres et des boutons, avant et après, doit être le même.
-        const memoryState = () =>
-          page.evaluate(() => ({
-            storage: Object.fromEntries(["tutophoto.boitier", "tutophoto.apercu", "tutophoto.revue"].map((key) => [key, localStorage.getItem(key)])),
-            inputs: [
-              ...document.querySelectorAll(
-                "#exposure-dialog input, #exposure-dialog select, #release-dialog input, #release-dialog select, #af-dialog input, #body-dialog input, #preview-dialog input",
-              ),
-            ]
-              .map((e) => `${e.name}=${e.type === "radio" || e.type === "checkbox" ? (e.checked ? e.value : "") : e.value}`)
-              .filter((text) => !text.endsWith("="))
-              .join(" "),
-            buttons: ["body-button", "af-button", "release-button", "review-info"].map((id) => document.getElementById(id)?.textContent ?? "").join(" | "),
-          }));
         await page.evaluate(() => {
           const radio = (dialog, name, value) => document.querySelector(`#${dialog} input[name=${name}][value=${value}]`).click();
           const choose = (dialog, name, value) => {

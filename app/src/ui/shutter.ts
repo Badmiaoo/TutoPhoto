@@ -554,6 +554,11 @@ export class Shutter {
     };
   }
 
+  /** Une prise est en cours, de l'attente de la mise au point à la dernière vue. */
+  isShooting(): boolean {
+    return this.shooting;
+  }
+
   private async shootSeries(moments: Moment[], resumeAt: number | null, timer = false): Promise<void> {
     if (this.busy || this.shooting || this.refusedForCapabilities()) return;
     // Refus immédiat (relecture du Sujet 10) : contexte perdu, ou scène en échec restée pas prête 20 s après l'arrivée
