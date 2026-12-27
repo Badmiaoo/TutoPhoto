@@ -106,7 +106,7 @@
 //   INT-14 de l'audit), profil iphone seulement, dans un contexte à part : le simulateur chargé téléphone tenu à
 //   l'horizontale (iPhone 14 émulé, 750 × 340 px) a son panneau à droite du viseur, un cadre d'au moins 60 % de la
 //   hauteur de la fenêtre, la vue de dessus et l'indicateur d'équilibre repliés et le bouton « Vue de dessus » dans le
-//   viseur ; à cette taille, puis à 390 × 664, 412 × 839, 600 × 960 et 320 × 664 px, onze gestes qui changent les textes
+//   viseur ; à cette taille, puis à 390 × 664, 412 × 839, 600 × 960 et 320 × 664 px, dix gestes qui changent les textes
 //   de l'en-tête et du panneau (mode et zone de mise au point, modes de déclenchement, boîtier, mode d'exposition et
 //   correction, défi, libellés du déclencheur pendant une rafale et un compte à rebours, aperçu coupé, loupe à 100 %),
 //   puis le retour aux réglages de départ, ne déplacent ni le viseur, ni le cadre (même sens, même grand côté à 1,5 px
@@ -123,7 +123,7 @@
 //   du cadre, et « Revenir au viseur » et « Enregistrer la photo » sont visibles sans le faire défiler ; à
 //   320 × 568 px (iPhone SE émulé), la vue de dessus dépliée reste dans le viseur, et un toucher de son bouton, que
 //   l'en-tête ne couvre pas, la replie (issue #285) ;
-//   sur un petit téléphone tenu à l'horizontale (568 × 320 et 640 × 360 px), les mêmes onze gestes, le cadre horizontal,
+//   sur un petit téléphone tenu à l'horizontale (568 × 320 et 640 × 360 px), les mêmes dix gestes, le cadre horizontal,
 //   le viseur plus large que le panneau et le déclencheur entier à l'écran (issue #287) ;
 //   à chacune des sept tailles où ces gestes sont joués, la bande « Calcul de la photo… » tient dans la fenêtre et ne couvre
 //   rien du viseur (issue #272), lue au départ d'un vrai calcul à 750 × 340 et 320 × 664 px, affichée à la main aux
@@ -1595,7 +1595,8 @@ const LAYOUT_STEPS = [
       select.dispatchEvent(new Event("change"));
     },
   ],
-  ["défi SIT-05", () => document.querySelector('input[name="challenge"][value="SIT-05"]').click()],
+  // The challenge whose name on the header's button is the widest, "Défi distance" (issue #295).
+  ["défi SIT-V2-02", () => document.querySelector('input[name="challenge"][value="SIT-V2-02"]').click()],
   // Libellés du déclencheur pendant une rafale et un compte à rebours, posés à la main : au plus 20 vues par rafale
   // (MAX_BURST, ui/shutter.ts) et 10 s de retardateur (TIMER_DELAYS, camera/settings.ts ; 20 s jusqu'à la version 1.0.125).
   ["libellé d'une rafale", () => (document.getElementById("shutter-button").textContent = "Rafale\u00a0: 20 vues")],
@@ -3696,6 +3697,7 @@ async function runProfile(browser, name, base, say, report) {
               line: line?.textContent ?? "",
               px: line?.dataset.px ?? "",
               fiche: line?.querySelector("[data-fiche]")?.dataset.fiche ?? "",
+              ficheText: line?.querySelector("[data-fiche]")?.textContent ?? "",
             };
           });
           if (outDir) {
@@ -3761,8 +3763,8 @@ async function runProfile(browser, name, base, say, report) {
         const hand = await shootShake("main-200");
         check(
           "bougé au 200 mm à 1/8 s : au-delà du flou acceptable, moyenne 23,3 px, la fiche MVT-02",
-          /au-delà du flou acceptable/.test(hand.line) && /en moyenne 23,3\u00a0px au centre/.test(hand.line) && hand.fiche === "MVT-02" && Number(hand.px) > 1.2,
-          `${hand.line} ; fiche ${hand.fiche || "aucune"}`,
+          /au-delà du flou acceptable/.test(hand.line) && /en moyenne 23,3\u00a0px au centre/.test(hand.line) && hand.fiche === "MVT-02" && hand.ficheText === "MVT-02 Flou de bougé" && Number(hand.px) > 1.2,
+          `${hand.line} ; fiche ${hand.fiche || "aucune"}, lien « ${hand.ficheText} »`,
         );
         await page.evaluate(() => document.getElementById("top-view-tripod").click());
         const tripod = await shootShake("trepied-200").finally(() =>
@@ -5133,11 +5135,11 @@ async function runProfile(browser, name, base, say, report) {
           .then((handle) => handle.jsonValue())
           .catch((error) => `attente échouée : ${String(error).split("\n")[0]}`);
         await page.waitForFunction(() => document.getElementById("status").hidden, null, { timeout: 300000 }).catch(() => undefined);
-        const chosen = await page.evaluate(() => ({ text: document.getElementById("challenge-button").textContent, path: location.pathname, search: location.search }));
+        const chosen = await page.evaluate(() => ({ text: document.getElementById("challenge-button").textContent, title: document.getElementById("challenge-button").title, path: location.pathname, search: location.search }));
         check(
           "adresse sans barre finale, défi choisi par l'adresse, progression du chargement",
-          /SIT-06$/.test(chosen.text) && chosen.path === "/simulateur/" && /Mio reçus|préparation/.test(progress) && !/^attente échouée/.test(progress),
-          `${chosen.path} ; ${chosen.text} ; pendant le chargement : « ${progress} »`,
+          chosen.text === "Défi chien" && chosen.title === "SIT-06 · Enfant ou chien qui court" && chosen.path === "/simulateur/" && /Mio reçus|préparation/.test(progress) && !/^attente échouée/.test(progress),
+          `${chosen.path} ; ${chosen.text}, infobulle « ${chosen.title} » ; pendant le chargement : « ${progress} »`,
         );
         {
           const memoryAfter = await memoryState();
@@ -5278,12 +5280,13 @@ async function runProfile(browser, name, base, say, report) {
         await page.waitForFunction(() => (document.getElementById("challenge-button")?.textContent ?? "") !== "", null, { timeout: 60000 }).catch(() => undefined);
         const afterReload = await page.evaluate(() => ({
           text: document.getElementById("challenge-button").textContent,
+          title: document.getElementById("challenge-button").title,
           saved: localStorage.getItem("tutophoto.defi"),
           address: location.pathname + location.search,
         }));
         check(
           "défi de l'adresse, puis « Aucun défi » et rechargement : le choix fait dans la page reste (COD-03)",
-          afterReload.text === "Défis" && afterReload.saved === "none" && afterReload.address === "/simulateur/",
+          afterReload.text === "Défis" && afterReload.title === "" && afterReload.saved === "none" && afterReload.address === "/simulateur/",
           `bouton « ${afterReload.text} » ; tutophoto.defi : ${afterReload.saved} ; adresse rechargée : ${afterReload.address}`,
         );
         // Issue #277: opened in AF-S and in the automatic area, the simulator chooses no subject before a touch. The badge

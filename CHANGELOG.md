@@ -12,6 +12,19 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.2.11] - 2026-12-27
+
+Dans l'en-tête du simulateur, le bouton des défis dit ce qu'on photographie : « Défi portrait », « Défi groupe », « Défi chien », « Défi distance » ou « Défi selfie », au lieu de l'identifiant seul (« Défi SIT-05 » ; issue #295). Vérifié : deux tests rapides, la routine, et l'en-tête avec chacun des cinq défis à 320, 568, 768 et 1280 px de large, sans débordement ni changement de hauteur (Chromium ; ni Safari ni un vrai téléphone).
+
+### Corrigé
+
+- Bouton des défis : un nom court par défi, choisi par Julien ; à la souris, l'infobulle donne l'identifiant et le titre (« SIT-05 · Photo de groupe »).
+- Bulletin d'une photo bougée : le lien vers la fiche dit « MVT-02 Flou de bougé », et non « MVT-02 » seul.
+
+### Modifié
+
+- Routine : le nom du bouton et son infobulle, avec le défi SIT-06 puis sans défi, et le lien de la fiche MVT-02 sont contrôlés ; la mise en page sur téléphone se joue avec le nom le plus large, « Défi distance ».
+
 ## [1.2.10] - 2026-12-27
 
 Routine : l'étape « bougé de la main » donne le même résultat jouée juste après l'étape « profondeur de champ » ou seule (issue #409). Rien ne change dans le simulateur. Vérifié : les deux étapes à la suite, en échec avant la correction (mise au point à 17,1 m), réussies deux fois après (6,5 m) ; l'étape seule, réussie.
@@ -6482,6 +6495,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.2.11]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.2.10...v1.2.11
 [1.2.10]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.2.9...v1.2.10
 [1.2.9]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.2.8...v1.2.9
 [1.2.8]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.2.7...v1.2.8

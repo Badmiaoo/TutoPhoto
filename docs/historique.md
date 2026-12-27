@@ -47,6 +47,7 @@ Les décisions de Julien encore en vigueur, datées et citées ; rien d'autre (`
 - **26 décembre 2026** : à la question « Que doit faire le bouton « + » ? » de la molette « Vitesse », « Aller plus vite » : « + » raccourcit la pose et « − » l'allonge, à l'inverse d'avant (issue #275, fait).
 - **26 décembre 2026** : sur téléphone, le message d'échec couvrait le triangle de l'indicateur d'équilibre ; à la question « Que doit faire ce message ? », « Se décaler à droite » : l'indicateur et la vue de dessus se déplient devant lui (issue #291, fait).
 - **26 décembre 2026** : à la question « Où veux-tu le bouton « Tout remettre au départ » ? », « Fenêtre Boîtier simulé », plutôt que la barre sous le viseur ou la vue de dessus (issue #274, fait).
+- **27 décembre 2026** : à la question « Que doit-il dire quand un défi est choisi ? », pour le bouton des défis de l'en-tête, « Un nom court », plutôt que le titre entier ou un libellé selon l'écran ; pour SIT-28, « Défi selfie », plutôt que « Défi autoportrait », qui débordait à 320 px de large (issue #295, fait).
 
 ## Le recadrage du 5 décembre 2026
 
