@@ -12,6 +12,14 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.2.6] - 2026-12-27
+
+Routine : l'étape « bougé de la main » donne le même résultat jouée juste après l'étape « profondeur de champ » ou seule (issue #409). Rien ne change dans le simulateur. Vérifié : les deux étapes à la suite, en échec avant la correction (mise au point à 17,1 m), réussies deux fois après (6,5 m) ; l'étape seule, réussie.
+
+### Corrigé
+
+- `scripts/test_app.cjs` : l'étape `bouge` ramène d'abord le point de mise au point au centre du cadre. La remise au départ entre deux étapes remet les réglages et la place de l'appareil, pas ce point, que l'étape `profondeur-de-champ` laisse sur le sol, en bas du cadre.
+
 ## [1.2.5] - 2026-12-27
 
 Sur l'accueil, les fiches et la page des licences, une ligne ne commence plus par « : », « ; », « ? », « ! » ou un guillemet fermant (issue #296). Vérifié : un contrôle nouveau lit les 184 pages construites, en échec sur l'ancienne construction (12 860 espaces ordinaires), réussi sur la nouvelle ; aucun débordement à 320 px de large sur l'accueil, les fiches et les licences (Chromium ; ni Safari ni un vrai téléphone, essai T15).
@@ -6430,6 +6438,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.2.6]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.2.5...v1.2.6
 [1.2.5]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.2.4...v1.2.5
 [1.2.4]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.2.3...v1.2.4
 [1.2.3]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.2.2...v1.2.3
