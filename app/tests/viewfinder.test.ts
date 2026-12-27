@@ -6,11 +6,12 @@
 // mesure toujours leur dessin dans la page.
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { Matrix } from "@babylonjs/core/Maths/math.vector";
 import { BODY } from "../src/camera/bodies";
 import { FULL_FRAME_EXAMPLE } from "./fullFrameExample";
 import { FOCAL_LENGTHS } from "../src/camera/exposure";
-import { fieldOfView } from "../src/camera/optics";
-import { GRIDS, cameraFov, frameFor, gridLines, isGridKind } from "../src/camera/viewfinder";
+import { fieldOfView, pointAlong, rayThrough, windowProjection } from "../src/camera/optics";
+import { GRIDS, cameraFov, frameFor, gridLines, isGridKind, isWithin, viewProjection } from "../src/camera/viewfinder";
 import { assertClose } from "./approx";
 
 // Tailles de canevas : fenêtre du profil ordinateur de la routine (1280 × 800, scripts/test_app.cjs), prise ici comme
@@ -69,6 +70,61 @@ test("champ de vue : le cadre montre le champ du grand côté du capteur ; le ca
       }
     }
   }
+});
+
+const NO_LOUPE = { center: { x: 0, y: 0 }, zoom: 1 };
+const LOUPE = { center: { x: 0.2, y: -0.1 }, zoom: 3 };
+
+test("projection of the view: that of Babylon.js for the same field of view, with and without the magnifier", () => {
+  for (const [w, h] of CANVASES) {
+    const frame = frameFor(w, h, BODY);
+    for (const focal of FOCAL_LENGTHS) {
+      const { fov, axis } = cameraFov(w, h, frame, BODY, focal);
+      const matrix = new Matrix();
+      Matrix.PerspectiveFovLHToRef(fov, w / h, 0.1, 1000, matrix, axis === "vertical");
+      const babylon = matrix.asArray();
+      for (const loupe of [NO_LOUPE, LOUPE]) {
+        const expected = windowProjection(babylon, loupe.center, { x: loupe.zoom, y: loupe.zoom });
+        const actual = viewProjection(w, h, frame, BODY, focal, loupe);
+        for (const i of [0, 5, 8, 9]) assertClose(actual[i], expected[i], 1e-5 * Math.max(1, Math.abs(expected[i])), `m${i}, ${focal} mm, ${w} × ${h}, ×${loupe.zoom}`);
+      }
+    }
+  }
+});
+
+test("a direction kept from an upright phone: same place from the centre of the frame, in long sides, once it is turned (issue #299)", () => {
+  const seen = (canvas: readonly [number, number], focal: number, loupe: typeof NO_LOUPE, ray: { x: number; y: number }) => {
+    const frame = frameFor(canvas[0], canvas[1], BODY);
+    const point = pointAlong(viewProjection(canvas[0], canvas[1], frame, BODY, focal, loupe), ray);
+    const long = Math.max(frame.width, frame.height);
+    return { point, x: ((point.x - 0.5) * canvas[0]) / long, y: ((point.y - 0.5) * canvas[1]) / long };
+  };
+  const upright = [412, 445] as const;
+  const frame = frameFor(...upright, BODY);
+  const start = { x: 0.7, y: 0.3 };
+  const ray = rayThrough(viewProjection(...upright, frame, BODY, 50, NO_LOUPE), start);
+  const before = seen(upright, 50, NO_LOUPE, ray);
+  assertClose(before.point.x, start.x, 1e-12, "x, same view");
+  assertClose(before.point.y, start.y, 1e-12, "y, same view");
+  const turned = seen([390, 273], 50, NO_LOUPE, ray);
+  assertClose(turned.x, before.x, 1e-12, "x, phone turned");
+  assertClose(turned.y, before.y, 1e-12, "y, phone turned");
+  const longer = seen(upright, 70, NO_LOUPE, ray);
+  assertClose(longer.x, before.x * 1.4, 1e-12, "x at 70 mm");
+  assertClose(longer.y, before.y * 1.4, 1e-12, "y at 70 mm");
+  // Magnifier centred on the direction: seen in the middle of the canvas.
+  const center = { x: start.x * 2 - 1, y: 1 - start.y * 2 };
+  const magnified = seen(upright, 50, { center, zoom: 4 }, ray);
+  assertClose(magnified.point.x, 0.5, 1e-12, "x in the magnifier");
+  assertClose(magnified.point.y, 0.5, 1e-12, "y in the magnifier");
+  // Out of the view at a long focal length.
+  assert.equal(isWithin(seen(upright, 200, NO_LOUPE, ray).point), false);
+});
+
+test("isWithin: a point on the edge is in, a point beyond it is out", () => {
+  const rect = { left: 0.1, top: 0.2, right: 0.9, bottom: 0.8 };
+  for (const point of [{ x: 0.1, y: 0.2 }, { x: 0.9 + 1e-9, y: 0.8 }, { x: 0.5, y: 0.5 }]) assert.equal(isWithin(point, rect), true);
+  for (const point of [{ x: 0.09, y: 0.5 }, { x: 0.91, y: 0.5 }, { x: 0.5, y: 0.19 }, { x: 0.5, y: 0.81 }]) assert.equal(isWithin(point, rect), false);
 });
 
 test("grilles de cadrage : tiers, seize cases, vingt-quatre cases, tiers et diagonales ; aucune ligne pour « none »", () => {

@@ -52,6 +52,7 @@ import {
 import { MOVE_AREA } from "./topView";
 import { blurAtPx, drawSeed, meanCenterBlurPx, shakePath, type ShakeGeometry } from "../camera/shake";
 import { PHOTO_LONG_SIDE } from "../camera/optics";
+import { isWithin } from "../camera/viewfinder";
 import type { FaceSubject } from "../camera/faces";
 import { EYE_HEIGHT, LANDMARKS, type EyeControl, type Photographer, type SceneDescription } from "../scene";
 import { renderBulletin } from "./challenges";
@@ -346,7 +347,8 @@ export class Shutter {
     const target = area.auto ? this.autofocus.target() : null;
     if (area.auto) {
       const point = target?.point ?? area.point;
-      this.el.marker.hidden = false;
+      // The target can leave the view after a change of focal length or in the magnifier.
+      this.el.marker.hidden = !isWithin(point, area.auto.frame);
       style.left = `${point.x * 100}%`;
       style.top = `${point.y * 100}%`;
       const side = target && target.size > 0 ? target.size : 0;
@@ -599,7 +601,9 @@ export class Shutter {
         if (self) snapshot.things.push({ id: this.description.roles.self, points: this.photographer.eyesToward(self.x, self.z), velocity: Vector3.Zero() });
         // Point visé, où la photo mesure le bruit du bulletin : œil, visage, sujet le plus proche ou point touché de la
         // zone automatique, là où le viseur en montre le repère, sinon point de mise au point (version 0.4.20).
-        const aimed = areaMode === "auto" ? this.autofocus.target() : null;
+        // Out of the frame, the target is not in the photo: the focus point is measured instead.
+        const focused = areaMode === "auto" ? this.autofocus.target() : null;
+        const aimed = focused ? this.panel.canvasToFrame(focused.point) : null;
         const request: PhotoRequest = {
           body: settings.body,
           focalMm: settings.focalMm,
@@ -611,7 +615,7 @@ export class Shutter {
           focusDistance: measured ? this.autofocus.distance() : undefined,
           portrait: settings.frame.portrait,
           moment,
-          aim: aimed ? this.panel.canvasToFrame(aimed.point) : this.panel.focusPointInFrame(),
+          aim: aimed && isWithin(aimed) ? aimed : this.panel.focusPointInFrame(),
           shake: seed === null ? undefined : { seed, tau: moment.t0 - moments[0].t0 },
         };
         const series = moments.length > 1 ? { index: i, count: moments.length } : null;

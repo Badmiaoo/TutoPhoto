@@ -16,7 +16,7 @@ import type { UniversalCamera } from "@babylonjs/core/Cameras/universalCamera";
 import { Camera } from "@babylonjs/core/Cameras/camera";
 import { BODY } from "../../camera/bodies";
 import { FOCAL_LENGTHS } from "../../camera/exposure";
-import { cameraFov, frameFor, gridLines, type Frame } from "../../camera/viewfinder";
+import { cameraFov, frameFor, gridLines, viewProjection, type Frame } from "../../camera/viewfinder";
 import type { FocusArea, Rect } from "../../camera/autofocus";
 import type { SettingsStore } from "../../camera/settings";
 import type { ViewfinderLoupe } from "./loupe";
@@ -45,6 +45,8 @@ export interface ViewElements {
 
 export class ViewfinderView {
   private frameValue: Frame | null = null;
+  /** Projection of the last layout, magnifier included (camera/viewfinder.ts, viewProjection); null before the first. */
+  private projection: readonly number[] | null = null;
   /** Grille dont les lignes sont tracées dans le cadre ; null avant le premier tracé. */
   private drawnGrid: string | null = null;
   /** Point de mise au point, dans le cadre complet (de 0 à 1, origine en haut à gauche). */
@@ -84,6 +86,7 @@ export class ViewfinderView {
     this.camera.fovMode = fov.axis === "vertical" ? Camera.FOVMODE_VERTICAL_FIXED : Camera.FOVMODE_HORIZONTAL_FIXED;
     this.camera.fov = fov.fov;
     if (enabled) this.loupe.apply(frame, body, this.canvasSize, this.frameToNdc(this.focusPoint));
+    this.projection = viewProjection(width, height, frame, body, focalMm, { center: this.loupe.center(), zoom: this.loupe.zoom() });
     this.updateGrid();
     return frame;
   }
@@ -153,7 +156,8 @@ export class ViewfinderView {
   focusArea(): FocusArea {
     const point = this.focusOnCanvas();
     const bounds = this.coverageOnCanvas();
-    if (!this.frameValue || !bounds) return { point, zone: null, auto: null };
+    const projection = this.projection;
+    if (!this.frameValue || !bounds) return { point, zone: null, auto: null, projection };
     const frame = this.frameValue;
     const { width, height } = this.canvasSize;
     const clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value));
@@ -169,10 +173,11 @@ export class ViewfinderView {
           canvasWidth: width,
           canvasHeight: height,
         },
+        projection,
       };
     }
     const size = this.zoneOnCanvas();
-    if (!size) return { point, zone: null, auto: null };
+    if (!size) return { point, zone: null, auto: null, projection };
     return {
       point,
       zone: {
@@ -182,6 +187,7 @@ export class ViewfinderView {
         bottom: clamp(point.y + size.height / 2, bounds.top, bounds.bottom),
       },
       auto: null,
+      projection,
     };
   }
 

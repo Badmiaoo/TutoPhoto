@@ -41,6 +41,7 @@ import type { Camera } from "@babylonjs/core/Cameras/camera";
 import { Vector3 } from "@babylonjs/core/Maths/math.vector";
 import type { Autofocus } from "../camera/autofocus";
 import { PHOTO_LONG_SIDE, blurLimitMm, photoSize, rayThrough, sharpZone } from "../camera/optics";
+import { isWithin } from "../camera/viewfinder";
 import { GREEN, noiseLevel, noiseParameters, signalToNoise } from "../camera/noiseModel";
 import type { SceneTimeControl } from "../camera/photo";
 import { measureThing } from "../camera/bulletin";
@@ -166,9 +167,9 @@ export class BalanceIndicator implements Foldable {
       const farText = Number.isFinite(far) ? `${this.decimal(far, 1)} m` : "∞";
       const dofText = `${s.labels.aperture} · ${tr("balanceDof")} ${this.decimal(near, 1)} m – ${farText}`;
 
-      // Point visé : œil ou visage suivi, sinon point de mise au point.
+      // Point visé : œil ou visage suivi, s'il est encore dans le viseur, sinon point de mise au point.
       const target = this.autofocus.target();
-      const point = target?.point ?? this.panel.focusOnCanvas();
+      const point = target && isWithin(target.point) ? target.point : this.panel.focusOnCanvas();
 
       // En deux temps (relecture du Sujet 9, version 0.3.69) : la zone nette et l'ISO, qui ne dépendent que de
       // l'image du viseur, sont écrits dès sa lecture ; la ligne de la vitesse, qui peut attendre une image de la
