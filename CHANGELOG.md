@@ -23,7 +23,7 @@ Dans l'en-tête du simulateur, le bouton des défis dit ce qu'on photographie : 
 
 ### Modifié
 
-- Routine : les noms du bouton, son infobulle et le lien de la fiche MVT-02 sont contrôlés ; la mise en page sur téléphone se joue avec le nom le plus large, « Défi distance ».
+- Routine : le nom du bouton et son infobulle, avec le défi SIT-06 puis sans défi, et le lien de la fiche MVT-02 sont contrôlés ; la mise en page sur téléphone se joue avec le nom le plus large, « Défi distance ».
 
 ## [1.2.5] - 2026-12-27
 
