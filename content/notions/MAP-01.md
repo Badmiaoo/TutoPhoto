@@ -14,7 +14,7 @@ TutoPhoto n'a pas de bague de mise au point : en AF One-Shot, toucher le viseur 
 
 ## Exercice
 
-Faire le point sur trois sujets à des distances différentes, et voir le plan se déplacer. Avec la focale à 35 mm, choisis le mode Av à f/1.4, ISO 100 avec l'ISO auto activé et la correction d'exposition à « ±0,0 IL » ; en AF One-Shot, 1 collimateur AF. Touche « Retour au départ » sur la vue de dessus et, si tu as tourné l'appareil, fais glisser le viseur jusqu'à revoir le groupe au milieu du cadre.
+Faire le point sur trois sujets à des distances différentes, et voir le plan se déplacer. Avec la focale à 35 mm, choisis le mode Av à f/1.4, ISO 100 avec l'ISO auto activé et la correction d'exposition à « ±0,0 IL » ; en AF One-Shot, 1 collimateur AF. Touche « Retour au départ » sur la vue de dessus.
 
 - **Le groupe.** Touche l'œil de Sophia, la femme au haut blanc : « verrouillée à 6,5 m » (ou 6,6 m), zone nette de 5,8 m à 7,6 m environ. L'homme en costume, à gauche, et la femme qui porte un enfant, à droite, sont nets eux aussi : ils sont dans le même plan, loin du point touché.
 - **La poubelle.** Touche la poubelle grise, à droite : environ 10,1 m (10,1 à 10,3 m selon l'endroit touché), zone de 8,4 m à 12,8 m. Le groupe devient flou ; la zone s'étend de 1,7 m devant le point et de 2,7 m derrière.

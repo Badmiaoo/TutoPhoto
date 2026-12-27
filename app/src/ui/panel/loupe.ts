@@ -75,6 +75,11 @@ export class ViewfinderLoupe {
     this.level = next >= LOUPE_LEVELS.length ? -1 : next;
   }
 
+  /** Plus de loupe ; la vue l'applique ensuite. */
+  off(): void {
+    this.level = -1;
+  }
+
   /**
    * Projection du viseur grossie autour du point visé (target, en coordonnées normalisées du canevas) : x' = (x − centre)
    * × grossissement, soit m0 et m5 multipliés et m8, m9 décalés (camera/optics.ts, windowProjection). La zone grossie

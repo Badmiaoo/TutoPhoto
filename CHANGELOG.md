@@ -12,7 +12,7 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
-## [1.1.47] - 2026-12-27
+## [1.2.1] - 2026-12-27
 
 Fichier de la scène non reçu, sur téléphone : le message laisse libre le triangle replié de l'indicateur d'équilibre (issue #291). Vérifié : deux tests rapides et l'étape « fichier non reçu » de la routine, à six tailles de téléphone, en échec sur la version 1.1.42 (Chromium ; ni Safari ni un vrai téléphone).
 
@@ -21,6 +21,31 @@ Fichier de la scène non reçu, sur téléphone : le message laisse libre le tri
 - Dans une fenêtre de 700 px de large ou de 500 px de haut au plus, le message d'échec commence à droite du triangle, qu'il couvrait jusqu'au rechargement de la page : il y est jusqu'à 64 px plus étroit, et plus haut de deux lignes au plus, aux huit tailles mesurées. La hauteur du viseur ne change pas. Dans un viseur trop bas pour le texte (87 px à 360 × 512), le texte défile et « Recharger » reste en vue.
 - L'indicateur d'équilibre et la vue de dessus s'y déplient devant le message, sur un fond opaque, et il revient quand on les replie. Un bloc déplié se replie à l'arrivée du message, pour ne pas le cacher.
 - Le message de l'affichage interrompu (contexte WebGL perdu) reçoit la même correction.
+
+## [1.2.0] - 2026-12-27
+
+Un exercice peut repartir d'un état connu (issue #274) : le simulateur garde les réglages d'une visite à l'autre, et rien ne permettait de les remettre au départ.
+
+### Ajouté
+
+- « Tout remettre au départ », en bas de la fenêtre « Boîtier simulé » : les réglages, l'aperçu, la mise au point, la loupe, la place et la direction de l'appareil reviennent comme à la première visite, et le défi en cours est quitté. Les noms choisis (Canon, Nikon ou Sony) et les photos déjà prises restent. Pendant une photo en cours, le bouton ne change rien et le dit.
+- `docs/tests-a-faire-faire.md` : l'essai T35, sur un vrai téléphone.
+
+### Corrigé
+
+- « Retour au départ », sur la vue de dessus, remet aussi la direction de l'appareil, pas seulement sa place. Les réglages ne changent pas.
+
+### Modifié
+
+- Quatorze fiches ne demandent plus de retourner l'appareil à la main après « Retour au départ ».
+
+## [1.1.47] - 2026-12-27
+
+Le contrôle du suivi du chien ne tombe plus au hasard sur Android : il vise d'après le champ réel de l'appareil (issue #276). Rien ne change dans le simulateur.
+
+### Corrigé
+
+- Routine, étape `suivi-chien` : l'appareil tournait à un lacet fixe, calculé pour un capteur plein format. Depuis le capteur APS-C (version 1.0.125), et dans le cadre vertical du profil Android, le chien ne passait plus qu'environ 0,6 s sur 5,7 dans le cadre, juste au seuil du contrôle, qui échouait une fois sur deux environ. Le lacet se déduit maintenant du champ que dessine la vue de dessus. Le seuil et le nombre de pertes admises ne changent pas.
 
 ## [1.1.46] - 2026-12-27
 
@@ -6355,6 +6380,8 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.2.1]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.2.0...v1.2.1
+[1.2.0]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.47...v1.2.0
 [1.1.47]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.46...v1.1.47
 [1.1.46]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.45...v1.1.46
 [1.1.45]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.44...v1.1.45

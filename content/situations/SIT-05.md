@@ -6,7 +6,7 @@ Intérieur ou extérieur ; ici, le parc. Le groupe : Dennis, Sophia, Fabienne et
 
 ## Recette
 
-Recette écrite à la main (le solveur viendra en V2). Réglages : le défi SIT-05 dans la fenêtre « Défis », la focale à 50 mm ; si tu as déjà déplacé l'appareil, touche « Retour au départ » sur la vue de dessus. Ce bouton ne change pas la direction de l'appareil : si tu l'as tourné, fais glisser le viseur jusqu'à revoir le groupe au milieu du cadre.
+Recette écrite à la main (le solveur viendra en V2). Réglages : le défi SIT-05 dans la fenêtre « Défis », la focale à 50 mm ; si tu as déjà déplacé ou tourné l'appareil, touche « Retour au départ » sur la vue de dessus.
 - **Mode Av, f/8** : au 50 mm, mise au point à 6,5 m, la zone nette va de 4,8 m à 10,3 m (NET-01). Le groupe est sur un seul rang : une petite ouverture n'est pas indispensable, mais elle laisse de la marge si la mise au point tombe un peu devant ou derrière.
 - **AF One-Shot, AF zone complète, « Personnes, avec la détection œil », vue par vue** : touche le visage de Sophia, la femme au haut blanc, entre l'homme en costume et la femme qui porte un enfant ; ou « 1 collimateur AF » sur un visage du milieu (MAP-05, MAP-09). Attention à « Élargir zone AF » : dans TutoPhoto, la zone fait le point au plus près. Posée sur les pieds (au 50 mm, penche l'appareil vers le bas pour les voir), elle prend le sol devant le groupe ; posée sur un visage, elle reste sur les personnages (MAP-05). À f/8, la zone nette pardonne cet écart ; à f/1.4, non.
 - **ISO 100, ISO auto activé, correction d'exposition à « ±0,0 IL »** : à f/8, l'appareil prend environ 1/100 s ; le groupe est immobile.

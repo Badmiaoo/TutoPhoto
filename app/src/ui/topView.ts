@@ -20,7 +20,8 @@
 //   alors que son centre est dans la bande de la zone nette.
 // - Déplacement (NET-06) : toucher la carte place l'appareil, dans une zone choisie pour TutoPhoto, de 12 m sur
 //   11 m : devant les personnages (jusqu'à 5 m de l'appareil de départ vers eux, 1,5 m avant le groupe) et sur le
-//   sol où les ombres sont calculées. L'orientation de l'appareil ne change pas.
+//   sol où les ombres sont calculées. L'orientation de l'appareil ne change pas. « Retour au départ » remet la place et
+//   l'orientation de départ (start.ts, issue #274).
 // Non simulé : déplacer les personnages ; le fond photo à 360° est pris d'un seul point, et ce qu'il montre
 // (arbres, bâtiments) ne change pas de perspective quand l'appareil se déplace.
 
@@ -79,6 +80,8 @@ export class TopView implements Foldable {
     private readonly el: TopViewElements,
     /** Tenue de l'appareil, réglage « tripod » du magasin de réglages (camera/settings.ts). */
     private readonly tripod: { get(): boolean; set(on: boolean): void },
+    /** Remet l'appareil à sa place et à son orientation de départ (start.ts, startPose). */
+    private readonly backToStart: () => void,
   ) {
     // Replié sur petit écran, comme l'indicateur d'équilibre : fenêtre de 700 px de large ou moins, ou de 500 px de haut
     // ou moins, comme un téléphone tenu à l'horizontale. Déplié dans un tel viseur, il en couvrait la droite, son bouton
@@ -106,7 +109,7 @@ export class TopView implements Foldable {
     el.map.addEventListener("click", (e) => this.moveTo(e.clientX, e.clientY));
     el.reset.addEventListener("click", () => {
       if (!this.panel.isEnabled()) return;
-      this.eye.set(0, 0);
+      this.backToStart();
       this.drawAfterMove();
     });
     el.forward.addEventListener("click", () => this.step(STEP_M));
