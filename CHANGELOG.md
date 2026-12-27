@@ -12,6 +12,14 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.1.47] - 2026-12-27
+
+Le contrôle du suivi du chien ne tombe plus au hasard sur Android : il vise d'après le champ réel de l'appareil (issue #276). Rien ne change dans le simulateur.
+
+### Corrigé
+
+- Routine, étape `suivi-chien` : l'appareil tournait à un lacet fixe, calculé pour un capteur plein format. Depuis le capteur APS-C (version 1.0.125), et dans le cadre vertical du profil Android, le chien ne passait plus qu'environ 0,6 s sur 5,7 dans le cadre, juste au seuil du contrôle, qui échouait une fois sur deux environ. Le lacet se déduit maintenant du champ que dessine la vue de dessus. Le seuil et le nombre de pertes admises ne changent pas.
+
 ## [1.1.46] - 2026-12-27
 
 Petit téléphone tenu à l'horizontale : le cadre du viseur est de nouveau plus large que haut, et le déclencheur se voit sans faire défiler le panneau (issue #287).
@@ -6345,6 +6353,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.1.47]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.46...v1.1.47
 [1.1.46]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.45...v1.1.46
 [1.1.45]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.44...v1.1.45
 [1.1.44]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.43...v1.1.44

@@ -3924,16 +3924,22 @@ async function runProfile(browser, name, base, say, report) {
       start: (s0) => ({ autoIso: false, previewDepthOfField: false, iso: s0.iso + 18, shutter: s0.shutter + 16, focusMode: "continuous", areaMode: "auto", detection: "animal" }),
       run: async () => {
         // Suivi du chien à découvert (FMA-23, version 0.3.66). L'appareil tourne vers la droite jusqu'à ce que le cadre
-        // ne montre que la partie de la course du chien qu'aucun personnage ne cache (lacet de 0,55 à 0,7 rad, lu sur la
-        // vue de dessus : au 50 mm, le bord gauche du cadre coupe la course du chien vers x ≈ 1,9 m à 0,55 rad et
-        // x ≈ 2,7 m à 0,7 rad, et le groupe, à 6,5 m, ne le cache qu'en deçà de x ≈ 1,45 m). L'indicateur est noté à chaque changement, avec l'heure, pendant 60 s. Le chien y passe
-        // en séries de lectures « œil » ou « visage », séparées par de longues séries « sujet le plus proche » quand il
-        // est hors du cadre (environ 4,4 s d'horloge de la scène, contre 1,3 s dans le cadre). Une perte du chien à
-        // découvert est une série « sujet le plus proche » entre deux séries « œil » ou « visage », plus courte que la
-        // plus longue série « œil » ou « visage » : à cadence constante, une sortie du cadre dure plus de trois fois plus
-        // longtemps. Mesuré hors de la routine (serveur de développement, rendu logiciel, environ 3,3 images par seconde,
-        // même lacet de 0,6 rad) : avant la correction, 13 pertes en 57 s d'horloge de la scène, et le chien détecté sur
-        // 46 des 86 images où son œil était à découvert et dans la zone couverte ; après, aucune perte en 60 s, 96 sur 96
+        // ne montre que la partie de la course du chien qu'aucun personnage ne cache : le bord gauche du cadre coupe
+        // cette course (à 9 m, de x = −5 à 5 m, app/src/scene.ts) entre x = 1,9 et 3 m, puisque le groupe, à 6,5 m, ne
+        // le cache qu'en deçà de x ≈ 1,45 m, et le bord droit la coupe au-delà de 5,9 m, pour que le chien fasse
+        // demi-tour dans le cadre : ses yeux vont jusqu'à x ≈ 5,7 m, et leur sortie d'un instant compterait pour une
+        // perte. Le lacet se déduit du champ que dessine la vue de dessus : il dépend du capteur, de la focale et du
+        // sens du cadre, vertical sur le profil android. Un lacet fixe de 0,55 à 0,7 rad, calculé pour un capteur plein
+        // format, avait cessé de convenir avec le capteur APS-C de la version 1.0.125 : le chien ne passait plus
+        // qu'environ 0,6 s sur 5,7 dans le cadre vertical, et le contrôle échouait une fois sur deux (issue #276).
+        // L'indicateur est noté à chaque changement, avec l'heure, pendant 60 s. Le chien y passe en séries de lectures
+        // « œil » ou « visage », séparées par de longues séries « sujet le plus proche » quand il est hors du cadre (de
+        // 4 à 4,6 s d'horloge de la scène, contre 1,1 à 1,7 s dans le cadre). Une perte du chien à découvert est une
+        // série « sujet le plus proche » entre deux séries « œil » ou « visage », plus courte que la plus longue série
+        // « œil » ou « visage » : à cadence constante, une sortie du cadre dure plus de trois fois plus longtemps.
+        // Mesuré hors de la routine (serveur de développement, rendu logiciel, environ 3,3 images par seconde, même
+        // lacet de 0,6 rad) : avant la correction, 13 pertes en 57 s d'horloge de la scène, et le chien détecté sur 46
+        // des 86 images où son œil était à découvert et dans la zone couverte ; après, aucune perte en 60 s, 96 sur 96
         // (CHANGELOG.md, section 0.3.66). Le contrôle tolère une perte.
         // L'appareil est ramené ensuite à son lacet de départ.
         {
@@ -3982,8 +3988,20 @@ async function runProfile(browser, name, base, say, report) {
             }
             return current;
           };
+          // Demi-angle du champ, en radians, lu sur le triangle de la vue de dessus : bord gauche, appareil, bord droit.
+          const halfField = await page.evaluate(() => {
+            const points = document.querySelector("#top-view-map .top-field polygon")?.getAttribute("points");
+            if (!points) return NaN;
+            const [left, eye, right] = points.split(" ").map((point) => point.split(",").map(Number));
+            const angle = (edge) => Math.atan2(edge[0] - eye[0], -(edge[1] - eye[1]));
+            return (angle(right) - angle(left)) / 2;
+          });
+          const dogDepth = 9;
+          const toward = (x) => Math.atan(x / dogDepth);
+          const yawLow = Math.max(toward(1.9) + halfField, toward(5.9) - halfField);
+          const yawHigh = toward(3) + halfField;
           const yawStart = await readYaw();
-          const yawDog = await turnTo(0.55, 0.7);
+          const yawDog = await turnTo(yawLow, yawHigh);
           await page.evaluate(() => {
             window.routineBadges = [];
             const badge = document.getElementById("af-badge");
@@ -4009,15 +4027,15 @@ async function runProfile(browser, name, base, say, report) {
           const passes = runs.filter((r) => r[0]).length;
           const losses = runs.filter((r, i) => !r[0] && i > 0 && i + 1 < runs.length && r[1] < longestSeen).length;
           // Garde contre un faux vert : un chien vu un instant à l'entrée de chaque passage, puis perdu jusqu'à la sortie,
-          // ne compte aucune perte. Dans le cadre pendant environ 1,7 s d'horloge sur un aller-retour de 5,7 s, il doit être
-          // vu, dans la plus longue série, au moins 0,15 fois la plus longue série « perdu » (environ 0,4 attendu).
+          // ne compte aucune perte. Dans le cadre pendant 1,1 à 1,7 s d'horloge sur un aller-retour de 5,7 s, il doit être
+          // vu, dans la plus longue série, au moins 0,15 fois la plus longue série « perdu » (de 0,25 à 0,4 attendu).
           const longestLost = Math.max(0, ...runs.filter((r) => !r[0]).map((r) => r[1]));
           const yawBack = await turnTo(yawStart - 0.03, yawStart + 0.03);
           if (topClosed) await page.click("#top-view-toggle");
           check(
             "détection des animaux : le chien à découvert n'est pas lâché (FMA-23)",
-            yawDog >= 0.55 && yawDog <= 0.7 && passes >= 2 && losses <= 1 && longestSeen >= 0.15 * longestLost && Math.abs(yawBack - yawStart) <= 0.03,
-            `lacet ${yawDog.toFixed(3)} rad ; ${passes} série(s) « œil » ou « visage », la plus longue de ${(longestSeen / 1000).toFixed(1)} s (plus longue série « perdu » : ${(longestLost / 1000).toFixed(1)} s) ; ${losses} perte(s) à découvert ; séries : ${runs.map((r) => `${r[0] ? "vu" : "perdu"} ${(r[1] / 1000).toFixed(1)} s`).join(", ")} ; lacet ramené à ${yawBack.toFixed(3)} rad (départ ${yawStart.toFixed(3)})`,
+            yawDog >= yawLow && yawDog <= yawHigh && passes >= 2 && losses <= 1 && longestSeen >= 0.15 * longestLost && Math.abs(yawBack - yawStart) <= 0.03,
+            `lacet ${yawDog.toFixed(3)} rad (attendu de ${yawLow.toFixed(3)} à ${yawHigh.toFixed(3)}, demi-champ de ${halfField.toFixed(3)}) ; ${passes} série(s) « œil » ou « visage », la plus longue de ${(longestSeen / 1000).toFixed(1)} s (plus longue série « perdu » : ${(longestLost / 1000).toFixed(1)} s) ; ${losses} perte(s) à découvert ; séries : ${runs.map((r) => `${r[0] ? "vu" : "perdu"} ${(r[1] / 1000).toFixed(1)} s`).join(", ")} ; lacet ramené à ${yawBack.toFixed(3)} rad (départ ${yawStart.toFixed(3)})`,
           );
         }
       },
