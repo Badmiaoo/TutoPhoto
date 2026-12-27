@@ -3,7 +3,7 @@
 // reçoit alors le toucher se vérifie dans un navigateur : étape « mise-en-page » de la routine.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { foldEachOther, type Foldable } from "../src/ui/smallScreen";
+import { foldAll, foldEachOther, type Foldable } from "../src/ui/smallScreen";
 
 class Block implements Foldable {
   expanded = false;
@@ -62,5 +62,20 @@ test("fenêtre réduite avec l'indicateur seul déplié : il le reste", () => {
   const { topView, balance, resize } = setUp(false);
   balance.unfold();
   resize(true);
+  assert.deepEqual([topView.expanded, balance.expanded], [false, true]);
+});
+
+test("failure message on a small screen: both blocks fold, one not created yet is skipped (issue #291)", () => {
+  const { topView, balance } = setUp(false);
+  balance.unfold();
+  topView.unfold();
+  foldAll({ matches: true }, [topView, null, balance]);
+  assert.deepEqual([topView.expanded, balance.expanded], [false, false]);
+});
+
+test("failure message on a large screen: the blocks stay as they are", () => {
+  const { topView, balance } = setUp(false);
+  balance.unfold();
+  foldAll({ matches: false }, [topView, balance]);
   assert.deepEqual([topView.expanded, balance.expanded], [false, true]);
 });
