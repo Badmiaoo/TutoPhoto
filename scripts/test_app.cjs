@@ -4459,7 +4459,7 @@ async function runProfile(browser, name, base, say, report) {
         await g.down(shutterBox.x + shutterBox.width / 2, shutterBox.y + shutterBox.height / 2);
         await page.waitForFunction(() => /Rafale\u00a0: ([2-9]|\d\d) vues/.test(document.getElementById("shutter-button").textContent), null, { timeout: 60000 });
         await g.up();
-        await page.waitForFunction(() => !document.getElementById("review-series").hidden && document.getElementById("progress").hidden, null, { timeout: 300000 });
+        await page.waitForFunction(() => !document.getElementById("review").hidden && !document.getElementById("review-series").hidden && document.getElementById("progress").hidden, null, { timeout: 300000 });
         // The magnifier is open when the countdown starts, so that « Photo entière » can be clicked.
         await page.evaluate(() => document.getElementById("review-image").click());
         await page.waitForFunction(() => !document.getElementById("review-whole").hidden && document.getElementById("progress").hidden, null, { timeout: 300000 });
