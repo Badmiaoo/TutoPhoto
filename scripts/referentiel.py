@@ -200,11 +200,29 @@ def premiere_ligne(texte):
     return None
 
 
+# The rules of the page build for one line (app/scripts/build-pages.mjs, `block` and `inline`), so that the coverage reads
+# without Node.js. app/tests/coverage.test.ts compares both readings: change them together.
+_MARKS_ONLY = "-=_*+"
+_REFUSED_START = re.compile(r"#|>|\||[0-9]+[.)] |[*+] ")
+# "https:/{2}" keeps this pattern out of the addresses scripts/validate.py looks for in the code.
+_LINK_OR_BOLD = re.compile(r"\[([^\]]+)\]\(https:/{2}[^\s)]+\)|\*\*([^*]+)\*\*")
+_REFUSED_MARK = re.compile(r"[*`\[\]<>]")
+
+
+def gives_text(line):
+    """Whether the page build turns this line of a section into text, rather than skip it (blank) or refuse it."""
+    if all(c in _MARKS_ONLY or _blanc(c) for c in line):
+        return False
+    if line.startswith("- "):
+        line = line[2:]
+    elif _blanc(line[0]) or _REFUSED_START.match(line):
+        return False
+    return not _REFUSED_MARK.search(_LINK_OR_BOLD.sub(lambda m: m[1] or m[2], line))
+
+
 def sections_de_fiche(texte):
-    """Titres des sections de niveau 2 dont le corps n'est pas blanc : une ligne qui commence par « ## » et une espace,
-    le titre tel qu'il est écrit (la casse compte), sans les commentaires HTML (docs/contenus.md). La construction des
-    pages refuse en plus le balisage qu'elle ne connaît pas (titre de niveau 3, « **** », « - » seul…) : une section
-    qui ne contient que cela compte ici, alors que la construction échoue."""
+    """Titles of the level 2 sections with at least one line that gives text (`gives_text`): a line that starts with
+    "## ", the title as it is written (case counts), without the HTML comments (docs/contenus.md)."""
     texte = re.sub(r"<!--.*?-->", "", texte, flags=re.S)
     trouvees, titre, plein = set(), None, False
     for ligne in texte.split("\n"):
@@ -212,7 +230,7 @@ def sections_de_fiche(texte):
             if titre is not None and plein:
                 trouvees.add(titre)
             titre, plein = sans_blancs(ligne[3:]), False
-        elif titre is not None and sans_blancs(ligne):
+        elif titre is not None and gives_text(ligne):
             plein = True
     if titre is not None and plein:
         trouvees.add(titre)
