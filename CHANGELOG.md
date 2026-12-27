@@ -12,6 +12,14 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.2.8] - 2026-12-27
+
+Le paquet claude-kit passe de la version 0.51.0 à la 0.52.0. Rien ne change pour qui utilise le simulateur.
+
+### Modifié
+
+- Seuls `.claude/kit/VERSION` et `.claude/kit/MANIFEST` changent.
+
 ## [1.2.7] - 2026-12-27
 
 En AF-S et en zone automatique, le repère de mise au point reste sur ce qui est mis au point quand on tourne le téléphone, change la focale ou ouvre la loupe (issue #299). Vérifié : quatre tests rapides et une étape nouvelle de la routine, en échec sur la version 1.2.2, réussie sur celle-ci, sur ordinateur et Pixel 7 émulé (Chromium ; ni Safari ni un vrai téléphone).
@@ -6453,6 +6461,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.2.8]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.2.7...v1.2.8
 [1.2.7]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.2.6...v1.2.7
 [1.2.6]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.2.5...v1.2.6
 [1.2.5]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.2.4...v1.2.5
