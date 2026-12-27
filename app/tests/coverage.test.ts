@@ -20,9 +20,9 @@ interface Case {
 const same = (accepted: boolean) => (body: string): Case => ({ body, built: accepted, counted: accepted });
 const NOTIONS: Case[] = [
   ...[
-    "### Titre", "****", "- ", "-", "+", "---", "===", "- - -", "> citation", "| a | b |", "1. étape", "2) étape", "* puce",
+    "### Titre", "****", "- ", "-", "+", "---", "===", "___", "- - -", "> citation", "| a | b |", "1. étape", "2) étape", "* puce",
     "+ puce", "#", " en retrait", "\u00a0en retrait", "```", "`code`", "<br>", "*italique*", "- *italique*", "[texte]",
-    "[texte](http://exemple)", "<!-- modèle -->", "### Titre\n\n****\n\n- ",
+    "[texte](http://exemple)", "<!-- modèle -->", "<!-- à relire --> Texte.", "### Titre\n\n****\n\n- ",
   ].map(same(false)),
   ...[
     "Texte.", "- Une puce.", "**Gras**", "- **Gras** : texte.", "[texte](https://…)", "+1 IL", "- -1 IL", "-1 IL", "1.5 m",
@@ -30,6 +30,8 @@ const NOTIONS: Case[] = [
   ].map(same(true)),
   // A mistake beside real text stops the build, and does not take back the brick that was written.
   { body: "Texte.\n\n### Titre", built: false, counted: true },
+  // The coverage skips the HTML comments, which the build refuses.
+  { body: "Texte. <!-- à relire -->", built: false, counted: true },
 ];
 const RECIPES: Case[] = ["### Titre"].map(same(false)).concat(["- Une puce."].map(same(true)));
 
