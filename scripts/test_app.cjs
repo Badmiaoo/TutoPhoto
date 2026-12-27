@@ -1580,7 +1580,8 @@ const LAYOUT_STEPS = [
       select.dispatchEvent(new Event("change"));
     },
   ],
-  ["défi SIT-05", () => document.querySelector('input[name="challenge"][value="SIT-05"]').click()],
+  // The challenge whose name on the header's button is the widest, "Défi distance" (issue #295).
+  ["défi SIT-V2-02", () => document.querySelector('input[name="challenge"][value="SIT-V2-02"]').click()],
   // Libellés du déclencheur pendant une rafale et un compte à rebours, posés à la main : au plus 20 vues par rafale
   // (MAX_BURST, ui/shutter.ts) et 10 s de retardateur (TIMER_DELAYS, camera/settings.ts ; 20 s jusqu'à la version 1.0.125).
   ["libellé d'une rafale", () => (document.getElementById("shutter-button").textContent = "Rafale\u00a0: 20 vues")],
@@ -3679,6 +3680,7 @@ async function runProfile(browser, name, base, say, report) {
               line: line?.textContent ?? "",
               px: line?.dataset.px ?? "",
               fiche: line?.querySelector("[data-fiche]")?.dataset.fiche ?? "",
+              ficheText: line?.querySelector("[data-fiche]")?.textContent ?? "",
             };
           });
           if (outDir) {
@@ -3738,8 +3740,8 @@ async function runProfile(browser, name, base, say, report) {
         const hand = await shootShake("main-200");
         check(
           "bougé au 200 mm à 1/8 s : au-delà du flou acceptable, moyenne 23,3 px, la fiche MVT-02",
-          /au-delà du flou acceptable/.test(hand.line) && /en moyenne 23,3\u00a0px au centre/.test(hand.line) && hand.fiche === "MVT-02" && Number(hand.px) > 1.2,
-          `${hand.line} ; fiche ${hand.fiche || "aucune"}`,
+          /au-delà du flou acceptable/.test(hand.line) && /en moyenne 23,3\u00a0px au centre/.test(hand.line) && hand.fiche === "MVT-02" && hand.ficheText === "MVT-02 Flou de bougé" && Number(hand.px) > 1.2,
+          `${hand.line} ; fiche ${hand.fiche || "aucune"}, lien « ${hand.ficheText} »`,
         );
         await page.evaluate(() => document.getElementById("top-view-tripod").click());
         const tripod = await shootShake("trepied-200").finally(() =>
@@ -5037,11 +5039,11 @@ async function runProfile(browser, name, base, say, report) {
           .then((handle) => handle.jsonValue())
           .catch((error) => `attente échouée : ${String(error).split("\n")[0]}`);
         await page.waitForFunction(() => document.getElementById("status").hidden, null, { timeout: 300000 }).catch(() => undefined);
-        const chosen = await page.evaluate(() => ({ text: document.getElementById("challenge-button").textContent, path: location.pathname, search: location.search }));
+        const chosen = await page.evaluate(() => ({ text: document.getElementById("challenge-button").textContent, title: document.getElementById("challenge-button").title, path: location.pathname, search: location.search }));
         check(
           "adresse sans barre finale, défi choisi par l'adresse, progression du chargement",
-          /SIT-06$/.test(chosen.text) && chosen.path === "/simulateur/" && /Mio reçus|préparation/.test(progress) && !/^attente échouée/.test(progress),
-          `${chosen.path} ; ${chosen.text} ; pendant le chargement : « ${progress} »`,
+          chosen.text === "Défi chien" && chosen.title === "SIT-06 · Enfant ou chien qui court" && chosen.path === "/simulateur/" && /Mio reçus|préparation/.test(progress) && !/^attente échouée/.test(progress),
+          `${chosen.path} ; ${chosen.text}, infobulle « ${chosen.title} » ; pendant le chargement : « ${progress} »`,
         );
         {
           const memoryAfter = await memoryState();
@@ -5182,12 +5184,13 @@ async function runProfile(browser, name, base, say, report) {
         await page.waitForFunction(() => (document.getElementById("challenge-button")?.textContent ?? "") !== "", null, { timeout: 60000 }).catch(() => undefined);
         const afterReload = await page.evaluate(() => ({
           text: document.getElementById("challenge-button").textContent,
+          title: document.getElementById("challenge-button").title,
           saved: localStorage.getItem("tutophoto.defi"),
           address: location.pathname + location.search,
         }));
         check(
           "défi de l'adresse, puis « Aucun défi » et rechargement : le choix fait dans la page reste (COD-03)",
-          afterReload.text === "Défis" && afterReload.saved === "none" && afterReload.address === "/simulateur/",
+          afterReload.text === "Défis" && afterReload.title === "" && afterReload.saved === "none" && afterReload.address === "/simulateur/",
           `bouton « ${afterReload.text} » ; tutophoto.defi : ${afterReload.saved} ; adresse rechargée : ${afterReload.address}`,
         );
         // Issue #277: opened in AF-S and in the automatic area, the simulator chooses no subject before a touch. The badge

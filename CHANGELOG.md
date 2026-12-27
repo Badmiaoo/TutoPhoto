@@ -12,6 +12,19 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.2.6] - 2026-12-27
+
+Dans l'en-tête du simulateur, le bouton des défis dit ce qu'on photographie : « Défi portrait », « Défi groupe », « Défi chien », « Défi distance » ou « Défi selfie », au lieu de l'identifiant seul (« Défi SIT-05 » ; issue #295). Vérifié : deux tests rapides, la routine, et l'en-tête avec chacun des cinq défis à 320, 568, 768 et 1280 px de large, sans débordement ni changement de hauteur (Chromium ; ni Safari ni un vrai téléphone).
+
+### Corrigé
+
+- Bouton des défis : un nom court par défi, choisi par Julien ; à la souris, l'infobulle donne l'identifiant et le titre (« SIT-05 · Photo de groupe »).
+- Bulletin d'une photo bougée : le lien vers la fiche dit « MVT-02 Flou de bougé », et non « MVT-02 » seul.
+
+### Modifié
+
+- Routine : les noms du bouton, son infobulle et le lien de la fiche MVT-02 sont contrôlés ; la mise en page sur téléphone se joue avec le nom le plus large, « Défi distance ».
+
 ## [1.2.5] - 2026-12-27
 
 Sur l'accueil, les fiches et la page des licences, une ligne ne commence plus par « : », « ; », « ? », « ! » ou un guillemet fermant (issue #296). Vérifié : un contrôle nouveau lit les 184 pages construites, en échec sur l'ancienne construction (12 860 espaces ordinaires), réussi sur la nouvelle ; aucun débordement à 320 px de large sur l'accueil, les fiches et les licences (Chromium ; ni Safari ni un vrai téléphone, essai T15).
@@ -6430,6 +6443,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.2.6]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.2.5...v1.2.6
 [1.2.5]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.2.4...v1.2.5
 [1.2.4]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.2.3...v1.2.4
 [1.2.3]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.2.2...v1.2.3
