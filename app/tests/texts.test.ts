@@ -10,7 +10,7 @@ test("noms affichés : Canon par défaut, Nikon au choix, puis retour à Canon",
   setNameBrand("nikon");
   assert.deepEqual(
     [t("afSingleShort"), t("afContinuousShort"), t("areaPointShort"), t("modeAShort"), t("modeSShort"), t("releaseCHXShort")],
-    ["AF-S", "AF-C", "Point", "A", "S", "Continu H (étendu)"],
+    ["AF-S", "AF-C", "Point", "A", "S", "Continu\u00a0H (étendu)"],
   );
   assert.equal(t("releaseTitle"), "Mode de déclenchement");
   // Ce qui n'est pas un nom de marque ne change pas.
@@ -31,7 +31,7 @@ test("noms de Sony (version 1.0.128) : ceux du manuel de l'A6000, et ce qui rest
   );
   assert.deepEqual(
     [t("releaseTitle"), t("releaseSingle"), t("releaseCHX"), t("releaseCLShort"), t("maxIso"), t("detectionLegend")],
-    ["Entraînement", "Prise de vue unique", "Prise de vue en continu\u00a0: Hi", "Continu Lo", "ISO AUTO Maximum", "Sourire/Dét. visage"],
+    ["Entraînement", "Prise de vue unique", "Prise de vue en continu\u00a0: Hi", "Continu\u00a0Lo", "ISO AUTO Maximum", "Sourire/Dét. visage"],
   );
   // Sans équivalent sur l'A6000 : le nom de l'EOS R50, dit comme tel.
   assert.match(t("areaWideS"), /nom de l'EOS\u00a0R50, sans équivalent sur l'A6000/);
@@ -49,7 +49,7 @@ test("note de l'aperçu : les réglages des trois boîtiers du simulateur, sous 
     const named = t("previewNote").match(/L'EOS.*?(?= proposent)/)?.[0];
     assert.equal(
       named,
-      "L'EOS\u00a0R50 («\u00a0Afficher simulation\u00a0»), le Sony A6000 («\u00a0Affichage Live View\u00a0») et le Nikon Z 6 (réglage d8, «\u00a0Appliquer réglages à visée écran\u00a0»)",
+      "L'EOS\u00a0R50 («\u00a0Afficher simulation\u00a0»), le Sony A6000 («\u00a0Affichage Live View\u00a0») et le Nikon Z\u00a06 (réglage d8, «\u00a0Appliquer réglages à visée écran\u00a0»)",
       brand,
     );
   }
@@ -62,7 +62,7 @@ test("note de l'écran de revue : le clignotement n'est attribué qu'à l'A7 III
     const sentence = t("reviewInfoNote").match(/Le clignotement .*?seuil\./)?.[0];
     assert.equal(
       sentence,
-      "Le clignotement n'est décrit que par le guide de l'A7 III, qui n'est pas un boîtier du simulateur\u00a0: les manuels du Sony A6000 et de l'EOS\u00a0R50 ne documentent pas d'alerte à la lecture, et celui du Nikon Z\u00a06 ne dit pas comment sa page «\u00a0Hautes lumières\u00a0» marque les zones, ni à quel seuil.",
+      "Le clignotement n'est décrit que par le guide de l'A7\u00a0III, qui n'est pas un boîtier du simulateur\u00a0: les manuels du Sony A6000 et de l'EOS\u00a0R50 ne documentent pas d'alerte à la lecture, et celui du Nikon Z\u00a06 ne dit pas comment sa page «\u00a0Hautes lumières\u00a0» marque les zones, ni à quel seuil.",
       brand,
     );
   }

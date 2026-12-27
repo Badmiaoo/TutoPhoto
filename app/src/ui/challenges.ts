@@ -5,6 +5,7 @@
 import { BACKDROP_ID, CHALLENGES, sameDistance, type Bulletin, type ChallengeId, type Criterion } from "../camera/bulletin";
 import { sensorMmToPixels } from "../camera/optics";
 import { openDialog } from "./dialogs";
+import { simulatorSpaces } from "../frenchSpaces";
 import { t, type MessageKey } from "../texts";
 import type { ThingNames } from "../scene";
 
@@ -298,7 +299,7 @@ export function renderBulletin(
   list.replaceChildren(
     ...lines.map((line) => {
       const li = document.createElement("li");
-      li.textContent = line.text;
+      li.textContent = simulatorSpaces(line.text);
       if (line.className) li.className = line.className;
       for (const [key, value] of Object.entries(line.data ?? {})) li.dataset[key] = value;
       // Notions à revoir : chacune ouvre sa fiche (« À revoir : NET-01 Profondeur de champ ; NET-06 … »).

@@ -201,14 +201,14 @@ function reading(overrides: Partial<DiagnosticReading> = {}): DiagnosticReading 
 test("lignes de l'affichage : version, WebGL, densités, débit, durées, capacités", () => {
   const lines = diagnosticLines(reading());
   assert.deepEqual(lines, [
-    `Diagnostic (moyennes sur 1 s) · Version du site${NBSP}: 0.3.88`,
+    `Diagnostic (moyennes sur 1\u00a0s) · Version du site${NBSP}: 0.3.88`,
     "WebGL 2 · processeur d'essai",
-    `Densité${NBSP}: écran 2,63, viseur 2,00 · image de 824 × 882 px`,
+    `Densité${NBSP}: écran 2,63, viseur 2,00 · image de 824 × 882\u00a0px`,
     `Images par seconde${NBSP}: 59,8`,
-    `Durée d'une image, processeur${NBSP}: 4,2 ms (textures de rendu${NBSP}: 1,1 ms)`,
-    `Durée d'une image, processeur graphique${NBSP}: 12,3 ms`,
+    `Durée d'une image, processeur${NBSP}: 4,2\u00a0ms (textures de rendu${NBSP}: 1,1\u00a0ms)`,
+    `Durée d'une image, processeur graphique${NBSP}: 12,3\u00a0ms`,
     `Rendu en flottants${NBSP}: textureFloatRender oui, textureHalfFloatRender oui, colorBufferFloat oui, colorBufferHalfFloat oui, textureHalfFloatLinearFiltering oui`,
-    `Textures${NBSP}: 31, environ 294 Mio demandés · limite du processeur graphique${NBSP}: 8192 px de côté`,
+    `Textures${NBSP}: 31, environ 294\u00a0Mio demandés · limite du processeur graphique${NBSP}: 8192\u00a0px de côté`,
   ]);
 });
 
@@ -218,29 +218,29 @@ test("lignes de l'affichage : textures allégées, une ligne de plus, en dernier
   assert.equal(loading.length, 9);
   assert.equal(
     loading[7],
-    `Textures${NBSP}: 3, environ 5 Mio demandés · limite du processeur graphique${NBSP}: 4096 px de côté, abaissée à 1024 px pour le chargement`,
+    `Textures${NBSP}: 3, environ 5\u00a0Mio demandés · limite du processeur graphique${NBSP}: 4096\u00a0px de côté, abaissée à 1024\u00a0px pour le chargement`,
   );
-  assert.equal(loading[8], `Textures allégées pour cet essai${NBSP}: images réduites à 1024 px de côté au plus pendant le chargement`);
+  assert.equal(loading[8], `Textures allégées pour cet essai${NBSP}: images réduites à 1024\u00a0px de côté au plus pendant le chargement`);
   // Après le chargement : la limite est remise, la ligne ne le dit plus.
   const loaded = diagnosticLines(reading({ textures: { count: 31, bytes: 110 * 2 ** 20, maxSize: 4096, currentMaxSize: 4096, state: "read", light: true } }));
   assert.equal(loaded.length, 9);
-  assert.equal(loaded[7], `Textures${NBSP}: 31, environ 110 Mio demandés · limite du processeur graphique${NBSP}: 4096 px de côté`);
+  assert.equal(loaded[7], `Textures${NBSP}: 31, environ 110\u00a0Mio demandés · limite du processeur graphique${NBSP}: 4096\u00a0px de côté`);
   assert.equal(loaded[8], loading[8]);
 });
 
 test("lignes de l'affichage : contexte perdu, la ligne des textures garde le relevé d'avant, et une ligne le dit", () => {
   const lost = diagnosticLines(reading({ textures: { count: 12, bytes: 40 * 2 ** 20, maxSize: 8192, currentMaxSize: 8192, state: "frozen", light: false } }));
   assert.equal(lost.length, 9);
-  assert.equal(lost[7], `Textures${NBSP}: 12, environ 40 Mio demandés · limite du processeur graphique${NBSP}: 8192 px de côté`);
+  assert.equal(lost[7], `Textures${NBSP}: 12, environ 40\u00a0Mio demandés · limite du processeur graphique${NBSP}: 8192\u00a0px de côté`);
   assert.equal(lost[8], "Textures relevées avant la perte du contexte WebGL, à la dernière réécriture qui la précède");
   // Aucune lecture avant la perte : ni nombre ni octets, et pas de ligne du relevé.
   const unread = diagnosticLines(reading({ textures: { count: 0, bytes: 0, maxSize: 8192, currentMaxSize: 8192, state: "unread", light: false } }));
   assert.equal(unread.length, 8);
-  assert.equal(unread[7], `Textures${NBSP}: non relevées avant la perte du contexte WebGL · limite du processeur graphique${NBSP}: 8192 px de côté`);
+  assert.equal(unread[7], `Textures${NBSP}: non relevées avant la perte du contexte WebGL · limite du processeur graphique${NBSP}: 8192\u00a0px de côté`);
   // Avec les textures allégées : la ligne de la perte, puis celle de l'essai.
   const both = diagnosticLines(reading({ textures: { count: 12, bytes: 40 * 2 ** 20, maxSize: 8192, currentMaxSize: 1024, state: "frozen", light: true } }));
   assert.equal(both.length, 10);
-  assert.ok(both[7].endsWith("abaissée à 1024 px pour le chargement"), both[7]);
+  assert.ok(both[7].endsWith("abaissée à 1024\u00a0px pour le chargement"), both[7]);
   assert.equal(both[8], lost[8]);
   assert.ok(both[9].startsWith("Textures allégées pour cet essai"), both[9]);
 });
