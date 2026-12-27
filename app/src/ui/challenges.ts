@@ -208,7 +208,7 @@ export function renderBulletin(
   if (bulletin.aim) data.point = `${bulletin.aim.x},${bulletin.aim.y}`;
   if (noise.kind === "measured") {
     const level = tr(noise.level === "ok" ? "balanceExcellent" : noise.level === "warn" ? "balanceAcceptable" : "balanceInsufficient");
-    lines.push({ text: `${tr("bulletinNoise")} ${level} (${tr("balanceSnr")} ${Math.round(noise.snr)}:1)`, data });
+    lines.push({ text: `${tr("bulletinNoise")} ${level} (${tr("balanceSnr")} ${Math.round(noise.snr)}:1, ${tr("bulletinNoiseApprox")})`, data });
   } else {
     lines.push({ text: `${tr("bulletinNoise")} ${tr(noise.kind === "clipped" ? "bulletinNoiseClipped" : "bulletinNoiseUnknown")}`, data });
   }

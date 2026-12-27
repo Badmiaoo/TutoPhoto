@@ -2237,7 +2237,7 @@ async function runProfile(browser, name, base, say, report) {
   // 0,5 (de 0,06 à 0,26 à l'œil visé des étapes « défis » et « rafale », dans ces essais ; au centre de l'étape « photo
   // et écran de revue », souvent clair, pas toujours) ; pour une valeur de 0,01 ou plus, sans l'exposition (facteur de
   // 1,41 à +0,5 IL, l'exposition des trois étapes).
-  const noiseLine = /^Bruit au point visé, sur la photo\u00a0: ((excellent|acceptable|insuffisant) \(signal\/bruit \d+:1\)|hautes lumières écrêtées, pas de rapport signal\/bruit)$/;
+  const noiseLine = /^Bruit au point visé, sur la photo\u00a0: ((excellent|acceptable|insuffisant) \(signal\/bruit \d+:1, approximation\)|hautes lumières écrêtées, pas de rapport signal\/bruit)$/;
   const bulletinNoise = () =>
     page.evaluate(async () => {
       const line = [...document.querySelectorAll("#review-bulletin li")].find((li) => li.textContent.startsWith("Bruit au point visé"));

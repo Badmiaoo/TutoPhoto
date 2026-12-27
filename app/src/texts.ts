@@ -152,7 +152,7 @@ const messages = {
   // https://cam.start.canon/fr/C011/manual/html/UG-05_Shooting-1_0380.html ; A6000, lu le 24 décembre 2026,
   // https://helpguide.sony.net/mig/Z001924A11/FR/contents/TP0000226975.html
   previewNote:
-    "Coupé, le viseur reste correctement exposé, sans bruit et net partout, quels que soient les réglages : il faut lire l'indicateur d'exposition et anticiper. L'EOS\u00a0R50 (« Afficher simulation »), le Sony A6000 (« Affichage Live View ») et le Nikon Z 6 (réglage d8, « Appliquer réglages à visée écran ») proposent ce choix pour la luminosité. La photo garde toujours tous les effets.",
+    "Coupé, le viseur reste correctement exposé, sans bruit et net partout, quels que soient les réglages : il faut lire l'indicateur d'exposition et anticiper. L'EOS\u00a0R50 (« Afficher simulation »), le Sony A6000 (« Affichage Live View ») et le Nikon Z 6 (réglage d8, « Appliquer réglages à visée écran ») proposent ce choix pour la luminosité. La photo garde toujours tous les effets. Le bruit montré est une approximation : un tirage au hasard, calculé d'après des mesures du capteur de l'EOS\u00a0R50, sans la réduction du bruit de l'appareil.",
   previewOff: "Aperçu coupé",
   previewBrightnessShort: "luminosité",
   previewNoiseShort: "bruit",
@@ -243,6 +243,7 @@ const messages = {
   bulletinNoise: "Bruit au point visé, sur la photo :",
   bulletinNoiseClipped: "hautes lumières écrêtées, pas de rapport signal/bruit",
   bulletinNoiseUnknown: "non mesuré",
+  bulletinNoiseApprox: "approximation",
   // Bougé de la main (version 1.1.0 ; camera/shake.ts).
   bulletinShake: "Flou de bougé au point visé :",
   bulletinShakeMean: "en moyenne {m} px au centre à ces réglages (main moyenne de la norme CIPA, approximation)",
@@ -367,7 +368,7 @@ const messages = {
   balanceNoiseUnknown: "bruit non mesuré",
   balanceClipped: "hautes lumières écrêtées au point visé",
   balanceNote:
-    "Sommets du triangle : ouverture en haut, vitesse en bas à gauche, ISO en bas à droite. Point au centre : rien ne dépasse les limites. Il part vers l'ISO quand le bruit dépasse, vers la vitesse quand le sujet visé laisse une traînée ; la profondeur de champ est indiquée sans jugement. Limites : flou acceptable égal à la diagonale du capteur divisée par 1500 (0,029 mm en plein format) ; rapport signal/bruit de 40:1 (excellent) et 10:1 (acceptable), pour une photo d'environ 21 cm de large vue à 25 cm. Le bougé de la main n'est pas compté ici : le bulletin de la photo le donne.",
+    "Sommets du triangle : ouverture en haut, vitesse en bas à gauche, ISO en bas à droite. Point au centre : rien ne dépasse les limites. Il part vers l'ISO quand le bruit dépasse, vers la vitesse quand le sujet visé laisse une traînée ; la profondeur de champ est indiquée sans jugement. Limites : flou acceptable égal à la diagonale du capteur divisée par 1500 (0,029 mm en plein format) ; rapport signal/bruit de 40:1 (excellent) et 10:1 (acceptable), pour une photo d'environ 21 cm de large vue à 25 cm. Approximations : le rapport signal/bruit ne compte que le vert, alors que la norme mêle luminosité et couleurs ; le bruit part de mesures de l'EOS\u00a0R50 qui comptent parfois déjà une réduction du bruit, sans qu'on sache de combien. Le bougé de la main n'est pas compté ici : le bulletin de la photo le donne.",
   and: " et ",
   loupe: "Loupe",
   problemError: "Erreur",

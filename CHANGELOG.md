@@ -14,10 +14,11 @@ Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré
 
 ## [1.2.11] - 2026-12-27
 
-Bruit numérique (issue #318) : l'addition du bruit photonique et du bruit de lecture n'est plus une hypothèse de TutoPhoto, elle vient de la norme EMVA 1288. Les fiches disent ce que le bruit du simulateur a d'approché. Le calcul du bruit ne change pas.
+Bruit numérique (issue #318) : l'addition du bruit photonique et du bruit de lecture n'est plus une hypothèse de TutoPhoto, elle vient de la norme EMVA 1288. L'écran et les fiches disent ce que le bruit du simulateur a d'approché. Le calcul du bruit ne change pas.
 
 ### Modifié
 
+- Le bruit est dit approché là où il s'affiche : la note de l'indicateur d'équilibre (rapport calculé sur le vert seul, réduction du bruit déjà dans certaines mesures), la fenêtre « Aperçu », et le mot « approximation » dans le bulletin de la photo.
 - `data/sources.yaml` : la norme EMVA 1288, version 4.0 « Linear » (16 juin 2021), section 2.4 ; la page du bruit de lecture de Claff et « Film speed », relues le 27 décembre 2026. `app/src/camera/noiseModel.ts` (commentaires) et `docs/camera-physique.md` citent la norme, et la page dit ce que pèse la réduction du bruit que Claff signale pour l'EOS R50.
 - Fiche EXP-08 : le rapport signal sur bruit ne compte que le vert, le grain est tiré selon une loi normale, et les mesures de l'EOS R50 portent déjà, à certains ISO, une réduction du bruit.
 
