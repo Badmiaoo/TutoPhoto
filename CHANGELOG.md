@@ -12,6 +12,19 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.2.11] - 2026-12-27
+
+En AF-S, l'indicateur d'équilibre ne vise plus l'ancien œil ou visage quand on quitte la zone automatique sans toucher le viseur (issue #311). Vérifié : un contrôle nouveau de la routine, en échec avant la correction, réussi après sur les quatre profils (Chromium ; ni Safari ni un vrai téléphone).
+
+### Corrigé
+
+- Passé de « Zone complète » à « 1 collimateur » en One-Shot, l'indicateur gardait la cible d'avant : il mesurait le bruit à cet endroit, et nommait encore le chien une fois celui-ci sorti du cadre. Il prend maintenant le point de mise au point, comme le repère du viseur et la photo (`target()`, `app/src/camera/autofocus.ts`).
+- Inchangé : en AF-S et en zone automatique, le sujet suivi reste celui du verrouillage après un recadrage (issue #282). Revenir en zone automatique sans toucher rend le même œil et la même distance.
+
+### Ajouté
+
+- Deux contrôles à l'étape `detection` : l'ancien sujet n'est plus nommé après le changement de zone, et le retour en zone automatique rend la même cible.
+
 ## [1.2.10] - 2026-12-27
 
 Routine : l'étape « bougé de la main » donne le même résultat jouée juste après l'étape « profondeur de champ » ou seule (issue #409). Rien ne change dans le simulateur. Vérifié : les deux étapes à la suite, en échec avant la correction (mise au point à 17,1 m), réussies deux fois après (6,5 m) ; l'étape seule, réussie.
@@ -6482,6 +6495,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.2.11]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.2.10...v1.2.11
 [1.2.10]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.2.9...v1.2.10
 [1.2.9]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.2.8...v1.2.9
 [1.2.8]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.2.7...v1.2.8

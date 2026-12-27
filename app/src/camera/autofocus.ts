@@ -217,8 +217,10 @@ export class Autofocus {
    */
   target(): FocusTarget | null {
     const held = this.focusTarget;
-    const projection = held && this.focusArea().projection;
-    if (!projection) return null;
+    if (!held) return null;
+    // AF-S reads nothing after a change of area mode: the target held is still the automatic area's (issue #311).
+    const { auto, projection } = this.focusArea();
+    if (!auto || !projection) return null;
     return { kind: held.kind, id: held.id, point: pointAlong(projection, held.ray), size: (held.width * projection[0]) / 2 };
   }
 
