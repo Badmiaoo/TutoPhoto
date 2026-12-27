@@ -91,8 +91,9 @@
 //   l'affichage de diagnostic reste affiché sans cette ligne ;
 // - manifest of the scene cut (issue #293), in a context of its own, desktop profile only: the loading progress still
 //   gives the Mio received and their total, and the credits window the whole list, with the two links of each element;
-// - file not received (issue #289), in a context of its own, desktop profile only: one file of a model is cut, the
-//   message names the model in French, without any path, with « Recharger », and the console keeps the path;
+// - file not received (issues #289 and #292), desktop profile only, one context for each file cut, a model's and the
+//   background photo: the message names the thing in French, without any path, with « Recharger », and the console keeps
+//   the path; without the background photo, the viewfinder and a photo show a plain grey, not Babylon.js's checkerboard;
 // - textures allégées (version 0.4.15), dans un contexte à part : ouvert avec « ?diagnostic=textures-legeres », le
 //   simulateur charge sa scène, l'affichage de diagnostic dit les textures allégées, de 30 à 150 Mio demandés (de
 //   200 à 600 Mio dans le témoin de l'affichage de diagnostic) et la limite du processeur graphique remise après le
@@ -863,33 +864,102 @@ async function checkMissingManifest(browser, contextOptions, base, check) {
 }
 
 /**
- * One file of a model cut (issue #289), in a context of its own: the message names the model in French, never the path,
- * which stays in the console.
+ * One file of the scene cut, each in a context of its own: the message names the thing in French, never the path, which
+ * stays in the console (issue #289). Without the background photo (issue #292), the top of the frame, where nothing but
+ * the background shows at the start, is a plain grey in the viewfinder and in a photo.
  */
 async function checkMissingFile(browser, contextOptions, base, check) {
-  const file = "dennis_posed_004/scene.bin";
-  const context = await browser.newContext(contextOptions);
-  try {
-    const page = await context.newPage();
-    const logged = [];
-    page.on("console", (message) => {
-      if (message.type() === "error") logged.push(message.text());
-    });
-    await page.route(`**/${file}`, (route) => route.abort());
-    await page.goto(`${base}/simulateur/`);
-    await page
-      .waitForFunction(() => document.querySelector("#status button") !== null, null, { timeout: 300000 })
-      .catch(() => undefined);
-    const text = await page.evaluate(() => document.getElementById("status").textContent);
-    const inConsole = logged.some((line) => line.includes(`${file} :`));
-    check(
-      "fichier non reçu : le message nomme l'élément en français, sans chemin, avec « Recharger » ; le chemin est dans la console",
-      /^Un fichier de la scène n'a pas été reçu \(élément concerné\u00a0: Dennis\)\. Le viseur peut être incomplet, et les photos échouer\. Vérifie ta connexion\. Version du site\u00a0: \d+\.\d+\.\d+\. Recharger$/.test(text) && inConsole,
-      `« ${text} » ; chemin dans la console : ${inConsole ? "oui" : "non"}`,
+  const cases = [
+    { file: "dennis_posed_004/scene.bin", name: "Dennis" },
+    { file: "autumn_hockey/autumn_hockey.jpg", name: "le fond photo", backdrop: true },
+  ];
+  await Promise.all(
+    cases.map(async ({ file, name, backdrop }) => {
+      const context = await browser.newContext(contextOptions);
+      try {
+        const page = await context.newPage();
+        const logged = [];
+        page.on("console", (message) => {
+          if (message.type() === "error") logged.push(message.text());
+        });
+        await page.route(`**/${file}`, (route) => route.abort());
+        await page.goto(`${base}/simulateur/`);
+        await page
+          .waitForFunction(() => document.querySelector("#status button") !== null, null, { timeout: 300000 })
+          .catch(() => undefined);
+        const text = await page.evaluate(() => document.getElementById("status").textContent);
+        const inConsole = logged.some((line) => line.includes(`${file} :`));
+        const expected = `Un fichier de la scène n'a pas été reçu (élément concerné\u00a0: ${name}). Le viseur peut être incomplet, et les photos échouer. Vérifie ta connexion. Version du site\u00a0: `;
+        check(
+          `fichier non reçu (${name}) : le message nomme l'élément en français, sans chemin, avec « Recharger » ; le chemin est dans la console`,
+          text.startsWith(expected) && /^\d+\.\d+\.\d+\. Recharger$/.test(text.slice(expected.length)) && inConsole,
+          `« ${text} » ; chemin dans la console : ${inConsole ? "oui" : "non"}`,
+        );
+        if (backdrop) await checkPlainBackdrop(page, check);
+      } finally {
+        await context.close();
+      }
+    }),
+  );
+}
+
+/**
+ * Mean colour of 8 × 2 cells at the top of the frame (5 to 95 % of its width, 2 to 12 % of its height), in the
+ * viewfinder then in a photo. Expected: 18 % grey in linear light (PLAIN_BACKDROP, app/src/scene.ts) at the −1/6 EV of
+ * the starting settings, 255 × (0.18 × 2^(−1/6))^(1/2.2) ≈ 111, within 5.
+ */
+async function checkPlainBackdrop(page, check) {
+  const cells = (fromPhoto) =>
+    page.evaluate(
+      (fromPhoto) =>
+        new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(() => {
+          const source = document.getElementById(fromPhoto ? "review-image" : "scene");
+          const copy = document.createElement("canvas");
+          copy.width = fromPhoto ? source.naturalWidth : source.width;
+          copy.height = fromPhoto ? source.naturalHeight : source.height;
+          const g = copy.getContext("2d");
+          g.drawImage(source, 0, 0);
+          let area = { left: 0, top: 0, width: copy.width, height: copy.height };
+          if (!fromPhoto) {
+            const frame = document.getElementById("frame").getBoundingClientRect();
+            const box = source.getBoundingClientRect();
+            const sx = copy.width / box.width;
+            const sy = copy.height / box.height;
+            area = { left: (frame.left - box.left) * sx, top: (frame.top - box.top) * sy, width: frame.width * sx, height: frame.height * sy };
+          }
+          const w = Math.floor((0.9 * area.width) / 8);
+          const h = Math.floor((0.1 * area.height) / 2);
+          const means = [];
+          for (let row = 0; row < 2; row++) {
+            for (let column = 0; column < 8; column++) {
+              const x = Math.round(area.left + 0.05 * area.width + column * w);
+              const y = Math.round(area.top + 0.02 * area.height + row * h);
+              const d = g.getImageData(x, y, w, h).data;
+              const sums = [0, 0, 0];
+              for (let i = 0; i < d.length; i += 4) for (let c = 0; c < 3; c++) sums[c] += d[i + c];
+              means.push(sums.map((v) => Math.round((4 * v) / d.length)));
+            }
+          }
+          resolve(means);
+        }))),
+      fromPhoto,
     );
-  } finally {
-    await context.close();
-  }
+  const plain = (means) => means.every((mean) => mean.every((v) => Math.abs(v - 111) <= 5));
+  const tell = (means) => [...new Set(means.map((mean) => mean.join(", ")))].join(" | ");
+  await page.waitForLoadState("networkidle", { timeout: 300000 });
+  let means = await cells(false);
+  for (const end = Date.now() + 30000; !plain(means) && Date.now() < end; means = await cells(false)) await page.waitForTimeout(1000);
+  check("fond photo non reçu : le viseur montre un gris uni, sans damier", plain(means), `R, V, B des 16 cases : ${tell(means)}`);
+  await page.evaluate(() => document.getElementById("shutter-button").click());
+  const taken = await page
+    .waitForFunction(
+      () => !document.getElementById("review").hidden && document.getElementById("progress").hidden && document.getElementById("review-image").complete && document.getElementById("review-image").naturalWidth > 0,
+      null,
+      { timeout: 600000 },
+    )
+    .then(() => true, () => false);
+  const photo = taken ? await cells(true) : [];
+  check("fond photo non reçu : la photo se prend, sur le même gris uni", taken && plain(photo), taken ? `R, V, B des 16 cases : ${tell(photo)}` : "aucune photo");
 }
 
 /**
