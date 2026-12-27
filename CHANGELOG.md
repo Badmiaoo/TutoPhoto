@@ -12,6 +12,18 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.1.44] - 2026-12-27
+
+Retardateur, écran de revue ouvert : la consigne « Touche la photo pour la voir à 100 % à cet endroit. » reste masquée pendant tout le compte à rebours, où ce toucher ne fait rien (issue #294). Vérifié : une étape nouvelle de la routine, en échec sur l'ancienne construction, réussie sur la nouvelle.
+
+### Corrigé
+
+- « Photo entière », « Vue précédente », « Vue suivante » et « Comparer », cliqués pendant le compte, remontraient la consigne alors que la photo ne répond pas au toucher. Elle ne revient plus qu'à la fin du compte. Un toucher de la photo pendant le compte reste sans effet et sans message : c'est le choix de la version 0.3.71, qui évite de perdre la photo du retardateur.
+
+### Ajouté
+
+- L'étape `retardateur-revue`, sur le profil ordinateur : pendant un compte, la consigne reste masquée après « Photo entière », « Vue suivante » et « Vue précédente », et un toucher de la photo ne lance aucun calcul ; la photo du retardateur est prise, et la consigne revient avec elle. « Comparer » n'y est pas joué (Chromium ; ni Safari ni un vrai appareil).
+
 ## [1.1.43] - 2026-12-26
 
 Manifeste de la scène non reçu : la fenêtre « Crédits » garde sa liste et le chargement garde ses Mio, au lieu d'une phrase en puce et des secondes seules (issue #293). Vérifié : une étape nouvelle de la routine, en échec sur l'ancienne construction, réussie sur la nouvelle.
@@ -6312,6 +6324,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.1.44]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.43...v1.1.44
 [1.1.43]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.42...v1.1.43
 [1.1.42]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.41...v1.1.42
 [1.1.41]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.1.40...v1.1.41

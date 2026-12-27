@@ -1046,7 +1046,8 @@ export class Shutter {
   private showPhotoParts(shown: boolean): void {
     this.el.reviewImage.hidden = !shown;
     this.el.reviewSave.hidden = !shown;
-    this.el.reviewHint.hidden = !shown;
+    // During a self-timer countdown, magnify ignores the touch, so the sentence must not invite to it (issue #294).
+    this.el.reviewHint.hidden = !shown || this.countdown !== null;
     this.el.reviewSeries.hidden = !shown || this.shots.length <= 1;
     const shot = this.shots[this.shotIndex];
     this.el.reviewCompare.hidden = !shown || !shot || this.compared(shot) === null;

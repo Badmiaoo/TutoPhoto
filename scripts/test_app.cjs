@@ -226,6 +226,9 @@
 //   grisé dès le compte, est sur « Revenir au viseur » à l'ouverture de l'écran de revue, et non sur la page ; de même
 //   quand la fenêtre « Aperçu », ouverte pendant le compte, est fermée pendant le calcul (issue #366) ; témoin, un bouton
 //   de l'en-tête, jamais grisé, le garde, sauf si l'écran de revue le couvre ;
+// - with --photo, review screen during a self-timer countdown (issue #294), desktop profile only: « Photo entière », « Vue
+//   suivante » and « Vue précédente » do not bring « Touche la photo… » back while the touch is ignored; the touch starts
+//   no computation, the photo of the self-timer is taken, and the sentence is back with it;
 // - mise au point (MAP-04, MAP-05, MAP-09) : AF-S et point sélectif par défaut, comme le Z 6, lus juste après le
 //   chargement, avant tout réglage de la mise au point (constat INT-05 de l'audit, version 0.3.64) ; depuis AF-C en
 //   zone automatique, AF-S et point sélectif par la fenêtre « Mise au point » (étape « AF-S, zone L et AF-C ») ; en zone
@@ -4441,6 +4444,79 @@ async function runProfile(browser, name, base, say, report) {
           header.during === "challenge-button" && header.after === (covers ? "review-back" : "challenge-button"),
           `${said(header)} ; écran de revue ${covers ? "sur tout l'écran" : "à côté de l'en-tête"}`,
         );
+      },
+    },
+    {
+      id: "retardateur-revue",
+      name: "écran de revue pendant un compte à rebours",
+      simulator: true,
+      photo: true,
+      // On a phone the open review screen covers the shutter button: no countdown can start there.
+      only: ["ordinateur"],
+      start: () => ({ exposureMode: "A", autoIso: true, aperture: 24, release: "cl", timerDelay: 2, previewDepthOfField: false, previewBalance: false }),
+      run: async () => {
+        const shutterBox = await page.locator("#shutter-button").boundingBox();
+        await g.down(shutterBox.x + shutterBox.width / 2, shutterBox.y + shutterBox.height / 2);
+        await page.waitForFunction(() => /Rafale\u00a0: ([2-9]|\d\d) vues/.test(document.getElementById("shutter-button").textContent), null, { timeout: 60000 });
+        await g.up();
+        await page.waitForFunction(() => !document.getElementById("review-series").hidden && document.getElementById("progress").hidden, null, { timeout: 300000 });
+        // The magnifier is open when the countdown starts, so that « Photo entière » can be clicked.
+        await page.evaluate(() => document.getElementById("review-image").click());
+        await page.waitForFunction(() => !document.getElementById("review-whole").hidden && document.getElementById("progress").hidden, null, { timeout: 300000 });
+        await page.evaluate(() => document.querySelector('input[name="release"][value="timer"]').click());
+        // One synchronous script: no timer fires in it, so the countdown cannot end between two clicks.
+        const seen = await page.evaluate(() => {
+          const el = (id) => document.getElementById(id);
+          const read = () => ({
+            hint: !el("review-hint").hidden,
+            counting: / \d+ s$/.test(el("shutter-button").textContent),
+            whole: el("review-whole").hidden,
+            view: el("review-count").textContent,
+            computing: !el("progress").hidden,
+            src: el("review-image").src,
+          });
+          const click = (id) => {
+            el(id).click();
+            return read();
+          };
+          return {
+            before: read(),
+            started: click("shutter-button"),
+            whole: click("review-whole"),
+            next: click("review-next"),
+            prev: click("review-prev"),
+            touch: click("review-image"),
+          };
+        });
+        const after = await page
+          .waitForFunction(
+            (src) => document.getElementById("review-image").src !== src && !document.getElementById("review").hidden && document.getElementById("progress").hidden && document.getElementById("review-series").hidden,
+            seen.touch.src,
+            { timeout: 300000 },
+          )
+          .then(() => page.evaluate(() => ({ photo: true, hint: !document.getElementById("review-hint").hidden })))
+          .catch(() => ({ photo: false, hint: false }));
+        const said = (s) => `consigne ${s.hint ? "affichée" : "masquée"}, ${s.counting ? "compte en cours" : "pas de compte"}, ${s.view}`;
+        check(
+          "retardateur : « Photo entière », « Vue suivante » et « Vue précédente », cliqués pendant le compte, ne remontrent pas « Touche la photo… » (issue #294)",
+          [seen.started, seen.whole, seen.next, seen.prev].every((s) => s.counting && !s.hint) &&
+            !seen.started.whole &&
+            seen.whole.whole &&
+            seen.next.view !== seen.whole.view &&
+            seen.prev.view === seen.whole.view,
+          `départ : ${said(seen.started)} | photo entière : ${said(seen.whole)} | suivante : ${said(seen.next)} | précédente : ${said(seen.prev)}`,
+        );
+        check(
+          "retardateur : un toucher de la photo pendant le compte ne lance aucun calcul, et la photo du retardateur est prise",
+          seen.touch.counting && !seen.touch.computing && seen.touch.whole && after.photo,
+          `${seen.touch.computing ? "calcul lancé" : "aucun calcul"} au toucher, photo ${after.photo ? "prise" : "non prise"} à la fin du compte`,
+        );
+        check(
+          "retardateur : témoin, « Touche la photo… » est affichée avant le compte et revient avec la nouvelle photo",
+          seen.before.hint && !seen.before.counting && after.hint,
+          `${seen.before.hint ? "affichée" : "masquée"} avant, ${after.hint ? "affichée" : "masquée"} après`,
+        );
+        await page.evaluate(() => document.getElementById("review-back").click());
       },
     },
     {
