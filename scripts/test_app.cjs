@@ -4520,6 +4520,9 @@ async function runProfile(browser, name, base, say, report) {
         await page.waitForTimeout(1000);
         const out = await read();
         check("repère en AF-S : masqué quand ce qui est mis au point sort du cadre", out.hidden, describe(out));
+        // The next steps expect the focus point in the centre, where the step « collimateurs » leaves it.
+        const centre = await page.locator("#frame").boundingBox();
+        await g.tap(centre.x + centre.width / 2, centre.y + centre.height / 2);
       },
     },
     {
