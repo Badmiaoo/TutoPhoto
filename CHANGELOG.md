@@ -19,7 +19,6 @@ Routine : l'étape « bougé de la main » donne le même résultat jouée juste
 ### Corrigé
 
 - `scripts/test_app.cjs` : l'étape `bouge` ramène d'abord le point de mise au point au centre du cadre. La remise au départ entre deux étapes remet les réglages et la place de l'appareil, pas ce point, que l'étape `profondeur-de-champ` laisse sur le sol, en bas du cadre.
-- Étape « fichier non reçu » : ses deux pages, ouvertes en même temps, ont jusqu'à 300 s pour se charger, comme ailleurs dans la routine. Au-delà des 30 s de Playwright (37,7 s mesurées sur une machine à 4 cœurs), l'étape s'arrêtait sur une exception sans rien contrôler. Aucun critère ne change.
 
 ## [1.2.5] - 2026-12-27
 
