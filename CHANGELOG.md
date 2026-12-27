@@ -19,7 +19,7 @@ Dans le viseur, et dans le calcul de la photo, le bruit de deux pixels voisins n
 ### Corrigé
 
 - La seconde lecture de la texture des tirages est écartée de 1,3 en plus d'être tournée de 37° (`gaussianAt`, `app/src/camera/noiseModel.ts`) : elle tombait sur le même tirage pour 8 % des paires de pixels voisins.
-- Routine : cinq étapes, dont « fichier non reçu », laissent 300 s, et non 30, à la page du simulateur pour se charger (issue #413). Sur une machine lente, deux simulateurs chargés à la fois mettent 35 et 38 s, et l'étape s'arrêtait.
+- Routine : quatre étapes de plus laissent 300 s, et non 30, à la page du simulateur pour se charger, comme « fichier non reçu » depuis la version 1.2.7 (issue #413). Sur une machine lente, elles en mettaient jusqu'à 25.
 
 ### Ajouté
 

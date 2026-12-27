@@ -1030,7 +1030,6 @@ async function checkMissingFile(browser, contextOptions, base, check) {
       const context = await browser.newContext(phone ? { ...contextOptions, viewport: { width: 390, height: 664 } } : contextOptions);
       try {
         const page = await context.newPage();
-        page.setDefaultNavigationTimeout(LOAD_TIMEOUT_MS);
         const logged = [];
         page.on("console", (message) => {
           if (message.type() === "error") logged.push(message.text());
@@ -1043,7 +1042,7 @@ async function checkMissingFile(browser, contextOptions, base, check) {
         });
         if (!phone) cut(); // the page's load event waits for the background photo: held, it would never come
         // Two scenes load at once: past the 30 s Playwright allows by default on a slow machine.
-        await page.goto(`${base}/simulateur/`, { timeout: 300000 });
+        await page.goto(`${base}/simulateur/`, { timeout: LOAD_TIMEOUT_MS });
         const unfolded = phone && (await unfoldWhileLoading(page));
         cut();
         await page
