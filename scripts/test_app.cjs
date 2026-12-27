@@ -89,6 +89,8 @@
 //   diagnostic reste affiché, sous la ligne des problèmes, avec la ligne « Textures relevées avant la perte du
 //   contexte WebGL » et une ligne des textures inchangée, restauration comprise ; pour l'exception sans perte,
 //   l'affichage de diagnostic reste affiché sans cette ligne ;
+// - manifest of the scene cut (issue #293), in a context of its own, desktop profile only: the loading progress still
+//   gives the Mio received and their total, and the credits window the whole list, with the two links of each element;
 // - file not received (issue #289), in a context of its own, desktop profile only: one file of a model is cut, the
 //   message names the model in French, without any path, with « Recharger », and the console keeps the path;
 // - textures allégées (version 0.4.15), dans un contexte à part : ouvert avec « ?diagnostic=textures-legeres », le
@@ -812,6 +814,50 @@ async function checkNoWebgl(browser, contextOptions, base, check) {
       "sans WebGL : message entier dans la fenêtre d'un petit téléphone, droit et à l'horizontale",
       sizes.every((size) => size.ok),
       sizes.map((size) => `${size.text}${size.ok ? "" : " (NON)"}`).join(" ; "),
+    );
+  } finally {
+    await context.close();
+  }
+}
+
+/**
+ * Manifest of the scene cut (issue #293), in a context of its own: the loading progress and the credits window do not
+ * depend on the network. One file of the scene is held without an answer, so that the loading is still in progress
+ * when the text is read, whatever the speed of the machine.
+ */
+async function checkMissingManifest(browser, contextOptions, base, check) {
+  const context = await browser.newContext(contextOptions);
+  try {
+    // Read outside the page, whose own requests for it are cut below.
+    const manifest = await (await context.request.get(`${base}/scenes/parc/scene.json`)).json();
+    const loaded = manifest.assets.filter((asset) => !asset.on_demand).flatMap((asset) => asset.files);
+    const bytes = loaded.filter((file) => !file.path.endsWith(".txt")).reduce((sum, file) => sum + file.bytes, 0);
+    const total = Math.round(bytes / 2 ** 20);
+    const page = await context.newPage();
+    await page.route("**/scenes/parc/scene.json", (route) => route.abort());
+    await page.route("**/dennis_posed_004/scene.bin", () => undefined);
+    await page.goto(`${base}/simulateur/`);
+    const progress = `^\\s*\\d+ / ${total}\\sMio reçus · \\d+\\ss`;
+    await page
+      .waitForFunction((pattern) => new RegExp(pattern).test(document.getElementById("status-detail").textContent), progress, { timeout: 60000 })
+      .catch(() => undefined);
+    const detail = await page.evaluate(() => document.getElementById("status-detail").textContent);
+    check(
+      "manifeste de la scène non reçu : la progression du chargement donne les Mio reçus et leur total",
+      new RegExp(progress).test(detail),
+      `« ${detail} » ; total attendu : ${total} Mio`,
+    );
+    await page.click("#credits");
+    const items = await page.evaluate(() =>
+      [...document.querySelectorAll("#credits-list > li")].map((item) => [...item.querySelectorAll("a")].map((a) => `${a.textContent} ${a.getAttribute("href")}`)),
+    );
+    const complete =
+      items.length === manifest.assets.length &&
+      manifest.assets.every((asset, i) => items[i].length === 2 && items[i][0] === `${asset.title} ${asset.source}` && items[i][1].endsWith(` ${asset.license_url}`));
+    check(
+      "manifeste de la scène non reçu : la fenêtre « Crédits » donne chaque élément, son œuvre et sa licence",
+      complete,
+      `${items.length} ligne(s) pour ${manifest.assets.length} élément(s) ; liens par ligne : ${items.map((links) => links.length).join(", ")}`,
     );
   } finally {
     await context.close();
@@ -2190,6 +2236,7 @@ async function runProfile(browser, name, base, say, report) {
   const STEPS = [
     { id: "pages", name: "pages", run: () => checkPages(page, base, name, check) },
     { id: "sans-webgl", name: "sans WebGL", run: () => checkNoWebgl(browser, contextOptions, base, check) },
+    { id: "manifeste-manquant", name: "manifeste de la scène non reçu", only: ["ordinateur"], run: () => checkMissingManifest(browser, contextOptions, base, check) },
     { id: "flottants", name: "rendu en flottants", run: () => checkFloatRender(browser, contextOptions, base, check, Boolean(noWebgl2)) },
     { id: "demarrage-arrete", name: "démarrage arrêté", run: () => checkLostAtStart(browser, contextOptions, base, check, Boolean(noWebgl2)) },
     { id: "fichier-manquant", name: "fichier non reçu", only: ["ordinateur"], run: () => checkMissingFile(browser, contextOptions, base, check) },
