@@ -27,7 +27,7 @@
 // le geste : le HTML du corps de la page (sans les scripts, les commentaires ni l'attribut data-texte, écrit dans la
 // page et que lit app/src/ui/pageTexts.ts ; les marqueurs de la vue de dessus triés, voir les limites), les valeurs,
 // cases et états des champs et des boutons, le texte affiché, et, aperçu du bruit coupé, l'empreinte des pixels du
-// viseur, copiés dans un canevas 2D comme le fait la routine ; de chaque photo, l'empreinte du JPEG. Le relevé dit s'il
+// viseur, copiés dans un canevas 2D comme le fait la routine ; de chaque photo, l'empreinte du fichier image. Le relevé dit s'il
 // est allé au bout du parcours (champ complet).
 // Ce que « ecarts » ramène à une forme commune : le numéro de version du site, que donne CHANGELOG.md, les adresses
 // blob: des photos, tirées à chaque photo, et, depuis la version 0.4.22, l'ordre des lignes du bulletin qui suit

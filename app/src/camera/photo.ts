@@ -20,8 +20,8 @@
 //   recalculée sur une fenêtre de l'image, à la définition du capteur. La fenêtre est obtenue en
 //   resserrant la projection : x' = (x − centre) / demi-largeur, en coordonnées normalisées.
 // - Histogrammes et zones écrêtées (MES-06, MES-07 ; version 0.3.57) : mesurés sur les pixels 8 bits de la photo
-//   finale, avant sa compression en JPEG (camera/histogram.ts). La loupe passant par ce même calcul, ses mesures
-//   portent sur la fenêtre agrandie.
+//   finale (camera/histogram.ts), que l'écran de revue montre sans perte, en PNG (issue #302).
+//   La loupe passant par ce même calcul, ses mesures portent sur la fenêtre agrandie.
 // - Mesure au point visé (Sujet 50 du plan de corrections, constat ARC-10 de l'audit, version 0.4.20) : la photo
 //   entière rend avec elle la valeur moyenne du canal vert, avant le bruit, sur AIM_SAMPLE_SIDE × AIM_SAMPLE_SIDE
 //   pixels autour du point visé, et les paramètres du bruit qu'elle a tiré (PhotoResult.measures) ; le bulletin en tire
@@ -557,10 +557,11 @@ export async function takePhoto(
       image.data.set(pixels.subarray((height - 1 - y) * rowBytes, (height - y) * rowBytes), y * rowBytes);
     }
     context.putImageData(image, 0, 0);
-    // Histogrammes et zones écrêtées, sur les valeurs exactes des pixels : le JPEG les modifierait.
+    // Histogrammes et zones écrêtées, sur les pixels de la photo. Le PNG les garde tels quels : un JPEG
+    // adoucirait le bruit, que la décision du 9 novembre 2026 veut brut (issue #302).
     const tones = measureTones(image.data, width, height);
     const blob = await new Promise<Blob>((resolve, reject) =>
-      canvas.toBlob((b) => (b ? resolve(b) : reject(new Error("Photo vide"))), "image/jpeg", 0.92),
+      canvas.toBlob((b) => (b ? resolve(b) : reject(new Error("Photo vide"))), "image/png"),
     );
     onProgress(1);
     return {
