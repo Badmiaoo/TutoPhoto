@@ -12,7 +12,7 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
-## [1.2.6] - 2026-12-27
+## [1.2.8] - 2026-12-27
 
 Dans l'en-tête du simulateur, le bouton des défis dit ce qu'on photographie : « Défi portrait », « Défi groupe », « Défi chien », « Défi distance » ou « Défi selfie », au lieu de l'identifiant seul (« Défi SIT-05 » ; issue #295). Vérifié : deux tests rapides, la routine, et l'en-tête avec chacun des cinq défis à 320, 568, 768 et 1280 px de large, sans débordement ni changement de hauteur (Chromium ; ni Safari ni un vrai téléphone).
 
@@ -25,6 +25,29 @@ Dans l'en-tête du simulateur, le bouton des défis dit ce qu'on photographie : 
 
 - Routine : le nom du bouton et son infobulle, avec le défi SIT-06 puis sans défi, et le lien de la fiche MVT-02 sont contrôlés ; la mise en page sur téléphone se joue avec le nom le plus large, « Défi distance ».
 - Routine, étape « fichier non reçu » : ses deux pages, ouvertes en même temps, ont jusqu'à 300 s pour se charger. Au-delà des 30 s de Playwright (37 s mesurées sur une machine à 4 cœurs), l'étape s'arrêtait sans rien contrôler. Aucun critère ne change.
+
+## [1.2.7] - 2026-12-27
+
+En AF-S et en zone automatique, le repère de mise au point reste sur ce qui est mis au point quand on tourne le téléphone, change la focale ou ouvre la loupe (issue #299). Vérifié : quatre tests rapides et une étape nouvelle de la routine, en échec sur la version 1.2.2, réussie sur celle-ci, sur ordinateur et Pixel 7 émulé (Chromium ; ni Safari ni un vrai téléphone).
+
+### Corrigé
+
+- Le repère gardait sa place dans le viseur : téléphone couché, il passait de l'œil au menton de Sophia, et il quittait son visage de 50 à 70 mm. Il garde maintenant la direction de ce qui a été mis au point, et sa taille suit la focale et la loupe. Hors de la vue, il est masqué.
+- La ligne « bruit » du bulletin et l'indicateur d'équilibre lisaient cette même place : ils mesurent maintenant au repère, ou au point de mise au point si le repère est hors du cadre.
+- Inchangé : en AF-S, le repère ne suit ni un sujet qui bouge ni l'appareil qui tourne (issue #282).
+
+### Ajouté
+
+- L'étape `repere-rotation`, sur les quatre profils : un point verrouillé loin du centre, la fenêtre tournée, la loupe ouverte, puis la focale changée.
+
+## [1.2.6] - 2026-12-27
+
+Le paquet claude-kit passe de la version 0.50.1 à la 0.51.0. Rien ne change pour qui utilise le simulateur. Vérifié : les empreintes des fichiers listés par `MANIFEST` correspondent, et les 12 autres fichiers modifiés sont identiques à ceux de claude-kit 0.51.0.
+
+### Modifié
+
+- La routine de ce dépôt ne démarrait déjà d'elle-même que pour la pull request d'un robot : elle ne change pas.
+- Seule la pull request en cours de fusion est mise à jour avec la branche par défaut, une session à la fois : `queue.py --claim merge` prend le tour, `--release merge` le rend.
 
 ## [1.2.5] - 2026-12-27
 
@@ -6444,6 +6467,8 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.2.8]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.2.7...v1.2.8
+[1.2.7]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.2.6...v1.2.7
 [1.2.6]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.2.5...v1.2.6
 [1.2.5]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.2.4...v1.2.5
 [1.2.4]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.2.3...v1.2.4

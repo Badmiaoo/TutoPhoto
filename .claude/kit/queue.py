@@ -8,7 +8,7 @@
     python3 .claude/kit/queue.py --list
     python3 .claude/kit/queue.py --count
 
-A thing is the number of a pull request or of an issue, the name of an alert, or `development`.
+A thing is the number of a pull request or of an issue, the name of an alert, `development`, or `merge`.
 
 It reads the open alerts, pull requests and issues of the repository through `gh api`, REST only, as a
 cloud session can, and prints the next thing to treat in a few lines: the session pays for those
@@ -47,7 +47,8 @@ WAITING and counts for seven days: past that, the thing is named again with a li
 is held as a wait again, an issue even where a pull request that no session holds names it. What the
 queue cannot name then, such as a draft, stays listed. No reason is ever written there. A push there
 is never forced: of two sessions that write at once, one is refused, reads again and chooses again.
-Development is claimed as a thing of its own. A claim or a wait
+Development is claimed as a thing of its own, and so is `merge`, the turn to bring a pull request up to date and
+merge it: its claim is refused while another one holds, so that sessions merge one at a time. A claim or a wait
 on an alert holds those of its cause. Outside a cloud session nothing is written, since a push waits for the user's go.
 
 What the user keeps for themselves is held by a claim that says WAITING and KEPT, with no end: it is
@@ -92,14 +93,15 @@ REQUESTS = ('CHANGES_REQUESTED', 'DISMISSED')  # the states of a request for cha
 PAGE = 100
 CLAIMS = 'refs/heads/claude/queue-claims'  # on origin, never checked out
 DEVELOPMENT = 'development'
+MERGE = 'merge'  # the turn to merge: the only claim refused while another holds
 OPEN_PULLS = f'{REPOSITORY}/pulls?state=open&sort=created&direction=asc'
 USERS = 'For the user, not to treat'
 ASKED = 'Waiting for an answer to their last comment'
 WAITING = 'waiting'  # after its thing, so that a queue.py without waits reads a claim
 KEPT = 'kept'  # after WAITING, so that a queue.py without keeps reads a wait
 ALERT = r'(?:dependabot|code-scanning)-\d+'  # no '#': an issue can have the same number
-# A thing is '#<number>', an ALERT or DEVELOPMENT.
-ENTRY = re.compile(rf'(claim|release) (#\d+|{ALERT}|{DEVELOPMENT})( {WAITING})?( {KEPT})?(?: |$)')
+# A thing is '#<number>', an ALERT, DEVELOPMENT or MERGE.
+ENTRY = re.compile(rf'(claim|release) (#\d+|{ALERT}|{DEVELOPMENT}|{MERGE})( {WAITING})?( {KEPT})?(?: |$)')
 DEFAULT_BRANCH = re.compile(r'^ref: refs/heads/(\S+)\tHEAD\n([0-9a-f]+)\tHEAD$', re.MULTILINE)  # ls-remote --symref
 CLAIM_SECONDS = 3 * 60 * 60
 WAIT_SECONDS = 7 * 24 * 60 * 60
@@ -725,6 +727,11 @@ def hold(verb: str, thing: str) -> str:
     """Claim `thing`, hold it for the user's answer or for the user, or release it: the line that says so."""
     for _ in range(TRIES):
         claims = read_claims()
+        # A session that writes first moves the branch: the push below is refused, and this is read again.
+        if thing == MERGE and verb == 'claim' and MERGE in claims.taken:
+            raise Stop('the merge turn is claimed already: go on if you claimed it less than three hours ago and did '
+                       'not release it. Else another session holds it: leave your pull request as it is, without '
+                       'bringing it up to date, and try later.')
         if verb == 'release' and thing in claims.kept:
             return f'{thing} is kept by the user, and a release leaves it so: only --claim or --wait ends that.'
         if verb == 'release' and thing not in {*claims.taken, *claims.waiting, *claims.overdue}:
@@ -745,10 +752,10 @@ def _thing(word: str) -> str:
     number = word.removeprefix('#')
     if number.isdecimal():
         return f'#{int(number)}'
-    if word == DEVELOPMENT or re.fullmatch(ALERT, word):
+    if word in (DEVELOPMENT, MERGE) or re.fullmatch(ALERT, word):
         return word
     raise argparse.ArgumentTypeError(f'{word!r} is neither a number, nor an alert such as `dependabot-12`, '
-                                     f'nor `{DEVELOPMENT}`')
+                                     f'nor `{DEVELOPMENT}` or `{MERGE}`')
 
 
 def main() -> int:
@@ -767,6 +774,8 @@ def main() -> int:
     args = parser.parse_args()
     cloud = os.environ.get('CLAUDE_CODE_REMOTE') == 'true'
     asked = {verb: thing for verb, thing in vars(args).items() if thing}
+    if MERGE in (args.wait, args.keep):
+        parser.error('the merge turn is only claimed and released: release it before you wait for the user')
     try:
         if args.list:
             print('\n'.join(what_waits()))
