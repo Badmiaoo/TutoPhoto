@@ -24,6 +24,7 @@ Dans l'en-tête du simulateur, le bouton des défis dit ce qu'on photographie : 
 ### Modifié
 
 - Routine : le nom du bouton et son infobulle, avec le défi SIT-06 puis sans défi, et le lien de la fiche MVT-02 sont contrôlés ; la mise en page sur téléphone se joue avec le nom le plus large, « Défi distance ».
+- Routine, étape « fichier non reçu » : ses deux pages, ouvertes en même temps, ont jusqu'à 300 s pour se charger. Au-delà des 30 s de Playwright (37 s mesurées sur une machine à 4 cœurs), l'étape s'arrêtait sans rien contrôler. Aucun critère ne change.
 
 ## [1.2.5] - 2026-12-27
 
