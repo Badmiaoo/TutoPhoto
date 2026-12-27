@@ -12,6 +12,19 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.2.11] - 2026-12-27
+
+La note des grilles, dans la fenêtre « Aperçu », ne cite plus que l'EOS R50, l'A6000 et le Z 6, et dit quelles grilles sont une approximation de TutoPhoto (issues #313 et #323). Les grilles et leur tracé ne changent pas. Vérifié : un test rapide nouveau, en échec sur l'ancien texte ; les pages de Canon et de Sony relues le 27 décembre 2026.
+
+### Corrigé
+
+- `app/src/texts.ts`, `gridNote` : elle citait l'A7 III et le D5600, sortis du simulateur à la version 0.3.80, et les EOS 850D et EOS R6, qui n'y ont jamais été. « 6x4 » et « 3x3+diag » viennent du menu de l'EOS R50, qui les montre par des icônes : leur tracé est dit approché. « Seize cases » n'est décrite par aucun des trois manuels : elle est dite approchée aussi.
+- Fiche CMP-02 et `docs/camera-physique.md` : les mêmes sources ; elles disaient le manuel de l'EOS R50 non lu pour les grilles.
+
+### Ajouté
+
+- `data/sources.yaml` : la page « Quadrillage » du manuel d'aide français de l'A6000.
+
 ## [1.2.10] - 2026-12-27
 
 Routine : l'étape « bougé de la main » donne le même résultat jouée juste après l'étape « profondeur de champ » ou seule (issue #409). Rien ne change dans le simulateur. Vérifié : les deux étapes à la suite, en échec avant la correction (mise au point à 17,1 m), réussies deux fois après (6,5 m) ; l'étape seule, réussie.
@@ -6482,6 +6495,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.2.11]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.2.10...v1.2.11
 [1.2.10]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.2.9...v1.2.10
 [1.2.9]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.2.8...v1.2.9
 [1.2.8]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.2.7...v1.2.8
