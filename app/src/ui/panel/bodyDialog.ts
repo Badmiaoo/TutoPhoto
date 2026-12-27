@@ -8,6 +8,7 @@
 
 import { BODY } from "../../camera/bodies";
 import { NAME_BRANDS, type NameBrand, type SettingsStore } from "../../camera/settings";
+import { simulatorSpaces } from "../../frenchSpaces";
 import { t } from "../../texts";
 import { openDialog } from "../dialogs";
 
@@ -37,8 +38,8 @@ export class BodyDialog {
     for (const input of this.el.dialog.querySelectorAll<HTMLInputElement>("input[name=names]")) input.checked = input.value === names;
     const tr = t;
     const mm = (value: number) => String(value).replace(".", ",");
-    this.el.button.textContent = BODY.model;
-    this.el.button.title = `${tr("bodyTitle")}\u00a0: ${BODY.model}`;
+    this.el.button.textContent = simulatorSpaces(BODY.model);
+    this.el.button.title = simulatorSpaces(`${tr("bodyTitle")}\u00a0: ${BODY.model}`);
     // Espaces insécables dans le nom et entre les nombres et leur unité, pour qu'ils ne se coupent pas en fin de ligne.
     const megapixels = String(Math.round(BODY.effectivePixels / 100000) / 10).replace(".", ",");
     this.el.dialog.querySelector("#sensor-note")!.textContent =

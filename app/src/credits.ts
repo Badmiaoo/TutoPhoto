@@ -3,7 +3,8 @@
 // La fenêtre donne aussi la version du site, au-dessus de la liste des crédits (version 0.3.59), et, sous la liste, le
 // code de tiers du simulateur, avec un lien vers la page des licences (version 0.4.14, décision D13).
 
-import { frenchSpaces, t } from "./texts";
+import { simulatorSpaces } from "./frenchSpaces";
+import { t } from "./texts";
 import { siteVersion } from "./version";
 
 interface SceneAsset {
@@ -55,7 +56,7 @@ export function renderCredits(list: HTMLElement, manifest: SceneManifest): void 
     const item = document.createElement("li");
     const role = document.createElement("span");
     role.className = "role";
-    role.textContent = frenchSpaces(asset.role); // textes du manifeste : mêmes espaces que l'interface (Sujet 13)
+    role.textContent = simulatorSpaces(asset.role); // textes du manifeste : mêmes espaces que l'interface (Sujet 13)
     item.append(
       role,
       document.createElement("br"),
@@ -64,7 +65,7 @@ export function renderCredits(list: HTMLElement, manifest: SceneManifest): void 
       link(asset.license_url, LICENSE_NAMES[asset.license]),
     );
     if (asset.changes) {
-      item.append(document.createElement("br"), `${t("changes")} ${frenchSpaces(asset.changes)}`);
+      item.append(document.createElement("br"), `${t("changes")} ${simulatorSpaces(asset.changes)}`);
     }
     list.append(item);
   }

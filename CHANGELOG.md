@@ -12,7 +12,7 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
-## [1.2.4] - 2026-12-27
+## [1.2.5] - 2026-12-27
 
 En AF-S et en zone automatique, le repère de mise au point reste sur ce qui est mis au point quand on tourne le téléphone, change la focale ou ouvre la loupe (issue #299). Vérifié : quatre tests rapides et une étape nouvelle de la routine, en échec sur la version 1.2.2, réussie sur celle-ci, sur ordinateur et Pixel 7 émulé (Chromium ; ni Safari ni un vrai téléphone).
 
@@ -25,6 +25,19 @@ En AF-S et en zone automatique, le repère de mise au point reste sur ce qui est
 ### Ajouté
 
 - L'étape `repere-rotation`, sur les quatre profils : un point verrouillé loin du centre, la fenêtre tournée, la loupe ouverte, puis la focale changée.
+
+## [1.2.4] - 2026-12-27
+
+Dans le simulateur, un nombre ne se sépare plus de son unité en fin de ligne, ni un nom de boîtier ou de mode en deux (« Z 6 », « EOS R50 », « 85 mm », « ISO 100 », « mode A », « en Av » ; issue #298). Vérifié : des tests rapides, un contrôle nouveau de la routine, et la mise en page du panneau à cinq tailles de téléphone, de 320 à 568 px de large, la même qu'avant (Chromium ; ni Safari ni un vrai téléphone, essai T15).
+
+### Corrigé
+
+- Tous les textes du simulateur prennent ces espaces insécables : ceux des tables sous les trois marques, les crédits, et ceux que le code compose (indicateur, molettes, légende et bulletin de la photo, vue de dessus, mode d'acquisition, boîtier). Avant, seules quelques notes les écrivaient à la main.
+- « Canon EOS R50 » peut encore passer à la ligne entre « Canon » et « EOS R50 », pour tenir dans un bouton étroit.
+
+### Ajouté
+
+- Routine : le contrôle « groupes insécables » lit les textes de la page, sauf la fiche, les options des listes et les titres des crédits, sur l'écran de revue, après un défi et sous les noms des trois marques. Sept tests rapides de la conversion, dont un lit toutes les clés de `texts.ts`.
 
 ## [1.2.3] - 2026-12-27
 
@@ -6418,6 +6431,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.2.5]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.2.4...v1.2.5
 [1.2.4]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.2.3...v1.2.4
 [1.2.3]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.2.2...v1.2.3
 [1.2.2]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.2.1...v1.2.2

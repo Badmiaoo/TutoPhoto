@@ -24,6 +24,7 @@ import type { ViewfinderDepthOfField } from "../camera/viewfinderDof";
 import type { Autofocus, FocusArea, Rect } from "../camera/autofocus";
 import type { SettingKey, Settings, SettingsStore } from "../camera/settings";
 import type { BalanceIndicator } from "./balance";
+import { simulatorSpaces } from "../frenchSpaces";
 import { t, type MessageKey } from "../texts";
 import { currentSettings, dialLabel, dialStep, limitText, previewShows, resolvedExposure, type CurrentSettings, type Dial } from "./panel/state";
 import { ViewfinderView, type Point } from "./panel/view";
@@ -317,7 +318,7 @@ export class CameraPanel {
       const name = dial === "iso" && s.autoIso ? tr("isoAuto") : byCamera ? `${tr(dial)} (${tr("setByCamera")})` : tr(dial);
       box.querySelector(".dial-name")!.textContent = name;
       const output = box.querySelector("output")!;
-      output.textContent = dialLabel(dial, resolved.settings, s.focalIndex);
+      output.textContent = simulatorSpaces(dialLabel(dial, resolved.settings, s.focalIndex));
       output.classList.toggle("by-camera", byCamera || (dial === "iso" && resolved.isoAltered));
       output.classList.toggle("flashing", resolved.flashing === dial);
       output.title =

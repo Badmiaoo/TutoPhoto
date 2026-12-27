@@ -6,6 +6,7 @@
 // cadence, ici.
 
 import { RELEASE_FPS, TIMER_DELAYS, type ReleaseKind, type SettingsStore } from "../../camera/settings";
+import { simulatorSpaces } from "../../frenchSpaces";
 import { t, type MessageKey } from "../../texts";
 import { openDialog } from "../dialogs";
 
@@ -41,12 +42,12 @@ export class ReleaseDialog {
   update(): void {
     const tr = t;
     const { release, timerDelay } = this.settings.all();
-    const fpsText = (fps: number) => `${String(fps).replace(".", ",")} ${tr("releaseFpsShort")}`;
+    const fpsText = (fps: number) => simulatorSpaces(`${String(fps).replace(".", ",")} ${tr("releaseFpsShort")}`);
     this.el.button.textContent =
       release === "single"
         ? tr("releaseSingle")
         : release === "timer"
-          ? `${tr("releaseTimer")} · ${timerDelay} s`
+          ? `${tr("releaseTimer")} · ${timerDelay}\u00a0s`
           : `${tr(BURSTS[release].short)} · ${fpsText(RELEASE_FPS[release])}`;
     this.el.button.title = tr("releaseTitle");
     const dialog = this.el.dialog;
