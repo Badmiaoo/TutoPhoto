@@ -30,7 +30,9 @@ Une section de niveau 2 par brique, avec ces titres exacts ; la casse compte, co
 | Exercice | `## Exercice` |
 | Situation réelle, pour une notion `situations: all` ou sans situation | `## Situation réelle` |
 
-Une section compte si son corps contient du texte ; des blancs (espaces, tabulations, U+FEFF) n'en sont pas, comme pour la construction des pages (version 0.3.83). Pour `scripts/coverage.py`, les commentaires HTML (`<!-- ... -->`) sont ignorés : un modèle de fiche dont les sections ne contiennent que des commentaires compte comme vide ; la construction des pages, elle, refuse une fiche qui contient un commentaire HTML (« balisage non reconnu »). Une section qui ne contient que du balisage que la construction refuse (un titre de niveau 3, « **** », « - » seul…) compte pour `scripts/coverage.py`, alors que la construction échoue, et la CI avec elle.
+Une section compte si au moins une de ses lignes donne du texte une fois convertie par la construction des pages. Une ligne blanche (espaces, tabulations, U+FEFF) ou faite de balisage que la construction refuse (un titre de niveau 3, « **** », « - » seul…) n'en donne pas : une section qui ne contient que cela est vide pour `scripts/coverage.py`, et la construction s'arrête. Les règles du convertisseur (`app/scripts/build-pages.mjs`) sont récrites dans `scripts/referentiel.py` (`gives_text`), et un test rapide compare les deux lectures (`app/tests/coverage.test.ts`).
+
+`scripts/coverage.py` reste moins sévère que la construction : une section qui mêle du texte et une ligne refusée compte, alors que la construction s'arrête. Il ignore les commentaires HTML (`<!-- ... -->`) : un modèle de fiche dont les sections ne contiennent que des commentaires compte comme vide, et un texte à côté d'un commentaire compte, sauf si la ligne commence par un blanc une fois le commentaire ôté ; la construction, elle, refuse une fiche qui contient un commentaire HTML (« balisage non reconnu »).
 
 ## Fiche de situation
 
