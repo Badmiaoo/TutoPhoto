@@ -44,6 +44,11 @@
     },
     "strict_required_status_checks_policy": true
   },
+  "updates_ruleset": {
+    "name": "Main updates",
+    "bypass_mode": "pull_request",
+    "renovate_app_id": 2740
+  },
   "labels": {
     "quick-win": "One change in one place, no choice to make, one test proves it",
     "medium": "One subject over several files, no choice that changes what the user gets",

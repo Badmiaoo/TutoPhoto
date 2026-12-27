@@ -450,8 +450,6 @@ const messages = {
   // Où en était le chargement quand il s'est arrêté sur une perte du contexte (version 0.4.15) : après la version du
   // site, pour qu'une capture d'écran le dise ; {progress} est la progression du chargement, figée à l'arrêt.
   startProgress: "Chargement à ce moment : {progress}.",
-  creditsUnavailable:
-    "Crédits indisponibles : la liste des éléments de la scène (scenes/parc/scene.json) n'a pas pu être chargée. Recharge la page pour réessayer.",
   // The page cannot tell a browser without WebGL from one that turned it off, so the advice covers both (issue #290):
   // up-to-date browser [google-maps-3d-fr], restart [google-meet-webgl-fr], another browser and graphics driver
   // [khronos-get-webgl], hardware acceleration [google-maps-js-webgl-support]. The setting is described, not quoted:

@@ -7,9 +7,11 @@ cloud session it asks. In one, it reads the pull request and the checks of its l
 `gh api`, and refuses the merge when it is not a squash, when the pull request is not named by its
 number or is still a draft, when not every run of that commit can be read, or while a check failed,
 is still running or never ran. Whatever the mode, it asks about the merge it did not refuse, unless
-the pull request is the repository owner's and the session acts as the owner (`not_the_owners`). In
-auto mode, it approves the merge it neither refused nor asked about, when that merge is alone in its command and nothing makes the pull request the
-user's to judge (`why_not_approved`): the classifier would ask about each one that no human approved.
+the pull request is the repository owner's and the session acts as the owner, or a trusted
+contributor's that lacks nothing (`not_the_owners`, `lacking`). In auto mode, it approves the merge it
+neither refused nor asked about, when that merge is alone in its command and nothing makes the pull
+request the user's to judge (`why_not_approved`): the classifier would ask about each one that no human
+approved. There, a trusted contributor's that something makes theirs to judge is asked about.
 It judges every merge the command runs, each on the repository it names, with `-R` or in its path: one that it cannot read there is refused. So is one that may go
 elsewhere than where its checks are read: a command that sets `GH_HOST`, or one that holds a `cd`,
 `pushd`, `popd`, `env -C`, `sudo -D` or `-R`, `GH_REPO` or `GIT_DIR`, or has `ssh` run the merge, and
@@ -43,6 +45,7 @@ refused in one, whatever its checks. So a merge that such a command only quotes 
 """
 from __future__ import annotations
 
+import base64
 import importlib.util
 import itertools
 import json
@@ -115,12 +118,18 @@ UNCLOSED = ("Blocked: a quote of this command does not close, or is one this hoo
 LONE_MERGE = re.compile(
     r"""gh api -X PUT (['"]?)(repos/(?:\{owner\}/\{repo\}|[\w.-]+/[\w.-]+))/pulls/(\d+)/merge\1"""
     r""" -f merge_method=squash -f sha=([0-9a-f]{40})(?: --jq (['"]?)\.\w+(?:, ?\.\w+)*\5)?""", re.ASCII)
-# A pull request that touches these is the user's to merge, as for the queue of kit-maintaining (queue.py).
+# A pull request that touches these is the user's to merge (queue.py), a contributor's package version aside.
 GUARDED = ('.claude/', '.github/')
+# What a trusted contributor's pull request leaves alone to merge unasked: what a session obeys or runs.
+PROTECTED_FILES = ('CLAUDE.md', '.pre-commit-config.yaml')
+# Every version of the package's own repository changes it.
+PACKAGE_VERSION = '.claude/kit/VERSION'
+# The line of its own that a review's body holds to say the pull request passes (github.md).
+PASSES = '<!-- kit-review: passes -->'
 # What a Bash call may hold beside its command: any other field, such as a host, may run it elsewhere.
 CALL_FIELDS = {'command', 'description', 'timeout'}
-APPROVED = ("A squash of the owner's pull request, whose CI is green on its last commit, in a cloud session "
-            '(core.md, Confirm first).')
+APPROVED = ("A squash of the owner's pull request, or of a trusted contributor's reviewed and tested on its last "
+            'commit, with a green CI, in a cloud session (core.md, Confirm first).')
 TIMEOUT_SECONDS = 20
 
 
@@ -421,6 +430,11 @@ def refusal(repository: str, number: str | None, method: str, moves: set[str], c
         return f'Blocked: CI is red on {where}: {", ".join(failed)}.{hidden}'
     if running:
         return f'Blocked: CI is still running on {where}: {", ".join(running)}. Wait for it.'
+    # Between two jobs, each check there is has completed: the one that waits has none yet, and a
+    # contributor's tests could be read as passed. The owner's merge is left to `why_not_approved`.
+    waiting = sorted({run.get('path', '?') for run in workflows if run.get('status') != 'completed'})
+    if waiting and _contributed(pull):
+        return f'Blocked: CI is still running on {where}: {", ".join(waiting)}. Wait for it.'
     if unproved:
         return (f'Blocked: kit-checks did not pass on {where}: it was skipped or never started, so nothing read '
                 'the proof of its checks. Step 4 of "Merging, in a cloud session" (skill kit-opening-pull-requests) '
@@ -437,9 +451,84 @@ def _account(cwd: str) -> str:
     return _api('user', cwd)['login'].lower()
 
 
-def not_the_owners(repository: str, number: str, cwd: str) -> str | None:
+def _declared(repository: str, path: str, cwd: str) -> dict:
+    """The JSON object `path` holds on the default branch, empty when the file is not there."""
+    try:
+        answer = _api(f'{repository}/contents/{path}', cwd)
+    except NotFound:
+        return {}
+    return json.loads(base64.b64decode(answer['content']))
+
+
+def _contributed(pull: dict) -> bool:
+    """Whether `pull` is in a repository of a personal account and was opened by another account than it."""
+    owner = pull['base']['repo']['owner']
+    return owner['type'] == 'User' and pull['user']['login'].lower() != owner['login'].lower()
+
+
+def _changes_requested(reviews: list[dict]) -> bool:
+    """Whether a request for changes stands: the last review of each person that says yes or no, since a
+    comment changes neither."""
+    verdicts = {review['user']['login']: review['state'] for review in reviews
+                if review['state'] in ('APPROVED', 'CHANGES_REQUESTED', 'DISMISSED')}
+    return 'CHANGES_REQUESTED' in verdicts.values()
+
+
+def _protected(name: str) -> bool:
+    return name != PACKAGE_VERSION and (name.startswith(GUARDED) or name in PROTECTED_FILES)
+
+
+def lacking(repository: str, number: str, pull: dict, command: str, cwd: str) -> list[str]:
+    """What keeps a contributor's pull request from merging without a question, nothing when all holds:
+    the conditions of github.md, "A contributor's pull request"."""
+    owner = pull['base']['repo']['owner']
+    if owner['type'] != 'User' or _account(cwd) != owner['login'].lower():
+        return ['this session does not act as the owner of the repository, a personal account']
+    listed = _declared(repository, '.github/repository.json', cwd).get('trusted_contributors') or []
+    if pull['user']['login'].lower() not in [login.lower() for login in listed]:
+        return ['its author is not in `trusted_contributors` of .github/repository.json on the default branch']
+    missing = []
+    sha = pull['head']['sha']
+    if (pull['head']['repo'] or {}).get('full_name') != pull['base']['repo']['full_name']:
+        missing.append('the branch is not in the repository')
+    # Only a merge that names the commit is refused by GitHub once a push has moved the branch.
+    lone = LONE_MERGE.fullmatch(command.strip())
+    if not lone or lone.group(4) != sha:
+        missing.append('the merge is not the command of github.md, alone, with `-f sha=` the last commit')
+    reviews = [*_pages(f'{repository}/pulls/{number}/reviews', cwd)]
+    passed = [review['commit_id'] for review in reviews
+              if review['state'] == 'COMMENTED' and review['user']['login'].lower() == owner['login'].lower()
+              and any(line.strip() == PASSES for line in (review['body'] or '').splitlines())]
+    if passed[-1:] != [sha]:
+        missing.append('no passing review of the owner on the last commit')
+    if _changes_requested(reviews):
+        missing.append('a request for changes stands')
+    workflow = _declared(repository, '.github/checks.json', cwd).get('full')
+    if not workflow:
+        missing.append('.github/checks.json on the default branch names no `full` workflow to play the tests')
+    else:
+        runs = _every(f'{repository}/commits/{sha}/check-runs', 'check_runs', cwd)
+        workflows = _every(f'{repository}/actions/runs?head_sha={sha}', 'workflow_runs', cwd)
+        # A run skipped whole, a draft's, played nothing: its jobs, a matrix one unexpanded, judge nothing.
+        suites = {run['check_suite_id'] for run in workflows
+                  if run['path'].partition('@')[0] == f'.github/workflows/{workflow}'
+                  and run.get('conclusion') != 'skipped'}
+        played = [run for run in latest_runs(runs, workflows) if (run.get('check_suite') or {}).get('id') in suites]
+        if not played or any(run.get('conclusion') != 'success' for run in played):
+            missing.append(f'GitHub did not play {workflow} on the last commit, or one of its jobs did not pass')
+    files = [*_pages(f'{repository}/pulls/{number}/files', cwd)]
+    if len(files) != pull['changed_files']:
+        missing.append('not every changed file could be read')
+    touched = sorted({name for changed in files
+                      for name in (changed['filename'], changed.get('previous_filename', '')) if _protected(name)})
+    if touched:
+        missing.append(f'it touches {", ".join(touched[:3])}')
+    return missing
+
+
+def not_the_owners(repository: str, number: str, command: str, cwd: str) -> str | None:
     """Why the user is asked about pull request `number`, unless it is theirs, in a session of theirs, in a repository
-    of theirs or of an organization."""
+    of theirs or of an organization, or a trusted contributor's that lacks nothing."""
     try:
         pull = _pull(repository, number, cwd)
         author, owner = pull['user']['login'], pull['base']['repo']['owner']
@@ -450,13 +539,24 @@ def not_the_owners(repository: str, number: str, cwd: str) -> str | None:
     except (RuntimeError, OSError, subprocess.TimeoutExpired, ValueError, KeyError, TypeError, AttributeError) as error:
         return (f"Whether pull request {number} is the owner's could not be read ({error!r}): merge it only if you "
                 'decided to.')
-    return (f"Merging pull request {number} is yours to decide: it is {author}'s, and a session merges without a "
-            "question only the owner's, in the owner's session. Its CI is green.")
+    asked = (f"Merging pull request {number} is yours to decide: it is {author}'s, and a session merges without a "
+             "question only the owner's, or a trusted contributor's that lacks nothing, in the owner's session. "
+             'Its CI is green.')
+    try:
+        missing = lacking(repository, number, pull, command, cwd)
+    except (RuntimeError, OSError, subprocess.TimeoutExpired, ValueError, KeyError, TypeError, AttributeError) as error:
+        return f'{asked} What it needs to merge unasked could not be read ({error!r}).'
+    return f'{asked} Missing: {"; ".join(missing)}.' if missing else None
+
+
+def _in_auto_mode(event: dict) -> bool:
+    """Whether the call is one of the main conversation of a session in auto mode."""
+    return event.get('permission_mode') == 'auto' and not event.get('agent_id')
 
 
 def why_not_approved(event: dict, command: str, cwd: str) -> str | None:
     """Why the merge `command`, which `refusal` let through, is left to the permission mode; None when approved."""
-    if event.get('permission_mode') != 'auto' or event.get('agent_id'):
+    if not _in_auto_mode(event):
         return 'not the main conversation of a session in auto mode'
     if not event['tool_input'].keys() <= CALL_FIELDS:
         return 'the call holds more than a command'
@@ -484,19 +584,20 @@ def why_not_approved(event: dict, command: str, cwd: str) -> str | None:
         runs = _every(f'{repository}/actions/runs?head_sha={sha}', 'workflow_runs', cwd)
         if any(run['status'] != 'completed' for run in runs):
             return 'a workflow is still running'
-        files = [*_pages(f'{repository}/pulls/{number}/files', cwd)]
-        if len(files) != pull['changed_files']:
-            return 'not every changed file could be read'
-        for changed in files:
-            if any(name.startswith(GUARDED) for name in (changed['filename'], changed.get('previous_filename', ''))):
-                return f'the pull request touches {" or ".join(GUARDED)}'
-        # The last review of each person that says yes or no: a comment changes neither.
-        verdicts = {review['user']['login']: review['state']
-                    for review in _pages(f'{repository}/pulls/{number}/reviews', cwd)
-                    if review['state'] in ('APPROVED', 'CHANGES_REQUESTED', 'DISMISSED')}
+        # A trusted contributor's files were judged already, the package's version aside (`lacking`).
+        if not _contributed(pull):
+            files = [*_pages(f'{repository}/pulls/{number}/files', cwd)]
+            if len(files) != pull['changed_files']:
+                return 'not every changed file could be read'
+            for changed in files:
+                if any(name.startswith(GUARDED)
+                       for name in (changed['filename'], changed.get('previous_filename', ''))):
+                    return f'the pull request touches {" or ".join(GUARDED)}'
+        reviews = [*_pages(f'{repository}/pulls/{number}/reviews', cwd)]
+        refused = _changes_requested(reviews)
     except (RuntimeError, OSError, subprocess.TimeoutExpired, ValueError, KeyError, TypeError, AttributeError) as error:
         return f'the pull request cannot be judged ({error!r})'
-    return 'a request for changes stands' if 'CHANGES_REQUESTED' in verdicts.values() else None
+    return 'a request for changes stands' if refused else None
 
 
 def main() -> int:
@@ -551,15 +652,20 @@ def main() -> int:
         if reason is None:
             # An answer of the user to the question covers the whole command, each merge it names.
             asked = [why for repository, number, *_ in dict.fromkeys(found)
-                     if (why := not_the_owners(repository, number, cwd))]
+                     if (why := not_the_owners(repository, number, command, cwd))]
             if asked:
                 decision, reason = 'ask', ' '.join(asked)
         if reason is None:
             left = why_not_approved(event, command, cwd)
-            if left:
+            if not left:
+                decision, reason = 'allow', APPROVED
+            # `not_the_owners` read each of these pull requests: none of the reads below is a new one.
+            elif _in_auto_mode(event) and any(_contributed(_pull(repository, number, cwd))
+                                              for repository, number, *_ in found):
+                decision, reason = 'ask', f'Merging this pull request is yours to decide: {left}.'
+            else:
                 print(f'kit-merge-guard: no approval, {left}.', file=sys.stderr)
                 return 0
-            decision, reason = 'allow', APPROVED
     print(json.dumps({'hookSpecificOutput': {
         'hookEventName': 'PreToolUse', 'permissionDecision': decision,
         'permissionDecisionReason': reason}}))

@@ -11,7 +11,7 @@ the sections you leave empty.
 - Checks: `.github/checks.json` declares them, each with its command and when it plays;
   `python3 .claude/kit/checks.py run` plays those a change needs.
 - Whole suite: the workflow the declaration names (`full`), for a major version, a bot's pull
-  request and on demand.
+  request, a contributor's with `full_for_contributors`, and on demand.
 - Linters: the command that runs them.
 
 ## Gotchas
