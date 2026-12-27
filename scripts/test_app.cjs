@@ -199,7 +199,8 @@
 //   (« M · f/8 · 1/4000 s · ISO 6400 · 50 mm »), le bulletin qui la suit donne l'exposition et la zone nette, et le
 //   bruit au point visé mesuré sur la photo, dont la valeur se relit sur les pixels de la photo, aux bornes de
 //   noiseOnPhoto (plus bas ; Sujet 50, version 0.4.20), et la loupe de l'écran de revue fonctionne ; la photo et la
-//   loupe affichées gardent les valeurs calculées, sans perte à l'encodage (issue #302) ; après « Photo entière », une seconde loupe sur la même photo montre le
+//   loupe affichées gardent les valeurs calculées, sans perte à l'encodage, et « Enregistrer la photo » donne cette
+//   image, en PNG (issue #302) ; après « Photo entière », une seconde loupe sur la même photo montre le
 //   point touché (COD-14, version 0.3.62) ; une loupe suivie de « Revenir au viseur » pendant son calcul, écran de
 //   revue défilé en bas et bouton cliqué en son centre, est jetée, l'écran de revue reste fermé (COD-08 ; B1 de la
 //   relecture du Sujet 11) ; une photo en échec (canvas.toBlob mis en échec par la routine) après une bonne photo est
@@ -3193,6 +3194,17 @@ async function runProfile(browser, name, base, say, report) {
           `${infoHistograms.histograms.map((h) => `${h.channel} ${h.total}`).join(", ")} ; photo de ${infoHistograms.pixels} pixels ; ${infoHistograms.text} ; phrase ${infoHistograms.textVisible ? "visible" : "cachée"} ; tutophoto.revue : ${infoHistograms.saved}`,
         );
         await checkEncoding("photo de l'écran de revue");
+        // Fichier de « Enregistrer la photo » (issue #302, choix de Julien du 27 décembre 2026) : l'image affichée, en PNG.
+        const saved = await page.evaluate(async () => {
+          const link = document.getElementById("review-save");
+          const blob = await (await fetch(link.href)).blob();
+          return { name: link.download, type: blob.type, same: link.href === document.getElementById("review-image").src };
+        });
+        check(
+          "« Enregistrer la photo » donne l'image affichée, en PNG, sous le nom tutophoto.png (issue #302)",
+          saved.name === "tutophoto.png" && saved.type === "image/png" && saved.same,
+          `${saved.name}, ${saved.type}, ${saved.same ? "image affichée" : "autre image"}`,
+        );
         // Alerte des zones sous-exposées (version 1.0.135) : aux réglages de départ (+0,5 IL à ISO 6400), la part des
         // pixels au noir complet est écrite, avec la source et l'approximation ; les zones blanches du calque, s'il y en
         // a, correspondent à cette part (un pixel aussi écrêté est en noir, d'où l'écart permis).

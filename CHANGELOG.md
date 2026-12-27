@@ -12,6 +12,23 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.3.0] - 2026-12-27
+
+« Enregistrer la photo » donne maintenant `tutophoto.png`, exactement l'image de l'écran, et la photo comme la loupe de l'écran de revue montrent le bruit tel qu'il est calculé (issue #302). Le fichier est environ dix fois plus lourd : de 2,9 à 3,6 Mo, contre 0,3 à 0,4 Mo. Vérifié : trois contrôles nouveaux de la routine, dont deux joués sur l'ancienne construction, où ils échouaient ; Chromium seul, en rendu logiciel, ni Safari ni un vrai téléphone.
+
+### Modifié
+
+- « Enregistrer la photo » : un PNG sans perte à la place d'un JPEG de qualité 0,92 (choix de Julien, 27 décembre 2026).
+
+### Corrigé
+
+- La photo et la loupe de l'écran de revue étaient des JPEG, qui adoucissaient le bruit : à ISO 6400, l'écart entre pixels voisins de la loupe tombait de 8,10 à 5,85 niveaux. Il reste à 8,10.
+
+### Ajouté
+
+- L'étape `photo` de la routine compare les pixels affichés aux histogrammes mesurés avant l'encodage, pour la photo et pour la loupe, et contrôle le type et le nom du fichier enregistré.
+- L'essai T36 (`docs/tests-a-faire-faire.md`) : enregistrer une photo et faire deux rafales sur un vrai téléphone. T18 demande maintenant de comparer aussi la force du grain.
+
 ## [1.2.3] - 2026-12-27
 
 La couverture ne compte plus une section faite seulement de balisage que la construction des pages refuse (issue #300). Rien ne change sur le site, et les comptes du dépôt restent les mêmes. Vérifié : un test rapide, en échec avant la correction ; la sortie de `scripts/coverage.py` sur le dépôt, identique avant et après.
@@ -6404,6 +6421,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.3.0]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.2.3...v1.3.0
 [1.2.3]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.2.2...v1.2.3
 [1.2.2]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.2.1...v1.2.2
 [1.2.1]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.2.0...v1.2.1
