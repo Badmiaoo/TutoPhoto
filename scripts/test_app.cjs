@@ -144,6 +144,8 @@
 //   sans la marque depuis la version 1.0.125 (un seul boîtier) ni la cadence de Continu L depuis la version 1.0.126, dans le même ordre, puis relus au chargement (fenêtres, boutons du boîtier, de la mise au point et du
 //   déclenchement, bouton « Infos ») ; pendant le chargement, rien n'est écrit dans ces trois clés (écritures comptées
 //   par un script posé avant lui) ;
+// - no group a line could split (issue #298) in the simulator's texts, with --photo on the review screen and after a challenge,
+//   and under the names of the three brands: a number and its unit, a camera name, a mode and its letters;
 // - l'activité LUM-02 (activites/LUM-02/) : la fiche y mène ; l'exemple « Grande fenêtre » (120 cm à 200 cm) donne une
 //   pénombre de 120 × 50 / 200 = 30 cm ; la bonne réponse à la première question est saluée ; pas de défilement horizontal ;
 //   source à 150 cm et à 20 cm : pénombre de 30 × 70 / 20 + 150 × 50 / 20 = 480 cm de haut, dite « au-delà du mur
@@ -1277,14 +1279,14 @@ async function checkLostAtStart(browser, contextOptions, base, check, webgl1) {
               : r.problem === "";
       // Ligne des textures de l'affichage de diagnostic : figée par une perte du contexte (la même à l'arrêt et 2 s
       // plus tard, restauration comprise ; relecture R5, contrôle final F5), pas par une exception sans perte (F1).
-      const texturesLine = (text) => (/^Textures\u00a0: \d+, environ \d+ Mio demandés.*$/m.exec(text) ?? [""])[0];
+      const texturesLine = (text) => (/^Textures\u00a0: \d+, environ \d+\u00a0Mio demandés.*$/m.exec(text) ?? [""])[0];
       const unexpected = mode === "loading" ? errors.filter((e) => !/^page : Unable to create [A-Za-z ]+$/.test(e)) : errors;
       check(
         `démarrage arrêté, ${label} (WebGL ${webgl1 ? 1 : 2}) : message lisible avec la version et « Recharger », inchangé 2 s plus tard, sans message des flottants, canevas et panneau du boîtier masqués, ${mode === "loading" ? "affichage de diagnostic sous la ligne des problèmes, textures relevées avant la perte et figées, aucune erreur non rattrapée autre que « Unable to create … »" : mode === "exception" ? "affichage de diagnostic sous la ligne des problèmes, sans ligne de perte, aucune erreur non rattrapée" : "aucune erreur non rattrapée"}`,
         shown &&
           r.text.startsWith(expected) &&
           (mode === "loading"
-            ? /Version du site\u00a0: \d+\.\d+\.\d+\. Chargement à ce moment\u00a0: .*\d+ s(\.| · en attente\u00a0: .+[.…]) Recharger$/
+            ? /Version du site\u00a0: \d+\.\d+\.\d+\. Chargement à ce moment\u00a0: .*\d+\u00a0s(\.| · en attente\u00a0: .+[.…]) Recharger$/
             : /Version du site\u00a0: \d+\.\d+\.\d+\. Recharger$/
           ).test(r.text) &&
           r.reload === "Recharger" &&
@@ -1364,7 +1366,7 @@ async function checkLightTextures(browser, contextOptions, base, check, webgl1) 
       const line = document.getElementById("diagnostic");
       return line.hidden ? "" : line.textContent;
     });
-    const textures = /^Textures\u00a0: (\d+), environ (\d+) Mio demandés · limite du processeur graphique\u00a0: (\d+) px de côté$/m.exec(view);
+    const textures = /^Textures\u00a0: (\d+), environ (\d+)\u00a0Mio demandés · limite du processeur graphique\u00a0: (\d+)\u00a0px de côté$/m.exec(view);
     const fps = /^Images par seconde\u00a0: (\d+,\d)$/m.exec(view);
     check(
       `textures allégées (?diagnostic=textures-legeres, WebGL ${webgl1 ? 1 : 2}) : scène chargée, ligne « Textures allégées », de 30 à 150 Mio demandés, limite du processeur graphique remise après le chargement, débit du viseur, aucun problème ni erreur`,
@@ -1374,7 +1376,7 @@ async function checkLightTextures(browser, contextOptions, base, check, webgl1) 
         Number(textures[2]) >= 30 &&
         Number(textures[2]) <= 150 &&
         Number(textures[3]) > 1024 &&
-        /^Textures allégées pour cet essai\u00a0: images réduites à 1024 px de côté au plus pendant le chargement$/m.test(view) &&
+        /^Textures allégées pour cet essai\u00a0: images réduites à 1024\u00a0px de côté au plus pendant le chargement$/m.test(view) &&
         Boolean(fps) &&
         Number(fps[1].replace(",", ".")) > 0 &&
         !problem &&
@@ -1461,7 +1463,7 @@ async function checkFloatRender(browser, contextOptions, base, check, webgl1) {
       const lines = view.split("\n");
       const caps = lines.find((line) => line.startsWith("Rendu en flottants")) ?? "";
       const fps = /^Images par seconde\u00a0: (\d+,\d)$/m.exec(view);
-      const density = /^Densité\u00a0: écran (\d+,\d\d), viseur (\d+,\d\d) · image de (\d+) × (\d+) px$/m.exec(view);
+      const density = /^Densité\u00a0: écran (\d+,\d\d), viseur (\d+,\d\d) · image de (\d+) × (\d+)\u00a0px$/m.exec(view);
       const viewfinder = masked ? Math.min(2, screen) : screen;
       const densityOk =
         Boolean(density) && density[1] === decimal2(screen) && density[2] === decimal2(viewfinder) && Number(density[3]) > 0 && Number(density[4]) > 0;
@@ -1469,18 +1471,18 @@ async function checkFloatRender(browser, contextOptions, base, check, webgl1) {
       // Ligne des textures (version 0.4.15) : la scène chargée en demande environ 294 Mio, d'après l'estimation de
       // l'affichage comme d'après les appels à WebGL relevés à part (docs/outillage.md, « Contexte perdu pendant
       // le chargement » et « Affichage de diagnostic ») ; bornes larges, pour une scène dont une texture changerait.
-      const textures = /^Textures\u00a0: (\d+), environ (\d+) Mio demandés · limite du processeur graphique\u00a0: (\d+) px de côté$/m.exec(view);
+      const textures = /^Textures\u00a0: (\d+), environ (\d+)\u00a0Mio demandés · limite du processeur graphique\u00a0: (\d+)\u00a0px de côté$/m.exec(view);
       const texturesOk = Boolean(textures) && Number(textures[1]) >= 20 && Number(textures[2]) >= 200 && Number(textures[2]) <= 600 && Number(textures[3]) >= 1024;
       if (!masked) {
         check(
           `affichage de diagnostic (?diagnostic=densite-complete), témoin, scène chargée : version, WebGL ${version}, débit, durées, capacités exigées à « oui », textures (de 200 à 600 Mio demandés), viseur à la densité de l'écran (${decimal2(screen)}), aucun problème`,
           loaded &&
-            /^Diagnostic \(moyennes sur 1 s\) · Version du site\u00a0: \d+\.\d+\.\d+$/.test(lines[0]) &&
+            /^Diagnostic \(moyennes sur 1\u00a0s\) · Version du site\u00a0: \d+\.\d+\.\d+$/.test(lines[0]) &&
             (lines[1] ?? "").startsWith(`WebGL ${version} · `) &&
             Boolean(fps) &&
             Number(fps[1].replace(",", ".")) > 0 &&
-            /^Durée d'une image, processeur\u00a0: \d+,\d ms \(textures de rendu\u00a0: \d+,\d ms\)$/m.test(view) &&
-            /^Durée d'une image, processeur graphique\u00a0: (\d+,\d ms|en attente d'une mesure|non mesurée \(.+\))$/m.test(view) &&
+            /^Durée d'une image, processeur\u00a0: \d+,\d\u00a0ms \(textures de rendu\u00a0: \d+,\d\u00a0ms\)$/m.test(view) &&
+            /^Durée d'une image, processeur graphique\u00a0: (\d+,\d\u00a0ms|en attente d'une mesure|non mesurée \(.+\))$/m.test(view) &&
             caps.includes("textureFloatRender oui, textureHalfFloatRender oui") &&
             densityOk &&
             texturesOk &&
@@ -1528,6 +1530,33 @@ async function checkFloatRender(browser, contextOptions, base, check, webgl1) {
   }
 }
 
+/**
+ * Groups a line could split in the simulator's texts, shown or hidden, closed windows included (issue #298): a number and
+ * its unit, « ISO 100 », a camera name, a mode and its letters, with an ordinary space. Left out: the fiche, the titles of
+ * the credits, which are their authors', and the options of the lists, which never wrap.
+ */
+async function checkGroups(page, check, when) {
+  const read = await page.evaluate(() => {
+    const group = /[\d}] (?:[mcµ]?m|px|m?s|(?:d['’])?IL|Mio|vps|%)(?![\p{L}\p{N}'’])|ISO \d|EOS R?\d|Z 6|A7 III|(?:[Mm]odes?|[Ee]n|Zone|Continu) (?:[A-Z]|Av|Tv|Lo|Mid|Hi)(?![\p{L}\p{N}'’])/u;
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    const left = [];
+    let texts = 0;
+    while (walker.nextNode()) {
+      const node = walker.currentNode;
+      if (!node.data.trim() || node.parentElement.closest("script, style, option, #fiche-body, #credits-dialog a")) continue;
+      texts++;
+      const found = group.exec(node.data);
+      if (found) left.push(node.data.slice(Math.max(0, found.index - 20), found.index + 20).trim());
+    }
+    return { texts, left };
+  });
+  check(
+    `groupes insécables, ${when} : aucun nombre séparable de son unité, aucun nom de boîtier ni de mode séparable (issue #298)`,
+    read.texts > 100 && read.left.length === 0,
+    `${read.texts} textes lus, ${read.left.length} séparable(s)${read.left.length ? ` : ${read.left.slice(0, 8).join(" | ")}` : ""}`,
+  );
+}
+
 // Mise en page sur téléphone (Sujet 42, version 0.4.10 ; constats INT-04, INT-12, INT-03, INT-11, INT-17, INT-20 et
 // INT-14 de l'audit). Un contexte à part, ouvert par le profil iphone : le simulateur chargé téléphone tenu à
 // l'horizontale (iPhone 14 émulé, 750 × 340 px), puis la même page à 568 × 320 (iPhone SE émulé) et 640 × 360 px, encore
@@ -1555,7 +1584,7 @@ const LAYOUT_STEPS = [
   // Libellés du déclencheur pendant une rafale et un compte à rebours, posés à la main : au plus 20 vues par rafale
   // (MAX_BURST, ui/shutter.ts) et 10 s de retardateur (TIMER_DELAYS, camera/settings.ts ; 20 s jusqu'à la version 1.0.125).
   ["libellé d'une rafale", () => (document.getElementById("shutter-button").textContent = "Rafale\u00a0: 20 vues")],
-  ["libellé d'un compte à rebours", () => (document.getElementById("shutter-button").textContent = "Retardateur\u00a0: 10 s")],
+  ["libellé d'un compte à rebours", () => (document.getElementById("shutter-button").textContent = "Retardateur\u00a0: 10\u00a0s")],
   [
     "aperçu coupé",
     () => {
@@ -2605,7 +2634,7 @@ async function runProfile(browser, name, base, say, report) {
         const dofDefault = await page.evaluate(() => document.getElementById("balance-dof").textContent);
         check(
           "indicateur d'équilibre aux réglages par défaut",
-          /zone nette\u00a0: \d+,\d m – (\d+,\d m|∞)/.test(dofDefault) && /ISO 100 · bruit excellent/.test(noiseDefault),
+          /zone nette\u00a0: \d+,\d\u00a0m – (\d+,\d\u00a0m|∞)/.test(dofDefault) && /ISO\u00a0100 · bruit excellent/.test(noiseDefault),
           `${dofDefault} | ${noiseDefault}`,
         );
         // Exposition (BOI-07, BOI-08, MES-04, MES-10) : M et ISO auto par défaut, comme le Z 6. Les étapes suivantes
@@ -2822,13 +2851,13 @@ async function runProfile(browser, name, base, say, report) {
           await press('[data-dial="aperture"][data-step="-1"]', 24);
           await press('[data-dial="shutter"][data-step="1"]', 24);
           const wide = await shootRegion();
-          const focusMatch = /(?:mise au point|verrouillée) à (\d+,\d) m/.exec(wide.caption);
+          const focusMatch = /(?:mise au point|verrouillée) à (\d+,\d)\u00a0m/.exec(wide.caption);
           const focusM = focusMatch ? Number(focusMatch[1].replace(",", ".")) : NaN;
           const f = 135;
           const expected = ((((f / Math.SQRT2) * f * (500 - focusM)) / (500 * (focusM * 1000 - f))) * 1500) / 22.3;
           const measured = blurDiameter(reference, wide, margin);
           const ratio = measured / expected;
-          const renders = /(\d+(?:\/\d+)?) rendus, calculée en ([\d,]+) s/.exec(wide.caption);
+          const renders = /(\d+(?:\/\d+)?) rendus, calculée en ([\d,]+)\u00a0s/.exec(wide.caption);
           check(
             "photo à grand flou : flou du fond gardé (135 mm, f/1.4)",
             /^M · f\/1.4 · /.test(wide.caption) && /^M · f\/22 · /.test(reference.caption) && focusM > 0 && ratio >= 0.85 && ratio <= 1.15,
@@ -2872,11 +2901,11 @@ async function runProfile(browser, name, base, say, report) {
         await page.waitForTimeout(800);
         const noisy = await frameNoise(page);
         check("bruit du viseur à ISO 6400", Math.max(...noisy) > 0.3, noisy.map((v) => v.toFixed(2)).join(" / "));
-        const noiseHigh = (await balanceLine("balance-noise", /ISO 6400 · bruit /)) ?? (await page.evaluate(() => document.getElementById("balance-noise").textContent));
+        const noiseHigh = (await balanceLine("balance-noise", /ISO\u00a06400 · bruit /)) ?? (await page.evaluate(() => document.getElementById("balance-noise").textContent));
         const snrRatio = snrOf(noiseHigh) / snrOf(groundLow);
         check(
           "indicateur : bruit au même point du sol, ISO 6400 contre ISO 100",
-          /ISO 100 · bruit excellent/.test(groundLow) && snrRatio < 0.4,
+          /ISO\u00a0100 · bruit excellent/.test(groundLow) && snrRatio < 0.4,
           `${groundLow} → ${noiseHigh} (rapport ${snrRatio.toFixed(2)})`,
         );
         await g.tap(groundBox.x + groundBox.width / 2, groundBox.y + groundBox.height / 2);
@@ -2904,7 +2933,7 @@ async function runProfile(browser, name, base, say, report) {
         const aBright = await dialState("shutter");
         check(
           "mode Av : vitesse au-delà de 1/4000 s, qui clignote",
-          aBright.value === "1/4000 s" && aBright.flashing && aBright.disabled && /\(auto\)/.test(aBright.name),
+          aBright.value === "1/4000\u00a0s" && aBright.flashing && aBright.disabled && /\(auto\)/.test(aBright.name),
           `${aBright.name} ${aBright.value}${aBright.flashing ? ", clignote" : ""}${aBright.disabled ? ", molette grisée" : ""}`,
         );
         // ISO 100 puis f/4 : vitesse 34,5 → 1/100 s, puis 40,5 → 1/400 s (à égalité, le cran qui assombrit).
@@ -2912,7 +2941,7 @@ async function runProfile(browser, name, base, say, report) {
         const a8 = await dialState("shutter");
         await clicks('[data-dial="aperture"][data-step="-1"]', 6);
         const a4 = await dialState("shutter");
-        check("mode Av : la vitesse suit l'ouverture", a8.value === "1/100 s" && a4.value === "1/400 s" && !a4.flashing, `f/8 : ${a8.value} ; f/4 : ${a4.value}`);
+        check("mode Av : la vitesse suit l'ouverture", a8.value === "1/100\u00a0s" && a4.value === "1/400\u00a0s" && !a4.flashing, `f/8 : ${a8.value} ; f/4 : ${a4.value}`);
         await clicks('[data-dial="aperture"][data-step="1"]', 6);
         // S à 1/4000 s, ISO 100 : ouverture −1,5, plus grande que f/1.4 : elle clignote (pas assez de lumière). Avec
         // l'ISO auto, ISO 125 et f/1.4.
@@ -2934,7 +2963,7 @@ async function runProfile(browser, name, base, say, report) {
         const mMeter = await meterText();
         check(
           "mode M : ISO auto avec correction d'exposition",
-          mIso.value === "200" && /^M · −0,2 IL · corr\. \+1,0$/.test(mMeter),
+          mIso.value === "200" && /^M · −0,2\u00a0IL · corr\. \+1,0$/.test(mMeter),
           `${mIso.name} ${mIso.value} ; ${mMeter}`,
         );
         if (outDir) await page.screenshot({ path: path.join(outDir, `${name}-exposition.png`), timeout: 120000 });
@@ -3085,9 +3114,10 @@ async function runProfile(browser, name, base, say, report) {
           return { mean: s / (d.length / 4), size: `${c.width}×${c.height}`, caption: document.getElementById("review-caption").textContent };
         });
         check("photo calculée, pas noire", photo.mean > 5, `${photo.size ?? "-"}, niveau moyen ${photo.mean.toFixed(1)} ; ${photo.caption}`);
-        check("légende : mode et réglages retenus", /^M · f\/8 · 1\/4000 s · ISO 6400 · 50 mm · /.test(photo.caption), photo.caption.slice(0, 60));
+        check("légende : mode et réglages retenus", /^M · f\/8 · 1\/4000\u00a0s · ISO\u00a06400 · 50\u00a0mm · /.test(photo.caption), photo.caption.slice(0, 60));
         const bulletinText = await page.evaluate(() => document.getElementById("review-bulletin").innerText);
         check("bulletin sous la photo", /Exposition\u00a0: /.test(bulletinText) && /Zone nette\u00a0: /.test(bulletinText), bulletinText.split("\n").slice(0, 3).join(" | "));
+        await checkGroups(page, check, "écran de revue");
         // Ligne « bruit » mesurée sur la photo (Sujet 50 du plan de corrections, constat ARC-10, version 0.4.20), au point
         // visé, le point de mise au point au centre du cadre : sa valeur relue sur les pixels de la photo (bulletinNoise).
         const photoNoise = await bulletinNoise();
@@ -3175,7 +3205,7 @@ async function runProfile(browser, name, base, say, report) {
               share: m ? Number(m[1].replace(",", ".")) : /^Aucun pixel à la valeur maximale/.test(text) ? 0 : NaN,
               zones,
               touched: document.elementFromPoint(box.left + box.width / 2, box.top + box.height / 2)?.id ?? "",
-              exposure: /Exposition\u00a0: (\S+ IL)/.exec(document.getElementById("review-bulletin").innerText)?.[1] ?? "",
+              exposure: /Exposition\u00a0: (\S+\u00a0IL)/.exec(document.getElementById("review-bulletin").innerText)?.[1] ?? "",
               saved,
             };
           });
@@ -3494,7 +3524,7 @@ async function runProfile(browser, name, base, say, report) {
         const over = await reviewInfo();
         check(
           "photo surexposée de 3,2 IL : part écrêtée supérieure à 0 dans le texte",
-          over.exposure === "+3,2 IL" && over.share > 0 && over.histograms.length === 4 && over.histograms.every((h) => h.total === over.pixels),
+          over.exposure === "+3,2\u00a0IL" && over.share > 0 && over.histograms.length === 4 && over.histograms.every((h) => h.total === over.pixels),
           `exposition ${over.exposure} ; ${over.text}`,
         );
         check(
@@ -3559,7 +3589,7 @@ async function runProfile(browser, name, base, say, report) {
         const luminance = under.histograms.find((h) => h.channel === "luminance") ?? { left: 0, total: 0 };
         check(
           "photo sous-exposée de 3,2 IL : aucune zone écrêtée, luminance dans la moitié gauche",
-          under.exposure === "−3,2 IL" && underZones.button === "Infos\u00a0: hautes lumières" && underZones.share === 0 && !underZones.zones.shown && under.share === 0 && luminance.left > under.pixels / 2 && luminance.total === under.pixels,
+          under.exposure === "−3,2\u00a0IL" && underZones.button === "Infos\u00a0: hautes lumières" && underZones.share === 0 && !underZones.zones.shown && under.share === 0 && luminance.left > under.pixels / 2 && luminance.total === under.pixels,
           `exposition ${under.exposure} ; hautes lumières : ${underZones.text} ; ${luminance.left} pixels sur ${under.pixels} dans la moitié gauche de la luminance ; ${under.crushed.text}`,
         );
         // Photo très sombre (version 1.0.135) : f/22 (9 crans) et ISO 100 (7 crans), soit −3,2 − 16/3 ≈ −8,5 IL. Avec
@@ -3673,7 +3703,7 @@ async function runProfile(browser, name, base, say, report) {
         const after = await pose();
         check(
           "bougé, réglages de départ : ligne du bulletin et légende « à main levée »",
-          /^Flou de bougé au point visé\u00a0: \d+,\d px, (sous le|au-delà du) flou acceptable \(limite 1,2 px\)\u202f; en moyenne 0,\d px au centre à ces réglages/.test(start.line) && / · à main levée · /.test(start.caption),
+          /^Flou de bougé au point visé\u00a0: \d+,\d\u00a0px, (sous le|au-delà du) flou acceptable \(limite 1,2\u00a0px\)\u202f; en moyenne 0,\d\u00a0px au centre à ces réglages/.test(start.line) && / · à main levée · /.test(start.caption),
           `${start.line} ; ${start.caption.slice(0, 90)}`,
         );
         check(
@@ -3708,7 +3738,7 @@ async function runProfile(browser, name, base, say, report) {
         const hand = await shootShake("main-200");
         check(
           "bougé au 200 mm à 1/8 s : au-delà du flou acceptable, moyenne 23,3 px, la fiche MVT-02",
-          /au-delà du flou acceptable/.test(hand.line) && /en moyenne 23,3 px au centre/.test(hand.line) && hand.fiche === "MVT-02" && Number(hand.px) > 1.2,
+          /au-delà du flou acceptable/.test(hand.line) && /en moyenne 23,3\u00a0px au centre/.test(hand.line) && hand.fiche === "MVT-02" && Number(hand.px) > 1.2,
           `${hand.line} ; fiche ${hand.fiche || "aucune"}`,
         );
         await page.evaluate(() => document.getElementById("top-view-tripod").click());
@@ -3803,9 +3833,10 @@ async function runProfile(browser, name, base, say, report) {
         );
         check(
           "défi SIT-05 : groupe net, exposition à +0,2 IL, réussi",
-          /Défi SIT-05 · Photo de groupe — réussi/.test(group) && /Réussi\u00a0: exposition à 1\/3 d'IL près de l'exposition correcte \(seuil approché\) \(\+0,2 IL\)/.test(group),
+          /Défi SIT-05 · Photo de groupe — réussi/.test(group) && /Réussi\u00a0: exposition à 1\/3\u00a0d'IL près de l'exposition correcte \(seuil approché\) \(\+0,2\u00a0IL\)/.test(group),
           group.split("\n").filter((l) => /Défi|Réussi|Manqué/.test(l)).join(" | "),
         );
+        await checkGroups(page, check, "bulletin d'un défi");
         // Zone automatique, détection des yeux : le point visé est l'œil sur lequel l'autofocus a fait le point, ramené
         // du canevas au cadre (app/src/ui/panel/view.ts, canvasToFrame, que garde app/src/ui/cameraPanel.ts) ; la photo
         // y mesure sa ligne « bruit » (Sujet 50, version 0.4.20), relue sur ses pixels. La légende doit nommer l'œil,
@@ -3852,7 +3883,7 @@ async function runProfile(browser, name, base, say, report) {
           "défi SIT-01 à f/22 : fond encore net, à reprendre",
           /Défi SIT-01 · .* — à reprendre/.test(portrait) &&
             /Manqué\u00a0: fond derrière Sophia hors de la zone nette\u00a0: encore net\u00a0: .*le fond photo/.test(portrait) &&
-            /Manqué\u00a0: exposition à 1\/3 d'IL près de l'exposition correcte \(seuil approché\) \(−2,8 IL\)/.test(portrait) &&
+            /Manqué\u00a0: exposition à 1\/3\u00a0d'IL près de l'exposition correcte \(seuil approché\) \(−2,8\u00a0IL\)/.test(portrait) &&
             /À revoir\u00a0: NET-01.*MES-09 Posemètre en manuel/.test(portrait),
           portrait.split("\n").filter((l) => /Défi|Réussi|Manqué|À revoir/.test(l)).join(" | "),
         );
@@ -3917,7 +3948,7 @@ async function runProfile(browser, name, base, say, report) {
         let alone = null;
         const first = await shoot("85mm", async () => (alone = await reviewState()));
         check("défi SIT-V2-02, première photo : pas de « Comparer »", alone && !alone.compare, alone ? `« Comparer » : ${alone.compare ? "visible" : "masqué"}` : "");
-        const step = /Photo au 85 mm gardée, Sophia à ([\d,]+) m\. Pour le même cadrage au 24 mm, place-toi à ([\d,]+) m de son œil \(3,5 fois plus près\)/.exec(first);
+        const step = /Photo au 85\u00a0mm gardée, Sophia à ([\d,]+)\u00a0m\. Pour le même cadrage au 24\u00a0mm, place-toi à ([\d,]+)\u00a0m de son œil \(3,5 fois plus près\)/.exec(first);
         const d85 = step ? Number(step[1].replace(",", ".")) : NaN;
         const target = step ? Number(step[2].replace(",", ".")) : NaN;
         check(
@@ -3945,11 +3976,11 @@ async function runProfile(browser, name, base, say, report) {
           "défi SIT-V2-02, « Comparer » : la photo au 85 mm, puis celle au 24 mm",
           compared &&
             back &&
-            /^Photo à comparer · .* · 85 mm · /.test(compared.caption) &&
+            /^Photo à comparer · .* · 85\u00a0mm · /.test(compared.caption) &&
             compared.pressed === "true" &&
             /étape 1 sur 2/.test(compared.bulletin) &&
             !/^Photo à comparer/.test(back.caption) &&
-            / · 24 mm · /.test(back.caption) &&
+            / · 24\u00a0mm · /.test(back.caption) &&
             back.pressed === "false" &&
             /— réussi/.test(back.bulletin),
           compared && back ? `${compared.caption.slice(0, 60)}… | ${back.caption.slice(0, 40)}…` : "",
@@ -3957,7 +3988,7 @@ async function runProfile(browser, name, base, say, report) {
         check(
           "défi SIT-V2-02, au 24 mm après « Avancer » : même taille, réussi",
           /Défi SIT-V2-02 · Portrait\u00a0: choisir sa distance — réussi/.test(second) &&
-            /au 24 mm sur celle-ci\u00a0: 3,5 fois plus près\. Rapporté à elle, le fond photo est 3,5 fois plus petit\./.test(second) &&
+            /au 24\u00a0mm sur celle-ci\u00a0: 3,5 fois plus près\. Rapporté à elle, le fond photo est 3,5 fois plus petit\./.test(second) &&
             /Réussi\u00a0: visage de Sophia à la même taille sur les deux photos, à 10\u00a0% près \(écart de \d\u00a0%\)/.test(second) &&
             /Réussi\u00a0: œil de Sophia dans le cadre et dans la zone nette sur les deux photos/.test(second),
           `« Avancer » × ${steps}, pastille à ${near} m ; ${second.split("\n").filter((l) => /Défi|Sophia à|Réussi|Manqué/.test(l)).join(" | ")}`,
@@ -4046,7 +4077,7 @@ async function runProfile(browser, name, base, say, report) {
           "défi SIT-28 au retardateur : appareil laissé seul, toi net sur la photo, réussi",
           timer.grey &&
             /Défi SIT-28 · Autoportrait au retardateur — réussi/.test(timer.text) &&
-            /Réussi\u00a0: tes yeux dans la zone nette \(toi à [67],\d m, mise au point à \d,\d m\)/.test(timer.text) &&
+            /Réussi\u00a0: tes yeux dans la zone nette \(toi à [67],\d\u00a0m, mise au point à \d,\d\u00a0m\)/.test(timer.text) &&
             /Ton trajet jusqu'à ta place n'est pas simulé/.test(timer.text),
           `panneau ${timer.grey ? "grisé" : "actif"} pendant le compte ; ${lines(timer.text)}`,
         );
@@ -4104,10 +4135,10 @@ async function runProfile(browser, name, base, say, report) {
         // À 1/4000 s, le chien (3,5 m/s à 9 m, 50 mm) laisse 50 × 3,5 × 0,00025 / 9 ≈ 0,005 mm, sous la limite,
         // soit 0,005 × 1500 / 22,3 ≈ 0,3 px sur la photo.
         const dogMotion = await balanceLine("balance-motion", /chien\u00a0: /);
-        const dogPixels = /\((\d+(?:,\d)?) px sur la photo\)/.exec(dogMotion ?? "");
+        const dogPixels = /\((\d+(?:,\d)?)\u00a0px sur la photo\)/.exec(dogMotion ?? "");
         check(
           "indicateur : traînée du chien évaluée, en pixels",
-          /1\/4000 s · chien\u00a0: net/.test(dogMotion ?? "") && Boolean(dogPixels) && Number(dogPixels[1].replace(",", ".")) < 1,
+          /1\/4000\u00a0s · chien\u00a0: net/.test(dogMotion ?? "") && Boolean(dogPixels) && Number(dogPixels[1].replace(",", ".")) < 1,
           dogMotion ?? "chien non visé",
         );
       },
@@ -4351,7 +4382,7 @@ async function runProfile(browser, name, base, say, report) {
           }
           await g.up();
           const caption = await page.evaluate(() => document.getElementById("review-caption").textContent);
-          const m = /One-Shot · Élargir autour · mise au point verrouillée à (\d+[,.]\d) m/.exec(caption);
+          const m = /One-Shot · Élargir autour · mise au point verrouillée à (\d+[,.]\d)\u00a0m/.exec(caption);
           check("AF-S : la photo garde la distance verrouillée", Boolean(m) && Number(m[1].replace(",", ".")) === lockedAt, caption);
           await page.click("#review-back");
           await page.waitForTimeout(1500);
@@ -4531,7 +4562,7 @@ async function runProfile(browser, name, base, say, report) {
         const secondNoise = await bulletinNoise();
         check(
           "rafale : série de vues espacées de 1/3 s",
-          /^Vue 1\/[2-9]\d* · \+0,00 s · /.test(first.caption) && /^Vue 2\/\d+ · \+0,33 s · /.test(second),
+          /^Vue 1\/[2-9]\d* · \+0,00\u00a0s · /.test(first.caption) && /^Vue 2\/\d+ · \+0,33\u00a0s · /.test(second),
           `${first.count} ; ${first.caption.slice(0, 60)} | ${second.slice(0, 60)}`,
         );
         // Une ligne « bruit » par vue, mesurée sur sa photo, l'indicateur d'équilibre coupé (Sujet 50, version 0.4.20) :
@@ -4606,7 +4637,7 @@ async function runProfile(browser, name, base, say, report) {
           const before = await page.evaluate(() => document.getElementById("review-image").src);
           await page.focus("#shutter-button");
           await page.keyboard.press("Enter");
-          await page.waitForFunction(() => /\d s$/.test(document.getElementById("shutter-button").textContent), null, { timeout: 30000 });
+          await page.waitForFunction(() => /\d\u00a0s$/.test(document.getElementById("shutter-button").textContent), null, { timeout: 30000 });
           await move();
           const during = await active();
           await page.waitForFunction(
@@ -4769,7 +4800,7 @@ async function runProfile(browser, name, base, say, report) {
           const el = (id) => document.getElementById(id);
           const read = () => ({
             hint: !el("review-hint").hidden,
-            counting: / \d+ s$/.test(el("shutter-button").textContent),
+            counting: / \d+\u00a0s$/.test(el("shutter-button").textContent),
             whole: el("review-whole").hidden,
             view: el("review-count").textContent,
             computing: !el("progress").hidden,
@@ -5046,7 +5077,7 @@ async function runProfile(browser, name, base, say, report) {
               JSON.stringify(memoryAfter.storage) === JSON.stringify(memoryBefore.storage) &&
               memoryAfter.inputs === memoryBefore.inputs &&
               memoryAfter.buttons === memoryBefore.buttons &&
-              /^Canon EOS R50 \| AF-S · Zone L \| Continu L · 3 vps/.test(memoryAfter.buttons),
+              /^Canon EOS\u00a0R50 \| AF-S · Zone\u00a0L \| Continu\u00a0L · 3\u00a0vps/.test(memoryAfter.buttons),
             `champs : ${fields.join(" ; ")} ; boutons avant : ${memoryBefore.buttons} ; après : ${memoryAfter.buttons} ; fenêtres ${memoryAfter.inputs === memoryBefore.inputs ? "identiques" : `avant : ${memoryBefore.inputs} ; après : ${memoryAfter.inputs}`} ; écritures pendant le chargement : ${memoryWrites === null ? "non comptées" : memoryWrites.join(", ") || "aucune"} ; mémoire ${JSON.stringify(memoryAfter.storage) === JSON.stringify(memoryBefore.storage) ? "inchangée" : `changée : ${JSON.stringify(memoryAfter.storage)}`}`,
           );
         }
@@ -5066,16 +5097,18 @@ async function runProfile(browser, name, base, say, report) {
               };
             });
           const nikon = await namesState();
+          await checkGroups(page, check, "noms du Nikon Z 6");
           // Noms du Sony A6000 (version 1.0.128), choisis dans la fenêtre, puis mémorisés.
           await page.evaluate(() => document.querySelector("#body-dialog input[name=names][value=sony]").click());
           await page.waitForTimeout(300);
           const sony = await namesState();
+          await checkGroups(page, check, "noms du Sony A6000");
           const savedSony = await page.evaluate(() => JSON.parse(localStorage.getItem("tutophoto.boitier") ?? "{}").noms);
           check(
             "noms affichés : ceux du Sony A6000 choisis dans la fenêtre, mémorisés, avec ce qui reste de l'EOS R50 dit comme tel (1.0.128)",
             /^A · /.test(sony.meter) &&
               /^AF-S · Zone · /.test(sony.badge) &&
-              sony.buttons === "AF-S · Zone | Continu Lo · 3 vps" &&
+              sony.buttons === "AF-S · Zone | Continu\u00a0Lo · 3\u00a0vps" &&
               sony.legends === "Mode mise au point | Entraînement | Sélecteur de mode | ISO AUTO Maximum" &&
               /cadences de l'EOS\u00a0R50, pas celles de l'A6000/.test(sony.note) &&
               savedSony === "sony",
@@ -5084,16 +5117,17 @@ async function runProfile(browser, name, base, say, report) {
           await page.evaluate(() => document.querySelector("#body-dialog input[name=names][value=canon]").click());
           await page.waitForTimeout(300);
           const canon = await namesState();
+          await checkGroups(page, check, "noms de Canon");
           const saved = await page.evaluate(() => JSON.parse(localStorage.getItem("tutophoto.boitier") ?? "{}").noms);
           check(
             "noms affichés : ceux du Nikon Z 6 relus de la mémoire, puis ceux de Canon choisis dans la fenêtre, sans recharger (1.0.127)",
             /^A · /.test(nikon.meter) &&
-              /^AF-S · Zone L · /.test(nikon.badge) &&
+              /^AF-S · Zone\u00a0L · /.test(nikon.badge) &&
               nikon.legends === "Mode de mise au point | Mode de déclenchement | Sélecteur de mode | Sensibilité maximale" &&
               /cadences de l'EOS\u00a0R50, pas celles du Z\u00a06/.test(nikon.note) &&
               /^Av · /.test(canon.meter) &&
               /^One-Shot · Élargir autour · /.test(canon.badge) &&
-              canon.buttons === "One-Shot · Élargir autour | Rafale lente · 3 vps" &&
+              canon.buttons === "One-Shot · Élargir autour | Rafale lente · 3\u00a0vps" &&
               canon.legends === "Opération AF | Mode d'acquisition | Molette de sélection des modes | Max. pour Auto" &&
               saved === "canon",
             `Nikon : ${nikon.meter} ; ${nikon.badge} ; ${nikon.legends} ; Canon : ${canon.meter} ; ${canon.badge} ; ${canon.buttons} ; ${canon.legends} ; mémoire : ${saved}`,

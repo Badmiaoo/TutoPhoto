@@ -33,6 +33,7 @@ import type { ViewfinderNoise } from "../camera/noise";
 import type { ViewfinderDepthOfField } from "../camera/viewfinderDof";
 import type { Autofocus } from "../camera/autofocus";
 import { releaseMode, type AreaMode, type FocusMode, type ReleaseMode, type SettingsStore } from "../camera/settings";
+import { simulatorSpaces } from "../frenchSpaces";
 import { t, type MessageKey } from "../texts";
 import {
   judgeChallenge,
@@ -314,7 +315,7 @@ export class Shutter {
     this.el.reviewNext.textContent = tr("reviewNext");
     this.el.reviewCompare.textContent = tr("reviewCompare");
     if (this.shots.length > 1) this.el.reviewCount.textContent = this.countText();
-    if (this.lastCaption) this.el.reviewCaption.textContent = this.lastCaption();
+    if (this.lastCaption) this.el.reviewCaption.textContent = simulatorSpaces(this.lastCaption());
     if (!this.el.reviewBulletin.hidden) this.showBulletin();
     this.info.applyTexts();
   }
@@ -500,7 +501,7 @@ export class Shutter {
       this.camera.cameraRotation.set(0, 0);
       this.photographer.load().catch(() => undefined);
     }
-    const show = () => (this.el.button.textContent = `${t("timerCountdown")} ${left} s`);
+    const show = () => (this.el.button.textContent = `${t("timerCountdown")} ${left}\u00a0s`);
     show();
     // Pas de loupe pendant le compte (magnify) : la consigne « Touche la photo… » est masquée jusqu'à la fin du compte
     // (relecture du Sujet 11, constat B6).
@@ -932,8 +933,9 @@ export class Shutter {
   }
 
   private showCaption(): void {
-    this.el.reviewCaption.textContent = this.lastCaption!();
-    this.el.reviewImage.alt = this.lastCaption!();
+    const caption = simulatorSpaces(this.lastCaption!());
+    this.el.reviewCaption.textContent = caption;
+    this.el.reviewImage.alt = caption;
     this.openReview();
   }
 
@@ -1030,7 +1032,7 @@ export class Shutter {
     this.showPhotoParts(false);
     this.el.reviewWhole.hidden = true;
     this.lastCaption = () => this.errorText(error, lead?.());
-    this.el.reviewCaption.textContent = this.lastCaption();
+    this.el.reviewCaption.textContent = simulatorSpaces(this.lastCaption());
     this.el.reviewImage.alt = "";
     this.openReview();
     this.keepFocus(focused);
