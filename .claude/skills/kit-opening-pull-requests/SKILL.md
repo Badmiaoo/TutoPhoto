@@ -64,22 +64,34 @@ included, calls for a new run. Never write that commit by hand. A check the decl
 
 Everything is corrected while the pull request is a draft: a push costs nothing there, and no
 job runs. It is marked ready once, when it is complete: each event on a ready pull request
-starts the package's check. A ready pull request takes one push, complete, to fix a red check
-or to bring its branch up to date, and one more for each merge that overtakes it after that,
-since several sessions merge at once; its title and its description are not touched again.
+starts the package's check. A ready pull request takes one push, complete, to fix a red check;
+its title and its description are not touched again. Only the pull request being merged is
+brought up to date with the default branch, by the session that merges it: a waiting one is left
+as it is, however many merges have passed it.
 
 ## Can it be merged?
 
 Answer from what GitHub says, read now: the checks of the head commit (each name with its
 conclusion; a check still running is not a pass), whether the branch conflicts with its base, the
 reviews asked for and given, and whether it is still a draft. Say what blocks, in one line each.
+Where GitHub plays the checks of its author (step 3 below), the package's check is green with no test
+played: it blocks until a run of the workflow `full` names has passed on the last commit.
 Outside the case below, never merge on your own conclusion.
 
 ## Merging, in a cloud session
 
 Only there, never in a thread of a Project, and only your own pull request, or another
 contributor's once the user said yes, in this session, to merging that one, or a trusted
-contributor's that lacks nothing (`.claude/reference/github.md`, "A contributor's pull request"):
+contributor's that lacks nothing (`.claude/reference/github.md`, "A contributor's pull request").
+
+One pull request is merged at a time, across sessions. Once no choice of the user is open in yours,
+and before its branch is brought up to date, take the turn:
+`python3 .claude/kit/queue.py --claim merge`. Refused, another session is merging: leave the pull
+request as it is and try again later. Release it (`--release merge`) once the merge is read back,
+and as soon as you stop short of it, as on a red check or a question to the user. Where the merge
+guard will ask the user about the merge, release it just before the call, since the answer can
+outlast it: a merge that GitHub then refuses, its branch overtaken, takes the turn again. A turn you
+claimed more than three hours ago has lapsed: do not release it, it may be another session's.
 
 1. Its description is up to date, `CHANGELOG.md` is headed by the section of its version,
    `docs/STATE.md` says the state as it will be, its branch holds the up-to-date default branch,
@@ -92,17 +104,27 @@ contributor's that lacks nothing (`.claude/reference/github.md`, "A contributor'
 3. Once `gh api repos/{owner}/{repo}/pulls/<number> --jq .head.sha` answers the commit you
    pushed, mark it ready: the checks do not run on a draft, and start now. Marked ready in the
    same command as the push, the check can judge the commit before it.
+   Where GitHub plays the checks of its author (the default branch's `.github/checks.json` declares
+   `full_for_contributors`, and the author is neither the owner nor a bot: in an organization's
+   repository, you too), no push starts them. After your last push to the pull request, or on its
+   last commit where you push none, start the workflow `full` names, once, and wait for it
+   (`.claude/reference/github.md`, "REST calls"); a run of it already passed on that commit counts.
+   Before you start it, read what the branch changes
+   (`git diff --name-only origin/<default branch>...<head>`): where it holds a file of `.github/`, or
+   a script that workflow runs on the default branch, the run is the branch's own version, with the
+   repository's token and secrets, so ask the user first. A branch of a fork cannot be started there:
+   GitHub plays it at each push.
 4. CI is green on its last commit: every check completed, none failed, at least one passed, and
    the package's check (`.github/workflows/kit-checks.yml`) passed unless a bot opened the pull
-   request. Where GitHub plays a contributor's checks (step 1), the workflow `full` names has also
+   request. Where GitHub plays the checks of its author (step 3), the workflow `full` names has also
    passed on that commit; where the pull request changes `.github/` or a script that workflow runs,
    that run is its own version's and proves nothing alone: say so when you ask for the user's yes.
    A check still running is waited for; a skipped check judged nothing.
    The package's check absent or only skipped on the last commit of a ready pull request three
    minutes after it was marked ready or pushed: it did not start on this commit. Where the branch conflicts with its
-   base, on which GitHub starts no workflow, leave it ready and push it up to date, once for each
-   merge that overtakes it (`python3 .claude/kit/catch-up.py`, then `checks.py run`, which is not run
-   where GitHub plays a contributor's checks); else return
+   base, on which GitHub starts no workflow, leave it ready and, the merge turn taken, push it up to
+   date (`python3 .claude/kit/catch-up.py`, then `checks.py run`, which is not run where GitHub plays
+   a contributor's checks); else return
    your own pull request to draft and take step 3 again, once. A run of an earlier commit, played
    again, judges that commit again. Still without it, merging waits for the user.
 5. Merge it with a squash, never a merge commit, naming its last commit so that a branch that

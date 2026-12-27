@@ -21,6 +21,8 @@ its most recent run on that commit, or by every run of it where a run names anot
 has the commit too. A check that was skipped judged nothing: checks that were all skipped count as
 none, and where the repository has the package's workflow, `kit-checks`, which reads the proof that a
 session played the checks, must have passed. A bot's pull request is apart: that job skips it by design.
+Where the default branch declares `full_for_contributors`, the pull request of an author who is not the
+owner also needs a passed run of the workflow `full` names: that job asks them no proof.
 
 A REST merge is `pulls/<number>/merge`, or `merge-async`, which merges in the background. The latter
 goes through only as `merge_action=direct_merge` with no `bypass_rules`: its `default` action, the
@@ -390,6 +392,34 @@ def kit_checks_lacking(repository: str, pull: dict, runs: list[dict], workflows:
     return True
 
 
+def suite_lacking(workflow: str, runs: list[dict], workflows: list[dict]) -> bool:
+    """Whether `workflow`, a file of .github/workflows, did not play on the commit of `runs` with each of its
+    jobs passed. A run skipped whole, a draft's or a push to a contributor's pull request, played nothing: its
+    jobs, a matrix one unexpanded, judge nothing."""
+    suites = {run['check_suite_id'] for run in workflows
+              if run['path'].partition('@')[0] == f'.github/workflows/{workflow}'
+              and run.get('conclusion') != 'skipped'}
+    played = [run for run in latest_runs(runs, workflows) if (run.get('check_suite') or {}).get('id') in suites]
+    return not played or any(run.get('conclusion') != 'success' for run in played)
+
+
+def untested(repository: str, pull: dict, runs: list[dict], workflows: list[dict], cwd: str) -> str | None:
+    """The workflow that had to pass on the last commit of `pull` and did not. Where the default branch declares
+    `full_for_contributors`, kit-checks asks no proof of an author who is not the owner and a push to their pull
+    request starts no test: its green says nothing of them."""
+    owner, author = pull['base']['repo']['owner']['login'], pull['user'].get('login')
+    # An author that cannot be read is asked about (`not_the_owners`).
+    if author is None or pull['user']['type'] == 'Bot' or author.lower() == owner.lower():
+        return None
+    try:
+        declared = _declared(repository, '.github/checks.json', cwd)
+        for_contributors, workflow = declared.get('full_for_contributors'), declared.get('full') or ''
+    except (ValueError, KeyError, TypeError, AttributeError):
+        # checks.py then asks a proof of a contributor too: kit-checks judged their tests.
+        return None
+    return workflow if for_contributors and suite_lacking(workflow, runs, workflows) else None
+
+
 def refusal(repository: str, number: str | None, method: str, moves: set[str], cwd: str) -> str | None:
     """Why a cloud session may not run this merge, or None when CI is green on the last commit; `moves`
     is what `moves_of` found in its command."""
@@ -411,6 +441,7 @@ def refusal(repository: str, number: str | None, method: str, moves: set[str], c
         others, latest = sharing(runs, pull), latest_runs(runs, workflows)
         runs = runs if others else latest
         unproved = kit_checks_lacking(repository, pull, runs, workflows, cwd)
+        suite = untested(repository, pull, runs, workflows, cwd)
     except (RuntimeError, OSError, subprocess.TimeoutExpired, ValueError, KeyError, TypeError,
             AttributeError) as error:
         return (f'Blocked: the checks of pull request {number} could not be read ({error}). '
@@ -442,6 +473,11 @@ def refusal(repository: str, number: str | None, method: str, moves: set[str], c
     if not any(run.get('conclusion') in PASSED for run in runs):
         return (f'Blocked: no check ran on {where}. A green CI is the go; without CI, merging '
                 'waits for the user.')
+    if suite is not None:
+        return (f'Blocked: {suite} did not pass on {where} with each of its jobs, none skipped, and GitHub plays '
+                'the checks of its author only there. '
+                'Start it on the branch and wait for it, as step 3 of "Merging, in a cloud session" (skill '
+                'kit-opening-pull-requests) says.')
     return None
 
 
@@ -509,12 +545,7 @@ def lacking(repository: str, number: str, pull: dict, command: str, cwd: str) ->
     else:
         runs = _every(f'{repository}/commits/{sha}/check-runs', 'check_runs', cwd)
         workflows = _every(f'{repository}/actions/runs?head_sha={sha}', 'workflow_runs', cwd)
-        # A run skipped whole, a draft's, played nothing: its jobs, a matrix one unexpanded, judge nothing.
-        suites = {run['check_suite_id'] for run in workflows
-                  if run['path'].partition('@')[0] == f'.github/workflows/{workflow}'
-                  and run.get('conclusion') != 'skipped'}
-        played = [run for run in latest_runs(runs, workflows) if (run.get('check_suite') or {}).get('id') in suites]
-        if not played or any(run.get('conclusion') != 'success' for run in played):
+        if suite_lacking(workflow, runs, workflows):
             missing.append(f'GitHub did not play {workflow} on the last commit, or one of its jobs did not pass')
     files = [*_pages(f'{repository}/pulls/{number}/files', cwd)]
     if len(files) != pull['changed_files']:

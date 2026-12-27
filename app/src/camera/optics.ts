@@ -195,6 +195,12 @@ export function rayThrough(projection: ArrayLike<number>, point: FramePoint): Ca
   return { x: (point.x * 2 - 1 - m[8]) / m[0], y: (1 - point.y * 2 - m[9]) / m[5], z: 1 };
 }
 
+/** Point of the image where a direction (x and y at z = 1 in the camera's frame) is seen: the inverse of rayThrough. */
+export function pointAlong(projection: ArrayLike<number>, ray: { x: number; y: number }): FramePoint {
+  const m = projection;
+  return { x: (ray.x * m[0] + m[8] + 1) / 2, y: (1 - ray.y * m[5] - m[9]) / 2 };
+}
+
 /**
  * Distance du plan du sol le long du rayon qui passe par le point donné du cadre, en z dans le repère de la caméra :
  * −hauteur de l'œil / pente, la pente étant le produit scalaire du rayon et de la verticale vue de la caméra ;

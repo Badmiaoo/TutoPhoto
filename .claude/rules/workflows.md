@@ -17,7 +17,7 @@ paths:
 - On a pull request, GitHub Actions plays no check of the project that a session has played where
   the change was made: a minute on a runner is billed. It runs the package's own workflow
   (`.github/workflows/kit-checks.yml`), which reads the proof that they were played. A bot's pull
-  request and, with `full_for_contributors`, a contributor's play the whole suite instead.
+  request, a fork's and, with `full_for_contributors`, a contributor's play the whole suite instead.
 - `.github/checks.json` declares the checks of the project. `checks` lists them, each with its
   `name` and the command a session runs from the root of the repository (`run`). `always` plays
   it for every change; `paths` plays it, for a patch, only when a changed file matches one of its
@@ -43,18 +43,24 @@ paths:
   which its own repository tests: they count as documentation.
   `.claude/kit/version-level.sh` gives the level.
 - The whole suite, `full_only` checks included, runs on GitHub Actions in the workflow `full`
-  names: for a pull request of a bot, such as the monthly one of the dependencies, or of any
-  contributor with `full_for_contributors`; for a major version, where the package's workflow
-  launches it once the proof is read, unless it already runs for that contributor's; and on demand
-  (`workflow_dispatch`). Each of its jobs
-  carries that condition, so that nothing starts for another pull request:
+  names: by itself for a ready pull request of a bot, such as the monthly one of the dependencies,
+  or from a fork, which no dispatch can play; for a major version, where the package's workflow
+  launches it once the proof is read; and on demand (`workflow_dispatch`). Its `on` has
+  `pull_request` and `workflow_dispatch`, and each of its jobs carries this condition, with
+  `full_for_contributors` or without:
   `github.event_name == 'workflow_dispatch' || (github.event.pull_request.draft == false &&
-  github.event.pull_request.user.type == 'Bot')`. With the key, the last test is
-  `github.event.pull_request.user.login != github.repository_owner`, which covers a bot.
+  (github.event.pull_request.user.type == 'Bot' ||
+  github.event.pull_request.head.repo.full_name != github.repository))`.
+- A push to another contributor's pull request starts nothing there: the session that merges it
+  starts the suite on its branch, once, on the commit it will merge (skill
+  `kit-opening-pull-requests`). Until then, that pull request can show a green package check with no
+  test played: it is merged by a session, or after the whole suite was seen green on its last commit.
+  In a cloud session, the merge guard refuses the merge without that run, each of its jobs passed
+  and none skipped.
 - `full_for_contributors` needs `full`: the package's workflow then asks no proof of a pull
   request whose author is not the repository's owner. The base branch's value alone counts, so the
   key applies from the pull request after the one that adds it. It starts nothing by itself:
-  without that condition in the workflow, nobody plays those checks. In a repository an
+  without `workflow_dispatch` in the workflow, nobody can play those checks. In a repository an
   organization owns, no author is the owner: every pull request that is not a bot's counts as a
   contributor's.
 - `python3 .claude/kit/checks.py red` plays, with `tests.run`, the test files a change adds or
@@ -65,6 +71,8 @@ paths:
   session, never on a contributor's pull request.
 - The merge runs no check again on the default branch: the pull request was judged on that code,
   brought up to date first. Only the version tag runs there.
+- Only the pull request being merged is brought up to date, one at a time across sessions: a waiting
+  one is left as it is, since each update of a ready one would play its checks again.
 - A step that plays several checks reports each failure by its name, as an annotation
   (`::error title=<check>::<the end of its output>`), and goes on to the next: one run names
   every failure, and the annotation is what a session that cannot read the logs has.

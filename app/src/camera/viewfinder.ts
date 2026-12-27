@@ -3,7 +3,7 @@
 // (depuis la version 0.3.87, sorties de ui/cameraPanel.ts pour les tests rapides).
 
 import type { Body } from "./bodies";
-import { fieldOfView } from "./optics";
+import { fieldOfView, windowProjection } from "./optics";
 
 export interface Frame {
   left: number;
@@ -44,6 +44,50 @@ export function cameraFov(canvasWidth: number, canvasHeight: number, frame: Fram
   return frame.portrait
     ? { axis: "vertical", fov: 2 * Math.atan((half * canvasHeight) / frame.height) }
     : { axis: "horizontal", fov: 2 * Math.atan((half * canvasWidth) / frame.width) };
+}
+
+/**
+ * Projection of the viewfinder, magnifier included, in the layout of Babylon.js: only the terms rayThrough and
+ * pointAlong read (camera/optics.ts) are those of the camera. Computed from the frame and not read on the camera, whose
+ * projection is the photo's own while one is computed.
+ */
+export function viewProjection(
+  canvasWidth: number,
+  canvasHeight: number,
+  frame: Frame,
+  body: Body,
+  focalMm: number,
+  loupe: { center: { x: number; y: number }; zoom: number },
+): number[] {
+  const focalPx = (Math.max(frame.width, frame.height) * focalMm) / body.sensorWidthMm;
+  const m = new Array<number>(16).fill(0);
+  m[0] = (2 * focalPx) / canvasWidth;
+  m[5] = (2 * focalPx) / canvasHeight;
+  m[10] = 1;
+  m[11] = 1;
+  return windowProjection(m, loupe.center, { x: loupe.zoom, y: loupe.zoom });
+}
+
+type Place = { x: number; y: number };
+type Area = { left: number; top: number; right: number; bottom: number };
+
+/** The whole frame, or the whole image: both sides from 0 to 1. */
+export const WHOLE: Area = { left: 0, top: 0, right: 1, bottom: 1 };
+const EDGE_TOLERANCE = 0.002;
+
+/** True if a point is in a rectangle, both in fractions of the image; one on its edge, to a rounding or a pixel, is in. */
+export function isWithin(point: Place, rect: Area): boolean {
+  return (
+    point.x >= rect.left - EDGE_TOLERANCE &&
+    point.x <= rect.right + EDGE_TOLERANCE &&
+    point.y >= rect.top - EDGE_TOLERANCE &&
+    point.y <= rect.bottom + EDGE_TOLERANCE
+  );
+}
+
+/** Where to measure: at the target of the autofocus while it is in the area seen, else at the focus point. */
+export function aimedPoint(target: Place | null, seen: Area, focusPoint: Place): Place {
+  return target && isWithin(target, seen) ? target : focusPoint;
 }
 
 /**

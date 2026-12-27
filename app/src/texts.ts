@@ -196,6 +196,13 @@ const messages = {
   challengeV202Goal: "Sophia au 24 et au 85 mm, à la même taille, l'œil net",
   challenge28Title: "Autoportrait au retardateur",
   challenge28Goal: "toi devant le banc, au retardateur : tes yeux dans le cadre et nets",
+  // Short names of the challenges on the header's button (ui/challengeButton.ts), chosen by Julien (issue #295): on a
+  // 320 px wide screen, "Défi autoportrait" made the page scroll sideways.
+  challenge01Button: "Défi portrait",
+  challenge05Button: "Défi groupe",
+  challenge06Button: "Défi chien",
+  challengeV202Button: "Défi distance",
+  challenge28Button: "Défi selfie",
   challengeStep: "étape 1 sur 2",
   challengePassed: "réussi",
   challengeRetry: "à reprendre",
