@@ -12,6 +12,22 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.3.12] - 2026-12-28
+
+La mise au point du viseur n'attend plus l'indicateur d'équilibre (issue #288). Les deux lisaient la carte de profondeur dans une même file, chacune dans une image à elle : un toucher pendant une lecture de l'indicateur attendait une image de plus. Mesuré avant et après, dans Chromium en rendu logiciel, ni dans Safari ni sur un vrai téléphone (essai T11) : au toucher en One-Shot, la distance change au plus tard à la première image, contre la deuxième avant dans près d'un toucher sur deux. Les photos calculées ne changent pas.
+
+### Corrigé
+
+- Autofocus : ni la mise au point, ni un toucher, ni le déclencheur n'attendent la lecture de l'indicateur d'équilibre, et les mesures d'AF Servo ne s'empilent plus pendant qu'elle dure. Une même image de la carte de profondeur sert aux deux.
+
+### Ajouté
+
+- `app/src/camera/depthReadings.ts`, l'ordre de ces lectures, et ses sept tests rapides.
+
+### Modifié
+
+- `docs/camera-physique.md` et `docs/architecture.md` : le coût de la carte de profondeur et l'ordre des lectures. Essai T11 : les noms de réglages affichés par défaut, ceux de Canon.
+
 ## [1.3.11] - 2026-12-28
 
 Dans le viseur, un premier plan plus proche que le sol en bas du cadre a maintenant la taille de flou que donne la formule de la photo, jusqu'au plafond de 32 px de rayon (issue #424). Au 135 mm à f/1.4, point sur le fond, le groupe était montré bien trop net. Vérifié : cinq tests rapides, et une mesure avant et après sur le site construit, dans Chromium en rendu logiciel, ni dans Safari ni sur un vrai téléphone.
@@ -6665,6 +6681,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.3.12]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.3.11...v1.3.12
 [1.3.11]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.3.10...v1.3.11
 [1.3.10]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.3.9...v1.3.10
 [1.3.9]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.3.8...v1.3.9

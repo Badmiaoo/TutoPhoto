@@ -35,7 +35,7 @@
 //
 // Carte de profondeur propre au viseur (z dans le repère de la caméra, en mètres), sol invisible compris.
 // Rendue à chaque image quand la profondeur de champ du viseur s'en sert, sinon seulement avant chaque
-// mesure ; redimensionnée avec le canevas (Babylon la crée à la taille du moment). Sur le fond à 360°, la
+// mesure et chaque lecture de l'indicateur d'équilibre ; redimensionnée avec le canevas (Babylon la crée à la taille du moment). Sur le fond à 360°, la
 // distance est celle du plan du sol le long du rayon, comme pour la photo.
 
 import type { Scene } from "@babylonjs/core/scene";
@@ -47,6 +47,7 @@ import { RenderTargetTexture } from "@babylonjs/core/Materials/Textures/renderTa
 import { depthOrGround, pointAlong, rayThrough, type GroundInfo } from "./optics";
 import { detectFaces, nearestFace, type CanvasPoint, type DetectionView, type FaceSubject } from "./faces";
 import { ownReading, type OwnReading } from "./focusReading";
+import { DepthReadings } from "./depthReadings";
 import type { FocusMode, SettingsStore } from "./settings";
 
 export interface Rect {
@@ -114,9 +115,7 @@ export class Autofocus {
   private suspended = false;
   private everyFrame = false;
   private pixels = new Float32Array(4);
-  /** Mesures en cours, l'une après l'autre. */
-  private queue: Promise<void> = Promise.resolve();
-  private measuring = false;
+  private readonly readings = new DepthReadings();
   /** False until a reading succeeds: the first one is made in AF-S too, to place the lens (camera/focusReading.ts). */
   private measuredOnce = false;
   private readonly listeners: (() => void)[] = [];
@@ -174,7 +173,7 @@ export class Autofocus {
     });
     setInterval(() => {
       const reading = ownReading(this.mode(), this.measuredOnce);
-      if (reading && !this.measuring && !this.suspended) void this.measure(undefined, reading);
+      if (reading && !this.readings.measuring() && !this.suspended) void this.measure(undefined, reading);
     }, FOCUS_REFRESH_MS);
     // Passage en AF-S : l'objectif reste à la distance courante, sans verrou. Passage en AF-C : plus de verrou.
     settings.subscribe((changed) => {
@@ -236,7 +235,7 @@ export class Autofocus {
 
   /** Toucher le viseur en AF-S, l'équivalent de la mi-course : mesure au point choisi, puis verrou. */
   focusNow(): Promise<void> {
-    if (this.mode() !== "single") return this.queue;
+    if (this.mode() !== "single") return this.readings.settled();
     return this.measure(() => {
       if (this.mode() === "single") this.isLocked = true;
     });
@@ -265,7 +264,7 @@ export class Autofocus {
    * cours : celle d'un toucher verrouillerait encore.
    */
   restart(): void {
-    this.queue = this.queue.then(() => {
+    void this.readings.inTurn(() => {
       this.isLocked = false;
       this.reselect = false;
       this.wasAuto = false;
@@ -276,7 +275,7 @@ export class Autofocus {
 
   /** Fin des mesures en cours (avant le déclenchement). */
   settled(): Promise<void> {
-    return this.queue;
+    return this.readings.settled();
   }
 
   /** Appelé quand la distance, le mode ou le verrou changent. */
@@ -311,25 +310,17 @@ export class Autofocus {
    * reading: "rest" for the first reading in AF-S (camera/focusReading.ts).
    */
   private measure(done?: () => void, reading: OwnReading = "focus"): Promise<void> {
-    this.queue = this.queue
-      .then(async () => {
-        // A touch or a photo queued before this reading has placed the lens: its distance stays.
-        if (reading === "rest" && ownReading(this.mode(), this.measuredOnce) !== "rest") return;
-        this.measuring = true;
-        try {
-          const result = await this.read(reading);
-          if (result === null) return;
-          this.focusDistance = result.distance;
-          this.focusTarget = result.target;
-          this.measuredOnce = true;
-          done?.();
-          this.notify();
-        } finally {
-          this.measuring = false;
-        }
-      })
-      .catch((error: unknown) => console.error(error));
-    return this.queue;
+    return this.readings.inTurn(async () => {
+      // A touch or a photo queued before this reading has placed the lens: its distance stays.
+      if (reading === "rest" && ownReading(this.mode(), this.measuredOnce) !== "rest") return;
+      const result = await this.read(reading);
+      if (result === null) return;
+      this.focusDistance = result.distance;
+      this.focusTarget = result.target;
+      this.measuredOnce = true;
+      done?.();
+      this.notify();
+    });
   }
 
   /**
@@ -338,12 +329,8 @@ export class Autofocus {
    * point, sans choisir de sujet, pour la première lecture en AF-S). Null si la lecture échoue.
    */
   private async read(reading: OwnReading): Promise<{ distance: number; target: HeldTarget | null } | null> {
-    if (this.suspended) return null;
-    const map = this.depthMap();
-    map.resetRefreshCounter();
-    const rendered = await this.nextRender();
-    if (!rendered || this.suspended) return null;
-    const size = map.getSize();
+    if (!(await this.freshImage())) return null;
+    const size = this.depthMap().getSize();
     if (!size.width || !size.height) return null;
     const area = this.focusArea();
     if (!area.auto || reading === "rest") {
@@ -392,28 +379,17 @@ export class Autofocus {
   }
 
   /**
-   * Profondeur (z de la caméra, en mètres) de ce qui est vu au point du canevas, lue dans une image de la carte du
-   * viseur rendue après la demande, après les mesures en cours ; pour l'indicateur d'équilibre (ui/balance.ts,
-   * constat PHY-17). Null pendant le calcul d'une photo ou si la lecture échoue.
+   * Depth (z of the camera, in metres) of what is seen at the point of the canvas, read in an image of the map rendered
+   * after the call, for the balance indicator (ui/balance.ts, finding PHY-17). The measures do not wait for it (issue
+   * #288). Null while a photo is computed, or if the reading fails.
    */
   depthUnder(point: CanvasPoint): Promise<number | null> {
-    const reading = this.queue.then(async () => {
-      if (this.suspended) return null;
-      this.depthMap().resetRefreshCounter();
-      const rendered = await this.nextRender();
-      if (!rendered || this.suspended) return null;
-      return this.depthAt(point);
-    });
-    this.queue = reading.then(
-      () => undefined,
-      (error: unknown) => console.error(error),
-    );
-    return reading.catch(() => null);
+    return this.readings.aside(async () => ((await this.freshImage()) ? this.depthAt(point, new Float32Array(4)) : null));
   }
 
   /** Distance au point donné du canevas ; sur le fond à 360°, distance du plan du sol le long du rayon. */
-  private async depthAt(point: CanvasPoint): Promise<number | null> {
-    const found = await this.nearestIn({ left: point.x, right: point.x, top: point.y, bottom: point.y });
+  private async depthAt(point: CanvasPoint, buffer?: Float32Array): Promise<number | null> {
+    const found = await this.nearestIn({ left: point.x, right: point.x, top: point.y, bottom: point.y }, buffer);
     return found?.distance ?? null;
   }
 
@@ -432,15 +408,15 @@ export class Autofocus {
     const y0 = Math.max(0, cy - 1);
     const w = Math.min(W - 1, cx + 1) - x0 + 1;
     const h = Math.min(H - 1, cy + 1) - y0 + 1;
-    if (this.pixels.length !== w * h * 4) this.pixels = new Float32Array(w * h * 4);
+    const pixels = this.measureBuffer(w * h * 4);
     try {
-      await map.readPixels(0, 0, this.pixels, true, false, x0, y0, w, h);
+      await map.readPixels(0, 0, pixels, true, false, x0, y0, w, h);
     } catch {
       return null;
     }
     const values: number[] = [];
     for (let i = 0; i < w * h; i++) {
-      const z = this.pixels[i * 4];
+      const z = pixels[i * 4];
       if (z > this.camera.minZ) values.push(z);
     }
     return values;
@@ -448,9 +424,9 @@ export class Autofocus {
 
   /**
    * Plus petite distance d'un rectangle du canevas, et son emplacement. Sur le fond à 360°, chaque pixel prend
-   * la distance du plan du sol le long de son rayon. Null si la lecture échoue.
+   * la distance du plan du sol le long de son rayon. Null si la lecture échoue. buffer: see measureBuffer.
    */
-  private async nearestIn(rect: Rect): Promise<{ distance: number; at: CanvasPoint } | null> {
+  private async nearestIn(rect: Rect, buffer?: Float32Array): Promise<{ distance: number; at: CanvasPoint } | null> {
     const map = this.depthMap();
     const { width: W, height: H } = map.getSize();
     if (!W || !H) return null;
@@ -463,9 +439,9 @@ export class Autofocus {
     const y1 = row(rect.top);
     const w = x1 - x0 + 1;
     const h = y1 - y0 + 1;
-    if (this.pixels.length !== w * h * 4) this.pixels = new Float32Array(w * h * 4);
+    const pixels = buffer ?? this.measureBuffer(w * h * 4);
     try {
-      await map.readPixels(0, 0, this.pixels, true, false, x0, y0, w, h);
+      await map.readPixels(0, 0, pixels, true, false, x0, y0, w, h);
     } catch {
       // Lecture impossible pendant un changement de taille : on garde la distance précédente.
       return null;
@@ -483,7 +459,7 @@ export class Autofocus {
     for (let j = 0; j < h; j++) {
       for (let i = 0; i < w; i++) {
         const point = single ? { x: rect.left, y: rect.top } : { x: (x0 + i) / Math.max(1, W - 1), y: 1 - (y0 + j) / Math.max(1, H - 1) };
-        const z = depthOrGround(this.pixels[(j * w + i) * 4], this.camera.minZ, projection, upInCamera, this.ground, point);
+        const z = depthOrGround(pixels[(j * w + i) * 4], this.camera.minZ, projection, upInCamera, this.ground, point);
         if (z > 0 && (z < nearest - 0.005 || (z <= nearest + 0.005 && offCenter(point) < offCenter(at)))) {
           nearest = Math.min(nearest, z);
           at = point;
@@ -491,6 +467,22 @@ export class Autofocus {
       }
     }
     return Number.isFinite(nearest) ? { distance: nearest, at } : null;
+  }
+
+  /**
+   * Buffer of the measures, kept from one to the next: a wide area holds many pixels. Only for the measures, which read
+   * one after the other: a reading made aside would overwrite it before it is used.
+   */
+  private measureBuffer(length: number): Float32Array {
+    if (this.pixels.length !== length) this.pixels = new Float32Array(length);
+    return this.pixels;
+  }
+
+  /** Waits for an image of the map rendered after the call; false during a photo, or if none came in time. */
+  private async freshImage(): Promise<boolean> {
+    if (this.suspended) return false;
+    this.depthMap().resetRefreshCounter();
+    return (await this.nextRender()) && !this.suspended;
   }
 
   /** Attend la fin de la prochaine image ; faux si aucune image n'a été rendue à temps. */
