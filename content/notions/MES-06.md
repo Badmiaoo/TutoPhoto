@@ -37,6 +37,6 @@ La fiche du référentiel propose d'associer quatre histogrammes à quatre photo
 - lis la ligne de texte sous les histogrammes de chaque photo : laquelle n'a aucun pixel à la valeur maximale ? Laquelle en a le plus ?
 - remets la correction d'exposition à 0 : elle reste mémorisée.
 
-Mesuré le 12 novembre 2026 au cadrage de départ, au 50 mm : aucun pixel à la valeur maximale à −2,2 IL, 0,8 % de l'image à −0,2 IL, 6,1 % à +1,8 IL. Le promeneur et le chien traversent le cadre : tes valeurs seront voisines, pas identiques.
+Mesuré le 28 décembre 2026 dans le site construit, au cadrage de départ, au 50 mm, à cinq instants de la scène : aucun pixel à la valeur maximale à −2,2 IL, de 1,5 à 1,8 % de l'image à −0,2 IL, de 7,6 à 8,9 % à +1,8 IL. Le promeneur et le chien traversent le cadre : tes valeurs seront voisines, pas identiques.
 
 Pour voir où sont ces pixels sur la photo, passe à l'affichage « Infos : hautes lumières » (MES-07).

@@ -12,6 +12,17 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.3.14] - 2026-12-28
+
+Les exercices d'EXP-01, EXP-11, MES-06 et MES-07 donnent maintenant des chiffres mesurés avec le boîtier du simulateur, l'EOS R50, et non plus avec le Nikon Z 6 retiré en 1.0.125 (issue #431). Leurs conclusions tiennent. Mesuré dans le site construit : Chromium en rendu logiciel, fenêtre de 1280 × 800 px, ni Safari ni un vrai téléphone.
+
+### Corrigé
+
+- Fiche EXP-01 : rapport signal sur bruit de 97:1, puis 96:1, puis 24:1, au lieu de 176:1, 165:1 et 44:1 ; toujours divisé par environ 4. L'exercice fait toucher un endroit sombre : sur une feuille claire, à ISO 1600, l'indicateur peut ne plus donner de rapport.
+- Fiches EXP-01 et EXP-08 : le point à toucher est tout en bas du cadre, entre Dennis et Sophia. Au milieu, l'ombre de Sophia, qui est animée, passait par moments : au même point et aux mêmes réglages, l'indicateur allait de 54:1 à 105:1. EXP-08 donne 122:1 puis 30:1 au nouveau point, au lieu de 54:1 et 12:1.
+- Fiches EXP-11, MES-06 et MES-07 : parts de pixels à la valeur maximale, mesurées à cinq instants de la scène, de 1,5 à 1,8 % à −0,2 IL au lieu de 0,7 ou 0,8 %. EXP-11 ne dit plus que le point visé est toujours écrêté à f/4.
+- `docs/camera-physique.md` : renvoie à ces fiches au lieu de recopier les mesures de l'ancien boîtier.
+
 ## [1.3.13] - 2026-12-28
 
 Sur une photo calculée, un sujet à la fois flou et en mouvement est maintenant flouté par toute l'ouverture, d'un bout à l'autre de sa traînée (issue #309). Chaque rendu de la photo voit la scène d'un point du disque d'ouverture, à un instant de la pose ; ces instants suivaient la direction des points, et chaque partie de la traînée n'était floutée que par un côté du disque. Contrôlé par calcul, pour chaque nombre de rendus de 16 à 256 ; l'effet n'a pas été mesuré sur une photo, ni regardé sur un vrai téléphone. La photo complète d'une scène immobile, prise sur trépied, garde la même image, à l'arrondi près.
@@ -6697,6 +6708,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.3.14]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.3.13...v1.3.14
 [1.3.13]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.3.12...v1.3.13
 [1.3.12]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.3.11...v1.3.12
 [1.3.11]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.3.10...v1.3.11

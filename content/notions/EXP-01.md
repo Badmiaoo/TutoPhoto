@@ -12,16 +12,16 @@
 
 ## Simulateur
 
-TutoPhoto n'a pas la jauge de lumière captée que prévoit la fiche du référentiel. Ce qui en tient lieu : la ligne de l'ISO de l'indicateur d'équilibre, en haut à gauche du viseur, qui donne le rapport signal sur bruit au point visé (par exemple « ISO 100 · bruit excellent (signal/bruit 105:1) »). Sur un téléphone, l'indicateur est replié au départ : touche le petit triangle pour l'ouvrir.
+TutoPhoto n'a pas la jauge de lumière captée que prévoit la fiche du référentiel. Ce qui en tient lieu : la ligne de l'ISO de l'indicateur d'équilibre, en haut à gauche du viseur, qui donne le rapport signal sur bruit au point visé (par exemple « ISO 100 · bruit excellent (signal/bruit 97:1) »). Sur un téléphone, l'indicateur est replié au départ : touche le petit triangle pour l'ouvrir.
 
 Le simulateur suit la distinction de cette fiche. La lumière captée y dépend de l'ouverture, de la vitesse et de la lumière du parc ; l'ISO change la luminosité de l'image, pas le nombre d'électrons qu'un photosite reçoit, et le bruit est calculé à partir de mesures d'un capteur réel (EXP-06). L'indicateur d'exposition, à droite de la réglette, donne l'écart à l'exposition correcte (« M · −0,2 IL ») : il parle de luminosité, ISO compris.
 
 ## Exercice
 
-Ouvre la fenêtre « Exposition » en touchant le bouton de l'indicateur (« M · −0,2 IL »), choisis « M : Exposition manuelle », décoche « AUTO » sous « Sensibilité ISO » et règle la correction à « ±0,0 IL ». Au bouton de mise au point, choisis « Autofocus One-Shot » et « 1 collimateur AF », puis touche un point immobile du sol, au milieu du bas du cadre.
+Ouvre la fenêtre « Exposition » en touchant le bouton de l'indicateur (« M · −0,2 IL »), choisis « M : Exposition manuelle », décoche « AUTO » sous « Sensibilité ISO » et règle la correction à « ±0,0 IL ». Au bouton de mise au point, choisis « Autofocus One-Shot » et « 1 collimateur AF », garde la focale à 50 mm, puis touche un endroit sombre du sol, tout en bas du cadre, entre Dennis, l'homme en costume, et Sophia, la femme au haut blanc : rien n'y bouge. Au milieu du cadre, Sophia ou son ombre passent par moments, et le rapport signal sur bruit change avec elles. Si l'indicateur écrit « hautes lumières écrêtées au point visé », touche un endroit plus sombre.
 
 - Règle f/8, 1/100 s et ISO 100 : l'indicateur affiche −0,2 IL. Lis le rapport signal sur bruit.
 - Passe à ISO 1600 sans rien changer d'autre : la photo devient bien plus claire, +3,8 IL, mais la lumière captée est la même. Le rapport signal sur bruit change-t-il beaucoup ?
 - Garde ISO 1600 et raccourcis la pose à 1/1600 s : l'indicateur revient à −0,2 IL, la même luminosité qu'au départ. Combien de fois moins de lumière le capteur reçoit-il, et que devient le rapport signal sur bruit ?
 
-Réponses. De ISO 100 à ISO 1600, la luminosité est multipliée par 16 (quatre crans d'un IL, 2⁴ = 16), et le rapport signal sur bruit change peu : dans notre essai, avec le Nikon Z 6 de départ, 176:1 puis 165:1. De 1/100 s à 1/1600 s, la pose est 16 fois plus courte : le capteur reçoit 16 fois moins de lumière, et le rapport tombe à 44:1, divisé par 4, comme le calcul de l'explication (√16 = 4). Même luminosité, deux quantités de lumière : la photo qui en a reçu le moins est la plus bruitée. Les chiffres changent avec le point visé et le boîtier.
+Réponses. De ISO 100 à ISO 1600, la luminosité est multipliée par 16 (quatre crans d'un IL, 2⁴ = 16), et le rapport signal sur bruit change peu : dans notre essai, 97:1 puis 96:1. De 1/100 s à 1/1600 s, la pose est 16 fois plus courte : le capteur reçoit 16 fois moins de lumière, et le rapport tombe à 24:1, divisé par environ 4, comme le calcul de l'explication (√16 = 4). Même luminosité, deux quantités de lumière : la photo qui en a reçu le moins est la plus bruitée. Mesuré le 28 décembre 2026 dans le site construit, au 50 mm, le sol touché à 8,4 m : les chiffres changent avec le point touché, le rapport reste proche de 4.
