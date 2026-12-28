@@ -39,7 +39,7 @@
 
 **La faune, en France.** Il est interdit de capturer, de manipuler ou de déranger exprès une espèce protégée. Garde tes distances, avec un objectif adapté, sans bruit, et ne déplace jamais un animal pour une meilleure photo ([Office français de la biodiversité, communiqué du 19 mars 2026](https://ofb.gouv.fr/sites/ofb-gouv-fr/files/2026-03/communique-de-presse-l-ofb-alerte-sur-les-derives-de-certains-photographes-animaliers_0.pdf), texte officiel, lu le 28 décembre 2026).
 
-**Ce que la fiche ne sait pas.** Aucun texte officiel lu sur les bâtiments et les œuvres dans la rue au Québec, sur les sites militaires en France, ni sur les lieux et la faune hors de France. Là, demande avant de photographier.
+**Ce que la fiche ne sait pas.** Aucun texte officiel lu sur les bâtiments et les œuvres dans la rue au Québec, sur les sites militaires et la plupart des autres lieux réglementés en France, ni sur les lieux et la faune hors de France. Là, demande avant de photographier.
 
 ## Exercice
 
