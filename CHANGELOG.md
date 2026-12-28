@@ -12,6 +12,19 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.3.2] - 2026-12-28
+
+En AF-S, l'indicateur d'équilibre ne vise plus l'ancien œil ou visage quand on quitte la zone automatique sans toucher le viseur (issue #311). Vérifié : un contrôle nouveau de la routine, en échec avant la correction, réussi après sur les quatre profils (Chromium ; ni Safari ni un vrai téléphone).
+
+### Corrigé
+
+- Passé de « Zone complète » à « 1 collimateur » en One-Shot, l'indicateur gardait la cible d'avant : il mesurait le bruit à cet endroit, et nommait encore le chien une fois celui-ci sorti du cadre. Il prend maintenant le point de mise au point, comme le repère du viseur et la photo (`target()`, `app/src/camera/autofocus.ts`).
+- Inchangé : en AF-S et en zone automatique, le sujet suivi reste celui du verrouillage après un recadrage (issue #282). Revenir en zone automatique sans toucher rend le même œil et la même distance.
+
+### Ajouté
+
+- Deux contrôles à l'étape `detection` : l'ancien sujet n'est plus nommé après le changement de zone, et le retour en zone automatique rend la même cible.
+
 ## [1.3.1] - 2026-12-28
 
 La note des grilles, dans la fenêtre « Aperçu », ne cite plus que l'EOS R50, l'A6000 et le Z 6, et dit quelles grilles sont une approximation de TutoPhoto (issues #313 et #323). Les grilles et leur tracé ne changent pas. Vérifié : un test rapide nouveau, en échec sur l'ancien texte ; les pages de Canon et de Sony relues le 27 décembre 2026.
@@ -6526,6 +6539,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.3.2]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.3.1...v1.3.2
 [1.3.1]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.3.0...v1.3.1
 [1.3.0]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.2.11...v1.3.0
 [1.2.11]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.2.10...v1.2.11
