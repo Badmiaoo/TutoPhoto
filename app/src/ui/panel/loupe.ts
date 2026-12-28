@@ -7,7 +7,6 @@
 
 import type { Engine } from "@babylonjs/core/Engines/engine";
 import type { UniversalCamera } from "@babylonjs/core/Cameras/universalCamera";
-import type { FreeCameraTouchInput } from "@babylonjs/core/Cameras/Inputs/freeCameraTouchInput";
 import { Matrix } from "@babylonjs/core/Maths/math.vector";
 import { sensorPixels, type Body } from "../../camera/bodies";
 import type { Frame } from "../../camera/viewfinder";
@@ -32,7 +31,6 @@ export class ViewfinderLoupe {
   /** Centre de la zone grossie, en coordonnées normalisées du canevas (de -1 à 1, y vers le haut). */
   private centerValue: Point = { x: 0, y: 0 };
   private readonly baseAngularSensibility: number;
-  private readonly baseTouchSensibility: number | null;
 
   constructor(
     private readonly engine: Engine,
@@ -40,8 +38,6 @@ export class ViewfinderLoupe {
     private readonly el: LoupeElements,
   ) {
     this.baseAngularSensibility = camera.angularSensibility;
-    const touch = camera.inputs.attached["touch"] as FreeCameraTouchInput | undefined;
-    this.baseTouchSensibility = touch ? touch.touchAngularSensibility : null;
   }
 
   /** Grossissement de l'image du viseur : 1 sans loupe. */
@@ -89,10 +85,8 @@ export class ViewfinderLoupe {
     const tr = t;
     this.camera.unfreezeProjectionMatrix();
     this.zoomValue = this.level < 0 ? 1 : this.zoomAt(this.level, frame, body);
-    const touch = this.camera.inputs.attached["touch"] as FreeCameraTouchInput | undefined;
     // On tourne plus lentement quand l'image est grossie.
     this.camera.angularSensibility = this.baseAngularSensibility * this.zoomValue;
-    if (touch && this.baseTouchSensibility !== null) touch.touchAngularSensibility = this.baseTouchSensibility * this.zoomValue;
     const percent = this.level < 0 ? 0 : Math.round(LOUPE_LEVELS[this.level] * 100);
     this.el.button.textContent = this.level < 0 ? tr("loupe") : `${tr("loupe")} ${percent}${tr("percent")}`;
     this.el.button.setAttribute("aria-pressed", String(this.level >= 0));

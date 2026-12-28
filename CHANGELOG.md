@@ -12,6 +12,14 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.3.4] - 2026-12-28
+
+Un glissé du doigt sur le viseur tourne maintenant l'appareil autant qu'à la souris, et un doigt posé sans bouger ne le fait plus tourner (issue #310). Conséquence : on ne peut plus tourner sans fin en gardant le doigt posé à l'écart, un grand tour demande plusieurs glissés. Vérifié : des tests rapides nouveaux et un contrôle resserré de la routine, en échec sur l'ancien code ; au doigt, en émulation dans Chromium seulement, ni dans Safari ni sur un vrai téléphone (essai T30).
+
+### Corrigé
+
+- `app/src/cameraInputs.ts` : une seule entrée de Babylon.js traite le doigt et la souris, soit 0,30 rad pour un glissé de 120 px à une cadence d'images régulière. L'entrée du toucher, retirée, tournait l'appareil à chaque image selon l'écart du doigt à son point d'appui : 0,06 rad pour le même glissé, et davantage si le doigt restait posé.
+
 ## [1.3.3] - 2026-12-28
 
 Bruit numérique (issue #318) : l'addition du bruit photonique et du bruit de lecture n'est plus une hypothèse de TutoPhoto, elle vient de la norme EMVA 1288. L'écran et les fiches disent ce que le bruit du simulateur a d'approché. Le calcul du bruit ne change pas.
@@ -6554,6 +6562,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.3.4]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.3.3...v1.3.4
 [1.3.3]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.3.2...v1.3.3
 [1.3.2]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.3.1...v1.3.2
 [1.3.1]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.3.0...v1.3.1
