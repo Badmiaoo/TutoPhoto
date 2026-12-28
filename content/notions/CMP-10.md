@@ -8,7 +8,7 @@
 
 ## Simulateur
 
-Le promeneur marche de profil au fond du parc, à 12,5 m devant la place de départ de l'appareil, en aller-retour à 1,25 m/s : il fait demi-tour sans s'arrêter. Le chien fait de même, plus près (9 m) et plus vite (3,5 m/s, une estimation). La photo fige l'instant du déclenchement, et l'écran de revue la montre en entier : tu y juges l'espace devant le sujet. Dennis et Sophia font face à l'appareil : le parc n'a pas de personnage qui regarde vers un côté du cadre.
+Le promeneur marche de profil au fond du parc, à 12,5 m devant la place de départ de l'appareil, en aller-retour à 1,25 m/s : il fait demi-tour sans s'arrêter. Le chien fait de même, plus près (9 m) et plus vite (3,5 m/s, une approximation : MVT-01). La photo fige l'instant du déclenchement, et l'écran de revue la montre en entier : tu y juges l'espace devant le sujet. Dennis et Sophia font face à l'appareil : le parc n'a pas de personnage qui regarde vers un côté du cadre.
 
 ## Exercice
 

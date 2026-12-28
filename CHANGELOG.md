@@ -12,6 +12,24 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.3.2] - 2026-12-28
+
+Les huit fiches qui donnent la vitesse du chien du parc, 3,5 m/s, disent maintenant que c'est une approximation, et MVT-01 dit pourquoi, avec une source (issue #320). La vitesse ne change pas, ni aucune photo. Vérifié : l'animation du chien remesurée le 28 décembre 2026, où aucune vitesse unique ne se lit (de 1,8 à 7,1 m/s selon la patte) ; l'article de Maes et al. lu le même jour.
+
+### Modifié
+
+- Fiches SIT-06, MVT-01, MVT-04, MVT-06, MVT-10, MES-10, NET-07 et CMP-10, et `docs/camera-physique.md` : « une approximation », avec un renvoi à MVT-01.
+- `docs/tests-a-faire-faire.md`, essai T21 : il répond aussi à la charge des modèles sur un téléphone.
+
+### Corrigé
+
+- Fiche MVT-06 : les 41 px de traînée du chien au 1/30 s étaient expliqués par la distance ; ils viennent du cran « 1/30 », qui dure 1/32 s.
+- Fiche MVT-01 : 1/800 s et 1/200 s valent en plein format, ce que la phrase ne disait pas ; elle donne aussi 1/1250 s et 1/320 s, pour le capteur de TutoPhoto.
+
+### Ajouté
+
+- `data/sources.yaml` : « Steady locomotion in dogs » (Maes et al., 2008).
+
 ## [1.3.1] - 2026-12-28
 
 La note des grilles, dans la fenêtre « Aperçu », ne cite plus que l'EOS R50, l'A6000 et le Z 6, et dit quelles grilles sont une approximation de TutoPhoto (issues #313 et #323). Les grilles et leur tracé ne changent pas. Vérifié : un test rapide nouveau, en échec sur l'ancien texte ; les pages de Canon et de Sony relues le 27 décembre 2026.
@@ -6526,6 +6544,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.3.2]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.3.1...v1.3.2
 [1.3.1]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.3.0...v1.3.1
 [1.3.0]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.2.11...v1.3.0
 [1.2.11]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.2.10...v1.2.11

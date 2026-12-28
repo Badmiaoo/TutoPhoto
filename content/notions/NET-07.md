@@ -24,7 +24,7 @@ La fiche du référentiel propose de trouver la cause de dix photos floues tiré
 
 Calculs (formules de NET-01 et MVT-01), flou acceptable du capteur de TutoPhoto de 26,8 / 1500 = 0,0179 mm, soit 1,2 px de la photo (1500 px pour 22,3 mm) :
 - Point à 6,55 m (l'œil de Sophia), f/2, 50 mm : q = 0,0179 × 2 × (6550 − 50) / 50² = 0,093 ; zone de 6,55 / 1,093 = 6,0 m à 6,55 / 0,907 = 7,2 m.
-- Chien à 3,5 m/s, de profil, à 9 m : 50 × 3,5 / 9 = 19,4 mm/s sur le capteur. Le cran « 1/60 » vaut 1/64 s dans TutoPhoto (2 puissance −6) : traînée de 19,4 / 64 = 0,30 mm, soit 0,30 × 1500 / 22,3 = 20,4 px.
+- Chien à 3,5 m/s (une approximation : MVT-01), de profil, à 9 m : 50 × 3,5 / 9 = 19,4 mm/s sur le capteur. Le cran « 1/60 » vaut 1/64 s dans TutoPhoto (2 puissance −6) : traînée de 19,4 / 64 = 0,30 mm, soit 0,30 × 1500 / 22,3 = 20,4 px.
 - Point à 6,55 m, 70 mm : à f/1.4 (N = 1,414), q = 0,0179 × 1,414 × 6480 / 70² = 0,033, zone de 6,34 m à 6,78 m ; à f/2, q = 0,047, zone de 6,25 m à 6,88 m. Au 85 mm, le visage de Dennis sort du cadre (SIT-05).
 
 ## Situation réelle
