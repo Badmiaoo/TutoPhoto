@@ -70,7 +70,7 @@ for (const pointer of ["mouse", "touch"] as const) {
   });
 }
 
-test("a second finger does not turn the camera, whichever is lifted first", () => {
+test("a second finger does not turn the camera, the first one lifted before it", () => {
   const r = rig("touch");
   r.down(100, 100, 1);
   r.down(300, 300, 2);
@@ -83,6 +83,17 @@ test("a second finger does not turn the camera, whichever is lifted first", () =
   r.settle();
   assert.equal(r.camera.rotation.y, 0);
   assert.equal(r.camera.rotation.x, 0);
+});
+
+test("a second finger lifted leaves the drag of the first one as it was", () => {
+  const r = rig("touch");
+  r.down(100, 100, 1);
+  r.down(300, 300, 2);
+  r.up(300, 300, 2);
+  r.move(250, 100, 1);
+  r.up(250, 100, 1);
+  r.settle();
+  near(r.camera.rotation.y, TURN_150_PX, "to the right");
 });
 
 test("a finger down while the controls are detached is ignored until it lands again", () => {

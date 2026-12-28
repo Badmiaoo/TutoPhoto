@@ -18,7 +18,7 @@ Un glissé du doigt sur le viseur tourne maintenant l'appareil autant qu'à la s
 
 ### Corrigé
 
-- `app/src/cameraInputs.ts` : une seule entrée de Babylon.js traite le doigt et la souris, de 0,30 rad pour un glissé de 120 px. L'entrée du toucher, retirée, tournait l'appareil à chaque image selon l'écart du doigt à son point d'appui : 0,06 rad pour le même glissé, et davantage si le doigt restait posé.
+- `app/src/cameraInputs.ts` : une seule entrée de Babylon.js traite le doigt et la souris, soit 0,30 rad pour un glissé de 120 px à une cadence d'images régulière. L'entrée du toucher, retirée, tournait l'appareil à chaque image selon l'écart du doigt à son point d'appui : 0,06 rad pour le même glissé, et davantage si le doigt restait posé.
 
 ## [1.3.1] - 2026-12-28
 

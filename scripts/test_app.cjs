@@ -259,7 +259,7 @@
 // - avec --photo, pendant le calcul de cette photo, pointeur enfoncé et déplacé sur le viseur, bouton tenu jusqu'après
 //   l'ouverture de l'écran de revue : l'orientation de l'appareil, lue sur la vue de dessus, n'a pas changé à la
 //   reprise (COD-01, version 0.3.63) ; après la rafale, un glissé de 120 px sur le viseur tourne de nouveau
-//   l'appareil, de 0,30 rad au doigt comme à la souris (issue #310) : ses commandes sont rattachées après le calcul
+//   l'appareil, de 0,15 à 0,40 rad au doigt comme à la souris (issue #310) : ses commandes sont rattachées après le calcul
 //   (relecture de la version 0.3.63) ;
 // - collimateurs (MAP-06), en AF-C et point sélectif : un toucher en haut à droite du cadre (à 99 % de sa largeur et
 //   1 % de sa hauteur) ramène le point dans la zone couverte par l'autofocus, au plus près du point touché, et cette
@@ -2052,7 +2052,9 @@ async function framePlaced(page) {
  * (touchStart, touchMove, touchEnd), par une session ouverte au premier geste. La page reçoit alors des pointerdown de
  * type « touch » (essai de la contre-vérification d'INT-13, profil iPhone 14, 14 novembre 2026 ; contrôle « gestes »,
  * étape « bruit »). Un glissé tourne l'appareil autant au doigt qu'à la souris (issue #310, app/src/cameraInputs.ts) :
- * 1/4000 rad par pixel, que l'inertie de Babylon.js (0,9) porte à dix fois plus, soit 0,30 rad pour 120 px. Les
+ * 1/4000 rad par pixel, que l'inertie de Babylon.js (0,9) porte à dix fois plus, soit 0,30 rad pour 120 px à une
+ * cadence d'images régulière. Une image plus longue que celles qui la suivent, ou l'inverse, change ce total
+ * (cameraMovement.js) : dans la CI, à la souris, 0,20 à 0,29 rad pour 120 px (étape « AF-S, zone L et AF-C »). Les
  * contrôles qui amènent l'appareil à une orientation répètent leurs glissés jusqu'à elle (suivi du chien, inclinaison
  * de l'étape « AF-S, zone L et AF-C ») ; celui d'après la rafale n'en fait qu'un (contrôle final de la version 0.4.19,
  * C1).
@@ -4253,8 +4255,8 @@ async function runProfile(browser, name, base, say, report) {
           const box = await page.locator("#frame").boundingBox();
           // Glissés vers la droite (lacet croissant) ou vers la gauche, de longueur proportionnelle à l'écart qui reste
           // jusqu'au milieu de la fenêtre : 400 px par radian, au moins 8 px (au-delà du seuil d'un toucher, 6 px), au
-          // plus 120 px : c'est l'inverse de ce qu'un glissé tourne, au doigt comme à la souris (0,30 rad pour 120 px :
-          // gestures, plus haut).
+          // plus 120 px : c'est l'inverse de ce qu'un glissé tourne, au doigt comme à la souris (0,30 rad au plus pour
+          // 120 px, d'ordinaire : gestures, plus haut).
           const turnTo = async (low, high) => {
             let current = await readYaw();
             for (let i = 0; i < 30 && Number.isFinite(current) && !(current >= low && current <= high); i++) {
@@ -4382,7 +4384,7 @@ async function runProfile(browser, name, base, say, report) {
         // (version 0.4.19 : jusque-là non lue, l'inertie de Babylon.js la laissant varier, et la zone visait tantôt un
         // sujet, tantôt le fond). Glissés de 150 px vers le haut, comme avant, jusqu'à un tangage d'au moins 0,55 rad
         // vers le haut (butée à 0,7 rad, app/src/scene.ts), vingt au plus : depuis le départ (0,060 rad vers le bas),
-        // deux suffisent d'ordinaire (0,375 rad chacun : gestures, plus haut).
+        // deux ou trois suffisent d'ordinaire (0,375 rad chacun, moins dans la CI : gestures, plus haut).
         const pitchBefore = (await settledPose()).pitch;
         let tilt = { pitch: pitchBefore, turning: 0 };
         let tiltDrags = 0;
@@ -4719,10 +4721,11 @@ async function runProfile(browser, name, base, say, report) {
         await page.check('#release-dialog input[name="release"][value="single"]');
         await page.click("#release-close");
         // Viseur de nouveau commandé après les calculs (relecture de la version 0.3.63, constat C-2) : après la rafale,
-        // plusieurs calculs de suite, un glissé de 120 px sur le viseur, relâché, doit tourner l'appareil de 0,30 rad
-        // (gestures, plus haut), lu sur la vue de dessus (dépliée le temps du contrôle sur les petits écrans) : autant
-        // au doigt qu'à la souris, une fois l'élan éteint (issue #310 ; 0,06 rad au doigt avant elle). L'orientation est
-        // d'abord relue toutes les 250 ms, 10 s au plus, jusqu'au début de la rotation : une image peut être lente.
+        // plusieurs calculs de suite, un glissé de 120 px sur le viseur, relâché, doit tourner l'appareil de 0,15 à
+        // 0,40 rad, lu sur la vue de dessus (dépliée le temps du contrôle sur les petits écrans), une fois l'élan éteint :
+        // 0,30 rad à une cadence régulière, moins dans la CI (gestures, plus haut), au doigt comme à la souris (issue
+        // #310 ; 0,06 à 0,07 rad au doigt avant elle) ; la valeur exacte est essayée par app/tests/cameraInputs.test.ts.
+        // L'orientation est d'abord relue toutes les 250 ms, 10 s au plus, jusqu'au début de la rotation : une image peut être lente.
         const dragBox = await page.locator("#frame").boundingBox();
         const dx = dragBox.x + dragBox.width / 2;
         const dy = dragBox.y + dragBox.height / 2;
@@ -4744,7 +4747,7 @@ async function runProfile(browser, name, base, say, report) {
         if (topCollapsed) await page.click("#top-view-toggle");
         check(
           "après la rafale : un glissé sur le viseur tourne l'appareil, au doigt comme à la souris (commandes rattachées après le calcul)",
-          Math.abs(yawDragged - yawRest - 0.3) < 0.02,
+          yawDragged - yawRest > 0.15 && yawDragged - yawRest < 0.4,
           `glissé de 120 px sur le viseur ; orientation de l'appareil (vue de dessus) : ${yawRest.toFixed(5)} rad avant, ${yawDragged.toFixed(5)} rad après, écart de ${(yawDragged - yawRest).toFixed(5)} rad`,
         );
       },
