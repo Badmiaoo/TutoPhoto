@@ -12,7 +12,7 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
-## [1.3.13] - 2026-12-28
+## [1.3.14] - 2026-12-28
 
 Les exercices d'EXP-01, EXP-11, MES-06 et MES-07 donnent maintenant des chiffres mesurés avec le boîtier du simulateur, l'EOS R50, et non plus avec le Nikon Z 6 retiré en 1.0.125 (issue #431). Leurs conclusions tiennent. Mesuré dans le site construit : Chromium en rendu logiciel, fenêtre de 1280 × 800 px, ni Safari ni un vrai téléphone.
 
@@ -22,6 +22,22 @@ Les exercices d'EXP-01, EXP-11, MES-06 et MES-07 donnent maintenant des chiffres
 - Fiches EXP-01 et EXP-08 : le point à toucher est tout en bas du cadre, entre Dennis et Sophia. Au milieu, l'ombre de Sophia, qui est animée, passait par moments : au même point et aux mêmes réglages, l'indicateur allait de 54:1 à 105:1. EXP-08 donne 122:1 puis 30:1 au nouveau point, au lieu de 54:1 et 12:1.
 - Fiches EXP-11, MES-06 et MES-07 : parts de pixels à la valeur maximale, mesurées à cinq instants de la scène, de 1,5 à 1,8 % à −0,2 IL au lieu de 0,7 ou 0,8 %. EXP-11 ne dit plus que le point visé est toujours écrêté à f/4.
 - `docs/camera-physique.md` : renvoie à ces fiches au lieu de recopier les mesures de l'ancien boîtier.
+
+## [1.3.13] - 2026-12-28
+
+Sur une photo calculée, un sujet à la fois flou et en mouvement est maintenant flouté par toute l'ouverture, d'un bout à l'autre de sa traînée (issue #309). Chaque rendu de la photo voit la scène d'un point du disque d'ouverture, à un instant de la pose ; ces instants suivaient la direction des points, et chaque partie de la traînée n'était floutée que par un côté du disque. Contrôlé par calcul, pour chaque nombre de rendus de 16 à 256 ; l'effet n'a pas été mesuré sur une photo, ni regardé sur un vrai téléphone. La photo complète d'une scène immobile, prise sur trépied, garde la même image, à l'arrondi près.
+
+### Corrigé
+
+- Instants des rendus (`sampleInstants`, `app/src/camera/optics.ts`) : le rang de i × 207 modulo 1250 parmi les places, au lieu d'un pas proche de 0,618 × M, lié à l'angle d'or de la spirale des places. Par huitième de la pose, le plus grand vide du disque vaut en moyenne 1,21 fois au plus celui d'autant de places régulières, à partir de 64 rendus ; il allait jusqu'à 3,57 fois. La résultante des directions, celle que l'issue mesure, y est de 0,17 au plus, contre 0,98. De 16 à 63 rendus, par quart de la pose, cette résultante et celle des directions doublées sont de 0,35 au plus.
+
+### Ajouté
+
+- Un test rapide de cette répartition, qui échoue avec les anciens instants.
+
+### Modifié
+
+- Photo arrêtée par le plafond de 5 s : ses rendus tiennent les mêmes seuils de répartition qu'avant, dont les valeurs mesurées sont refaites dans `docs/camera-physique.md`.
 
 ## [1.3.12] - 2026-12-28
 
@@ -6692,6 +6708,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.3.14]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.3.13...v1.3.14
 [1.3.13]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.3.12...v1.3.13
 [1.3.12]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.3.11...v1.3.12
 [1.3.11]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.3.10...v1.3.11
