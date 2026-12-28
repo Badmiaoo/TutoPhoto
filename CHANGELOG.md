@@ -12,6 +12,15 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.3.3] - 2026-12-28
+
+L'exercice du mode manuel (fiche BOI-09) fait maintenant figer le chien à une vitesse qui le fige vraiment dans TutoPhoto, 1/1250 s au lieu de 1/800 s (issue #420). Vérifié : chaque valeur citée lue dans le simulateur construit (Chromium, rendu logiciel ; ni Safari ni un vrai téléphone).
+
+### Corrigé
+
+- Fiche BOI-09 : 1/800 s était la valeur d'un capteur plein format. Au 50 mm, l'indicateur d'équilibre y donne une traînée de 1,6 px, 1,3 fois la limite ; à 1/1250 s, comme dans MVT-01 et SIT-06, il dit « net, traînée sous la limite (1,0 px sur la photo) ».
+- L'exercice part de f/6.3 et 1/160 s, et non plus de f/8 et 1/100 s : même exposition (−0,2 IL), et le passage à 1/1250 s coûte toujours trois IL justes, rattrapés à f/2.2, à ISO 800, ou par l'ISO auto. De f/8 et 1/100 s, l'écart serait de 3,7 IL. La focale, 50 mm, est maintenant dite.
+
 ## [1.3.2] - 2026-12-28
 
 En AF-S, l'indicateur d'équilibre ne vise plus l'ancien œil ou visage quand on quitte la zone automatique sans toucher le viseur (issue #311). Vérifié : un contrôle nouveau de la routine, en échec avant la correction, réussi après sur les quatre profils (Chromium ; ni Safari ni un vrai téléphone).
@@ -6539,6 +6548,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.3.3]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.3.2...v1.3.3
 [1.3.2]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.3.1...v1.3.2
 [1.3.1]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.3.0...v1.3.1
 [1.3.0]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.2.11...v1.3.0
