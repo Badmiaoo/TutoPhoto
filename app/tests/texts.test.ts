@@ -92,6 +92,15 @@ test("noise: the screen says what is approximate wherever it shows it, whatever 
   setNameBrand("canon");
 });
 
+test("the screen says how the viewfinder approximates a blurred foreground, and that there is no flash, whatever the brand (issue #324)", () => {
+  for (const brand of ["canon", "nikon", "sony"] as const) {
+    setNameBrand(brand);
+    assert.match(t("previewNote"), /La profondeur de champ du viseur est approchée\u00a0: le bord d'un premier plan flou y est trop franc, .* les très grands flous y sont plus petits que sur la photo\./, brand);
+    assert.match(t("exposureNote"), /Non simulés\u00a0: le flash, le mode\u00a0P, /, brand);
+  }
+  setNameBrand("canon");
+});
+
 test("no WebGL: the message says what to do (issue #290)", () => {
   assert.equal(
     t("noWebgl"),

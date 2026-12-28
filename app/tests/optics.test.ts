@@ -500,6 +500,39 @@ test("disque de l'œil élargi de S / (S − f) : au bord du disque, un point à
   }
 });
 
+// A blurred foreground laps over what is in focus behind it (issue #324): from the pixel of a point of the plane in focus,
+// the lens sees the foreground through a part of its disk only. For a straight edge, at u radii of blur outside its
+// outline (negative inside), that part is the segment of a circle s(u) = (acos u − u √(1 − u²)) / π: 1/2 on the outline,
+// 0 beyond one radius, 1 as far inside.
+test("blurred foreground: the share of the renders where it hides the point in focus is that of the lens disk", () => {
+  const segment = (u: number) => (u >= 1 ? 0 : u <= -1 ? 1 : (Math.acos(u) - u * Math.sqrt(1 - u * u)) / Math.PI);
+  const fullOrder = sampleOrder(MAX_SAMPLES, instantStride(MAX_SAMPLES));
+  // Tolerance: the share moves by steps of one render. The widest gap to s(u), measured over every direction of the edge
+  // and rounded up: 0.018 with 256 renders, 0.045 with a photo stopped at 97, 0.142 with 16.
+  for (const [focal, n, focus, depth, samples, order, tolerance] of [
+    [135, apertureValue(0), 500, 6.5, 256, fullOrder, 0.02],
+    [135, apertureValue(0), 500, 6.5, 256, fullOrder.slice(0, 97), 0.05],
+    [50, 2, 1, 0.5, 256, fullOrder, 0.02],
+    [24, 2.8, 3.1, 1.6, 16, sampleOrder(16, instantStride(16)), 0.15],
+  ] as const) {
+    const projection = Matrix.PerspectiveFovLH(fieldOfView(BODY.sensorHeightMm, focal), BODY.sensorWidthMm / BODY.sensorHeightMm, 0.05, 1000);
+    const eyeRadius = eyeDiskRadiusM(focal, n, focus);
+    // Radius of the blur, in units of x_ndc (half the width of the sensor).
+    const blurRadius = cocAt(cocAtInfinityMm(focal, n, focus), focus, depth) / 2 / (BODY.sensorWidthMm / 2);
+    const outline = Vector3.TransformCoordinates(new Vector3(0, 0, depth), projection).x;
+    for (const u of [-1.05, -0.5, 0, 0.25, 0.5, 0.75, 1.05]) {
+      // The foreground is on the right of its edge; the pixel, fixed, is u radii on the left.
+      const pixel = outline - u * blurRadius;
+      const hidden = order.filter((i) => {
+        const eye = eyeOffset(i, samples, eyeRadius);
+        const shifted = Matrix.FromArray(shiftedProjection(projection.asArray(), eye.x, eye.y, focus));
+        return Vector3.TransformCoordinates(new Vector3(-eye.x, -eye.y, depth), shifted).x <= pixel;
+      }).length;
+      assertClose(hidden / order.length, segment(u), tolerance, `${focal} mm, f/${n.toFixed(2)}, ${order.length} renders, ${u} radii from the edge`);
+    }
+  }
+});
+
 test("places de l'œil : rayon × √((i + 0,5) / M) à i × angle d'or ; chaque place vaut la même surface du disque", () => {
   for (const samples of [16, 17, 46, 256]) {
     let inner = 0;
