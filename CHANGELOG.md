@@ -12,6 +12,28 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.3.8] - 2026-12-28
+
+La photo rend comme le veut l'optique le flou d'un premier plan qui déborde sur un sujet net : c'est maintenant mesuré (issue #324). Le simulateur dit ce que le viseur, lui, a d'approché, et que le flash n'est pas simulé. Les images calculées ne changent pas. Vérifié : deux tests rapides nouveaux, et une mesure sur le site construit, dans Chromium en rendu logiciel, ni dans Safari ni sur un vrai téléphone.
+
+### Ajouté
+
+- Un test rapide compare la part du sujet que cache un premier plan flou, d'après les rendus de la photo, à celle que donne le disque de l'objectif.
+- `docs/camera-physique.md`, « Premier plan qui déborde » : la mesure, au 135 mm à f/1.4. La photo suit la théorie à environ 0,01 près, là où le bord du premier plan est rectiligne ; dans le viseur, le premier plan cache trop : à un quart de rayon de flou en dehors de son bord, 0,53 à 0,56 au 85 mm, pour 0,34 en théorie.
+
+### Modifié
+
+- Fenêtre « Aperçu » : la note dit que, dans le viseur, un premier plan flou reste presque opaque jusqu'à son bord devant un sujet net, et que les très grands flous sont plus petits que sur la photo.
+- Fenêtre « Exposition » : le flash est dans la liste de ce qui n'est pas simulé, pour les noms des trois marques.
+
+### Corrigé
+
+- `docs/camera-physique.md` : elle disait la photo « exacte », et qu'aucun objet du parc n'est plus proche que le sol en bas du cadre (défaut du viseur : issue #424).
+
+### Retiré
+
+- Le `todo` du domaine MAP (`data/referentiel/map.yaml`), que cette mesure règle.
+
 ## [1.3.7] - 2026-12-28
 
 L'exercice du mode manuel (fiche BOI-09) fait maintenant figer le chien à une vitesse qui le fige vraiment dans TutoPhoto, 1/1250 s au lieu de 1/800 s (issue #420). Vérifié : chaque valeur citée lue dans le simulateur construit (Chromium, rendu logiciel ; ni Safari ni un vrai téléphone).
@@ -6604,6 +6626,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.3.8]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.3.7...v1.3.8
 [1.3.7]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.3.6...v1.3.7
 [1.3.6]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.3.5...v1.3.6
 [1.3.5]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.3.4...v1.3.5

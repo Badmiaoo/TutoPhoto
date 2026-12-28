@@ -1,6 +1,7 @@
 // Profondeur de champ approchée dans le viseur. Décision de Julien du 9 novembre 2026 (option B) : flou en
 // disque de taille physique, écrit pour TutoPhoto, à la place de l'effet de Babylon.js ; la photo, elle,
-// reste calculée exactement par accumulation (camera/photo.ts).
+// est calculée par accumulation de rendus (camera/photo.ts). Ce que ce flou a d'approché au bord d'un premier plan :
+// docs/camera-physique.md, « Profondeur de champ du viseur », Limites.
 //
 // - Diamètre du cercle de confusion, en pixels du canevas, avec la formule de la photo :
 //   c = (f / N) × f / (S − f) × |D − S| / D, multiplié par les pixels du canevas par mm de capteur (loupe
