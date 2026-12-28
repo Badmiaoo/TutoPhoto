@@ -507,7 +507,7 @@ test("blurred foreground: the share of the renders where it hides the point in f
   const segment = (u: number) => (u >= 1 ? 0 : u <= -1 ? 1 : (Math.acos(u) - u * Math.sqrt(1 - u * u)) / Math.PI);
   const fullOrder = sampleOrder(MAX_SAMPLES);
   // Tolerance: the share moves by steps of one render. The widest gap to s(u), measured over every direction of the edge
-  // and rounded up: 0.018 with 256 renders, 0.051 with a photo stopped at 97, 0.142 with 16.
+  // and rounded up: 0.018 with 256 renders, 0.045 with a photo stopped at 97, 0.142 with 16.
   for (const [focal, n, focus, depth, samples, order, tolerance] of [
     [135, apertureValue(0), 500, 6.5, 256, fullOrder, 0.02],
     [135, apertureValue(0), 500, 6.5, 256, fullOrder.slice(0, 97), 0.05],
@@ -550,10 +550,10 @@ test("places de l'œil : rayon × √((i + 0,5) / M) à i × angle d'or ; chaque
   }
 });
 
-test("instants: each place takes one of M equal slices of the exposure, at its middle, in the order of i × 111 modulo 500", () => {
-  // M = 16: i × 111 modulo 500 is 0, 111, 222, 333, 444, 55, 166, 277, 388, 499, 110, 221, 332, 443, 54, 165, for i from
-  // 0 to 15; its ranks, worked out by hand:
-  const ranks = [0, 4, 8, 11, 14, 2, 6, 9, 12, 15, 3, 7, 10, 13, 1, 5];
+test("instants: each place takes one of M equal slices of the exposure, at its middle, in the order of i × 207 modulo 1250", () => {
+  // M = 16: i × 207 modulo 1250 is 0, 207, 414, 621, 828, 1035, 1242, 199, 406, 613, 820, 1027, 1234, 191, 398, 605, for
+  // i from 0 to 15; its ranks, worked out by hand:
+  const ranks = [0, 3, 6, 9, 11, 13, 15, 2, 5, 8, 10, 12, 14, 1, 4, 7];
   assert.deepEqual(sampleInstants(16), ranks.map((rank) => (rank + 0.5) / 16));
   for (let samples = MIN_SAMPLES; samples <= MAX_SAMPLES; samples++) {
     const sorted = sampleInstants(samples).sort((a, b) => a - b);
@@ -587,47 +587,33 @@ const REGULAR_COVER = [0];
 for (let k = 1; k <= MAX_SAMPLES; k++) REGULAR_COVER.push(covering(Array.from({ length: k }, (_, i) => eyeOffset(i, k, 1)))[k - 1]);
 
 // A subject both blurred and moving (issue #309): each part of its trail is seen during one part of the exposure, and its
-// blur has the shape of the places used then. Over 8 slices of M // 8 consecutive instants, on average:
-// - the mean of the unit vectors of the directions of the places, and of their doubled angles, which sees two opposite
-//   sides that cancel out in the first: at most 0.35 (directions drawn at random: 0.15 to 0.33);
-// - the covering radius of the places, over that of as many regular places: at most 1.25 (20 random permutations of the
-//   instants, worst one for each M: 1.40 to 1.89), which also sees an arm of a spiral.
-// Below 64 renders, a slice holds too few places: the correlation of the place with the instant stands in for them.
-test("render pairs: at any moment of the exposure, the eye covers the whole lens disk", () => {
+// blur has the shape of the places used then. The exposure is cut into 8 slices of M // 8 consecutive instants, or into 4
+// slices of M // 4 below 64 renders, where an eighth holds too few places. On average over the slices:
+// - the mean of the unit vectors of the directions of the places, and of their doubled angles, which sees the places
+//   gathered around one diameter, whose two sides cancel out in the first: at most 0.35. Random permutations of the
+//   instants give, for the larger of the two, a median from 0.46 with 16 renders to 0.23 with 63;
+// - from 64 renders, the covering radius of the places, over that of as many regular places: at most 1.25 (20 random
+//   permutations, worst one for each M: 1.40 to 1.89), which also sees an arm of a spiral.
+test("render pairs: at any moment of the exposure, the places of the eye are spread over the whole lens disk", () => {
   const failures: string[] = [];
   for (let samples = MIN_SAMPLES; samples <= MAX_SAMPLES; samples++) {
     const instants = sampleInstants(samples);
     const byInstant = Array.from({ length: samples }, (_, i) => i).sort((a, b) => instants[a] - instants[b]);
     const places = byInstant.map((i) => eyeOffset(i, samples, 1));
-    const expect = (name: string, value: number, limit: number) => {
+    const parts = samples < 64 ? 4 : 8;
+    const size = Math.floor(samples / parts);
+    const slices = Array.from({ length: parts }, (_, q) => places.slice(q * size, (q + 1) * size));
+    const expect = (name: string, limit: number, measure: (slice: { x: number; y: number }[]) => number) => {
+      const value = slices.reduce((sum, slice) => sum + measure(slice), 0) / parts;
       if (!(value <= limit)) failures.push(`${samples} renders: ${name} ${value.toFixed(3)}, over ${limit}`);
     };
-    if (samples < 64) {
-      let xt = 0;
-      let yt = 0;
-      let rr = 0;
-      let tt = 0;
-      places.forEach((place, j) => {
-        const t = (j + 0.5) / samples - 0.5;
-        xt += place.x * t;
-        yt += place.y * t;
-        rr += (place.x ** 2 + place.y ** 2) / 2;
-        tt += t * t;
-      });
-      expect("correlation", Math.hypot(xt, yt) / Math.sqrt(rr * tt), 0.35);
-      continue;
-    }
-    const size = Math.floor(samples / 8);
-    const slices = Array.from({ length: 8 }, (_, q) => places.slice(q * size, (q + 1) * size));
-    const mean = (measure: (slice: { x: number; y: number }[]) => number) => slices.reduce((sum, slice) => sum + measure(slice), 0) / 8;
     for (const [turns, name] of [[1, "direction"], [2, "doubled direction"]] as const) {
-      const resultant = mean((slice) => {
+      expect(name, 0.35, (slice) => {
         const angles = slice.map((place) => turns * Math.atan2(place.y, place.x));
         return Math.hypot(angles.reduce((sum, a) => sum + Math.cos(a), 0), angles.reduce((sum, a) => sum + Math.sin(a), 0)) / size;
       });
-      expect(name, resultant, 0.35);
     }
-    expect("covering radius", mean((slice) => covering(slice)[size - 1] / REGULAR_COVER[size]), 1.25);
+    if (samples >= 64) expect("covering radius", 1.25, (slice) => covering(slice)[size - 1] / REGULAR_COVER[size]);
   }
   assert.deepEqual(failures.slice(0, 12), [], `${failures.length} measures over their limit`);
 });
@@ -635,21 +621,20 @@ test("render pairs: at any moment of the exposure, the eye covers the whole lens
 // Ordre des rendus (constat PHY-21 de l'audit, Sujet 39, version 0.4.8). Pour chaque nombre de rendus prévu M, de 16 à
 // 256, et chaque nombre de rendus faits k, de 16 à M, les k premiers rendus de l'ordre doivent être répartis comme
 // l'ensemble des paires. Le plafond de temps peut arrêter le calcul après n'importe quel rendu ; en dessous de 16 rendus
-// faits, rien n'est contrôlé : de 2 à 15, le rayon quadratique moyen va de 0,693 à 1,067 fois celui de toutes les places, et un seul rendu, la paire 0, n'a aucun flou de mise au
+// faits, rien n'est contrôlé : de 2 à 15, le rayon quadratique moyen va de 0,655 à 1,070 fois celui de toutes les places, et un seul rendu, la paire 0, n'a aucun flou de mise au
 // point, comme avant cette version. Critères :
 // - rayon quadratique moyen des places : de 0,95 à 1,04 fois celui de toutes les places (√0,5 fois le rayon du disque) ;
-//   il donne la taille du flou ; mesuré, de 0,960 à 1,028 ;
-// - centre des places à moins de 0,08 rayon du centre du disque (mesuré : 0,0751 au plus, à k = 16) ;
+//   il donne la taille du flou ; mesuré, de 0,957 à 1,025 ;
+// - centre des places à moins de 0,08 rayon du centre du disque (mesuré : 0,0756 au plus) ;
 // - rayon de couverture du disque (distance du point du disque le plus loin de toute place) au plus 1,75 fois celui de
 //   k places sur la spirale de la photo (eyeOffset avec M = k), calculé sur une grille de pas 0,025 et 400 points du
-//   bord : mesuré, 1,69 fois au plus ; la contre-vérification du constat tenait pour mal réparti un vide plus de 2 fois
+//   bord : mesuré, 1,68 fois au plus ; la contre-vérification du constat tenait pour mal réparti un vide plus de 2 fois
 //   celui d'une répartition régulière ;
 // - plus grand intervalle de la pose sans instant, bords compris, au plus 4 fois 1 / k (critère de la
-//   contre-vérification ; mesuré : 3,92 fois au plus) ;
+//   contre-vérification ; mesuré : 3,91 fois au plus) ;
 // - pose couverte, du premier au dernier instant, au moins 90 % de celle de k instants réguliers (critère de la
-//   contre-vérification ; mesuré : 94 %) ;
-// - corrélation entre le carré du rayon et l'instant, en valeur absolue, au plus 0,5 (mesuré : 0,49 au plus, à
-//   k = 16).
+//   contre-vérification ; mesuré : 95 %) ;
+// - corrélation entre le carré du rayon et l'instant, en valeur absolue, au plus 0,5 (mesuré : 0,46 au plus).
 // Avec l'ordre des indices, les k premiers rendus couvrent le disque de rayon √(k / M) : à k = M / 4, rayon quadratique
 // moyen de 0,5 fois celui de toutes les places, le flou d'une ouverture fermée de deux diaphragmes.
 test("ordre des rendus : une photo arrêtée après k rendus garde des places et des instants répartis comme toutes les paires", () => {

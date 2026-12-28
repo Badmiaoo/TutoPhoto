@@ -14,11 +14,11 @@ Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré
 
 ## [1.3.13] - 2026-12-28
 
-Sur une photo calculée, un sujet à la fois flou et en mouvement est maintenant flouté par toute l'ouverture, d'un bout à l'autre de sa traînée (issue #309). Chaque rendu de la photo voit la scène d'un point du disque d'ouverture, à un instant de la pose ; ces instants suivaient la direction des points, et chaque partie de la traînée n'était floutée que par un côté du disque. Contrôlé par calcul, pour chaque nombre de rendus de 16 à 256 ; l'effet n'a pas été mesuré sur une photo, ni regardé sur un vrai téléphone. Une scène immobile, prise sur trépied, garde la même image, à l'arrondi près.
+Sur une photo calculée, un sujet à la fois flou et en mouvement est maintenant flouté par toute l'ouverture, d'un bout à l'autre de sa traînée (issue #309). Chaque rendu de la photo voit la scène d'un point du disque d'ouverture, à un instant de la pose ; ces instants suivaient la direction des points, et chaque partie de la traînée n'était floutée que par un côté du disque. Contrôlé par calcul, pour chaque nombre de rendus de 16 à 256 ; l'effet n'a pas été mesuré sur une photo, ni regardé sur un vrai téléphone. La photo complète d'une scène immobile, prise sur trépied, garde la même image, à l'arrondi près.
 
 ### Corrigé
 
-- Instants des rendus (`sampleInstants`, `app/src/camera/optics.ts`) : le rang de i × 111 modulo 500 parmi les places, au lieu d'un pas proche de 0,618 × M, lié à l'angle d'or de la spirale des places. Par huitième de la pose, le plus grand vide du disque vaut en moyenne 1,17 fois au plus celui d'autant de places régulières ; il allait jusqu'à 3,57 fois. La résultante des directions, celle que l'issue mesure, est de 0,16 au plus, contre 0,98.
+- Instants des rendus (`sampleInstants`, `app/src/camera/optics.ts`) : le rang de i × 207 modulo 1250 parmi les places, au lieu d'un pas proche de 0,618 × M, lié à l'angle d'or de la spirale des places. Par huitième de la pose, le plus grand vide du disque vaut en moyenne 1,21 fois au plus celui d'autant de places régulières, à partir de 64 rendus ; il allait jusqu'à 3,57 fois. La résultante des directions, celle que l'issue mesure, y est de 0,17 au plus, contre 0,98. De 16 à 63 rendus, par quart de la pose, cette résultante et celle des directions doublées sont de 0,35 au plus.
 
 ### Ajouté
 

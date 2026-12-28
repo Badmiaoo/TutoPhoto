@@ -339,16 +339,17 @@ export function shiftedProjection(projection: ArrayLike<number>, dx: number, dy:
 }
 
 /** Step of the sequence that spreads the instants: STEP / PERIOD of a turn from one place to the next. */
-const INSTANT_STEP = 111;
+const INSTANT_STEP = 207;
 /** Above MAX_SAMPLES, and coprime with the step: no two places of a photo share a value of the sequence. */
-const INSTANT_PERIOD = 500;
+const INSTANT_PERIOD = 1250;
 
 /**
  * Instant of each place on the disk (same index as eyeOffset), as a share of the exposure from 0 to 1: the middle of one
- * of M equal slices, each taken once. The slice is the rank of (i × 111) modulo 500 among the M places. The step is
- * chosen by trials so that, at any moment of the exposure, the places cover the whole disk: one close to a simple
- * relation with the golden angle ties the instant to the direction of the place, and a subject both blurred and moving
- * is then blurred by one side of the lens at a time (issue #309, app/tests/optics.test.ts).
+ * of M equal slices, each taken once. The slice is the rank of (i × 207) modulo 1250 among the M places. The step is
+ * chosen by trials so that, at any moment of the exposure, the places are spread over the whole disk: one close to a
+ * simple relation with the golden angle, or with its double, ties the instant to the direction of the place or to its
+ * axis, and a subject both blurred and moving is then blurred by a part of the lens at a time (issue #309,
+ * app/tests/optics.test.ts).
  */
 export function sampleInstants(samples: number): number[] {
   const value = (i: number) => (i * INSTANT_STEP) % INSTANT_PERIOD;
