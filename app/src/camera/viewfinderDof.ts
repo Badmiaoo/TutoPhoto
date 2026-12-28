@@ -6,7 +6,7 @@
 // - Diamètre du cercle de confusion, en pixels du canevas, avec la formule de la photo :
 //   c = (f / N) × f / (S − f) × |D − S| / D, multiplié par les pixels du canevas par mm de capteur (loupe
 //   comprise) (camera/optics.ts, cocAtInfinityMm et cocAt ; écrite aussi en GLSL, blurRadius). Le rayon est plafonné
-//   à MAX_BLUR_RADIUS_PX.
+//   à MAX_BLUR_RADIUS_PX (camera/viewfinderBlur.ts).
 // - Flou par « scatter-as-gather » en une passe, d'après Dennis Gustafsson, « Bokeh depth of field in a
 //   single pass » (4 mai 2018), lu dans sa reproduction par l'exemple 45-bokeh de bgfx
 //   [gustafsson-bokeh-single-pass, bgfx-bokeh-example] : échantillons en spirale (angle d'or), chacun compté
@@ -19,9 +19,9 @@
 //   cache. All rights reserved. » et renvoient à la licence de bgfx, BSD à 2 clauses (« Copyright 2010-2026 Branimir
 //   Karadzic »). Son texte est dans LICENSES/bgfx-LICENSE.txt, recopié dans le site construit
 //   (licences/bgfx-LICENSE.txt) [bgfx-license] (version 0.4.14, constat PHY-19 de l'audit, décision D13).
-// - La spirale s'arrête au plus grand flou présent dans l'image : celui d'un point à l'infini (le fond) ou
-//   celui du sol en bas du cadre, s'il est plus grand. Aux réglages courants, le flou est minuscule et le
-//   calcul presque gratuit.
+// - The spiral stops at the largest blur in the image: that of a point at infinity (the backdrop), of the ground at the
+//   bottom of the frame, or of the nearest object shown, by its bounding box (camera/viewfinderBlur.ts, issue #424).
+//   Where no blur would be seen, it takes no sample.
 // - Carte de profondeur et distance de mise au point fournies par l'autofocus du viseur (camera/autofocus.ts),
 //   en AF ponctuel ou continu.
 // - Les post-traitements ne sont attachés à la caméra qu'une fois compilés (voir camera/noise.ts).
@@ -33,19 +33,11 @@ import { ShaderStore } from "@babylonjs/core/Engines/shaderStore";
 import { Vector3 } from "@babylonjs/core/Maths/math.vector";
 import { PostProcess } from "@babylonjs/core/PostProcesses/postProcess";
 import { PassPostProcess } from "@babylonjs/core/PostProcesses/passPostProcess";
-import { cocAt, cocAtInfinityMm, groundDepth, minFocusDistanceM, type GroundInfo } from "./optics";
+import type { AbstractMesh } from "@babylonjs/core/Meshes/abstractMesh";
+import { cocAtInfinityMm, groundDepth, minFocusDistanceM, type GroundInfo } from "./optics";
+import { largestBlurPx, nearestCornerDepth, RESAMPLING_VARIANCE, spiral } from "./viewfinderBlur";
 import type { Autofocus } from "./autofocus";
 
-/** Rayon maximal du flou, en pixels du canevas (diamètre de 64 px). */
-export const MAX_BLUR_RADIUS_PX = 32;
-/**
- * Pas de la spirale d'échantillons, en pixels de la passe à mi-résolution. Une spirale de rayon R et de pas p
- * compte environ R² / (2p) échantillons : au plus 0,75 (environ 170 échantillons au plafond), et moins pour
- * les petits flous, afin d'en garder au moins MIN_SAMPLES. Avec trop peu d'échantillons, le flou montrait un
- * grain visible sur les petits écrans (9 novembre 2026).
- */
-const RADIUS_STEP = 0.75;
-const MIN_SAMPLES = 64;
 const COMPILE_TIMEOUT_MS = 20000;
 
 const BLUR_SHADER = "viseurPdcFlou";
@@ -61,7 +53,7 @@ uniform float maxRadius;
 // (variance (2² − 1) / 12 = 0,25 pixel² du canevas par axe) et agrandissement bilinéaire final (2² / 6 ≈ 0,67).
 // Un disque de diamètre D ayant une variance D² / 16 par axe, on réduit le disque calculé pour que la somme
 // donne le diamètre voulu : r² − 0,92 en rayon de la passe à mi-résolution (r = D / 4).
-const float RESAMPLING_VARIANCE = 0.92;
+const float RESAMPLING_VARIANCE = ${RESAMPLING_VARIANCE};
 float blurRadius(vec2 uv) {
   float z = max(texture2D(depthSampler, uv).r, 0.001);
   float r = clamp(0.5 * cocScale * (z - focusDistance) / z, -maxRadius, maxRadius);
@@ -88,8 +80,8 @@ void main(void) {
   float sizes = 0.0;
   float counted = 0.0;
   float radius = radiusStep;
-  // Même spirale pour tous les pixels : avec au moins 64 échantillons, une rotation propre à chaque pixel
-  // n'est plus nécessaire, et elle laissait un grain à l'échelle du pixel.
+  // The same spiral for every pixel: with the samples that spiral() keeps (camera/viewfinderBlur.ts), a rotation of its
+  // own for each pixel is not needed, and it left a grain at the scale of the pixel.
   float theta = 0.0;
   for (int i = 0; i < 400; i++) {
     if (radius >= maxRadius) break;
@@ -145,11 +137,15 @@ export class ViewfinderDepthOfField {
   /** Rayon maximal du flou pour l'image en cours, en pixels du canevas (au moins 1). */
   private radiusLimit = 1;
 
-  /** afterAttach : appelé quand l'effet vient d'être attaché, pour remettre le bruit après lui. */
+  /**
+   * objects: the meshes of the models of the scene, a list that grows as they load.
+   * afterAttach : appelé quand l'effet vient d'être attaché, pour remettre le bruit après lui.
+   */
   constructor(
-    scene: Scene,
+    private readonly scene: Scene,
     private readonly camera: Camera,
     private readonly ground: GroundInfo,
+    private readonly objects: readonly AbstractMesh[],
     private readonly autofocus: Autofocus,
     private readonly afterAttach: () => void,
     onFailure: (message: string) => void,
@@ -181,13 +177,13 @@ export class ViewfinderDepthOfField {
     // Passe à mi-résolution : distances en pixels de cette passe, soit la moitié des pixels du canevas.
     this.blur.onApply = (effect) => {
       const s = this.settings;
-      this.radiusLimit = this.largestRadius();
+      const { radius, step } = spiral(s ? this.largestBlur(s) : 0);
+      this.radiusLimit = radius;
       effect.setTexture("depthSampler", map);
       effect.setFloat("focusDistance", this.focusMeters());
       effect.setFloat("cocScale", s ? this.cocAtInfinity(s) / 2 : 0);
-      const halfRadius = this.radiusLimit / 2;
-      effect.setFloat("maxRadius", halfRadius);
-      effect.setFloat("radiusStep", Math.min(RADIUS_STEP, Math.max(0.01, (halfRadius * halfRadius) / (2 * MIN_SAMPLES))));
+      effect.setFloat("maxRadius", radius / 2);
+      effect.setFloat("radiusStep", step);
       effect.setFloat2("texelSize", 1 / Math.max(1, this.blur.width), 1 / Math.max(1, this.blur.height));
     };
     this.composite.onApply = (effect) => {
@@ -247,24 +243,24 @@ export class ViewfinderDepthOfField {
   }
 
   /**
-   * Plus grand rayon de flou présent dans l'image, en pixels du canevas, plafonné à MAX_BLUR_RADIUS_PX : celui
-   * d'un point à l'infini, ou celui du sol en bas du canevas (au centre et aux coins), s'il est plus proche
-   * que la moitié de la distance de mise au point.
+   * Largest diameter of blur in the image, in pixels of the canvas: that of a point at infinity, of the ground at the
+   * bottom of the canvas (centre and corners), or of the nearest object in view. An object counts from the nearest corner
+   * of its box, that of the rest pose for an animated character: the blur is then at least the object's, but for a limb
+   * that leaves the box.
    */
-  private largestRadius(): number {
-    const s = this.settings;
-    if (!s) return 1;
-    const S = this.focusMeters();
-    const infinity = this.cocAtInfinity(s);
-    let largest = infinity;
-    const upInCamera = Vector3.TransformNormal(Vector3.Up(), this.camera.getViewMatrix());
+  private largestBlur(s: DofSettings): number {
+    const view = this.camera.getViewMatrix();
+    const upInCamera = Vector3.TransformNormal(Vector3.Up(), view);
     const projection = this.camera.getProjectionMatrix();
-    for (const x of [0, 0.5, 1]) {
-      const d = groundDepth(projection, upInCamera, this.ground, { x, y: 1 });
-      if (Number.isFinite(d) && d > 0) largest = Math.max(largest, cocAt(infinity, S, d));
-    }
-    // Rayon = demi-diamètre ; un pixel de marge pour la transition entre net et flou.
-    return Math.min(MAX_BLUR_RADIUS_PX, Math.max(1, largest / 2 + 1));
+    const ground = [0, 0.5, 1].map((x) => groundDepth(projection, upInCamera, this.ground, { x, y: 1 }));
+    // Babylon.js draws a mesh as soon as its sphere is in view (CULLINGSTRATEGY_BOUNDINGSPHERE_ONLY, its default): the
+    // box, tighter, leaves out a character who stands beside the frame.
+    const objects = this.objects
+      .filter((mesh) => this.scene.isActiveMesh(mesh))
+      .map((mesh) => mesh.getBoundingInfo().boundingBox)
+      .filter((box) => box.isInFrustum(this.scene.frustumPlanes))
+      .map((box) => nearestCornerDepth(box.vectorsWorld, view.asArray(), this.camera.minZ));
+    return largestBlurPx(this.cocAtInfinity(s), this.focusMeters(), ground, objects);
   }
 
   private sync(): void {

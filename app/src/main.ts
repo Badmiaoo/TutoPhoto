@@ -426,7 +426,7 @@ function startSimulator(engine: Engine): void {
   const fullTextureSize = caps.maxTextureSize;
   const lightTextures = lightTexturesRequested(window.location.search);
   if (lightTextures) caps.maxTextureSize = Math.min(fullTextureSize, LIGHT_TEXTURE_SIZE);
-  const { scene, camera, ready, filesSettled, time, subjects, eye, description, photographer } = createScene(engine, canvas);
+  const { scene, camera, ready, filesSettled, time, subjects, objects, eye, description, photographer } = createScene(engine, canvas);
   if (lightTextures) {
     void filesSettled.then(() => {
       caps.maxTextureSize = fullTextureSize;
@@ -499,6 +499,7 @@ function startSimulator(engine: Engine): void {
     scene,
     camera,
     ground,
+    objects,
     autofocus,
     () => noise.moveToEnd(),
     (message) => report("problemDepthOfField", message),

@@ -12,6 +12,20 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.3.11] - 2026-12-28
+
+Dans le viseur, un premier plan plus proche que le sol en bas du cadre a maintenant la taille de flou que donne la formule de la photo, jusqu'au plafond de 32 px de rayon (issue #424). Au 135 mm à f/1.4, point sur le fond, le groupe était montré bien trop net. Vérifié : cinq tests rapides, et une mesure avant et après sur le site construit, dans Chromium en rendu logiciel, ni dans Safari ni sur un vrai téléphone.
+
+### Modifié
+
+- Aux réglages de départ, le flou du viseur ne prend plus aucun échantillon, puisqu'aucun flou ne s'y verrait ; l'image est la même.
+- Un premier plan très flou coûte plus de calcul : au 135 mm à f/1.4, point sur le fond et groupe dans le champ, 169 échantillons par pixel au lieu de 61. Ce maximum était déjà atteint avec le point sur Sophia.
+
+### Corrigé
+
+- La spirale d'échantillons du viseur s'arrête au flou du point à l'infini, du sol en bas du cadre ou de l'objet le plus proche dans le champ ; les personnages et les objets n'y comptaient pas. À l'orientation de départ, au 135 mm à f/1.4, la borne passe de 10,9 à 32 px ; devant les poubelles, point à 500 m, de 16,6 à 26 px.
+- `docs/camera-physique.md` : la mesure du viseur au 135 mm est refaite (à 0,75 rayon du bord des poubelles, il cache 7 à 9 % du fond, pour 7 % en théorie ; il n'en cachait rien), et le nombre d'échantillons des petits flous, dit « au moins 64 », est de 35 à 65 environ.
+
 ## [1.3.10] - 2026-12-28
 
 La fiche PLA-07 (droit et respect) comble ce qui lui manquait, d'après des textes et des pages officiels (issue #329) : la Belgique, le droit d'auteur au Québec, les bâtiments et les œuvres dans la rue, les musées et la faune en France. Elle dit ce qu'aucun texte officiel lu ne règle encore. Le simulateur ne change pas.
@@ -6651,6 +6665,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.3.11]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.3.10...v1.3.11
 [1.3.10]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.3.9...v1.3.10
 [1.3.9]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.3.8...v1.3.9
 [1.3.8]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.3.7...v1.3.8
