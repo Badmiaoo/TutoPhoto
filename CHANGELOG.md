@@ -12,6 +12,22 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.3.13] - 2026-12-28
+
+Sur une photo calculée, un sujet à la fois flou et en mouvement est maintenant flouté par toute l'ouverture, d'un bout à l'autre de sa traînée (issue #309). Chaque rendu de la photo voit la scène d'un point du disque d'ouverture, à un instant de la pose ; ces instants suivaient la direction des points, et chaque partie de la traînée n'était floutée que par un côté du disque. Contrôlé par calcul, pour chaque nombre de rendus de 16 à 256 ; l'effet n'a pas été mesuré sur une photo, ni regardé sur un vrai téléphone. La photo complète d'une scène immobile, prise sur trépied, garde la même image, à l'arrondi près.
+
+### Corrigé
+
+- Instants des rendus (`sampleInstants`, `app/src/camera/optics.ts`) : le rang de i × 207 modulo 1250 parmi les places, au lieu d'un pas proche de 0,618 × M, lié à l'angle d'or de la spirale des places. Par huitième de la pose, le plus grand vide du disque vaut en moyenne 1,21 fois au plus celui d'autant de places régulières, à partir de 64 rendus ; il allait jusqu'à 3,57 fois. La résultante des directions, celle que l'issue mesure, y est de 0,17 au plus, contre 0,98. De 16 à 63 rendus, par quart de la pose, cette résultante et celle des directions doublées sont de 0,35 au plus.
+
+### Ajouté
+
+- Un test rapide de cette répartition, qui échoue avec les anciens instants.
+
+### Modifié
+
+- Photo arrêtée par le plafond de 5 s : ses rendus tiennent les mêmes seuils de répartition qu'avant, dont les valeurs mesurées sont refaites dans `docs/camera-physique.md`.
+
 ## [1.3.12] - 2026-12-28
 
 La mise au point du viseur n'attend plus l'indicateur d'équilibre (issue #288). Les deux lisaient la carte de profondeur dans une même file, chacune dans une image à elle : un toucher pendant une lecture de l'indicateur attendait une image de plus. Mesuré avant et après, dans Chromium en rendu logiciel, ni dans Safari ni sur un vrai téléphone (essai T11) : au toucher en One-Shot, la distance change au plus tard à la première image, contre la deuxième avant dans près d'un toucher sur deux. Les photos calculées ne changent pas.
@@ -6681,6 +6697,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.3.13]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.3.12...v1.3.13
 [1.3.12]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.3.11...v1.3.12
 [1.3.11]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.3.10...v1.3.11
 [1.3.10]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.3.9...v1.3.10

@@ -66,12 +66,11 @@ import {
   fieldOfView,
   frontalTrailMm,
   groundDepth,
-  instantStride,
   minFocusDistanceM,
   photoSize,
   pixelWindow,
   plannedSamples,
-  sampleInstant,
+  sampleInstants,
   sampleOrder,
   sampleSquare,
   sensorMmToPixels,
@@ -468,11 +467,9 @@ export async function takePhoto(
     const right = camera.getDirection(Axis.X);
     const up = camera.getDirection(Axis.Y);
     const forward = camera.getDirection(Axis.Z);
-    // Permutation des instants, décorrélée du rayon des places sur le disque (pas de leur angle : camera/optics.ts,
-    // instantStride) : pas premier avec planned. Ordre de parcours des paires place-instant : camera/optics.ts,
-    // sampleOrder.
-    const stride = instantStride(planned);
-    const order = sampleOrder(planned, stride);
+    // Instant of each place on the disk, and the order in which the pairs are rendered: camera/optics.ts.
+    const instants = sampleInstants(planned);
+    const order = sampleOrder(planned);
 
     // Rendus en lumière linéaire. Le traitement d'image des matériaux passe en gamma et écrête à 1, même
     // désactivé (applyImageProcessing, pbrBlockImageProcessing) ; avec applyByPostProcess, ils rendent la
@@ -484,7 +481,7 @@ export async function takePhoto(
     for (let i = 0; i < planned; i++) {
       const pair = order[i];
       const { x: dx, y: dy } = eyeOffset(pair, planned, lensRadius);
-      const instant = sampleInstant(pair, planned, stride);
+      const instant = instants[pair];
       // Projection décentrée : x_ndc = x × m0 / z + m8 ; m8 = dx × m0 / S garde fixe le plan z = S.
       const shifted = windowed(shiftedProjection(full.asArray(), dx, dy, focusDistance));
       if (shake) {
