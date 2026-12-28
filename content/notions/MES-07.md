@@ -20,9 +20,9 @@ Mesuré le 12 décembre 2026 au cadrage de départ, au 50 mm, en M à 1/4000 s :
 
 Dans la photo de TutoPhoto, tout ce qui dépasse le blanc est ramené à la valeur maximale : dans une zone qui clignote, la couche concernée n'a plus de détail.
 
-Choix de TutoPhoto, non sourcés :
+Choix de TutoPhoto, sans source pour l'écran de revue d'un boîtier ; les seuils, les couleurs et le rythme sont des approximations :
 - le seuil : une couche à 255, la valeur maximale d'une photo en 8 bits par couche ; il s'appuie sur la phrase de Nikon pour le seuil 255 de la vidéo ;
-- le clignotement, décrit par Sony, est celui de TutoPhoto, et son rythme n'est écrit nulle part ; le manuel du Z 6 ne dit pas comment sa page « Hautes lumières » marque les zones ;
+- le clignotement, décrit par Sony, est celui de TutoPhoto, et son rythme n'est écrit dans aucune page lue ; le manuel du Z 6 ne dit pas comment sa page « Hautes lumières » marque les zones ;
 - le seuil des zones sous-exposées : une couche à 0, le noir complet, pendant du seuil 255 ; le guide de l'A7 III n'en donne pas, c'est une approximation ;
 - les couleurs, noir pour les zones surexposées, blanc pour les zones sous-exposées, et le même rythme pour les deux ; un pixel des deux sortes est en noir ;
 - deux affichages : les hautes lumières seules, à part, comme la page « Hautes lumières » du Z 6, et les deux alertes avec les histogrammes, comme l'A7 III.

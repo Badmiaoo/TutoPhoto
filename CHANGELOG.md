@@ -12,6 +12,20 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.3.2] - 2026-12-28
+
+Sous les histogrammes de l'écran de revue, la note « Lecture et limites » dit que leur calcul est une approximation : 256 colonnes, formule de la luminance, hauteur, seuils, couleurs et rythme du clignotement (issue #322). Le calcul et l'affichage des histogrammes ne changent pas. Vérifié : deux tests rapides, en échec sur l'ancien texte ; les pages de l'UIT et de Canon lues le 28 décembre 2026.
+
+### Modifié
+
+- Les coefficients de la luminance ont une source, la recommandation UIT-R BT.709-6, qui les applique elle aussi à des valeurs encodées. C'est une norme de la vidéo : aucune page lue ne donne le calcul d'un boîtier.
+- Fiches MES-06 et MES-07 : les mêmes approximations.
+
+### Corrigé
+
+- La note disait que seul le guide du Sony A7 III décrit un clignotement : le manuel du Canon EOS R5 en décrit un aussi. Elle dit maintenant qu'aucun manuel des boîtiers du simulateur ne le décrit.
+- `docs/camera-physique.md` : les zones sous-exposées y étaient dites non signalées ; elles le sont depuis la version 1.0.135.
+
 ## [1.3.1] - 2026-12-28
 
 La note des grilles, dans la fenêtre « Aperçu », ne cite plus que l'EOS R50, l'A6000 et le Z 6, et dit quelles grilles sont une approximation de TutoPhoto (issues #313 et #323). Les grilles et leur tracé ne changent pas. Vérifié : un test rapide nouveau, en échec sur l'ancien texte ; les pages de Canon et de Sony relues le 27 décembre 2026.
@@ -6526,6 +6540,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.3.2]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.3.1...v1.3.2
 [1.3.1]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.3.0...v1.3.1
 [1.3.0]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.2.11...v1.3.0
 [1.2.11]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.2.10...v1.2.11

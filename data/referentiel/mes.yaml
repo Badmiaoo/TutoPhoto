@@ -64,7 +64,7 @@ notions:
       simulator: "Histogramme en direct et après la prise, relié aux zones de l'image"
       exercise: "Associer quatre histogrammes à quatre photos"
     situations: [SIT-10, SIT-13]
-    sources: [nikon-z6-photo-information-fr, nikon-z6-photo-information, sony-a7iii-switching-display-fr, sony-a7iii-switching-display, sony-a7iii-icons, wikipedia-srgb]
+    sources: [nikon-z6-photo-information-fr, nikon-z6-photo-information, sony-a7iii-switching-display-fr, sony-a7iii-switching-display, sony-a7iii-icons, wikipedia-srgb, itu-r-bt709-6]
     since: v0.1
   - id: MES-07
     title: "Alertes de surexposition et zébras"
