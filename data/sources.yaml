@@ -412,7 +412,7 @@ sources:
     read: 2026-12-05
   - id: circulaire-2024
     group: "Droit et réglementation"
-    label: "Ministère de la Justice, Direction des affaires civiles et du sceau, circulaire du 23 mai 2024 de présentation de la loi n° 2024-120 du 19 février 2024 visant à garantir le respect du droit à l'image des enfants (NOR JUSC2405229C), copie publiée par le Conseil national des barreaux ; texte officiel, lu le 5 décembre 2026 pour la fiche PLA-07 : l'article 372-1 du code civil, rétabli, « prévoit, d’une part, que les parents protègent en commun le droit à l’image de leur enfant mineur, dans le respect du droit à la vie privée mentionné à l’article 9 du code civil, et, d’autre part, qu’ils associent l’enfant à l’exercice de son droit à l’image, selon son âge et son degré de maturité. »"
+    label: "Ministère de la Justice, Direction des affaires civiles et du sceau, circulaire du 23 mai 2024 de présentation de la loi n° 2024-120 du 19 février 2024 visant à garantir le respect du droit à l'image des enfants (NOR JUSC2405229C), copie publiée par le Conseil national des barreaux ; texte officiel lu en copie, source secondaire, lu le 5 décembre 2026 pour la fiche PLA-07 : l'article 372-1 du code civil, rétabli, « prévoit, d’une part, que les parents protègent en commun le droit à l’image de leur enfant mineur, dans le respect du droit à la vie privée mentionné à l’article 9 du code civil, et, d’autre part, qu’ils associent l’enfant à l’exercice de son droit à l’image, selon son âge et son degré de maturité. »"
     url: "https://cnb.avocat.fr/sites/default/files/documents/circulaire_de_presentation_des_dispositions_de_loi_n_2024-120_du_19_fevrier_2024_visant_a_garantir_le_respect_du_droit_a_limage_des_enfants_-_240523.pdf"
     read: 2026-12-05
   - id: culture-saif-droit-auteur-photo
@@ -435,6 +435,61 @@ sources:
     label: "LégisQuébec (Éditeur officiel du Québec), Code civil du Québec, à jour au 15 octobre 2026 ; texte officiel, lu le 5 décembre 2026 pour la fiche PLA-07 : article 35, « Nulle atteinte ne peut être portée à la vie privée d’une personne sans que celle-ci y consente ou sans que la loi l’autorise. » ; article 36, « Peuvent être notamment considérés comme des atteintes à la vie privée d’une personne les actes suivants: », dont « 3° Capter ou utiliser son image ou sa voix lorsqu’elle se trouve dans des lieux privés; » et « 5° Utiliser son nom, son image, sa ressemblance ou sa voix à toute autre fin que l’information légitime du public; »"
     url: "https://www.legisquebec.gouv.qc.ca/fr/document/lc/CCQ-1991"
     read: 2026-12-05
+  - id: apd-droit-image-principes
+    group: "Droit et réglementation"
+    label: "Autorité de protection des données (APD, Belgique), « Principes » (Le droit à l'image), sans date sur la page ; page officielle, lue le 28 décembre 2026 pour la fiche PLA-07 : « la prise d'une image et l'utilisation (ultérieure) de cette image est soumise à votre consentement. » ; « Ces deux consentements sont distincts l'un de l'autre et doivent donc être demandés séparément. Pour faciliter la preuve de l’accord, il vous est conseillé de recourir à un contrat écrit. »"
+    url: "https://www.autoriteprotectiondonnees.be/professionnel/themes/le-droit-a-l-image/principes-"
+    read: 2026-12-28
+  - id: apd-droit-image-cas-particuliers
+    group: "Droit et réglementation"
+    label: "Autorité de protection des données (APD, Belgique), « Quelques cas particuliers » (Le droit à l'image), sans date sur la page ; page officielle, lue le 28 décembre 2026 pour la fiche PLA-07 : « Il est présumé que votre consentement implicite a été donné lorsque vous apparaissez sur des photos prises dans des lieux publiques (parcs, expositions…). » ; pour qui apparaît en élément secondaire sur une photo prise dans un lieu public, « on considère alors en principe que votre accord pour l'utilisation ultérieure de cette photo ou vidéo n'est pas requis. » ; « Le même principe s’applique également pour des images de « foule » ne permettant pas d’identifier une personne de manière spécifique. »"
+    url: "https://www.autoriteprotectiondonnees.be/citoyen/themes/le-droit-a-l-image/quelques-cas-particuliers"
+    read: 2026-12-28
+  - id: apd-droit-image-consentement
+    group: "Droit et réglementation"
+    label: "Autorité de protection des données (APD, Belgique), « Principe du consentement » (Le droit à l'image, la nouvelle loi du 30 juillet 2018), sans date sur la page ; page officielle, lue le 28 décembre 2026 pour la fiche PLA-07 : « Lorsque la diffusion des images concerne des mineurs, il s’agit d’obtenir leur consentement préalable, ainsi que celui des parents lorsque l’enfant n’a pas atteint l’âge de discernement. En ce qui concerne le droit à l’image, l’âge de discernement est fixé à 14 ans. »"
+    url: "https://www.autoriteprotectiondonnees.be/professionnel/themes/le-droit-a-l-image/la-nouvelle-loi-du-30-juillet-2018/principe-du-consentement"
+    read: 2026-12-28
+  - id: ompi-code-droit-economique-2024
+    group: "Droit et réglementation"
+    label: "Code de droit économique (Belgique), version mise à jour le 18 juillet 2024, publiée par WIPO Lex, Organisation mondiale de la propriété intellectuelle (OMPI) ; texte officiel lu en copie, source secondaire, lue le 28 décembre 2026 pour la fiche PLA-07 : article XI.165, « L'auteur d'une oeuvre littéraire ou artistique a seul le droit de la reproduire ou d'en autoriser la reproduction, de quelque manière et sous quelque forme que ce soit » ; article XI.166, « Le droit d'auteur se prolonge pendant septante ans après le décès de l'auteur », et, pour « des photographies qui sont originales, en ce sens qu'elles sont une création intellectuelle propre à leur auteur », la même durée ; article XI.190, 2/1°, l'auteur ne peut interdire « la reproduction et la communication au public d'oeuvres d'art plastique, graphique ou architectural destinées à être placées de façon permanente dans des lieux publics, pour autant qu'il s'agisse de la reproduction ou de la communication de l'oeuvre telle qu'elle s'y trouve » ; article XI.192/3, ces exceptions « ne sont applicables que si elles ne portent pas atteinte à l'exploitation normale de l'oeuvre ou de la base de données ni ne causent un préjudice injustifié aux intérêts légitimes de l'ayant droit. »"
+    url: "https://www.wipo.int/wipolex/fr/legislation/details/22717"
+    read: 2026-12-28
+    note: "Le PDF français s'ouvre depuis cette page. Une version plus récente, sur le site du Moniteur belge, n'a pas pu être lue : il refuse les lectures automatiques."
+  - id: fedlex-loi-droit-auteur
+    group: "Droit et réglementation"
+    label: "Fedlex, plateforme de publication du droit fédéral (Suisse), loi fédérale du 9 octobre 1992 sur le droit d'auteur et les droits voisins (LDA, RS 231.1), état le 1er juillet 2025 ; texte officiel, lu le 28 décembre 2026 pour la fiche PLA-07 : article 27, « Il est licite de reproduire des œuvres se trouvant à demeure sur une voie ou une place accessible au public; les reproductions peuvent être proposées au public, aliénées, diffusées ou, de quelque autre manière, mises en circulation. » (alinéa 1) ; « Ces œuvres ne doivent pas être reproduites en trois dimensions; les reproductions ne doivent pas pouvoir être utilisées aux mêmes fins que les originaux. » (alinéa 2)"
+    url: "https://www.fedlex.admin.ch/eli/cc/1993/1798_1798_1798/fr"
+    read: 2026-12-28
+    note: "La page ne s'affiche qu'avec JavaScript : elle a été lue dans un navigateur."
+  - id: opic-guide-droit-auteur
+    group: "Droit et réglementation"
+    label: "Office de la propriété intellectuelle du Canada (OPIC), « Le guide du droit d'auteur », modifié le 15 octobre 2024 ; page officielle, qui se dit une introduction et non un exposé exhaustif de la loi, lue le 28 décembre 2026 pour la fiche PLA-07 : parmi les œuvres protégées, « les œuvres artistiques, comme les peintures, dessins, cartes, photographies, sculptures et plans » ; « une œuvre est protégée par le droit d'auteur dès qu'elle est créée et fixée sous forme matérielle. L'enregistrement de l'œuvre auprès de l'OPIC est une démarche volontaire » ; « En général, le droit d'auteur demeure valide pendant toute la vie de l'auteur, puis pour une période de 70 ans suivant la fin de l'année civile de son décès. » ; « Les infractions peuvent inclure la copie, l'exécution, la vente, la distribution ou la publication de votre travail sur Internet sans votre autorisation. »"
+    url: "https://ised-isde.canada.ca/site/office-propriete-intellectuelle-canada/fr/guide-droit-dauteur"
+    read: 2026-12-28
+    note: "La Loi sur le droit d'auteur elle-même n'a pas été lue : son site refuse les lectures automatiques."
+  - id: senat-republique-numerique-2016
+    group: "Droit et réglementation"
+    label: "Sénat (France), projet de loi pour une République numérique, texte n° 185 (2015-2016) adopté définitivement le 28 septembre 2016 ; texte officiel, lu le 28 décembre 2026 pour la fiche PLA-07 : article 39, qui ajoute un 11° à l'article L. 122-5 du code de la propriété intellectuelle, « Les reproductions et représentations d'oeuvres architecturales et de sculptures, placées en permanence sur la voie publique, réalisées par des personnes physiques, à l'exclusion de tout usage à caractère commercial. »"
+    url: "https://www.senat.fr/leg/tas15-185.html"
+    read: 2026-12-28
+    note: "La version en vigueur de l'article L. 122-5, sur Légifrance, n'a pas été lue : le site refuse les lectures automatiques."
+  - id: senat-image-monuments-2017
+    group: "Droit et réglementation"
+    label: "Sénat (France), question orale sur le droit à l'image des monuments historiques, réponse d'Audrey Azoulay, ministre de la culture et de la communication, 21 février 2017 ; texte officiel, lu le 28 décembre 2026 pour la fiche PLA-07 : « le droit à l'image sur les créations architecturales récentes est établi au bénéfice de son concepteur, comme c'est le cas pour toute œuvre d'art ou de l'esprit. »"
+    url: "https://www.senat.fr/questions/base/2016/qSEQ16071501S.html"
+    read: 2026-12-28
+  - id: charte-tous-photographes
+    group: "Droit et réglementation"
+    label: "Ministère de la Culture et de la Communication (France), « Tous photographes ! », charte synthétique de l'usage de la photographie dans un établissement patrimonial, copie publiée par le musée des Tissus, sans date sur la page ; source secondaire, lue le 28 décembre 2026 pour la fiche PLA-07 : « le visiteur désactive son flash et range les accessoires (notamment les bras télescopiques) de ses appareils mobiles » ; « Pour une prise de vue nécessitant un matériel supplémentaire, le visiteur doit faire une demande d’autorisation spécifique. » ; « Le règlement de visite est affiché »"
+    url: "https://www.museedestissus.fr/app/uploads/pdf/TousPhotographes.pdf"
+    read: 2026-12-28
+    note: "La page du ministère n'a pas été trouvée ; sa fiche n° 12, sur les cathédrales de l'État, renvoie à cette charte, « publiée le 7 juillet 2014 »."
+  - id: ofb-photographes-animaliers-2026
+    group: "Droit et réglementation"
+    label: "Office français de la biodiversité (OFB), direction régionale Provence-Alpes-Côte d'Azur et Corse, communiqué de presse, « L’OFB alerte sur les dérives de certains photographes animaliers », 19 mars 2026 ; texte officiel, lu le 28 décembre 2026 pour la fiche PLA-07 : « la règlementation interdit toute destruction, capture, manipulation ou perturbation intentionnelle des espèces protégées. » ; approches demandées : « évitant de manipuler ou déplacer les spécimens dans le but d’obtenir un meilleur cliché », « effectuant des observations discrètes et silencieuse », « gardant ses distances (utilisation d’objectifs adaptés) »"
+    url: "https://ofb.gouv.fr/sites/ofb-gouv-fr/files/2026-03/communique-de-presse-l-ofb-alerte-sur-les-derives-de-certains-photographes-animaliers_0.pdf"
+    read: 2026-12-28
   - id: easa-uas-faq
     group: "Droit et réglementation"
     label: "EASA, Regulations on UAS (drone) explained, FAQ (règlements (UE) 2019/947 et 2019/945)"
