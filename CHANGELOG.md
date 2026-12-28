@@ -12,6 +12,14 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.3.15] - 2026-12-28
+
+Les fiches BOI-07 et BOI-08 disent maintenant le nom du mode que le simulateur affiche au départ, celui de Canon, et où choisir ceux de Nikon ou de Sony (issue #433). Comparé à la fenêtre « Exposition » du site construit avec chacun des trois choix, dans Chromium sur ordinateur.
+
+### Corrigé
+
+- Fiches BOI-07 et BOI-08 : « Le simulateur garde les lettres du Nikon Z 6 » était faux depuis que les noms de Canon sont ceux de départ.
+
 ## [1.3.14] - 2026-12-28
 
 Les exercices d'EXP-01, EXP-11, MES-06 et MES-07 donnent maintenant des chiffres mesurés avec le boîtier du simulateur, l'EOS R50, et non plus avec le Nikon Z 6 retiré en 1.0.125 (issue #431). Leurs conclusions tiennent. Mesuré dans le site construit : Chromium en rendu logiciel, fenêtre de 1280 × 800 px, ni Safari ni un vrai téléphone.
@@ -6708,6 +6716,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.3.15]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.3.14...v1.3.15
 [1.3.14]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.3.13...v1.3.14
 [1.3.13]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.3.12...v1.3.13
 [1.3.12]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.3.11...v1.3.12
