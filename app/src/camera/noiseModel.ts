@@ -19,13 +19,15 @@
 // - écart type : √(n + σ_r²), σ_r le bruit de lecture mesuré à cet ISO (interpolé en log-log). Le bruit photonique
 //   vaut √n : « Photon Noise in electrons is equal to the square root of the signal in electrons »
 //   [photonstophotos-sensor-analysis-primer-gain] (page d'explication, source secondaire pour cette loi).
-//   Additionner sa variance, n, et celle du bruit de lecture, σ_r², suppose les deux bruits indépendants : c'est une
-//   hypothèse de TutoPhoto, qu'aucune page lue n'écrit (constat PHY-04 de l'audit).
-// Deux autres hypothèses (constat PHY-18 de l'audit) : les canaux rouge, vert et bleu de l'image tiennent lieu des
+//   The variance of the photon noise, n, and that of the read noise, σ_r², add up as in the noise model of the EMVA 1288
+//   standard, « the variances of all noise sources add up linearly » [emva-1288-4-0-linear] (§ 2.4, eq. 13 and 14);
+//   its quantization noise is left out.
+// Deux hypothèses (constat PHY-18 de l'audit) : les canaux rouge, vert et bleu de l'image tiennent lieu des
 // canaux du capteur, sans gains de balance des blancs ni matrice de couleur ; les tirages sont gaussiens, alors que le
 // bruit photonique suit une loi de Poisson, que la loi normale approche bien « except for small numbers »
 // [photonstophotos-sensor-analysis-primer-gain] : l'approximation est moins bonne dans les ombres profondes, où un
 // pixel de l'image compte peu d'électrons dans un canal (un tirage par pixel et par canal, pour k × part photosites).
+// The read noise is normal-distributed in the EMVA 1288 model too [emva-1288-4-0-linear].
 // Un pixel de l'image regroupe k photosites ; pour chaque canal, seule une part capte sa couleur :
 // la moitié pour le vert, un quart pour le rouge et pour le bleu (matrice de Bayer, deux fois plus de
 // verts que de rouges ou de bleus [wikipedia-bayer-filter]

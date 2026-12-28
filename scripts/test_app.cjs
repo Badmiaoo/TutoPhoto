@@ -250,6 +250,8 @@
 //   sujet le plus proche ; en détection des animaux, l'œil du chien est détecté quand il passe (au plus 30 s), puis,
 //   l'appareil tourné vers la partie de sa course qu'aucun personnage ne cache, il n'est pas lâché à découvert
 //   (FMA-23, version 0.3.66 ; une perte tolérée en 60 s) ;
+//   the dog's eye held in AF-S, then the area mode changed without a touch: the balance indicator no longer names the dog,
+//   and going back to the automatic area shows the same target and the same distance again (issue #311) ;
 //   en AF-S, toucher le bas du cadre verrouille la distance ; au même endroit, la zone large (L)
 //   retient un sujet plus proche (le sol en bas du cadre) ; la distance ne bouge plus quand on relève
 //   l'appareil par des glissés de 150 px répétés (vingt au plus), jusqu'à un tangage de 0,55 rad vers le haut au
@@ -2236,7 +2238,7 @@ async function runProfile(browser, name, base, say, report) {
   // 0,5 (de 0,06 à 0,26 à l'œil visé des étapes « défis » et « rafale », dans ces essais ; au centre de l'étape « photo
   // et écran de revue », souvent clair, pas toujours) ; pour une valeur de 0,01 ou plus, sans l'exposition (facteur de
   // 1,41 à +0,5 IL, l'exposition des trois étapes).
-  const noiseLine = /^Bruit au point visé, sur la photo\u00a0: ((excellent|acceptable|insuffisant) \(signal\/bruit \d+:1\)|hautes lumières écrêtées, pas de rapport signal\/bruit)$/;
+  const noiseLine = /^Bruit au point visé, sur la photo\u00a0: ((excellent|acceptable|insuffisant) \(signal\/bruit \d+:1, approximation\)|hautes lumières écrêtées, pas de rapport signal\/bruit)$/;
   const bulletinNoise = () =>
     page.evaluate(async () => {
       const line = [...document.querySelectorAll("#review-bulletin li")].find((li) => li.textContent.startsWith("Bruit au point visé"));
@@ -4214,13 +4216,50 @@ async function runProfile(browser, name, base, say, report) {
           /1\/4000\u00a0s · chien\u00a0: net/.test(dogMotion ?? "") && Boolean(dogPixels) && Number(dogPixels[1].replace(",", ".")) < 1,
           dogMotion ?? "chien non visé",
         );
+        // Issue #311. The dog crosses the frame quickly: One-Shot is chosen in the page as soon as the badge names its eye.
+        // Readings under way can still end after that, hence the wait, the two equal texts and the new tries.
+        let held = null;
+        for (let i = 0; i < 5 && !held; i++) {
+          await page.evaluate(() => document.querySelector('#af-dialog input[name="focusMode"][value="continuous"]').click());
+          await page
+            .waitForFunction(
+              () => {
+                if (!/^Servo · Zone complète · (œil|visage) · /.test(document.getElementById("af-badge").textContent)) return false;
+                document.querySelector('#af-dialog input[name="focusMode"][value="single"]').click();
+                return true;
+              },
+              null,
+              { timeout: 30000 },
+            )
+            .catch(() => undefined);
+          await page.waitForTimeout(1500);
+          const text = await afText();
+          await page.waitForTimeout(1000);
+          if (/^One-Shot · Zone complète · (œil|visage) · /.test(text) && (await afText()) === text) held = text;
+        }
+        const named = await balanceLine("balance-motion", /chien\u00a0: /);
+        await setAf("single", "point");
+        const still = await balanceLine("balance-motion", /sujet visé immobile/);
+        const motion = still ?? (await page.evaluate(() => document.getElementById("balance-motion").textContent));
+        await setAf("single", "auto");
+        const back = await afText();
+        check(
+          "indicateur : zone automatique quittée sans toucher en One-Shot, l'ancien sujet n'est plus visé (issue #311)",
+          held !== null && named !== null && still !== null,
+          `${held ?? "chien non gardé"} ; avant : ${named ?? "chien non nommé"} ; 1 collimateur : ${motion}`,
+        );
+        check(
+          "One-Shot : retour en zone automatique sans toucher, même sujet et même distance",
+          held !== null && back === held,
+          `${held} → ${back}`,
+        );
       },
     },
     {
       id: "suivi-chien",
       name: "suivi du chien (FMA-23)",
       simulator: true,
-      // AF-C, zone automatique, détection des animaux, comme à la fin de l'étape « détection en zone automatique ».
+      // AF-C, zone automatique, détection des animaux.
       start: (s0) => ({ autoIso: false, previewDepthOfField: false, iso: s0.iso + 18, shutter: s0.shutter + 16, focusMode: "continuous", areaMode: "auto", detection: "animal" }),
       run: async () => {
         // Suivi du chien à découvert (FMA-23, version 0.3.66). L'appareil tourne vers la droite jusqu'à ce que le cadre

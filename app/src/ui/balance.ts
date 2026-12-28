@@ -33,7 +33,7 @@
 // - Le point : au centre quand rien ne dépasse ; il s'écarte vers l'ISO si le bruit dépasse 40:1 (un peu)
 //   ou 10:1 (beaucoup), vers la vitesse si la traînée dépasse le flou acceptable. Géométrie choisie pour
 //   l'affichage ; les seuils, eux, sont sourcés, celui de la vitesse avec le choix dit plus haut.
-// Non simulé : le bougé de la main (MVT-01), sans source ni simulation à ce jour.
+// Camera shake (MVT-01) is not counted here: the photo simulates it (camera/shake.ts) and its bulletin gives it.
 
 import type { Engine } from "@babylonjs/core/Engines/engine";
 import type { Scene } from "@babylonjs/core/scene";
