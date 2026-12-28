@@ -56,6 +56,16 @@ test("le déclencheur n'attend pas la lecture de l'indicateur", async () => {
   assert.deepEqual(ended, ["déclencheur"]);
 });
 
+test("le déclencheur attend la mesure en cours, celle d'un toucher par exemple", async () => {
+  const { readings, view, ended, read } = setup();
+  void readings.inTurn(read("toucher"));
+  void readings.settled().then(() => ended.push("déclencheur"));
+  await pause();
+  assert.deepEqual(ended, []);
+  await view.render();
+  assert.deepEqual(ended, ["toucher", "déclencheur"]);
+});
+
 test("les mesures périodiques ne s'empilent pas pendant la lecture de l'indicateur, et un toucher passe après une seule", async () => {
   const { readings, view, ended, read } = setup();
   void readings.aside(read("indicateur"));

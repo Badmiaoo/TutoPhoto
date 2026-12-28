@@ -22,7 +22,7 @@ La mise au point du viseur n'attend plus l'indicateur d'équilibre (issue #288).
 
 ### Ajouté
 
-- `app/src/camera/depthReadings.ts`, l'ordre de ces lectures, et ses six tests rapides.
+- `app/src/camera/depthReadings.ts`, l'ordre de ces lectures, et ses sept tests rapides.
 
 ### Modifié
 
