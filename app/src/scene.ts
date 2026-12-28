@@ -505,9 +505,9 @@ export function createScene(engine: Engine, canvas: HTMLCanvasElement): ParkScen
     // Chien qui court (SIT-06). Le fichier contient deux chiens : on ne garde que « Jim », qui galope.
     // Échelle : 0,6 m au garrot, valeur choisie ; l'épaule de Jim est à 2,05 unités du sol, soit
     // 0,6 / 2,05 ≈ 0,29 m par unité. Décalage : ramène Jim au centre et ses pattes au sol (mesuré).
-    // Speed: 3.5 m/s, an approximation that the fiche MVT-01 declares. The animation holds no single speed: its paws
-    // slide on the ground, at 1.8 to 7.1 m/s depending on the paw (medians, measured on 28 December 2026). Real dogs of
-    // this height gallop from about 4 m/s [maes-2008-dog-locomotion].
+    // Speed: 3.5 m/s, an approximation that the fiche MVT-01 declares. The animation holds no single speed: on the
+    // ground, its paws move back at 1.8 to 7.1 m/s depending on the paw (medians, measured on 28 December 2026), so
+    // they slide. Real dogs of this height gallop from about 4 m/s [maes-2008-dog-locomotion].
     load("alaskan_malamute/scene.gltf", -5, 9, Math.PI / 2, 0.6 / 2.05).then(({ holder, result }) => {
       result.meshes[0].position.set(0.87, 2.45, 0.11);
       for (const node of result.transformNodes) {

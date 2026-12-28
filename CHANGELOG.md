@@ -25,6 +25,7 @@ Les huit fiches qui donnent la vitesse du chien du parc, 3,5 m/s, disent mainten
 
 - Fiche MVT-06 : les 41 px de traînée du chien au 1/30 s étaient expliqués par la distance ; ils viennent du cran « 1/30 », qui dure 1/32 s.
 - Fiche MVT-01 : 1/800 s et 1/200 s valent en plein format, ce que la phrase ne disait pas ; elle donne aussi 1/1250 s et 1/320 s, pour le capteur de TutoPhoto.
+- `docs/camera-physique.md` : l'exemple de la traînée du chien était calculé pour un capteur plein format ; il l'est maintenant pour l'APS-C du simulateur.
 
 ### Ajouté
 
