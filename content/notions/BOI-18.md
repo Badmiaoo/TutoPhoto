@@ -24,7 +24,7 @@
 
 **Le prix.** Les trois marques préviennent : éclaircir les ombres peut ajouter du bruit (pages citées plus haut) ; Sony conseille de choisir le niveau en vérifiant l'image enregistrée (« Opti Dyna »). Agrandis la photo à l'écran pour juger (BOI-29).
 
-Le simulateur ne fait aucun de ces traitements : son grain (EXP-08) est un bruit brut, sans réduction.
+Le simulateur ne fait aucun de ces traitements ; ce que son grain simplifie est dit dans la fiche EXP-08.
 
 ## Exercice
 

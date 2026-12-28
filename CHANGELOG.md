@@ -12,6 +12,21 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.3.3] - 2026-12-28
+
+Bruit numérique (issue #318) : l'addition du bruit photonique et du bruit de lecture n'est plus une hypothèse de TutoPhoto, elle vient de la norme EMVA 1288. L'écran et les fiches disent ce que le bruit du simulateur a d'approché. Le calcul du bruit ne change pas.
+
+### Modifié
+
+- Le bruit est dit approché là où il s'affiche : la note de l'indicateur d'équilibre (rapport calculé sur le vert seul, réduction du bruit déjà dans certaines mesures), la fenêtre « Aperçu », et le mot « approximation » dans le bulletin de la photo.
+- `data/sources.yaml` : la norme EMVA 1288, version 4.0 « Linear » (16 juin 2021), section 2.4 ; la page du bruit de lecture de Claff et « Film speed », relues le 27 décembre 2026. `app/src/camera/noiseModel.ts` (commentaires) et `docs/camera-physique.md` citent la norme, et la page dit ce que pèse la réduction du bruit que Claff signale pour l'EOS R50.
+- Fiche EXP-08 : le rapport signal sur bruit ne compte que le vert, le grain est tiré selon une loi normale, et les mesures de l'EOS R50 portent déjà, à certains ISO, une réduction du bruit.
+
+### Corrigé
+
+- Fiches EXP-08 et BOI-18 : elles disaient « brut » un bruit dont les mesures portent parfois une réduction. Fiches EXP-01, EXP-06 et EXP-08 : un seul capteur est simulé, pas plusieurs.
+- Indicateur d'équilibre, « Limites et lecture » : la note disait le bougé de la main « non simulé ». La photo le simule depuis la version 1.1.0 ; l'indicateur ne le compte pas, le bulletin le donne.
+
 ## [1.3.2] - 2026-12-28
 
 En AF-S, l'indicateur d'équilibre ne vise plus l'ancien œil ou visage quand on quitte la zone automatique sans toucher le viseur (issue #311). Vérifié : un contrôle nouveau de la routine, en échec avant la correction, réussi après sur les quatre profils (Chromium ; ni Safari ni un vrai téléphone).
@@ -6539,6 +6554,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.3.3]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.3.2...v1.3.3
 [1.3.2]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.3.1...v1.3.2
 [1.3.1]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.3.0...v1.3.1
 [1.3.0]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.2.11...v1.3.0
