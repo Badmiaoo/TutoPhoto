@@ -75,7 +75,7 @@ notions:
       simulator: "Activité interactive : cas pratiques par pays"
       exercise: "Quiz de cas pratiques"
     situations: [SIT-08, SIT-15, SIT-24, SIT-37]
-    sources: [service-public-droit-image, circulaire-2024, culture-saif-droit-auteur-photo, pfpdt-prendre-publier-photos, ipi-protection-photos-2020, legisquebec-code-civil]
+    sources: [service-public-droit-image, circulaire-2024, culture-saif-droit-auteur-photo, pfpdt-prendre-publier-photos, ipi-protection-photos-2020, legisquebec-code-civil, apd-droit-image-principes, apd-droit-image-cas-particuliers, apd-droit-image-consentement, ompi-code-droit-economique-2018, fedlex-loi-droit-auteur, opic-guide-droit-auteur, senat-republique-numerique-2016, senat-image-monuments-2017, charte-tous-photographes, ofb-photographes-animaliers-2026]
     since: v0.1
   - id: PLA-08
     title: "Préparer son sac"

@@ -12,6 +12,19 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.3.10] - 2026-12-28
+
+La fiche PLA-07 (droit et respect) comble ce qui lui manquait, d'après des textes et des pages officiels (issue #329) : la Belgique, le droit d'auteur au Québec, les bâtiments et les œuvres dans la rue, les musées et la faune en France. Elle dit ce qu'aucun texte officiel lu ne règle encore. Le simulateur ne change pas.
+
+### Ajouté
+
+- Fiche PLA-07 : le droit à l'image et le droit d'auteur en Belgique ; les bâtiments et les œuvres dans la rue en France, en Belgique et en Suisse ; la charte des musées et des monuments, et les espèces protégées, en France ; un huitième cas pratique.
+- `data/sources.yaml` : dix sources, dont trois avec une note qui dit que la version en vigueur, ou la loi elle-même, n'a pas pu être lue.
+
+### Modifié
+
+- Fiche PLA-07 : le droit d'auteur au Québec, d'après l'Office de la propriété intellectuelle du Canada, remplace « je ne sais pas » ; la circulaire de 2024 est dite source secondaire, car lue en copie.
+
 ## [1.3.9] - 2026-12-28
 
 La fiche CMP-02 dit jusqu'où vont les études sur la place du sujet : aucune étude lue n'a mesuré où placer un groupe de personnes, ni comparé, dans une même vraie scène, le sujet au centre et au tiers. Appliquer leurs résultats à une vraie photo y est déclaré comme une approximation de TutoPhoto (issue #331). Le conseil et le simulateur ne changent pas.
@@ -6638,6 +6651,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.3.10]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.3.9...v1.3.10
 [1.3.9]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.3.8...v1.3.9
 [1.3.8]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.3.7...v1.3.8
 [1.3.7]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.3.6...v1.3.7
