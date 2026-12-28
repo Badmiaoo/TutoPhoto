@@ -11,7 +11,7 @@
 
 - **La rafale.** Les modes et les cadences sont ceux de l'EOS R50 avec le mode d'obturation « 1 rideau élec. » ([Canon, manuel de l'EOS R50, « Sélection du mode d'acquisition »](https://cam.start.canon/fr/C011/manual/html/UG-06_AF-Drive_0120.html), relu le 6 décembre 2026) : « Prise de vue en rafale à faible vitesse » à environ 3,0 vues par seconde, « Prise de vue en continu à vitesse élevée » à 7,6, « Prise de vue en continu à vitesse élevée + » à 12. Chaque vue est calculée à son instant ; l'écran de revue fait défiler la série, avec l'écart de chaque vue au début de la rafale (« +0,13 s »). Limite de TutoPhoto : 20 vues par rafale (BOI-12).
 - **Pas de retard au déclenchement.** Dans TutoPhoto, la vue est prise à l'instant même de l'appui, et le déclencheur n'a pas de mi-course : en AF Servo, la mise au point est refaite à chaque vue, sans délai. C'est un choix du simulateur, plus simple que le réel, non sourcé. La mémoire tampon n'est pas simulée.
-- **Le chien.** Il fait l'aller-retour à 3,5 m/s, de profil, à environ 9 m de la position de départ, de 5 m à gauche à 5 m à droite du milieu de son trajet. Il repasse donc au même endroit, dans le même sens, toutes les 5,7 s environ (aller et retour, 20 m, à 3,5 m/s). Son passage est prévisible : c'est ce qui permet d'anticiper.
+- **Le chien.** Il fait l'aller-retour à 3,5 m/s (une approximation : MVT-01), de profil, à environ 9 m de la position de départ, de 5 m à gauche à 5 m à droite du milieu de son trajet. Il repasse donc au même endroit, dans le même sens, toutes les 5,7 s environ (aller et retour, 20 m, à 3,5 m/s). Son passage est prévisible : c'est ce qui permet d'anticiper.
 
 ## Exercice
 

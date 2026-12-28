@@ -10,7 +10,6 @@ import type { Engine } from "@babylonjs/core/Engines/engine";
 import { Scene } from "@babylonjs/core/scene";
 import { UniversalCamera } from "@babylonjs/core/Cameras/universalCamera";
 import { Camera } from "@babylonjs/core/Cameras/camera";
-import type { FreeCameraTouchInput } from "@babylonjs/core/Cameras/Inputs/freeCameraTouchInput";
 import { DirectionalLight } from "@babylonjs/core/Lights/directionalLight";
 import { ShadowGenerator } from "@babylonjs/core/Lights/Shadows/shadowGenerator";
 import "@babylonjs/core/Lights/Shadows/shadowGeneratorSceneComponent";
@@ -21,6 +20,7 @@ import { BackgroundMaterial } from "@babylonjs/core/Materials/Background/backgro
 import { HDRCubeTexture } from "@babylonjs/core/Materials/Textures/hdrCubeTexture";
 import { PhotoDome } from "@babylonjs/core/Helpers/photoDome";
 import { ImportMeshAsync } from "@babylonjs/core/Loading/sceneLoader";
+import { turnOnly } from "./cameraInputs";
 import type { FaceSubject } from "./camera/faces";
 import type { ChallengeRoles } from "./camera/bulletin";
 import type { MessageKey } from "./texts";
@@ -278,13 +278,7 @@ export function createScene(engine: Engine, canvas: HTMLCanvasElement): ParkScen
   camera.minZ = 0.05;
   camera.maxZ = 2000;
   camera.setTarget(new Vector3(0, EYE_HEIGHT - 0.6, 10));
-  // On tourne seulement : pas de clavier, de molette ni de manette, qui déplaceraient l'appareil.
-  camera.inputs.removeByType("FreeCameraKeyboardMoveInput");
-  camera.inputs.removeByType("FreeCameraMouseWheelInput");
-  camera.inputs.removeByType("FreeCameraGamepadInput");
-  const touch = camera.inputs.attached["touch"] as FreeCameraTouchInput | undefined;
-  if (touch) touch.singleFingerRotate = true;
-  camera.angularSensibility = 4000;
+  turnOnly(camera);
   camera.attachControl(canvas, true);
   // Horloge de la scène : positions et animations sont calculées à partir de l'instant présent, si bien
   // que la photo peut placer la scène à n'importe quel instant du temps de pose.
@@ -505,9 +499,9 @@ export function createScene(engine: Engine, canvas: HTMLCanvasElement): ParkScen
     // Chien qui court (SIT-06). Le fichier contient deux chiens : on ne garde que « Jim », qui galope.
     // Échelle : 0,6 m au garrot, valeur choisie ; l'épaule de Jim est à 2,05 unités du sol, soit
     // 0,6 / 2,05 ≈ 0,29 m par unité. Décalage : ramène Jim au centre et ses pattes au sol (mesuré).
-    // Vitesse, estimée dans l'animation : pendant l'appui, la patte posée recule de 2,4 à 13,3 unités/s
-    // selon la patte (médiane 10,6 ; deux pattes concordent vers 13), soit 3,1 à 3,9 m/s entre la médiane
-    // et la valeur concordante. 3,5 m/s retenu ; mesure imprécise, à revoir.
+    // Speed: 3.5 m/s, an approximation that the fiche MVT-01 declares. The animation holds no single speed: on the
+    // ground, its paws move back at 1.8 to 7.1 m/s depending on the paw (medians, measured on 28 December 2026), so
+    // they slide. Real dogs of this height gallop from about 4 m/s [maes-2008-dog-locomotion].
     load("alaskan_malamute/scene.gltf", -5, 9, Math.PI / 2, 0.6 / 2.05).then(({ holder, result }) => {
       result.meshes[0].position.set(0.87, 2.45, 0.11);
       for (const node of result.transformNodes) {

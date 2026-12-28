@@ -250,6 +250,8 @@
 //   sujet le plus proche ; en détection des animaux, l'œil du chien est détecté quand il passe (au plus 30 s), puis,
 //   l'appareil tourné vers la partie de sa course qu'aucun personnage ne cache, il n'est pas lâché à découvert
 //   (FMA-23, version 0.3.66 ; une perte tolérée en 60 s) ;
+//   the dog's eye held in AF-S, then the area mode changed without a touch: the balance indicator no longer names the dog,
+//   and going back to the automatic area shows the same target and the same distance again (issue #311) ;
 //   en AF-S, toucher le bas du cadre verrouille la distance ; au même endroit, la zone large (L)
 //   retient un sujet plus proche (le sol en bas du cadre) ; la distance ne bouge plus quand on relève
 //   l'appareil par des glissés de 150 px répétés (vingt au plus), jusqu'à un tangage de 0,55 rad vers le haut au
@@ -259,7 +261,8 @@
 // - avec --photo, pendant le calcul de cette photo, pointeur enfoncé et déplacé sur le viseur, bouton tenu jusqu'après
 //   l'ouverture de l'écran de revue : l'orientation de l'appareil, lue sur la vue de dessus, n'a pas changé à la
 //   reprise (COD-01, version 0.3.63) ; après la rafale, un glissé de 120 px sur le viseur tourne de nouveau
-//   l'appareil, de plus de 0,01 rad : ses commandes sont rattachées après le calcul (relecture de la version 0.3.63) ;
+//   l'appareil, de 0,15 à 0,40 rad au doigt comme à la souris (issue #310) : ses commandes sont rattachées après le calcul
+//   (relecture de la version 0.3.63) ;
 // - collimateurs (MAP-06), en AF-C et point sélectif : un toucher en haut à droite du cadre (à 99 % de sa largeur et
 //   1 % de sa hauteur) ramène le point dans la zone couverte par l'autofocus, au plus près du point touché, et cette
 //   zone mesure 90 % × 100 % du cadre avec le Canon EOS R50, seul boîtier depuis la version 1.0.125, grand et petit
@@ -2050,18 +2053,13 @@ async function framePlaced(page) {
  * l'élément comme page.click ; poser le doigt, le glisser, le lever : Input.dispatchTouchEvent du protocole de Chromium
  * (touchStart, touchMove, touchEnd), par une session ouverte au premier geste. La page reçoit alors des pointerdown de
  * type « touch » (essai de la contre-vérification d'INT-13, profil iPhone 14, 14 novembre 2026 ; contrôle « gestes »,
- * étape « bruit »). Dans Babylon.js 9.35.0, la caméra de la scène (UniversalCamera, une TouchCamera) a une entrée de la
- * souris et une entrée du toucher, et l'entrée de la souris ignore alors les touchers (touchEnabled faux,
- * touchCamera.pure.js, _setupInputs ; relecture de la version 0.4.19, R1) : au doigt, seule l'entrée du toucher
- * (singleFingerRotate, app/src/scene.ts) tourne l'appareil, à chaque image, tant que le doigt est posé et écarté de son
- * point d'appui, de 1/200000 rad par pixel d'écart et par image, versés à l'élan de la caméra, que l'inertie (0,9)
- * porte à environ dix fois plus en tout (freeCameraTouchInput.js, targetCamera.pure.js, cameraMovement.js). Ce qu'un
- * glissé tourne dépend donc du nombre d'images faites pendant qu'il dure : en rendu logiciel, sur la machine de
- * Claude, depuis l'orientation de départ, deux glissés de 150 px vers le haut relèvent l'appareil de 0,169 rad au
- * doigt (profil android ; 0,170 sur l'iPhone 14 émulé, d'après la relecture), de 0,748 rad à la souris (profil
- * ordinateur). Les contrôles qui amènent l'appareil à une orientation répètent leurs glissés jusqu'à elle (suivi du
- * chien, inclinaison de l'étape « AF-S, zone L et AF-C ») ; celui d'après la rafale n'en fait qu'un (contrôle final
- * de la version 0.4.19, C1).
+ * étape « bruit »). Un glissé tourne l'appareil autant au doigt qu'à la souris (issue #310, app/src/cameraInputs.ts) :
+ * 1/4000 rad par pixel, que l'inertie de Babylon.js (0,9) porte à dix fois plus, soit 0,30 rad pour 120 px à une
+ * cadence d'images régulière. Une image plus longue que celles qui la suivent, ou l'inverse, change ce total
+ * (cameraMovement.js) : dans la CI, à la souris, 0,20 à 0,29 rad pour 120 px (étape « AF-S, zone L et AF-C »). Les
+ * contrôles qui amènent l'appareil à une orientation répètent leurs glissés jusqu'à elle (suivi du chien, inclinaison
+ * de l'étape « AF-S, zone L et AF-C ») ; celui d'après la rafale n'en fait qu'un (contrôle final de la version 0.4.19,
+ * C1).
  */
 function gestures(page, context, touch) {
   let session = null;
@@ -2240,7 +2238,7 @@ async function runProfile(browser, name, base, say, report) {
   // 0,5 (de 0,06 à 0,26 à l'œil visé des étapes « défis » et « rafale », dans ces essais ; au centre de l'étape « photo
   // et écran de revue », souvent clair, pas toujours) ; pour une valeur de 0,01 ou plus, sans l'exposition (facteur de
   // 1,41 à +0,5 IL, l'exposition des trois étapes).
-  const noiseLine = /^Bruit au point visé, sur la photo\u00a0: ((excellent|acceptable|insuffisant) \(signal\/bruit \d+:1\)|hautes lumières écrêtées, pas de rapport signal\/bruit)$/;
+  const noiseLine = /^Bruit au point visé, sur la photo\u00a0: ((excellent|acceptable|insuffisant) \(signal\/bruit \d+:1, approximation\)|hautes lumières écrêtées, pas de rapport signal\/bruit)$/;
   const bulletinNoise = () =>
     page.evaluate(async () => {
       const line = [...document.querySelectorAll("#review-bulletin li")].find((li) => li.textContent.startsWith("Bruit au point visé"));
@@ -2407,8 +2405,7 @@ async function runProfile(browser, name, base, say, report) {
     return current;
   };
   // Tourne l'appareil par des glissés de 120 px vers la droite et vers le bas depuis le centre du viseur, dix au plus,
-  // jusqu'à 0,1 rad de lacet et 0,02 rad de tangage au moins (au doigt, un glissé tourne bien moins qu'à la souris) ; rend
-  // l'orientation, l'élan éteint.
+  // jusqu'à 0,1 rad de lacet et 0,02 rad de tangage au moins ; rend l'orientation, l'élan éteint.
   const turnAway = async () => {
     const from = await settledPose();
     const box = await page.locator("#frame").boundingBox();
@@ -4219,13 +4216,50 @@ async function runProfile(browser, name, base, say, report) {
           /1\/4000\u00a0s · chien\u00a0: net/.test(dogMotion ?? "") && Boolean(dogPixels) && Number(dogPixels[1].replace(",", ".")) < 1,
           dogMotion ?? "chien non visé",
         );
+        // Issue #311. The dog crosses the frame quickly: One-Shot is chosen in the page as soon as the badge names its eye.
+        // Readings under way can still end after that, hence the wait, the two equal texts and the new tries.
+        let held = null;
+        for (let i = 0; i < 5 && !held; i++) {
+          await page.evaluate(() => document.querySelector('#af-dialog input[name="focusMode"][value="continuous"]').click());
+          await page
+            .waitForFunction(
+              () => {
+                if (!/^Servo · Zone complète · (œil|visage) · /.test(document.getElementById("af-badge").textContent)) return false;
+                document.querySelector('#af-dialog input[name="focusMode"][value="single"]').click();
+                return true;
+              },
+              null,
+              { timeout: 30000 },
+            )
+            .catch(() => undefined);
+          await page.waitForTimeout(1500);
+          const text = await afText();
+          await page.waitForTimeout(1000);
+          if (/^One-Shot · Zone complète · (œil|visage) · /.test(text) && (await afText()) === text) held = text;
+        }
+        const named = await balanceLine("balance-motion", /chien\u00a0: /);
+        await setAf("single", "point");
+        const still = await balanceLine("balance-motion", /sujet visé immobile/);
+        const motion = still ?? (await page.evaluate(() => document.getElementById("balance-motion").textContent));
+        await setAf("single", "auto");
+        const back = await afText();
+        check(
+          "indicateur : zone automatique quittée sans toucher en One-Shot, l'ancien sujet n'est plus visé (issue #311)",
+          held !== null && named !== null && still !== null,
+          `${held ?? "chien non gardé"} ; avant : ${named ?? "chien non nommé"} ; 1 collimateur : ${motion}`,
+        );
+        check(
+          "One-Shot : retour en zone automatique sans toucher, même sujet et même distance",
+          held !== null && back === held,
+          `${held} → ${back}`,
+        );
       },
     },
     {
       id: "suivi-chien",
       name: "suivi du chien (FMA-23)",
       simulator: true,
-      // AF-C, zone automatique, détection des animaux, comme à la fin de l'étape « détection en zone automatique ».
+      // AF-C, zone automatique, détection des animaux.
       start: (s0) => ({ autoIso: false, previewDepthOfField: false, iso: s0.iso + 18, shutter: s0.shutter + 16, focusMode: "continuous", areaMode: "auto", detection: "animal" }),
       run: async () => {
         // Suivi du chien à découvert (FMA-23, version 0.3.66). L'appareil tourne vers la droite jusqu'à ce que le cadre
@@ -4260,17 +4294,11 @@ async function runProfile(browser, name, base, say, report) {
           const box = await page.locator("#frame").boundingBox();
           // Glissés vers la droite (lacet croissant) ou vers la gauche, de longueur proportionnelle à l'écart qui reste
           // jusqu'au milieu de la fenêtre : 400 px par radian, au moins 8 px (au-delà du seuil d'un toucher, 6 px), au
-          // plus 120 px. À la souris, un glissé de 120 px tourne l'appareil d'environ 0,30 rad (120 / 4000,
-          // angularSensibility de app/src/scene.ts, porté à dix fois plus par l'inertie de 0,9 : gestures, plus haut) :
-          // 0,299 et 0,272 rad au contrôle d'après la rafale, profils ordinateur et webgl1, dans la CI de 013579d
-          // (version 0.4.19 ; 0,299 et 0,273 dans celle de 41ce6e6, son dernier commit), 0,30 rad sur un Pixel 7 émulé,
-          // mesuré hors de la routine avant elle ; à 400 px par radian, un glissé de moins de 120 px reprend donc de 90 %
-          // à 100 % de l'écart. Au doigt, il tourne bien moins (0,061 et 0,062 rad au même contrôle, profils android et
-          // iphone, CI de 013579d ; 0,062 et 0,062 dans celle de 41ce6e6) : 17 puis 21 glissés pour aller et revenir, sur un
-          // Pixel 7 émulé (relecture de la version 0.4.19) ; d'où 60 glissés au plus au doigt, 30 à la souris.
+          // plus 120 px : c'est l'inverse de ce qu'un glissé tourne, au doigt comme à la souris (0,30 rad au plus pour
+          // 120 px, d'ordinaire : gestures, plus haut).
           const turnTo = async (low, high) => {
             let current = await readYaw();
-            for (let i = 0; i < (g.touch ? 60 : 30) && Number.isFinite(current) && !(current >= low && current <= high); i++) {
+            for (let i = 0; i < 30 && Number.isFinite(current) && !(current >= low && current <= high); i++) {
               const error = (low + high) / 2 - current;
               const length = Math.min(120, Math.max(8, Math.round(Math.abs(error) * 400)));
               const step = Math.sign(error);
@@ -4394,13 +4422,8 @@ async function runProfile(browser, name, base, say, report) {
         // Inclinaison de l'appareil, lue par l'accès de la routine avant les glissés et après chacun, son élan éteint
         // (version 0.4.19 : jusque-là non lue, l'inertie de Babylon.js la laissant varier, et la zone visait tantôt un
         // sujet, tantôt le fond). Glissés de 150 px vers le haut, comme avant, jusqu'à un tangage d'au moins 0,55 rad
-        // vers le haut (butée à 0,7 rad, app/src/scene.ts), vingt au plus. Sur la machine de Claude, depuis le départ
-        // (0,060 rad vers le bas) : à la souris, deux glissés amènent l'appareil de −0,685 à −0,688 rad (profil
-        // ordinateur, trois essais) ; au doigt, deux glissés à −0,109 rad (profil android : gestures, plus haut). Dans
-        // la CI de 013579d (version 0.4.19) : deux glissés à la souris (ordinateur, webgl1), huit et neuf au doigt
-        // (android, iphone, de 0,072 à 0,078 rad chacun) ; dans celle de 41ce6e6, son dernier commit : trois à la
-        // souris, jusqu'à la butée (−0,700 rad), huit et neuf au doigt (−0,571 et −0,594 rad) ; vingt laissent de la
-        // marge à une cadence d'images plus basse (contrôle final de la version 0.4.19, C5).
+        // vers le haut (butée à 0,7 rad, app/src/scene.ts), vingt au plus : depuis le départ (0,060 rad vers le bas),
+        // deux ou trois suffisent d'ordinaire (0,375 rad chacun, moins dans la CI : gestures, plus haut).
         const pitchBefore = (await settledPose()).pitch;
         let tilt = { pitch: pitchBefore, turning: 0 };
         let tiltDrags = 0;
@@ -4737,22 +4760,18 @@ async function runProfile(browser, name, base, say, report) {
         await page.check('#release-dialog input[name="release"][value="single"]');
         await page.click("#release-close");
         // Viseur de nouveau commandé après les calculs (relecture de la version 0.3.63, constat C-2) : après la rafale,
-        // plusieurs calculs de suite, un glissé de 120 px sur le viseur, bouton relâché, doit tourner l'appareil de
-        // plus de 0,01 rad, lu sur la vue de dessus (dépliée le temps du contrôle sur les petits écrans). Mesuré hors
-        // de la routine à la version 0.3.63, sur un écran de 1280 × 800 : de 0,10 à 0,14 rad avec les commandes
-        // rattachées à la fin du calcul, 0 sur une copie qui ne les rattache pas, sur laquelle le contrôle du glissé
-        // pendant le calcul réussit ; dans la CI de 013579d (version 0.4.19) : 0,299 et 0,272 rad (profils ordinateur
-        // et webgl1 ; 0,299 et 0,273 dans celle de 41ce6e6). L'orientation est relue toutes les 250 ms, 10 s au plus :
-        // la caméra tourne image par image (inertie).
+        // plusieurs calculs de suite, un glissé de 120 px sur le viseur, relâché, doit tourner l'appareil de 0,15 à
+        // 0,40 rad, lu sur la vue de dessus (dépliée le temps du contrôle sur les petits écrans), une fois l'élan éteint :
+        // 0,30 rad à une cadence régulière, moins dans la CI (gestures, plus haut), au doigt comme à la souris (issue
+        // #310 ; 0,06 à 0,07 rad au doigt avant elle) ; la valeur exacte est essayée par app/tests/cameraInputs.test.ts.
+        // L'orientation est d'abord relue toutes les 250 ms, 10 s au plus, jusqu'au début de la rotation : une image peut être lente.
         const dragBox = await page.locator("#frame").boundingBox();
         const dx = dragBox.x + dragBox.width / 2;
         const dy = dragBox.y + dragBox.height / 2;
         if (topCollapsed) await page.click("#top-view-toggle");
         const yawRest = await yaw();
         // Un seul glissé, au doigt comme à la souris : un défaut qui perdrait le premier glissé après le calcul doit
-        // faire échouer le contrôle (contrôle final de la version 0.4.19, C1). Au doigt, il tourne l'appareil bien
-        // moins (gestures, plus haut), mais au-delà du seuil : 0,061 et 0,062 rad sur les profils android et iphone,
-        // dans la CI de 013579d (version 0.4.19), 0,062 sur les deux dans celle de 41ce6e6.
+        // faire échouer le contrôle (contrôle final de la version 0.4.19, C1).
         await g.down(dx, dy);
         for (let i = 1; i <= 10; i++) await g.move(dx + 12 * i, dy);
         await g.up();
@@ -4761,10 +4780,13 @@ async function runProfile(browser, name, base, say, report) {
           await page.waitForTimeout(250);
           yawDragged = await yaw();
         }
+        await settledPose();
+        await page.waitForTimeout(600); // la vue de dessus se redessine toutes les 250 ms
+        yawDragged = await yaw();
         if (topCollapsed) await page.click("#top-view-toggle");
         check(
-          "après la rafale : un glissé sur le viseur tourne l'appareil (commandes rattachées après le calcul)",
-          Number.isFinite(yawRest) && Math.abs(yawDragged - yawRest) > 0.01,
+          "après la rafale : un glissé sur le viseur tourne l'appareil, au doigt comme à la souris (commandes rattachées après le calcul)",
+          yawDragged - yawRest > 0.15 && yawDragged - yawRest < 0.4,
           `glissé de 120 px sur le viseur ; orientation de l'appareil (vue de dessus) : ${yawRest.toFixed(5)} rad avant, ${yawDragged.toFixed(5)} rad après, écart de ${(yawDragged - yawRest).toFixed(5)} rad`,
         );
       },
