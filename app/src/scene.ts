@@ -24,6 +24,7 @@ import { turnOnly } from "./cameraInputs";
 import type { FaceSubject } from "./camera/faces";
 import type { ChallengeRoles } from "./camera/bulletin";
 import type { MessageKey } from "./texts";
+import type { AbstractMesh } from "@babylonjs/core/Meshes/abstractMesh";
 import { TransformNode } from "@babylonjs/core/Meshes/transformNode";
 import type { AnimationGroup } from "@babylonjs/core/Animations/animationGroup";
 import type { SceneTimeControl } from "./camera/photo";
@@ -219,6 +220,8 @@ export interface ParkScene {
   time: SceneTimeControl;
   /** Visages et yeux des personnages et du chien, pour l'AF zone automatique (camera/faces.ts). */
   subjects: FaceSubject[];
+  /** Meshes of the models, without the backdrop nor the ground; the list grows as they load (camera/viewfinderDof.ts). */
+  objects: readonly AbstractMesh[];
   /** Déplacement de l'appareil sur le sol (vue de dessus). */
   eye: EyeControl;
   /** Ce que la scène dit d'elle-même : luminosité, rôles des défis, noms (PARK). */
@@ -420,6 +423,9 @@ export function createScene(engine: Engine, canvas: HTMLCanvasElement): ParkScen
   ground.material = groundMaterial;
   ground.receiveShadows = true;
 
+  /** Meshes of the models loaded so far (ParkScene.objects). */
+  const objects: AbstractMesh[] = [];
+
   /**
    * Charge un modèle glTF sous un nœud porteur qu'on place, tourne et met à l'échelle ; le nœud racine
    * créé par Babylon garde sa conversion de repère. Angle 0 : le modèle regarde vers +Z, à l'opposé de
@@ -434,7 +440,10 @@ export function createScene(engine: Engine, canvas: HTMLCanvasElement): ParkScen
     holder.position.set(x, 0, z);
     holder.rotation.y = rotationY;
     holder.scaling.setAll(scale);
-    for (const mesh of result.meshes) shadows.addShadowCaster(mesh, false);
+    for (const mesh of result.meshes) {
+      shadows.addShadowCaster(mesh, false);
+      if (mesh.getTotalVertices() > 0) objects.push(mesh);
+    }
     return { holder, result };
   };
 
@@ -616,5 +625,5 @@ export function createScene(engine: Engine, canvas: HTMLCanvasElement): ParkScen
       eye.z = z;
     },
   };
-  return { scene, camera, ready, filesSettled, time, subjects, eye: eyeControl, description: PARK, photographer };
+  return { scene, camera, ready, filesSettled, time, subjects, objects, eye: eyeControl, description: PARK, photographer };
 }
