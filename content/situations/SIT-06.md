@@ -2,7 +2,7 @@
 
 ## Où, quand, quoi, pourquoi
 
-Un parc, en fin de journée : le chien court de profil, à environ 9 m, à 3,5 m/s. L'intention : figer un sujet net. La scène de TutoPhoto a une lumière fixe, celle d'un ciel couvert ; la baisse de lumière du soir n'est pas simulée.
+Un parc, en fin de journée : le chien court de profil, à environ 9 m, à 3,5 m/s (une approximation : MVT-01). L'intention : figer un sujet net. La scène de TutoPhoto a une lumière fixe, celle d'un ciel couvert ; la baisse de lumière du soir n'est pas simulée.
 
 ## Recette
 
