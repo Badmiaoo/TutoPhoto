@@ -13,9 +13,9 @@
 //   https://helpguide.sony.net/ilc/1720/v1/en/contents/TP0001667671.html
 //   https://onlinemanual.nikonimglib.com/z7_z6/en/09_menu_guide_05_g06.html
 //
-// Calcul : sur les pixels 8 bits de la photo finale (après l'exposition, le bruit, l'écrêtage et la courbe), avant sa
-// compression en JPEG. La loupe de l'écran de revue recalcule une fenêtre de la photo : ses mesures portent sur cette
-// fenêtre, comme sur le Z 6 (« The histogram will be updated to show only the data for the portion of the image
+// Calcul : sur les pixels 8 bits de la photo finale (après l'exposition, le bruit, l'écrêtage et la courbe), que
+// l'écran de revue montre sans perte, en PNG (issue #302). La loupe de l'écran de revue
+// recalcule une fenêtre de la photo : ses mesures portent sur cette fenêtre, comme sur le Z 6 (« The histogram will be updated to show only the data for the portion of the image
 // visible in the display. »).
 //
 // Choix de TutoPhoto, non sourcés (aucune page lue ne donne le calcul d'un boîtier) :

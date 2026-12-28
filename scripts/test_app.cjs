@@ -106,7 +106,7 @@
 //   INT-14 de l'audit), profil iphone seulement, dans un contexte à part : le simulateur chargé téléphone tenu à
 //   l'horizontale (iPhone 14 émulé, 750 × 340 px) a son panneau à droite du viseur, un cadre d'au moins 60 % de la
 //   hauteur de la fenêtre, la vue de dessus et l'indicateur d'équilibre repliés et le bouton « Vue de dessus » dans le
-//   viseur ; à cette taille, puis à 390 × 664, 412 × 839, 600 × 960 et 320 × 664 px, onze gestes qui changent les textes
+//   viseur ; à cette taille, puis à 390 × 664, 412 × 839, 600 × 960 et 320 × 664 px, dix gestes qui changent les textes
 //   de l'en-tête et du panneau (mode et zone de mise au point, modes de déclenchement, boîtier, mode d'exposition et
 //   correction, défi, libellés du déclencheur pendant une rafale et un compte à rebours, aperçu coupé, loupe à 100 %),
 //   puis le retour aux réglages de départ, ne déplacent ni le viseur, ni le cadre (même sens, même grand côté à 1,5 px
@@ -123,7 +123,7 @@
 //   du cadre, et « Revenir au viseur » et « Enregistrer la photo » sont visibles sans le faire défiler ; à
 //   320 × 568 px (iPhone SE émulé), la vue de dessus dépliée reste dans le viseur, et un toucher de son bouton, que
 //   l'en-tête ne couvre pas, la replie (issue #285) ;
-//   sur un petit téléphone tenu à l'horizontale (568 × 320 et 640 × 360 px), les mêmes onze gestes, le cadre horizontal,
+//   sur un petit téléphone tenu à l'horizontale (568 × 320 et 640 × 360 px), les mêmes dix gestes, le cadre horizontal,
 //   le viseur plus large que le panneau et le déclencheur entier à l'écran (issue #287) ;
 //   à chacune des sept tailles où ces gestes sont joués, la bande « Calcul de la photo… » tient dans la fenêtre et ne couvre
 //   rien du viseur (issue #272), lue au départ d'un vrai calcul à 750 × 340 et 320 × 664 px, affichée à la main aux
@@ -202,7 +202,9 @@
 // - avec --photo : la photo se calcule et n'est pas noire, sa légende commence par le mode et les réglages
 //   (« M · f/8 · 1/4000 s · ISO 6400 · 50 mm »), le bulletin qui la suit donne l'exposition et la zone nette, et le
 //   bruit au point visé mesuré sur la photo, dont la valeur se relit sur les pixels de la photo, aux bornes de
-//   noiseOnPhoto (plus bas ; Sujet 50, version 0.4.20), et la loupe de l'écran de revue fonctionne ; après « Photo entière », une seconde loupe sur la même photo montre le
+//   noiseOnPhoto (plus bas ; Sujet 50, version 0.4.20), et la loupe de l'écran de revue fonctionne ; la photo et la
+//   loupe affichées gardent les valeurs calculées, sans perte à l'encodage, et « Enregistrer la photo » donne cette
+//   image, en PNG (issue #302) ; après « Photo entière », une seconde loupe sur la même photo montre le
 //   point touché (COD-14, version 0.3.62) ; une loupe suivie de « Revenir au viseur » pendant son calcul, écran de
 //   revue défilé en bas et bouton cliqué en son centre, est jetée, l'écran de revue reste fermé (COD-08 ; B1 de la
 //   relecture du Sujet 11) ; une photo en échec (canvas.toBlob mis en échec par la routine) après une bonne photo est
@@ -1595,7 +1597,8 @@ const LAYOUT_STEPS = [
       select.dispatchEvent(new Event("change"));
     },
   ],
-  ["défi SIT-05", () => document.querySelector('input[name="challenge"][value="SIT-05"]').click()],
+  // The challenge whose name on the header's button is the widest, "Défi distance" (issue #295).
+  ["défi SIT-V2-02", () => document.querySelector('input[name="challenge"][value="SIT-V2-02"]').click()],
   // Libellés du déclencheur pendant une rafale et un compte à rebours, posés à la main : au plus 20 vues par rafale
   // (MAX_BURST, ui/shutter.ts) et 10 s de retardateur (TIMER_DELAYS, camera/settings.ts ; 20 s jusqu'à la version 1.0.125).
   ["libellé d'une rafale", () => (document.getElementById("shutter-button").textContent = "Rafale\u00a0: 20 vues")],
@@ -2220,13 +2223,13 @@ async function runProfile(browser, name, base, say, report) {
   // Ligne « bruit » du bulletin de la vue affichée, mesurée sur sa photo (Sujet 50 du plan de corrections, constat
   // ARC-10, version 0.4.20) : son texte, la valeur du vert avant le bruit et le point visé où la photo l'a mesurée
   // (attributs data-valeur et data-point, app/src/ui/challenges.ts), et la même valeur relue sur les pixels de la photo
-  // affichée, une fois l'image décodée, bruit et JPEG compris : moyenne en lumière linéaire (puissance 2,2, la photo
+  // affichée, une fois l'image décodée, bruit compris : moyenne en lumière linéaire (puissance 2,2, la photo
   // étant encodée en puissance 1/2,2) du vert du même carré de 5 × 5 pixels, centré sur le pixel qui contient le point
   // (app/src/camera/optics.ts, sampleSquare, qui compte les lignes à partir du bas), et si le vert d'un de ses pixels est
   // saturé ou presque (250 ou plus sur 255).
   // Comparaison (noiseOnPhoto) : la valeur relue rapportée à celle du bulletin, de 0,8 à 1,25 pour une valeur de 0,01 ou
   // plus (essais, CI et contrôle final de la version 0.4.20 : de 0,93 à 1,07 sur des valeurs de 0,03 à 0,84), de 2/3 à
-  // 3/2 en deçà, où la quantification sur 8 bits et le JPEG pèsent plus (de 0,85 à 1,16 sur des valeurs de 0,0013 à
+  // 3/2 en deçà, où la quantification sur 8 bits pèse plus, et le JPEG que lisaient ces essais aussi (un PNG depuis l'issue #302 ; de 0,85 à 1,16 sur des valeurs de 0,0013 à
   // 0,0046). Sur un carré en partie saturé, la photo borne ses pixels à 1 et sa moyenne passe sous la valeur d'avant le
   // bruit : seule la borne haute vaut (de 0,94 à 1,00 sur des valeurs de 0,73 à 0,98, CI du dernier commit de la version
   // 0.4.20 comprise) ; une valeur écrêtée (1 et au-delà) demande une moyenne relue de plus de 0,5. Ce que la comparaison
@@ -2782,7 +2785,9 @@ async function runProfile(browser, name, base, say, report) {
       id: "profondeur-de-champ",
       name: "profondeur de champ",
       simulator: true,
-      start: () => ({ autoIso: false }),
+      // The viewfinder's noise counts as sharpness, blurred or not: with it, the measure reached its threshold on the Android
+      // profile (0.80 to 0.82 against 1.34 to 1.38); without it, 0.41 against 0.84.
+      start: () => ({ autoIso: false, previewNoise: false }),
       run: async () => {
         // Point de mise au point verrouillé sur le sol, en bas du cadre, comme avant cette mesure dans le parcours d'une
         // seule traite : la mesure du viseur et la photo à grand flou se font avec lui.
@@ -3226,6 +3231,38 @@ async function runProfile(browser, name, base, say, report) {
               saved,
             };
           });
+        // Encodage de l'image affichée (issue #302) : ses pixels, relus une fois décodés, comptés par valeur pour le
+        // rouge, le vert et le bleu, contre les histogrammes que la page a mesurés avant l'encodage (data-columns ;
+        // histogrammes affichés). Une compression avec perte change les valeurs, et adoucit le bruit : l'écart, en
+        // nombre de pixels qui ne sont pas dans leur colonne, n'est alors pas nul.
+        const encodingGap = () =>
+          page.evaluate(async () => {
+            const img = document.getElementById("review-image");
+            await img.decode().catch(() => undefined);
+            if (!img.naturalWidth) return { gaps: [], size: "aucune image" };
+            const canvas = document.createElement("canvas");
+            canvas.width = img.naturalWidth;
+            canvas.height = img.naturalHeight;
+            const g2 = canvas.getContext("2d");
+            g2.drawImage(img, 0, 0);
+            const data = g2.getImageData(0, 0, canvas.width, canvas.height).data;
+            const gaps = ["red", "green", "blue"].map((channel, c) => {
+              const measured = (document.querySelector(`#review-histograms svg[data-channel="${channel}"]`)?.dataset.columns ?? "").split(",").map(Number);
+              if (measured.length !== 256) return NaN;
+              const counts = new Array(256).fill(0);
+              for (let i = c; i < data.length; i += 4) counts[data[i]]++;
+              return counts.reduce((sum, n, i) => sum + Math.abs(n - measured[i]), 0) / 2;
+            });
+            return { gaps, size: `${canvas.width}×${canvas.height}` };
+          });
+        const checkEncoding = async (label) => {
+          const { gaps, size } = await encodingGap();
+          check(
+            `${label} : l'image affichée garde les valeurs calculées, bruit compris (issue #302)`,
+            gaps.length === 3 && gaps.every((v) => v === 0),
+            `${size} ; pixels hors de leur colonne : rouge ${gaps[0]}, vert ${gaps[1]}, bleu ${gaps[2]}`,
+          );
+        };
         const infoDefault = await reviewInfo();
         check(
           "revue : ni histogramme ni clignotement par défaut",
@@ -3243,6 +3280,18 @@ async function runProfile(browser, name, base, say, report) {
             infoHistograms.saved === "histograms" &&
             infoHistograms.textVisible === true,
           `${infoHistograms.histograms.map((h) => `${h.channel} ${h.total}`).join(", ")} ; photo de ${infoHistograms.pixels} pixels ; ${infoHistograms.text} ; phrase ${infoHistograms.textVisible ? "visible" : "cachée"} ; tutophoto.revue : ${infoHistograms.saved}`,
+        );
+        await checkEncoding("photo de l'écran de revue");
+        // Fichier de « Enregistrer la photo » (issue #302, choix de Julien du 27 décembre 2026) : l'image affichée, en PNG.
+        const saved = await page.evaluate(async () => {
+          const link = document.getElementById("review-save");
+          const blob = await (await fetch(link.href)).blob();
+          return { name: link.download, type: blob.type, same: link.href === document.getElementById("review-image").src };
+        });
+        check(
+          "« Enregistrer la photo » donne l'image affichée, en PNG, sous le nom tutophoto.png (issue #302)",
+          saved.name === "tutophoto.png" && saved.type === "image/png" && saved.same,
+          `${saved.name}, ${saved.type}, ${saved.same ? "image affichée" : "autre image"}`,
         );
         // Alerte des zones sous-exposées (version 1.0.135) : aux réglages de départ (+0,5 IL à ISO 6400), la part des
         // pixels au noir complet est écrite, avec la source et l'approximation ; les zones blanches du calque, s'il y en
@@ -3263,6 +3312,11 @@ async function runProfile(browser, name, base, say, report) {
         await page.waitForFunction(() => document.getElementById("progress").hidden && !document.getElementById("review-whole").hidden, null, { timeout: 300000 });
         const caption = await page.evaluate(() => document.getElementById("review-caption").textContent);
         check("loupe de l'écran de revue", /100/.test(caption), caption);
+        // Ses histogrammes portent sur la fenêtre affichée : affichés le temps du contrôle, puis « photo seule ».
+        await page.click("#review-info");
+        await checkEncoding("loupe de l'écran de revue");
+        await page.click("#review-info");
+        await page.click("#review-info");
         if (outDir) await page.screenshot({ path: path.join(outDir, `${name}-revue-loupe.png`), timeout: 120000 });
 
         // Deux loupes séparées par « Photo entière », sur la même photo (constat COD-14 de l'audit, version 0.3.62).
@@ -3696,17 +3750,18 @@ async function runProfile(browser, name, base, say, report) {
               line: line?.textContent ?? "",
               px: line?.dataset.px ?? "",
               fiche: line?.querySelector("[data-fiche]")?.dataset.fiche ?? "",
+              ficheText: line?.querySelector("[data-fiche]")?.textContent ?? "",
             };
           });
           if (outDir) {
-            const jpeg = await page.evaluate(async () => {
+            const png = await page.evaluate(async () => {
               const blob = await (await fetch(document.getElementById("review-image").src)).blob();
               const bytes = new Uint8Array(await blob.arrayBuffer());
               let text = "";
               for (const b of bytes) text += String.fromCharCode(b);
               return btoa(text);
             });
-            fs.writeFileSync(path.join(outDir, `${name}-bouge-${suffix}.jpg`), Buffer.from(jpeg, "base64"));
+            fs.writeFileSync(path.join(outDir, `${name}-bouge-${suffix}.png`), Buffer.from(png, "base64"));
           }
           await page.evaluate(() => document.getElementById("review-back").click());
           await page.waitForFunction(() => document.getElementById("review").hidden, null, { timeout: 60000 });
@@ -3761,8 +3816,8 @@ async function runProfile(browser, name, base, say, report) {
         const hand = await shootShake("main-200");
         check(
           "bougé au 200 mm à 1/8 s : au-delà du flou acceptable, moyenne 23,3 px, la fiche MVT-02",
-          /au-delà du flou acceptable/.test(hand.line) && /en moyenne 23,3\u00a0px au centre/.test(hand.line) && hand.fiche === "MVT-02" && Number(hand.px) > 1.2,
-          `${hand.line} ; fiche ${hand.fiche || "aucune"}`,
+          /au-delà du flou acceptable/.test(hand.line) && /en moyenne 23,3\u00a0px au centre/.test(hand.line) && hand.fiche === "MVT-02" && hand.ficheText === "MVT-02 Flou de bougé" && Number(hand.px) > 1.2,
+          `${hand.line} ; fiche ${hand.fiche || "aucune"}, lien « ${hand.ficheText} »`,
         );
         await page.evaluate(() => document.getElementById("top-view-tripod").click());
         const tripod = await shootShake("trepied-200").finally(() =>
@@ -5133,11 +5188,11 @@ async function runProfile(browser, name, base, say, report) {
           .then((handle) => handle.jsonValue())
           .catch((error) => `attente échouée : ${String(error).split("\n")[0]}`);
         await page.waitForFunction(() => document.getElementById("status").hidden, null, { timeout: 300000 }).catch(() => undefined);
-        const chosen = await page.evaluate(() => ({ text: document.getElementById("challenge-button").textContent, path: location.pathname, search: location.search }));
+        const chosen = await page.evaluate(() => ({ text: document.getElementById("challenge-button").textContent, title: document.getElementById("challenge-button").title, path: location.pathname, search: location.search }));
         check(
           "adresse sans barre finale, défi choisi par l'adresse, progression du chargement",
-          /SIT-06$/.test(chosen.text) && chosen.path === "/simulateur/" && /Mio reçus|préparation/.test(progress) && !/^attente échouée/.test(progress),
-          `${chosen.path} ; ${chosen.text} ; pendant le chargement : « ${progress} »`,
+          chosen.text === "Défi chien" && chosen.title === "SIT-06 · Enfant ou chien qui court" && chosen.path === "/simulateur/" && /Mio reçus|préparation/.test(progress) && !/^attente échouée/.test(progress),
+          `${chosen.path} ; ${chosen.text}, infobulle « ${chosen.title} » ; pendant le chargement : « ${progress} »`,
         );
         {
           const memoryAfter = await memoryState();
@@ -5278,12 +5333,13 @@ async function runProfile(browser, name, base, say, report) {
         await page.waitForFunction(() => (document.getElementById("challenge-button")?.textContent ?? "") !== "", null, { timeout: 60000 }).catch(() => undefined);
         const afterReload = await page.evaluate(() => ({
           text: document.getElementById("challenge-button").textContent,
+          title: document.getElementById("challenge-button").title,
           saved: localStorage.getItem("tutophoto.defi"),
           address: location.pathname + location.search,
         }));
         check(
           "défi de l'adresse, puis « Aucun défi » et rechargement : le choix fait dans la page reste (COD-03)",
-          afterReload.text === "Défis" && afterReload.saved === "none" && afterReload.address === "/simulateur/",
+          afterReload.text === "Défis" && afterReload.title === "" && afterReload.saved === "none" && afterReload.address === "/simulateur/",
           `bouton « ${afterReload.text} » ; tutophoto.defi : ${afterReload.saved} ; adresse rechargée : ${afterReload.address}`,
         );
         // Issue #277: opened in AF-S and in the automatic area, the simulator chooses no subject before a touch. The badge
