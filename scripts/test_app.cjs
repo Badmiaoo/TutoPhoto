@@ -5616,13 +5616,15 @@ async function playProfile(browsers, name, base, say, report) {
   }
   const by = (status) => [...new Set(steps.filter((s) => s.status.startsWith(status)).map((s) => s.name))];
   const list = (names) => (names.length ? names.join(", ") : "aucune");
+  // Le détail avant le résumé : « checks.py run » ne montre d'un contrôle en échec que ses dernières lignes.
+  say(`-- durées du profil ${name}`);
+  for (const s of steps) say(`   ${s.name} : ${s.status}, ${duration(s.ms)}${s.tag}`);
   say(
     `-- bilan du profil ${name} : ${steps.length} étape(s) en ${duration(Date.now() - started)}, ${browsers.length} navigateur(s) ; ` +
       `réussies : ${steps.filter((s) => s.status === "réussie").length} ; en échec : ${list(by("en échec"))} ; ` +
       `arrêtées par une exception : ${list(by("arrêtée"))} ; non jouées : ${list(by("non jouée"))} ; ` +
       `page rechargée après : ${list(done.flatMap((result) => result.reloads))}`,
   );
-  for (const s of steps) say(`   ${s.name} : ${s.status}, ${duration(s.ms)}${s.tag}`);
 }
 
 (async () => {
@@ -5636,13 +5638,17 @@ async function playProfile(browsers, name, base, say, report) {
   const browsers = [];
   let failed = 0;
   const failures = [];
+  // Rappelés à la fin, avec leur détail : avec plusieurs navigateurs, un échec peut être loin au-dessus.
+  const recalls = [];
   const say = (line) => console.log(line);
   const report = (c, where) => {
+    const text = `${c.label}${c.detail ? ` : ${c.detail}` : ""}`;
     if (!c.ok) {
       failed++;
       failures.push(`${where} : ${c.label}`);
+      recalls.push(`rappel, ${where} : ${text}`);
     }
-    console.log(`${c.ok ? "ok    " : "ÉCHEC "} ${c.label}${c.detail ? ` : ${c.detail}` : ""}`);
+    console.log(`${c.ok ? "ok    " : "ÉCHEC "} ${text}`);
   };
   console.log("\n== pages");
   for (const c of checkLinks(dist)) report(c, "pages");
@@ -5654,6 +5660,7 @@ async function playProfile(browsers, name, base, say, report) {
   }
   await Promise.all(browsers.map((browser) => browser.close().catch(() => undefined)));
   server.close();
+  if (recalls.length) console.log(`\n${recalls.join("\n")}`);
   console.log(`\n${failed} échec(s)${failures.length ? ` : ${failures.join(" ; ")}` : ""}`);
   process.exit(failed ? 1 : 0);
 })();
