@@ -12,6 +12,15 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.4.1] - 2026-12-28
+
+La routine de test joue les étapes d'un profil dans quatre navigateurs à la fois, au lieu d'un seul : mêmes étapes et mêmes contrôles, en moins de temps. Rien ne change pour le débutant.
+
+### Modifié
+
+- `scripts/test_app.cjs` : les étapes sont réparties entre les navigateurs d'après leurs durées connues ; un bilan unique les reprend dans leur ordre, et une étape prévue qui n'a pas été jouée est un échec nommé. Nouvelle option `--navigateurs N` ; un seul navigateur avec `--etapes` ou `--pages`.
+- Accès de la routine (`?routine`) : la remise au départ entre deux étapes remet aussi la mise au point (point au centre, loupe coupée, sans verrou), comme le bouton « Tout remettre au départ ».
+
 ## [1.4.0] - 2026-12-28
 
 Les défis SIT-01 (portrait), SIT-05 (groupe) et SIT-06 (chien qui court) jugent maintenant le bougé de la main : ils demandent une « photo sans bougé ». À main levée, le flou de bougé aux yeux du sujet doit rester sous le flou acceptable, 1,2 px, la limite de la ligne « Flou de bougé » du bulletin ; sur trépied, le critère est toujours réussi. C'est une approximation, dite dans la fenêtre « Défis ». Une photo qui réussissait un de ces défis peut donc être à reprendre : avec la recette de SIT-05 (f/8, 1/100 s), environ 13 photos sur 100 à main levée (calcul sur 8000 tirages du modèle).
@@ -6730,6 +6739,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.4.1]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.4.0...v1.4.1
 [1.4.0]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.3.15...v1.4.0
 [1.3.15]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.3.14...v1.3.15
 [1.3.14]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.3.13...v1.3.14

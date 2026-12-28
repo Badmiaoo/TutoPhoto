@@ -3,7 +3,7 @@
 //
 // Usage : node scripts/test_app.cjs [--dist app/dist] [--profils ordinateur,android,iphone,webgl1]
 //                                   [--photo] [--sorties dossier] [--pages] [--etapes id,id]
-//                                   [--echec-injecte id]
+//                                   [--echec-injecte id] [--navigateurs N]
 // Prérequis : Playwright (licence Apache-2.0) et son Chromium, installés hors du dépôt ; le site construit
 // (cd app && npm run build).
 //
@@ -30,13 +30,18 @@
 // départ ; après une exception, ou si la page n'est pas prête (calcul en cours, écran de revue ou fenêtre ouverts),
 // l'étape suivante la recharge d'abord, mémoire des réglages et du défi effacée. Les contrôles d'une étape sont écrits
 // dès sa fin, sous une ligne qui donne son nom, son issue et sa durée ; le bilan de chaque profil suit, puis le nombre
-// d'échecs. Options : --pages ne joue que les pages, liens internes une fois puis, pour chaque profil, l'étape « pages »
+// d'échecs. Les étapes d'un profil se jouent dans plusieurs navigateurs à la fois (issue #334), réparties d'après
+// leurs durées connues (STEP_SECONDS) ; chaque navigateur qui a une étape du simulateur le charge, et un bilan unique
+// reprend ensuite les étapes dans l'ordre de STEPS. Une étape prévue et pas jouée est un échec. --navigateurs N
+// choisit leur nombre : quatre par défaut (moins sur une machine qui a moins de cœurs), un avec --etapes ou --pages,
+// pour rejouer une suite d'étapes dans une même page. Autres options : --pages ne joue que les pages, liens internes une fois puis, pour chaque profil, l'étape « pages »
 // (accueil, fiches NET-01, SIT-05 et LUM-02, activité LUM-02) et les erreurs des pages (constat CHX-07 de l'audit, voie B ; la CI le
 // lance sur les profils ordinateur et iphone, seul quand une pull request ne touche que content/ ou data/) ;
 // --etapes id,id ne joue que ces étapes (et le chargement du simulateur, si l'une en a besoin) ; --echec-injecte id
 // lève une exception au début de cette étape, pour voir qu'elle seule s'arrête ; --echec-injecte navigateur tue le
 // navigateur (SIGKILL) juste avant la fermeture du contexte du profil (défaut relevé à la version 0.3.64 : la routine
-// sortait alors sur une exception, sans écrire les contrôles du profil) ; le profil suivant en relance un.
+// sortait alors sur une exception, sans écrire les contrôles du profil) ; le profil suivant en relance un. Il tue
+// tous les navigateurs de la routine : il se joue avec un seul.
 //
 // Contrôles des pages statiques (version 0.3.46), une fois : chaque lien interne de chaque page HTML du site
 // construit mène à un fichier qui existe, et chaque ancre à un seul élément de la page visée (version 0.3.73).
@@ -280,6 +285,7 @@
 "use strict";
 const fs = require("fs");
 const http = require("http");
+const os = require("os");
 const path = require("path");
 
 let playwright;
@@ -324,6 +330,20 @@ const withPhoto = args.includes("--photo");
 const onlyPages = args.includes("--pages");
 const chosenSteps = onlyPages ? new Set(["pages"]) : option("--etapes", null) ? new Set(option("--etapes", "").split(",")) : null;
 const injected = option("--echec-injecte", null);
+// Navigateurs à la fois (--navigateurs). --echec-injecte navigateur les tue tous : un seul par défaut avec lui, et
+// refusé avec plusieurs.
+const countAt = args.indexOf("--navigateurs");
+const askedCount = countAt >= 0 ? args[countAt + 1] : undefined;
+if (countAt >= 0 && !/^[1-9]\d*$/.test(askedCount ?? "")) {
+  console.error(`--navigateurs : il faut un entier d'au moins 1 (reçu : ${askedCount ?? "rien"}).`);
+  process.exit(2);
+}
+const browserCount =
+  countAt >= 0 ? Number(askedCount) : chosenSteps !== null || injected === "navigateur" ? 1 : Math.min(4, os.availableParallelism());
+if (injected === "navigateur" && browserCount > 1) {
+  console.error("--echec-injecte navigateur tue tous les navigateurs de la routine : ne le joue qu'avec --navigateurs 1.");
+  process.exit(2);
+}
 const outDir = option("--sorties", null);
 if (outDir) fs.mkdirSync(outDir, { recursive: true });
 
@@ -2109,7 +2129,64 @@ function duration(ms) {
  * fichier, « Étapes »). `say` écrit une ligne, `report` un contrôle ; les deux écrivent au fil des étapes, pour que
  * la CI garde ce qui est fait même si le job s'arrête avant la fin.
  */
-async function runProfile(browser, name, base, say, report) {
+// Durée de chaque étape, en secondes, relevée sur ordinateur (issue #334). Elle ne sert qu'à répartir les étapes
+// entre les navigateurs ; une étape absente compte pour UNKNOWN_STEP_SECONDS.
+const STEP_SECONDS = {
+  photo: 410,
+  "portrait-distance": 410,
+  "modes-exposition": 313,
+  "profondeur-de-champ": 312,
+  "focus-clavier": 261,
+  defis: 217,
+  bruit: 147,
+  collimateurs: 136,
+  bouge: 134,
+  "mise-en-page": 132,
+  "suivi-chien": 113,
+  detection: 109,
+  "vue-de-dessus": 87,
+  rafale: 81,
+  autoportrait: 78,
+  memoire: 77,
+  af: 76,
+  grilles: 58,
+  depart: 55,
+  loupe: 40,
+  "vue-de-dessus-groupe": 40,
+  "retardateur-revue": 39,
+  flottants: 36,
+  "repere-rotation": 31,
+  "demarrage-arrete": 31,
+  chargement: 30,
+  "textures-legeres": 17,
+  defauts: 6,
+  pages: 1,
+  "sans-webgl": 1,
+};
+const UNKNOWN_STEP_SECONDS = 60;
+
+/**
+ * Les étapes d'un profil réparties entre `count` navigateurs : de la plus longue à la plus courte, chacune au groupe
+ * le moins chargé, au premier à égalité ; chaque groupe garde l'ordre de STEPS. Le chargement du simulateur, mis à
+ * part, revient à chaque groupe qui a une étape du simulateur. La répartition ne dépend que de la liste des étapes : un
+ * échec se rejoue à l'identique.
+ */
+function shareSteps(played, count) {
+  const weight = (step) => STEP_SECONDS[step.id] ?? UNKNOWN_STEP_SECONDS;
+  const loading = played.find((step) => step.id === "chargement");
+  const groups = Array.from({ length: count }, () => ({ seconds: 0, steps: [] }));
+  for (const step of played.filter((s) => s !== loading).sort((a, b) => weight(b) - weight(a))) {
+    const group = groups.reduce((least, g) => (g.seconds < least.seconds ? g : least));
+    group.steps.push(step);
+    group.seconds += weight(step);
+  }
+  // Le chargement demandé sans autre étape du simulateur.
+  if (loading && !groups.some((g) => g.steps.some((s) => s.simulator))) groups[0].steps.push(loading);
+  return groups.map(({ steps }) => played.filter((s) => steps.includes(s) || (s === loading && steps.some((o) => o.simulator))));
+}
+
+/** Joue la part d'un navigateur dans un profil ; rend les étapes prévues pour le profil et celles qu'il a jouées. */
+async function runProfile(browser, name, base, say, report, share) {
   const profile = PROFILES[name];
   if (!profile) throw new Error(`Profil inconnu : ${name}`);
   const { noWebgl2, ...contextOptions } = profile;
@@ -3766,12 +3843,6 @@ async function runProfile(browser, name, base, say, report) {
           await page.waitForFunction(() => document.getElementById("review").hidden, null, { timeout: 60000 });
           return shot;
         };
-        // Point de mise au point ramené au centre du cadre : la remise au départ (app/src/routineAccess.ts) remet les
-        // réglages et la place de l'appareil, pas ce point, que l'étape « profondeur de champ » laisse sur le sol, en bas
-        // du cadre ; au 200 mm, les photos se faisaient alors sur le sol, à 17,1 m, et non sur Sophia (issue #409).
-        const centreBox = await page.locator("#frame").boundingBox();
-        await g.tap(centreBox.x + centreBox.width / 2, centreBox.y + centreBox.height / 2);
-        await page.waitForTimeout(500);
         const hold = await page.evaluate(() => ({ checked: document.getElementById("top-view-tripod").checked, label: document.getElementById("top-view-tripod-label").textContent }));
         check("bougé : case « Sur trépied » décochée à main levée", !hold.checked && /Sur trépied/.test(hold.label), `${hold.label} : ${hold.checked ? "cochée" : "décochée"}`);
         await page.evaluate(() => window.__tutophotoRoutine.shakeSeed(20261212));
@@ -4709,9 +4780,6 @@ async function runProfile(browser, name, base, say, report) {
         await page.waitForTimeout(1000);
         const out = await read();
         check("repère en AF-S : masqué quand ce qui est mis au point sort du cadre", out.hidden, describe(out));
-        // The next steps expect the focus point in the centre, where the step « collimateurs » leaves it.
-        const centre = await page.locator("#frame").boundingBox();
-        await g.tap(centre.x + centre.width / 2, centre.y + centre.height / 2);
       },
     },
     {
@@ -5425,19 +5493,31 @@ async function runProfile(browser, name, base, say, report) {
     chosenSteps === null ||
     chosenSteps.has(step.id) ||
     (step.id === "chargement" && STEPS.some((s) => s.simulator && s.id !== "chargement" && chosenSteps.has(s.id)));
-  const played = STEPS.filter((step) => (!step.photo || withPhoto) && (!step.only || step.only.includes(name)) && wanted(step));
+  const planned = STEPS.filter((step) => (!step.photo || withPhoto) && (!step.only || step.only.includes(name)) && wanted(step));
+  const played = shareSteps(planned, share.count)[share.index];
+  const bilan = [];
+  // Plus de navigateurs que d'étapes : celui-ci n'a rien à jouer ; le premier écrit toujours son bilan.
+  if (!played.length && share.index > 0) {
+    await context.close();
+    return { planned, steps: bilan, reloads: [] };
+  }
   const known = new Set(STEPS.map((step) => step.id));
-  for (const id of chosenSteps ?? []) {
+  for (const id of share.index === 0 ? (chosenSteps ?? []) : []) {
     if (!known.has(id)) check(`étape inconnue : ${id}`, false, `étapes : ${[...known].join(", ")}`);
   }
-  const bilan = [];
+  const tag = share.count > 1 ? ` [navigateur ${share.index + 1}/${share.count}]` : "";
   let written = 0;
   const flush = (header) => {
     say(header);
     for (const c of checks.slice(written)) report(c);
     written = checks.length;
   };
-  flush(`-- profil ${name} : ${played.length} étape(s) : ${played.map((step) => step.name).join(", ")}`);
+  const replayed = played.filter((step) => step.id !== "chargement");
+  flush(
+    `-- profil ${name} : ${played.length} étape(s) : ${played.map((step) => step.name).join(", ")}${tag}\n` +
+      `-- à rejouer seules : node scripts/test_app.cjs${withPhoto ? " --photo" : ""} --profils ${name} ` +
+      `--etapes ${(replayed.length ? replayed : played).map((step) => step.id).join(",")}`,
+  );
   let previous = "";
   try {
     for (const step of played) {
@@ -5460,9 +5540,20 @@ async function runProfile(browser, name, base, say, report) {
         }
       }
       previous = step.name;
-      bilan.push({ name: step.name, status, ms: Date.now() - t0 });
+      bilan.push({ id: step.id, name: step.name, status, ms: Date.now() - t0, tag });
       const count = checks.length - from;
-      flush(`-- étape « ${step.name} » : ${status}, ${count} contrôle(s), ${duration(Date.now() - t0)}`);
+      flush(`-- étape « ${step.name} » : ${status}, ${count} contrôle(s), ${duration(Date.now() - t0)}${tag}`);
+    }
+    // Sans l'étape « mémoire », qui fait ce contrôle : certains problèmes ne s'écrivent que sur la page, pas dans la
+    // console (app/src/main.ts, report), et ce navigateur ne les verrait pas.
+    if (sim.loaded && !played.some((step) => step.id === "memoire")) {
+      const last = await diagnosticText().catch((error) => `page illisible : ${String(error).split("\n")[0]}`);
+      check(
+        "aucun problème affiché à la fin du parcours",
+        !last && sim.problems.length === 0,
+        `à la fin : ${last ? `« ${last} »` : "ligne vide"}` +
+          (sim.reloads.length ? ` ; rechargements de départ : ${sim.problems.length ? sim.problems.join(" ; ") : "lignes vides"}` : ""),
+      );
     }
     // Navigateur tué (--echec-injecte navigateur), comme par le système quand la mémoire manque : SIGKILL de ses
     // processus, enfants de celui de la routine.
@@ -5493,16 +5584,45 @@ async function runProfile(browser, name, base, say, report) {
     // écrits (défaut relevé à la version 0.3.64). Avec Playwright 1.63, elle n'en lève pas quand le navigateur a été
     // tué avant elle (essai de la version 0.4.19, SIGKILL de ses processus) ; le profil suivant en relance un.
     await context.close().catch((error) => check("fermeture du contexte du profil", false, String(error).split("\n").slice(0, 5).join(" ⏎ ")));
-    const by = (status) => bilan.filter((s) => s.status.startsWith(status)).map((s) => s.name);
-    const list = (names) => (names.length ? names.join(", ") : "aucune");
-    flush(`-- fin du profil ${name}`);
-    say(
-      `-- bilan du profil ${name} : ${bilan.length} étape(s) en ${duration(Date.now() - started)} ; réussies : ${by("réussie").length} ; ` +
-        `en échec : ${list(by("en échec"))} ; arrêtées par une exception : ${list(by("arrêtée"))} ; non jouées : ${list(by("non jouée"))} ; ` +
-        `page rechargée après : ${list(sim.reloads)}`,
-    );
+    flush(`-- fin du profil ${name}${tag}`);
   }
-  return { name, checks, steps: bilan };
+  return { planned, steps: bilan, reloads: sim.reloads };
+}
+
+/**
+ * Le profil, ses étapes réparties entre les navigateurs, puis la garde (chaque étape prévue a été jouée) et le bilan,
+ * étapes et durées dans l'ordre de STEPS.
+ */
+async function playProfile(browsers, name, base, say, report) {
+  const started = Date.now();
+  const results = await Promise.all(
+    browsers.map((browser, index) =>
+      runProfile(browser, name, base, say, report, { index, count: browsers.length }).catch((error) => {
+        // Une exception hors des étapes (contexte impossible à créer, par exemple) : le profil est compté en échec, ses
+        // contrôles déjà écrits le restent.
+        const who = browsers.length > 1 ? `, navigateur ${index + 1}/${browsers.length}` : "";
+        report({ label: `profil ${name}${who} : déroulement`, ok: false, detail: String(error).split("\n").slice(0, 10).join(" ⏎ ") });
+        return null;
+      }),
+    ),
+  );
+  const done = results.filter(Boolean);
+  const planned = done[0]?.planned ?? [];
+  const order = planned.map((step) => step.id);
+  const steps = done.flatMap((result) => result.steps).sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id));
+  const played = new Set(steps.filter((s) => !s.status.startsWith("non jouée")).map((s) => s.id));
+  for (const step of planned) {
+    if (!played.has(step.id)) report({ label: `étape « ${step.name} » : prévue, non jouée`, ok: false, detail: "" });
+  }
+  const by = (status) => [...new Set(steps.filter((s) => s.status.startsWith(status)).map((s) => s.name))];
+  const list = (names) => (names.length ? names.join(", ") : "aucune");
+  say(
+    `-- bilan du profil ${name} : ${steps.length} étape(s) en ${duration(Date.now() - started)}, ${browsers.length} navigateur(s) ; ` +
+      `réussies : ${steps.filter((s) => s.status === "réussie").length} ; en échec : ${list(by("en échec"))} ; ` +
+      `arrêtées par une exception : ${list(by("arrêtée"))} ; non jouées : ${list(by("non jouée"))} ; ` +
+      `page rechargée après : ${list(done.flatMap((result) => result.reloads))}`,
+  );
+  for (const s of steps) say(`   ${s.name} : ${s.status}, ${duration(s.ms)}${s.tag}`);
 }
 
 (async () => {
@@ -5513,7 +5633,7 @@ async function runProfile(browser, name, base, say, report) {
   const server = await serve(dist);
   const base = `http://127.0.0.1:${server.address().port}`;
   const launch = () => chromium.launch({ args: ["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader"] });
-  let browser = await launch();
+  const browsers = [];
   let failed = 0;
   const failures = [];
   const say = (line) => console.log(line);
@@ -5528,17 +5648,11 @@ async function runProfile(browser, name, base, say, report) {
   for (const c of checkLinks(dist)) report(c, "pages");
   for (const name of profileNames) {
     console.log(`\n== ${name}`);
-    // Navigateur fermé ou tué pendant le profil d'avant : un autre, pour celui-ci.
-    if (!browser.isConnected()) browser = await launch();
-    try {
-      await runProfile(browser, name, base, say, (c) => report(c, name));
-    } catch (error) {
-      // Une exception hors des étapes (contexte impossible à créer, par exemple) : le profil est compté en échec, ses
-      // contrôles déjà écrits le restent.
-      report({ label: `profil ${name} : déroulement`, ok: false, detail: String(error).split("\n").slice(0, 10).join(" ⏎ ") }, name);
-    }
+    // Navigateurs lancés au premier profil ; un navigateur fermé ou tué pendant le profil d'avant est relancé.
+    for (let i = 0; i < browserCount; i++) if (!browsers[i]?.isConnected()) browsers[i] = await launch();
+    await playProfile(browsers, name, base, say, (c) => report(c, name));
   }
-  await browser.close().catch(() => undefined);
+  await Promise.all(browsers.map((browser) => browser.close().catch(() => undefined)));
   server.close();
   console.log(`\n${failed} échec(s)${failures.length ? ` : ${failures.join(" ; ")}` : ""}`);
   process.exit(failed ? 1 : 0);

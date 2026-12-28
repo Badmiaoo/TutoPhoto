@@ -45,7 +45,10 @@ function targets() {
   // Horloge de la scène de test : les instants où elle a été placée.
   const instants: number[] = [];
   const time = { release: (at: number) => void instants.push(at) };
-  return { calls, store, settings, eye, eyeAt, camera, movement, time, instants };
+  // Mise au point de test : à chaque remise, ce que le magasin et la place montrent à cet instant.
+  const restarts: { iso: number; x: number; yaw: number }[] = [];
+  const restartFocus = () => void restarts.push({ iso: store.get("iso"), x: eyeAt.x, yaw: camera.rotation.y });
+  return { calls, store, settings, eye, eyeAt, camera, movement, time, instants, restartFocus, restarts };
 }
 
 test("remise au départ : un seul appel au magasin, avec les écarts demandés, et l'appareil au départ", () => {
@@ -74,6 +77,16 @@ test("remise au départ : un seul appel au magasin, avec les écarts demandés, 
   assert.deepEqual(access.initial(), initialSettings());
 });
 
+test("remise au départ : la mise au point relancée une fois par appel, après les réglages et la place", () => {
+  const t = targets();
+  const access = routineAccess(t);
+  t.store.set({ iso: 18 });
+  t.eye.set(-6, 0);
+  t.camera.rotation.y = 0.65;
+  access.reset({ iso: 3 });
+  assert.deepEqual(t.restarts, [{ iso: 3, x: 0, yaw: 0 }]);
+});
+
 test("remise au départ : un réglage refusé lève une exception, sans rien changer", () => {
   const t = targets();
   const access = routineAccess(t);
@@ -82,6 +95,7 @@ test("remise au départ : un réglage refusé lève une exception, sans rien cha
   assert.throws(() => access.reset({ iso: -1 }));
   assert.equal(t.store.get("iso"), 18);
   assert.equal(t.camera.rotation.y, 0.65);
+  assert.deepEqual(t.restarts, []);
 });
 
 test("orientation : lacet, tangage et rotation de la dernière image", () => {

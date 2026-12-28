@@ -2,7 +2,8 @@
 // corrections, version 0.4.19 ; refonte 3 du rapport d'architecture, constat ARC-05 de l'audit). Seulement avec
 // « ?routine » dans l'adresse : main.ts pose alors window.__tutophotoRoutine. Au début de chaque étape, la routine y
 // remet les réglages de départ par un seul appel au magasin de réglages (camera/settings.ts), avec les écarts que
-// l'étape demande, et l'appareil à sa place et à son orientation de départ, sans élan ; elle y lit aussi l'orientation
+// l'étape demande, l'appareil à sa place et à son orientation de départ, sans élan, puis la mise au point comme au
+// départ (point au centre, loupe coupée, sans verrou) ; elle y lit aussi l'orientation
 // de l'appareil, dont la page ne montre que le lacet (vue de dessus), et place l'horloge de la scène à un instant choisi
 // (issue #356). Sans le paramètre, rien n'est posé ; avec lui, le simulateur se comporte de même tant que la routine
 // n'appelle rien. Le module ne touche ni à la page ni au rendu, et les tests rapides l'essaient sans navigateur
@@ -23,12 +24,14 @@ export function routineRequested(search: string): boolean {
 /**
  * Ce que l'accès touche : le magasin de réglages, la place et l'orientation de l'appareil (start.ts, celles que remet
  * aussi « Retour au départ » de la vue de dessus), la rotation de l'image en cours, que donne le système de mouvement de
- * la caméra (rotationDeltaCurrentFrame), et l'horloge de la scène (scene.ts, SceneTimeControl).
+ * la caméra (rotationDeltaCurrentFrame), l'horloge de la scène (scene.ts, SceneTimeControl), et la mise au point : le
+ * point au centre, la loupe et le verrou, que les réglages ne portent pas (start.ts, resetToStart).
  */
 export interface RoutineTargets extends PoseTargets {
   settings: { set(changes: Partial<Settings>): void };
   camera: PoseTargets["camera"] & { movement: { rotationDeltaCurrentFrame: { x: number; y: number } } };
   time: { release(time: number): void };
+  restartFocus(): void;
 }
 
 /**
@@ -47,7 +50,7 @@ export interface RoutineAccess {
   /**
    * Réglages de départ, changés par `changes`, posés par un seul appel au magasin (qui écrit la mémoire du navigateur
    * comme pour un choix fait dans les fenêtres, et lève une exception pour un réglage inconnu ou une valeur refusée) ;
-   * puis l'appareil remis à sa place et à son orientation de départ, sans élan.
+   * puis l'appareil remis à sa place et à son orientation de départ, sans élan, puis la mise au point relancée.
    */
   reset(changes?: Partial<Settings>): void;
   pose(): RoutinePose;
@@ -65,13 +68,15 @@ export interface RoutineAccess {
  * orientation est celle de départ (scene.ts, setTarget).
  */
 export function routineAccess(targets: RoutineTargets): RoutineAccess {
-  const { settings, camera, time } = targets;
+  const { settings, camera, time, restartFocus } = targets;
   const backToStart = startPose(targets);
   return {
     initial: () => initialSettings(),
     reset(changes = {}) {
       settings.set({ ...initialSettings(), ...changes });
       backToStart();
+      // En dernier : la mesure lit la vue, la place et les réglages remis.
+      restartFocus();
     },
     pose: () => ({
       yaw: camera.rotation.y,
