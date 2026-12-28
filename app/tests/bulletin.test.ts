@@ -418,9 +418,9 @@ test("défis SIT-01, SIT-05, SIT-06 : photo sans bougé, au plus le flou accepta
   // Le groupe : le plus grand flou, et le nom de ceux qui dépassent.
   assert.deepEqual(judge("SIT-05", { dennis: 1.1, sophia: 1, fabienne: 1, percy: 1.2 }), criterion(true, { px: 1.2, missed: "" }));
   assert.deepEqual(judge("SIT-05", { dennis: 1.5, sophia: 1, fabienne: 1, percy: 1.3 }), criterion(false, { px: 1.5, missed: "dennis, percy" }));
-  // Un membre du groupe hors du cadre n'est pas jugé ; personne dans le cadre : manqué, sans valeur ni fiche à revoir.
+  // Un membre du groupe hors du cadre n'est pas jugé ; personne dans le cadre : pas de critère, la main n'est pas en cause.
   assert.deepEqual(judge("SIT-05", { sophia: 1 }), criterion(true, { px: 1, missed: "" }));
-  for (const id of ["SIT-01", "SIT-05", "SIT-06"] as const) assert.deepEqual(judge(id, { bin: 0 }), [{ key: "noShake", ok: false, values: {}, notions: [] }], id);
+  for (const id of ["SIT-01", "SIT-05", "SIT-06"] as const) assert.deepEqual(judge(id, { bin: 0 }), [], id);
   // Le retardateur de SIT-28 et la comparaison de SIT-V2-02 ne jugent pas le bougé.
   const b = measureShot({ ...geometry(), things }, null, { kind: "hand", aimPx: 9, meanPx: 9, thingsPx: new Map([["sophia", 9]]) });
   assert.deepEqual([...judgeChallenge("SIT-28", b, PARK_SCENE), ...judgeChallenge("SIT-V2-02", b, PARK_SCENE)], []);

@@ -3701,8 +3701,8 @@ async function runProfile(browser, name, base, say, report) {
       // main levée aux réglages de départ, la ligne du bulletin, la légende, et l'orientation du viseur rendue après la
       // photo ; au 200 mm à 1/8 s (f/22, ISO 100), le flou moyen de 23,3 px, « au-delà » et la fiche MVT-02, une photo
       // nettement moins nette que sur trépied, aux mêmes réglages, au même instant choisi de la scène et à la même mise au
-      // point (issue #356) ; sur trépied, « aucun » ; et le critère « photo sans bougé » du défi SIT-01, manqué puis réussi
-      // (version 1.4.0).
+      // point (issue #356) ; sur trépied, « aucun » ; et, au 50 mm à 1/8 s, le critère « photo sans bougé » du défi
+      // SIT-01, manqué (version 1.4.0).
       id: "bouge",
       name: "bougé de la main",
       simulator: true,
@@ -3788,6 +3788,28 @@ async function runProfile(browser, name, base, say, report) {
           Math.abs(after.yaw - before.yaw) < 1e-9 && Math.abs(after.pitch - before.pitch) < 1e-9,
           `lacet ${before.yaw} → ${after.yaw}, tangage ${before.pitch} → ${after.pitch}`,
         );
+        // Critère « photo sans bougé » du défi SIT-01 (version 1.4.0), à f/22 et 1/8 s : au 50 mm, l'œil de Sophia est dans le
+        // cadre sur tous les profils ; au 200 mm, le cadre horizontal le coupe, et le critère n'est pas écrit. Réussi sur
+        // trépied : étape « défis ».
+        const pickChallenge = async (id) => {
+          await page.click("#challenge-button");
+          await page.check(`#challenge-dialog input[name="challenge"][value="${id}"]`);
+          await page.click("#challenge-close");
+        };
+        await page.evaluate(() => window.__tutophotoRoutine.reset({ autoIso: false, previewDepthOfField: false, aperture: 24, shutter: 24, tripod: false }));
+        await pickChallenge("SIT-01");
+        await page.waitForTimeout(500);
+        const judged = await shootShake("defi-SIT-01");
+        await pickChallenge("none");
+        const judgedPx = Number(
+          /^Manqué\u00a0: photo sans bougé, flou de bougé sous le flou acceptable \((\d+,\d)\u00a0px\)$/.exec(judged.bulletin.find((line) => /photo sans bougé/.test(line)) ?? "")?.[1].replace(",", "."),
+        );
+        const judgedLines = judged.bulletin.filter((line) => /photo sans bougé|À revoir/.test(line)).join(" | ");
+        check(
+          "défi SIT-01 à main levée, 50 mm à 1/8 s : « photo sans bougé » manqué, avec le flou à l'œil de Sophia et la fiche MVT-02",
+          judgedPx > 1.2 && /À revoir\u00a0: .*MVT-02 Flou de bougé/.test(judgedLines),
+          judgedLines,
+        );
         // 200 mm (indice 9), f/22 (indice 24), 1/8 s (indice 24) : environ −0,6 IL dans le parc.
         const long = { autoIso: false, previewDepthOfField: false, focalIndex: 9, aperture: 24, shutter: 24 };
         // Les deux photos au même instant de la scène : l'horloge de la scène avance de engine.getDeltaTime() (scene.ts),
@@ -3803,14 +3825,6 @@ async function runProfile(browser, name, base, say, report) {
           window.__tutophotoRoutine.reset({ ...changes, focusMode: "continuous" });
           window.__tutophotoRoutine.reset(changes);
         }, { ...long, tripod: false });
-        // Le défi SIT-01 juge ces deux photos (version 1.4.0) : à main levée, le flou de bougé à l'œil de Sophia passe le flou
-        // acceptable ; sur trépied, le critère est toujours réussi.
-        const pickChallenge = async (id) => {
-          await page.click("#challenge-button");
-          await page.check(`#challenge-dialog input[name="challenge"][value="${id}"]`);
-          await page.click("#challenge-close");
-        };
-        await pickChallenge("SIT-01");
         await page.waitForTimeout(500);
         await page.evaluate((instant) => {
           const real = performance.now.bind(performance);
@@ -3836,19 +3850,6 @@ async function runProfile(browser, name, base, say, report) {
           "bougé sur trépied : « aucun », légende « sur trépied »",
           /^Flou de bougé\u00a0: aucun, sur trépied/.test(tripod.line) && / · sur trépied · /.test(tripod.caption) && tripod.px === "0",
           `${tripod.line} ; ${tripod.caption.slice(0, 90)}`,
-        );
-        await pickChallenge("none");
-        const shakeLines = (shot) => shot.bulletin.filter((line) => /photo sans bougé|À revoir/.test(line)).join(" | ");
-        const handPx = Number(/^Manqué\u00a0: photo sans bougé, flou de bougé sous le flou acceptable \((\d+,\d)\u00a0px\)$/.exec(hand.bulletin.find((line) => /photo sans bougé/.test(line)) ?? "")?.[1].replace(",", "."));
-        check(
-          "défi SIT-01 au 200 mm à 1/8 s, à main levée : « photo sans bougé » manqué, avec le flou à l'œil de Sophia et la fiche MVT-02",
-          handPx > 1.2 && /À revoir\u00a0: .*MVT-02 Flou de bougé/.test(shakeLines(hand)),
-          shakeLines(hand),
-        );
-        check(
-          "défi SIT-01 sur trépied, aux mêmes réglages : « photo sans bougé » réussi, sans la fiche MVT-02",
-          tripod.bulletin.includes("Réussi\u00a0: photo sans bougé, flou de bougé sous le flou acceptable") && !/MVT-02/.test(shakeLines(tripod)),
-          shakeLines(tripod),
         );
         const percent = (edges) => `${(100 * edges.x).toFixed(3)} et ${(100 * edges.y).toFixed(3)} %`;
         const focusedAt = (caption) => Number(/ (\d+,\d)\sm(?!\p{L})/u.exec(caption)?.[1].replace(",", "."));

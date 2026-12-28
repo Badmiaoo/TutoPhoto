@@ -294,17 +294,17 @@ export function measureShot(g: ShotGeometry, photo: PhotoMeasures | null, shake:
 /**
  * Critère « photo sans bougé » : le flou de bougé des sujets jugés, au plus le flou acceptable. px : le plus grand ;
  * missed : ceux qui dépassent, nommés quand le défi en juge plusieurs. Sur trépied, toujours réussi, sans valeur. À main
- * levée, un sujet hors du cadre n'est pas jugé ; si aucun n'y est, le critère est manqué d'office, sans valeur ni fiche à
- * revoir.
+ * levée, un sujet hors du cadre n'est pas jugé ; si aucun n'y est, pas de critère : « manqué » dirait à tort que la main a
+ * bougé, et le défi est déjà manqué par le critère qui veut le sujet dans le cadre.
  */
-function judgeShake(b: Bulletin, ids: readonly string[]): Criterion {
+function judgeShake(b: Bulletin, ids: readonly string[]): Criterion[] {
   const { shake } = b;
-  if (shake.kind !== "hand") return { key: "noShake", ok: true, values: {}, notions: ["MVT-02"] };
+  if (shake.kind !== "hand") return [{ key: "noShake", ok: true, values: {}, notions: ["MVT-02"] }];
   const seen = ids.filter((id) => shake.thingsPx.has(id));
-  if (seen.length === 0) return { key: "noShake", ok: false, values: {}, notions: [] };
+  if (seen.length === 0) return [];
   const missed = seen.filter((id) => shake.thingsPx.get(id)! > b.blurPx);
   const px = Math.max(...seen.map((id) => shake.thingsPx.get(id)!));
-  return { key: "noShake", ok: missed.length === 0, values: { px, ...(ids.length > 1 ? { missed: missed.join(", ") } : {}) }, notions: ["MVT-02"] };
+  return [{ key: "noShake", ok: missed.length === 0, values: { px, ...(ids.length > 1 ? { missed: missed.join(", ") } : {}) }, notions: ["MVT-02"] }];
 }
 
 /**
@@ -326,7 +326,7 @@ export function judgeChallenge(id: ChallengeId, b: Bulletin, scene: ChallengeSce
     // Sans l'œil dans le cadre, le fond n'est pas jugé : manqué d'office, sans valeur, et sans fiche à revoir, qui ferait
     // changer une ouverture peut-être bonne.
     const steady = judgeShake(b, [roles.portrait]);
-    if (!portrait?.inFrame) return [eye, { key: "backgroundBlurred", ok: false, values: {}, notions: [] }, steady];
+    if (!portrait?.inFrame) return [eye, { key: "backgroundBlurred", ok: false, values: {}, notions: [] }, ...steady];
     const behind = b.measures.filter((m) => m.id !== roles.portrait && m.inFrame && m.depth > portrait.depth + BEHIND_M);
     const sharpBehind = behind.filter((m) => m.sharp).map((m) => m.id);
     // Le fond photo, vu à backdropDistanceM, est flou si la limite lointaine est en deçà.
@@ -334,7 +334,7 @@ export function judgeChallenge(id: ChallengeId, b: Bulletin, scene: ChallengeSce
     return [
       eye,
       { key: "backgroundBlurred", ok: sharpBehind.length === 0, values: { sharp: sharpBehind.join(", ") }, notions: ["NET-01", "NET-06"] },
-      steady,
+      ...steady,
     ];
   }
   if (id === "SIT-05") {
@@ -342,7 +342,7 @@ export function judgeChallenge(id: ChallengeId, b: Bulletin, scene: ChallengeSce
     const missed = group.filter((m) => !m || !m.inFrame || !m.sharp).map((m) => m?.id ?? "?");
     return [
       { key: "groupSharp", ok: missed.length === 0, values: { missed: missed.join(", ") }, notions: ["NET-01", "MAP-05", "MAP-09"] },
-      judgeShake(b, roles.group),
+      ...judgeShake(b, roles.group),
     ];
   }
   // SIT-V2-02 se juge avec la photo gardée à l'autre focale (judgeDistancePair), SIT-28 avec le mode de déclenchement
@@ -356,7 +356,7 @@ export function judgeChallenge(id: ChallengeId, b: Bulletin, scene: ChallengeSce
     { key: "runnerInFrame", ok: Boolean(seen), values: {}, notions: ["MAP-04", "BOI-12"] },
     { key: "runnerSharp", ok: Boolean(seen?.sharp), values: seen ? { depth: seen.depth } : {}, notions: seen ? ["MAP-04", "MAP-05", "NET-01"] : [] },
     { key: "runnerFrozen", ok: Boolean(seen?.frozen), values: seen ? { px: seen.trailPx } : {}, notions: seen ? ["MVT-01", "BOI-08", "MES-10"] : [] },
-    judgeShake(b, [roles.runner]),
+    ...judgeShake(b, [roles.runner]),
   ];
 }
 

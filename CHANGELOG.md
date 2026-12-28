@@ -18,8 +18,8 @@ Les défis SIT-01 (portrait), SIT-05 (groupe) et SIT-06 (chien qui court) jugent
 
 ### Ajouté
 
-- Critère « photo sans bougé » de ces trois défis (`app/src/camera/bulletin.ts`), avec le plus grand flou en pixels et, pour le groupe, les noms de ceux qui dépassent ; manqué, il renvoie à la fiche MVT-02. Un sujet hors du cadre n'est pas jugé ; si aucun n'y est, le critère est manqué, sans valeur ni fiche à revoir.
-- Deux tests rapides, et deux contrôles de la routine au 200 mm à 1/8 s : manqué à main levée, réussi sur trépied.
+- Critère « photo sans bougé » de ces trois défis (`app/src/camera/bulletin.ts`), avec le plus grand flou en pixels et, pour le groupe, les noms de ceux qui dépassent ; manqué, il renvoie à la fiche MVT-02. Un sujet hors du cadre n'est pas jugé ; si aucun n'y est, le critère n'est pas écrit.
+- Deux tests rapides, et des contrôles de la routine : manqué à main levée au 50 mm à 1/8 s, réussi sur trépied dans le défi SIT-05.
 - Essai T37, à faire sur un téléphone.
 
 ### Modifié
