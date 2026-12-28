@@ -47,6 +47,7 @@ import { RenderTargetTexture } from "@babylonjs/core/Materials/Textures/renderTa
 import { depthOrGround, pointAlong, rayThrough, type GroundInfo } from "./optics";
 import { detectFaces, nearestFace, type CanvasPoint, type DetectionView, type FaceSubject } from "./faces";
 import { ownReading, type OwnReading } from "./focusReading";
+import { DepthReadings } from "./depthReadings";
 import type { FocusMode, SettingsStore } from "./settings";
 
 export interface Rect {
@@ -114,9 +115,7 @@ export class Autofocus {
   private suspended = false;
   private everyFrame = false;
   private pixels = new Float32Array(4);
-  /** Mesures en cours, l'une après l'autre. */
-  private queue: Promise<void> = Promise.resolve();
-  private measuring = false;
+  private readonly readings = new DepthReadings();
   /** False until a reading succeeds: the first one is made in AF-S too, to place the lens (camera/focusReading.ts). */
   private measuredOnce = false;
   private readonly listeners: (() => void)[] = [];
@@ -174,7 +173,7 @@ export class Autofocus {
     });
     setInterval(() => {
       const reading = ownReading(this.mode(), this.measuredOnce);
-      if (reading && !this.measuring && !this.suspended) void this.measure(undefined, reading);
+      if (reading && !this.readings.measuring() && !this.suspended) void this.measure(undefined, reading);
     }, FOCUS_REFRESH_MS);
     // Passage en AF-S : l'objectif reste à la distance courante, sans verrou. Passage en AF-C : plus de verrou.
     settings.subscribe((changed) => {
@@ -236,7 +235,7 @@ export class Autofocus {
 
   /** Toucher le viseur en AF-S, l'équivalent de la mi-course : mesure au point choisi, puis verrou. */
   focusNow(): Promise<void> {
-    if (this.mode() !== "single") return this.queue;
+    if (this.mode() !== "single") return this.readings.settled();
     return this.measure(() => {
       if (this.mode() === "single") this.isLocked = true;
     });
@@ -265,7 +264,7 @@ export class Autofocus {
    * cours : celle d'un toucher verrouillerait encore.
    */
   restart(): void {
-    this.queue = this.queue.then(() => {
+    void this.readings.inTurn(() => {
       this.isLocked = false;
       this.reselect = false;
       this.wasAuto = false;
@@ -276,7 +275,7 @@ export class Autofocus {
 
   /** Fin des mesures en cours (avant le déclenchement). */
   settled(): Promise<void> {
-    return this.queue;
+    return this.readings.settled();
   }
 
   /** Appelé quand la distance, le mode ou le verrou changent. */
@@ -311,25 +310,17 @@ export class Autofocus {
    * reading: "rest" for the first reading in AF-S (camera/focusReading.ts).
    */
   private measure(done?: () => void, reading: OwnReading = "focus"): Promise<void> {
-    this.queue = this.queue
-      .then(async () => {
-        // A touch or a photo queued before this reading has placed the lens: its distance stays.
-        if (reading === "rest" && ownReading(this.mode(), this.measuredOnce) !== "rest") return;
-        this.measuring = true;
-        try {
-          const result = await this.read(reading);
-          if (result === null) return;
-          this.focusDistance = result.distance;
-          this.focusTarget = result.target;
-          this.measuredOnce = true;
-          done?.();
-          this.notify();
-        } finally {
-          this.measuring = false;
-        }
-      })
-      .catch((error: unknown) => console.error(error));
-    return this.queue;
+    return this.readings.inTurn(async () => {
+      // A touch or a photo queued before this reading has placed the lens: its distance stays.
+      if (reading === "rest" && ownReading(this.mode(), this.measuredOnce) !== "rest") return;
+      const result = await this.read(reading);
+      if (result === null) return;
+      this.focusDistance = result.distance;
+      this.focusTarget = result.target;
+      this.measuredOnce = true;
+      done?.();
+      this.notify();
+    });
   }
 
   /**
@@ -338,12 +329,8 @@ export class Autofocus {
    * point, sans choisir de sujet, pour la première lecture en AF-S). Null si la lecture échoue.
    */
   private async read(reading: OwnReading): Promise<{ distance: number; target: HeldTarget | null } | null> {
-    if (this.suspended) return null;
-    const map = this.depthMap();
-    map.resetRefreshCounter();
-    const rendered = await this.nextRender();
-    if (!rendered || this.suspended) return null;
-    const size = map.getSize();
+    if (!(await this.freshImage())) return null;
+    const size = this.depthMap().getSize();
     if (!size.width || !size.height) return null;
     const area = this.focusArea();
     if (!area.auto || reading === "rest") {
@@ -397,18 +384,7 @@ export class Autofocus {
    * constat PHY-17). Null pendant le calcul d'une photo ou si la lecture échoue.
    */
   depthUnder(point: CanvasPoint): Promise<number | null> {
-    const reading = this.queue.then(async () => {
-      if (this.suspended) return null;
-      this.depthMap().resetRefreshCounter();
-      const rendered = await this.nextRender();
-      if (!rendered || this.suspended) return null;
-      return this.depthAt(point);
-    });
-    this.queue = reading.then(
-      () => undefined,
-      (error: unknown) => console.error(error),
-    );
-    return reading.catch(() => null);
+    return this.readings.aside(async () => ((await this.freshImage()) ? this.depthAt(point) : null));
   }
 
   /** Distance au point donné du canevas ; sur le fond à 360°, distance du plan du sol le long du rayon. */
@@ -491,6 +467,13 @@ export class Autofocus {
       }
     }
     return Number.isFinite(nearest) ? { distance: nearest, at } : null;
+  }
+
+  /** Waits for an image of the map rendered after the call; false during a photo, or if none came in time. */
+  private async freshImage(): Promise<boolean> {
+    if (this.suspended) return false;
+    this.depthMap().resetRefreshCounter();
+    return (await this.nextRender()) && !this.suspended;
   }
 
   /** Attend la fin de la prochaine image ; faux si aucune image n'a été rendue à temps. */
