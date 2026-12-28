@@ -338,31 +338,31 @@ export function shiftedProjection(projection: ArrayLike<number>, dx: number, dy:
   return m;
 }
 
-function gcd(a: number, b: number): number {
-  return b === 0 ? a : gcd(b, a % b);
-}
+/** Step of the sequence that spreads the instants: STEP / PERIOD of a turn from one place to the next. */
+const INSTANT_STEP = 111;
+/** Above MAX_SAMPLES, and coprime with the step: no two places of a photo share a value of the sequence. */
+const INSTANT_PERIOD = 500;
 
 /**
- * Pas de la permutation des instants : environ 0,618 × M, augmenté jusqu'à être premier avec M, pour que i × pas
- * modulo M parcoure chaque instant une fois. Elle décorrèle l'instant du rayon de la place sur le disque, pas de son
- * angle : i × 0,618 tour et i × 0,382 tour (l'angle d'or) font i tours à eux deux, et les instants voisins tombent sur
- * des places de même direction, à une dérive près (calcul de la version 0.4.8 ; issues « defaut » du dépôt).
+ * Instant of each place on the disk (same index as eyeOffset), as a share of the exposure from 0 to 1: the middle of one
+ * of M equal slices, each taken once. The slice is the rank of (i × 111) modulo 500 among the M places. The step is
+ * chosen by trials so that, at any moment of the exposure, the places cover the whole disk: one close to a simple
+ * relation with the golden angle ties the instant to the direction of the place, and a subject both blurred and moving
+ * is then blurred by one side of the lens at a time (issue #309, app/tests/optics.test.ts).
  */
-export function instantStride(samples: number): number {
-  let stride = Math.max(1, Math.round(samples * 0.618));
-  while (gcd(stride, samples) !== 1) stride++;
-  return stride;
-}
-
-/** Instant du rendu i, en part du temps de pose, de 0 à 1 : ((i × pas) modulo M + 0,5) / M. */
-export function sampleInstant(i: number, samples: number, stride: number): number {
-  return (((i * stride) % samples) + 0.5) / samples;
+export function sampleInstants(samples: number): number[] {
+  const value = (i: number) => (i * INSTANT_STEP) % INSTANT_PERIOD;
+  const instants = new Array<number>(samples);
+  Array.from({ length: samples }, (_, i) => i)
+    .sort((a, b) => value(a) - value(b))
+    .forEach((i, rank) => (instants[i] = (rank + 0.5) / samples));
+  return instants;
 }
 
 /**
  * Ordre des rendus d'une photo (constat PHY-21 de l'audit, Sujet 39 du plan de corrections, version 0.4.8) : le rendu
  * n° j prend la paire d'indice ordre[j], c'est-à-dire sa place sur le disque (eyeOffset) et son instant de la pose
- * (sampleInstant). Les paires ne changent pas. Parcourues dans l'ordre de leurs indices, elles allaient du centre du
+ * (sampleInstants). Les paires ne changent pas. Parcourues dans l'ordre de leurs indices, elles allaient du centre du
  * disque vers son bord : une photo arrêtée par le plafond de temps n'avait que le disque d'une ouverture plus petite,
  * de rayon √(reçus / prévus) fois celui de l'ouverture. Dans cet ordre-ci, les rendus faits restent répartis comme
  * l'ensemble des paires, sur tout le disque et toute la pose. Le premier est la paire 0 (centre du disque, début de la
@@ -376,17 +376,16 @@ export function sampleInstant(i: number, samples: number, stride: number): numbe
  * rendus, dans un autre ordre. Répartition contrôlée pour M de 16 à 256 et chaque nombre de rendus faits à partir de 16
  * par app/tests/optics.test.ts.
  */
-export function sampleOrder(samples: number, stride: number = instantStride(samples)): number[] {
+export function sampleOrder(samples: number): number[] {
   const m = samples;
   const x = new Float64Array(m);
   const y = new Float64Array(m);
-  const t = new Float64Array(m);
+  const t = sampleInstants(m);
   const r2 = new Float64Array(m);
   for (let i = 0; i < m; i++) {
     const place = eyeOffset(i, m, 1);
     x[i] = place.x;
     y[i] = place.y;
-    t[i] = sampleInstant(i, m, stride);
     r2[i] = (i + 0.5) / m;
   }
   const d = new Float64Array(m * m);

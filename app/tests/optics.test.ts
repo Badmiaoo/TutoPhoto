@@ -26,7 +26,6 @@ import {
   frontalTrailMm,
   groundDepth,
   halfFieldTangent,
-  instantStride,
   minFocusDistanceM,
   onSensor,
   photoSize,
@@ -34,7 +33,7 @@ import {
   pixelWindow,
   plannedSamples,
   rayThrough,
-  sampleInstant,
+  sampleInstants,
   sampleOrder,
   sensorMmToPixels,
   sensorPosition,
@@ -506,14 +505,14 @@ test("disque de l'œil élargi de S / (S − f) : au bord du disque, un point à
 // 0 beyond one radius, 1 as far inside.
 test("blurred foreground: the share of the renders where it hides the point in focus is that of the lens disk", () => {
   const segment = (u: number) => (u >= 1 ? 0 : u <= -1 ? 1 : (Math.acos(u) - u * Math.sqrt(1 - u * u)) / Math.PI);
-  const fullOrder = sampleOrder(MAX_SAMPLES, instantStride(MAX_SAMPLES));
+  const fullOrder = sampleOrder(MAX_SAMPLES);
   // Tolerance: the share moves by steps of one render. The widest gap to s(u), measured over every direction of the edge
-  // and rounded up: 0.018 with 256 renders, 0.045 with a photo stopped at 97, 0.142 with 16.
+  // and rounded up: 0.018 with 256 renders, 0.051 with a photo stopped at 97, 0.142 with 16.
   for (const [focal, n, focus, depth, samples, order, tolerance] of [
     [135, apertureValue(0), 500, 6.5, 256, fullOrder, 0.02],
     [135, apertureValue(0), 500, 6.5, 256, fullOrder.slice(0, 97), 0.05],
     [50, 2, 1, 0.5, 256, fullOrder, 0.02],
-    [24, 2.8, 3.1, 1.6, 16, sampleOrder(16, instantStride(16)), 0.15],
+    [24, 2.8, 3.1, 1.6, 16, sampleOrder(16), 0.15],
   ] as const) {
     const projection = Matrix.PerspectiveFovLH(fieldOfView(BODY.sensorHeightMm, focal), BODY.sensorWidthMm / BODY.sensorHeightMm, 0.05, 1000);
     const eyeRadius = eyeDiskRadiusM(focal, n, focus);
@@ -551,85 +550,120 @@ test("places de l'œil : rayon × √((i + 0,5) / M) à i × angle d'or ; chaque
   }
 });
 
-test("instants : i × pas modulo M parcourt chaque instant une fois, au milieu de M tranches égales du temps de pose", () => {
-  // M = 16 : 0,618 × 16 ≈ 9,9, arrondi à 10, qui n'est pas premier avec 16 ; 11 l'est.
-  assert.equal(instantStride(16), 11);
-  // M = 75 : 0,618 × 75 = 46,35, arrondi à 46, premier avec 75 ; M = 38 : 0,618 × 38 = 23,484, arrondi à 23, premier
-  // avec 38 (contrôle final de la version 0.3.87, F5 : avec 0,62 au lieu de 0,618, 47 et 25).
-  assert.equal(instantStride(75), 46);
-  assert.equal(instantStride(38), 23);
-  assertClose(sampleInstant(1, 16, 11), 11.5 / 16, 1e-15, "deuxième rendu sur 16");
+test("instants: each place takes one of M equal slices of the exposure, at its middle, in the order of i × 111 modulo 500", () => {
+  // M = 16: i × 111 modulo 500 is 0, 111, 222, 333, 444, 55, 166, 277, 388, 499, 110, 221, 332, 443, 54, 165, for i from
+  // 0 to 15; its ranks, worked out by hand:
+  const ranks = [0, 4, 8, 11, 14, 2, 6, 9, 12, 15, 3, 7, 10, 13, 1, 5];
+  assert.deepEqual(sampleInstants(16), ranks.map((rank) => (rank + 0.5) / 16));
   for (let samples = MIN_SAMPLES; samples <= MAX_SAMPLES; samples++) {
-    const stride = instantStride(samples);
-    assert.ok(stride >= Math.round(samples * 0.618), `${samples}`);
-    const slices = new Set<number>();
-    for (let i = 0; i < samples; i++) {
-      const t = sampleInstant(i, samples, stride);
-      assert.ok(t > 0 && t < 1, `${samples}, rendu ${i}`);
-      const slice = t * samples - 0.5;
-      assertClose(slice, Math.round(slice), 1e-9, `${samples}, rendu ${i}`);
-      slices.add(Math.round(slice));
-    }
-    assert.equal(slices.size, samples, `${samples} rendus`);
+    const sorted = sampleInstants(samples).sort((a, b) => a - b);
+    assert.deepEqual(sorted, Array.from({ length: samples }, (_, slice) => (slice + 0.5) / samples), `${samples} renders`);
   }
+});
+
+// Covering radius of the disk (largest distance from a point of the disk to its nearest place) by the first places given,
+// for each number of them, on a grid of step 0.025 and 400 points of the edge.
+const DISK_GRID: number[] = [];
+for (let gx = -1; gx <= 1 + 1e-9; gx += 0.025) {
+  for (let gy = -1; gy <= 1 + 1e-9; gy += 0.025) if (gx * gx + gy * gy <= 1) DISK_GRID.push(gx, gy);
+}
+for (let a = 0; a < 400; a++) DISK_GRID.push(Math.cos((2 * Math.PI * a) / 400), Math.sin((2 * Math.PI * a) / 400));
+function covering(places: { x: number; y: number }[]): number[] {
+  const points = DISK_GRID.length / 2;
+  const nearest = new Float64Array(points).fill(Infinity);
+  return places.map((place) => {
+    let worst = 0;
+    for (let g = 0; g < points; g++) {
+      const dx = DISK_GRID[2 * g] - place.x;
+      const dy = DISK_GRID[2 * g + 1] - place.y;
+      nearest[g] = Math.min(nearest[g], dx * dx + dy * dy);
+      worst = Math.max(worst, nearest[g]);
+    }
+    return Math.sqrt(worst);
+  });
+}
+/** Covering radius of k places on the spiral of the photo (eyeOffset with M = k), for k from 0 (unused) to MAX_SAMPLES. */
+const REGULAR_COVER = [0];
+for (let k = 1; k <= MAX_SAMPLES; k++) REGULAR_COVER.push(covering(Array.from({ length: k }, (_, i) => eyeOffset(i, k, 1)))[k - 1]);
+
+// A subject both blurred and moving (issue #309): each part of its trail is seen during one part of the exposure, and its
+// blur has the shape of the places used then. Over 8 slices of M // 8 consecutive instants, on average:
+// - the mean of the unit vectors of the directions of the places, and of their doubled angles, which sees two opposite
+//   sides that cancel out in the first: at most 0.35 (directions drawn at random: 0.15 to 0.33);
+// - the covering radius of the places, over that of as many regular places: at most 1.25 (20 random permutations of the
+//   instants, worst one for each M: 1.40 to 1.89), which also sees an arm of a spiral.
+// Below 64 renders, a slice holds too few places: the correlation of the place with the instant stands in for them.
+test("render pairs: at any moment of the exposure, the eye covers the whole lens disk", () => {
+  const failures: string[] = [];
+  for (let samples = MIN_SAMPLES; samples <= MAX_SAMPLES; samples++) {
+    const instants = sampleInstants(samples);
+    const byInstant = Array.from({ length: samples }, (_, i) => i).sort((a, b) => instants[a] - instants[b]);
+    const places = byInstant.map((i) => eyeOffset(i, samples, 1));
+    const expect = (name: string, value: number, limit: number) => {
+      if (!(value <= limit)) failures.push(`${samples} renders: ${name} ${value.toFixed(3)}, over ${limit}`);
+    };
+    if (samples < 64) {
+      let xt = 0;
+      let yt = 0;
+      let rr = 0;
+      let tt = 0;
+      places.forEach((place, j) => {
+        const t = (j + 0.5) / samples - 0.5;
+        xt += place.x * t;
+        yt += place.y * t;
+        rr += (place.x ** 2 + place.y ** 2) / 2;
+        tt += t * t;
+      });
+      expect("correlation", Math.hypot(xt, yt) / Math.sqrt(rr * tt), 0.35);
+      continue;
+    }
+    const size = Math.floor(samples / 8);
+    const slices = Array.from({ length: 8 }, (_, q) => places.slice(q * size, (q + 1) * size));
+    const mean = (measure: (slice: { x: number; y: number }[]) => number) => slices.reduce((sum, slice) => sum + measure(slice), 0) / 8;
+    for (const [turns, name] of [[1, "direction"], [2, "doubled direction"]] as const) {
+      const resultant = mean((slice) => {
+        const angles = slice.map((place) => turns * Math.atan2(place.y, place.x));
+        return Math.hypot(angles.reduce((sum, a) => sum + Math.cos(a), 0), angles.reduce((sum, a) => sum + Math.sin(a), 0)) / size;
+      });
+      expect(name, resultant, 0.35);
+    }
+    expect("covering radius", mean((slice) => covering(slice)[size - 1] / REGULAR_COVER[size]), 1.25);
+  }
+  assert.deepEqual(failures.slice(0, 12), [], `${failures.length} measures over their limit`);
 });
 
 // Ordre des rendus (constat PHY-21 de l'audit, Sujet 39, version 0.4.8). Pour chaque nombre de rendus prévu M, de 16 à
 // 256, et chaque nombre de rendus faits k, de 16 à M, les k premiers rendus de l'ordre doivent être répartis comme
 // l'ensemble des paires. Le plafond de temps peut arrêter le calcul après n'importe quel rendu ; en dessous de 16 rendus
-// faits, rien n'est contrôlé : de 2 à 15, le rayon quadratique moyen va de 0,678 à 1,076 fois celui de toutes les places
-// (calcul du relecteur de la version 0.4.8, refait par Claude), et un seul rendu, la paire 0, n'a aucun flou de mise au
+// faits, rien n'est contrôlé : de 2 à 15, le rayon quadratique moyen va de 0,693 à 1,067 fois celui de toutes les places, et un seul rendu, la paire 0, n'a aucun flou de mise au
 // point, comme avant cette version. Critères :
 // - rayon quadratique moyen des places : de 0,95 à 1,04 fois celui de toutes les places (√0,5 fois le rayon du disque) ;
-//   il donne la taille du flou ; mesuré pour la version 0.4.8, de 0,958 à 1,029 ;
-// - centre des places à moins de 0,08 rayon du centre du disque (mesuré : 0,0761 au plus, à k = 16) ;
+//   il donne la taille du flou ; mesuré, de 0,960 à 1,028 ;
+// - centre des places à moins de 0,08 rayon du centre du disque (mesuré : 0,0751 au plus, à k = 16) ;
 // - rayon de couverture du disque (distance du point du disque le plus loin de toute place) au plus 1,75 fois celui de
 //   k places sur la spirale de la photo (eyeOffset avec M = k), calculé sur une grille de pas 0,025 et 400 points du
-//   bord : mesuré, 1,57 fois au plus ; la contre-vérification du constat tenait pour mal réparti un vide plus de 2 fois
+//   bord : mesuré, 1,69 fois au plus ; la contre-vérification du constat tenait pour mal réparti un vide plus de 2 fois
 //   celui d'une répartition régulière ;
 // - plus grand intervalle de la pose sans instant, bords compris, au plus 4 fois 1 / k (critère de la
-//   contre-vérification ; mesuré : 3,963 fois au plus) ;
+//   contre-vérification ; mesuré : 3,92 fois au plus) ;
 // - pose couverte, du premier au dernier instant, au moins 90 % de celle de k instants réguliers (critère de la
-//   contre-vérification ; mesuré : 95 %) ;
+//   contre-vérification ; mesuré : 94 %) ;
 // - corrélation entre le carré du rayon et l'instant, en valeur absolue, au plus 0,5 (mesuré : 0,49 au plus, à
-//   k = 16 ; 0,38 au plus avec l'ordre des indices, d'avant cette version).
+//   k = 16).
 // Avec l'ordre des indices, les k premiers rendus couvrent le disque de rayon √(k / M) : à k = M / 4, rayon quadratique
 // moyen de 0,5 fois celui de toutes les places, le flou d'une ouverture fermée de deux diaphragmes.
 test("ordre des rendus : une photo arrêtée après k rendus garde des places et des instants répartis comme toutes les paires", () => {
-  const step = 0.025;
-  const grid: number[] = [];
-  for (let gx = -1; gx <= 1 + 1e-9; gx += step) {
-    for (let gy = -1; gy <= 1 + 1e-9; gy += step) if (gx * gx + gy * gy <= 1) grid.push(gx, gy);
-  }
-  for (let a = 0; a < 400; a++) grid.push(Math.cos((2 * Math.PI * a) / 400), Math.sin((2 * Math.PI * a) / 400));
-  const points = grid.length / 2;
-  // Rayon de couverture de chaque préfixe des places données.
-  const covering = (places: { x: number; y: number }[]): number[] => {
-    const nearest = new Float64Array(points).fill(Infinity);
-    return places.map((place) => {
-      let worst = 0;
-      for (let g = 0; g < points; g++) {
-        const dx = grid[2 * g] - place.x;
-        const dy = grid[2 * g + 1] - place.y;
-        nearest[g] = Math.min(nearest[g], dx * dx + dy * dy);
-        worst = Math.max(worst, nearest[g]);
-      }
-      return Math.sqrt(worst);
-    });
-  };
-  const regular = [0];
-  for (let k = 1; k <= MAX_SAMPLES; k++) regular.push(covering(Array.from({ length: k }, (_, i) => eyeOffset(i, k, 1)))[k - 1]);
   const rms = (order: number[], samples: number, k: number) =>
     Math.sqrt(order.slice(0, k).reduce((sum, i) => sum + (i + 0.5) / samples, 0) / k / 0.5);
   const byIndex = Array.from({ length: 256 }, (_, i) => i);
   assertClose(rms(byIndex, 256, 64), 0.5, 1e-12, "ordre des indices, 64 rendus sur 256");
   for (let samples = MIN_SAMPLES; samples <= MAX_SAMPLES; samples++) {
-    const stride = instantStride(samples);
-    const order = sampleOrder(samples, stride);
+    const all = sampleInstants(samples);
+    const order = sampleOrder(samples);
     assert.equal(order[0], 0, `${samples} rendus : premier rendu au centre du disque, au début de la pose`);
     assert.deepEqual([...order].sort((a, b) => a - b), byIndex.slice(0, samples), `${samples} rendus : mêmes paires`);
     const places = order.map((i) => eyeOffset(i, samples, 1));
-    const instants = order.map((i) => sampleInstant(i, samples, stride));
+    const instants = order.map((i) => all[i]);
     const radii = order.map((i) => (i + 0.5) / samples);
     const cover = covering(places);
     let sx = 0;
@@ -653,7 +687,7 @@ test("ordre des rendus : une photo arrêtée après k rendus garde des places et
       const rho = Math.sqrt(sr / k / 0.5);
       assert.ok(rho >= 0.95 && rho <= 1.04, `${what} : rayon quadratique moyen ${rho}`);
       assert.ok(Math.hypot(sx / k, sy / k) <= 0.08, `${what} : centre des places`);
-      assert.ok(cover[j] <= 1.75 * regular[k], `${what} : rayon de couverture ${cover[j] / regular[k]} fois`);
+      assert.ok(cover[j] <= 1.75 * REGULAR_COVER[k], `${what} : rayon de couverture ${cover[j] / REGULAR_COVER[k]} fois`);
       const sorted = instants.slice(0, k).sort((a, b) => a - b);
       let gap = Math.max(sorted[0], 1 - sorted[k - 1]);
       for (let q = 1; q < k; q++) gap = Math.max(gap, sorted[q] - sorted[q - 1]);
