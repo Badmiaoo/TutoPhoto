@@ -18,8 +18,8 @@ Les exercices d'EXP-01, EXP-11, MES-06 et MES-07 donnent maintenant des chiffres
 
 ### Corrigé
 
-- Fiche EXP-01 : rapport signal sur bruit de 108:1, puis 102:1, puis 26:1, au lieu de 176:1, 165:1 et 44:1 ; divisé par un peu plus de 4, la part du bruit de lecture étant dite.
-- Fiches EXP-01 et EXP-08 : le point à toucher est tout en bas du cadre, entre Dennis et Sophia. Au milieu, l'ombre de Sophia, qui est animée, passait par moments : au même point et aux mêmes réglages, l'indicateur donnait 54:1 ou 98:1. EXP-08 donne 83:1 puis 20:1 au nouveau point.
+- Fiche EXP-01 : rapport signal sur bruit de 97:1, puis 96:1, puis 24:1, au lieu de 176:1, 165:1 et 44:1 ; toujours divisé par environ 4. L'exercice fait toucher un endroit sombre : sur une feuille claire, à ISO 1600, l'indicateur peut ne plus donner de rapport.
+- Fiches EXP-01 et EXP-08 : le point à toucher est tout en bas du cadre, entre Dennis et Sophia. Au milieu, l'ombre de Sophia, qui est animée, passait par moments : au même point et aux mêmes réglages, l'indicateur allait de 54:1 à 105:1. EXP-08 donne 122:1 puis 30:1 au nouveau point, au lieu de 54:1 et 12:1.
 - Fiches EXP-11, MES-06 et MES-07 : parts de pixels à la valeur maximale, mesurées à cinq instants de la scène, de 1,5 à 1,8 % à −0,2 IL au lieu de 0,7 ou 0,8 %. EXP-11 ne dit plus que le point visé est toujours écrêté à f/4.
 - `docs/camera-physique.md` : renvoie à ces fiches au lieu de recopier les mesures de l'ancien boîtier.
 

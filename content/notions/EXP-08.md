@@ -32,6 +32,6 @@ Passe ensuite à 1/1600 s et ISO 1600, sans rien toucher d'autre. L'indicateur a
 Réponse :
 - de 1/100 s à 1/1600 s, la pose est 16 fois plus courte (4 IL, 2 puissance 4 = 16) : le capteur reçoit 16 fois moins de photons ;
 - le rapport signal sur bruit valant √N, il est divisé par √16 = 4 ;
-- mesuré le 28 décembre 2026 dans le site construit, le sol touché à 6,6 m : environ 83:1, puis 20:1. Le calcul ne compte que le bruit photonique ; le bruit de lecture, qui s'y ajoute et pèse un peu plus quand la lumière captée baisse, explique un écart un peu plus grand que 4. Les chiffres changent avec le point touché ; le rapport reste proche de 4.
+- mesuré le 28 décembre 2026 dans le site construit, le sol touché à 6,7 m : 122:1, puis 30:1. Le calcul ne compte que le bruit photonique ; le bruit de lecture, qui s'y ajoute et pèse un peu plus quand la lumière captée baisse, explique un écart un peu plus grand que 4. Les chiffres changent avec le point touché ; le rapport reste proche de 4.
 
 À luminosité égale, la photo la moins bruitée est celle qui a capté le plus de lumière.
