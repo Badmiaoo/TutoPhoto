@@ -12,6 +12,17 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.3.13] - 2026-12-28
+
+Les exercices d'EXP-01, EXP-11, MES-06 et MES-07 donnent maintenant des chiffres mesurés avec le boîtier du simulateur, l'EOS R50, et non plus avec le Nikon Z 6 retiré en 1.0.125 (issue #431). Leurs conclusions tiennent. Mesuré dans le site construit : Chromium en rendu logiciel, fenêtre de 1280 × 800 px, ni Safari ni un vrai téléphone.
+
+### Corrigé
+
+- Fiche EXP-01 : rapport signal sur bruit de 108:1, puis 102:1, puis 26:1, au lieu de 176:1, 165:1 et 44:1 ; divisé par un peu plus de 4, la part du bruit de lecture étant dite.
+- Fiches EXP-01 et EXP-08 : le point à toucher est tout en bas du cadre, entre Dennis et Sophia. Au milieu, l'ombre de Sophia, qui est animée, passait par moments : au même point et aux mêmes réglages, l'indicateur donnait 54:1 ou 98:1. EXP-08 donne 83:1 puis 20:1 au nouveau point.
+- Fiches EXP-11, MES-06 et MES-07 : parts de pixels à la valeur maximale, mesurées à cinq instants de la scène, de 1,5 à 1,8 % à −0,2 IL au lieu de 0,7 ou 0,8 %. EXP-11 ne dit plus que le point visé est toujours écrêté à f/4.
+- `docs/camera-physique.md` : renvoie à ces fiches au lieu de recopier les mesures de l'ancien boîtier.
+
 ## [1.3.12] - 2026-12-28
 
 La mise au point du viseur n'attend plus l'indicateur d'équilibre (issue #288). Les deux lisaient la carte de profondeur dans une même file, chacune dans une image à elle : un toucher pendant une lecture de l'indicateur attendait une image de plus. Mesuré avant et après, dans Chromium en rendu logiciel, ni dans Safari ni sur un vrai téléphone (essai T11) : au toucher en One-Shot, la distance change au plus tard à la première image, contre la deuxième avant dans près d'un toucher sur deux. Les photos calculées ne changent pas.
@@ -6681,6 +6692,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.3.13]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.3.12...v1.3.13
 [1.3.12]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.3.11...v1.3.12
 [1.3.11]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.3.10...v1.3.11
 [1.3.10]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.3.9...v1.3.10
