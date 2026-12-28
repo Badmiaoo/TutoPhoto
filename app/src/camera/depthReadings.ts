@@ -20,14 +20,17 @@ export class DepthReadings {
     return this.queue;
   }
 
-  /** A reading that changes nothing in the autofocus, the balance indicator's; null if it fails. */
-  aside<T>(read: () => Promise<T>): Promise<T | null> {
-    const reading = this.queue.then(read);
-    this.queue = reading.then(
-      () => undefined,
-      (error: unknown) => console.error(error),
-    );
-    return reading.catch(() => null);
+  /**
+   * A reading that changes nothing in the autofocus, the balance indicator's; null if it fails. It neither waits for the
+   * steps nor holds them: both can read the same image. It needs a buffer of its own for its pixels.
+   */
+  async aside<T>(read: () => Promise<T>): Promise<T | null> {
+    try {
+      return await read();
+    } catch (error) {
+      console.error(error);
+      return null;
+    }
   }
 
   /** True while a step of the autofocus is under way. */
