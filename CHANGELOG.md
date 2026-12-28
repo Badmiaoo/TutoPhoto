@@ -12,7 +12,7 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
-## [1.3.11] - 2026-12-28
+## [1.3.12] - 2026-12-28
 
 La mise au point du viseur n'attend plus l'indicateur d'équilibre (issue #288). Les deux lisaient la carte de profondeur dans une même file, chacune dans une image à elle : un toucher pendant une lecture de l'indicateur attendait une image de plus. Mesuré avant et après, dans Chromium en rendu logiciel, ni dans Safari ni sur un vrai téléphone (essai T11) : au toucher en One-Shot, la distance change au plus tard à la première image, contre la deuxième avant dans près d'un toucher sur deux. Les photos calculées ne changent pas.
 
@@ -27,6 +27,20 @@ La mise au point du viseur n'attend plus l'indicateur d'équilibre (issue #288).
 ### Modifié
 
 - `docs/camera-physique.md` et `docs/architecture.md` : le coût de la carte de profondeur et l'ordre des lectures. Essai T11 : les noms de réglages affichés par défaut, ceux de Canon.
+
+## [1.3.11] - 2026-12-28
+
+Dans le viseur, un premier plan plus proche que le sol en bas du cadre a maintenant la taille de flou que donne la formule de la photo, jusqu'au plafond de 32 px de rayon (issue #424). Au 135 mm à f/1.4, point sur le fond, le groupe était montré bien trop net. Vérifié : cinq tests rapides, et une mesure avant et après sur le site construit, dans Chromium en rendu logiciel, ni dans Safari ni sur un vrai téléphone.
+
+### Modifié
+
+- Aux réglages de départ, le flou du viseur ne prend plus aucun échantillon, puisqu'aucun flou ne s'y verrait ; l'image est la même.
+- Un premier plan très flou coûte plus de calcul : au 135 mm à f/1.4, point sur le fond et groupe dans le champ, 169 échantillons par pixel au lieu de 61. Ce maximum était déjà atteint avec le point sur Sophia.
+
+### Corrigé
+
+- La spirale d'échantillons du viseur s'arrête au flou du point à l'infini, du sol en bas du cadre ou de l'objet le plus proche dans le champ ; les personnages et les objets n'y comptaient pas. À l'orientation de départ, au 135 mm à f/1.4, la borne passe de 10,9 à 32 px ; devant les poubelles, point à 500 m, de 16,6 à 26 px.
+- `docs/camera-physique.md` : la mesure du viseur au 135 mm est refaite (à 0,75 rayon du bord des poubelles, il cache 7 à 9 % du fond, pour 7 % en théorie ; il n'en cachait rien), et le nombre d'échantillons des petits flous, dit « au moins 64 », est de 35 à 65 environ.
 
 ## [1.3.10] - 2026-12-28
 
@@ -6667,6 +6681,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.3.12]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.3.11...v1.3.12
 [1.3.11]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.3.10...v1.3.11
 [1.3.10]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.3.9...v1.3.10
 [1.3.9]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.3.8...v1.3.9
