@@ -12,6 +12,18 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.3.9] - 2026-12-28
+
+La fiche CMP-02 dit jusqu'où vont les études sur la place du sujet : aucune étude lue n'a mesuré où placer un groupe de personnes, ni comparé, dans une même vraie scène, le sujet au centre et au tiers. Appliquer leurs résultats à une vraie photo y est déclaré comme une approximation de TutoPhoto (issue #331). Le conseil et le simulateur ne changent pas.
+
+### Ajouté
+
+- Fiche CMP-02 : un poster de 2014 (fond coupé en deux, neuf points de la grille des tiers) et une étude de 2012 (deux ou trois objets), avec leurs entrées dans `data/sources.yaml`. Pour un sujet tourné de côté, les deux expériences du poster ne s'accordent pas, et la fiche le dit.
+
+### Modifié
+
+- Fiche SIT-01, « Cadrage » : la phrase sur les autres personnes du cadre dit qu'aucune étude lue n'a mesuré ce cas.
+
 ## [1.3.8] - 2026-12-28
 
 La photo rend comme le veut l'optique le flou d'un premier plan qui déborde sur un sujet net : c'est maintenant mesuré (issue #324). Le simulateur dit ce que le viseur, lui, a d'approché, et que le flash n'est pas simulé. Les images calculées ne changent pas. Vérifié : deux tests rapides nouveaux, et une mesure sur le site construit, dans Chromium en rendu logiciel, ni dans Safari ni sur un vrai téléphone.
@@ -6626,6 +6638,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.3.9]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.3.8...v1.3.9
 [1.3.8]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.3.7...v1.3.8
 [1.3.7]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.3.6...v1.3.7
 [1.3.6]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.3.5...v1.3.6
