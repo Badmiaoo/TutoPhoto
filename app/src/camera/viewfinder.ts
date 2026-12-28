@@ -91,35 +91,21 @@ export function aimedPoint(target: Place | null, seen: Area, focusPoint: Place):
 }
 
 /**
- * Grilles de cadrage (CMP-02, version 0.3.56 ; sorties de ui/cameraPanel.ts dans la version 0.3.87, pour les tests
- * rapides) : positions des lignes, en fractions du grand côté et du petit côté du cadre. Les mêmes grilles pour tous
- * les boîtiers (décision de Julien du 12 novembre 2026) : celles que les manuels lus nomment ou montrent.
- * - « thirds » : deux lignes dans chaque sens, aux tiers. Sony, « Grid Line », « Rule of 3rds Grid » : « Place
- *   main subjects close to one of the grid lines that divide the image into thirds for a well-balanced
- *   composition » (guides d'aide de l'A7 III et de l'A6000) [sony-a7iii-grid-line] [sony-a6000-grid-line] ; le
- *   nombre de lignes est déduit de ce texte, la page n'a pas d'illustration. Canon, « 3x3 » : « Displays grid lines
- *   in a 3x3 pattern » (manuel de l'EOS 850D) [canon-850d-grid-display].
- * - « sixteen » : trois lignes dans chaque sens, aux quarts, soit seize cases. Nikon, Digitutor du D5600, « Framing
- *   Grid (Live View) » : c'est ce que montre l'illustration de l'affichage « Framing grid » ; le texte de la page
- *   ne donne pas ce nombre [nikon-d5600-digitutor-framing-grid]. Lignes mesurées sur l'illustration à environ
- *   25 %, 50 % et 75 % du cadre ; les quarts exacts sont retenus.
- * - « twentyFour » : Canon, « 6x4 » : « Displays grid lines in a 6x4 pattern » [canon-850d-grid-display]. Six
- *   cases sur le grand côté et quatre sur le petit : sens déduit du nom, la page ne le dit pas (sur un capteur
- *   3:2, les cases sont alors carrées).
- * - « thirdsDiagonals » : Canon, « 3x3+diag » : « Displays a grid together with diagonal lines »
- *   [canon-850d-grid-display]. Deux diagonales d'un coin du cadre à l'autre : tracé déduit de l'icône du menu
- *   (capture du manuel de l'EOS R6) [canon-r6-shooting-info-display], la page ne le décrit pas.
- * Les manuels de Canon lus sont ceux de l'EOS 850D et de l'EOS R6, pas ceux des boîtiers du simulateur.
- * Par défaut, aucune grille : « d9 Framing grid display Off » sur le Z 6 [nikon-z6-defaults], « Off (default
- * setting) » sur l'A6000 [sony-a6000-grid-line]. Le manuel du Z 6 dit seulement « Choose On to display a grid for
- * reference when framing shots » [nikon-z6-d9] : son tracé n'est pas simulé.
- *   https://helpguide.sony.net/ilc/1720/v1/en/contents/TP0001653165.html
- *   https://helpguide.sony.net/gbmig/45349331/v1/en/contents/TP0000518347.html
- *   https://imaging.nikon.com/imaging/support/digitutor/d5600/functions/framing_grid_liveview.html
- *   https://cam.start.canon/en/C002/manual/html/UG-09_Set-up_0200.html
- *   https://cam.start.canon/en/C004/manual/html/UG-03_Shooting-1_0360.html
- *   https://onlinemanual.nikonimglib.com/z7_z6/en/09_menu_guide_05_d09.html
- *   https://onlinemanual.nikonimglib.com/z7_z6/en/09_menu_guide_01.html
+ * Framing grids (CMP-02): positions of the lines, as fractions of the long side and of the short side of the frame.
+ * The same grids whatever the names displayed (Julien, 12 November 2026). Quotes and measures: docs/camera-physique.md,
+ * « Grilles de cadrage ».
+ * - "thirds": two lines each way, at the thirds. Sony A6000, « Grille règle des tiers » [sony-a6000-grid-line-fr]: the
+ *   number of lines is deduced from its text, « divise l'image en trois ». Canon EOS R50, « 3x3 ».
+ * - "sixteen": three lines each way, at the quarters. An approximation: no page read of the three cameras' manuals
+ *   describes it, only an illustration of the Nikon D5600, which is not one of them [nikon-d5600-digitutor-framing-grid].
+ * - "twentyFour": Canon EOS R50, « 6x4 ». Six cells on the long side and four on the short one, as on the icon of the
+ *   menu; the exact places are deduced, an approximation.
+ * - "thirdsDiagonals": Canon EOS R50, « 3x3+diag ». Two diagonals from corner to corner, deduced from the icon of the
+ *   menu, an approximation.
+ * The manual of the EOS R50 shows the three values of its shooting grid on a capture of the menu only
+ * [canon-eos-r50-shooting-info-display-fr].
+ * No grid by default, as on the Z 6 [nikon-z6-defaults] and the A6000 [sony-a6000-grid-line]. The manual of the Z 6
+ * does not describe its grid [nikon-z6-d9]: it is not simulated.
  */
 export type GridKind = "none" | "thirds" | "sixteen" | "twentyFour" | "thirdsDiagonals";
 export interface GridLayout {

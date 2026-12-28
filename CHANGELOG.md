@@ -12,6 +12,19 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.3.1] - 2026-12-28
+
+La note des grilles, dans la fenêtre « Aperçu », ne cite plus que l'EOS R50, l'A6000 et le Z 6, et dit quelles grilles sont une approximation de TutoPhoto (issues #313 et #323). Les grilles et leur tracé ne changent pas. Vérifié : un test rapide nouveau, en échec sur l'ancien texte ; les pages de Canon et de Sony relues le 27 décembre 2026.
+
+### Corrigé
+
+- `app/src/texts.ts`, `gridNote` : elle citait l'A7 III et le D5600, sortis du simulateur à la version 0.3.80, et les EOS 850D et EOS R6, qui n'y ont jamais été. « 6x4 » et « 3x3+diag » viennent du menu de l'EOS R50, qui les montre par des icônes : leur tracé est dit approché. « Seize cases » n'est décrite par aucune page lue des trois manuels : elle est dite approchée aussi.
+- Fiche CMP-02 et `docs/camera-physique.md` : les mêmes sources ; elles disaient le manuel de l'EOS R50 non lu pour les grilles.
+
+### Ajouté
+
+- `data/sources.yaml` : la page « Quadrillage » du manuel d'aide français de l'A6000.
+
 ## [1.3.0] - 2026-12-28
 
 « Enregistrer la photo » donne maintenant `tutophoto.png`, exactement l'image de l'écran, et la photo comme la loupe de l'écran de revue montrent le bruit tel qu'il est calculé (issue #302). Le fichier est environ dix fois plus lourd : de 2,9 à 3,6 Mo, contre 0,3 à 0,4 Mo. Vérifié : trois contrôles nouveaux de la routine, dont deux joués sur l'ancienne construction, où ils échouaient ; Chromium seul, en rendu logiciel, ni Safari ni un vrai téléphone.
@@ -6513,6 +6526,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.3.1]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.3.0...v1.3.1
 [1.3.0]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.2.11...v1.3.0
 [1.2.11]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.2.10...v1.2.11
 [1.2.10]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.2.9...v1.2.10
