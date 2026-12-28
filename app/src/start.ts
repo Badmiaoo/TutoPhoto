@@ -9,11 +9,10 @@ import { initialSettings, type SettingKey, type Settings } from "./camera/settin
 /**
  * Position de l'œil sur le sol (scene.ts, EyeControl) et caméra de Babylon.js : son orientation (rotation, en radians :
  * x le tangage, positif vers le bas ; y le lacet) et son élan. Dans Babylon.js 9.35.0 (lu dans targetCamera.pure.js,
- * cameraMovement.js, Inputs/freeCameraMouseInput.js et Inputs/freeCameraTouchInput.js), les entrées écrivent dans
- * cameraRotation : celle de la souris y ajoute ce que le pointeur a parcouru depuis son événement d'avant ; celle du
- * toucher y écrit, à chaque image, l'écart du doigt à son point d'appui. À chaque image, la caméra le verse dans son
- * système de mouvement (movement), qui garde l'élan (une vitesse que l'inertie fait décroître), puis remet
- * cameraRotation à zéro. L'élan se coupe par movement.resetRotationVelocity().
+ * cameraMovement.js et Inputs/freeCameraMouseInput.js), l'entrée de la souris, qui traite aussi le doigt
+ * (cameraInputs.ts), ajoute à cameraRotation ce que le pointeur a parcouru depuis son événement d'avant. À chaque
+ * image, la caméra le verse dans son système de mouvement (movement), qui garde l'élan (une vitesse que l'inertie fait
+ * décroître), puis remet cameraRotation à zéro. L'élan se coupe par movement.resetRotationVelocity().
  */
 export interface PoseTargets {
   eye: { set(x: number, z: number): void };

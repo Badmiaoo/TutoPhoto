@@ -10,7 +10,6 @@ import type { Engine } from "@babylonjs/core/Engines/engine";
 import { Scene } from "@babylonjs/core/scene";
 import { UniversalCamera } from "@babylonjs/core/Cameras/universalCamera";
 import { Camera } from "@babylonjs/core/Cameras/camera";
-import type { FreeCameraTouchInput } from "@babylonjs/core/Cameras/Inputs/freeCameraTouchInput";
 import { DirectionalLight } from "@babylonjs/core/Lights/directionalLight";
 import { ShadowGenerator } from "@babylonjs/core/Lights/Shadows/shadowGenerator";
 import "@babylonjs/core/Lights/Shadows/shadowGeneratorSceneComponent";
@@ -21,6 +20,7 @@ import { BackgroundMaterial } from "@babylonjs/core/Materials/Background/backgro
 import { HDRCubeTexture } from "@babylonjs/core/Materials/Textures/hdrCubeTexture";
 import { PhotoDome } from "@babylonjs/core/Helpers/photoDome";
 import { ImportMeshAsync } from "@babylonjs/core/Loading/sceneLoader";
+import { turnOnly } from "./cameraInputs";
 import type { FaceSubject } from "./camera/faces";
 import type { ChallengeRoles } from "./camera/bulletin";
 import type { MessageKey } from "./texts";
@@ -278,13 +278,7 @@ export function createScene(engine: Engine, canvas: HTMLCanvasElement): ParkScen
   camera.minZ = 0.05;
   camera.maxZ = 2000;
   camera.setTarget(new Vector3(0, EYE_HEIGHT - 0.6, 10));
-  // On tourne seulement : pas de clavier, de molette ni de manette, qui déplaceraient l'appareil.
-  camera.inputs.removeByType("FreeCameraKeyboardMoveInput");
-  camera.inputs.removeByType("FreeCameraMouseWheelInput");
-  camera.inputs.removeByType("FreeCameraGamepadInput");
-  const touch = camera.inputs.attached["touch"] as FreeCameraTouchInput | undefined;
-  if (touch) touch.singleFingerRotate = true;
-  camera.angularSensibility = 4000;
+  turnOnly(camera);
   camera.attachControl(canvas, true);
   // Horloge de la scène : positions et animations sont calculées à partir de l'instant présent, si bien
   // que la photo peut placer la scène à n'importe quel instant du temps de pose.

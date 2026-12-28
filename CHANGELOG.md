@@ -12,6 +12,14 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.3.2] - 2026-12-28
+
+Un glissé du doigt sur le viseur tourne maintenant l'appareil autant qu'à la souris, et un doigt posé sans bouger ne le fait plus tourner (issue #310). Conséquence : on ne peut plus tourner sans fin en gardant le doigt posé à l'écart, un grand tour demande plusieurs glissés. Vérifié : des tests rapides nouveaux et un contrôle resserré de la routine, en échec sur l'ancien code ; au doigt, en émulation dans Chromium seulement, ni dans Safari ni sur un vrai téléphone (essai T30).
+
+### Corrigé
+
+- `app/src/cameraInputs.ts` : une seule entrée de Babylon.js traite le doigt et la souris, de 0,30 rad pour un glissé de 120 px. L'entrée du toucher, retirée, tournait l'appareil à chaque image selon l'écart du doigt à son point d'appui : 0,06 rad pour le même glissé, et davantage si le doigt restait posé.
+
 ## [1.3.1] - 2026-12-28
 
 La note des grilles, dans la fenêtre « Aperçu », ne cite plus que l'EOS R50, l'A6000 et le Z 6, et dit quelles grilles sont une approximation de TutoPhoto (issues #313 et #323). Les grilles et leur tracé ne changent pas. Vérifié : un test rapide nouveau, en échec sur l'ancien texte ; les pages de Canon et de Sony relues le 27 décembre 2026.
@@ -6526,6 +6534,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.3.2]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.3.1...v1.3.2
 [1.3.1]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.3.0...v1.3.1
 [1.3.0]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.2.11...v1.3.0
 [1.2.11]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.2.10...v1.2.11
