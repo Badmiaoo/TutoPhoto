@@ -18,17 +18,16 @@
 // recalcule une fenêtre de la photo : ses mesures portent sur cette fenêtre, comme sur le Z 6 (« The histogram will be updated to show only the data for the portion of the image
 // visible in the display. »).
 //
-// Choix de TutoPhoto, non sourcés (aucune page lue ne donne le calcul d'un boîtier) :
-// - luminance : Y = 0,2126 R + 0,7152 V + 0,0722 B, arrondi à l'entier, sur les valeurs encodées de la photo. Les
-//   coefficients sont ceux de la norme sRGB, tels que les donne Wikipedia [wikipedia-srgb], où ils pondèrent des
-//   valeurs linéaires ; les appliquer aux valeurs encodées est un choix de TutoPhoto
-//   (https://en.wikipedia.org/w/index.php?title=SRGB&oldid=1378992844, source secondaire) ;
-// - 256 colonnes par histogramme, une par valeur ;
-// - zone écrêtée : pixel dont au moins une couche vaut 255, appuyé sur la phrase de Nikon pour le seuil 255 ;
-// - zone au noir complet (alerte des zones sous-exposées, version 1.0.135) : pixel dont au moins une couche vaut 0, le
-//   pendant du seuil 255. Le guide du Sony A7 III [sony-a7iii-switching-display-fr] décrit l'alerte (« Si l'image
-//   présente des zones surexposées ou sous-exposées, la partie correspondante clignote sur l'affichage de
-//   l'histogramme ») sans seuil (https://helpguide.sony.net/ilc/1720/v1/fr/contents/TP0001662878.html).
+// Approximations, said on screen (reviewInfoNote, texts.ts): no page read gives a camera's calculation.
+// - luminance: Y = 0.2126 R + 0.7152 G + 0.0722 B, rounded, on the encoded values of the photo. The video standard
+//   Rec. ITU-R BT.709-6, items 3.2 and 3.5 [itu-r-bt709-6], applies these weights to encoded values and rounds the same
+//   way (https://www.itu.int/dms_pubrec/itu-r/rec/bt/R-REC-BT.709-6-201506-I!!PDF-E.pdf); it says
+//   nothing of a camera's histogram, and its transfer curve is not the photo's (power 1/2.2, camera/photo.ts);
+// - 256 columns per histogram, one per value;
+// - clipped area: a pixel with at least one channel at 255, after Nikon's sentence on the threshold 255;
+// - fully black area: a pixel with at least one channel at 0, the counterpart of 255. The guide of the Sony A7 III
+//   [sony-a7iii-switching-display-fr] describes the warning without a threshold
+//   (https://helpguide.sony.net/ilc/1720/v1/fr/contents/TP0001662878.html).
 //
 // Non simulé : les réglages d'image du boîtier (« Picture Control » sur le Z 6), que TutoPhoto n'applique pas à sa
 // photo. Les pages lues ne disent pas sur quelle image un boîtier calcule ses histogrammes ; Nikon prévient que

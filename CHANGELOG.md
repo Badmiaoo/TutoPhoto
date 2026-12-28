@@ -12,6 +12,20 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.3.6] - 2026-12-28
+
+Sous les histogrammes de l'écran de revue, la note « Lecture et limites » dit que leur calcul est une approximation : 256 colonnes, formule de la luminance, hauteur, seuils, couleurs et rythme du clignotement (issue #322). Le calcul et l'affichage des histogrammes ne changent pas. Vérifié : deux tests rapides, en échec sur l'ancien texte ; les pages de l'UIT et de Canon lues le 28 décembre 2026.
+
+### Modifié
+
+- Les coefficients de la luminance ont une source, la recommandation UIT-R BT.709-6, qui les applique elle aussi à des valeurs encodées. C'est une norme de la vidéo : aucune page lue ne donne le calcul d'un boîtier.
+- Fiches MES-06 et MES-07 : les mêmes approximations.
+
+### Corrigé
+
+- La note disait que seul le guide du Sony A7 III décrit un clignotement : le manuel du Canon EOS R5 en décrit un aussi. Elle dit maintenant qu'aucun manuel des boîtiers du simulateur ne le décrit.
+- `docs/camera-physique.md` : les zones sous-exposées y étaient dites non signalées ; elles le sont depuis la version 1.0.135.
+
 ## [1.3.5] - 2026-12-28
 
 Les huit fiches qui donnent la vitesse du chien du parc, 3,5 m/s, disent maintenant que c'est une approximation, et MVT-01 dit pourquoi, avec une source (issue #320). La vitesse ne change pas, ni aucune photo. Vérifié : l'animation du chien remesurée le 28 décembre 2026, où aucune vitesse unique ne se lit (de 1,8 à 7,1 m/s selon la patte) ; l'article de Maes et al. lu le même jour.
@@ -6581,6 +6595,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.3.6]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.3.5...v1.3.6
 [1.3.5]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.3.4...v1.3.5
 [1.3.4]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.3.3...v1.3.4
 [1.3.3]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.3.2...v1.3.3

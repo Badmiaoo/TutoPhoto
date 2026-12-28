@@ -19,11 +19,11 @@
 //
 // Choix de TutoPhoto, non sourcés :
 // - trois affichages seulement, dans l'ordre photo seule, histogrammes, hautes lumières ;
-// - clignotement des zones, et son rythme : une seconde en noir, une seconde visible. Parmi les manuels lus, seul le
-//   guide de l'A7 III, qui n'est pas un boîtier du simulateur, écrit que la zone clignote, sans rythme ; ceux de
-//   l'A6000 et de l'EOS R50 ne documentent pas d'alerte à la lecture, celui du Z 6 ne dit pas comment sa page
-//   « Highlights » marque les zones. Si le système demande de réduire les animations, les zones restent en noir, sans
-//   clignoter ;
+// - blinking of the areas, one second black, one second visible: an approximation, said on screen. No manual of a camera
+//   of the simulator describes it: those of the A6000 and the EOS R50 document no warning in playback, and the Z 6's
+//   does not say how its "Highlights" page marks the areas. The guide of the A7 III and the manual of the EOS R5
+//   [canon-r5-highlight-alert] do, without a rate (https://cam.start.canon/en/C003/manual/html/UG-05_Playback_0300.html).
+//   When the system asks for reduced motion, the areas stay black without blinking;
 // - échelle verticale des histogrammes (camera/histogram.ts) ; avec les histogrammes, la photo est réduite pour
 //   qu'ils tiennent sous elle, sauf avec la loupe, qui garde un pixel de l'image par pixel de l'écran.
 //
