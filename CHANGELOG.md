@@ -12,7 +12,7 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
-## [1.3.5] - 2026-12-28
+## [1.3.8] - 2026-12-28
 
 La photo rend comme le veut l'optique le flou d'un premier plan qui déborde sur un sujet net : c'est maintenant mesuré (issue #324). Le simulateur dit ce que le viseur, lui, a d'approché, et que le flash n'est pas simulé. Les images calculées ne changent pas. Vérifié : deux tests rapides nouveaux, et une mesure sur le site construit, dans Chromium en rendu logiciel, ni dans Safari ni sur un vrai téléphone.
 
@@ -33,6 +33,48 @@ La photo rend comme le veut l'optique le flou d'un premier plan qui déborde sur
 ### Retiré
 
 - Le `todo` du domaine MAP (`data/referentiel/map.yaml`), que cette mesure règle.
+
+## [1.3.7] - 2026-12-28
+
+L'exercice du mode manuel (fiche BOI-09) fait maintenant figer le chien à une vitesse qui le fige vraiment dans TutoPhoto, 1/1250 s au lieu de 1/800 s (issue #420). Vérifié : chaque valeur citée lue dans le simulateur construit (Chromium, rendu logiciel ; ni Safari ni un vrai téléphone).
+
+### Corrigé
+
+- Fiche BOI-09 : 1/800 s était la valeur d'un capteur plein format. Au 50 mm, l'indicateur d'équilibre y donne une traînée de 1,6 px, 1,3 fois la limite ; à 1/1250 s, comme dans MVT-01 et SIT-06, il dit « net, traînée sous la limite (1,0 px sur la photo) ».
+- L'exercice part de f/6.3 et 1/160 s, et non plus de f/8 et 1/100 s : même exposition (−0,2 IL), et le passage à 1/1250 s coûte toujours trois IL justes, rattrapés à f/2.2, à ISO 800, ou par l'ISO auto. De f/8 et 1/100 s, l'écart serait de 3,7 IL. La focale, 50 mm, est maintenant dite.
+
+## [1.3.6] - 2026-12-28
+
+Sous les histogrammes de l'écran de revue, la note « Lecture et limites » dit que leur calcul est une approximation : 256 colonnes, formule de la luminance, hauteur, seuils, couleurs et rythme du clignotement (issue #322). Le calcul et l'affichage des histogrammes ne changent pas. Vérifié : deux tests rapides, en échec sur l'ancien texte ; les pages de l'UIT et de Canon lues le 28 décembre 2026.
+
+### Modifié
+
+- Les coefficients de la luminance ont une source, la recommandation UIT-R BT.709-6, qui les applique elle aussi à des valeurs encodées. C'est une norme de la vidéo : aucune page lue ne donne le calcul d'un boîtier.
+- Fiches MES-06 et MES-07 : les mêmes approximations.
+
+### Corrigé
+
+- La note disait que seul le guide du Sony A7 III décrit un clignotement : le manuel du Canon EOS R5 en décrit un aussi. Elle dit maintenant qu'aucun manuel des boîtiers du simulateur ne le décrit.
+- `docs/camera-physique.md` : les zones sous-exposées y étaient dites non signalées ; elles le sont depuis la version 1.0.135.
+
+## [1.3.5] - 2026-12-28
+
+Les huit fiches qui donnent la vitesse du chien du parc, 3,5 m/s, disent maintenant que c'est une approximation, et MVT-01 dit pourquoi, avec une source (issue #320). La vitesse ne change pas, ni aucune photo. Vérifié : l'animation du chien remesurée le 28 décembre 2026, où aucune vitesse unique ne se lit (de 1,8 à 7,1 m/s selon la patte) ; l'article de Maes et al. lu le même jour.
+
+### Modifié
+
+- Fiches SIT-06, MVT-01, MVT-04, MVT-06, MVT-10, MES-10, NET-07 et CMP-10, et `docs/camera-physique.md` : « une approximation », avec un renvoi à MVT-01.
+- `docs/tests-a-faire-faire.md`, essai T21 : il répond aussi à la charge des modèles sur un téléphone.
+
+### Corrigé
+
+- Fiche MVT-06 : les 41 px de traînée du chien au 1/30 s étaient expliqués par la distance ; ils viennent du cran « 1/30 », qui dure 1/32 s.
+- Fiche MVT-01 : 1/800 s et 1/200 s valent en plein format, ce que la phrase ne disait pas ; elle donne aussi 1/1250 s et 1/320 s, pour le capteur de TutoPhoto.
+- `docs/camera-physique.md` : l'exemple de la traînée du chien était calculé pour un capteur plein format ; il l'est maintenant pour l'APS-C du simulateur.
+
+### Ajouté
+
+- `data/sources.yaml` : « Steady locomotion in dogs » (Maes et al., 2008).
 
 ## [1.3.4] - 2026-12-28
 
@@ -6584,6 +6626,9 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.3.8]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.3.7...v1.3.8
+[1.3.7]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.3.6...v1.3.7
+[1.3.6]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.3.5...v1.3.6
 [1.3.5]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.3.4...v1.3.5
 [1.3.4]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.3.3...v1.3.4
 [1.3.3]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.3.2...v1.3.3
