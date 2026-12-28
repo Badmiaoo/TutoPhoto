@@ -4,6 +4,7 @@
 
 import { BACKDROP_ID, CHALLENGES, sameDistance, type Bulletin, type ChallengeId, type Criterion } from "../camera/bulletin";
 import { sensorMmToPixels } from "../camera/optics";
+import { challengeButtonText } from "./challengeButton";
 import { openDialog } from "./dialogs";
 import { simulatorSpaces } from "../frenchSpaces";
 import { t, type MessageKey } from "../texts";
@@ -27,6 +28,7 @@ const NOTION_TITLES: Record<string, string> = {
   "MES-09": "Posemètre en manuel",
   "MES-10": "ISO auto",
   "MVT-01": "Figer le mouvement",
+  "MVT-02": "Flou de bougé",
   "NET-01": "Profondeur de champ",
   "NET-06": "Distance sujet-fond",
   "OPT-06": "Perspective",
@@ -134,7 +136,9 @@ export class ChallengePicker {
 
   private update(): void {
     const tr = t;
-    this.el.button.textContent = this.active ? `${tr("challengeShort")} ${this.active}` : tr("challengesTitle");
+    this.el.button.textContent = challengeButtonText(this.active);
+    // The tooltip links the short name to the window, the report and the fiche, which give the identifier and the title.
+    this.el.button.title = this.active ? `${this.active} · ${tr(CHALLENGE_KEYS[this.active].title)}` : "";
     const dialog = this.el.dialog;
     for (const id of CHALLENGES) {
       const label = dialog.querySelector(`#challenge-${id}-label`)!;

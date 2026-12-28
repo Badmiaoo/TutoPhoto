@@ -1336,9 +1336,14 @@ sources:
     read: 2026-11-20
   - id: sony-a6000-grid-line
     group: "Constructeurs : manuels et pages techniques"
-    label: "Sony, guide d'aide ILCE-6000 (A6000), Grid Line (Copyright 2014 Sony Corporation) : mêmes types et mêmes textes que l'A7 III ; « Off (default setting): Does not display the grid line. » (lu le 12 novembre 2026). La page française à la même adresse répond 404."
+    label: "Sony, guide d'aide ILCE-6000 (A6000), Grid Line (Copyright 2014 Sony Corporation) : mêmes types et mêmes textes que l'A7 III ; « Off (default setting): Does not display the grid line. » (lu le 12 novembre 2026). La page française à la même adresse répond 404 ; elle est à une autre adresse (sony-a6000-grid-line-fr)."
     url: "https://helpguide.sony.net/gbmig/45349331/v1/en/contents/TP0000518347.html"
     read: 2026-11-14
+  - id: sony-a6000-grid-line-fr
+    group: "Constructeurs : manuels et pages techniques"
+    label: "Sony, Manuel d'aide ILCE-6000 (α6000) en français, Quadrillage : « Grille règle des tiers : Positionnez les principaux sujets à proximité de l'une des lignes du quadrillage qui divise l'image en trois pour une composition bien équilibrée. » ; « Grille carrée », « Diag. + Grille carrée » ; « OFF (réglage par défaut) : Le quadrillage est désactivé. » ; ni le nombre de cases, ni le tracé des diagonales ne sont donnés (apostrophes typographiques dans la page ; lu le 27 décembre 2026 pour la note des grilles du simulateur et la fiche CMP-02)"
+    url: "https://helpguide.sony.net/mig/Z001924A11/FR/contents/TP0000378567.html"
+    read: 2026-12-27
   - id: nikon-d5600-digitutor-framing-grid
     group: "Constructeurs : manuels et pages techniques"
     label: "Nikon, Digitutor D5600, Framing Grid (Live View) (© 2025 Nikon Corporation) : affichage « Framing grid » de la visée écran ; son illustration montre trois lignes verticales et trois lignes horizontales, soit seize cases, le texte ne donnant pas ce nombre (page d'aide, pas le manuel ; lue le 12 novembre 2026)"
@@ -2216,9 +2221,9 @@ sources:
     read: 2026-12-06
   - id: canon-eos-r50-shooting-info-display-fr
     group: "Constructeurs : manuels et pages techniques"
-    label: "Canon, manuel de l'EOS R50 en français, Affichage des informations de prise de vue : « Un quadrillage peut être affiché sur l'écran et le viseur. » ; « Vous pouvez afficher la distance de mise au point lorsque vous utilisez des objectifs RF. » (lu le 5 décembre 2026 pour les fiches MAP-01 et CMP-04, relu le même jour pour la fiche MAP-02) ; relu le même jour pour la fiche BOI-04 : réglages « Affichage info pdv » de l'onglet Prise de vue, « Aff. quadrillage » et « Histogramme » : « Vous pouvez sélectionner le contenu et la taille d'affichage de l'histogramme. », contenu « Luminosité » ou « RVB », taille « Grande » ou « Petite » (noms de menu entre crochets dans la page)"
+    label: "Canon, manuel de l'EOS R50 en français, Affichage des informations de prise de vue : « Un quadrillage peut être affiché sur l'écran et le viseur. » ; « Vous pouvez afficher la distance de mise au point lorsque vous utilisez des objectifs RF. » (lu le 5 décembre 2026 pour les fiches MAP-01 et CMP-04, relu le même jour pour la fiche MAP-02) ; relu le même jour pour la fiche BOI-04 : réglages « Affichage info pdv » de l'onglet Prise de vue, « Aff. quadrillage » et « Histogramme » : « Vous pouvez sélectionner le contenu et la taille d'affichage de l'histogramme. », contenu « Luminosité » ou « RVB », taille « Grande » ou « Petite » (noms de menu entre crochets dans la page) ; relu le 27 décembre 2026 pour la note des grilles du simulateur et la fiche CMP-02 : le texte ne donne pas les valeurs de « Aff. quadrillage », que seule montre la capture du menu, « Désactivé », « 3x3 », « 6x4 » et « 3x3+diag », avec une icône pour chaque grille : deux lignes dans chaque sens, cinq verticales et trois horizontales, puis deux lignes dans chaque sens et deux diagonales"
     url: "https://cam.start.canon/fr/C011/manual/html/UG-05_Shooting-1_0400.html"
-    read: 2026-12-05
+    read: 2026-12-27
   - id: canon-eos-r50-information-display-fr
     group: "Constructeurs : manuels et pages techniques"
     label: "Canon, manuel de l'EOS R50 en français, Affichage des informations, Écran de la prise de photos : « Chaque fois que vous appuyez sur la touche […], l'affichage des informations change. » ; élément « (10) Niveau électronique » ; « Le niveau électronique ne s'affiche pas lorsque l'appareil photo est connecté via HDMI à un téléviseur. » ; la page ne dit pas ce que mesure le niveau (les crochets remplacent une icône ; lu le 5 décembre 2026 pour la fiche CMP-04) ; relu le même jour pour la fiche BOI-04"
