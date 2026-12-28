@@ -20,7 +20,7 @@ Choisir l'ouverture d'un portrait en s'aidant de l'aperçu. Dans le simulateur, 
 
 - Dans la fenêtre « Aperçu », décoche « Profondeur de champ (approchée) ». Passe de f/2 à f/11 : le viseur ne change pas, le fond du parc et le promeneur, derrière Sophia, restent nets. Tu ne peux pas choisir à l'œil.
 - Recoche la case, comme si tu maintenais la touche d'aperçu. À f/2, le fond et le promeneur sont flous ; l'indicateur affiche « 6,0 m – 7,2 m ». À f/11, ils redeviennent plus nets : « 4,3 m – 13,8 m ».
-- Choisis l'ouverture qui laisse le fond flou, puis vérifie par le défi SIT-01 (fenêtre « Défis ») : à f/2 et à f/8 (« 4,8 m – 10,4 m »), le bulletin écrit « réussi » ; à f/11, « à reprendre » quand le promeneur, qui marche à 12,5 m, est dans le cadre : il est dans la zone nette.
+- Choisis l'ouverture qui laisse le fond flou, puis vérifie par le défi SIT-01 (fenêtre « Défis ») : à f/2 et à f/8 (« 4,8 m – 10,4 m »), le fond sort de la zone nette et le bulletin écrit « réussi », sauf si ta main a trop bougé, ce qui arrive à f/8 (1/100 s) : coche « Sur trépied » dans la vue de dessus pour ne juger que l'ouverture (MVT-02) ; à f/11, « à reprendre » quand le promeneur, qui marche à 12,5 m, est dans le cadre : il est dans la zone nette.
 
 Chiffres mesurés le 6 décembre 2026 dans le site. Le calcul de f/11, pour vérifier, avec le flou acceptable du simulateur (diagonale du capteur / 1500, soit 0,0179 mm sur l'APS-C de l'EOS R50), le point à 6,55 m et la valeur exacte de la molette « f/11 », 11,3 (2 puissance 3,5, les valeurs de la molette allant par tiers de diaphragme) : q = c × N × (S − f) / f² = 0,0179 × 11,3 × 6 500 / 2 500 = 0,526 ; limites S / (1 + q) = 6,55 / 1,526 = 4,3 m et S / (1 − q) = 6,55 / 0,474 = 13,8 m.
 

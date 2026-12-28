@@ -12,6 +12,7 @@ import {
   CHALLENGES,
   CLIPPED_VALUE,
   EXPOSURE_TOLERANCE_EV,
+  handShake,
   judgeChallenge,
   judgeDistancePair,
   judgeExposure,
@@ -22,11 +23,13 @@ import {
   type ChallengeScene,
   type PhotoMeasures,
   type SceneThing,
+  type ShakeReading,
   type ShotGeometry,
 } from "../src/camera/bulletin";
 import { DEFAULT_SETTINGS, apertureValue, exposureOffset } from "../src/camera/exposure";
 import { GREEN, noiseParameters, noiseSigma, type NoiseParameters } from "../src/camera/noiseModel";
 import { PHOTO_LONG_SIDE, blurLimitMm, photoSize, sharpZone } from "../src/camera/optics";
+import { blurAtPx, shakePath } from "../src/camera/shake";
 import { assertClose } from "./approx";
 
 const z6 = FULL_FRAME_EXAMPLE;
@@ -219,10 +222,10 @@ test("SIT-01 : l'œil de Sophia net, et rien de net à plus de 1 m derrière lui
   const judge = (aperture: number, things: SceneThing[]) => judgeChallenge("SIT-01", measureShot({ ...geometry({ aperture }), things }, null), PARK_SCENE);
   // f/1.4 : zone d'environ 6,0 à 7,4 m ; le banc à 9 m est flou, le fond aussi.
   const open = judge(apertureValue(0), [sophia, bench, fabienne, walker]);
-  assert.deepEqual(open.map((c) => [c.key, c.ok]), [["eyeSharp", true], ["backgroundBlurred", true]]);
+  assert.deepEqual(open.map((c) => [c.key, c.ok]), [["eyeSharp", true], ["backgroundBlurred", true], ["noShake", true]]);
   // Notions à revoir : MAP-04 pour l'œil, qui reste flou quand l'AF One-Shot garde la distance verrouillée après que
   // l'appareil a avancé (issue #280).
-  assert.deepEqual(open.map((c) => c.notions), [["MAP-04", "MAP-06", "MAP-09", "NET-01"], ["NET-01", "NET-06"]]);
+  assert.deepEqual(open.map((c) => c.notions), [["MAP-04", "MAP-06", "MAP-09", "NET-01"], ["NET-01", "NET-06"], ["MVT-02"]]);
   // f/8 : zone jusqu'à 16,6 m ; le banc est net. Fabienne, nette mais à moins de 1 m, et le promeneur, hors du
   // cadre, ne comptent pas.
   const closed = judge(8, [sophia, bench, fabienne, walker]);
@@ -266,7 +269,7 @@ test("SIT-01 : l'œil de Sophia net, et rien de net à plus de 1 m derrière lui
   }
   // L'œil dans le cadre mais flou (à 4 m, f/1.4, mise au point à 6,6 m) : le fond reste jugé, et réussi.
   const blurred = judge(apertureValue(0), [thing("sophia", [[0, 0, 4]]), bench]);
-  assert.deepEqual(blurred.map((c) => c.ok), [false, true]);
+  assert.deepEqual(blurred.map((c) => [c.key, c.ok]), [["eyeSharp", false], ["backgroundBlurred", true], ["noShake", true]]);
   // Sans Sophia dans les mesures, ni l'un ni l'autre critère ne passe.
   const absent = judge(apertureValue(0), [bench]);
   assert.equal(absent[0].ok, false);
@@ -283,8 +286,7 @@ test("SIT-05 : les yeux des quatre personnages dans le cadre et nets ; les manqu
     thing("percy", [[1.2, 0, 7.4]]),
   ];
   const open = judgeChallenge("SIT-05", measureShot({ ...geometry({ focalMm: 85, aperture: apertureValue(0) }), things: group }, null), PARK_SCENE);
-  assert.equal(open.length, 1);
-  assert.equal(open[0].key, "groupSharp");
+  assert.deepEqual(open.map((c) => c.key), ["groupSharp", "noShake"]);
   assert.equal(open[0].ok, false);
   assert.equal(open[0].values.missed, "dennis, percy");
   // À f/8, tous nets.
@@ -304,10 +306,10 @@ test("SIT-06 : le chien dans le cadre, net et figé", () => {
   const run = (shutterSeconds: number, x: number, z = 8) =>
     judgeChallenge("SIT-06", measureShot({ ...geometry({ shutterSeconds, focusDistance: 8 }), things: [thing("jim", [[x, 0.3, z]], [3.5, 0, 0])] }, null), PARK_SCENE);
   const ok = (criteria: ReturnType<typeof run>) => criteria.map((c) => [c.key, c.ok]);
-  assert.deepEqual(ok(run(1 / 1000, 0)), [["runnerInFrame", true], ["runnerSharp", true], ["runnerFrozen", true]]);
+  assert.deepEqual(ok(run(1 / 1000, 0)), [["runnerInFrame", true], ["runnerSharp", true], ["runnerFrozen", true], ["noShake", true]]);
   // Dans le cadre et pas figé : la traînée (50 × 3,5 / 8 / 500 = 0,044 mm) et les fiches du figé sont données.
   const slow = run(1 / 500, 0);
-  assert.deepEqual(ok(slow), [["runnerInFrame", true], ["runnerSharp", true], ["runnerFrozen", false]]);
+  assert.deepEqual(ok(slow), [["runnerInFrame", true], ["runnerSharp", true], ["runnerFrozen", false], ["noShake", true]]);
   assert.deepEqual(slow[1].values, { depth: 8 });
   assert.deepEqual(slow[1].notions, ["MAP-04", "MAP-05", "NET-01"]);
   assertClose(slow[2].values.px as number, ((50 * 3.5) / 8 / 500) * (1500 / z6.sensorWidthMm), 1e-9, "traînée du chien, en pixels");
@@ -318,6 +320,8 @@ test("SIT-06 : le chien dans le cadre, net et figé", () => {
     { key: "runnerInFrame", ok: false, values: {}, notions: ["MAP-04", "BOI-12"] },
     { key: "runnerSharp", ok: false, values: {}, notions: [] },
     { key: "runnerFrozen", ok: false, values: {}, notions: [] },
+    // Vue sur trépied : sans bougé, que le chien soit dans le cadre ou non.
+    { key: "noShake", ok: true, values: {}, notions: ["MVT-02"] },
   ];
   // À côté du cadre (x = 50 × 5 / 8 ≈ 31 mm), puis derrière l'appareil.
   assert.deepEqual(run(1 / 1000, 5), notJudged);
@@ -336,10 +340,10 @@ test("scène factice : les critères jugent les sujets qui tiennent les rôles q
   // qui est derrière le sujet, et le portrait est à reprendre.
   const ada = thing("ada", [[0, 0, 6.6]]);
   const portrait = judgeChallenge("SIT-01", shot([ada, thing("sophia", [[-1, 0, 9]])]), fake);
-  assert.deepEqual(portrait.map((c) => [c.key, c.ok]), [["eyeSharp", true], ["backgroundBlurred", false]]);
+  assert.deepEqual(portrait.map((c) => [c.key, c.ok]), [["eyeSharp", true], ["backgroundBlurred", false], ["noShake", true]]);
   assert.equal(portrait[1].values.sharp, "sophia");
   // Sans le sujet du portrait, « sophia » seule ne le remplace pas : rien ne passe.
-  assert.deepEqual(judgeChallenge("SIT-01", shot([thing("sophia", [[0, 0, 6.6]])]), fake).map((c) => c.ok), [false, false]);
+  assert.deepEqual(judgeChallenge("SIT-01", shot([thing("sophia", [[0, 0, 6.6]])]), fake).map((c) => c.ok), [false, false, true]);
   // Le fond de la scène factice, vu à 300 m : la limite lointaine à 400 m le laisse net, quand le fond du parc, à 500 m,
   // resterait flou (mise au point d'après la limite lointaine, comme au test de SIT-01).
   const k = BLUR_Z6 * 8;
@@ -351,7 +355,7 @@ test("scène factice : les critères jugent les sujets qui tiennent les rôles q
   // SIT-05 : le groupe est celui de la scène, trois sujets ; sans Dennis ni Percy, il est réussi, et un manqué est nommé
   // par son identifiant.
   const trio = [ada, thing("ben", [[-0.8, 0, 6.5]]), thing("cyd", [[0.8, 0, 6.7]])];
-  assert.deepEqual(judgeChallenge("SIT-05", shot(trio), fake).map((c) => [c.ok, c.values.missed]), [[true, ""]]);
+  assert.deepEqual(judgeChallenge("SIT-05", shot(trio), fake).map((c) => [c.ok, c.values.missed]), [[true, ""], [true, undefined]]);
   assert.equal(judgeChallenge("SIT-05", shot(trio), PARK_SCENE)[0].values.missed, "?, ?, ?, ?");
   const cydAside = trio.slice(0, 2).concat(thing("cyd", [[5, 0, 6.6]]));
   assert.equal(judgeChallenge("SIT-05", shot(cydAside), fake)[0].values.missed, "cyd");
@@ -360,8 +364,66 @@ test("scène factice : les critères jugent les sujets qui tiennent les rôles q
   const runners = [thing("rex", [[0, 0.3, 8]], [3.5, 0, 0]), thing("jim", [[5, 0.3, 8]], [3.5, 0, 0])];
   const geometry8 = { shutterSeconds: 1 / 1000, focusDistance: 8 };
   const keys = (criteria: ReturnType<typeof judgeChallenge>) => criteria.map((c) => [c.key, c.ok]);
-  assert.deepEqual(keys(judgeChallenge("SIT-06", shot(runners, geometry8), fake)), [["runnerInFrame", true], ["runnerSharp", true], ["runnerFrozen", true]]);
-  assert.deepEqual(keys(judgeChallenge("SIT-06", shot(runners, geometry8), PARK_SCENE)), [["runnerInFrame", false], ["runnerSharp", false], ["runnerFrozen", false]]);
+  assert.deepEqual(keys(judgeChallenge("SIT-06", shot(runners, geometry8), fake)), [["runnerInFrame", true], ["runnerSharp", true], ["runnerFrozen", true], ["noShake", true]]);
+  assert.deepEqual(keys(judgeChallenge("SIT-06", shot(runners, geometry8), PARK_SCENE)), [["runnerInFrame", false], ["runnerSharp", false], ["runnerFrozen", false], ["noShake", true]]);
+});
+
+test("bougé à main levée : lu aux yeux de chaque sujet, là où ils sont dans le cadre, et au point visé", () => {
+  // Pose de 2 s : le roulis donne un flou différent selon la place dans le cadre. Graine choisie pour que le centre et les
+  // points lus aux quarts du cadre aient des flous distincts d'au moins 0,4 px, dans les deux orientations.
+  const w = { path: shakePath(30), tau: 0, seconds: 2 };
+  const flat = { focalMm: 50, sensorWidthMm: z6.sensorWidthMm, sensorHeightMm: z6.sensorHeightMm, longSide: 1500 };
+  // À 50 mm et 10 m : X = 1,795 m donne 8,975 mm, le quart de 35,9 ; Y = 1,195 m donne 5,975 mm, le quart de 23,9. En cadre
+  // vertical, les côtés s'échangent : X = 1,195 m et Y = 1,795 m sont au même endroit du cadre.
+  for (const [portrait, x, y] of [[false, 1.795, 1.195], [true, 1.195, 1.795]] as const) {
+    const things = [
+      thing("sophia", [[0, 0, 10], [x, y, 10]]),
+      thing("percy", [[-x, -y, 10], [9, 0, 10]]),
+      thing("bin", [[9, 0, 10]]),
+      thing("nathan", [[0, 0, -10]]),
+    ];
+    const reading = handShake(w, { x: 0.25, y: 0.25 }, { ...geometry({ portrait, shutterSeconds: 2 }), things });
+    assert.equal(reading.kind, "hand");
+    if (reading.kind !== "hand") return;
+    const at = (px: number, py: number) => blurAtPx(w, { x: px, y: py }, { ...flat, portrait });
+    const blurs = [at(0.5, 0.5), at(0.25, 0.25), at(0.75, 0.25), at(0.25, 0.75)].sort((a, b) => a - b);
+    assert.ok(blurs.slice(1).every((b, i) => b - blurs[i] > 0.4), "les quatre points lus ont des flous différents");
+    assertClose(reading.aimPx, at(0.25, 0.25), 1e-9, "point visé");
+    // Le plus grand flou des yeux dans le cadre ; ni l'œil hors du cadre, ni un sujet hors du cadre ou derrière l'appareil.
+    assert.deepEqual([...reading.thingsPx.keys()], ["sophia", "percy"]);
+    assertClose(reading.thingsPx.get("sophia")!, Math.max(at(0.5, 0.5), at(0.75, 0.25)), 1e-6, "sophia");
+    assertClose(reading.thingsPx.get("percy")!, at(0.25, 0.75), 1e-6, "percy");
+  }
+});
+
+test("défis SIT-01, SIT-05, SIT-06 : photo sans bougé, au plus le flou acceptable aux yeux des sujets jugés", () => {
+  // Limite du Z 6 : d / grand côté = 43,13 / 35,9 = 1,2013 px (« figé », plus haut).
+  const things = [
+    thing("sophia", [[0, 0, 6.6]]),
+    thing("dennis", [[-1, 0, 6.6]]),
+    thing("fabienne", [[0.5, 0, 6.6]]),
+    thing("percy", [[1, 0, 6.6]]),
+    thing("jim", [[0.2, 0, 6.6]]),
+  ];
+  const judge = (id: "SIT-01" | "SIT-05" | "SIT-06", px: Record<string, number>, aimPx = 0) => {
+    const shake: ShakeReading = { kind: "hand", aimPx, meanPx: 0, thingsPx: new Map(Object.entries(px)) };
+    return judgeChallenge(id, measureShot({ ...geometry(), things }, null, shake), PARK_SCENE).filter((c) => c.key === "noShake");
+  };
+  const criterion = (ok: boolean, values: Record<string, number | string>) => [{ key: "noShake", ok, values, notions: ["MVT-02"] }];
+  // Le sujet du défi seul est jugé, ni le point visé, ni un autre sujet.
+  assert.deepEqual(judge("SIT-01", { sophia: 1.2, jim: 9 }, 9), criterion(true, { px: 1.2 }));
+  assert.deepEqual(judge("SIT-01", { sophia: 1.21, jim: 0 }), criterion(false, { px: 1.21 }));
+  assert.deepEqual(judge("SIT-06", { sophia: 9, jim: 1.2 }), criterion(true, { px: 1.2 }));
+  assert.deepEqual(judge("SIT-06", { sophia: 0, jim: 1.21 }), criterion(false, { px: 1.21 }));
+  // Le groupe : le plus grand flou, et le nom de ceux qui dépassent.
+  assert.deepEqual(judge("SIT-05", { dennis: 1.1, sophia: 1, fabienne: 1, percy: 1.2 }), criterion(true, { px: 1.2, missed: "" }));
+  assert.deepEqual(judge("SIT-05", { dennis: 1.5, sophia: 1, fabienne: 1, percy: 1.3 }), criterion(false, { px: 1.5, missed: "dennis, percy" }));
+  // Un membre du groupe hors du cadre n'est pas jugé ; personne dans le cadre : manqué, sans valeur ni fiche à revoir.
+  assert.deepEqual(judge("SIT-05", { sophia: 1 }), criterion(true, { px: 1, missed: "" }));
+  for (const id of ["SIT-01", "SIT-05", "SIT-06"] as const) assert.deepEqual(judge(id, { bin: 0 }), [{ key: "noShake", ok: false, values: {}, notions: [] }], id);
+  // Le retardateur de SIT-28 et la comparaison de SIT-V2-02 ne jugent pas le bougé.
+  const b = measureShot({ ...geometry(), things }, null, { kind: "hand", aimPx: 9, meanPx: 9, thingsPx: new Map([["sophia", 9]]) });
+  assert.deepEqual([...judgeChallenge("SIT-28", b, PARK_SCENE), ...judgeChallenge("SIT-V2-02", b, PARK_SCENE)], []);
 });
 
 test("défis : critère d'exposition à 1/3 d'IL près (D20, version 1.0.129)", () => {

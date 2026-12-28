@@ -13,6 +13,10 @@
 //   un choix de TutoPhoto (constat PHY-20 de l'audit). La vitesse jugée est
 //   celle du sujet entier (SceneThing.velocity, celle de son porteur : scene.ts, movers), appliquée à ses yeux ; les
 //   mouvements de ses membres ne sont pas jugés (constat FMA-06) ;
+// - photo sans bougé (SIT-01, SIT-05, SIT-06 ; version 1.4.0 ; docs/specifications/bouge-main.md, « Défis ») : à main
+//   levée, le flou de bougé (camera/shake.ts, blursAtPx) aux yeux du sujet jugé, dans le cadre, au plus égal au même flou
+//   acceptable, comme la ligne « Flou de bougé » du bulletin ; toujours réussi sur trépied. Prendre d / 1500 pour le
+//   bougé est un choix de TutoPhoto ;
 // - dans le cadre : le point se projette dans le capteur (x = f X / Z, |x| ≤ largeur / 2, de même en y)
 //   (camera/optics.ts, sensorPosition et onSensor).
 // Choix de TutoPhoto : « derrière le sujet » veut dire à plus de 1 m derrière lui ; le fond photo à 360° compte
@@ -49,7 +53,8 @@
 
 import { Vector3, type Matrix } from "@babylonjs/core/Maths/math.vector";
 import { GREEN, noiseLevel, signalToNoise, type NoiseLevel, type NoiseParameters } from "./noiseModel";
-import { blurLimitMm, onSensor, sensorMmToPixels, sensorPosition, sensorVelocity, sharpZone, trailMm, type FramePoint } from "./optics";
+import { PHOTO_LONG_SIDE, blurLimitMm, onSensor, sensorMmToPixels, sensorPosition, sensorVelocity, sharpZone, trailMm, type FramePoint } from "./optics";
+import { blursAtPx, meanCenterBlurPx, type ShakeWindow } from "./shake";
 
 export type ChallengeId = "SIT-01" | "SIT-05" | "SIT-06" | "SIT-V2-02" | "SIT-28";
 export const CHALLENGES: readonly ChallengeId[] = ["SIT-01", "SIT-05", "SIT-06", "SIT-V2-02", "SIT-28"];
@@ -123,6 +128,7 @@ export interface Criterion {
     | "runnerInFrame"
     | "runnerSharp"
     | "runnerFrozen"
+    | "noShake"
     | "exposure"
     | "focalPair"
     | "sameSize"
@@ -171,14 +177,20 @@ export type NoiseReading =
 /**
  * Bougé de la main de la vue (camera/shake.ts ; version 1.1.0) : sur trépied ; appareil posé pendant le retardateur du
  * défi SIT-28 ; ou à main levée, flou de bougé au point visé sur la photo et flou moyen attendu au centre à ces réglages,
- * en pixels de la photo.
+ * en pixels de la photo ; thingsPx : pour chaque sujet dans le cadre, par son identifiant, le plus grand flou de bougé de
+ * ses points dans le cadre.
  */
-export type ShakeReading = { kind: "tripod" } | { kind: "rested" } | { kind: "hand"; aimPx: number; meanPx: number };
+export type ShakeReading =
+  | { kind: "tripod" }
+  | { kind: "rested" }
+  | { kind: "hand"; aimPx: number; meanPx: number; thingsPx: ReadonlyMap<string, number> };
 
 export interface Bulletin {
   near: number;
   far: number;
+  /** Flou acceptable (d / 1500), sur le capteur en mm, et en pixels de la photo. */
   blurMm: number;
+  blurPx: number;
   measures: ThingMeasure[];
   /** Bruit au point visé, mesuré sur la photo de la vue. */
   noise: NoiseReading;
@@ -226,6 +238,38 @@ export function measureThing(thing: SceneThing, g: Omit<ShotGeometry, "things">)
   };
 }
 
+/**
+ * Bougé d'une vue à main levée : au point visé, en moyenne au centre à ces réglages, et aux points de chaque sujet dans le
+ * cadre, en pixels de la photo. w : le chemin de la photo pendant sa pose, aux mêmes réglages que g.
+ */
+export function handShake(w: ShakeWindow, aim: FramePoint, g: ShotGeometry): ShakeReading {
+  const frame = {
+    focalMm: g.focalMm,
+    sensorWidthMm: g.sensorWidthMm,
+    sensorHeightMm: g.sensorHeightMm,
+    portrait: g.portrait,
+    longSide: PHOTO_LONG_SIDE,
+  };
+  const width = g.portrait ? g.sensorHeightMm : g.sensorWidthMm;
+  const height = g.portrait ? g.sensorWidthMm : g.sensorHeightMm;
+  const ids: string[] = [];
+  const points: FramePoint[] = [aim];
+  for (const thing of g.things) {
+    for (const world of thing.points) {
+      const p = Vector3.TransformCoordinates(world, g.view);
+      if (!(p.z > 0)) continue;
+      const s = sensorPosition(p, g.focalMm);
+      if (!onSensor(s, g.sensorWidthMm, g.sensorHeightMm, g.portrait)) continue;
+      ids.push(thing.id);
+      points.push({ x: 0.5 + s.x / width, y: 0.5 - s.y / height });
+    }
+  }
+  const [aimPx, ...blurs] = blursAtPx(w, points, frame);
+  const thingsPx = new Map<string, number>();
+  ids.forEach((id, i) => thingsPx.set(id, Math.max(thingsPx.get(id) ?? 0, blurs[i])));
+  return { kind: "hand", aimPx, meanPx: meanCenterBlurPx(g.shutterSeconds, frame), thingsPx };
+}
+
 /** Bruit au point visé, à partir des mesures de la photo : rapport signal sur bruit, canal vert, et son niveau. */
 export function noiseAtAim(photo: PhotoMeasures | null): NoiseReading {
   const v = photo?.aimGreen ?? null;
@@ -243,7 +287,24 @@ export function measureShot(g: ShotGeometry, photo: PhotoMeasures | null, shake:
   const blurMm = blurLimitMm(g.sensorWidthMm, g.sensorHeightMm);
   const zone = sharpZone(g.focalMm, g.aperture, g.focusDistance, blurMm);
   const measures = g.things.map((thing) => measureThing(thing, g));
-  return { near: zone.near, far: zone.far, blurMm, measures, noise: noiseAtAim(photo), aim: photo ? { ...photo.aim } : null, shake, criteria: [] };
+  const blurPx = sensorMmToPixels(blurMm, Math.max(g.sensorWidthMm, g.sensorHeightMm));
+  return { near: zone.near, far: zone.far, blurMm, blurPx, measures, noise: noiseAtAim(photo), aim: photo ? { ...photo.aim } : null, shake, criteria: [] };
+}
+
+/**
+ * Critère « photo sans bougé » : le flou de bougé des sujets jugés, au plus le flou acceptable. px : le plus grand ;
+ * missed : ceux qui dépassent, nommés quand le défi en juge plusieurs. Sur trépied, toujours réussi, sans valeur. À main
+ * levée, un sujet hors du cadre n'est pas jugé ; si aucun n'y est, le critère est manqué d'office, sans valeur ni fiche à
+ * revoir.
+ */
+function judgeShake(b: Bulletin, ids: readonly string[]): Criterion {
+  const { shake } = b;
+  if (shake.kind !== "hand") return { key: "noShake", ok: true, values: {}, notions: ["MVT-02"] };
+  const seen = ids.filter((id) => shake.thingsPx.has(id));
+  if (seen.length === 0) return { key: "noShake", ok: false, values: {}, notions: [] };
+  const missed = seen.filter((id) => shake.thingsPx.get(id)! > b.blurPx);
+  const px = Math.max(...seen.map((id) => shake.thingsPx.get(id)!));
+  return { key: "noShake", ok: missed.length === 0, values: { px, ...(ids.length > 1 ? { missed: missed.join(", ") } : {}) }, notions: ["MVT-02"] };
 }
 
 /**
@@ -264,7 +325,8 @@ export function judgeChallenge(id: ChallengeId, b: Bulletin, scene: ChallengeSce
     };
     // Sans l'œil dans le cadre, le fond n'est pas jugé : manqué d'office, sans valeur, et sans fiche à revoir, qui ferait
     // changer une ouverture peut-être bonne.
-    if (!portrait?.inFrame) return [eye, { key: "backgroundBlurred", ok: false, values: {}, notions: [] }];
+    const steady = judgeShake(b, [roles.portrait]);
+    if (!portrait?.inFrame) return [eye, { key: "backgroundBlurred", ok: false, values: {}, notions: [] }, steady];
     const behind = b.measures.filter((m) => m.id !== roles.portrait && m.inFrame && m.depth > portrait.depth + BEHIND_M);
     const sharpBehind = behind.filter((m) => m.sharp).map((m) => m.id);
     // Le fond photo, vu à backdropDistanceM, est flou si la limite lointaine est en deçà.
@@ -272,12 +334,16 @@ export function judgeChallenge(id: ChallengeId, b: Bulletin, scene: ChallengeSce
     return [
       eye,
       { key: "backgroundBlurred", ok: sharpBehind.length === 0, values: { sharp: sharpBehind.join(", ") }, notions: ["NET-01", "NET-06"] },
+      steady,
     ];
   }
   if (id === "SIT-05") {
     const group = roles.group.map((g) => get(g));
     const missed = group.filter((m) => !m || !m.inFrame || !m.sharp).map((m) => m?.id ?? "?");
-    return [{ key: "groupSharp", ok: missed.length === 0, values: { missed: missed.join(", ") }, notions: ["NET-01", "MAP-05", "MAP-09"] }];
+    return [
+      { key: "groupSharp", ok: missed.length === 0, values: { missed: missed.join(", ") }, notions: ["NET-01", "MAP-05", "MAP-09"] },
+      judgeShake(b, roles.group),
+    ];
   }
   // SIT-V2-02 se juge avec la photo gardée à l'autre focale (judgeDistancePair), SIT-28 avec le mode de déclenchement
   // (judgeSelfPortrait) : ui/shutter.ts les appelle.
@@ -290,6 +356,7 @@ export function judgeChallenge(id: ChallengeId, b: Bulletin, scene: ChallengeSce
     { key: "runnerInFrame", ok: Boolean(seen), values: {}, notions: ["MAP-04", "BOI-12"] },
     { key: "runnerSharp", ok: Boolean(seen?.sharp), values: seen ? { depth: seen.depth } : {}, notions: seen ? ["MAP-04", "MAP-05", "NET-01"] : [] },
     { key: "runnerFrozen", ok: Boolean(seen?.frozen), values: seen ? { px: seen.trailPx } : {}, notions: seen ? ["MVT-01", "BOI-08", "MES-10"] : [] },
+    judgeShake(b, [roles.runner]),
   ];
 }
 

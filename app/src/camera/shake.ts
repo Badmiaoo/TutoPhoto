@@ -181,22 +181,29 @@ function imageTracks(w: ShakeWindow, points: readonly { x: number; y: number }[]
 }
 
 /**
- * Flou de bougé d'un point du cadre, en pixels de l'image : étendue horizontale et verticale de son image pendant la pose,
- * composées en racine de la somme des carrés (au centre, l'étendue de lacet et tangage de la spécification, ramenée au
- * capteur par f × tan θ).
+ * Flou de bougé de points du cadre, en pixels de l'image, dans leur ordre : étendue horizontale et verticale de l'image de
+ * chacun pendant la pose, composées en racine de la somme des carrés (au centre, l'étendue de lacet et tangage de la
+ * spécification, ramenée au capteur par f × tan θ). Le chemin n'est lu qu'une fois pour tous les points.
  */
+export function blursAtPx(w: ShakeWindow, points: readonly { x: number; y: number }[], g: ShakeGeometry): number[] {
+  return imageTracks(w, points, g).map((track) => {
+    let minX = Infinity;
+    let maxX = -Infinity;
+    let minY = Infinity;
+    let maxY = -Infinity;
+    for (const p of track) {
+      minX = Math.min(minX, p.x);
+      maxX = Math.max(maxX, p.x);
+      minY = Math.min(minY, p.y);
+      maxY = Math.max(maxY, p.y);
+    }
+    return Math.hypot(maxX - minX, maxY - minY);
+  });
+}
+
+/** Flou de bougé d'un seul point du cadre, en pixels de l'image (blursAtPx). */
 export function blurAtPx(w: ShakeWindow, point: { x: number; y: number }, g: ShakeGeometry): number {
-  let minX = Infinity;
-  let maxX = -Infinity;
-  let minY = Infinity;
-  let maxY = -Infinity;
-  for (const p of imageTracks(w, [point], g)[0]) {
-    minX = Math.min(minX, p.x);
-    maxX = Math.max(maxX, p.x);
-    minY = Math.min(minY, p.y);
-    maxY = Math.max(maxY, p.y);
-  }
-  return Math.hypot(maxX - minX, maxY - minY);
+  return blursAtPx(w, [point], g)[0];
 }
 
 /**

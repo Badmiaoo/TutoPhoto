@@ -3,7 +3,6 @@
 // Le défi se choisit dans la fenêtre « Défis » de l'en-tête ; le bulletin s'affiche sous chaque photo, défi ou non.
 
 import { BACKDROP_ID, CHALLENGES, sameDistance, type Bulletin, type ChallengeId, type Criterion } from "../camera/bulletin";
-import { sensorMmToPixels } from "../camera/optics";
 import { challengeButtonText } from "./challengeButton";
 import { openDialog } from "./dialogs";
 import { simulatorSpaces } from "../frenchSpaces";
@@ -51,6 +50,7 @@ const CRITERION_KEYS: Record<Criterion["key"], MessageKey> = {
   runnerInFrame: "critDogInFrame",
   runnerSharp: "critDogSharp",
   runnerFrozen: "critDogFrozen",
+  noShake: "critNoShake",
   exposure: "critExposure",
   focalPair: "critFocalPair",
   sameSize: "critSameSize",
@@ -182,7 +182,6 @@ export function renderBulletin(
     exposureOffset: number;
     focusDistance: number;
     challenge: ChallengeId | null;
-    longSideMm: number;
     names: Readonly<Record<string, ThingNames>>;
   },
 ): void {
@@ -217,7 +216,7 @@ export function renderBulletin(
     lines.push({ text: `${tr("bulletinNoise")} ${tr(noise.kind === "clipped" ? "bulletinNoiseClipped" : "bulletinNoiseUnknown")}`, data });
   }
   // Flou acceptable en pixels de la photo : (diagonale / 1500) × 1500 / grand côté (camera/optics.ts, PHOTO_LONG_SIDE).
-  const limitPx = sensorMmToPixels(bulletin.blurMm, extra.longSideMm);
+  const limitPx = bulletin.blurPx;
   // Bougé de la main (version 1.1.0) : au point visé, sur la photo, et en moyenne au centre à ces réglages ; au-delà du
   // flou acceptable, la ligne ouvre la fiche MVT-02. Le flou mesuré est aussi en attribut (data-px), pour la routine.
   const shake = bulletin.shake;

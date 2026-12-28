@@ -12,6 +12,20 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.4.0] - 2026-12-28
+
+Les défis SIT-01 (portrait), SIT-05 (groupe) et SIT-06 (chien qui court) jugent maintenant le bougé de la main : ils demandent une « photo sans bougé ». À main levée, le flou de bougé aux yeux du sujet doit rester sous le flou acceptable, 1,2 px, la limite de la ligne « Flou de bougé » du bulletin ; sur trépied, le critère est toujours réussi. C'est une approximation, dite dans la fenêtre « Défis ». Une photo qui réussissait un de ces défis peut donc être à reprendre : avec la recette de SIT-05 (f/8, 1/100 s), environ 13 photos sur 100 à main levée (calcul sur 8000 tirages du modèle).
+
+### Ajouté
+
+- Critère « photo sans bougé » de ces trois défis (`app/src/camera/bulletin.ts`), avec le plus grand flou en pixels et, pour le groupe, les noms de ceux qui dépassent ; manqué, il renvoie à la fiche MVT-02. Un sujet hors du cadre n'est pas jugé ; si aucun n'y est, le critère est manqué, sans valeur ni fiche à revoir.
+- Deux tests rapides, et deux contrôles de la routine au 200 mm à 1/8 s : manqué à main levée, réussi sur trépied.
+- Essai T37, à faire sur un téléphone.
+
+### Modifié
+
+- Fiches SIT-01, SIT-05 et SIT-06 : la section « Défi » dit ce critère. Fiches BOI-07, MAP-09, MVT-02, NET-07 et NET-09 : ce qu'il change à l'exercice ou à l'explication.
+
 ## [1.3.15] - 2026-12-28
 
 Les fiches BOI-07 et BOI-08 disent maintenant le nom du mode que le simulateur affiche au départ, celui de Canon, et où choisir ceux de Nikon ou de Sony (issue #433). Comparé à la fenêtre « Exposition » du site construit avec chacun des trois choix, dans Chromium sur ordinateur.
@@ -6716,6 +6730,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.4.0]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.3.15...v1.4.0
 [1.3.15]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.3.14...v1.3.15
 [1.3.14]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.3.13...v1.3.14
 [1.3.13]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.3.12...v1.3.13

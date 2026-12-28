@@ -226,7 +226,7 @@
 //   part non nulle, sans animation sous « réduire les animations » émulé ; retour à « photo seule » et aux
 //   réglages de départ ;
 // - avec --photo, défis, en AF-C, zone automatique et détection des yeux : à f/8, le défi SIT-05 (photo de groupe)
-//   est réussi (exposition comprise, à +0,2 IL), et la ligne « bruit » de son bulletin, mesurée à l'œil visé, se relit sur la photo (Sujet 50, version
+//   est réussi (exposition comprise, à +0,2 IL, et photo sans bougé, sur trépied : version 1.4.0), et la ligne « bruit » de son bulletin, mesurée à l'œil visé, se relit sur la photo (Sujet 50, version
 //   0.4.20) ; à f/22, le défi SIT-01 est à reprendre, le fond restant net et la photo à −2,8 IL, et le bulletin renvoie
 //   à NET-01 et à MES-09 ;
 // - avec --photo, rafale (BOI-12) : en rafale à faible vitesse, 3 vues par seconde, déclencheur tenu jusqu'à deux vues au
@@ -3701,7 +3701,8 @@ async function runProfile(browser, name, base, say, report) {
       // main levée aux réglages de départ, la ligne du bulletin, la légende, et l'orientation du viseur rendue après la
       // photo ; au 200 mm à 1/8 s (f/22, ISO 100), le flou moyen de 23,3 px, « au-delà » et la fiche MVT-02, une photo
       // nettement moins nette que sur trépied, aux mêmes réglages, au même instant choisi de la scène et à la même mise au
-      // point (issue #356) ; sur trépied, « aucun ».
+      // point (issue #356) ; sur trépied, « aucun » ; et le critère « photo sans bougé » du défi SIT-01, manqué puis réussi
+      // (version 1.4.0).
       id: "bouge",
       name: "bougé de la main",
       simulator: true,
@@ -3748,6 +3749,7 @@ async function runProfile(browser, name, base, say, report) {
               px: line?.dataset.px ?? "",
               fiche: line?.querySelector("[data-fiche]")?.dataset.fiche ?? "",
               ficheText: line?.querySelector("[data-fiche]")?.textContent ?? "",
+              bulletin: [...document.querySelectorAll("#review-bulletin li")].map((li) => li.textContent),
             };
           });
           if (outDir) {
@@ -3801,6 +3803,14 @@ async function runProfile(browser, name, base, say, report) {
           window.__tutophotoRoutine.reset({ ...changes, focusMode: "continuous" });
           window.__tutophotoRoutine.reset(changes);
         }, { ...long, tripod: false });
+        // Le défi SIT-01 juge ces deux photos (version 1.4.0) : à main levée, le flou de bougé à l'œil de Sophia passe le flou
+        // acceptable ; sur trépied, le critère est toujours réussi.
+        const pickChallenge = async (id) => {
+          await page.click("#challenge-button");
+          await page.check(`#challenge-dialog input[name="challenge"][value="${id}"]`);
+          await page.click("#challenge-close");
+        };
+        await pickChallenge("SIT-01");
         await page.waitForTimeout(500);
         await page.evaluate((instant) => {
           const real = performance.now.bind(performance);
@@ -3826,6 +3836,19 @@ async function runProfile(browser, name, base, say, report) {
           "bougé sur trépied : « aucun », légende « sur trépied »",
           /^Flou de bougé\u00a0: aucun, sur trépied/.test(tripod.line) && / · sur trépied · /.test(tripod.caption) && tripod.px === "0",
           `${tripod.line} ; ${tripod.caption.slice(0, 90)}`,
+        );
+        await pickChallenge("none");
+        const shakeLines = (shot) => shot.bulletin.filter((line) => /photo sans bougé|À revoir/.test(line)).join(" | ");
+        const handPx = Number(/^Manqué\u00a0: photo sans bougé, flou de bougé sous le flou acceptable \((\d+,\d)\u00a0px\)$/.exec(hand.bulletin.find((line) => /photo sans bougé/.test(line)) ?? "")?.[1].replace(",", "."));
+        check(
+          "défi SIT-01 au 200 mm à 1/8 s, à main levée : « photo sans bougé » manqué, avec le flou à l'œil de Sophia et la fiche MVT-02",
+          handPx > 1.2 && /À revoir\u00a0: .*MVT-02 Flou de bougé/.test(shakeLines(hand)),
+          shakeLines(hand),
+        );
+        check(
+          "défi SIT-01 sur trépied, aux mêmes réglages : « photo sans bougé » réussi, sans la fiche MVT-02",
+          tripod.bulletin.includes("Réussi\u00a0: photo sans bougé, flou de bougé sous le flou acceptable") && !/MVT-02/.test(shakeLines(tripod)),
+          shakeLines(tripod),
         );
         const percent = (edges) => `${(100 * edges.x).toFixed(3)} et ${(100 * edges.y).toFixed(3)} %`;
         const focusedAt = (caption) => Number(/ (\d+,\d)\sm(?!\p{L})/u.exec(caption)?.[1].replace(",", "."));
@@ -3907,8 +3930,8 @@ async function runProfile(browser, name, base, say, report) {
           },
         );
         check(
-          "défi SIT-05 : groupe net, exposition à +0,2 IL, réussi",
-          /Défi SIT-05 · Photo de groupe — réussi/.test(group) && /Réussi\u00a0: exposition à 1\/3\u00a0d'IL près de l'exposition correcte \(seuil approché\) \(\+0,2\u00a0IL\)/.test(group),
+          "défi SIT-05 sur trépied : groupe net, photo sans bougé, exposition à +0,2 IL, réussi",
+          /Défi SIT-05 · Photo de groupe — réussi/.test(group) && /Réussi\u00a0: photo sans bougé, flou de bougé sous le flou acceptable/.test(group) && /Réussi\u00a0: exposition à 1\/3\u00a0d'IL près de l'exposition correcte \(seuil approché\) \(\+0,2\u00a0IL\)/.test(group),
           group.split("\n").filter((l) => /Défi|Réussi|Manqué/.test(l)).join(" | "),
         );
         await checkGroups(page, check, "bulletin d'un défi");

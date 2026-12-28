@@ -36,6 +36,7 @@ import { releaseMode, type AreaMode, type FocusMode, type ReleaseMode, type Sett
 import { simulatorSpaces } from "../frenchSpaces";
 import { t, type MessageKey } from "../texts";
 import {
+  handShake,
   judgeChallenge,
   judgeDistancePair,
   judgeExposure,
@@ -49,10 +50,10 @@ import {
   type Reach,
   type SceneThing,
   type ShakeReading,
+  type ShotGeometry,
 } from "../camera/bulletin";
 import { MOVE_AREA } from "./topView";
-import { blurAtPx, drawSeed, meanCenterBlurPx, shakePath, type ShakeGeometry } from "../camera/shake";
-import { PHOTO_LONG_SIDE } from "../camera/optics";
+import { drawSeed, shakePath } from "../camera/shake";
 import { WHOLE, aimedPoint, isWithin } from "../camera/viewfinder";
 import type { FaceSubject } from "../camera/faces";
 import { EYE_HEIGHT, LANDMARKS, type EyeControl, type Photographer, type SceneDescription } from "../scene";
@@ -537,24 +538,13 @@ export class Shutter {
    * seulement pendant le calcul de la photo, après la mesure de la mise au point, qui se fait donc sans lui.
    */
   /**
-   * Bougé de la vue pour le bulletin : à main levée, flou au point visé, lu sur le chemin de la photo (camera/shake.ts,
-   * blurAtPx), et flou moyen au centre à ces réglages, en pixels de la photo ; sinon, sur trépied ou appareil posé.
+   * Bougé de la vue pour le bulletin : à main levée, lu sur le chemin de la photo (camera/bulletin.ts, handShake) ; sinon,
+   * sur trépied ou appareil posé.
    */
-  private shakeReading(request: PhotoRequest, tripod: boolean): ShakeReading {
+  private shakeReading(request: PhotoRequest, geometry: ShotGeometry, tripod: boolean): ShakeReading {
     if (!request.shake) return { kind: tripod ? "tripod" : "rested" };
-    const geometry: ShakeGeometry = {
-      focalMm: request.focalMm,
-      sensorWidthMm: request.body.sensorWidthMm,
-      sensorHeightMm: request.body.sensorHeightMm,
-      portrait: request.portrait,
-      longSide: PHOTO_LONG_SIDE,
-    };
     const window = { path: shakePath(request.shake.seed), tau: request.shake.tau, seconds: request.shutterSeconds };
-    return {
-      kind: "hand",
-      aimPx: blurAtPx(window, request.aim ?? { x: 0.5, y: 0.5 }, geometry),
-      meanPx: meanCenterBlurPx(request.shutterSeconds, geometry),
-    };
+    return handShake(window, request.aim ?? { x: 0.5, y: 0.5 }, geometry);
   }
 
   /** Une prise est en cours, de l'attente de la mise au point à la dernière vue. */
@@ -627,20 +617,17 @@ export class Shutter {
         if (focusMode === "single" && !focusLocked) this.autofocus.lockAt(photo.focusDistance);
         const target = areaMode === "auto" ? (this.autofocus.target()?.kind ?? null) : null;
         const frame = series ? { ...series, offset: moment.t0 - moments[0].t0 } : null;
-        const bulletin = measureShot(
-          {
-            ...snapshot,
-            focalMm: settings.focalMm,
-            aperture: settings.aperture,
-            shutterSeconds: settings.shutterSeconds,
-            focusDistance: photo.focusDistance,
-            sensorWidthMm: settings.body.sensorWidthMm,
-            sensorHeightMm: settings.body.sensorHeightMm,
-            portrait: settings.frame.portrait,
-          },
-          photo.measures,
-          this.shakeReading(request, tripod),
-        );
+        const geometry: ShotGeometry = {
+          ...snapshot,
+          focalMm: settings.focalMm,
+          aperture: settings.aperture,
+          shutterSeconds: settings.shutterSeconds,
+          focusDistance: photo.focusDistance,
+          sensorWidthMm: settings.body.sensorWidthMm,
+          sensorHeightMm: settings.body.sensorHeightMm,
+          portrait: settings.frame.portrait,
+        };
+        const bulletin = measureShot(geometry, photo.measures, this.shakeReading(request, geometry, tripod));
         // Critères de la scène, puis celui de l'exposition, commun aux trois défis (version 1.0.129).
         // SIT-V2-02 se juge avec la vue gardée à l'autre focale ; une étape, sans elle, n'a pas de verdict (version 1.0.130).
         let keep = false;
@@ -755,7 +742,6 @@ export class Shutter {
       exposureOffset: Math.log2(shot.settings.exposure),
       focusDistance: shot.photo.focusDistance,
       challenge: shot.challenge,
-      longSideMm: Math.max(shot.settings.body.sensorWidthMm, shot.settings.body.sensorHeightMm),
       names: this.description.names,
     });
     if (hadFocus) this.el.reviewBack.focus({ preventScroll: true });
