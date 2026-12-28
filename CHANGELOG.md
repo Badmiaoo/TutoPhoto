@@ -19,11 +19,11 @@ La photo rend comme le veut l'optique le flou d'un premier plan qui déborde sur
 ### Ajouté
 
 - Un test rapide compare la part du sujet que cache un premier plan flou, d'après les rendus de la photo, à celle que donne le disque de l'objectif.
-- `docs/camera-physique.md`, « Premier plan qui déborde » : la mesure, au 135 mm à f/1.4. La photo suit la théorie à environ 0,01 près aux bords droits et sans poignée ; dans le viseur, le bord du premier plan est trop franc.
+- `docs/camera-physique.md`, « Premier plan qui déborde » : la mesure, au 135 mm à f/1.4. La photo suit la théorie à environ 0,01 près, là où le bord du premier plan est rectiligne ; dans le viseur, le premier plan cache trop : à un quart de rayon de flou en dehors de son bord, 0,53 à 0,56 au 85 mm, pour 0,34 en théorie.
 
 ### Modifié
 
-- Fenêtre « Aperçu » : la note dit que, dans le viseur, le bord d'un premier plan flou est trop franc et que les très grands flous sont plus petits que sur la photo.
+- Fenêtre « Aperçu » : la note dit que, dans le viseur, un premier plan flou reste presque opaque jusqu'à son bord devant un sujet net, et que les très grands flous sont plus petits que sur la photo.
 - Fenêtre « Exposition » : le flash est dans la liste de ce qui n'est pas simulé, pour les noms des trois marques.
 
 ### Corrigé

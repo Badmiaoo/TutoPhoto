@@ -150,17 +150,17 @@ Vérifications du 8 novembre 2026, faites dans Chromium sans écran (rendu logic
 - **Au point sur le fond (37,9 m).** Le premier plan est flou et la haie nette.
 - **À 1/20 s.** Le chien qui court laisse une traînée ; les personnages immobiles restent nets.
 
-**Premier plan qui déborde** (issue #324, 28 décembre 2026). À la distance d d'un bord droit, un premier plan flou de rayon R cache la part s = (acos u − u √(1 − u²)) / π de ce qui est net derrière lui, avec u = d / R : la part du disque d'ouverture qu'il masque (calcul de TutoPhoto). Un test rapide compare cette formule au calcul de la photo (`app/tests/optics.test.ts`) ; l'écart le plus grand, toutes directions du bord confondues, est de 0,018 avec 256 rendus, 0,045 pour une photo arrêtée à 97 et 0,142 avec 16. Mesuré aussi sur le site construit, dans Chromium en rendu logiciel, profil d'ordinateur : 135 mm à f/1.4, point sur le fond (500 m), les deux poubelles à 10,98 m, flou calculé de 77,2 px, donc R = 38,6 px ; la même photo est prise avec un fond gris puis noir à la place de celui du parc, et leur différence donne la part du fond qui reste visible. Part cachée, aux bords gauches des deux poubelles, droits et sans poignée sur les lignes mesurées (d négatif en dedans du bord) :
+**Premier plan qui déborde** (issue #324, 28 décembre 2026). À la distance d d'un bord droit, un premier plan flou de rayon R cache la part s = (acos u − u √(1 − u²)) / π de ce qui est net derrière lui, avec u = d / R : la part du disque d'ouverture qu'il masque (calcul de TutoPhoto). Un test rapide compare cette formule au calcul de la photo (`app/tests/optics.test.ts`) ; l'écart le plus grand, toutes directions du bord confondues, est de 0,018 avec 256 rendus, 0,045 pour une photo arrêtée à 97 et 0,142 avec 16. Mesuré aussi sur le site construit, dans Chromium en rendu logiciel, profil d'ordinateur : 135 mm à f/1.4, point sur le fond (500 m), les deux poubelles à 10,98 m, flou calculé de 77,2 px, donc R = 38,6 px ; la même photo est prise avec un fond gris puis noir à la place de celui du parc, et leur différence donne la part du fond qui reste visible (en lumière linéaire pour la photo ; en valeurs codées pour le viseur, qui mélange l'image déjà encodée). Le viseur est mesuré aussi au 85 mm, où le flou des poubelles (R = 9,3 px du viseur) atteint sa vraie taille ; au 135 mm, il est borné à 16,6 px au lieu de 23,4 (issue #424), ce qui retire du flou en dehors du bord. Part cachée, aux bords gauches des deux poubelles, qui sont rectilignes et sans poignée sur les lignes mesurées (d négatif en dedans du bord) :
 
-| d / R | Théorie | Photo | Viseur |
-| --- | --- | --- | --- |
-| −0,5 | 0,80 | 0,79 et 0,81 | 0,97 et 0,99 |
-| 0 | 0,50 | 0,50 et 0,50 | 0,84 et 0,88 |
-| 0,25 | 0,34 | 0,35 et 0,34 | 0,23 et 0,40 |
-| 0,5 | 0,20 | 0,20 et 0,19 | 0,02 et 0,06 |
-| 0,75 | 0,07 | 0,08 et 0,07 | 0 et 0 |
+| d / R | Théorie | Photo, 135 mm | Viseur, 85 mm | Viseur, 135 mm |
+| --- | --- | --- | --- | --- |
+| −0,5 | 0,80 | 0,79 et 0,81 | 0,97 et 0,96 | 0,98 et 0,99 |
+| 0 | 0,50 | 0,50 et 0,50 | 0,87 et 0,83 | 0,90 et 0,88 |
+| 0,25 | 0,34 | 0,35 et 0,34 | 0,56 et 0,53 | 0,43 et 0,42 |
+| 0,5 | 0,20 | 0,20 et 0,19 | 0,25 et 0,22 | 0,08 et 0,07 |
+| 0,75 | 0,07 | 0,08 et 0,07 | 0,02 et 0,02 | 0 et 0 |
 
-Aux bords droits, une poignée et un bord bosselé faussent la mesure (jusqu'à 0,10 de plus que la théorie).
+Sur le côté droit des poubelles, une poignée et un bord bosselé faussent la mesure (dans la photo, jusqu'à 0,10 de plus que la théorie).
 
 Limites :
 - **Fond à l'infini.** Le décor de la photo est vu comme s'il était à 500 m, sol compris (« Sol de la photo »). Le flou des arbres et de la haie est donc un peu surestimé (voir les issues `question-ouverte`) ; celui du sol près des personnages l'est de tout le flou d'un fond lointain, alors qu'il devrait y être net.
@@ -301,7 +301,7 @@ Limites :
 ## Profondeur de champ du viseur (versions 0.3.22 et 0.3.23)
 
 Décisions de Julien :
-- le viseur montre une profondeur de champ approchée, la photo calculée au déclenchement restant exacte (8 novembre 2026, « avec les effets de Babylon.js ») ;
+- le viseur montre une profondeur de champ approchée, la photo calculée au déclenchement restant sans cette approximation (« Photo calculée », Limites ; 8 novembre 2026, « avec les effets de Babylon.js ») ;
 - le 9 novembre 2026, après l'essai de l'effet de Babylon (version 0.3.22) et l'explication des deux options, choix de l'option B : un flou en disque de taille physique, écrit pour TutoPhoto (version 0.3.23).
 
 Version 0.3.22, effet de Babylon.js (`DepthOfFieldEffect`), remplacé :
@@ -315,7 +315,7 @@ Version 0.3.23, flou en disque de taille physique (`app/src/camera/viewfinderDof
 - **Algorithme** : « scatter-as-gather » en une passe, de Dennis Gustafsson ([« Bokeh depth of field in a single pass », 4 mai 2018, copie archivée](https://web.archive.org/web/20201215123940/https://blog.tuxedolabs.com/2018/05/04/bokeh-depth-of-field-in-single-pass.html)). Le billet n'a pas été ouvert ; l'algorithme a été lu dans sa reproduction commentée par l'[exemple 45-bokeh de bgfx](https://github.com/bkaradzic/bgfx/tree/master/examples/45-bokeh) (elven cache, 2021). La boucle de TutoPhoto est reprise de l'algorithme de Gustafsson, tel que le reproduit l'exemple 45-bokeh de bgfx : les instructions du cœur de la boucle (flou d'un échantillon plus loin que le centre limité au double de celui du centre, `smoothstep(radius - 0.5, radius + 0.5, …)`, `color += mix(color / total, sampleColor, m)`, `total += 1.0`, rayon augmenté du pas divisé par le rayon) et la recomposition (`saturate(sampleSize - 1.0)` de `fs_bokeh_dof_combine.sc`, écrit `clamp(size - 1.0, 0.0, 1.0)`) sont celles de l'exemple, aux noms près (contre-vérification du constat, 13 novembre 2026 ; relu dans `viewfinderDof.ts` le 20 novembre 2026) ; le poids du centre, l'arrêt de la spirale et la compensation de la mi-résolution sont propres à TutoPhoto. Cette page disait jusqu'à la version 0.3.76 « écrit d'après cette description, sans copie », ce qui est inexact (constat PHY-19 de l'audit). Depuis la version 0.4.14, la notice de la licence de bgfx (BSD à 2 clauses) est dans le dépôt, dans le site construit et dans la fenêtre « Crédits » (`docs/licences.md`, « Code de tiers dans le site publié » ; décision D13). Principe :
   - autour de chaque pixel, des échantillons sont pris sur une spirale (pas de l'angle d'or), de plus en plus espacés ;
   - un échantillon compte s'il couvre le pixel central, c'est-à-dire si son propre rayon de flou dépasse sa distance au centre ;
-  - un échantillon plus loin que le pixel central voit son flou limité au double de celui du centre : le fond flou ne déborde pas sur un sujet net, alors qu'un premier plan flou déborde sur un fond net, mais avec un bord trop franc (« Limites », plus bas).
+  - un échantillon plus loin que le pixel central voit son flou limité au double de celui du centre : le fond flou ne déborde pas sur un sujet net, alors qu'un premier plan flou déborde sur un fond net, mais en cachant trop devant un sujet net (« Limites », plus bas).
 - **Résolution** : le flou est calculé à mi-résolution, avec environ 170 échantillons par pixel (pas de 0,75 pixel de la passe). L'image est ensuite recomposée en pleine résolution, selon la taille moyenne du flou des échantillons, comme dans l'exemple de bgfx : nette en dessous d'un pixel de flou, floue au-delà de deux.
 - **Carte de profondeur et mise au point** : comme en version 0.3.22. Carte propre au viseur, en z caméra, qui inclut le sol invisible de 40 × 40 m ; mise au point continue sur le point choisi, relue toutes les 200 ms. Depuis la version 0.3.26, la carte et la distance viennent de l'autofocus du viseur, en AF ponctuel ou continu (voir « Mise au point »).
 - **Interrupteur et photo** : case « Profondeur de champ (approchée) » de la fenêtre « Aperçu ». L'effet est retiré pendant le calcul de la photo.
@@ -351,7 +351,8 @@ Version 0.3.25 :
 
 Limites :
 - **Plafond** : 64 pixels calculés de diamètre (rayon de 32), soit 32 px CSS à densité 2 (« Plafond, en pixels calculés et sur le capteur », plus haut).
-- **Bord d'un premier plan flou** : trop franc. En dedans de son contour, le premier plan reste presque opaque, alors que la photo laisse voir au travers ; en dehors, il ne cache presque plus rien au-delà d'un demi-rayon de flou (mesure du 28 décembre 2026, tableau de « Premier plan qui déborde », plus haut). La fenêtre « Aperçu » le dit.
+- **Premier plan flou devant un sujet net** : il cache trop. En dedans de son contour, il reste presque opaque, alors que la photo laisse voir au travers ; juste en dehors, il cache encore plus que la photo (mesure du 28 décembre 2026, « Premier plan qui déborde », plus haut). La fenêtre « Aperçu » le dit. Quand ce qui est derrière est flou aussi, l'écart est autre : il n'a pas été mesuré.
+- **Très grands flous** : plus petits que sur la photo, par le plafond ci-dessus et, pour un objet plus proche que le sol en bas du cadre, par l'arrêt de la spirale (issue #424).
 - **Mi-résolution** : la transition entre net et flou se fait sur environ deux pixels.
 - **Grain** (corrigé en version 0.3.25) : les flous moyens montraient un grain à l'échelle du pixel, surtout sur les petits écrans. Il y avait peu d'échantillons (environ 20 pour un flou de 22 px sur un écran de 390 px), et la spirale démarrait sous un angle propre à chaque pixel. Désormais, le pas de la spirale est réduit pour garder au moins 64 échantillons, sans dépasser 170, et tous les pixels partagent la même spirale.
 - **Fond à 360°** : il est traité comme un fond à 500 m, y compris le sol au-delà de 20 m.
