@@ -56,6 +56,18 @@ test("note de l'aperçu : les réglages des trois boîtiers du simulateur, sous 
   setNameBrand("canon");
 });
 
+test("grid note: only the cameras of the simulator, and the approximations said, whatever the brand (issues #313 and #323)", () => {
+  for (const brand of ["canon", "nikon", "sony"] as const) {
+    setNameBrand(brand);
+    const note = t("gridNote");
+    // Any camera name, those of the simulator or not: EOS 850D, EOS R6, A7 III and D5600 were cited before.
+    assert.deepEqual(new Set(note.match(/EOS.\w+|\bA\d+(?:.III)?|\bZ.\d+|\bD\d+/g)), new Set(["EOS\u00a0R50", "A6000", "Z\u00a06"]), brand);
+    assert.match(note, /«\u00a06x4\u00a0» et «\u00a03x3\+diag\u00a0» de l'EOS\u00a0R50, [^.]*, est une approximation\./, brand);
+    assert.match(note, /Seize cases\u00a0: les pages lues de ces trois manuels ne décrivent pas cette grille\u202f; c'est une approximation de TutoPhoto\./, brand);
+  }
+  setNameBrand("canon");
+});
+
 test("note de l'écran de revue : le clignotement n'est attribué qu'à l'A7 III, à aucun boîtier du simulateur", () => {
   for (const brand of ["canon", "nikon", "sony"] as const) {
     setNameBrand(brand);

@@ -1411,7 +1411,7 @@ body:has(> main > .review[hidden]):has(> main > .progress:not([hidden])) .focus-
 }
 
 /* Écran étroit : en-tête de deux lignes, le titre puis les liens, qui ne passent pas à la ligne ; sa hauteur ne dépend
-   plus du libellé du bouton des défis (« Défis » ou « Défi SIT-05 » : de 114 à 130 px à 320 px de large, police de la
+   plus du libellé du bouton des défis (« Défis » ou « Défi groupe » ; mesuré avec « Défi SIT-05 » : de 114 à 130 px à 320 px de large, police de la
    CI). Le sous-titre est masqué : sur deux lignes, il prenait 40 px au viseur. */
 @media (max-width: 520px) {
   .bar {

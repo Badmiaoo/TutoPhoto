@@ -166,8 +166,9 @@ const messages = {
   gridSixteen: "Seize cases (4 × 4)",
   gridTwentyFour: "Vingt-quatre cases (6 × 4)",
   gridThirdsDiagonals: "Tiers et diagonales",
+  // Sources of the grids: camera/viewfinder.ts, GRIDS.
   gridNote:
-    "La grille aide à cadrer ; TutoPhoto ne la dessine pas sur la photo. Ce sont les grilles que les manuels lus nomment ou montrent. Tiers : « Grille règle des tiers » de Sony (nom français lu dans le guide de l'A7 III) et « 3x3 » de Canon. Seize cases : affichage « Framing grid » du Nikon D5600, d'après une illustration de Nikon. Vingt-quatre cases et diagonales : « 6x4 » et « 3x3+diag » de Canon (manuels des EOS 850D et EOS R6). Le manuel du Nikon Z 6 dit seulement qu'un quadrillage s'affiche, sans le décrire.",
+    "La grille aide à cadrer ; TutoPhoto ne la dessine pas sur la photo. Les grilles sont les mêmes quels que soient les noms affichés. Tiers : « 3x3 » de l'EOS\u00a0R50 et « Grille règle des tiers » du Sony A6000. Vingt-quatre cases, et tiers et diagonales : « 6x4 » et « 3x3+diag » de l'EOS\u00a0R50, dont le manuel montre les icônes sans décrire le tracé ; celui de TutoPhoto, déduit de ces noms et de ces icônes, est une approximation. Le manuel du Nikon Z 6 dit seulement qu'un quadrillage s'affiche, sans le décrire. Seize cases : les pages lues de ces trois manuels ne décrivent pas cette grille ; c'est une approximation de TutoPhoto.",
   // Noms du manuel de l'EOS R50 [canon-eos-r50-drive-fr] (version 1.0.126 ; ceux du Nikon Z 6 avant). Les formes
   // courtes, pour le bouton, sont de TutoPhoto (le boîtier montre des icônes).
   releaseTitle: "Mode d'acquisition",
@@ -196,6 +197,13 @@ const messages = {
   challengeV202Goal: "Sophia au 24 et au 85 mm, à la même taille, l'œil net",
   challenge28Title: "Autoportrait au retardateur",
   challenge28Goal: "toi devant le banc, au retardateur : tes yeux dans le cadre et nets",
+  // Short names of the challenges on the header's button (ui/challengeButton.ts), chosen by Julien (issue #295): on a
+  // 320 px wide screen, "Défi autoportrait" made the page scroll sideways.
+  challenge01Button: "Défi portrait",
+  challenge05Button: "Défi groupe",
+  challenge06Button: "Défi chien",
+  challengeV202Button: "Défi distance",
+  challenge28Button: "Défi selfie",
   challengeStep: "étape 1 sur 2",
   challengePassed: "réussi",
   challengeRetry: "à reprendre",

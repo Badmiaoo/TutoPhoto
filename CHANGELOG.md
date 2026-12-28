@@ -12,7 +12,7 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
-## [1.2.11] - 2026-12-27
+## [1.3.2] - 2026-12-28
 
 En AF-S, l'indicateur d'équilibre ne vise plus l'ancien œil ou visage quand on quitte la zone automatique sans toucher le viseur (issue #311). Vérifié : un contrôle nouveau de la routine, en échec avant la correction, réussi après sur les quatre profils (Chromium ; ni Safari ni un vrai téléphone).
 
@@ -24,6 +24,50 @@ En AF-S, l'indicateur d'équilibre ne vise plus l'ancien œil ou visage quand on
 ### Ajouté
 
 - Deux contrôles à l'étape `detection` : l'ancien sujet n'est plus nommé après le changement de zone, et le retour en zone automatique rend la même cible.
+
+## [1.3.1] - 2026-12-28
+
+La note des grilles, dans la fenêtre « Aperçu », ne cite plus que l'EOS R50, l'A6000 et le Z 6, et dit quelles grilles sont une approximation de TutoPhoto (issues #313 et #323). Les grilles et leur tracé ne changent pas. Vérifié : un test rapide nouveau, en échec sur l'ancien texte ; les pages de Canon et de Sony relues le 27 décembre 2026.
+
+### Corrigé
+
+- `app/src/texts.ts`, `gridNote` : elle citait l'A7 III et le D5600, sortis du simulateur à la version 0.3.80, et les EOS 850D et EOS R6, qui n'y ont jamais été. « 6x4 » et « 3x3+diag » viennent du menu de l'EOS R50, qui les montre par des icônes : leur tracé est dit approché. « Seize cases » n'est décrite par aucune page lue des trois manuels : elle est dite approchée aussi.
+- Fiche CMP-02 et `docs/camera-physique.md` : les mêmes sources ; elles disaient le manuel de l'EOS R50 non lu pour les grilles.
+
+### Ajouté
+
+- `data/sources.yaml` : la page « Quadrillage » du manuel d'aide français de l'A6000.
+
+## [1.3.0] - 2026-12-28
+
+« Enregistrer la photo » donne maintenant `tutophoto.png`, exactement l'image de l'écran, et la photo comme la loupe de l'écran de revue montrent le bruit tel qu'il est calculé (issue #302). Le fichier est environ dix fois plus lourd : de 2,9 à 3,6 Mo, contre 0,3 à 0,4 Mo. Vérifié : trois contrôles nouveaux de la routine, dont deux joués sur l'ancienne construction, où ils échouaient ; Chromium seul, en rendu logiciel, ni Safari ni un vrai téléphone.
+
+### Modifié
+
+- « Enregistrer la photo » : un PNG sans perte à la place d'un JPEG de qualité 0,92 (choix de Julien, 27 décembre 2026).
+
+### Corrigé
+
+- La photo et la loupe de l'écran de revue étaient des JPEG, qui adoucissaient le bruit : à ISO 6400, l'écart entre pixels voisins de la loupe tombait de 8,26 à 6,01 niveaux. Il reste à 8,26.
+
+### Ajouté
+
+- L'étape `photo` de la routine compare les pixels affichés aux histogrammes mesurés avant l'encodage, pour la photo et pour la loupe, et contrôle le type et le nom du fichier enregistré.
+- L'étape `profondeur-de-champ` de la routine coupe le bruit du viseur, qui comptait dans la netteté mesurée : sur le profil Android, le rapport touchait le seuil de 0,6 (échec 3 fois sur 7). Il est à 0,49, seuil inchangé.
+- L'essai T36 (`docs/tests-a-faire-faire.md`) : enregistrer une photo et faire deux rafales sur un vrai téléphone. T18 demande maintenant de comparer aussi la force du grain.
+
+## [1.2.11] - 2026-12-27
+
+Dans l'en-tête du simulateur, le bouton des défis dit ce qu'on photographie : « Défi portrait », « Défi groupe », « Défi chien », « Défi distance » ou « Défi selfie », au lieu de l'identifiant seul (« Défi SIT-05 » ; issue #295). Vérifié : deux tests rapides, la routine, et l'en-tête avec chacun des cinq défis à 320, 568, 768 et 1280 px de large, sans débordement ni changement de hauteur (Chromium ; ni Safari ni un vrai téléphone).
+
+### Corrigé
+
+- Bouton des défis : un nom court par défi, choisi par Julien ; à la souris, l'infobulle donne l'identifiant et le titre (« SIT-05 · Photo de groupe »).
+- Bulletin d'une photo bougée : le lien vers la fiche dit « MVT-02 Flou de bougé », et non « MVT-02 » seul.
+
+### Modifié
+
+- Routine : le nom du bouton et son infobulle, avec le défi SIT-06 puis sans défi, et le lien de la fiche MVT-02 sont contrôlés ; la mise en page sur téléphone se joue avec le nom le plus large, « Défi distance ».
 
 ## [1.2.10] - 2026-12-27
 
@@ -6495,6 +6539,9 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.3.2]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.3.1...v1.3.2
+[1.3.1]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.3.0...v1.3.1
+[1.3.0]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.2.11...v1.3.0
 [1.2.11]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.2.10...v1.2.11
 [1.2.10]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.2.9...v1.2.10
 [1.2.9]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.2.8...v1.2.9
