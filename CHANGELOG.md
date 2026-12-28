@@ -12,7 +12,7 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
-## [1.3.3] - 2026-12-28
+## [1.3.7] - 2026-12-28
 
 L'exercice du mode manuel (fiche BOI-09) fait maintenant figer le chien à une vitesse qui le fige vraiment dans TutoPhoto, 1/1250 s au lieu de 1/800 s (issue #420). Vérifié : chaque valeur citée lue dans le simulateur construit (Chromium, rendu logiciel ; ni Safari ni un vrai téléphone).
 
@@ -20,6 +20,62 @@ L'exercice du mode manuel (fiche BOI-09) fait maintenant figer le chien à une v
 
 - Fiche BOI-09 : 1/800 s était la valeur d'un capteur plein format. Au 50 mm, l'indicateur d'équilibre y donne une traînée de 1,6 px, 1,3 fois la limite ; à 1/1250 s, comme dans MVT-01 et SIT-06, il dit « net, traînée sous la limite (1,0 px sur la photo) ».
 - L'exercice part de f/6.3 et 1/160 s, et non plus de f/8 et 1/100 s : même exposition (−0,2 IL), et le passage à 1/1250 s coûte toujours trois IL justes, rattrapés à f/2.2, à ISO 800, ou par l'ISO auto. De f/8 et 1/100 s, l'écart serait de 3,7 IL. La focale, 50 mm, est maintenant dite.
+
+## [1.3.6] - 2026-12-28
+
+Sous les histogrammes de l'écran de revue, la note « Lecture et limites » dit que leur calcul est une approximation : 256 colonnes, formule de la luminance, hauteur, seuils, couleurs et rythme du clignotement (issue #322). Le calcul et l'affichage des histogrammes ne changent pas. Vérifié : deux tests rapides, en échec sur l'ancien texte ; les pages de l'UIT et de Canon lues le 28 décembre 2026.
+
+### Modifié
+
+- Les coefficients de la luminance ont une source, la recommandation UIT-R BT.709-6, qui les applique elle aussi à des valeurs encodées. C'est une norme de la vidéo : aucune page lue ne donne le calcul d'un boîtier.
+- Fiches MES-06 et MES-07 : les mêmes approximations.
+
+### Corrigé
+
+- La note disait que seul le guide du Sony A7 III décrit un clignotement : le manuel du Canon EOS R5 en décrit un aussi. Elle dit maintenant qu'aucun manuel des boîtiers du simulateur ne le décrit.
+- `docs/camera-physique.md` : les zones sous-exposées y étaient dites non signalées ; elles le sont depuis la version 1.0.135.
+
+## [1.3.5] - 2026-12-28
+
+Les huit fiches qui donnent la vitesse du chien du parc, 3,5 m/s, disent maintenant que c'est une approximation, et MVT-01 dit pourquoi, avec une source (issue #320). La vitesse ne change pas, ni aucune photo. Vérifié : l'animation du chien remesurée le 28 décembre 2026, où aucune vitesse unique ne se lit (de 1,8 à 7,1 m/s selon la patte) ; l'article de Maes et al. lu le même jour.
+
+### Modifié
+
+- Fiches SIT-06, MVT-01, MVT-04, MVT-06, MVT-10, MES-10, NET-07 et CMP-10, et `docs/camera-physique.md` : « une approximation », avec un renvoi à MVT-01.
+- `docs/tests-a-faire-faire.md`, essai T21 : il répond aussi à la charge des modèles sur un téléphone.
+
+### Corrigé
+
+- Fiche MVT-06 : les 41 px de traînée du chien au 1/30 s étaient expliqués par la distance ; ils viennent du cran « 1/30 », qui dure 1/32 s.
+- Fiche MVT-01 : 1/800 s et 1/200 s valent en plein format, ce que la phrase ne disait pas ; elle donne aussi 1/1250 s et 1/320 s, pour le capteur de TutoPhoto.
+- `docs/camera-physique.md` : l'exemple de la traînée du chien était calculé pour un capteur plein format ; il l'est maintenant pour l'APS-C du simulateur.
+
+### Ajouté
+
+- `data/sources.yaml` : « Steady locomotion in dogs » (Maes et al., 2008).
+
+## [1.3.4] - 2026-12-28
+
+Un glissé du doigt sur le viseur tourne maintenant l'appareil autant qu'à la souris, et un doigt posé sans bouger ne le fait plus tourner (issue #310). Conséquence : on ne peut plus tourner sans fin en gardant le doigt posé à l'écart, un grand tour demande plusieurs glissés. Vérifié : des tests rapides nouveaux et un contrôle resserré de la routine, en échec sur l'ancien code ; au doigt, en émulation dans Chromium seulement, ni dans Safari ni sur un vrai téléphone (essai T30).
+
+### Corrigé
+
+- `app/src/cameraInputs.ts` : une seule entrée de Babylon.js traite le doigt et la souris, soit 0,30 rad pour un glissé de 120 px à une cadence d'images régulière. L'entrée du toucher, retirée, tournait l'appareil à chaque image selon l'écart du doigt à son point d'appui : 0,06 rad pour le même glissé, et davantage si le doigt restait posé.
+
+## [1.3.3] - 2026-12-28
+
+Bruit numérique (issue #318) : l'addition du bruit photonique et du bruit de lecture n'est plus une hypothèse de TutoPhoto, elle vient de la norme EMVA 1288. L'écran et les fiches disent ce que le bruit du simulateur a d'approché. Le calcul du bruit ne change pas.
+
+### Modifié
+
+- Le bruit est dit approché là où il s'affiche : la note de l'indicateur d'équilibre (rapport calculé sur le vert seul, réduction du bruit déjà dans certaines mesures), la fenêtre « Aperçu », et le mot « approximation » dans le bulletin de la photo.
+- `data/sources.yaml` : la norme EMVA 1288, version 4.0 « Linear » (16 juin 2021), section 2.4 ; la page du bruit de lecture de Claff et « Film speed », relues le 27 décembre 2026. `app/src/camera/noiseModel.ts` (commentaires) et `docs/camera-physique.md` citent la norme, et la page dit ce que pèse la réduction du bruit que Claff signale pour l'EOS R50.
+- Fiche EXP-08 : le rapport signal sur bruit ne compte que le vert, le grain est tiré selon une loi normale, et les mesures de l'EOS R50 portent déjà, à certains ISO, une réduction du bruit.
+
+### Corrigé
+
+- Fiches EXP-08 et BOI-18 : elles disaient « brut » un bruit dont les mesures portent parfois une réduction. Fiches EXP-01, EXP-06 et EXP-08 : un seul capteur est simulé, pas plusieurs.
+- Indicateur d'équilibre, « Limites et lecture » : la note disait le bougé de la main « non simulé ». La photo le simule depuis la version 1.1.0 ; l'indicateur ne le compte pas, le bulletin le donne.
 
 ## [1.3.2] - 2026-12-28
 
@@ -6548,6 +6604,10 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.3.7]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.3.6...v1.3.7
+[1.3.6]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.3.5...v1.3.6
+[1.3.5]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.3.4...v1.3.5
+[1.3.4]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.3.3...v1.3.4
 [1.3.3]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.3.2...v1.3.3
 [1.3.2]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.3.1...v1.3.2
 [1.3.1]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.3.0...v1.3.1

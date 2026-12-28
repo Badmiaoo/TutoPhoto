@@ -68,15 +68,37 @@ test("grid note: only the cameras of the simulator, and the approximations said,
   setNameBrand("canon");
 });
 
-test("note de l'écran de revue : le clignotement n'est attribué qu'à l'A7 III, à aucun boîtier du simulateur", () => {
+test("review note: every choice without a camera source is said to be an approximation (issue #322)", () => {
   for (const brand of ["canon", "nikon", "sony"] as const) {
     setNameBrand(brand);
-    const sentence = t("reviewInfoNote").match(/Le clignotement .*?seuil\./)?.[0];
     assert.equal(
-      sentence,
-      "Le clignotement n'est décrit que par le guide de l'A7\u00a0III, qui n'est pas un boîtier du simulateur\u00a0: les manuels du Sony A6000 et de l'EOS\u00a0R50 ne documentent pas d'alerte à la lecture, et celui du Nikon Z\u00a06 ne dit pas comment sa page «\u00a0Hautes lumières\u00a0» marque les zones, ni à quel seuil.",
+      t("reviewInfoNote").match(/Approximations de TutoPhoto.*?clignotement\./)?.[0],
+      "Approximations de TutoPhoto, car aucun manuel lu ne décrit le calcul d'un boîtier\u00a0: 256 colonnes, une par valeur\u202f; luminance = 0,2126 R + 0,7152 V + 0,0722 B, sur les valeurs de la photo (coefficients de la norme vidéo UIT-R BT.709)\u202f; hauteur rapportée à la plus haute colonne, sans compter les colonnes 0 et 255\u202f; zone signalée quand au moins une couche vaut 255 (surexposée) ou 0 (sous-exposée)\u202f; couleurs et rythme du clignotement.",
       brand,
     );
+  }
+  setNameBrand("canon");
+});
+
+test("review note: the blinking is credited to no camera of the simulator", () => {
+  for (const brand of ["canon", "nikon", "sony"] as const) {
+    setNameBrand(brand);
+    assert.equal(
+      t("reviewInfoNote").match(/Aucun manuel .*?seuil\./)?.[0],
+      "Aucun manuel des boîtiers du simulateur ne décrit ce clignotement\u00a0: ceux du Sony A6000 et de l'EOS\u00a0R50 ne documentent pas d'alerte à la lecture, et celui du Nikon Z\u00a06 ne dit pas comment sa page «\u00a0Hautes lumières\u00a0» marque les zones, ni à quel seuil.",
+      brand,
+    );
+  }
+  setNameBrand("canon");
+});
+
+test("noise: the screen says what is approximate wherever it shows it, whatever the brand (issue #318)", () => {
+  for (const brand of ["canon", "nikon", "sony"] as const) {
+    setNameBrand(brand);
+    assert.match(t("balanceNote"), /Approximations\u00a0: le rapport signal\/bruit ne compte que le vert.* réduction du bruit, sans qu'on sache de combien\./, brand);
+    assert.match(t("balanceNote"), /Le bougé de la main n'est pas compté ici/, brand);
+    assert.match(t("previewNote"), /Le bruit montré est une approximation.*dont certaines comptent déjà une réduction du bruit/, brand);
+    assert.equal(t("bulletinNoiseApprox"), "approximation", brand);
   }
   setNameBrand("canon");
 });

@@ -19,7 +19,7 @@ Le prix : aucun traitement ne distingue à coup sûr le bruit des fins détails 
 
 ## Simulateur
 
-Le simulateur calcule le bruit photonique et le bruit de lecture à partir de mesures de capteurs réels, dans le viseur et sur la photo (voir EXP-06) ; il se voit à la loupe à 100 %. L'indicateur d'équilibre, sur la ligne de l'ISO, et le bulletin de la photo donnent le rapport signal sur bruit au point visé, avec les seuils 40:1 et 10:1. Il ne simule ni le bruit dû à la chaleur, ni la réduction du bruit de l'appareil : le bruit montré est brut (choix de TutoPhoto du 9 novembre 2026).
+Le simulateur calcule le bruit photonique et le bruit de lecture à partir de mesures d'un capteur réel, celui de l'EOS R50, dans le viseur et sur la photo (voir EXP-06) ; il se voit à la loupe à 100 %. L'indicateur d'équilibre, sur la ligne de l'ISO, et le bulletin de la photo donnent le rapport signal sur bruit au point visé, avec les seuils 40:1 et 10:1. C'est une approximation : ce rapport ne compte que le vert ; le grain est tiré selon une loi normale, moins juste dans les ombres très sombres ; et les mesures du bruit de lecture portent déjà, d'ISO 100 à 636 et à ISO 6400, une réduction du bruit dont la page ne dit pas la force ([William J. Claff, PhotonsToPhotos, « Input-referred Read Noise versus ISO Setting »](https://www.photonstophotos.net/Charts/RN_e.htm), relue le 27 décembre 2026). Le simulateur n'ajoute ni le bruit dû à la chaleur, ni la réduction du bruit que règle l'appareil (choix de TutoPhoto du 9 novembre 2026).
 
 ## Exercice
 
