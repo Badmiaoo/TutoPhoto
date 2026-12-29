@@ -336,7 +336,7 @@ notions:
       simulator: "Même situation simulée avec plusieurs profils d'appareil"
       exercise: "Choisir un appareil pour trois profils de photographe"
     situations: all
-    sources: [wikipedia-mirrorless-camera, nikon-d850-specifications-fr, canon-eos-r50-specifications-fr, nikon-z6-specifications-fr, wikipedia-angle-of-view, cic-compact-dslr]
+    sources: [wikipedia-mirrorless-camera, nikon-d850-specifications-fr, canon-eos-r50-specifications-fr, nikon-z6-specifications-fr, wikipedia-angle-of-view]
     since: v0.2
   - id: BOI-29
     title: "Vérifier une photo à l'écran"

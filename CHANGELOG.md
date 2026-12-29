@@ -12,6 +12,23 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.5.2] - 2026-12-29
+
+La fiche OPT-12 dit maintenant sous quel angle un filtre polarisant atténue le mieux les reflets : quand le regard fait environ 30 à 40° avec l'eau ou la vitre (Wikipedia, source secondaire), et moins de face ; pour l'eau, l'article de David Brewster de 1815 (source primaire) donne environ 37°. Les autres points de l'issue #330 étaient déjà réglés ou sont hors du périmètre. Le simulateur ne change pas.
+
+### Ajouté
+
+- Fiche OPT-12 : une puce « De biais, pas de face », avec la distance où viser l'eau (calcul de TutoPhoto), et une phrase à la fin de l'exercice sur les reflets.
+- Trois sources : l'article de Brewster, et les pages de Wikipedia « Brewster's angle » et « Fresnel equations ».
+
+### Corrigé
+
+- `data/sources.yaml` : le lien de `wikipedia-polarizing-filter` écrit ses parenthèses en `%28` et `%29`, sans quoi la fiche l'aurait coupé ; trois dates `read` de pages Nikon suivent leur libellé ; l'en-tête ne donne plus un compte devenu faux.
+
+### Retiré
+
+- Les `todo` de MES-04, d'OPT-12 et du domaine MVT, réglés ; la source `cic-compact-dslr`, qu'aucune fiche ne citait plus.
+
 ## [1.5.1] - 2026-12-29
 
 Les exercices de NET-01, MAP-05 et MAP-09 et la recette de SIT-05 sont réécrits pour un débutant, après avoir été joués à la lettre dans le site construit (issue #444, lot 1). Chaque étape est une action, nomme le bouton à toucher et part de « Tout remettre au départ ». Ces fiches restent « à relire » : seule une personne les valide.
@@ -6788,6 +6805,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.5.2]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.5.1...v1.5.2
 [1.5.1]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.5.0...v1.5.1
 [1.5.0]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.4.3...v1.5.0
 [1.4.3]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.4.2...v1.4.3

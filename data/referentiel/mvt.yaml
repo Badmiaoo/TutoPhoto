@@ -4,8 +4,6 @@ domain:
   title: "Mouvement et temps de pose"
   intro: "Douze notions : sujets en mouvement et appareil qui tourne, zoome ou se déplace pendant la pose couvrent le figé, le flou, le filé et la pose longue ; le trépied et les appuis en font partie."
   sources: [tabellion-2023]
-  todo:
-    - "Choisir, avec le moteur de rendu, la méthode de rendu du flou de mouvement et des poses longues."
 notions:
   - id: MVT-01
     title: "Figer le mouvement"
