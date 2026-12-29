@@ -12,6 +12,22 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.6.0] - 2026-12-29
+
+Les personnages et les objets du parc reçoivent maintenant à peu près la lumière du décor : ils sont plus sombres, et le haut blanc de Sophia garde son détail à l'exposition jugée correcte. La note de la fenêtre « Exposition » dit que les 12,5 IL de la scène sont une approximation. Vérifié dans le site construit, au 50 mm, en M à f/8, 1/100 s et ISO 100 sur trépied, à un instant de la scène : la part de l'image à la valeur maximale passe de 1,86 à 0,06 %. L'étape « eclairage » de la routine a été jouée sur les quatre profils, et les réglages de départ sur un Pixel 8 Pro émulé (T40). Chromium en rendu logiciel : ni le processeur graphique ni le moteur de Safari ne sont émulés.
+
+### Modifié
+
+- L'éclairage des objets 3D est divisé par 1,93, le rapport mesuré entre le fichier qui les éclaire et la photo de fond (issue #316). Sur eux, le bruit monte un peu.
+- Note de la fenêtre « Exposition », avec les noms des trois marques : les 12,5 IL sont une approximation.
+- Fiches BOI-03, EXP-01, EXP-09, EXP-10, EXP-11, EXP-12, MES-06 et MES-07 : chiffres remesurés ; dans MES-07, l'exercice monte la correction jusqu'à ce que le haut blanc clignote, au lieu de la baisser.
+- `docs/camera-physique.md`, `docs/fonctionnel.md`, `docs/tests-a-faire-faire.md` (T40), `docs/outillage.md`.
+
+### Ajouté
+
+- `scripts/measure_light.cjs` rejoue les réglages des fiches sur un site construit et mesure la lumière des photos.
+- Une étape « eclairage » de la routine, qui échoue si la lumière des objets dérive, dans un sens ou dans l'autre.
+
 ## [1.5.5] - 2026-12-29
 
 La routine de test joue les étapes d'un profil dans quatre navigateurs à la fois, au lieu d'un seul, sauf sur GitHub : mêmes étapes et mêmes contrôles, en moins de temps. Rien ne change pour le débutant.
@@ -6839,6 +6855,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.6.0]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.5.5...v1.6.0
 [1.5.5]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.5.4...v1.5.5
 [1.5.4]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.5.3...v1.5.4
 [1.5.3]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.5.2...v1.5.3
