@@ -2,7 +2,7 @@
 
 Liste tenue par Claude, à la demande de Julien (15 novembre 2026) : « Continue avec tes propres testes, tu me feras un fichiers avec la liste des testes a faire faire que je ferais faire et que je te donnerais pour ajuster. Mais c'est pas bloquant. » Rien de cette liste ne bloque le travail. Allégée le 12 décembre 2026 (version 1.0.134), puis le 29 décembre 2026 ; textes d'avant : `git show 1a7a001:docs/tests-a-faire-faire.md` et `git show f7c6453:docs/tests-a-faire-faire.md`.
 
-**Il reste un essai à faire maintenant, T38 : cinq minutes sur un téléphone Android.** T29, sur l'iPhone, attend l'issue #306. Tout le reste a été joué en émulation par Claude le 29 décembre 2026, ou va aux tests avec des débutants.
+**Rien à faire maintenant.** Un seul essai reste, T29, sur l'iPhone ; il attend l'issue #306. Tout le reste a été joué le 29 décembre 2026, par Claude en émulation ou par Julien (T21, T38), ou va aux tests avec des débutants.
 
 Règle depuis cette date, demandée par Julien : un essai n'entre dans la liste que si l'émulation ne peut pas le faire.
 
@@ -20,7 +20,6 @@ Ce que l'émulation ne peut pas dire : la vitesse, la mémoire, Safari.
 
 | N° | Depuis la version | Quoi faire | Quoi rendre | Résultat |
 | --- | --- | --- | --- | --- |
-| T38 | 1.4.2 | Sur ton téléphone Android, cinq minutes environ. (1) Ouvrir le simulateur ; focale 135 mm, ouverture f/1.4 ; « Déclencher » ; capture d'écran de la photo avec sa légende. (2) Bouton « Vue par vue », choisir « Prise de vue en continu à vitesse élevée + » ; garder le doigt sur « Déclencher » deux secondes, attendre la série, « Revenir au viseur », recommencer une fois. (3) Prendre une vraie photo avec l'appareil photo du téléphone, puis revenir au simulateur. | La capture de (1) : elle donne le nombre de rendus et la durée. Pour (2) et (3), « rien » ou ce qui arrive : la page qui se recharge, ou le message « Affichage 3D interrompu par le navigateur… ». Remplace T12, T25, et les durées et la mémoire de T33 et de T36. | À faire |
 | T29 | 0.4.15 | Sur l'iPhone où le simulateur s'arrête au chargement, dans Safari, sans rien fermer avant : dix ouvertures de `simulateur/?diagnostic`, puis dix de `simulateur/?diagnostic=textures-legeres`. **À attendre : l'issue #306 change ce chargement ; ne le jouer qu'une fois publiée.** | Le nombre de démarrages réussis sur dix, pour chaque série ; une capture d'un arrêt et une d'un démarrage réussi ; le modèle de l'iPhone et la version d'iOS. Remplace T22. Texte complet : `git show f7c6453:docs/tests-a-faire-faire.md`. | À faire, après l'issue #306 |
 
 Facultatif, avec une personne qui se sert d'un lecteur d'écran (T24) : parcourir le panneau du boîtier et répondre à la première question de LUM-02 ; noter ce qui est lu deux fois. Les noms que le navigateur donne au lecteur sont vérifiés, pas ce qu'il en dit.
@@ -29,7 +28,7 @@ Facultatif, avec une personne qui se sert d'un lecteur d'écran (T24) : parcouri
 
 ## Joués par Claude en émulation
 
-Le 29 décembre 2026, version 1.4.2, à la demande de Julien : Pixel 8 Pro émulé par Playwright (448 × 921 px tenu droit, 945 × 396 px couché), Chromium, doigt émulé, police Roboto, **rendu logiciel**. Aucune erreur de page. Ces essais ne disent rien de la vitesse, de la mémoire, du ressenti au doigt ni de Safari.
+Le 29 décembre 2026, version 1.4.2, à la demande de Julien : Pixel 8 Pro émulé par Playwright (448 × 921 px tenu droit, 945 × 396 px couché), Chromium, doigt émulé, police Roboto, **rendu logiciel**. Aucune erreur de page. Le vrai téléphone de Julien fait environ 527 px de large, d'après sa densité d'affichage (T21) : la disposition (T27) a été rejouée à 527 × 1035 px. Ces essais ne disent rien de la vitesse, de la mémoire, du ressenti au doigt ni de Safari.
 
 | N° | Ce qui a été vu | Suite |
 | --- | --- | --- |
@@ -46,14 +45,19 @@ Le 29 décembre 2026, version 1.4.2, à la demande de Julien : Pixel 8 Pro émul
 | T17 | SIT-05, couché, au 70 mm de la fiche : « manqués : Dennis, Percy » à f/1.4, « réussi » à f/2. Au 85 mm, le visage de Dennis sort du cadre, comme la fiche le dit. | Fait. |
 | T18 | Le grain du bruit se voit dans la loupe à 100 % du viseur et dans celle de la photo, d'aspect proche ; sa force n'est pas mesurée. | Fait. |
 | T26 | Après fermeture de l'onglet : mise au point, rafale, mode, correction et grille gardés ; focale revenue à 50 mm. | Fait. |
-| T27 | Après cinq changements de réglage, viseur, cadre et déclencheur à la même place au pixel près, aucun libellé coupé ; couché, panneau à droite et déclencheur visible, même à 340 px de haut. | Fait. |
+| T27 | Après cinq changements de réglage, viseur, cadre et déclencheur à la même place au pixel près, aucun libellé coupé ; couché, panneau à droite et déclencheur visible, même à 340 px de haut. À 527 px de large, l'écran de revue ne couvre pas l'écran. | Issue #452. |
 | T30 | 224 px de glissé tournent l'appareil de 32° ; un doigt immobile, de 0°. À 200 mm, 30 px font défiler le cadre entier. | Issue #447. |
 | T31 | « Comparer » est à côté de « Revenir au viseur » ; la légende commence par « Photo à comparer » ; la loupe montre l'autre photo. | Fait ; la compréhension va aux débutants. |
 | T32, T33, T37 | Zones sombres et claires distinctes, deuxième ligne lue en entier ; ligne « Flou de bougé » et case « Sur trépied » visibles ; critère « photo sans bougé » manqué à main levée, réussi sur trépied. À 200 mm et 4 s, copies distinctes du décor, défaut déjà connu. | Issue #449 pour les nombres arrondis ; la compréhension va aux débutants. |
 | T35 | Le bouton se voit sans faire défiler, « C'est fait » aussi ; pendant le compte du retardateur, la photo part quand même. | Issue #446 ; trouver le bouton sans aide va aux débutants. |
-| T36 | Fichier `tutophoto.png`, 2,9 Mo, valide ; deux rafales rapides de cinq vues à la suite, sans rechargement. | Fait, sauf la mémoire et la durée (T38). |
+| T36 | Fichier `tutophoto.png`, 2,9 Mo, valide ; deux rafales rapides de cinq vues à la suite, sans rechargement. | Fait ; la mémoire et la durée : T38. |
 
-T21 est fait par Julien le 29 décembre 2026 : `docs/outillage.md`, « Affichage de diagnostic ».
+## Joués par Julien sur son téléphone
+
+Le 29 décembre 2026, sur le Google Pixel 8 Pro de Julien :
+
+- **T21** : `docs/outillage.md`, « Affichage de diagnostic ».
+- **T38**, version 1.4.2, qui remplace T12, T25, et les durées et la mémoire de T33 et de T36 : « T38 s'est bien passé ». Photo à 135 mm et f/1.4 : « 256 rendus, calculée en 2,5 s », sous le plafond de 5 s. Deux rafales rapides, puis un passage par l'appareil photo du téléphone : ni rechargement ni message signalé. La capture montre l'écran de revue sans la disposition d'un téléphone : issue #452.
 
 ## Avec des débutants
 

@@ -14,14 +14,14 @@ Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré
 
 ## [1.4.4] - 2026-12-29
 
-La liste des essais à faire à la main passe de 37 à deux : un sur un téléphone Android, un sur l'iPhone. Claude a joué les autres sur un Pixel 8 Pro émulé. Rien ne change sur le site.
+La liste des essais à faire à la main passe de 37 à un, sur l'iPhone. Claude a joué les autres sur un Pixel 8 Pro émulé, et Julien, sur son téléphone, ce que l'émulation ne peut pas dire (T38). Rien ne change sur le site.
 
 ### Modifié
 
-- `docs/tests-a-faire-faire.md` : reste T38, cinq minutes sur un téléphone Android (durée d'un calcul, mémoire, retour d'arrière-plan), et T29, sur l'iPhone, qui attend l'issue #306 ; les résultats de l'émulation, essai par essai ; ce qui demande l'avis d'un débutant passe aux tests avec des débutants. Texte d'avant : `git show f7c6453:docs/tests-a-faire-faire.md`.
+- `docs/tests-a-faire-faire.md` : reste T29, sur l'iPhone, qui attend l'issue #306 ; T38 est fait : 256 rendus en 2,5 s sur un vrai téléphone, sans rechargement après deux rafales ; les résultats de l'émulation, essai par essai ; ce qui demande l'avis d'un débutant passe aux tests avec des débutants. Texte d'avant : `git show f7c6453:docs/tests-a-faire-faire.md`.
 - `docs/STATE.md`, `docs/historique.md` : la demande de Julien et ce qui l'attend encore ; `docs/camera-physique.md`, `docs/fonctionnel.md`, `docs/outillage.md` et `docs/grille-tests-debutants.md` : renvois aux essais retirés.
 
-Défauts trouvés en jouant la liste, chacun avec son issue : le retardateur continue après « Tout remettre au départ » (#446) ; la rotation est trop rapide à 200 mm (#447) ; une unité seule en début de ligne dans les fiches (#448) ; deux nombres affichés égaux et une conclusion inverse dans le bulletin (#449).
+Défauts trouvés en jouant la liste, chacun avec son issue : le retardateur continue après « Tout remettre au départ » (#446) ; la rotation est trop rapide à 200 mm (#447) ; une unité seule en début de ligne dans les fiches (#448) ; deux nombres affichés égaux et une conclusion inverse dans le bulletin (#449) ; l'écran de revue ne couvre pas un téléphone de plus de 520 px de large (#452).
 
 ## [1.4.3] - 2026-12-29
 

@@ -30,7 +30,7 @@ Avant cette file, les issues ouvertes, `quick-win` d'abord, la plus ancienne en 
 
 ## Ce qui attend Julien
 
-- **L'essai T38**, cinq minutes sur un téléphone Android : le seul à faire maintenant (`docs/tests-a-faire-faire.md`). L'essai T29, sur l'iPhone, attend l'issue #306.
+- **L'essai T29**, sur l'iPhone, une fois l'issue #306 publiée : le seul essai à la main qui reste (`docs/tests-a-faire-faire.md`).
 - Quand tu le voudras : les tests avec des débutants (`docs/grille-tests-debutants.md`).
 - **La refonte de l'interface** (issue #441) : choisir une direction sur images, puis donner ton accord sur le coût du plan.
 - **La relecture des fiches** (issue #326) : lire le lot 1, SIT-05, NET-01, MAP-05 et MAP-09, environ 1 h.
