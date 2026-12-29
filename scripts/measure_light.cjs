@@ -3,18 +3,18 @@
 //
 // Usage:
 //   node scripts/measure_light.cjs <built site> <result.json> [--series a,b] [--times 2,8,15.5] [--captures <dir>]
-// Series: depart, mes06, mes07, exp09, exp10, exp11, exp12, boi03, mes08, mvt12, exp01, step (all by default). The
-// series "step" (1/100 s and 1/50 s) is taken at 15.5 s only.
+// Series: depart, mes06, mes07, mes07-black, exp09, exp10, exp11, exp12, boi03, mes08, mvt12, exp01, step (all by
+// default). The series "step" (1/100 s and 1/50 s) is taken at 15.5 s only.
 // Prerequisites: Playwright and its Chromium, installed outside the repository, as for scripts/test_app.cjs.
 //
 // Method, as scripts/compare_builds.cjs: 1280 × 800, density 1, performance.now frozen (the scene clock only moves when
 // the script sets it, and the 5 s cap never cuts a photo), Math.random seeded before each shot. Each shot starts from
 // the default settings on a tripod, at a chosen scene time, with its own focus point touched; viewfinder noise and depth
 // of field are off (neither changes the photo). Two runs on one build give the same JSON file.
-// Each shot records: the settings and the values its fiche quotes (measured by others, under other conditions), the
-// exact number of clipped pixels on the #review-highlights layer (checked against a count on the photo itself), the
-// share the screen writes, the whole bulletin, the balance indicator before the shot, and the mean linear luminance of
-// the photo, 0.2126 R + 0.7152 G + 0.0722 B with each channel (byte / 255) ^ 2.2.
+// Each shot records: its settings, the exact number of clipped pixels on the #review-highlights layer (checked
+// against a count on the photo itself) and their share, the number and share of pixels with a channel at 0, the sentence
+// the screen writes on clipping, the whole bulletin, the balance indicator before the shot, and the mean linear
+// luminance of the photo, 0.2126 R + 0.7152 G + 0.0722 B with each channel (byte / 255) ^ 2.2.
 //
 // Limits: desktop profile only, software rendering.
 
@@ -42,9 +42,9 @@ function serve(dir) {
 }
 
 // Dial positions, in thirds of a stop from the default settings (f/8, 1/100 s, ISO 100).
-const APERTURE = { "f/4": -6, "f/5.6": -3, "f/8": 0, "f/11": 3, "f/16": 6, "f/22": 9 };
-const SHUTTER = { "2 s": -23, "1/25 s": -6, "1/50 s": -3, "1/80 s": -1, "1/100 s": 0, "1/1600 s": 12 };
-const ISO = { 100: 0, 200: 3, 1600: 12 };
+const APERTURE = { "f/3.2": -8, "f/4": -6, "f/5.6": -3, "f/7.1": -1, "f/8": 0, "f/9": 1, "f/11": 3, "f/16": 6, "f/22": 9 };
+const SHUTTER = { "2 s": -23, "1/25 s": -6, "1/50 s": -3, "1/80 s": -1, "1/100 s": 0, "1/1600 s": 12, "1/4000 s": 16 };
+const ISO = { 100: 0, 200: 3, 500: 7, 1600: 12, 3200: 15, 6400: 18 };
 const FOCALS = [18, 24, 28, 35, 50, 70, 85, 105, 135, 200];
 const TIMES = [2, 8, 15.5];
 
@@ -60,114 +60,81 @@ const GROUND_EXP01 = [0.45, 0.935];
 const manual = (settings = {}) => ({ mode: "M", autoIso: false, aperture: "f/8", shutter: "1/100 s", iso: 100, focal: 50, compensation: 0, ...settings });
 /** Av: the camera chooses the shutter speed. ISO auto stays on unless the fiche unticks it. */
 const av = (compensation, settings = {}) => ({ mode: "Av", autoIso: false, aperture: "f/8", shutter: null, iso: 100, focal: 50, compensation, ...settings });
-const shot = (id, settings, quoted = {}, focus = CENTRE) => ({ id, settings, quoted, focus });
+const shot = (id, settings, focus = CENTRE) => ({ id, settings, focus });
 const ev = (thirds) => `${thirds > 0 ? "+" : thirds < 0 ? "-" : ""}${(Math.abs(thirds) / 3).toFixed(2)}EV`;
 
 /** MES-07, upward part: rewritten exercise, thirds up to the first blinking highlight. */
-const mes07 = (thirds, quoted) => shot(ev(thirds), av(thirds, { autoIso: true }), quoted);
+const mes07 = (thirds) => shot(ev(thirds), av(thirds, { autoIso: true }));
 
 const SERIES = {
   depart: {
     fiche: "plan (issue #316): default settings",
     shots: [
-      ...[18, 28, 35, 50, 85].map((focal) =>
-        shot(`${focal}mm`, manual({ focal }), focal === 18 ? { clipped: "0,2 % (plan)" } : focal === 50 ? { clipped: "1,5 % at 15.5 s (plan)" } : {}),
-      ),
+      ...[18, 28, 35, 50, 85].map((focal) => shot(`${focal}mm`, manual({ focal }))),
       shot("50mm-1/80", manual({ shutter: "1/80 s" })),
     ],
   },
   // MES-06 and MES-07 say "Av at f/8" and nothing of ISO: ISO auto stays on, its default.
   mes06: {
     fiche: "MES-06",
-    shots: [
-      shot(ev(0), av(0, { autoIso: true }), { exposure: "−0,2 IL", clipped: "1,5 to 1,8 %" }),
-      shot(ev(-6), av(-6, { autoIso: true }), { exposure: "−2,2 IL", clipped: "none" }),
-      shot(ev(6), av(6, { autoIso: true }), { exposure: "+1,8 IL", clipped: "7,6 to 8,9 %" }),
-    ],
+    shots: [0, -6, 6].map((thirds) => shot(ev(thirds), av(thirds, { autoIso: true }))),
   },
   mes07: {
     fiche: "MES-07",
-    shots: [
-      mes07(0, { exposure: "−0,2 IL", clipped: "1,5 to 1,8 %" }),
-      mes07(-1),
-      mes07(-2),
-      mes07(-3, { clipped: "less than 0,1 % at -1 EV" }),
-      mes07(-4),
-      mes07(-5),
-      mes07(-6, { clipped: "none at -2 EV" }),
-      ...[1, 2, 3, 4, 5, 6].map((thirds) => mes07(thirds)),
-    ],
+    shots: [0, -1, -2, -3, -4, -5, -6, 1, 2, 3, 4, 5, 6].map(mes07),
     // Goes on up while nothing has clipped.
-    extend: { up: (thirds) => mes07(thirds), from: 7, to: 15 },
+    extend: { up: mes07, from: 7, to: 15 },
+  },
+  // MES-07, the shares of pure black the part "Simulateur" quotes.
+  "mes07-black": {
+    fiche: "MES-07",
+    shots: [
+      ["f/8", 6400],
+      ["f/9", 6400],
+      ["f/7.1", 3200],
+      ["f/8", 500],
+      ["f/22", 100],
+      ["f/3.2", 6400],
+    ].map(([aperture, iso]) => shot(`${aperture}-ISO${iso}`, manual({ aperture, shutter: "1/4000 s", iso }))),
   },
   exp09: {
     fiche: "EXP-09",
-    shots: [
-      [0, { shutter: "1/100 s", clipped: "0,2 %", snr: "155:1" }],
-      [3, { shutter: "1/50 s", clipped: "2,9 %" }],
-      [6, { shutter: "1/25 s", clipped: "12,0 %" }],
-      [9, { shutter: "1/13 s", clipped: "49,9 %" }],
-      [-6, { shutter: "1/400 s", clipped: "none", snr: "77:1" }],
-      [-9, { shutter: "1/800 s", clipped: "none", snr: "54:1" }],
-    ].map(([thirds, quoted]) => shot(ev(thirds), av(thirds, { focal: 18 }), quoted, GROUND_EXP10)),
+    shots: [0, 3, 6, 9, -6, -9].map((thirds) => shot(ev(thirds), av(thirds, { focal: 18 }), GROUND_EXP10)),
   },
   exp10: {
     fiche: "EXP-10",
-    shots: [
-      [-3, { shutter: "1/200 s", exposure: "−1,2 IL", clipped: "less than 0,1 %", snr: "109:1", focusDistance: "3,9 m" }],
-      [0, { shutter: "1/100 s", exposure: "−0,2 IL", clipped: "0,2 %", snr: "155:1", dogTrail: "4,6 px" }],
-      [3, { shutter: "1/50 s", exposure: "+0,8 IL", clipped: "2,8 % (2,9 %)", snr: "219:1", dogTrail: "9,2 px" }],
-    ].map(([thirds, quoted]) => shot(ev(thirds), av(thirds, { focal: 18 }), quoted, GROUND_EXP10)),
+    shots: [-3, 0, 3].map((thirds) => shot(ev(thirds), av(thirds, { focal: 18 }), GROUND_EXP10)),
   },
   exp11: {
     fiche: "EXP-11",
-    shots: [
-      ["f/22", "−3,2 IL", "none"],
-      ["f/16", "−2,2 IL", "none"],
-      ["f/11", "−1,2 IL", "less than 0,1 %"],
-      ["f/8", "−0,2 IL", "1,5 to 1,8 %"],
-      ["f/5.6", "+0,8 IL", "3,9 to 4,7 %"],
-      ["f/4", "+1,8 IL", "7,3 to 8,8 %"],
-    ].map(([aperture, exposure, clipped]) => shot(aperture, manual({ aperture }), { exposure, clipped })),
+    shots: ["f/22", "f/16", "f/11", "f/8", "f/5.6", "f/4"].map((aperture) => shot(aperture, manual({ aperture }))),
   },
   exp12: {
     fiche: "EXP-12",
     shots: [
-      ...[
-        [0, { shutter: "1/100 s", clipped: "0,3 %", snr: "94:1", focusDistance: "4,3 m", walkerTrail: "1,2 px" }],
-        [1, { shutter: "1/80 s", clipped: "0,7 %", snr: "106:1" }],
-        [2, { shutter: "1/60 s", clipped: "1,9 %", snr: "119:1" }],
-        [3, { shutter: "1/50 s", clipped: "2,8 %", snr: "134:1", walkerTrail: "2,4 px" }],
-      ].map(([thirds, quoted]) => shot(ev(thirds), av(thirds, { focal: 18 }), quoted, GROUND_EXP12)),
-      shot("M-ISO200", manual({ focal: 18, iso: 200 }), { meter: "+0,8 IL", clipped: "2,8 %", snr: "95:1" }, GROUND_EXP12),
+      ...[0, 1, 2, 3].map((thirds) => shot(ev(thirds), av(thirds, { focal: 18 }), GROUND_EXP12)),
+      shot("M-ISO200", manual({ focal: 18, iso: 200 }), GROUND_EXP12),
     ],
   },
   boi03: {
     fiche: "BOI-03",
-    shots: [
-      shot("1/100", manual(), { meter: "−0,2 IL" }),
-      shot("1/25", manual({ shutter: "1/25 s" }), { meter: "+1,8 IL", exposure: "+1,8 IL", clipped: "8,1 %" }),
-    ],
+    shots: [shot("1/100", manual()), shot("1/25", manual({ shutter: "1/25 s" }))],
   },
   // The exercise is for a real camera; these are the three views of the part "Simulateur".
   mes08: {
     fiche: "MES-08",
-    shots: [
-      shot(ev(0), av(0), { shutter: "1/100 s", exposure: "−0,2 IL" }),
-      shot(ev(-3), av(-3), { shutter: "1/200 s", exposure: "−1,2 IL" }),
-      shot(ev(3), av(3), { shutter: "1/50 s", exposure: "+0,8 IL", clipped: "some" }),
-    ],
+    shots: [0, -3, 3].map((thirds) => shot(ev(thirds), av(thirds))),
   },
   mvt12: {
     fiche: "MVT-12",
-    shots: [shot("f/22-2s", manual({ aperture: "f/22", shutter: "2 s" }), { meter: "+4,5 IL", noise: "hautes lumières écrêtées au point visé" })],
+    shots: [shot("f/22-2s", manual({ aperture: "f/22", shutter: "2 s" }))],
   },
   exp01: {
     fiche: "EXP-01",
     shots: [
-      shot("ISO100-1/100", manual(), { meter: "−0,2 IL", snr: "97:1 (balance indicator)", focusDistance: "8,4 m" }, GROUND_EXP01),
-      shot("ISO1600-1/100", manual({ iso: 1600 }), { meter: "+3,8 IL", snr: "96:1 (balance indicator)" }, GROUND_EXP01),
-      shot("ISO1600-1/1600", manual({ iso: 1600, shutter: "1/1600 s" }), { meter: "−0,2 IL", snr: "24:1 (balance indicator)" }, GROUND_EXP01),
+      shot("ISO100-1/100", manual(), GROUND_EXP01),
+      shot("ISO1600-1/100", manual({ iso: 1600 }), GROUND_EXP01),
+      shot("ISO1600-1/1600", manual({ iso: 1600, shutter: "1/1600 s" }), GROUND_EXP01),
     ],
   },
   step: {
@@ -335,6 +302,7 @@ async function main(root, out, options) {
         clippedPercent: Number(((100 * overlay) / (width * height)).toFixed(4)),
         clippedBox: clipped ? [box[0] / width, box[1] / height, box[2] / width, box[3] / height].map((v) => Number(v.toFixed(3))) : null,
         crushedPixels: crushed,
+        crushedPercent: Number(((100 * crushed) / (width * height)).toFixed(4)),
         meanLinearLuminance: Number((luminance / (width * height)).toFixed(6)),
         clippingText: document.getElementById("review-clipping").textContent,
         caption: document.getElementById("review-caption").textContent,
@@ -392,7 +360,6 @@ async function main(root, out, options) {
       fiche: series.fiche,
       settings: definition.settings,
       focusPoint: definition.focus,
-      quoted: definition.quoted,
       ...read,
       caption,
       clippingText: plain(read.clippingText),
@@ -404,7 +371,7 @@ async function main(root, out, options) {
     results.push(record);
     write();
     console.log(
-      `${name} ${definition.id} t=${time}: ${record.clippedPixels} px (${record.clippedPercent} %), ${record.exposure}, luminance ${record.meanLinearLuminance} | ${caption} | ${record.noiseLine} | ${record.indicator.noise}`,
+      `${name} ${definition.id} t=${time}: ${record.clippedPixels} px (${record.clippedPercent} %), black ${record.crushedPercent} %, ${record.exposure}, luminance ${record.meanLinearLuminance} | ${caption} | ${record.noiseLine} | ${record.indicator.noise}`,
     );
     return record;
   };
