@@ -1008,7 +1008,7 @@ async function checkMissingManifest(browser, contextOptions, base, check) {
       new RegExp(progress).test(detail),
       `« ${detail} » ; total attendu : ${total} Mio`,
     );
-    await page.click("#credits");
+    await openSetting(page, "credits");
     const items = await page.evaluate(() =>
       [...document.querySelectorAll("#credits-list > li")].map((item) => [...item.querySelectorAll("a")].map((a) => `${a.textContent} ${a.getAttribute("href")}`)),
     );
@@ -1971,8 +1971,8 @@ async function checkPhoneLayout(browser, base, check) {
     // Fenêtres (INT-20), à 320 × 664 px : « Fermer » visible sans faire défiler ; rouverte, la fenêtre est en haut ;
     // un toucher sur le fond la ferme, un doigt posé dedans et levé sur le fond ne la ferme pas.
     const dialogs = [];
-    for (const [button, id, close] of [["af-button", "af-dialog", "af-close"], ["preview-button", "preview-dialog", "preview-close"], ["meter-value", "exposure-dialog", "exposure-close"], ["body-button", "body-dialog", "body-close"]]) {
-      await page.evaluate((b) => document.getElementById(b).click(), button);
+    for (const [setting, id, close] of [["focus", "af-dialog", "af-close"], ["preview", "preview-dialog", "preview-close"], ["exposure", "exposure-dialog", "exposure-close"], ["body", "body-dialog", "body-close"]]) {
+      await openSetting(page, setting, "script");
       await page.waitForTimeout(200);
       const shown = await page.evaluate(({ id, close }) => {
         const d = document.getElementById(id);
@@ -1986,7 +1986,7 @@ async function checkPhoneLayout(browser, base, check) {
       }, id);
       await page.evaluate((c) => document.getElementById(c).click(), close);
       await page.waitForTimeout(150);
-      await page.evaluate((b) => document.getElementById(b).click(), button);
+      await openSetting(page, setting, "script");
       await page.waitForTimeout(150);
       const reopened = await page.evaluate((id) => document.getElementById(id).scrollTop, id);
       // Un toucher de l'écran tactile émulé, en haut à gauche, sur le fond.
@@ -1994,7 +1994,7 @@ async function checkPhoneLayout(browser, base, check) {
       await page.waitForTimeout(150);
       const closedByBackdrop = await page.evaluate((id) => !document.getElementById(id).open, id);
       if (!closedByBackdrop) await page.keyboard.press("Escape");
-      await page.evaluate((b) => document.getElementById(b).click(), button);
+      await openSetting(page, setting, "script");
       await page.waitForTimeout(150);
       const inside = await page.evaluate((id) => {
         const b = document.querySelector(`#${id} h2`).getBoundingClientRect();
@@ -2089,6 +2089,31 @@ async function checkPhoneLayout(browser, base, check) {
     await context.close();
   }
 }
+
+// Turning a dial and opening a setting go through these helpers: a change of the controls of the
+// simulator is then made here rather than in each step.
+const SETTING_BUTTONS = {
+  exposure: "meter-value",
+  body: "body-button",
+  preview: "preview-button",
+  focus: "af-button",
+  release: "release-button",
+  challenges: "challenge-button",
+  credits: "credits",
+};
+const dialButton = (dial, step) => `[data-dial="${dial}"][data-step="${step}"]`;
+
+// `by`: "pointer" is a real click, "touch" a tap, "script" calls click() in the page, all the times in one turn.
+async function activate(page, selector, times, by) {
+  if (by === "script") {
+    await page.evaluate(([s, k]) => { for (let i = 0; i < k; i++) document.querySelector(s).click(); }, [selector, times]);
+    return;
+  }
+  for (let i = 0; i < times; i++) await (by === "touch" ? page.locator(selector).tap() : page.click(selector));
+}
+// `notches` is signed: positive on the + side.
+const turnDial = (page, dial, notches, by = "pointer") => activate(page, dialButton(dial, Math.sign(notches)), Math.abs(notches), by);
+const openSetting = (page, setting, by = "pointer") => activate(page, `#${SETTING_BUTTONS[setting]}`, 1, by);
 
 /** Attend que le cadre du viseur soit replacé après un changement de taille de la fenêtre. */
 async function framePlaced(page) {
@@ -2297,7 +2322,7 @@ async function runProfile(browser, name, base, say, report, share) {
       .catch(() => null);
   // Fenêtre « Exposition », état d'une molette, texte de l'indicateur d'exposition.
   const setExposure = async ({ mode, autoIso, compensation }) => {
-    await page.click("#meter-value");
+    await openSetting(page, "exposure");
     if (mode) await page.check(`#exposure-dialog input[name="exposureMode"][value="${mode}"]`);
     if (autoIso === true) await page.check('#exposure-dialog input[name="autoIso"]');
     if (autoIso === false) await page.uncheck('#exposure-dialog input[name="autoIso"]');
@@ -2411,7 +2436,7 @@ async function runProfile(browser, name, base, say, report, share) {
   // Clics répétés sur un bouton (molettes) ; profondeur de champ du viseur, par la fenêtre « Aperçu ».
   const clicks = async (selector, n) => { for (let i = 0; i < n; i++) await page.click(selector); };
   const setDof = async (on) => {
-    await page.click("#preview-button");
+    await openSetting(page, "preview");
     if (on) await page.check('#preview-dialog input[value="depthOfField"]');
     else await page.uncheck('#preview-dialog input[value="depthOfField"]');
     await page.click("#preview-close");
@@ -2473,7 +2498,7 @@ async function runProfile(browser, name, base, say, report, share) {
       };
     }, [across, down]);
   const setGrid = async (kind) => {
-    await page.click("#preview-button");
+    await openSetting(page, "preview");
     await page.check(`#preview-dialog input[name="grid"][value="${kind}"]`);
     await page.click("#preview-close");
   };
@@ -2484,7 +2509,7 @@ async function runProfile(browser, name, base, say, report, share) {
     return m ? Number(m[1].replace(",", ".")) : NaN;
   };
   const setAf = async (mode, area, detection) => {
-    await page.click("#af-button");
+    await openSetting(page, "focus");
     await page.check(`#af-dialog input[name="focusMode"][value="${mode}"]`);
     await page.check(`#af-dialog input[name="areaMode"][value="${area}"]`);
     if (detection) await page.check(`#af-dialog input[name="detection"][value="${detection}"]`);
@@ -2736,7 +2761,7 @@ async function runProfile(browser, name, base, say, report, share) {
       fresh: true,
       run: async () => {
         // Accessibilité (Sujet 38, version 0.4.7 ; constats INT-08, INT-15 et INT-16 de l'audit), lue dans les attributs.
-        const a11y = await page.evaluate(() => {
+        const a11y = await page.evaluate(([apertureUp, shutterUp]) => {
           const named = (id) => {
             const e = document.getElementById(id);
             return { text: e?.textContent ?? "", label: e?.getAttribute("aria-label") ?? "", live: e?.hasAttribute("aria-live") ?? true };
@@ -2744,14 +2769,14 @@ async function runProfile(browser, name, base, say, report, share) {
           return {
             tabIndex: document.getElementById("scene").getAttribute("tabindex"),
             outputs: [...document.querySelectorAll(".dial output")].map((o) => document.getElementById(o.getAttribute("aria-labelledby") ?? "")?.textContent ?? ""),
-            aperture: document.querySelector('[data-dial="aperture"][data-step="1"]')?.getAttribute("aria-label") ?? "",
-            shutter: document.querySelector('[data-dial="shutter"][data-step="1"]')?.getAttribute("aria-label") ?? "",
+            aperture: document.querySelector(apertureUp)?.getAttribute("aria-label") ?? "",
+            shutter: document.querySelector(shutterUp)?.getAttribute("aria-label") ?? "",
             meter: named("meter-value"),
             af: named("af-button"),
             statusRole: document.getElementById("status").getAttribute("role"),
             messageRole: document.getElementById("status-message")?.getAttribute("role") ?? "",
           };
-        });
+        }, [dialButton("aperture", 1), dialButton("shutter", 1)]);
         check(
           "accessibilité : viseur à sa place dans la tabulation, valeurs et boutons nommés",
           a11y.tabIndex === "0" &&
@@ -2820,7 +2845,7 @@ async function runProfile(browser, name, base, say, report, share) {
         // « Retour au départ » le ramène. Carte : x de −8 à 8 m, z de 15 m (en haut) à −7 m (en bas).
         const topCollapsed = !(await page.locator("#top-view-map").isVisible());
         if (topCollapsed) await page.click("#top-view-toggle");
-        await page.click("#af-button");
+        await openSetting(page, "focus");
         await page.check('#af-dialog input[name="focusMode"][value="continuous"]');
         await page.check('#af-dialog input[name="areaMode"][value="auto"]');
         await page.check('#af-dialog input[name="detection"][value="faceEye"]');
@@ -2857,7 +2882,7 @@ async function runProfile(browser, name, base, say, report, share) {
           !samePose(poseTurned, poseStart) && samePose(poseBack, poseStart),
           `au départ : ${poseText(poseStart)} ; tourné : ${poseText(poseTurned)} ; après « Retour au départ » : ${poseText(poseBack)}`,
         );
-        await page.click("#af-button");
+        await openSetting(page, "focus");
         await page.check('#af-dialog input[name="focusMode"][value="single"]');
         await page.check('#af-dialog input[name="areaMode"][value="point"]');
         await page.click("#af-close");
@@ -2877,7 +2902,7 @@ async function runProfile(browser, name, base, say, report, share) {
       run: async () => {
         const topCollapsed = !(await page.locator("#top-view-map").isVisible());
         if (topCollapsed) await page.click("#top-view-toggle");
-        await page.click("#challenge-button");
+        await openSetting(page, "challenges");
         await page.check('#challenge-dialog input[name="challenge"][value="SIT-V2-02"]');
         await page.click("#challenge-close");
         // Cercles du groupe, de gauche à droite, une fois l'état attendu dessiné (la carte se redessine toutes les 250 ms).
@@ -2919,7 +2944,7 @@ async function runProfile(browser, name, base, say, report, share) {
           open === openExpected && closed === closedExpected && overlaps.length === 0,
           `f/1.4 : ${open} (${badge}) ; f/8 : ${closed} ; superposés : ${overlaps.join(", ") || "aucun"}`,
         );
-        await page.click("#challenge-button");
+        await openSetting(page, "challenges");
         await page.check('#challenge-dialog input[name="challenge"][value="none"]');
         await page.click("#challenge-close");
         if (topCollapsed) await page.click("#top-view-toggle");
@@ -2942,9 +2967,9 @@ async function runProfile(browser, name, base, say, report, share) {
         // réglages se font effet coupé, puis l'effet reste coupé : en rendu logiciel, il ralentit chaque image ; les étapes
         // suivantes partent sans lui (start).
         await setDof(false);
-        await clicks('[data-dial="focal"][data-step="1"]', 4);
-        await clicks('[data-dial="aperture"][data-step="-1"]', 15);
-        await clicks('[data-dial="shutter"][data-step="1"]', 14);
+        await turnDial(page, "focal", 4);
+        await turnDial(page, "aperture", -15);
+        await turnDial(page, "shutter", 14);
         // Les deux mesures doivent comparer le même fond. Appareil au point de départ, ce n'était pas toujours le cas :
         // la tête de Sophia (animée, presque dans le plan de netteté) et le promeneur (à 12,5 m, x de −5 à 5 m) passent
         // dans la zone mesurée, et l'horloge de la scène avance entre les deux mesures. Selon l'instant, le contrôle
@@ -2983,7 +3008,6 @@ async function runProfile(browser, name, base, say, report, share) {
         // et 60,7 % à 97.
         if (withPhoto) {
           const margin = 80;
-          const press = (selector, n) => page.evaluate(([s, k]) => { for (let i = 0; i < k; i++) document.querySelector(s).click(); }, [selector, n]);
           const shootRegion = async () => {
             await page.evaluate(() => document.getElementById("shutter-button").click());
             await page.waitForFunction(
@@ -3011,11 +3035,11 @@ async function runProfile(browser, name, base, say, report, share) {
             await page.waitForFunction(() => document.getElementById("review").hidden, null, { timeout: 60000 });
             return region;
           };
-          await press('[data-dial="aperture"][data-step="1"]', 24);
-          await press('[data-dial="shutter"][data-step="-1"]', 24);
+          await turnDial(page, "aperture", 24, "script");
+          await turnDial(page, "shutter", -24, "script");
           const reference = await shootRegion();
-          await press('[data-dial="aperture"][data-step="-1"]', 24);
-          await press('[data-dial="shutter"][data-step="1"]', 24);
+          await turnDial(page, "aperture", -24, "script");
+          await turnDial(page, "shutter", 24, "script");
           const wide = await shootRegion();
           const focusMatch = /(?:mise au point|verrouillée) à (\d+,\d)\u00a0m/.exec(wide.caption);
           const focusM = focusMatch ? Number(focusMatch[1].replace(",", ".")) : NaN;
@@ -3062,8 +3086,8 @@ async function runProfile(browser, name, base, say, report, share) {
         // Comme dans le parcours d'une seule traite, où la mesure à ISO 6400 suivait l'étape « profondeur de champ » :
         // l'aperçu de la profondeur de champ coupé.
         await setDof(false);
-        for (let i = 0; i < 18; i++) await page.click('[data-dial="iso"][data-step="1"]');
-        for (let i = 0; i < 16; i++) await page.click('[data-dial="shutter"][data-step="1"]');
+        await turnDial(page, "iso", 18);
+        await turnDial(page, "shutter", 16);
         await page.waitForTimeout(800);
         const noisy = await frameNoise(page);
         check("bruit du viseur à ISO 6400", Math.max(...noisy) > 0.3, noisy.map((v) => v.toFixed(2)).join(" / "));
@@ -3075,13 +3099,13 @@ async function runProfile(browser, name, base, say, report, share) {
           `${groundLow} → ${noiseHigh} (rapport ${snrRatio.toFixed(2)})`,
         );
         await g.tap(groundBox.x + groundBox.width / 2, groundBox.y + groundBox.height / 2);
-        await page.click("#preview-button");
+        await openSetting(page, "preview");
         await page.uncheck('#preview-dialog input[value="all"]');
         await page.click("#preview-close");
         await page.waitForTimeout(500);
         const quiet = await frameNoise(page);
         check("aperçu coupé : pas de bruit", Math.max(...quiet) < 0.05, quiet.map((v) => v.toFixed(2)).join(" / "));
-        await page.click("#preview-button");
+        await openSetting(page, "preview");
         await page.check('#preview-dialog input[value="all"]');
         await page.click("#preview-close");
       },
@@ -3103,12 +3127,12 @@ async function runProfile(browser, name, base, say, report, share) {
           `${aBright.name} ${aBright.value}${aBright.flashing ? ", clignote" : ""}${aBright.disabled ? ", molette grisée" : ""}`,
         );
         // ISO 100 puis f/4 : vitesse 34,5 → 1/100 s, puis 40,5 → 1/400 s (à égalité, le cran qui assombrit).
-        await clicks('[data-dial="iso"][data-step="-1"]', 18);
+        await turnDial(page, "iso", -18);
         const a8 = await dialState("shutter");
-        await clicks('[data-dial="aperture"][data-step="-1"]', 6);
+        await turnDial(page, "aperture", -6);
         const a4 = await dialState("shutter");
         check("mode Av : la vitesse suit l'ouverture", a8.value === "1/100\u00a0s" && a4.value === "1/400\u00a0s" && !a4.flashing, `f/8 : ${a8.value} ; f/4 : ${a4.value}`);
-        await clicks('[data-dial="aperture"][data-step="1"]', 6);
+        await turnDial(page, "aperture", 6);
         // S à 1/4000 s, ISO 100 : ouverture −1,5, plus grande que f/1.4 : elle clignote (pas assez de lumière). Avec
         // l'ISO auto, ISO 125 et f/1.4.
         await setExposure({ mode: "S" });
@@ -3123,7 +3147,7 @@ async function runProfile(browser, name, base, say, report, share) {
         );
         // M, 1/100 s, ISO auto, correction +1 IL : ISO 15 + 35 − 46,5 = 3,5 → ISO 200 ; l'indicateur montre l'écart à
         // l'exposition visée, −0,2 IL.
-        await clicks('[data-dial="shutter"][data-step="-1"]', 16);
+        await turnDial(page, "shutter", -16);
         await setExposure({ mode: "M", compensation: 3 });
         const mIso = await dialState("iso");
         const mMeter = await meterText();
@@ -3717,7 +3741,7 @@ async function runProfile(browser, name, base, say, report, share) {
           await g.tapElement("#shutter-button");
           await page.waitForFunction(() => !document.getElementById("review").hidden && document.getElementById("progress").hidden && document.getElementById("review-image").complete, null, { timeout: 300000 });
         };
-        await clicks('[data-dial="shutter"][data-step="-1"]', 8);
+        await turnDial(page, "shutter", -8);
         await shoot();
         // La photo suivante s'ouvre en haut de l'écran de revue (constat INT-17 de l'audit, version 0.3.59). Sur le
         // profil iphone, avec la police de la CI (viseur de 238 px), « Infos » a fait défiler l'écran de revue de la
@@ -3793,8 +3817,8 @@ async function runProfile(browser, name, base, say, report, share) {
           `sans le réglage : animation « ${blinking.animation} », ${blinking.running} en cours ; avec : « ${still.animation} », ${still.running} en cours, opacité ${still.opacity}, bouton « ${still.button} », « ${still.text.split(". ").pop()} » ; réglage rendu : « ${blinkingAgain.animation} », ${blinkingAgain.running} en cours`,
         );
         await page.click("#review-back");
-        await clicks('[data-dial="shutter"][data-step="1"]', 8);
-        await clicks('[data-dial="iso"][data-step="-1"]', 11);
+        await turnDial(page, "shutter", 8);
+        await turnDial(page, "iso", -11);
         // L'affichage « hautes lumières » est gardé pour la photo suivante : sans zone écrêtée, rien ne clignote.
         await shoot();
         const underZones = await reviewInfo();
@@ -3811,8 +3835,8 @@ async function runProfile(browser, name, base, say, report, share) {
         // les histogrammes, des zones blanches et une part au noir complet non nulle ; avec « réduire les animations »
         // émulé, le calque reste affiché sans animation.
         await page.click("#review-back");
-        await clicks('[data-dial="aperture"][data-step="1"]', 9);
-        await clicks('[data-dial="iso"][data-step="-1"]', 7);
+        await turnDial(page, "aperture", 9);
+        await turnDial(page, "iso", -7);
         await shoot();
         const dark = await reviewInfo();
         const darkWhite = (100 * dark.zones.white) / dark.pixels;
@@ -3941,7 +3965,7 @@ async function runProfile(browser, name, base, say, report, share) {
         // cadre sur tous les profils ; au 200 mm, le cadre horizontal le coupe, et le critère n'est pas écrit. Réussi sur
         // trépied : étape « défis ».
         const pickChallenge = async (id) => {
-          await page.click("#challenge-button");
+          await openSetting(page, "challenges");
           await page.check(`#challenge-dialog input[name="challenge"][value="${id}"]`);
           await page.click("#challenge-close");
         };
@@ -4076,7 +4100,7 @@ async function runProfile(browser, name, base, say, report, share) {
           await g.tap(box.x + box.width / 2, box.y + box.height / 2);
           await page.waitForFunction(() => document.getElementById("focus-marker").classList.contains("locked"), null, { timeout: 60000 });
           normal = await shoot();
-          await clicks('[data-dial="shutter"][data-step="-1"]', 3);
+          await turnDial(page, "shutter", -3);
           brighter = await shoot();
         } finally {
           await page.evaluate(() => {
@@ -4107,7 +4131,7 @@ async function runProfile(browser, name, base, say, report, share) {
         // 6,6 m, la zone nette va jusqu'à l'infini et le fond photo est net (SIT-01 à reprendre), quel que soit le
         // cadrage (vertical sur le profil Android, où la poubelle sort du cadre).
         const challengeShot = async (id, during = null, first = null) => {
-          await page.click("#challenge-button");
+          await openSetting(page, "challenges");
           await page.check(`#challenge-dialog input[name="challenge"][value="${id}"]`);
           await page.click("#challenge-close");
           await g.tapElement("#shutter-button");
@@ -4121,7 +4145,7 @@ async function runProfile(browser, name, base, say, report, share) {
           await page.click("#review-back");
           return text;
         };
-        await page.click("#af-button");
+        await openSetting(page, "focus");
         await page.check('#af-dialog input[name="focusMode"][value="continuous"]');
         await page.check('#af-dialog input[name="areaMode"][value="auto"]');
         await page.check('#af-dialog input[name="detection"][value="faceEye"]');
@@ -4174,7 +4198,7 @@ async function runProfile(browser, name, base, say, report, share) {
           groupNoise !== null && noiseLine.test(groupNoise.text) && noiseOnPhoto(groupNoise) && / · Zone complète · œil · /.test(groupAim?.caption ?? "") && aimGap < 0.03,
           `${groupNoise ? noiseDetail(groupNoise) : "bulletin non lu"} ; repère du viseur au point ${groupAim ? `${groupAim.x.toFixed(4)},${groupAim.y.toFixed(4)}` : "-"} (écart ${Number.isFinite(aimGap) ? aimGap.toFixed(4) : "-"}) ; légende : ${(groupAim?.caption ?? "").slice(0, 90)}`,
         );
-        await clicks('[data-dial="aperture"][data-step="1"]', 9);
+        await turnDial(page, "aperture", 9);
         // Fiche ouverte depuis le bulletin, puis une autre fiche depuis un lien de la première (version 0.3.47).
         const ficheTitle = (prefix) =>
           page
@@ -4196,7 +4220,7 @@ async function runProfile(browser, name, base, say, report, share) {
           fromBulletin.title.startsWith("NET-01") && fromBulletin.banner === (isReviewed("NET-01") ? 0 : 1) && fromLink.title.startsWith("SIT-01"),
           `${fromBulletin.title} (bandeau : ${fromBulletin.banner ? "oui" : "non"}) puis ${fromLink.title}`,
         );
-        await clicks('[data-dial="aperture"][data-step="-1"]', 9);
+        await turnDial(page, "aperture", -9);
         check(
           "défi SIT-01 à f/22 : fond encore net, à reprendre",
           /Défi SIT-01 · .* — à reprendre/.test(portrait) &&
@@ -4205,7 +4229,7 @@ async function runProfile(browser, name, base, say, report, share) {
             /À revoir\u00a0: NET-01.*MES-09 Posemètre en manuel/.test(portrait),
           portrait.split("\n").filter((l) => /Défi|Réussi|Manqué|À revoir/.test(l)).join(" | "),
         );
-        await page.click("#challenge-button");
+        await openSetting(page, "challenges");
         await page.check('#challenge-dialog input[name="challenge"][value="none"]');
         // Bouton « Fiche » de la fenêtre « Défis » : la fiche s'ouvre par-dessus, la fenêtre « Défis » reste derrière.
         await page.click('#challenge-dialog .fiche-open[data-fiche="SIT-05"]');
@@ -4214,7 +4238,7 @@ async function runProfile(browser, name, base, say, report, share) {
         const challengesOpen = await page.evaluate(() => document.getElementById("challenge-dialog").open);
         check("défis : fiche de la situation", fromChallenges.title.startsWith("SIT-05") && challengesOpen, `${fromChallenges.title} ; fenêtre « Défis » encore ouverte : ${challengesOpen ? "oui" : "non"}`);
         await page.click("#challenge-close");
-        await page.click("#af-button");
+        await openSetting(page, "focus");
         await page.check('#af-dialog input[name="focusMode"][value="single"]');
         await page.check('#af-dialog input[name="areaMode"][value="point"]');
         await page.click("#af-close");
@@ -4236,7 +4260,7 @@ async function runProfile(browser, name, base, say, report, share) {
       run: async () => {
         const topCollapsed = !(await page.locator("#top-view-map").isVisible());
         if (topCollapsed) await page.click("#top-view-toggle");
-        await page.click("#challenge-button");
+        await openSetting(page, "challenges");
         await page.check('#challenge-dialog input[name="challenge"][value="SIT-V2-02"]');
         await page.click("#challenge-close");
         const badgeDistance = () =>
@@ -4274,7 +4298,7 @@ async function runProfile(browser, name, base, say, report, share) {
           /Défi SIT-V2-02 · Portrait\u00a0: choisir sa distance — étape 1 sur 2/.test(first) && d85 > 6.3 && d85 < 6.9 && Math.abs(target - (d85 * 24) / 85) < 0.011 && !/Réussi|Manqué/.test(first),
           first.split("\n").filter((l) => /Défi|Photo au|Réussi|Manqué/.test(l)).join(" | "),
         );
-        await clicks('[data-dial="focal"][data-step="-1"]', 5);
+        await turnDial(page, "focal", -5);
         const steps = Number.isFinite(target) ? Math.round((d85 - target) / 0.1) : 0;
         await clicks("#top-view-forward", steps);
         await page
@@ -4311,12 +4335,12 @@ async function runProfile(browser, name, base, say, report, share) {
             /Réussi\u00a0: œil de Sophia dans le cadre et dans la zone nette sur les deux photos/.test(second),
           `« Avancer » × ${steps}, pastille à ${near} m ; ${second.split("\n").filter((l) => /Défi|Sophia à|Réussi|Manqué/.test(l)).join(" | ")}`,
         );
-        await page.click("#challenge-button");
+        await openSetting(page, "challenges");
         await page.check('#challenge-dialog input[name="challenge"][value="none"]');
         await page.click("#challenge-close");
         await page.click("#top-view-reset");
-        await clicks('[data-dial="focal"][data-step="1"]', 5);
-        await page.click("#af-button");
+        await turnDial(page, "focal", 5);
+        await openSetting(page, "focus");
         await page.check('#af-dialog input[name="focusMode"][value="single"]');
         await page.check('#af-dialog input[name="areaMode"][value="point"]');
         await page.click("#af-close");
@@ -4339,7 +4363,7 @@ async function runProfile(browser, name, base, say, report, share) {
       run: async () => {
         const topCollapsed = !(await page.locator("#top-view-map").isVisible());
         if (topCollapsed) await page.click("#top-view-toggle");
-        await page.click("#challenge-button");
+        await openSetting(page, "challenges");
         await page.check('#challenge-dialog input[name="challenge"][value="SIT-28"]');
         await page.click("#challenge-close");
         // Point de la carte (x, −z en mètres) sur l'écran par getScreenCTM, comme l'application : sur un téléphone, la
@@ -4400,7 +4424,7 @@ async function runProfile(browser, name, base, say, report, share) {
           `panneau ${timer.grey ? "grisé" : "actif"} pendant le compte ; ${lines(timer.text)}`,
         );
         const enabled = await page.evaluate(() => !document.querySelector("#camera-panel button").disabled);
-        await page.click("#release-button");
+        await openSetting(page, "release");
         await page.check('#release-dialog input[name="release"][value="single"]');
         await page.click("#release-close");
         const single = await shoot("vue-par-vue");
@@ -4412,13 +4436,13 @@ async function runProfile(browser, name, base, say, report, share) {
             /tu n'es pas sur la photo/.test(single.text),
           `panneau ${enabled ? "actif" : "grisé"} après le calcul ; ${lines(single.text)}`,
         );
-        await page.click("#challenge-button");
+        await openSetting(page, "challenges");
         await page.check('#challenge-dialog input[name="challenge"][value="none"]');
         await page.click("#challenge-close");
         await page.click("#top-view-reset");
         // Point de mise au point ramené au centre, verrou levé par un passage en AF Servo, pour les étapes suivantes.
         await g.tap(frame.x + 0.5 * frame.width, frame.y + 0.5 * frame.height);
-        await page.click("#af-button");
+        await openSetting(page, "focus");
         await page.check('#af-dialog input[name="focusMode"][value="continuous"]');
         await page.check('#af-dialog input[name="focusMode"][value="single"]');
         await page.click("#af-close");
@@ -4900,12 +4924,12 @@ async function runProfile(browser, name, base, say, report, share) {
         const magnified = await read();
         check("repère en AF-S : au milieu de la loupe, centrée sur le point touché", !magnified.hidden && Math.hypot(magnified.x, magnified.y) * magnified.long <= 2, describe(magnified));
         for (let i = 0; i < 3 && (await loupe.getAttribute("aria-pressed")) === "true"; i++) await loupe.click();
-        await g.tapElement('[data-dial="focal"][data-step="1"]');
+        await turnDial(page, "focal", 1, g.touch ? "touch" : "pointer");
         await page.waitForTimeout(1000);
         const longer = await read();
         check("repère en AF-S : suit ce qui est mis au point de 50 à 70 mm", same(before, longer, 70 / 50), `50 mm : ${describe(before)} ; 70 mm : ${describe(longer)}`);
         // At 200 mm the point leaves the frame.
-        for (let i = 0; i < 10; i++) await page.evaluate(() => document.querySelector('[data-dial="focal"][data-step="1"]').click());
+        for (let i = 0; i < 10; i++) await turnDial(page, "focal", 1, "script");
         await page.waitForTimeout(1000);
         const out = await read();
         check("repère en AF-S : masqué quand ce qui est mis au point sort du cadre", out.hidden, describe(out));
@@ -5044,7 +5068,7 @@ async function runProfile(browser, name, base, say, report, share) {
         // du Z 6 à 5 vues par seconde avant). En rendu logiciel, l'horloge de la scène avance moins vite que
         // le temps réel (100 ms au plus par image) : le déclencheur est relâché quand le bouton annonce au moins
         // deux vues, et non au bout d'une durée fixe (une seconde ne suffisait pas sur les profils mobiles).
-        await page.click("#release-button");
+        await openSetting(page, "release");
         await page.check('#release-dialog input[name="release"][value="cl"]');
         await page.click("#release-close");
         const shutterBox = await page.locator("#shutter-button").boundingBox();
@@ -5080,7 +5104,7 @@ async function runProfile(browser, name, base, say, report, share) {
         );
         if (outDir) await page.screenshot({ path: path.join(outDir, `${name}-rafale.png`), timeout: 120000 });
         await page.click("#review-back");
-        await page.click("#release-button");
+        await openSetting(page, "release");
         await page.check('#release-dialog input[name="release"][value="single"]');
         await page.click("#release-close");
         // Viseur de nouveau commandé après les calculs (relecture de la version 0.3.63, constat C-2) : après la rafale,
@@ -5158,11 +5182,11 @@ async function runProfile(browser, name, base, say, report, share) {
           review.hidden = true;
           return fixed;
         });
-        await page.click("#challenge-button");
+        await openSetting(page, "challenges");
         await page.check('#challenge-dialog input[name="challenge"][value="SIT-28"]');
         await page.click("#challenge-close");
         const alone = await shoot(async () => undefined);
-        await page.click("#challenge-button");
+        await openSetting(page, "challenges");
         await page.check('#challenge-dialog input[name="challenge"][value="none"]');
         await page.click("#challenge-close");
         // Issue #366 : la fenêtre « Aperçu », ouverte au clavier pendant le compte et fermée par Échap pendant le calcul, rend
@@ -5189,7 +5213,7 @@ async function runProfile(browser, name, base, say, report, share) {
         // ouverte sans qu'il ait le focus, comme à la souris dans Safari.
         const witness = { button: "", page: "" };
         if (!covers) {
-          await page.click("#challenge-button");
+          await openSetting(page, "challenges");
           await page.check('#challenge-dialog input[name="challenge"][value="SIT-01"]');
           await page.click("#challenge-close");
           const preview = async (open) => {
@@ -5225,7 +5249,7 @@ async function runProfile(browser, name, base, say, report, share) {
             ficheClosed = await active();
             await page.evaluate(() => document.getElementById("review-back").click());
           });
-          await page.click("#challenge-button");
+          await openSetting(page, "challenges");
           await page.check('#challenge-dialog input[name="challenge"][value="none"]');
           await page.click("#challenge-close");
         }
@@ -5384,7 +5408,7 @@ async function runProfile(browser, name, base, say, report, share) {
         await page.waitForFunction(() => !document.getElementById("focus-marker").classList.contains("locked"), null, { timeout: 30000 });
         const before = await state();
         // Un exercice : 18 mm, le bas du cadre touché (le sol, vers 5 m, se verrouille), puis le reste.
-        await clicks('[data-dial="focal"][data-step="-1"]', 3);
+        await turnDial(page, "focal", -3);
         const frameBox = await page.locator("#frame").boundingBox();
         await g.tap(frameBox.x + frameBox.width / 2, frameBox.y + 0.92 * frameBox.height);
         await page.waitForFunction(() => document.getElementById("focus-marker").classList.contains("locked"), null, { timeout: 30000 }).catch(() => undefined);
@@ -5395,11 +5419,10 @@ async function runProfile(browser, name, base, say, report, share) {
         const map = await page.locator("#top-view-map").boundingBox();
         await g.tap(map.x + ((7 + 8) / 16) * map.width, map.y + ((6.6 + 15) / 22) * map.height);
         await cameraAt(6, -6);
-        await page.evaluate(() => {
+        await page.evaluate((notches) => {
           const radio = (dialog, name, value) => document.querySelector(`#${dialog} input[name=${name}][value=${value}]`).click();
           const click = (selector) => document.querySelector(selector).click();
-          click('[data-dial="aperture"][data-step="1"]');
-          click('[data-dial="iso"][data-step="1"]');
+          notches.forEach(click);
           radio("exposure-dialog", "exposureMode", "A");
           const compensation = document.querySelector("#exposure-dialog select[name=compensation]");
           compensation.value = "2";
@@ -5412,9 +5435,9 @@ async function runProfile(browser, name, base, say, report, share) {
           click("#top-view-tripod");
           radio("challenge-dialog", "challenge", "SIT-05");
           click("#loupe-button");
-        });
+        }, [dialButton("aperture", 1), dialButton("iso", 1)]);
         const played = await state();
-        await page.click("#body-button");
+        await openSetting(page, "body");
         await page.click("#start-reset");
         const said = await page.evaluate(() => document.getElementById("start-reset-said").textContent);
         if (outDir) await page.screenshot({ path: path.join(outDir, `${name}-depart.png`), timeout: 120000 });
@@ -5699,7 +5722,7 @@ async function runProfile(browser, name, base, say, report, share) {
         // puis rechargement. Avant la version 0.3.72, le défi de l'adresse revenait et écrasait le choix mémorisé.
         // Placé après les contrôles qui lisent la page chargée : le rechargement n'attend que le texte du bouton
         // « Défis », écrit au démarrage, pas la fin du chargement de la scène.
-        await page.click("#challenge-button");
+        await openSetting(page, "challenges");
         await page.check('#challenge-dialog input[name="challenge"][value="none"]');
         await page.click("#challenge-close");
         // Automatic area with face and eye detection, kept by this reload in AF-S (issue #277, checked below).
