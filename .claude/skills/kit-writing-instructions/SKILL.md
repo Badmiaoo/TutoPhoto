@@ -13,6 +13,13 @@ description: Holds the instruction files of Claude Code to what makes them follo
   its variants: a Bash rule matches the command as written (`git -C . push` escapes
   `Bash(git push *)`), a Read deny leaves a script that opens the file free, and a PreToolUse hook
   judges the command before it runs.
+- A hook, a `deny` or `ask` rule, a plugin or a variable of one repository goes in its
+  `.claude/settings.project.json`, never in `.claude/settings.json`, which the package composes. The
+  file holds `permissions.deny`, `permissions.ask`, `hooks`, `env` and `enabledPlugins`, and only
+  adds: what the package sets, an `allow` rule and a path that starts with `!` are refused. Then run
+  `python3 .claude/kit/settings.py compose` and commit the files it names. Write it only when the
+  user asks: a hook runs in their terminal and can approve a call. The pull request says that it
+  changes this file, and is merged, in a cloud session too, only on their yes.
 - What has to hold in a Project thread is written in a rule or a skill: the thread reads neither the
   repository's hooks, nor its permission rules, nor its `env` block.
 - Judge a change by an isolated `claude -p` run rather than by rereading, and start from

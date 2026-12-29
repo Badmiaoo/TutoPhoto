@@ -1,0 +1,36 @@
+name: security-scan
+
+# Once a week, opens the issue that reminds the user of the security scan, where the last one is
+# more than a month old (.claude/kit/scan-reminder.py). It scans nothing and starts no session: the
+# user does, by hand (.claude/reference/kit-security-scan.md). Run again, it opens no second issue.
+on:
+  schedule:
+    # Not at the start of an hour, when GitHub delays or drops scheduled runs.
+    - cron: '23 6 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  # The same name on every branch: of two runs at once, the second waits, then finds the first one's issue.
+  group: kit-security-scan
+  cancel-in-progress: false
+
+jobs:
+  remind:
+    # A run started by hand can name any branch, and this job writes: the default branch only.
+    if: github.event_name == 'schedule' || github.ref_name == github.event.repository.default_branch
+    # The single-CPU runner: this job lasts a few seconds, and a minute costs a third there.
+    runs-on: ubuntu-slim
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      # To create the label and the issue, and to assign it.
+      issues: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+      - name: Open the reminder where the last scan is old
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 .claude/kit/scan-reminder.py --execute
