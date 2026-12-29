@@ -20,14 +20,18 @@
 //   camera, the camera will assign priority to the closest subject » ; ici, la plus petite distance de la
 //   zone. Le manuel ne donne pas la taille des zones : elle est choisie pour TutoPhoto (ui/panel/view.ts).
 // - AF zone automatique (MAP-09, décision du 9 novembre 2026) : priorité aux visages et aux yeux détectés
-//   (camera/faces.ts), selon le réglage a4 du Z 6. Toucher le viseur choisit le visage le plus proche du point
-//   touché, que l'appareil suit ensuite (« the camera will track the selected subject as it moves through
-//   the frame ») ; sans toucher, le visage le plus proche du point de mise au point. Sans visage détecté,
-//   le sujet le plus proche dans tout le cadre, règle écrite dans le manuel du Nikon COOLPIX P1100 (« the
-//   camera automatically selects one or more of the nine focus areas containing the subject closest to the
-//   camera ») [nikon-p1100-af-area], faute de règle écrite pour le Z 6 ; ou, après un toucher sans visage, le
-//   point touché, comme le déclencheur tactile du Z 6 (« focus on the selected point »).
+//   (camera/faces.ts), selon le réglage a4 du Z 6 ; le choix est dans camera/autoChoice.ts. Toucher le viseur
+//   choisit le visage le plus proche du point touché, que l'appareil suit ensuite (« the camera will track the
+//   selected subject as it moves through the frame ») ; sans toucher, le visage le plus proche du point de mise
+//   au point. Sans visage détecté, le sujet le plus proche dans tout le cadre, règle écrite dans le manuel du
+//   Nikon COOLPIX P1100 (« the camera automatically selects one or more of the nine focus areas containing the
+//   subject closest to the camera ») [nikon-p1100-af-area], faute de règle écrite pour le Z 6.
 //   https://onlinemanual.nikonimglib.com/p1100/en/08-31.html
+// - Après un toucher sans visage (issue #284), l'endroit touché est gardé, comme une place de la scène, tant
+//   qu'il est dans la zone couverte : un visage détecté ailleurs ne la prend pas. L'EOS R50 verrouille son cadre
+//   sur le sujet touché et le suit [canon-eos-r50-af-area-fr] ; la place gardée, sans suivi, est l'approximation de
+//   TutoPhoto. La place est oubliée quand on change de mode de mise au point, de zone ou de sujet à détecter,
+//   et au retour au départ.
 // Non simulé : les échecs et les hésitations de l'autofocus (sujet peu contrasté, faible lumière), la
 // priorité au déclenchement ou à la mise au point, la prédiction du mouvement (la distance mesurée au
 // déclenchement est exacte), la taille minimale d'un sujet pour qu'une zone large le retienne, le suivi d'un
@@ -45,7 +49,8 @@ import { Vector3, type Matrix } from "@babylonjs/core/Maths/math.vector";
 import { DepthRenderer } from "@babylonjs/core/Rendering/depthRenderer";
 import { RenderTargetTexture } from "@babylonjs/core/Materials/Textures/renderTargetTexture";
 import { depthOrGround, type GroundInfo } from "./optics";
-import { detectFaces, nearestFace, type CanvasPoint, type DetectionView, type FaceSubject } from "./faces";
+import { detectFaces, type CanvasPoint, type DetectionView, type FaceSubject } from "./faces";
+import { NO_MEMORY, chooseAuto, touchedPlace, type AutoMemory } from "./autoChoice";
 import { ownReading, type OwnReading } from "./focusReading";
 import { DepthReadings } from "./depthReadings";
 import { hold, seen, type FocusTarget, type HeldTarget, type SeenTarget } from "./heldTarget";
@@ -95,10 +100,10 @@ export class Autofocus {
   /** False until a reading succeeds: the first one is made in AF-S too, to place the lens (camera/focusReading.ts). */
   private measuredOnce = false;
   private readonly listeners: (() => void)[] = [];
-  /** Zone automatique : sujet suivi, choix à refaire après un toucher, toucher sans visage. */
-  private selectedId: string | null = null;
-  private reselect = false;
-  private touchedWithoutFace = false;
+  /** Automatic area: what it keeps from one reading to the next (camera/autoChoice.ts). */
+  private memory: AutoMemory = NO_MEMORY;
+  /** A touch no reading has seen yet. */
+  private pendingTouch = false;
   private wasAuto = false;
   private focusTarget: HeldTarget | null = null;
 
@@ -153,6 +158,7 @@ export class Autofocus {
     }, FOCUS_REFRESH_MS);
     // Passage en AF-S : l'objectif reste à la distance courante, sans verrou. Passage en AF-C : plus de verrou.
     settings.subscribe((changed) => {
+      if (changed.has("focusMode") || changed.has("areaMode") || changed.has("detection")) this.forgetPlace();
       if (!changed.has("focusMode")) return;
       this.isLocked = false;
       this.notify();
@@ -204,7 +210,7 @@ export class Autofocus {
    * faire le point et verrouiller.
    */
   touch(): Promise<void> {
-    this.reselect = true;
+    this.pendingTouch = true;
     if (this.mode() === "single") return this.focusNow();
     return this.measure();
   }
@@ -242,10 +248,17 @@ export class Autofocus {
   restart(): void {
     void this.readings.inTurn(() => {
       this.isLocked = false;
-      this.reselect = false;
+      this.pendingTouch = false;
       this.wasAuto = false;
       this.measuredOnce = false;
       this.notify();
+    });
+  }
+
+  /** The place touched is no longer focused, after the readings under way; what the viewfinder shows stays. */
+  forgetPlace(): void {
+    void this.readings.inTurn(() => {
+      this.memory = { ...this.memory, place: null };
     });
   }
 
@@ -313,44 +326,55 @@ export class Autofocus {
     const area = this.focusArea();
     if (!area.auto || reading === "rest") {
       this.wasAuto = false;
+      // A touch made outside the automatic area leaves no place to keep there.
+      if (reading === "focus") this.pendingTouch = false;
       const zone = area.auto ? null : area.zone;
       const distance = zone ? ((await this.nearestIn(zone))?.distance ?? null) : await this.depthAt(area.point);
       return distance === null ? null : { distance, target: null };
     }
-    const found = await this.readAuto(area, area.auto, viewMatrix);
+    // Taken with the focus point: a touch made while the pixels come is for the next reading.
+    const touched = this.pendingTouch;
+    this.pendingTouch = false;
+    const found = await this.readAuto(area, area.auto, viewMatrix, touched);
+    if (!found) this.pendingTouch ||= touched;
     return found && { distance: found.distance, target: area.projection && hold(found.target, found.distance, area.projection, viewMatrix) };
   }
 
-  /** Zone automatique : visage suivi ou le plus proche du point ; sinon point touché ou sujet le plus proche. */
-  private async readAuto(area: FocusArea, view: DetectionView, viewMatrix: Matrix): Promise<{ distance: number; target: FocusTarget } | null> {
+  /** Zone automatique : le choix (camera/autoChoice.ts), puis sa distance et son repère. */
+  private async readAuto(area: FocusArea, view: DetectionView, viewMatrix: Matrix, touched: boolean): Promise<{ distance: number; target: FocusTarget } | null> {
     if (!this.wasAuto) {
       this.wasAuto = true;
-      this.selectedId = null;
-      this.touchedWithoutFace = false;
+      this.memory = NO_MEMORY;
     }
     // A copy: Babylon.js rewrites its matrix in place when the view changes, and the detection waits for pixels.
     const projection = this.camera.getProjectionMatrix().clone();
     const faces = await detectFaces(this.subjects, viewMatrix, projection, this.camera.minZ, view, (p) =>
       this.depthsAround(p),
     );
-    const reselect = this.reselect;
-    this.reselect = false;
-    let face = reselect ? null : (faces.find((f) => f.id === this.selectedId) ?? null);
-    if (!face) face = nearestFace(faces, area.point, view.canvasWidth, view.canvasHeight);
-    this.selectedId = face?.id ?? null;
-    if (face) {
-      this.touchedWithoutFace = false;
-      const distance = face.distance;
+    const lens = Array.from(projection.asArray());
+    const { choice, memory } = chooseAuto(this.memory, {
+      faces,
+      view,
+      point: area.point,
+      touched,
+      projection: lens,
+      viewMatrix,
+      minZ: this.camera.minZ,
+    });
+    if (choice.kind === "point") {
+      const distance = await this.depthAt(choice.point);
+      if (distance === null) return null;
+      this.memory = choice.keep ? { faceId: null, place: touchedPlace(choice.point, distance, lens, viewMatrix) } : memory;
+      return { distance, target: { kind: "point", point: choice.point, size: 0 } };
+    }
+    this.memory = memory;
+    if (choice.kind === "face") {
+      const { face } = choice;
       // Repère autour de l'œil (0,8 écart des yeux) ou du visage (2,5 écarts) : tailles choisies pour l'affichage.
       return {
-        distance,
+        distance: face.distance,
         target: { kind: face.target, id: face.id, point: face.point, size: face.spacing * (face.target === "eye" ? 0.8 : 2.5) },
       };
-    }
-    if (reselect) this.touchedWithoutFace = true;
-    if (this.touchedWithoutFace) {
-      const distance = await this.depthAt(area.point);
-      return distance === null ? null : { distance, target: { kind: "point", point: area.point, size: 0 } };
     }
     const nearest = area.zone ? await this.nearestIn(area.zone) : null;
     return nearest ? { distance: nearest.distance, target: { kind: "nearest", point: nearest.at, size: 0 } } : null;

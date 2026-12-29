@@ -630,7 +630,10 @@ function startSimulator(engine: Engine): void {
       tripodNote: element("top-view-tripod-note"),
     },
     { get: () => settings.get("tripod"), set: (on) => settings.set({ tripod: on }) },
-    backToStart,
+    () => {
+      backToStart();
+      autofocus.forgetPlace();
+    },
   );
   foldEachOther(smallScreen(), topView, balance);
   // « Tout remettre au départ » (issue #274), dans la fenêtre « Boîtier simulé » ; sa réponse s'efface avec la fenêtre.

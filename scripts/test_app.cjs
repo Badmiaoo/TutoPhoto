@@ -260,6 +260,9 @@
 //   sujet le plus proche ; en détection des animaux, l'œil du chien est détecté quand il passe (au plus 30 s), puis,
 //   l'appareil tourné vers la partie de sa course qu'aucun personnage ne cache, il n'est pas lâché à découvert
 //   (FMA-23, version 0.3.66 ; une perte tolérée en 60 s) ;
+// - sujet touché (MAP-07, issue #284), en AF-C et zone automatique : sans toucher, le visage du promeneur prend la mise
+//   au point ; un toucher sans visage détecté garde l'endroit touché pendant que le promeneur repasse ; « Retour au
+//   départ » l'oublie ;
 //   the dog's eye held in AF-S, then the area mode changed without a touch: the balance indicator no longer names the dog,
 //   and going back to the automatic area shows the same target and the same distance again (issue #311) ;
 //   en AF-S, toucher le bas du cadre verrouille la distance ; au même endroit, la zone large (L)
@@ -2214,6 +2217,7 @@ const STEP_SECONDS = {
   "mise-en-page": 132,
   "suivi-chien": 113,
   detection: 109,
+  "sujet-touche": 25,
   "vue-de-dessus": 87,
   rafale: 81,
   autoportrait: 78,
@@ -4501,6 +4505,83 @@ async function runProfile(browser, name, base, say, report, share) {
           held !== null && back === held,
           `${held} → ${back}`,
         );
+      },
+    },
+    {
+      id: "sujet-touche",
+      name: "sujet touché gardé",
+      simulator: true,
+      start: () => ({ autoIso: false, previewDepthOfField: false, focalIndex: 6, focusMode: "continuous", areaMode: "auto", detection: "faceEye" }),
+      run: async () => {
+        // Issue #284. Au 85 mm, l'appareil en (1,5 ; 3) : le promeneur (9,5 m) traverse le cadre, et son visage y est le
+        // seul détecté. L'endroit touché est le sujet le plus proche, devant le promeneur sur les quatre profils (le dos
+        // de Percy, une corbeille ou le sol) : sa distance ne doit pas changer pendant le passage.
+        if (!(await page.locator("#top-view-map").isVisible())) await page.click("#top-view-toggle");
+        const mapPoint = await page.evaluate(() => {
+          const p = new DOMPoint(1.5, -3).matrixTransform(document.getElementById("top-view-map").getScreenCTM());
+          return { x: p.x, y: p.y };
+        });
+        await g.tap(mapPoint.x, mapPoint.y);
+        await page.waitForTimeout(1000);
+        const sceneTime = (seconds) => page.evaluate((t) => window.__tutophotoRoutine.sceneTime(t), seconds);
+        // Témoin : sans toucher, le visage du promeneur prend la mise au point.
+        const t0 = Date.now();
+        await sceneTime(4);
+        const witness = await waitBadge(/^Servo · Zone complète · (œil|visage) · /, 30000);
+        const waited = Math.max(3000, Date.now() - t0);
+        const witnessAt = witness ? lockedMetres(witness) : NaN;
+        check("sujet touché : sans toucher, le visage du promeneur est pris", witnessAt > 8.5 && witnessAt < 10.5, witness ?? (await afText()));
+        // À 6,5 s, le promeneur est hors du cadre.
+        await sceneTime(6.5);
+        const before = await waitBadge(/sujet le plus proche · /, 30000);
+        const frame = await page.locator("#frame").boundingBox();
+        const marker = await page.locator("#focus-marker").boundingBox();
+        // Sur un téléphone, la vue de dessus, même repliée, couvre une partie du bas du viseur : masquée pour le toucher.
+        const showTopView = (show) => page.evaluate((visible) => (document.getElementById("top-view").style.visibility = visible ? "" : "hidden"), show);
+        await showTopView(false);
+        // Le sujet le plus proche touche souvent le bord du cadre, parfois sur un pixel de large : le repère, puis autour de
+        // lui, puis le bord droit (une corbeille, en cadre couché) et le sol en bas, jusqu'à un endroit devant le promeneur.
+        const inside = (value, start, length) => Math.min(start + length - 1, Math.max(start + 1, value));
+        const centre = { x: marker.x + marker.width / 2, y: marker.y + marker.height / 2 };
+        const spots = [[0, 0], [-4, 0], [0, -4], [4, 0], [0, 4]].map(([dx, dy]) => ({ x: centre.x + dx, y: centre.y + dy }));
+        spots.push({ x: frame.x + frame.width, y: frame.y + 0.85 * frame.height }, { x: frame.x + 0.5 * frame.width, y: frame.y + frame.height });
+        let touched = null;
+        let touchedAt = NaN;
+        for (const spot of spots) {
+          await sceneTime(6.5);
+          await g.tap(inside(spot.x, frame.x, frame.width), inside(spot.y, frame.y, frame.height));
+          await waitBadge(/point touché · /, 30000);
+          await page.waitForTimeout(1500);
+          touched = await afText();
+          touchedAt = /point touché · /.test(touched) ? lockedMetres(touched) : NaN;
+          if (touchedAt < 9) break;
+        }
+        const same = (text) => Math.abs(lockedMetres(text) - touchedAt) < 0.35;
+        check(
+          "sujet touché : un toucher sans visage garde le point touché",
+          Boolean(before) && touchedAt < 9,
+          `${before ?? "visage encore vu"} ; ${touched}`,
+        );
+        // Toutes les valeurs du bandeau pendant le même passage.
+        await page.evaluate(() => {
+          const badge = document.getElementById("af-badge");
+          window.__badges = [badge.textContent];
+          window.__badgeObserver = new MutationObserver(() => window.__badges.push(badge.textContent));
+          window.__badgeObserver.observe(badge, { childList: true, characterData: true, subtree: true });
+        });
+        await sceneTime(4);
+        await page.waitForTimeout(waited);
+        const badges = [...new Set(await page.evaluate(() => {
+          window.__badgeObserver.disconnect();
+          return window.__badges;
+        }))];
+        const lost = badges.filter((text) => !/point touché · /.test(text) || !same(text));
+        check("sujet touché : un visage qui passe ailleurs ne prend pas la mise au point", lost.length === 0, (lost.length ? lost : badges).join(" ; "));
+        await showTopView(true);
+        await page.click("#top-view-reset");
+        const home = await waitBadge(/^Servo · Zone complète · œil · /, 30000);
+        const homeAt = home ? lockedMetres(home) : NaN;
+        check("sujet touché : « Retour au départ » oublie l'endroit touché", homeAt > 5.5 && homeAt < 7.5, home ?? (await afText()));
       },
     },
     {
