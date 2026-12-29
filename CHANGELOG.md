@@ -14,12 +14,12 @@ Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré
 
 ## [1.7.1] - 2026-12-29
 
-Les fiches prennent la mise en page de « la bague » : le titre d'abord, et sur téléphone le bouton « Jouer le défi » reste en bas de l'écran (issue #441, version 2 sur 6).
+Les fiches prennent la mise en page de « la bague » : le titre d'abord, et sur un téléphone tenu droit le bouton « Jouer le défi » reste en bas de l'écran (issue #441, version 2 sur 6).
 
 ### Modifié
 
 - Fiches, sur le site et par-dessus le simulateur : sous le titre, le code de la fiche et « pas encore relue » remplacent le bandeau « Fiche en cours de relecture » ; des traits séparent les éléments des listes. Les textes des fiches sont les mêmes.
-- Sur téléphone, l'action d'une fiche (« Jouer le défi », « Faire l'activité » ou « Ouvrir le simulateur ») reste collée en bas de l'écran.
+- Sur un téléphone tenu droit, l'action d'une fiche (« Jouer le défi », « Faire l'activité » ou « Ouvrir le simulateur ») reste collée en bas de l'écran.
 - Activité de LUM-02 : titre plus grand, curseurs à poignée jaune, boutons plus hauts.
 
 ### Vérifié

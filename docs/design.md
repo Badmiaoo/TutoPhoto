@@ -43,7 +43,7 @@ Contrastes : au moins 4,5:1 pour les textes, 3:1 pour les bords des commandes et
 
 - **Action principale** : fond jaune, texte `--sur-jaune` ; une par écran.
 - **Autre bouton** : fond transparent, bord `--bordure`.
-- **Fiche** : le titre d'abord, puis son code, suivi de « pas encore relue » tant qu'elle ne l'est pas ; des traits `--ligne` séparent les éléments d'une liste. Sur téléphone, son action reste collée en bas, sur une barre graphite.
+- **Fiche** : le titre d'abord, puis son code, suivi de « pas encore relue » tant qu'elle ne l'est pas ; des traits `--ligne` séparent les éléments d'une liste. Sur un téléphone tenu droit, son action reste collée en bas, sur une barre graphite.
 - **Curseur** (activité de LUM-02) : poignée jaune cerclée de `--sur-jaune`, piste `--bordure`.
 - **Bouton enfoncé** (`aria-pressed`) : fond jaune.
 - **Désactivé** : les molettes, les boutons du panneau et le déclencheur sont à moitié transparents.

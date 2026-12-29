@@ -1,7 +1,7 @@
-// Pages statiques du site, produites après Vite : l'accueil (dist/index.html) et les fiches des notions et des
-// situations (dist/fiches/<identifiant>.html), d'après content/ (docs/contenus.md). Décisions de Julien du
-// 11 novembre 2026 : accueil à la racine, simulateur sous simulateur/, fiches publiées avec un bandeau « en cours
-// de relecture » tant qu'elles ne sont pas listées dans data/relecture.yaml, convertisseur écrit pour TutoPhoto.
+// Static pages of the site, built after Vite: the home page (dist/index.html) and the fiches of the notions and
+// situations (dist/fiches/<id>.html), from content/ (docs/contenus.md). Julien's decisions of 11 November 2026:
+// home page at the root, simulator under simulateur/, fiches published with a mention under their title as long as
+// data/relecture.yaml does not list them, a converter written for TutoPhoto.
 //
 // Le convertisseur ne reconnaît que ce qu'emploient les fiches : un titre de niveau 1 (« # ID · Titre »), des
 // sections de niveau 2 aux titres de docs/contenus.md, des paragraphes, des listes à tirets, du gras (**…**) et des
