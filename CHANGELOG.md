@@ -12,6 +12,19 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.6.2] - 2026-12-29
+
+« Tout remettre au départ », touché pendant le compte du retardateur, l'arrête maintenant, sans photo : avant, il répondait « C'est fait : tout est revenu au départ. », et la photo partait quand même (issue #446). Dans le défi SIT-28, le bouton « Boîtier simulé » est grisé dès le départ du compte : rien à l'écran ne l'arrête, et la fiche le dit.
+
+### Corrigé
+
+- `app/src/start.ts`, `app/src/ui/shutter.ts` : le compte à rebours, passé dans `app/src/ui/countdown.ts`, peut être arrêté, et la remise au départ l'arrête.
+- Fiche SIT-28 : « rien n'arrête le compte une fois lancé » ne vaut plus que dans ce défi.
+
+### Ajouté
+
+- Tests rapides du compte à rebours et de son arrêt ; étape « tout remettre au départ » de la routine : la remise pendant un compte, en entraînement libre et dans le défi SIT-28.
+
 ## [1.6.1] - 2026-12-29
 
 Dans les fiches et sur l'accueil, un nombre et son unité restent sur la même ligne : une ligne de NET-01 pouvait commencer par « m, » seul (issue #448). Vérifié dans le site construit, sur les 180 fiches, à 448 et 360 px de large : 179 et 200 nombres séparés de leur unité avant, aucun après.
@@ -6865,6 +6878,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.6.2]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.6.1...v1.6.2
 [1.6.1]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.6.0...v1.6.1
 [1.6.0]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.5.5...v1.6.0
 [1.5.5]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.5.4...v1.5.5

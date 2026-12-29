@@ -16,7 +16,7 @@ Toutes les fiches portent « en relecture » : aucune n'est encore relue par Jul
 Un viseur dans une scène de parc : un fond photographié à 360°, des personnages et un chien en 3D. Un seul boîtier, un hybride à capteur APS-C, celui du Canon EOS R50, et un objectif virtuel de 18 à 200 mm ouvrant à f/1.4.
 
 - **Molettes** : ouverture, vitesse (de 30 s à 1/4000 s), ISO, focale, par des boutons − et +.
-- **Boîtier simulé** : les noms des modes et des menus de Canon (par défaut), de Nikon (Z 6) ou de Sony (A6000) ; seuls les noms changent. « Tout remettre au départ », dans la même fenêtre, remet le simulateur comme à la première visite, sauf ces noms et les photos déjà prises.
+- **Boîtier simulé** : les noms des modes et des menus de Canon (par défaut), de Nikon (Z 6) ou de Sony (A6000) ; seuls les noms changent. « Tout remettre au départ », dans la même fenêtre, remet le simulateur comme à la première visite, sauf ces noms et les photos déjà prises ; touché pendant le compte du retardateur, il l'arrête, sans photo.
 - **Exposition** : modes M, Av et Tv, correction d'exposition, ISO auto ; un indicateur d'exposition.
 - **Mise au point** : One-Shot ou Servo ; 1 collimateur, Élargir zone AF, Élargir zone AF : autour, AF zone complète ; détection des personnes (avec ou sans l'œil) ou des animaux. Toucher le viseur choisit le point.
 - **Mode d'acquisition** : vue par vue, trois rafales, retardateur.

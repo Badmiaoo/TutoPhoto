@@ -47,7 +47,7 @@ export interface ResetTargets {
   backToStart(): void;
   panel: { isEnabled(): boolean; resetView(): void };
   /** Une prise commence avant que le panneau soit grisé : elle attend d'abord la mise au point (ui/shutter.ts). */
-  shutter: { isShooting(): boolean };
+  shutter: { isShooting(): boolean; stopCountdown(): void };
   autofocus: { restart(): void };
   challenges: { choose(id: null): void };
 }
@@ -55,10 +55,13 @@ export interface ResetTargets {
 /**
  * Tout l'état du simulateur au départ, sauf les noms affichés, une préférence du lecteur. Rien pendant une prise ou
  * le calcul d'une photo : la fin rendrait à l'appareil l'orientation de la photo et verrouillerait la mise au point. Faux
- * dans ce cas.
+ * dans ce cas. Le compte du retardateur, lui, s'arrête, sans photo (issue #446).
  */
 export function resetToStart({ settings, backToStart, panel, shutter, autofocus, challenges }: ResetTargets): boolean {
-  if (!panel.isEnabled() || shutter.isShooting()) return false;
+  if (shutter.isShooting()) return false;
+  // Avant de lire le panneau : le compte du défi SIT-28 le grise, et son arrêt le rend.
+  shutter.stopCountdown();
+  if (!panel.isEnabled()) return false;
   challenges.choose(null);
   settings.set({ ...initialSettings(), names: settings.get("names") });
   backToStart();
