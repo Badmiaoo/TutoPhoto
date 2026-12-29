@@ -271,6 +271,8 @@
 // - repère après une rotation (issue #299), en AF-S et zone automatique, un point verrouillé loin du centre : fenêtre
 //   tournée, le repère garde sa place par rapport au centre du cadre, en grands côtés du cadre, à 2 px près, et la
 //   pastille tient dans le viseur ; dans la loupe, il est au milieu ; de 50 à 70 mm, il s'éloigne du centre de 1,4 fois ; en bout d'échelle, il est masqué ;
+// - with --photo, light of the 3D objects (issue #316): on a tripod in M at f/8, ISO 100 and 50 mm, the scene clock at
+//   15.5 s, less than 0.3 % of the photo is clipped at 1/100 s, and from 1.2 to 2.3 % at 1/50 s;
 // - en fin de profil (constat INT-06 de l'audit, version 0.3.64) : aucun problème affiché à la fin du parcours, la
 //   ligne de diagnostic étant relue avant le rechargement du simulateur pour le défi SIT-06, qui l'efface, et après
 //   lui, et avant chaque rechargement de la page entre deux étapes (version 0.4.19) ; et aucune erreur de la page ni
@@ -3878,6 +3880,74 @@ async function runProfile(browser, name, base, say, report) {
           Math.min(...ratios) < 0.7,
           `rapports en x et en y : ${ratios.map((r) => r.toFixed(2)).join(" et ")} ; pixels de bord franc : ${percent(hand.edges)} à main levée, ${percent(tripod.edges)} sur trépied`,
         );
+      },
+    },
+    {
+      // Light of the 3D objects (issue #316; app/src/scene.ts, OBJECT_LIGHT), read by the share of clipped pixels of the
+      // same photo (tripod, M, f/8, ISO 100, 50 mm, scene clock at 15.5 s): too strong, it clips at 1/100 s; too weak,
+      // it barely clips one stop above. Bounds set from measures on the four profiles, between those of OBJECT_LIGHT and
+      // those of the intensities 0.7 and 0.35.
+      id: "eclairage",
+      name: "éclairage des objets",
+      simulator: true,
+      photo: true,
+      run: async () => {
+        // Through AF-C and back: releases the lock an earlier step may keep (issue #356).
+        await page.evaluate(
+          (changes) => {
+            window.__tutophotoRoutine.reset({ ...changes, focusMode: "continuous" });
+            window.__tutophotoRoutine.reset(changes);
+          },
+          { tripod: true, autoIso: false, previewNoise: false, previewDepthOfField: false, reviewDisplay: "highlights" },
+        );
+        const shoot = async () => {
+          await g.tapElement("#shutter-button");
+          await page.waitForFunction(
+            () => !document.getElementById("review").hidden && document.getElementById("progress").hidden && document.getElementById("review-image").complete && document.getElementById("review-image").naturalWidth > 0 && !document.getElementById("review-bulletin").hidden,
+            null,
+            { timeout: 600000 },
+          );
+          const shot = await page.evaluate(() => {
+            const image = document.getElementById("review-image");
+            const layer = document.getElementById("review-highlights");
+            // Hidden without a clipped pixel, the layer may keep an older drawing.
+            let clipped = 0;
+            if (!layer.hidden) {
+              const data = layer.getContext("2d").getImageData(0, 0, layer.width, layer.height).data;
+              for (let i = 3; i < data.length; i += 4) if (data[i] === 255) clipped++;
+            }
+            return { clipped, share: (100 * clipped) / (image.naturalWidth * image.naturalHeight), caption: document.getElementById("review-caption").textContent };
+          });
+          await page.click("#review-back");
+          await page.waitForFunction(() => document.getElementById("review").hidden);
+          return shot;
+        };
+        await page.evaluate(() => {
+          const real = performance.now.bind(performance);
+          const frozen = real();
+          window.__realNow = real;
+          performance.now = () => frozen;
+          window.__tutophotoRoutine.sceneTime(15.5);
+        });
+        let normal;
+        let brighter;
+        try {
+          await page.waitForTimeout(500);
+          const box = await page.locator("#frame").boundingBox();
+          await g.tap(box.x + box.width / 2, box.y + box.height / 2);
+          await page.waitForFunction(() => document.getElementById("focus-marker").classList.contains("locked"), null, { timeout: 60000 });
+          normal = await shoot();
+          await clicks('[data-dial="shutter"][data-step="-1"]', 3);
+          brighter = await shoot();
+        } finally {
+          await page.evaluate(() => {
+            performance.now = window.__realNow;
+          });
+        }
+        const taken = (shot, speed) => [/(^| )M · /, /f\/8 /, new RegExp(` ${speed}\u00a0s `), /ISO\u00a0100 /, / 50\u00a0mm /].every((part) => part.test(shot.caption));
+        const detail = (shot) => `${shot.share.toFixed(4)} % (${shot.clipped} pixels) ; ${shot.caption}`;
+        check("éclairage : au 1/100 s, moins de 0,3 % de la photo écrêtée", taken(normal, "1/100") && normal.share < 0.3, detail(normal));
+        check("éclairage : au 1/50 s, de 1,2 à 2,3 % de la photo écrêtée", taken(brighter, "1/50") && brighter.share > 1.2 && brighter.share < 2.3, detail(brighter));
       },
     },
     {
