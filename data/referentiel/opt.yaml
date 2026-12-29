@@ -125,9 +125,8 @@ notions:
     situations: [SIT-10, SIT-12, SIT-26, SIT-29]
     notes:
       - "Angle de Brewster = arctan(n), compté depuis la perpendiculaire à la surface : verre n ≈ 1,5 donne 56,3° ; eau n ≈ 1,33 donne 53,1° (calcul refait le 7 novembre 2026). Depuis la surface : 90 − 56,3 = 33,7° pour le verre et 90 − 53,1 = 36,9° pour l'eau, d'où « environ 35° », dans la plage « about 30 to 40° » de wikipedia-polarizing-filter (calcul refait le 22 novembre 2026)."
-    todo:
-      - "Sourcer l'angle des reflets (environ 35° au-dessus de la surface, sans effet de face) par une source primaire : la seule source est une révision de Wikipedia, source secondaire ; la fiche n'en parle pas. La polarisation du ciel, maximale à 90° du soleil, est doublée par Canon (canon-snapshot-polarizing-filter-sky, lu le 6 décembre 2026)."
-    sources: [canon-snapshot-polarizing-filter-sky, canon-snapshot-lens-faq-nd-filter, canon-snapshot-lens-filters-techniques, canon-eos-r50-p-fr, wikipedia-polarizing-filter]
+      - "Loi : brewster-1815-polarisation, proposition I, p. 130 ; pour l'eau, angle observé 52° 45′ et calculé 53° 11′ depuis la perpendiculaire (p. 128). Indices du verre et de l'eau, et angles d'environ 56° et 53° : wikipedia-brewsters-angle (source secondaire). Sans effet de face : à l'incidence perpendiculaire, les deux polarisations se réfléchissent de la même façon (wikipedia-fresnel-equations, source secondaire), donc le reflet n'y est pas polarisé (déduction de TutoPhoto ; pages lues le 29 décembre 2026)."
+    sources: [canon-snapshot-polarizing-filter-sky, canon-snapshot-lens-faq-nd-filter, canon-snapshot-lens-filters-techniques, canon-eos-r50-p-fr, wikipedia-polarizing-filter, brewster-1815-polarisation, wikipedia-brewsters-angle, wikipedia-fresnel-equations]
     since: v0.1
   - id: OPT-13
     title: "Bascule et décentrement"

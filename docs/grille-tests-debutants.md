@@ -99,7 +99,7 @@ Ce qu'il dit de la scène en 3D (le décor, les personnages, le chien), s'il en 
 | Intervention de l'observateur pour un problème technique | non / oui, laquelle |
 | Facultatif : pour une photo de chaque tâche, sa légende sous la photo (« 64 rendus, calculée en 1,2 s » ; « 120/256 rendus » si le calcul a été arrêté) | |
 
-Sur iPhone, le simulateur s'est déjà arrêté au démarrage et au chargement (essais T22 et T29 de `docs/tests-a-faire-faire.md`) : compter les rechargements et noter le message.
+Sur iPhone, le simulateur s'est déjà arrêté au démarrage et au chargement (essai T29 de `docs/tests-a-faire-faire.md`) : compter les rechargements et noter le message.
 
 ## 4. Après (5 minutes)
 

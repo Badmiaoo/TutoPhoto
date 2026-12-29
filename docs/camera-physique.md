@@ -172,7 +172,7 @@ Limites :
 - **Fond à l'infini.** Le décor de la photo est vu comme s'il était à 500 m, sol compris (« Sol de la photo »). Le flou des arbres et de la haie est donc un peu surestimé (voir les issues `question-ouverte`) ; celui du sol près des personnages l'est de tout le flou d'un fond lointain, alors qu'il devrait y être net.
 - **Temps de calcul.** En rendu logiciel, un rendu de 600 px prend de l'ordre de la seconde, ce qui ne dit rien d'un vrai processeur graphique. Mesures de Julien du 9 novembre 2026, sur son téléphone (Google Pixel 8 Pro, Chrome, précisé le même jour) :
   - réglages par défaut : 16 rendus en 0,8 s ;
-  - 135 mm à f/1.4, au point sur Sophia : 256 rendus en 2,0 s, sous le plafond de 5 s.
+  - 135 mm à f/1.4, au point sur Sophia : 256 rendus en 2,0 s, sous le plafond de 5 s (2,5 s le 29 décembre 2026, version 1.4.2, à main levée, essai T38).
 
   Entre les deux, (2,0 − 0,8) / (256 − 16) ≈ 5 ms par rendu, la préparation (environ 0,8 s) dominant pour peu de rendus. C'est un calcul de Claude, qui suppose une préparation identique dans les deux cas.
 - **Nombre de rendus.** Le flou est une somme de copies : avec 16 rendus, la part cachée par un premier plan avance par seizièmes (« Premier plan qui déborde », plus haut) ; au-delà d'environ 71 px de flou, les 256 rendus ne suffisent plus à garder 4 px entre deux copies (0,9 × 71 / √256 ≈ 4).
@@ -704,7 +704,7 @@ Vérifications du 12 novembre 2026 dans le site construit, en français et en an
 - La luminance absolue de la photo autumn_hockey, ni laquelle des deux lignes de la table (couvert lumineux ou épais) la décrit.
 - La hauteur de prise de vue de cette photo, supposée à 1,6 m, et la courbe de sa version JPG : Poly Haven ne les publie pas.
 - Si les objets 3D sont vraiment environ deux fois trop clairs par rapport au fond (« Exposition ») : établi par les fichiers et par le calcul, pas mesuré dans un rendu.
-- Le temps de calcul d'une photo sur les téléphones des testeurs, et si le plafond de 5 s y interrompt des photos (« Photo calculée » : mesuré sur le téléphone de Julien le 9 novembre 2026 ; essai T25). La grille de relevé des tests avec les débutants en note la légende, facultative (`docs/grille-tests-debutants.md`, « Chargement et calcul », version 0.4.23).
+- Le temps de calcul d'une photo sur les téléphones des testeurs, et si le plafond de 5 s y interrompt des photos (« Photo calculée » : mesuré sur le téléphone de Julien le 9 novembre et le 29 décembre 2026, sous le plafond les deux fois). La grille de relevé des tests avec les débutants en note la légende, facultative (`docs/grille-tests-debutants.md`, « Chargement et calcul », version 0.4.23).
 - Ce que la visée d'un hybride montre du flou de mouvement (« Flou de mouvement et de bougé »).
 - Le tremblement de la main pour le flou de bougé (`docs/specifications/bouge-main.md`, « Modèle ») : la norme de la CIPA ne dit pas comment elle compte l'angle d'une pose et ne donne lacet et tangage que composés ; la forme du chemin, son spectre, l'écart d'une photo à l'autre et le partage entre lacet et tangage sont des choix de TutoPhoto, faute de source lue.
 - De combien le champ d'un objectif réel change quand on fait le point plus près (« Boîtier virtuel ») ; lequel des deux nombres de pixels, effectifs ou de l'image, couvre le capteur (« Bruit numérique (version 0.3.15) ») ; le capteur de l'A6000 à une source primaire.

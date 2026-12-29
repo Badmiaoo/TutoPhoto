@@ -42,8 +42,6 @@ notions:
       simulator: "Molette de correction, effet immédiat"
       exercise: "Rendre la neige blanche"
     situations: [SIT-03, SIT-13]
-    todo:
-      - "Sourcer les affirmations à la rédaction de la fiche (audit A du 7 novembre 2026)."
     sources: [nikon-z6-exposure-compensation, nikon-z6-exposure-compensation-fr]
     since: v0.1
   - id: MES-05

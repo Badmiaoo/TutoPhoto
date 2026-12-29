@@ -12,4 +12,17 @@ Fenêtre « Mise au point », AF zone complète et « Sujet à détecter ». Tut
 
 ## Exercice
 
-Photo de groupe : choisis le bon visage. Avec la focale à 50 mm, choisis le défi SIT-05 dans la fenêtre « Défis », puis le mode Av à f/8, ISO 100 avec l'ISO auto activé et la correction d'exposition à « ±0,0 IL » ; en AF One-Shot, AF zone complète, « Personnes, avec la détection œil » et vue par vue. Si tu as déjà déplacé ou tourné l'appareil, touche « Retour au départ » sur la vue de dessus. En AF zone complète, l'appareil prend le visage le plus proche du point de mise au point, au centre du cadre au départ ; touche Percy, l'enfant que Fabienne porte dans ses bras, pour que la mise au point se verrouille sur son œil, à environ 6,3 m. Réussis le défi SIT-05 ; s'il écrit « Manqué : photo sans bougé », refais la photo ou coche « Sur trépied » dans la vue de dessus (MVT-02). Passe ensuite en AF Servo, avec « Animaux » : quand le chien passe, le repère ambre suit son œil, vers 9 m ; quand son œil n'est pas vu, le repère, blanc, tombe sur le sujet le plus proche, le bas des jambes du groupe au bord inférieur du cadre (environ 6,2 m, mesuré le 6 décembre 2026).
+Photo de groupe : choisis toi-même le visage, puis regarde l'appareil suivre le chien.
+- **Repars du départ.** Touche « Canon EOS R50 » (le nom du boîtier), puis « Tout remettre au départ ». Ferme chaque fenêtre par « Fermer », ici et aux étapes suivantes. Touche ensuite « Défis » et choisis « SIT-05 · Photo de groupe ».
+- **Cadre le groupe.** Garde la focale à 50 mm. Sur un téléphone tenu debout, si Dennis, l'homme en costume, sort du cadre, passe à 35 mm.
+- **Règle l'exposition.** Touche le bouton « M · −0,2 IL », puis choisis « Av : Priorité à l'ouverture ». Garde f/8.
+- **Règle la mise au point.** Touche le bouton « One-Shot · 1 collimateur », puis choisis « AF zone complète » et « Personnes, avec la détection œil ».
+- **Touche Percy**, l'enfant que Fabienne porte dans ses bras. La mise au point se verrouille sur son œil, à environ 6,3 m. Sans ce toucher, l'appareil prendrait le visage le plus proche du centre du cadre.
+- **Déclenche.** Le bulletin doit écrire « réussi ». S'il écrit « Manqué : photo sans bougé », refais la photo, ou coche « Sur trépied » dans la vue de dessus (MVT-02).
+
+Passe maintenant au chien :
+- **Change la mise au point.** Par le même bouton, choisis « AF Servo » et « Animaux ».
+- **Attends que le chien passe** derrière le groupe, sans rien toucher. Le repère devient ambre et suit son œil, vers 9 m.
+- **Regarde quand son œil n'est plus vu**, caché par le groupe ou hors du cadre. Le repère redevient blanc et tombe sur le sujet le plus proche, en bas du cadre : les jambes du groupe, vers 6,2 m, sur un cadre horizontal à 50 mm ; le sol, vers 4,2 m, sur un téléphone tenu debout à 35 mm.
+
+Distances mesurées dans TutoPhoto le 29 décembre 2026.
