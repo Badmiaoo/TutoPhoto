@@ -12,13 +12,52 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
-## [1.5.6] - 2026-12-29
+## [1.6.3] - 2026-12-29
 
 Un téléphone tenu droit a la disposition d'un téléphone jusqu'à 599 px de large, au lieu de 520 : avec un petit réglage de taille d'affichage, l'écran de revue ne couvrait pas tout l'écran. Vérifié en émulation à 527 × 1035 px : écran de revue plein écran, photo de 527 × 789 px au lieu de 357 × 534. À 520 px et moins, et à 600 px et plus, la feuille de style s'applique comme avant.
 
 ### Corrigé
 
 - Écran de revue, en-tête, sous-titre, molettes et message du viseur : mêmes règles jusqu'à 599 px de large (issue #452). Une fenêtre d'ordinateur de 521 à 599 px les suit aussi.
+
+## [1.6.2] - 2026-12-29
+
+« Tout remettre au départ », touché pendant le compte du retardateur, l'arrête maintenant, sans photo : avant, il répondait « C'est fait : tout est revenu au départ. », et la photo partait quand même (issue #446). Dans le défi SIT-28, le bouton « Boîtier simulé » est grisé dès le départ du compte : rien à l'écran ne l'arrête, et la fiche le dit.
+
+### Corrigé
+
+- `app/src/start.ts`, `app/src/ui/shutter.ts` : le compte à rebours, passé dans `app/src/ui/countdown.ts`, peut être arrêté, et la remise au départ l'arrête.
+- Fiche SIT-28 : « rien n'arrête le compte une fois lancé » ne vaut plus que dans ce défi.
+
+### Ajouté
+
+- Tests rapides du compte à rebours et de son arrêt ; étape « tout remettre au départ » de la routine : la remise pendant un compte, en entraînement libre et dans le défi SIT-28.
+
+## [1.6.1] - 2026-12-29
+
+Dans les fiches et sur l'accueil, un nombre et son unité restent sur la même ligne : une ligne de NET-01 pouvait commencer par « m, » seul (issue #448). Vérifié dans le site construit, sur les 180 fiches, à 448 et 360 px de large : 179 et 200 nombres séparés de leur unité avant, aucun après.
+
+### Corrigé
+
+- `app/src/frenchSpaces.ts` : `pageSpaces` pose aussi, sur le HTML fini des pages, l'espace insécable entre un nombre et son unité, avec la liste d'unités du simulateur. Les liens, le code et les attributs gardent la leur ; dans une citation, seule la sorte d'espace change.
+- Accueil : même chose pour la progression et le bilan du téléchargement.
+- `scripts/test_app.cjs` : l'étape « pages » compte les espaces ordinaires entre un nombre et son unité dans toutes les pages construites.
+
+## [1.6.0] - 2026-12-29
+
+Les personnages et les objets du parc reçoivent maintenant à peu près la lumière du décor : ils sont plus sombres, et le haut blanc de Sophia garde son détail à l'exposition jugée correcte. La note de la fenêtre « Exposition » dit que les 12,5 IL de la scène sont une approximation. Vérifié dans le site construit, au 50 mm, en M à f/8, 1/100 s et ISO 100 sur trépied, à un instant de la scène : la part de l'image à la valeur maximale passe de 1,86 à 0,06 %. L'étape « eclairage » de la routine a été jouée sur les quatre profils, et les réglages de départ sur un Pixel 8 Pro émulé (T40). Chromium en rendu logiciel : ni le processeur graphique ni le moteur de Safari ne sont émulés.
+
+### Modifié
+
+- L'éclairage des objets 3D est divisé par 1,93, le rapport mesuré entre le fichier qui les éclaire et la photo de fond (issue #316). Sur eux, le bruit monte un peu.
+- Note de la fenêtre « Exposition », avec les noms des trois marques : les 12,5 IL sont une approximation.
+- Fiches BOI-03, EXP-01, EXP-09, EXP-10, EXP-11, EXP-12, MES-06 et MES-07 : chiffres remesurés ; dans MES-07, l'exercice monte la correction jusqu'à ce que le haut blanc clignote, au lieu de la baisser.
+- `docs/camera-physique.md`, `docs/fonctionnel.md`, `docs/tests-a-faire-faire.md` (T40), `docs/outillage.md`.
+
+### Ajouté
+
+- `scripts/measure_light.cjs` rejoue les réglages des fiches sur un site construit et mesure la lumière des photos.
+- Une étape « eclairage » de la routine, qui échoue si la lumière des objets dérive, dans un sens ou dans l'autre.
 
 ## [1.5.5] - 2026-12-29
 
@@ -6847,7 +6886,10 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
-[1.5.6]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.5.5...v1.5.6
+[1.6.3]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.6.2...v1.6.3
+[1.6.2]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.6.1...v1.6.2
+[1.6.1]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.6.0...v1.6.1
+[1.6.0]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.5.5...v1.6.0
 [1.5.5]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.5.4...v1.5.5
 [1.5.4]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.5.3...v1.5.4
 [1.5.3]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.5.2...v1.5.3

@@ -59,6 +59,7 @@ import { WHOLE, aimedPoint, isWithin } from "../camera/viewfinder";
 import type { FaceSubject } from "../camera/faces";
 import { EYE_HEIGHT, LANDMARKS, type EyeControl, type Photographer, type SceneDescription } from "../scene";
 import { renderBulletin } from "./challenges";
+import { Countdown } from "./countdown";
 import type { ReviewInfo } from "./reviewInfo";
 
 /** Un toucher qui bouge de moins de 6 px et dure moins de 0,4 s choisit le point ; au-delà, on tourne. */
@@ -189,7 +190,7 @@ export class Shutter {
    * le même intervalle, relecture du Sujet 11), orientations relevées à chaque image, observateur.
    */
   private press: { start: number; interval: number; samples: Moment[]; observer: Observer<Scene> | null; mode: ReleaseMode } | null = null;
-  private countdown: number | null = null;
+  private readonly countdown = new Countdown();
   private loupe: LoupeView | null = null;
   private lastCaption: (() => string) | null = null;
   /**
@@ -428,7 +429,7 @@ export class Shutter {
 
   /** Appui sur le déclencheur : vue par vue tout de suite, rafale jusqu'au relâchement, ou retardateur. */
   private pressStart(): void {
-    if (this.busy || this.shooting || this.press || this.countdown !== null) return;
+    if (this.busy || this.shooting || this.press || this.countdown.running()) return;
     // Appareil sans rendu en flottants : refus dès l'appui, sans compte à rebours ni rafale (version 0.3.88).
     if (this.refusedForCapabilities()) return;
     const mode = releaseMode(this.settings.all());
@@ -497,7 +498,6 @@ export class Shutter {
    * ne le touche plus.
    */
   private startCountdown(delay: number): void {
-    let left = delay;
     const alone = this.challenge() === "SIT-28";
     if (alone) {
       this.greyPanel();
@@ -505,30 +505,37 @@ export class Shutter {
       this.camera.cameraRotation.set(0, 0);
       this.photographer.load().catch(() => undefined);
     }
-    const show = () => (this.el.button.textContent = `${t("timerCountdown")} ${left}\u00a0s`);
-    show();
+    const show = (left: number) => (this.el.button.textContent = `${t("timerCountdown")} ${left}\u00a0s`);
+    this.countdown.start(delay, show, () => {
+      this.endCountdown();
+      void this.shootSeries([{ t0: this.time.now(), rotation: this.camera.rotation.clone() }], null, true).finally(() => {
+        // Vue refusée avant tout calcul (contexte perdu, scène en échec) : l'appareil se reprend en main.
+        if (alone && !this.busy) this.giveCameraBack();
+      });
+    });
     // Pas de loupe pendant le compte (magnify) : la consigne « Touche la photo… » est masquée jusqu'à la fin du compte
     // (relecture du Sujet 11, constat B6).
     this.el.reviewHint.hidden = true;
-    const tick = () => {
-      left--;
-      if (left > 0) {
-        show();
-        this.countdown = window.setTimeout(tick, 1000);
-        return;
-      }
-      this.countdown = null;
-      this.el.button.textContent = t("shutterButton");
-      this.el.reviewHint.hidden = this.el.reviewImage.hidden;
-      void this.shootSeries([{ t0: this.time.now(), rotation: this.camera.rotation.clone() }], null, true).finally(() => {
-        // Vue refusée avant tout calcul (contexte perdu, scène en échec) : l'appareil se reprend en main.
-        if (alone && !this.panel.isEnabled() && !this.busy) {
-          this.panel.setEnabled(true);
-          this.camera.attachControl(this.el.canvas, true);
-        }
-      });
-    };
-    this.countdown = window.setTimeout(tick, 1000);
+  }
+
+  /** Arrête le compte du retardateur, sans photo (« Tout remettre au départ », start.ts) ; sans compte, ne fait rien. */
+  stopCountdown(): void {
+    if (!this.countdown.stop()) return;
+    this.endCountdown();
+    this.giveCameraBack();
+    this.refocusFrom = null;
+  }
+
+  private endCountdown(): void {
+    this.el.button.textContent = t("shutterButton");
+    this.el.reviewHint.hidden = this.el.reviewImage.hidden;
+  }
+
+  /** Rend les réglages et les gestes que le compte du défi SIT-28 a retirés. */
+  private giveCameraBack(): void {
+    if (this.panel.isEnabled()) return;
+    this.panel.setEnabled(true);
+    this.camera.attachControl(this.el.canvas, true);
   }
 
   /**
@@ -850,7 +857,7 @@ export class Shutter {
     const shot = this.displayed();
     // Pas de loupe pendant un compte à rebours du retardateur (version 0.3.71, constat COD-02) : si le compte finissait
     // pendant le calcul de la loupe, la vue n'était pas prise, sans message.
-    if (!shot || this.busy || this.shooting || this.countdown !== null) return;
+    if (!shot || this.busy || this.shooting || this.countdown.running()) return;
     const view = this.view;
     const image = this.el.reviewImage;
     const u = event.offsetX / image.clientWidth;
@@ -1045,7 +1052,7 @@ export class Shutter {
     this.el.reviewImage.hidden = !shown;
     this.el.reviewSave.hidden = !shown;
     // During a self-timer countdown, magnify ignores the touch, so the sentence must not invite to it (issue #294).
-    this.el.reviewHint.hidden = !shown || this.countdown !== null;
+    this.el.reviewHint.hidden = !shown || this.countdown.running();
     this.el.reviewSeries.hidden = !shown || this.shots.length <= 1;
     const shot = this.shots[this.shotIndex];
     this.el.reviewCompare.hidden = !shown || !shot || this.compared(shot) === null;

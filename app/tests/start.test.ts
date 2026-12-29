@@ -4,6 +4,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { initialSettings, readSettings, SettingsStore, type Settings, type SettingsStorage } from "../src/camera/settings";
 import { resetToStart, startPose } from "../src/start";
+import { Countdown } from "../src/ui/countdown";
 
 /** Mémoire de test : un dictionnaire. */
 function memory(): SettingsStorage {
@@ -50,11 +51,21 @@ function simulator({ enabled = true, shooting = false } = {}) {
     movement: { resetRotationVelocity: () => void Object.assign(velocity, { x: 0, y: 0 }) },
   };
   const state = { challenge: null as string | null, viewAtStart: true, focusAtStart: true };
+  // Le compte du retardateur, comme ui/shutter.ts : dans le défi SIT-28, le panneau est grisé jusqu'à son arrêt.
+  const countdown = new Countdown();
+  const timer = { photos: 0, greyed: false };
+  const startTimer = (seconds: number, alone: boolean) => {
+    timer.greyed = alone;
+    countdown.start(seconds, () => undefined, () => void timer.photos++);
+  };
+  const stopCountdown = () => {
+    if (countdown.stop()) timer.greyed = false;
+  };
   const targets = {
     settings,
     backToStart: startPose({ eye, camera }),
-    panel: { isEnabled: () => enabled, resetView: () => void (state.viewAtStart = true) },
-    shutter: { isShooting: () => shooting },
+    panel: { isEnabled: () => enabled && !timer.greyed, resetView: () => void (state.viewAtStart = true) },
+    shutter: { isShooting: () => shooting, stopCountdown },
     autofocus: { restart: () => void (state.focusAtStart = true) },
     challenges: { choose: (id: null) => void (state.challenge = id) },
   };
@@ -68,7 +79,7 @@ function simulator({ enabled = true, shooting = false } = {}) {
     Object.assign(state, { challenge: "SIT-05", viewAtStart: false, focusAtStart: false });
   };
   const pose = () => ({ x: eye.x, z: eye.z, rotation: { ...camera.rotation }, pending: { ...camera.cameraRotation }, velocity: { ...velocity } });
-  return { storage, settings, targets, state, play, pose };
+  return { storage, settings, targets, state, play, pose, countdown, timer, startTimer };
 }
 
 const START_POSE = { x: 0, z: 0, rotation: { x: 0.06, y: 0, z: 0 }, pending: { x: 0, y: 0 }, velocity: { x: 0, y: 0 } };
@@ -109,5 +120,24 @@ for (const [moment, options] of [
     const before = { pose: s.pose(), settings: { ...s.settings.all() }, state: { ...s.state } };
     assert.equal(resetToStart(s.targets), false);
     assert.deepEqual({ pose: s.pose(), settings: { ...s.settings.all() }, state: { ...s.state } }, before);
+  });
+}
+
+for (const [where, alone] of [
+  ["en entraînement libre", false],
+  ["dans le défi SIT-28, panneau grisé", true],
+] as const) {
+  test(`« Tout remettre au départ » pendant le compte du retardateur, ${where} : tout revient, aucune photo dans les 12 s (issue #446)`, (context) => {
+    context.mock.timers.enable({ apis: ["setTimeout"] });
+    const s = simulator();
+    s.play();
+    s.startTimer(10, alone);
+    context.mock.timers.tick(3000);
+    assert.equal(resetToStart(s.targets), true);
+    assert.equal(s.countdown.running(), false);
+    assert.equal(s.targets.panel.isEnabled(), true);
+    assert.deepEqual(s.settings.all(), { ...initialSettings(), names: "nikon" });
+    for (let second = 0; second < 12; second++) context.mock.timers.tick(1000);
+    assert.equal(s.timer.photos, 0);
   });
 }

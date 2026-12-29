@@ -20,7 +20,7 @@ import { existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSy
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { FICHE_ID } from "../src/ficheId.mjs";
-import { frenchSpaces } from "../src/frenchSpaces.ts";
+import { pageSpaces, simulatorSpaces } from "../src/frenchSpaces.ts";
 import { readVersion } from "./version.mjs";
 
 const app = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -332,20 +332,20 @@ footer { max-width: 44rem; margin: 0 auto; padding: 1rem; border-top: 1px solid 
 .prefetch-errors { color: var(--muted); font-size: 0.9rem; }
 `;
 
-// Les espaces de la ponctuation française se posent ici, sur le HTML fini : le texte voisin d'un gras ou d'un lien et les
-// lignes jointes d'un paragraphe sont couverts. Le script, lui, reste tel quel : son code contient des « ? » et des « : ».
+// Non-breaking spaces (French punctuation, a number and its unit) are set here, on the finished HTML: the text next to a bold
+// or a link and the joined lines of a paragraph are covered. The script stays as it is: its code holds "?" and ":".
 function page({ title, description, css, body, script = "" }) {
   return `<!doctype html>
 <html lang="fr">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>${escapeHtml(frenchSpaces(title))}</title>
-    <meta name="description" content="${escapeHtml(frenchSpaces(description))}" />
+    <title>${pageSpaces(escapeHtml(title))}</title>
+    <meta name="description" content="${pageSpaces(escapeHtml(description))}" />
     <link rel="stylesheet" href="${css}" />
   </head>
   <body>
-${frenchSpaces(body)}
+${pageSpaces(body)}
 ${script}
   </body>
 </html>
@@ -482,7 +482,7 @@ const PREFETCH_TEXT = {
 const PREFETCH_SCRIPT = `<script>
 (function () {
   var files = JSON.parse(document.getElementById("prefetch-files").textContent);
-  var t = ${frenchSpaces(JSON.stringify(PREFETCH_TEXT))};
+  var t = ${simulatorSpaces(JSON.stringify(PREFETCH_TEXT))};
   var total = files.reduce(function (sum, f) { return sum + f.bytes; }, 0);
   var MIB = 1048576;
   var STALL_S = 15;
@@ -500,7 +500,7 @@ const PREFETCH_SCRIPT = `<script>
     var ok = {};
     var running = false;
     var num = function (v, d) { return v.toFixed(d).replace(".", ","); };
-    var duration = function (s) { return s < 60 ? Math.round(s) + " s" : Math.floor(s / 60) + " " + t.min + " " + Math.round(s % 60) + " s"; };
+    var duration = function (s) { return s < 60 ? Math.round(s) + "\u00a0s" : Math.floor(s / 60) + " " + t.min + " " + Math.round(s % 60) + "\u00a0s"; };
     button.addEventListener("click", function () {
       if (running) return;
       running = true;
