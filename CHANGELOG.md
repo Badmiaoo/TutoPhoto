@@ -12,6 +12,21 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.7.0] - 2026-12-29
+
+En AF zone complète, si aucun visage n'est détecté quand tu touches un sujet, il garde la mise au point quand un visage passe ensuite ailleurs dans le cadre, et l'aide de la fenêtre « Mise au point » dit pourquoi la mise au point change quand tu ne touches rien : un visage passe avant le reste (issue #284).
+
+### Modifié
+
+- AF zone complète : l'endroit touché quand aucun visage n'est détecté est gardé comme un lieu de la scène tant qu'il est dans la zone couverte par l'autofocus. Un visage détecté à moins de 0,5 m de l'endroit (seuil choisi pour TutoPhoto), en principe celui du sujet touché, le reprend. L'endroit est oublié au toucher suivant, au changement de mode, de zone ou de sujet à détecter, et au retour au départ.
+- Aide « Mise au point » (noms Canon, Nikon et Sony), fiche MAP-07 et modèle physique : la règle, et ce qu'elle approxime.
+
+- Un toucher fait avec une autre zone AF n'est plus repris quand tu passes ensuite en AF zone complète.
+
+### Ajouté
+
+- Tests rapides du choix de la zone automatique (`app/tests/autoChoice.test.ts`) et étape « sujet touché » de la routine.
+
 ## [1.6.5] - 2026-12-29
 
 Le site prend les couleurs de « la bague », la direction choisie pour la refonte : le simulateur est maintenant sur fond graphite, quel que soit le thème de ton appareil, et les actions principales et les boutons enfoncés sont jaunes. Les écrans et les fonctions sont les mêmes (issue #441, version 1 sur 6).
@@ -6915,6 +6930,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.7.0]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.6.5...v1.7.0
 [1.6.5]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.6.4...v1.6.5
 [1.6.4]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.6.3...v1.6.4
 [1.6.3]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.6.2...v1.6.3
