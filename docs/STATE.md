@@ -30,8 +30,7 @@ Avant cette file, les issues ouvertes, `quick-win` d'abord, la plus ancienne en 
 
 ## Ce qui attend Julien
 
-- **L'essai T29**, sur l'iPhone, une fois l'issue #306 publiée : le seul essai à la main qui reste (`docs/tests-a-faire-faire.md`).
-- Quand tu le voudras : les tests avec des débutants (`docs/grille-tests-debutants.md`).
-- **La refonte de l'interface** (issue #441) : choisir une direction sur images, puis donner ton accord sur le coût du plan.
+- Quand tu le voudras : les tests avec des débutants (`docs/grille-tests-debutants.md`). Si l'un d'eux a un iPhone, il peut jouer l'essai T29, une fois l'issue #306 publiée (`docs/tests-a-faire-faire.md`).
+- **La refonte de l'interface** (issue #441) : direction A, « la bague », choisie le 29 décembre 2026 ; reste à donner ton accord sur le coût du plan, une fois écrit.
 - **La relecture des fiches** (issue #326) : lire le lot 1, SIT-05, NET-01, MAP-05 et MAP-09, environ 1 h.
 - Facultatif, réglage de GitHub que toi seul peux faire : ajouter les jobs de la routine aux contrôles requis de la règle de `main` (Settings, Branches, Edit sur la règle de `main`, « Require status checks to pass before merging » : [règle de branche](https://raw.githubusercontent.com/github/docs/6dd875c27b0a1262bb71679e979059c80ff8de72/content/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/managing-a-branch-protection-rule.md) ; ou Settings, Rulesets : [ensembles de règles](https://raw.githubusercontent.com/github/docs/6dd875c27b0a1262bb71679e979059c80ff8de72/content/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/managing-rulesets-for-a-repository.md), [contrôles requis](https://raw.githubusercontent.com/github/docs/6dd875c27b0a1262bb71679e979059c80ff8de72/content/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/available-rules-for-rulesets.md)).

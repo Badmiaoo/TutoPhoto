@@ -2,7 +2,7 @@
 
 Liste tenue par Claude, à la demande de Julien (15 novembre 2026) : « Continue avec tes propres testes, tu me feras un fichiers avec la liste des testes a faire faire que je ferais faire et que je te donnerais pour ajuster. Mais c'est pas bloquant. » Rien de cette liste ne bloque le travail. Allégée le 12 décembre 2026 (version 1.0.134), puis le 29 décembre 2026 ; textes d'avant : `git show 1a7a001:docs/tests-a-faire-faire.md` et `git show f7c6453:docs/tests-a-faire-faire.md`.
 
-**Rien à faire maintenant.** Un seul essai reste, T29, sur l'iPhone ; il attend l'issue #306. Tout le reste a été joué le 29 décembre 2026, par Claude en émulation ou par Julien (T21, T38), ou va aux tests avec des débutants.
+**Julien n'a plus aucun essai à faire.** Il en reste un, T29, qui demande un iPhone : Julien n'en a pas (« le T29 je ne peux pas le faire j'ai pas d'iphone », 29 décembre 2026). Il se jouera si une personne qui en a un est disponible, par exemple pendant les tests avec des débutants. Tout le reste a été joué le 29 décembre 2026, par Claude en émulation ou par Julien (T21, T38), ou va aux tests avec des débutants.
 
 Règle depuis cette date, demandée par Julien : un essai n'entre dans la liste que si l'émulation ne peut pas le faire.
 
@@ -20,7 +20,7 @@ Ce que l'émulation ne peut pas dire : la vitesse, la mémoire, Safari.
 
 | N° | Depuis la version | Quoi faire | Quoi rendre | Résultat |
 | --- | --- | --- | --- | --- |
-| T29 | 0.4.15 | Sur l'iPhone où le simulateur s'arrête au chargement, dans Safari, sans rien fermer avant : dix ouvertures de `simulateur/?diagnostic`, puis dix de `simulateur/?diagnostic=textures-legeres`. **À attendre : l'issue #306 change ce chargement ; ne le jouer qu'une fois publiée.** | Le nombre de démarrages réussis sur dix, pour chaque série ; une capture d'un arrêt et une d'un démarrage réussi ; le modèle de l'iPhone et la version d'iOS. Remplace T22. Texte complet : `git show f7c6453:docs/tests-a-faire-faire.md`. | À faire, après l'issue #306 |
+| T29 | 0.4.15 | Avec une personne qui a un iPhone, si possible celui où le simulateur s'est arrêté au chargement, dans Safari, sans rien fermer avant : dix ouvertures de `simulateur/?diagnostic`, puis dix de `simulateur/?diagnostic=textures-legeres`. **À attendre : l'issue #306 change ce chargement ; ne le jouer qu'une fois publiée.** | Le nombre de démarrages réussis sur dix, pour chaque série ; une capture d'un arrêt et une d'un démarrage réussi ; le modèle de l'iPhone et la version d'iOS. Remplace T22. Texte complet : `git show f7c6453:docs/tests-a-faire-faire.md`. | Attend l'issue #306, puis une personne qui a un iPhone |
 
 Facultatif, avec une personne qui se sert d'un lecteur d'écran (T24) : parcourir le panneau du boîtier et répondre à la première question de LUM-02 ; noter ce qui est lu deux fois. Les noms que le navigateur donne au lecteur sont vérifiés, pas ce qu'il en dit.
 
