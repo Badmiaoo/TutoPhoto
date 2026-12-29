@@ -26,11 +26,11 @@ Avant cette file, les issues ouvertes, `quick-win` d'abord, la plus ancienne en 
    - la suite du bougé de la main (`docs/specifications/bouge-main.md`, « Reste ») : la ligne de la vitesse de l'indicateur d'équilibre ; le reste est fait (versions 1.1.0 et 1.4.0) ;
    - la balance des blancs (`docs/specifications/balance-des-blancs.md`), après le Sujet 40.
 3. **Plus tard** : de nouvelles scènes (dossier de sources : `git show 1a7a001:docs/dossiers/scenes.md`), le solveur de situations, le simulateur de LUM-02.
-4. **La V3** : ergonomie et interface seulement. Le 29 décembre 2026, Julien a demandé de refaire toute l'interface (issue #441) ; son rang se décide avec le plan.
+4. **La V3** : ergonomie et interface seulement. Exception, décidée par Julien le 29 décembre 2026 : la refonte de l'interface, direction A « la bague », n'attend pas la V3 ; ses six versions avancent en même temps que les corrections acceptées (plan et accord : issue #441).
 
 ## Ce qui attend Julien
 
 - Quand tu le voudras : les tests avec des débutants (`docs/grille-tests-debutants.md`). Si l'un d'eux a un iPhone, il peut jouer l'essai T29, une fois l'issue #306 publiée (`docs/tests-a-faire-faire.md`).
-- **La refonte de l'interface** (issue #441) : direction A, « la bague », choisie le 29 décembre 2026 ; reste à donner ton accord sur le coût du plan, une fois écrit.
+- **La refonte de l'interface** (issue #441) : regarder les captures avant la fusion de chaque version, de la 2 à la 6.
 - **La relecture des fiches** (issue #326) : lire le lot 1, SIT-05, NET-01, MAP-05 et MAP-09, environ 1 h.
 - Facultatif, réglage de GitHub que toi seul peux faire : ajouter les jobs de la routine aux contrôles requis de la règle de `main` (Settings, Branches, Edit sur la règle de `main`, « Require status checks to pass before merging » : [règle de branche](https://raw.githubusercontent.com/github/docs/6dd875c27b0a1262bb71679e979059c80ff8de72/content/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/managing-a-branch-protection-rule.md) ; ou Settings, Rulesets : [ensembles de règles](https://raw.githubusercontent.com/github/docs/6dd875c27b0a1262bb71679e979059c80ff8de72/content/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/managing-rulesets-for-a-repository.md), [contrôles requis](https://raw.githubusercontent.com/github/docs/6dd875c27b0a1262bb71679e979059c80ff8de72/content/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/available-rules-for-rulesets.md)).
