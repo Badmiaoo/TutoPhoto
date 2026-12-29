@@ -97,9 +97,8 @@ const SOPHIA_POSE_S = 15.5;
 
 /** La scène du parc, vue du reste du simulateur. */
 export const PARK: SceneDescription = {
-  // Indice de lumination de la scène de parc pour ISO 100 (docs/camera-physique.md) : 12,5, à mi-chemin entre
-  // « couvert lumineux » (13) et « couvert épais » (12) de la table de Wikipedia [wikipedia-exposure-value]. Valeur
-  // de camera/exposure.ts (SCENE_EV100) jusqu'à la version 0.4.21 ; son étalonnage attend les décisions D15 et D16.
+  // EV at ISO 100 of the park scene: 12.5, halfway between "bright overcast" (13) and "heavy overcast" (12) in
+  // Wikipedia's table [wikipedia-exposure-value]. A declared approximation, not a measure (docs/camera-physique.md).
   ev100: 12.5,
   // Portrait (SIT-01) : Sophia ; groupe (SIT-05) : Dennis, Sophia, Fabienne et Percy, face à l'appareil ; sujet qui
   // court (SIT-06) : le chien ; autoportrait (SIT-28) : le photographe, toi (PHOTOGRAPHER_ID).
@@ -374,6 +373,11 @@ export function createScene(engine: Engine, canvas: HTMLCanvasElement): ParkScen
 
   // Éclairage et reflets : la même prise de vue en HDR (1024 × 512 px), qui garde les hautes lumières.
   const ENVIRONMENT_FILE = "autumn_hockey/autumn_hockey_1k.hdr";
+  // The HDR file that lights the 3D objects is about twice as bright as the backdrop photo: 1.93 is the middle of the
+  // last measures on mid-tones, 1.91 to 1.95 (docs/camera-physique.md, "Exposition"). An approximation. Set on the
+  // scene, not on the texture, which a restored context creates again.
+  const OBJECT_LIGHT = 1 / 1.93;
+  scene.environmentIntensity = OBJECT_LIGHT;
   const createEnvironment = (onLoad: (() => void) | null = null, onError: (() => void) | null = null) =>
     new HDRCubeTexture(`${SCENE_URL}${ENVIRONMENT_FILE}`, scene, 256, false, true, false, true, onLoad, onError);
   // Attendu par ready depuis la version 0.3.70 (constat COD-06 de l'audit) : avant, un fichier d'éclairage perdu
