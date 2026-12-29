@@ -37,4 +37,4 @@ LUM-02 (lumière dure ou douce) : un schéma en 2D d'une source, d'un objet et d
 
 ## Ce qui n'est pas vérifié
 
-Les essais de Claude tournent dans Chromium, en rendu logiciel, sur des écrans émulés. Sur un vrai téléphone, rien n'est vérifié par Claude ; sur un iPhone, le simulateur s'arrête parfois au chargement (essais T22 et T29, `docs/tests-a-faire-faire.md`).
+Les essais de Claude tournent dans Chromium, en rendu logiciel, sur des écrans émulés. Sur un vrai téléphone, rien n'est vérifié par Claude ; sur un iPhone, le simulateur s'arrête parfois au chargement (essai T29, `docs/tests-a-faire-faire.md`).

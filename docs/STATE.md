@@ -30,8 +30,7 @@ Avant cette file, les issues ouvertes, `quick-win` d'abord, la plus ancienne en 
 
 ## Ce qui attend Julien
 
-- **L'essai T29** : l'iPhone qui s'arrête au chargement. Les autres essais : `docs/tests-a-faire-faire.md`.
-- **L'essai T32** (version 1.0.135) : l'alerte des zones sous-exposées sur ton téléphone ; **l'essai T33** (version 1.1.0) : le bougé de la main sur ton téléphone (`docs/tests-a-faire-faire.md`).
+- **L'essai T38**, cinq minutes sur un téléphone Android : le seul à faire maintenant (`docs/tests-a-faire-faire.md`). L'essai T29, sur l'iPhone, attend l'issue #306.
 - Quand tu le voudras : les tests avec des débutants (`docs/grille-tests-debutants.md`).
 - **La refonte de l'interface** (issue #441) : choisir une direction sur images, puis donner ton accord sur le coût du plan.
 - **La relecture des fiches** (issue #326) : lire le lot 1, SIT-05, NET-01, MAP-05 et MAP-09, environ 1 h.

@@ -57,6 +57,7 @@ Les décisions de Julien encore en vigueur, datées et citées ; rien d'autre (`
 - **29 décembre 2026** : à la question « Est-ce que je lance aussi tout le travail qu'elles demandent ? », coût des 12 plans à l'appui, « Tout lancer (Recommandé) » (issues #279, #282, #284, #297, #306, #315, #316, #317, #319, #321, #325 et la partie 1 de #328).
 - **29 décembre 2026** : à la question « As-tu déjà un accord écrit de Renderpeople ? », « Oui, j'en ai un » ; puis, le même jour, « objectif utiliser des libre de droit pour remplacer les rederpeople » : les cinq modèles seront remplacés (issue #442), et le plan de #325, qui les gardait, n'est pas lancé.
 - **29 décembre 2026** : « et tu utilisera aussi le skill de design pour refacto completement l'interface stp aussi dan sune issue dedié » (issue #441, plan en cours).
+- **29 décembre 2026** : « pourquoi tu ne les fias pas toi meme via une emulation d'un google pixel 8 pro ? », puis « lance les alors, fait en sorte de reduire au maximm le nombre de tests qu emoi je dois lancer manuellement » : un essai n'entre plus dans `docs/tests-a-faire-faire.md` que si l'émulation ne peut pas le faire.
 
 ## Le recadrage du 5 décembre 2026
 

@@ -12,6 +12,17 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.4.4] - 2026-12-29
+
+La liste des essais à faire à la main passe de 37 à deux : un sur un téléphone Android, un sur l'iPhone. Claude a joué les autres sur un Pixel 8 Pro émulé. Rien ne change sur le site.
+
+### Modifié
+
+- `docs/tests-a-faire-faire.md` : reste T38, cinq minutes sur un téléphone Android (durée d'un calcul, mémoire, retour d'arrière-plan), et T29, sur l'iPhone, qui attend l'issue #306 ; les résultats de l'émulation, essai par essai ; ce qui demande l'avis d'un débutant passe aux tests avec des débutants. Texte d'avant : `git show f7c6453:docs/tests-a-faire-faire.md`.
+- `docs/STATE.md`, `docs/historique.md` : la demande de Julien et ce qui l'attend encore ; `docs/camera-physique.md`, `docs/fonctionnel.md`, `docs/outillage.md` et `docs/grille-tests-debutants.md` : renvois aux essais retirés.
+
+Défauts trouvés en jouant la liste, chacun avec son issue : le retardateur continue après « Tout remettre au départ » (#446) ; la rotation est trop rapide à 200 mm (#447) ; une unité seule en début de ligne dans les fiches (#448) ; deux nombres affichés égaux et une conclusion inverse dans le bulletin (#449).
+
 ## [1.4.3] - 2026-12-29
 
 ### Modifié
@@ -6762,6 +6773,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.4.4]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.4.3...v1.4.4
 [1.4.3]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.4.2...v1.4.3
 [1.4.2]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.4.1...v1.4.2
 [1.4.1]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.4.0...v1.4.1
