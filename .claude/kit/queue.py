@@ -35,9 +35,11 @@ the oldest `medium`, else the oldest `complex`. An issue that GitHub says is blo
 issue is skipped, whatever its size, and listed as waiting for it. A NEEDS_INFO or a `complex` issue
 whose last comment carries MARKER waits for an answer and is skipped too; on another issue, that
 comment holds nothing back. A comment that ends with NOTE, on a line of its own with no MARKER after
-it, asks nothing: it is passed over, there and on a pull request. With nothing left, the work is
+it, asks nothing: it is passed over, there and on a pull request. The Dependency Dashboard of Renovate,
+a page it keeps up to date, is skipped: any other issue of that bot is named. With nothing left, the work is
 development, and the issues skipped for want of an answer are listed. The issue labelled REPORT
-holds what the session reports to the user: it is named when it exists, and never treated.
+holds what the session reports to the user: it is named when it exists, and never treated. The issue labelled
+SCAN reminds the user of the security scan: it is theirs alone, and skipped even where nobody is assigned to it.
 
 Several sessions work at once, each on its own thing: in a cloud session, what the queue names is
 claimed on the branch CLAIMS of origin, and what is claimed there is skipped. A claim is an empty
@@ -87,6 +89,7 @@ NOTE = '<!-- kit-maintaining: note -->'
 SIZES = ('quick-win', 'medium', 'complex')
 NEEDS_INFO = 'needs-info'
 REPORT = 'for-the-user'
+SCAN = 'security-scan'  # the reminder scan-reminder.py opens: the same as its LABEL
 GUARDED = ('.claude/', '.github/')
 PLAIN_BRANCH = re.compile(r'\w[\w./#@+=,-]*')  # the session writes the name in its commands
 REQUESTS = ('CHANGES_REQUESTED', 'DISMISSED')  # the states of a request for changes: it stands, or it was withdrawn
@@ -114,6 +117,7 @@ USERS_ALERTS = {'secret-scanning': 'secret-scanning/alerts?state=open&hide_secre
 # The worst first: the levels of a weakness, then those of a rule of code scanning that has none.
 SEVERITIES = ('critical', 'high', 'medium', 'low', 'error', 'warning', 'note')
 RENOVATE = 'renovate[bot]'
+DASHBOARD = 'Dependency Dashboard'  # the title Renovate gives it by default
 RENOVATES = 'Alerts left to Renovate, and to the user where it does not merge'  # it merges no major update
 NEXT_PAGE = re.compile(r'\?([^<>]*)>; rel="next"')
 SUPERSEDED = ('skipped', 'cancelled')  # what a run says when another one of the same check stands for it
@@ -505,6 +509,10 @@ def _labels(issue: dict) -> set[str]:
     return {label['name'] for label in issue['labels']}
 
 
+def _is_dashboard(issue: dict) -> bool:
+    return issue['title'] == DASHBOARD and (issue['user'] or {}).get('login') == RENOVATE
+
+
 def _named(pulls: list[dict]) -> set[int]:
     """The issues an open pull request names in its title or its description."""
     text = '\n'.join(f'{pull["title"]}\n{pull.get("body") or ""}' for pull in pulls)
@@ -592,7 +600,8 @@ def _issues(pulls: list[dict], claims: Claims) -> tuple[list[dict], list[dict]]:
     held_named = _named([pull for pull in pulls if f'#{pull["number"]}' in claims.held])
     hidden = {number for number in named if number in held_named or f'#{number}' not in claims.overdue}
     return listed, [issue for issue in listed
-                    if issue['number'] not in hidden and REPORT not in _labels(issue)]
+                    if issue['number'] not in hidden and not {REPORT, SCAN} & _labels(issue)
+                    and not _is_dashboard(issue)]
 
 
 def _held_lines(claims: Claims, open_things: list[str], thing: str = '') -> list[str]:

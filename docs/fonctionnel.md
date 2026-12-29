@@ -21,7 +21,7 @@ Un viseur dans une scène de parc : un fond photographié à 360°, des personna
 - **Mise au point** : One-Shot ou Servo ; 1 collimateur, Élargir zone AF, Élargir zone AF : autour, AF zone complète ; détection des personnes (avec ou sans l'œil) ou des animaux. Toucher le viseur choisit le point.
 - **Mode d'acquisition** : vue par vue, trois rafales, retardateur.
 - **Aperçu dans le viseur** : un interrupteur général et quatre effets (luminosité, bruit, profondeur de champ approchée, indicateur d'équilibre), et une grille de cadrage (tiers, seize cases, vingt-quatre cases, tiers et diagonales).
-- **Indicateur d'équilibre** : un triangle qui dit ce que les réglages font au point visé : zone nette, traînée d'un sujet qui bouge, bruit.
+- **Indicateur d'équilibre** : un triangle qui dit ce que les réglages font au point visé : zone nette, bougé attendu à main levée (moyenne d'après la norme CIPA, approximation dite à l'écran) et traînée d'un sujet qui bouge, bruit.
 - **Vue de dessus** : la zone nette sur une carte ; on y déplace l'appareil, « Avancer » et « Reculer » de 10 cm, « Retour au départ » (sa place et sa direction, pas les réglages) ; la case « Sur trépied » (décochée au départ, non mémorisée). Sur petit écran, la déplier replie l'indicateur d'équilibre, et inversement.
 - **Loupe** du viseur, jusqu'à 100 %.
 - **Déclencher** calcule la photo, à main levée avec le bougé d'une main moyenne (norme CIPA, approximation dite à l'écran), sur trépied sans bougé. L'écran de revue la montre avec son bulletin (exposition, zone nette, bruit, flou de bougé au point visé, traînée des sujets, notions à revoir), une loupe à 100 %, « Infos » (photo seule ; histogrammes, avec les zones surexposées qui clignotent en noir et les zones au noir complet en blanc ; hautes lumières) et « Enregistrer la photo ».
@@ -37,4 +37,4 @@ LUM-02 (lumière dure ou douce) : un schéma en 2D d'une source, d'un objet et d
 
 ## Ce qui n'est pas vérifié
 
-Les essais de Claude tournent dans Chromium, en rendu logiciel, sur des écrans émulés. Sur un vrai téléphone, rien n'est vérifié par Claude ; sur un iPhone, le simulateur s'arrête parfois au chargement (essais T22 et T29, `docs/tests-a-faire-faire.md`).
+Les essais de Claude tournent dans Chromium, en rendu logiciel, sur des écrans émulés. Sur un vrai téléphone, rien n'est vérifié par Claude ; sur un iPhone, le simulateur s'arrête parfois au chargement (essai T29, `docs/tests-a-faire-faire.md`).

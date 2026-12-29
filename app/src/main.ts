@@ -13,6 +13,7 @@ import { SettingsStore, browserStorage, readSettings } from "./camera/settings";
 import { routineAccess, routineRequested } from "./routineAccess";
 import { resetToStart, startPose } from "./start";
 import { BalanceIndicator } from "./ui/balance";
+import { holdFor } from "./ui/balanceShake";
 import { TopView } from "./ui/topView";
 import { foldAll, foldEachOther, smallScreen } from "./ui/smallScreen";
 import { ChallengePicker } from "./ui/challenges";
@@ -592,6 +593,7 @@ function startSimulator(engine: Engine): void {
     panel,
     subjects,
     description.names,
+    () => holdFor(settings.get("tripod"), challenges?.current() ?? null, settings.get("release") === "timer"),
     {
       root: element("balance"),
       toggle: element<HTMLButtonElement>("balance-toggle"),

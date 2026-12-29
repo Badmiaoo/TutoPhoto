@@ -24,7 +24,7 @@ Versions de `app/package-lock.json` ; Playwright, de `.github/workflows/routine.
 - Version du site : le numéro du premier titre de version de `CHANGELOG.md`, lu par `app/scripts/version.mjs` ; l'accueil, la fenêtre « Crédits », l'affichage de diagnostic et les messages d'échec l'écrivent.
 - Manifeste de la scène : `app/vite.config.ts` met `app/public/scenes/parc/scene.json` dans le code du simulateur, comme la version. La fenêtre « Crédits » et la progression du chargement ne dépendent donc pas du réseau (issue #293). Un manifeste modifié demande une nouvelle construction.
 - Organisation du site : l'accueil à la racine ; le simulateur sous `simulateur/` ; les fiches sous `fiches/`, une page statique par fiche ; les activités sous `activites/<ID>/`. Une seule langue, le français.
-- Viseur calculé à la densité de l'écran plafonnée à 2 pixels par pixel CSS (version 0.3.53, à juger par Julien : essai T2).
+- Viseur calculé à la densité de l'écran plafonnée à 2 pixels par pixel CSS (version 0.3.53 ; débit mesuré sur le téléphone de Julien : essai T21, « Affichage de diagnostic »).
 
 ## Publication
 
@@ -89,4 +89,17 @@ Panne vue le 23 novembre 2026 sur un iPhone 14 ou plus récent, dans Safari (ver
 - Le paramètre n'accepte qu'une valeur à la fois.
 - Comparer deux versions : par le débit, que l'écran plafonne (la boucle suit `requestAnimationFrame`, souvent 60 Hz : [mdn-request-animation-frame](https://raw.githubusercontent.com/mdn/content/df622a2a1c1e9626976cb3c091622d35e799b0cf/files/en-us/web/api/window/requestanimationframe/index.md)) ; le faire passer dessous avec `?diagnostic=densite-complete`, au 135 mm à f/1.4, aperçu de la profondeur de champ en marche, même téléphone, même sens, même cadrage, mêmes cases de la fenêtre « Aperçu ».
 - Chaque lecture de pixels attend que le processeur graphique ait fini son travail : l'indicateur d'équilibre lit le viseur toutes les 0,3 s, l'autofocus sa carte de profondeur toutes les 0,2 s en AF Servo.
-- La mémoire graphique n'est pas mesurée. Les chiffres de la routine, en rendu logiciel, ne disent rien d'un téléphone : les premiers seront ceux de l'essai T21.
+- La mémoire graphique n'est pas mesurée. Les chiffres de la routine, en rendu logiciel, ne disent rien d'un téléphone : les premiers sont ceux de l'essai T21, ci-dessous.
+
+Point de départ du Sujet 40, essai T21 du 29 décembre 2026 : quatre captures de Julien, version 1.4.1, son téléphone tenu droit (WebGL 2, « ANGLE (ARM, Mali-G715, OpenGL ES 3.2) », densité de l'écran 2,55), mode M, 1/100 s, 100 ISO :
+
+| Adresse | Réglages | Densité du viseur, image | Images par seconde | Durée d'une image, processeur (textures de rendu) | Textures |
+|---|---|---|---|---|---|
+| `?diagnostic` | 50 mm, f/8 | 2,00, 1054 × 1312 px | 60,0 | 4,5 ms (1,2 ms) | 31, environ 309 Mio |
+| `?diagnostic` | 135 mm, f/1.4 | 2,00, 1054 × 1312 px | 31,1 | 13,8 ms (0,9 ms) | 31, environ 309 Mio |
+| `?diagnostic=densite-complete` | 50 mm, f/8 | 2,55, 1343 × 1672 px | 60,0 | 4,8 ms (1,3 ms) | 31, environ 323 Mio |
+| `?diagnostic=densite-complete` | 135 mm, f/1.4 | 2,55, 1343 × 1672 px | 21,5 | 26,8 ms (0,9 ms) | 31, environ 323 Mio |
+
+- Rendu en flottants : les cinq capacités affichées sont à « oui » (`textureHalfFloatRender` et `textureHalfFloatLinearFiltering` comprises) ; ce téléphone peut donc rendre le viseur en demi-flottants.
+- Durée côté processeur graphique : « non mesurée (EXT_disjoint_timer_query_webgl2 absente) ».
+- Au 135 mm à f/1.4, le débit passe de 31,1 à 21,5 images par seconde sans le plafond de densité de 2 : ce plafond reste utile. Une seule mesure par cas ; les cases cochées dans la fenêtre « Aperçu » ne se lisent pas sur les captures.

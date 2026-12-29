@@ -13,11 +13,12 @@ import subprocess
 import sys
 from pathlib import Path
 
+SETTINGS = '.claude/settings.json'
 # fnmatch's `*` also matches `/`, so a trailing `*` covers a whole subtree: the kit-* names are
 # reserved for what the package ships.
 MANAGED = (
     'CLAUDE.md',
-    '.claude/settings.json',
+    SETTINGS,
     '.claude/rules/core.md',
     '.claude/rules/code.md',
     '.claude/rules/tests.md',
@@ -34,6 +35,7 @@ MANAGED = (
     '.claude/skills/kit-*',
     '.claude/agents/kit-*',
     '.claude/hooks/kit-*',
+    '.claude/hooks/.gitignore',
     '.github/workflows/kit-*',
     '.claude/kit/*',
 )
@@ -97,10 +99,14 @@ def main() -> int:
         return 0
 
     if is_managed(rel_path):
+        layer = (' The hooks, the deny and ask rules, the plugins and the variables of this project '
+                 'go in .claude/settings.project.json, when the user asks for them: then run '
+                 '`python3 .claude/kit/settings.py compose` and commit the files it names.'
+                 if rel_path == SETTINGS else '')
         print(f'Blocked: {rel_path} belongs to the claude-kit package, whose next installation '
               'overwrites a local edit. To change the file for every project, change it in the '
               'package; to change a rule for this project only, write a project rule in '
-              '.claude/rules/project.md.', file=sys.stderr)
+              f'.claude/rules/project.md.{layer}', file=sys.stderr)
         return 2
     return 0
 

@@ -153,6 +153,10 @@ const messages = {
   // https://helpguide.sony.net/mig/Z001924A11/FR/contents/TP0000226975.html
   previewNote:
     "Coupé, le viseur reste correctement exposé, sans bruit et net partout, quels que soient les réglages : il faut lire l'indicateur d'exposition et anticiper. L'EOS\u00a0R50 (« Afficher simulation »), le Sony A6000 (« Affichage Live View ») et le Nikon Z 6 (réglage d8, « Appliquer réglages à visée écran ») proposent ce choix pour la luminosité. La photo garde toujours tous les effets. Le bruit montré est une approximation : un tirage au hasard, calculé d'après des mesures du capteur de l'EOS\u00a0R50, dont certaines comptent déjà une réduction du bruit ; celle que règle l'appareil n'est pas ajoutée. La profondeur de champ du viseur est approchée : devant un sujet net, un premier plan flou y reste presque opaque jusqu'à son bord, alors que la photo laisse voir au travers, et les très grands flous y sont plus petits que sur la photo.",
+  // Approximations of the 360° backdrop (issue #317). The sky ratio is a calculation of TutoPhoto on the two Poly Haven
+  // files (docs/camera-physique.md, « Exposition », « Ciel »).
+  backdropNote:
+    "Le fond du parc est une photo à 360°, pas un décor en 3D. Approximations de TutoPhoto : tout ce qu'elle montre, sol compris, est placé à 500\u00a0m, donc plus flou qu'en vrai sur tes photos quand tu fais le point sur un sujet proche à grande ouverture ; on la suppose prise à 1,6\u00a0m du sol, faute de valeur publiée ; son ciel est jusqu'à environ 7 fois moins lumineux qu'en vrai.",
   previewOff: "Aperçu coupé",
   previewBrightnessShort: "luminosité",
   previewNoiseShort: "bruit",
@@ -369,6 +373,14 @@ const messages = {
   balanceTimesLimit: "fois la limite",
   balancePixels: "px sur la photo",
   balanceStill: "sujet visé immobile",
+  // Expected hand shake (ui/balanceShake.ts).
+  balanceShake: "bougé attendu au centre :",
+  balanceShakeMean: "px en moyenne",
+  balanceShakeOk: "sous le seuil de la norme",
+  balanceShakeWarn: "au-delà du seuil de la norme",
+  balanceShakeBad: "au-delà du flou acceptable",
+  balanceTripod: "sur trépied",
+  balanceRested: "appareil posé",
   balanceNoise: "bruit",
   balanceExcellent: "excellent",
   balanceAcceptable: "acceptable",
@@ -377,7 +389,7 @@ const messages = {
   balanceNoiseUnknown: "bruit non mesuré",
   balanceClipped: "hautes lumières écrêtées au point visé",
   balanceNote:
-    "Sommets du triangle : ouverture en haut, vitesse en bas à gauche, ISO en bas à droite. Point au centre : rien ne dépasse les limites. Il part vers l'ISO quand le bruit dépasse, vers la vitesse quand le sujet visé laisse une traînée ; la profondeur de champ est indiquée sans jugement. Limites : flou acceptable égal à la diagonale du capteur divisée par 1500 (0,029 mm en plein format) ; rapport signal/bruit de 40:1 (excellent) et 10:1 (acceptable), pour une photo d'environ 21 cm de large vue à 25 cm. Approximations : le rapport signal/bruit ne compte que le vert, alors que la norme mêle luminosité et couleurs ; le bruit part de mesures de l'EOS\u00a0R50 qui comptent parfois déjà une réduction du bruit, sans qu'on sache de combien. Le bougé de la main n'est pas compté ici : le bulletin de la photo le donne.",
+    "Sommets du triangle : ouverture en haut, vitesse en bas à gauche, ISO en bas à droite. Point au centre : rien ne dépasse les limites. Il part vers l'ISO quand le bruit dépasse, vers la vitesse quand le sujet visé laisse une traînée ou quand le bougé attendu dépasse ; la profondeur de champ est indiquée sans jugement. Limites : flou acceptable égal à la diagonale du capteur divisée par 1500 (0,029 mm en plein format) ; rapport signal/bruit de 40:1 (excellent) et 10:1 (acceptable), pour une photo d'environ 21 cm de large vue à 25 cm. Approximations : le rapport signal/bruit ne compte que le vert, alors que la norme mêle luminosité et couleurs ; le bruit part de mesures de l'EOS\u00a0R50 qui comptent parfois déjà une réduction du bruit, sans qu'on sache de combien. Bougé attendu : celui d'une main moyenne d'après la norme CIPA (approximation), au centre de l'image. Sommet de la vitesse, pour ce bougé : vert sous le seuil de flou de la norme (20 µm sur un 24 × 36, soit 0,8 px sur la photo), orange au-delà, rouge au-delà du flou acceptable (1,2 px). C'est une moyenne : une photo en a plus ou moins, et le vert ne promet pas une photo nette ; le bulletin donne celui de la photo.",
   and: " et ",
   loupe: "Loupe",
   problemError: "Erreur",
@@ -428,7 +440,7 @@ const messages = {
   lessThan: "moins de",
   reviewInfoLimits: "Lecture et limites",
   reviewInfoNote:
-    "Histogrammes : luminosité du pixel sur l'axe horizontal, plus sombre vers la gauche (0), plus claire vers la droite (255), et nombre de pixels sur l'axe vertical (manuels du Nikon Z 6 et du Sony A7 III). Ordre de leurs affichages : luminance, rouge, vert, bleu. Avec la loupe, tout porte sur la partie affichée, comme sur le Z 6. Approximations de TutoPhoto, car aucun manuel lu ne décrit le calcul d'un boîtier : 256 colonnes, une par valeur ; luminance = 0,2126 R + 0,7152 V + 0,0722 B, sur les valeurs de la photo (coefficients de la norme vidéo UIT-R BT.709) ; hauteur rapportée à la plus haute colonne, sans compter les colonnes 0 et 255 ; zone signalée quand au moins une couche vaut 255 (surexposée) ou 0 (sous-exposée) ; couleurs et rythme du clignotement. Avec les histogrammes, les zones surexposées clignotent en noir et les zones sous-exposées en blanc : c'est l'avertissement du guide du Sony A7 III, qui ne donne ni seuil, ni rythme, ni couleur. Aucun manuel des boîtiers du simulateur ne décrit ce clignotement : ceux du Sony A6000 et de l'EOS R50 ne documentent pas d'alerte à la lecture, et celui du Nikon Z 6 ne dit pas comment sa page « Hautes lumières » marque les zones, ni à quel seuil. Le bruit est tiré avant que la valeur soit bornée à 0 : à ISO élevé, les ombres d'une photo bien exposée peuvent être marquées en semis de points. Non simulés : les réglages d'image du boîtier (« Picture Control » sur le Z 6), que TutoPhoto n'applique pas à sa photo ; l'histogramme et les zébrures à la prise de vue. Nikon prévient que les histogrammes de l'appareil ne doivent servir que de référence.",
+    "Histogrammes : luminosité du pixel sur l'axe horizontal, plus sombre vers la gauche (0), plus claire vers la droite (255), et nombre de pixels sur l'axe vertical (manuels du Nikon Z 6 et du Sony A7 III). Ordre de leurs affichages : luminance, rouge, vert, bleu. Avec la loupe, tout porte sur la partie affichée, comme sur le Z 6. Approximations de TutoPhoto, car aucun manuel lu ne décrit le calcul d'un boîtier : 256 colonnes, une par valeur ; luminance = 0,2126 R + 0,7152 V + 0,0722 B, sur les valeurs de la photo (coefficients de la norme vidéo UIT-R BT.709) ; hauteur rapportée à la plus haute colonne, sans compter les colonnes 0 et 255 ; zone signalée quand au moins une couche vaut 255 (surexposée) ou 0 (sous-exposée) ; couleurs et rythme du clignotement. Avec les histogrammes, les zones surexposées clignotent en noir et les zones sous-exposées en blanc : c'est l'avertissement du guide du Sony A7 III, qui ne donne ni seuil, ni rythme, ni couleur. Aucun manuel des boîtiers du simulateur ne décrit ce clignotement : ceux du Sony A6000 et de l'EOS R50 ne documentent pas d'alerte à la lecture, et celui du Nikon Z 6 ne dit pas comment sa page « Hautes lumières » marque les zones, ni à quel seuil. Le bruit est tiré avant que la valeur soit bornée à 0 : à ISO élevé, les ombres d'une photo bien exposée peuvent être marquées en semis de points. Non simulés : les réglages d'image du boîtier (« Picture Control » sur le Z 6), que TutoPhoto n'applique pas à sa photo ; l'histogramme et les zébrures à la prise de vue. Nikon prévient que les histogrammes de l'appareil ne doivent servir que de référence. Limite de TutoPhoto : le ciel du parc est jusqu'à environ 7 fois moins lumineux qu'en vrai (2,8\u00a0IL), car sa photo est un JPG aux tons clairs comprimés. Quand le bulletin écrit «\u00a0Exposition : −0,2\u00a0IL\u00a0», il ne clignote pas ici ; à +0,2\u00a0IL, il peut clignoter. Dehors, un ciel couvert peut sortir blanc dans les deux cas.",
   // Diffraction (constat PHY-11 de l'audit) [wikipedia-airy-disk]
   // (https://en.wikipedia.org/w/index.php?title=Airy_disk&oldid=1369075623) : diamètre du premier anneau sombre
   // 2,44 × λ × N ; à f/22 (N = 22,63), 23 µm à 420 nm (le violet, longueur d'onde visible la plus courte d'après

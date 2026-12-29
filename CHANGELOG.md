@@ -12,7 +12,7 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
-## [1.4.1] - 2026-12-28
+## [1.5.5] - 2026-12-29
 
 La routine de test joue les étapes d'un profil dans quatre navigateurs à la fois, au lieu d'un seul, sauf sur GitHub : mêmes étapes et mêmes contrôles, en moins de temps. Rien ne change pour le débutant.
 
@@ -21,6 +21,105 @@ La routine de test joue les étapes d'un profil dans quatre navigateurs à la fo
 - `scripts/test_app.cjs` : les étapes sont réparties entre les navigateurs d'après leurs durées connues ; un bilan unique les reprend dans leur ordre, et une étape prévue qui n'a pas été jouée est un échec nommé. Nouvelle option `--navigateurs N` ; un seul navigateur par défaut avec `--etapes` ou `--pages`, et sur GitHub.
 - Accès de la routine (`?routine`) : la remise au départ entre deux étapes remet aussi la mise au point (point au centre, loupe coupée, sans verrou), comme le bouton « Tout remettre au départ ».
 - `scripts/test_app.cjs` : après un changement de taille de la fenêtre, la routine attend que le cadre ait repris le 3:2 du capteur avant de lire le viseur ; sur une machine lente, le contrôle du repère après une rotation lisait le cadre d'avant et échouait (issue #457).
+
+## [1.5.4] - 2026-12-29
+
+Le site dit maintenant ce que la photo de fond du parc a d'approché, dans « Aperçu » et sous une photo dans « Lecture et limites » : elle est placée à 500 m, supposée prise à 1,6 m du sol, et son ciel est jusqu'à environ 7 fois moins lumineux qu'en vrai. Le rendu ne change pas. Mesuré dans le site construit, au 18 mm, appareil levé à fond dans la direction de départ : aucun pixel à la valeur maximale sans correction d'exposition, 13,9 % de l'image à +1/3 IL.
+
+### Modifié
+
+- Fiches MES-07, EXP-09, EXP-14, CMP-07 et NET-06 : ce que le fond ne montre pas comme dehors (issue #317).
+- `docs/camera-physique.md` : les mesures du ciel et leur méthode ; la photo de fond a ses hautes lumières comprimées, pas écrêtées.
+
+### Corrigé
+
+- Fiche NET-06 : les flous du fond étaient comparés à 0,029 mm, la limite du plein format ; celle du boîtier simulé est 0,0179 mm, soit 2,0, 2,5 et 5,3 fois.
+
+## [1.5.3] - 2026-12-29
+
+La liste des essais à faire à la main passe de 37 à un, qui demande un iPhone et n'attend donc plus Julien, qui n'en a pas. Claude a joué les autres sur un Pixel 8 Pro émulé, et Julien, sur son téléphone, ce que l'émulation ne peut pas dire (T38). Rien ne change sur le site.
+
+### Modifié
+
+- `docs/tests-a-faire-faire.md` : reste T29, qui attend l'issue #306, puis une personne qui a un iPhone ; T38 est fait : 256 rendus en 2,5 s sur un vrai téléphone, sans rechargement après deux rafales ; les résultats de l'émulation, essai par essai ; l'essai de l'indicateur d'équilibre, numéroté T38 dans la version 1.5.0, devient T39 et a été joué en émulation ; ce qui demande l'avis d'un débutant passe aux tests avec des débutants. Texte d'avant : `git show f7c6453:docs/tests-a-faire-faire.md`.
+- `docs/STATE.md`, `docs/historique.md` : la demande de Julien et ce qui l'attend encore ; `docs/camera-physique.md`, `docs/fonctionnel.md`, `docs/outillage.md` et `docs/grille-tests-debutants.md` : renvois aux essais retirés.
+
+Défauts trouvés en jouant la liste, chacun avec son issue : le retardateur continue après « Tout remettre au départ » (#446) ; la rotation est trop rapide à 200 mm (#447) ; une unité seule en début de ligne dans les fiches (#448) ; deux nombres affichés égaux et une conclusion inverse dans le bulletin (#449) ; l'écran de revue ne couvre pas un téléphone de plus de 520 px de large (#452).
+
+## [1.5.2] - 2026-12-29
+
+La fiche OPT-12 dit maintenant sous quel angle un filtre polarisant atténue le mieux les reflets : quand le regard fait environ 30 à 40° avec l'eau ou la vitre (Wikipedia, source secondaire), et moins de face ; pour l'eau, l'article de David Brewster de 1815 (source primaire) donne environ 37°. Les autres points de l'issue #330 étaient déjà réglés ou sont hors du périmètre. Le simulateur ne change pas.
+
+### Ajouté
+
+- Fiche OPT-12 : une puce « De biais, pas de face », avec la distance où viser l'eau (calcul de TutoPhoto), et une phrase à la fin de l'exercice sur les reflets.
+- Trois sources : l'article de Brewster, et les pages de Wikipedia « Brewster's angle » et « Fresnel equations ».
+
+### Corrigé
+
+- `data/sources.yaml` : le lien de `wikipedia-polarizing-filter` écrit ses parenthèses en `%28` et `%29`, sans quoi la fiche l'aurait coupé ; trois dates `read` de pages Nikon suivent leur libellé ; l'en-tête ne donne plus un compte devenu faux.
+
+### Retiré
+
+- Les `todo` de MES-04, d'OPT-12 et du domaine MVT, réglés ; la source `cic-compact-dslr`, qu'aucune fiche ne citait plus.
+
+## [1.5.1] - 2026-12-29
+
+Les exercices de NET-01, MAP-05 et MAP-09 et la recette de SIT-05 sont réécrits pour un débutant, après avoir été joués à la lettre dans le site construit (issue #444, lot 1). Chaque étape est une action, nomme le bouton à toucher et part de « Tout remettre au départ ». Ces fiches restent « à relire » : seule une personne les valide.
+
+### Corrigé
+
+- Fiche SIT-05 : sur un téléphone tenu debout, la recette au 50 mm manquait le défi, Dennis hors du cadre ; elle fait passer à 35 mm. La part de photos bougées était attribuée à MVT-02, qui ne la donne pas : elle est dite calculée par TutoPhoto, environ une photo sur sept.
+- Fiche NET-01 : l'exercice ne donnait ni le mode ni la zone AF ; suivi à la lettre depuis le départ, il manquait le défi SIT-01. Il dit aussi que le défi réussit déjà au 50 mm : c'est le flou du fond qui change.
+- Fiche MAP-05 : cinq défis, et non trois, avec la réponse pour chacun ; un téléphone peut rester debout, où l'exercice est plus facile.
+- Fiche MAP-09 : le cas du téléphone tenu debout, où le repère tombe sur le sol et non sur les jambes du groupe.
+
+## [1.5.0] - 2026-12-29
+
+L'indicateur d'équilibre dit maintenant, avant de déclencher, le bougé attendu à main levée : « 1/100 s · bougé attendu au centre : 0,7 px en moyenne, sous le seuil de la norme ». Le sommet de la vitesse, gris jusqu'ici sans sujet en mouvement visé, prend une couleur : vert sous le seuil de flou de la norme CIPA (0,8 px sur la photo), orange au-delà, rouge au-delà du flou acceptable (1,2 px). C'est une moyenne et une approximation, dites dans « Limites et lecture » : une photo peut sortir bougée alors que le sommet est vert. Sur trépied, rien n'est attendu. C'était la dernière partie de la spécification du bougé de la main.
+
+### Ajouté
+
+- Bougé attendu sur la ligne de la vitesse (`app/src/ui/balanceShake.ts`), avec son verdict en mots ; « sur trépied » ou, au retardateur du défi SIT-28, « appareil posé ».
+- Tests rapides des deux seuils et des couleurs, et contrôles de la routine à main levée au 50 mm et au 200 mm, puis sur trépied.
+- Essai T38, à faire sur un téléphone.
+
+### Modifié
+
+- Sommet de la vitesse : la pire des deux couleurs, bougé attendu et traînée du sujet visé ; le point part aussi vers la vitesse quand le bougé attendu dépasse.
+- Fiches MVT-01, MVT-02 et MVT-04 : ce que dit la nouvelle ligne.
+
+## [1.4.3] - 2026-12-29
+
+### Modifié
+
+- Le paquet claude-kit passe de la version 0.52.0 à la 0.55.2 : aucune modification locale écrasée, l'application ne change pas.
+  Il ajoute un rappel du scan de sécurité : une issue quand le dernier date de plus d'un mois (`.github/workflows/kit-security-scan.yml`).
+
+## [1.4.2] - 2026-12-29
+
+Les réponses de Julien aux questions en attente sont écrites, avec les chiffres de son essai T21, qui ouvre le Sujet 40. Rien ne change sur le site.
+
+### Modifié
+
+- `docs/historique.md` : les réponses du 29 décembre 2026, dans ses mots, avec leur issue.
+- `docs/STATE.md` : ce qui attend Julien ne garde que ce qui l'attend encore ; la refonte de l'interface y entre (issue #441).
+- `docs/camera-physique.md` et `docs/contenus.md` : D22, D25 et D27 ne sont plus dites en attente.
+- `docs/outillage.md` : la fluidité du viseur sur le téléphone de Julien (essai T21), point de départ du Sujet 40 ; `docs/tests-a-faire-faire.md` : T21 est fait.
+
+Vérifié : contrôles du référentiel ; chaque réponse relue contre le commentaire de son issue ; les chiffres de T21 relus contre les quatre captures.
+
+## [1.4.1] - 2026-12-29
+
+La fiche MVT-02 dit maintenant, point par point, ce que le bougé de la main tient de la norme de la CIPA et ce qui est une approximation de TutoPhoto. Aucune photo et aucun texte du simulateur ne changent.
+
+### Modifié
+
+- Fiche MVT-02 : la norme compte la masse avec l'objectif (EOS R50 : environ 645 g avec le zoom 55-210 mm, 505 g avec le 18-45 mm) ; les approximations sont listées ; les parts de photos floues sont dites dépendre d'un choix sans source.
+- Source `cipa-dc-x011-2024`, spécification du bougé et modèle physique : ce que la relecture du brouillon donne, et ce qui reste inconnu (manière de compter l'angle d'une pose, lacet et tangage séparés).
+- Décision de Julien du 29 décembre 2026 : courbe actuelle, écran inchangé, pas de stabilisation (`docs/historique.md`) ; le choix correspondant sort de ce qui l'attend (`docs/STATE.md`).
+
+Vérifié : contrôles du référentiel et des pages ; chaque point de l'issue 338 retrouvé sur la page MVT-02 construite.
 
 ## [1.4.0] - 2026-12-28
 
@@ -6740,6 +6839,14 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.5.5]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.5.4...v1.5.5
+[1.5.4]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.5.3...v1.5.4
+[1.5.3]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.5.2...v1.5.3
+[1.5.2]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.5.1...v1.5.2
+[1.5.1]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.5.0...v1.5.1
+[1.5.0]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.4.3...v1.5.0
+[1.4.3]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.4.2...v1.4.3
+[1.4.2]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.4.1...v1.4.2
 [1.4.1]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.4.0...v1.4.1
 [1.4.0]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.3.15...v1.4.0
 [1.3.15]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.3.14...v1.3.15

@@ -3,7 +3,7 @@
 # pas d'ici, au même contenu ailleurs ou au texte qu'en relève Julien, avant qu'une fiche, le code ou la documentation
 # s'appuie sur elle ; `read` donne la date de sa dernière lecture connue (version 0.4.1, constat SRC-04 de l'audit),
 # le libellé ce qui a été lu, et l'auteur et la date de la page quand elle les donne. Les 78 entrées venues du
-# référentiel 0.2 (commit 818c9d8, 7 novembre 2026) n'avaient pas de date de lecture ; 39 de celles qui restent n'en
+# référentiel 0.2 (commit 818c9d8, 7 novembre 2026) n'avaient pas de date de lecture ; certaines de celles qui restent n'en
 # ont toujours pas, l'audit n'ayant pas pu les relire (hôte non joignable) : rien ne dit si leur page a été ouverte
 # ce jour-là, ou seulement vue dans un résultat de recherche. Des entrées sans `read` appuient encore la
 # documentation et le code : docs/lire-le-referentiel.md. Où une source est citée, et la règle d'entrée d'une adresse :
@@ -27,11 +27,6 @@ sources:
     label: "Cambridge in Colour, Cameras vs. The Human Eye"
     url: "https://www.cambridgeincolour.com/tutorials/cameras-vs-human-eye.htm"
     note: "Derrière une protection anti-robots, non relue pour la fiche EXP-14 (5 décembre 2026), qui s'appuie sur wikipedia-human-eye, wikipedia-dynamic-range et canon-eos-r50-hdr-mode-fr."
-  - id: cic-compact-dslr
-    group: "Cours et pédagogie"
-    label: "Cambridge in Colour, Compact vs. Digital SLR Cameras"
-    url: "https://www.cambridgeincolour.com/tutorials/compact-vs-digital-slr-cameras.htm"
-    note: "Tutoriel ancien (audit indépendant) : à compléter."
   - id: cic-tripods
     group: "Cours et pédagogie"
     label: "Cambridge in Colour, Selecting and Using a Camera Tripod (colonne centrale, sac suspendu)"
@@ -819,6 +814,11 @@ sources:
     label: "Poly Haven, Autumn Hockey HDRI, photo à 360° de Greg Zaal, fond et éclairage de la scène de parc : « Soft midday overcast light in an autumn park with low-contrast, natural tones, diffuse shadows » ; catégories « overcast », « midday », « low contrast » (lu le 20 novembre 2026)"
     url: "https://polyhaven.com/a/autumn_hockey"
     read: 2026-11-20
+  - id: polyhaven-autumn-hockey-api
+    group: "Physique, rendu et technique"
+    label: "Poly Haven, réponse de l'API pour « autumn_hockey » : « Unclipped, free 16K HDRI » ; aucun champ ne donne la hauteur de prise de vue (lue le 29 décembre 2026)"
+    url: "https://api.polyhaven.com/info/autumn_hockey"
+    read: 2026-12-29
   - id: sketchfab-archive-cc0
     group: "Outils"
     label: "Sketchfab, archive glTF et fichier GLB du modèle « Tétradrachme d'Eumène Ier » du Musée Saint-Raymond, sous CC0 d'après sa fiche dans l'API (« CC0 Public Domain »), téléchargés par l'API le 28 novembre 2026 : le fichier license.txt de l'archive a, sous « Model Information: », les lignes « * title: », « * source: » et « * author: », puis, sous « Model License: », les lignes « * license type: » et « * requirements: », chacune suivie d'une tabulation et de sa valeur ; la licence y est écrite « CC0-1.0 (http://creativecommons.org/publicdomain/zero/1.0/) », l'auteur « Musée Saint-Raymond (https://sketchfab.com/museesaintraymond) », ce que la licence demande « Credit is not mandatory. Commercial use is allowed. » ; le fichier s'arrête là, sans le paragraphe du crédit à recopier qui finit les license.txt des cinq modèles sous CC BY 4.0 de la scène de parc (« If you use this 3D model in your project be sure to copy paste this credit wherever you share it: », puis « This work is based on […] ») ; le bloc asset.extras de scene.gltf et celui du JSON du fichier GLB portent les clés author, license, source et title, avec les mêmes valeurs ; dans le fichier GLB, le tampon n'a pas d'uri et les images sont dans le tampon ; le fichier GLB est donné seul, sans license.txt (lu le 28 novembre 2026)"
@@ -1209,7 +1209,7 @@ sources:
     group: "Constructeurs : manuels et pages techniques"
     label: "Nikon, manuel en ligne Z 7/Z 6 en français, Commande correction d'exposition : terme « correction d'exposition » (lu le 10 novembre 2026 ; titre relu le 20 novembre 2026) ; ce qu'en tire la fiche MES-04 : hors du mode automatique, elle permet « de modifier la valeur d'exposition proposée par l'appareil photo pour prendre des photos plus claires ou plus sombres », de –5 IL à +5 IL « par incréments de 1/3 IL » ; « si vous choisissez une valeur positive, le sujet devient plus clair, tandis qu'une valeur négative l'assombrit » ; en mode M, elle « n'affecte que l'indicateur d'exposition » ; elle « ne se réinitialise pas avec l'extinction de l'appareil photo » (apostrophes typographiques dans la page ; relu le 22 novembre 2026 ; relu le 5 décembre 2026 pour la fiche BOI-25 : « Vous pouvez rétablir l'exposition normale en réglant la correction d'exposition sur ±0. »)"
     url: "https://onlinemanual.nikonimglib.com/z7_z6/fr/06_shooting_controls_03.html"
-    read: 2026-11-22
+    read: 2026-12-05
   - id: nikon-z6-iso-button
     group: "Constructeurs : manuels et pages techniques"
     label: "Nikon, manuel en ligne Z 7/Z 6, The ISO (ISO Sensitivity) Button : l'ISO auto agit « if optimal exposure cannot be achieved at the value selected » ; sensibilité maximale de ISO 200 (Z 6) à Hi 2 ; « ISO AUTO » affiché, et la valeur modifiée ; une valeur choisie plus haute que le maximum sert à sa place (lu le 10 novembre 2026) ; ce qu'en tire la fiche EXP-06 : « The higher the ISO sensitivity, the less light needed to make an exposure, allowing faster shutter speeds or smaller apertures, but the more likely the image is to be affected by noise » ; « Noise is particularly likely at settings between Hi 0.3 and Hi 2 » ; en Lo, « Highlights may lose some detail » (relu le 22 novembre 2026)"
@@ -1388,7 +1388,7 @@ sources:
     group: "Constructeurs : manuels et pages techniques"
     label: "Nikon, manuel en ligne Z 7/Z 6 en français, « d8 : Appliquer réglages à visée écran » : « sélectionnez Désactivé pour régler la luminosité et la teinte afin de faciliter le visionnage » (lu le 20 novembre 2026) ; relu le 5 décembre 2026 pour la fiche BOI-03 : « Choisissez Activé pour avoir un aperçu de la façon dont la modification de réglages comme la balance des blancs, les Picture Control et la correction d'exposition affecte la couleur et la luminosité en mode photo » ; « L'icône g s'affiche lorsque Désactivé est sélectionné. » (apostrophes typographiques dans la page)"
     url: "https://onlinemanual.nikonimglib.com/z7_z6/fr/09_menu_guide_05_d08.html"
-    read: 2026-11-20
+    read: 2026-12-05
   - id: sony-a6000-grid-line
     group: "Constructeurs : manuels et pages techniques"
     label: "Sony, guide d'aide ILCE-6000 (A6000), Grid Line (Copyright 2014 Sony Corporation) : mêmes types et mêmes textes que l'A7 III ; « Off (default setting): Does not display the grid line. » (lu le 12 novembre 2026). La page française à la même adresse répond 404 ; elle est à une autre adresse (sony-a6000-grid-line-fr)."
@@ -1453,7 +1453,7 @@ sources:
     group: "Constructeurs : manuels et pages techniques"
     label: "Nikon, manuel en ligne Z 7/Z 6 en français, Informations sur les photos : « Histogramme RVB », « Histogramme (canal RVB) », canaux rouge, vert et bleu ; « Hautes lumières (zones susceptibles d'être surexposées) » ; « la luminosité des pixels (tons) figurant sur l'axe horizontal et le nombre de pixels figurant sur l'axe vertical » ; « Les histogrammes de l'appareil photo ne doivent servir que de référence. » (apostrophes typographiques dans la page ; lu le 12 novembre 2026) ; relu le 29 novembre 2026 pour la fiche SIT-13 : les pages « Histogramme RVB » et « Hautes lumières » « S'affiche uniquement si l'option correspondante est sélectionnée pour Options de visualisation dans le menu Visualisation. » ; « Si vous augmentez la correction d'exposition, la répartition des tons est décalée vers la droite, alors que si vous la diminuez, la répartition des tons est décalée vers la gauche. » ; relu le 5 décembre 2026 pour la fiche BOI-03 : « Les histogrammes donnent une idée de l'exposition générale lorsqu'une forte luminosité ambiante empêche de bien voir les images affichées. »"
     url: "https://onlinemanual.nikonimglib.com/z7_z6/fr/08_more_about_playback_02.html"
-    read: 2026-11-29
+    read: 2026-12-05
   - id: nikon-z6-g6
     group: "Constructeurs : manuels et pages techniques"
     label: "Nikon, manuel en ligne Z 7/Z 6, réglage personnalisé g6 Highlight Display, groupe « g: Movie » : des hachures indiquent les hautes lumières en vidéo ; « Highlight display threshold », « If 255 is selected, the highlight display will show only areas that are potentially overexposed. » ; seule valeur de seuil écrite dans les pages lues (lu le 12 novembre 2026)"
@@ -1941,9 +1941,24 @@ sources:
     read: 2026-12-05
   - id: wikipedia-polarizing-filter
     group: "Physique, rendu et technique"
-    label: "Wikipedia, Polarizing filter (photography), révision 1382680188 du 29 octobre 2026, la révision du jour (source secondaire, lue le 22 novembre 2026) : « this effect is maximum at Brewster's angle, about 56° from the vertical for common glass » ; « In practice, reflections from non-metallic surfaces are strongly polarized when they leave the surface at an angle of about 30 to 40°. » ; « a picture taken in a direction at 90 degrees from the sun can take advantage of this polarization ». Pour ces deux dernières phrases, la page cite un article de Canon Academy, non lu."
-    url: "https://en.wikipedia.org/w/index.php?title=Polarizing_filter_(photography)&oldid=1382680188"
-    read: 2026-11-22
+    label: "Wikipedia, Polarizing filter (photography), révision 1382680188 du 29 octobre 2026, la révision du jour (source secondaire, lue le 22 novembre 2026) : « this effect is maximum at Brewster's angle, about 56° from the vertical for common glass » ; « In practice, reflections from non-metallic surfaces are strongly polarized when they leave the surface at an angle of about 30 to 40°. » ; « a picture taken in a direction at 90 degrees from the sun can take advantage of this polarization ». Pour ces deux dernières phrases, la page cite un article de Canon Academy, lu le 29 décembre 2026 (Michael Marczok, « Polarizing Filters in Practice », sans date affichée) : « Light with an exit angle of 30 to 40 degrees is reflected particularly strongly and is also oriented mainly vertically. » Révision relue le 29 décembre 2026 pour la fiche OPT-12."
+    url: "https://en.wikipedia.org/w/index.php?title=Polarizing_filter_%28photography%29&oldid=1382680188"
+    read: 2026-12-29
+  - id: wikipedia-brewsters-angle
+    group: "Physique, rendu et technique"
+    label: "Wikipedia, Brewster's angle, révision 1373604193 du 6 septembre 2026 (source secondaire, lue le 29 décembre 2026) : « For a glass medium (n2 ≈ 1.5) in air (n1 ≈ 1), Brewster's angle for visible light is approximately 56°, while for an air-water interface (n2 ≈ 1.33), it is approximately 53°. »"
+    url: "https://en.wikipedia.org/w/index.php?title=Brewster%27s_angle&oldid=1373604193"
+    read: 2026-12-29
+  - id: wikipedia-fresnel-equations
+    group: "Physique, rendu et technique"
+    label: "Wikipedia, Fresnel equations, révision 1382000106 du 26 octobre 2026 (source secondaire, lue le 29 décembre 2026) : « Although the reflection and transmission are dependent on polarization, at normal incidence (θ = 0) there is no distinction between them »."
+    url: "https://en.wikipedia.org/w/index.php?title=Fresnel_equations&oldid=1382000106"
+    read: 2026-12-29
+  - id: brewster-1815-polarisation
+    group: "Physique, rendu et technique"
+    label: "David Brewster, « On the laws which regulate the polarisation of light by reflexion from transparent bodies », Philosophical Transactions of the Royal Society of London, vol. 105, 1815, p. 125-159, doi:10.1098/rstl.1815.0010 ; source primaire, l'article lui-même, numérisé sur Internet Archive, lu le 29 décembre 2026 (p. 127, 128 et 130 ; la page de la Royal Society répond 403) : « The index of refraction is the tangent of the angle of polarisation. » ; tableau de la p. 128, pour l'eau : angle calculé 53° 11′, angle observé 52° 45′ ; proposition I, p. 130 : « When a pencil of light is incident upon a transparent body at an angle, whose tangent is equal to the index of refraction, the reflected portion will be either wholly polarised, or the quantity of polarised light which it contains will be a maximum. »"
+    url: "https://archive.org/details/jstor-107362"
+    read: 2026-12-29
   - id: nikon-z6-cautions-fr
     group: "Constructeurs : manuels et pages techniques"
     label: "Nikon, manuel en ligne Z 7/Z 6 en français, page « Entretien de l'appareil photo et de l'accumulateur : précautions » : « Gardez-le au sec : ce produit n'étant pas étanche, il peut présenter des dysfonctionnements s'il est immergé dans l'eau ou exposé à de forts taux d'humidité. » ; « Notez que par temps froid, la capacité des accumulateurs a tendance à diminuer. » (apostrophes typographiques dans la page ; lu le 22 novembre 2026) ; « Veillez à ce que l'accumulateur soit entièrement chargé avant de photographier en extérieur par temps froid. Gardez un accumulateur de rechange au chaud et intervertissez les deux accumulateurs dès que nécessaire. Une fois réchauffé, un accumulateur peut retrouver de sa capacité. » (relu le 5 décembre 2026 pour la fiche BOI-23 ; relu le 5 décembre 2026 pour la fiche PLA-08)"
@@ -3791,9 +3806,9 @@ sources:
     read: 2026-12-06
   - id: cipa-dc-x011-2024
     group: "Physique, rendu et technique"
-    label: "CIPA, « CIPA DC-X011–Translation-2024 », brouillon public de la norme « Measurement and Description Method for Image Stabilization Performance of Digital Cameras (Optical Systems) », 85 pages, « Established on , 2024 » (date en blanc) ; norme, lue le 12 décembre 2026 pour le bougé de la main (version 1.1.0, app/src/camera/shake.ts) et la fiche MVT-02 : « “Handheld blur” refers to a movement of a camera caused by unstable hands holding the camera, resulting in blurring of a subject in an image taken. » (3-1-1) ; « “Average vibration angle” is the average value for vibration angles caused by vibration with a vibration waveform (3-1-4) at each shutter speed. » (3-1-17) ; « Selection Criterion I. WB-H shall be used for total mass of 600 g or more; Selection Criterion II. WB-L shall be used for total mass of less than 400 g; Selection Criterion III. Both WB-L and WB-H shall be used for total mass between 400 g and 600 g » (4-2-6) ; « In this standard, this level is defined as 20 μm. » ; « Yaw/pitch theoretical handheld blur amount [μm] = 35mm film equivalent focal length f [mm] × tan θ » (4-5-1) ; figures « 4-5-1c Average Vibration Angle of Composed Yaw/Pitch Component » et « 4-5-1d Average Vibration Angle of Roll », dont les angles du critère I, de 1/2000 à 30 s, ont été lus sur les coordonnées du tracé par la spécification de la version 0.4.27 (calcul : git show 1a7a001:docs/dossiers/bouge-main.md, section 3.1), non relus le 12 décembre 2026"
+    label: "CIPA, « CIPA DC-X011–Translation-2024 », brouillon public de la norme « Measurement and Description Method for Image Stabilization Performance of Digital Cameras (Optical Systems) », 85 pages, « Established on , 2024 » (date en blanc) ; norme, lue le 12 décembre 2026 pour le bougé de la main (version 1.1.0, app/src/camera/shake.ts) et la fiche MVT-02 : « “Handheld blur” refers to a movement of a camera caused by unstable hands holding the camera, resulting in blurring of a subject in an image taken. » (3-1-1) ; « “Average vibration angle” is the average value for vibration angles caused by vibration with a vibration waveform (3-1-4) at each shutter speed. » (3-1-17) ; « Selection Criterion I. WB-H shall be used for total mass of 600 g or more; Selection Criterion II. WB-L shall be used for total mass of less than 400 g; Selection Criterion III. Both WB-L and WB-H shall be used for total mass between 400 g and 600 g » (4-2-6) ; « In this standard, this level is defined as 20 μm. » ; « Yaw/pitch theoretical handheld blur amount [μm] = 35mm film equivalent focal length f [mm] × tan θ » (4-5-1) ; figures « 4-5-1c Average Vibration Angle of Composed Yaw/Pitch Component » et « 4-5-1d Average Vibration Angle of Roll », dont les angles du critère I, de 1/2000 à 30 s, ont été lus sur les coordonnées du tracé par la spécification de la version 0.4.27 (calcul : git show 1a7a001:docs/dossiers/bouge-main.md, section 3.1), non relus le 12 décembre 2026 ; la masse totale de 4-2-6 est « the sum of the masses of a camera body, the included storage media and battery, and a lens » ; relu en partie le 29 décembre 2026 (3-1-17, 3-1-18, 4-2-6, début de 4-5-1, sections 5 et 6-10 à 6-16, 6-25, annexe, et une recherche de mots dans tout le texte) : le brouillon ne dit pas comment l'angle d'une pose est mesuré, et ne donne les angles de lacet et de tangage que composés (figure 4-5-1c) ; angles des figures non relevés à nouveau"
     url: "https://www.cipa.jp/e/std/image-stabilization/documents/CIPA_DC-X011-2024_E.pdf"
-    read: 2026-12-12
+    read: 2026-12-29
   - id: maes-2008-dog-locomotion
     group: "Physique, rendu et technique"
     label: "Ludovic D. Maes, Marc Herbin, Rémi Hackert, Vincent L. Bels et Anick Abourachid, « Steady locomotion in dogs: temporal and associated spatial coordination patterns and the effect of speed », The Journal of Experimental Biology 211, p. 138-149, 2008, doi 10.1242/jeb.008243 ; article de recherche, lu le 28 décembre 2026 pour la fiche MVT-01 : cinq malinois, « withers height=0.61±0.02 m, body mass=28.0±2.4 kg », menés à « five constant speeds (0.8 m s–1, 1.3 m s–1, 2.0 m s–1, 3.2 m s–1 and 5.3 m s–1) » ; « Trot was the only symmetrical gait with a speed range overlapping those of asymmetrical gaits. » ; « The threshold of 4.0 m s–1 corresponds to the zone of overlap between symmetrical and asymmetrical gaits in our data. » ; figure 2A, lue à l'œil sur le PDF de l'article (copie de SciSpace) : aucun galop sous 4 m/s, et surtout du trot de 3 à 4 m/s"

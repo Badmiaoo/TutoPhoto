@@ -96,7 +96,7 @@ test("noise: the screen says what is approximate wherever it shows it, whatever 
   for (const brand of ["canon", "nikon", "sony"] as const) {
     setNameBrand(brand);
     assert.match(t("balanceNote"), /Approximations\u00a0: le rapport signal\/bruit ne compte que le vert.* réduction du bruit, sans qu'on sache de combien\./, brand);
-    assert.match(t("balanceNote"), /Le bougé de la main n'est pas compté ici/, brand);
+    assert.match(t("balanceNote"), /Bougé attendu\u00a0: celui d'une main moyenne d'après la norme CIPA \(approximation\), au centre de l'image\./, brand);
     assert.match(t("previewNote"), /Le bruit montré est une approximation.*dont certaines comptent déjà une réduction du bruit/, brand);
     assert.equal(t("bulletinNoiseApprox"), "approximation", brand);
   }
@@ -108,6 +108,16 @@ test("the screen says how the viewfinder approximates a blurred foreground, and 
     setNameBrand(brand);
     assert.match(t("previewNote"), /La profondeur de champ du viseur est approchée\u00a0: devant un sujet net, un premier plan flou y reste presque opaque jusqu'à son bord, .* les très grands flous y sont plus petits que sur la photo\./, brand);
     assert.match(t("exposureNote"), /Non simulés\u00a0: le flash, le mode\u00a0P, /, brand);
+  }
+  setNameBrand("canon");
+});
+
+test("park backdrop: the screen says what the 360° photo approximates, whatever the brand (issue #317)", () => {
+  for (const brand of ["canon", "nikon", "sony"] as const) {
+    setNameBrand(brand);
+    const backdrop = t("backdropNote");
+    for (const said of [/500\u00a0m/, /1,6\u00a0m/, /suppose/, /ciel/]) assert.match(backdrop, said, brand);
+    assert.match(t("reviewInfoNote"), /ciel du parc.*2,8\u00a0IL/, brand);
   }
   setNameBrand("canon");
 });
