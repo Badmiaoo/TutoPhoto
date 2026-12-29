@@ -107,6 +107,13 @@ jobs:
             echo "::error title=leaks in the commits or the files::$(tr '\n' ' ' < "$RUNNER_TEMP/leaks.log" | cut -c1-900)"
             exit 1
           fi
+      - name: The settings are what the package and the layer of the repository compose
+        if: ${{ !cancelled() }}
+        run: |
+          if ! python3 .claude/kit/settings.py check > "$RUNNER_TEMP/settings.log" 2>&1; then
+            echo "::error title=settings::$(tr '\n' ' ' < "$RUNNER_TEMP/settings.log" | cut -c1-900)"
+            exit 1
+          fi
       - name: The commits carry no secret
         if: ${{ !cancelled() }}
         run: |

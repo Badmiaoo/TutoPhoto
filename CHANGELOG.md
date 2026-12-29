@@ -12,6 +12,13 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.4.3] - 2026-12-29
+
+### Modifié
+
+- Le paquet claude-kit passe de la version 0.52.0 à la 0.55.2 : aucune modification locale écrasée, l'application ne change pas.
+  Il ajoute un rappel du scan de sécurité : une issue quand le dernier date de plus d'un mois (`.github/workflows/kit-security-scan.yml`).
+
 ## [1.4.2] - 2026-12-29
 
 Les réponses de Julien aux questions en attente sont écrites, avec les chiffres de son essai T21, qui ouvre le Sujet 40. Rien ne change sur le site.
@@ -6755,6 +6762,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.4.3]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.4.2...v1.4.3
 [1.4.2]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.4.1...v1.4.2
 [1.4.1]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.4.0...v1.4.1
 [1.4.0]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.3.15...v1.4.0
