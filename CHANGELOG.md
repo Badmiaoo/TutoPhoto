@@ -12,6 +12,14 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.5.6] - 2026-12-29
+
+Un téléphone tenu droit a la disposition d'un téléphone jusqu'à 599 px de large, au lieu de 520 : avec un petit réglage de taille d'affichage, l'écran de revue ne couvrait pas tout l'écran. Vérifié en émulation à 527 × 1035 px : écran de revue plein écran, photo de 527 × 789 px au lieu de 357 × 534. À 520 px et moins, et à 600 px et plus, la feuille de style s'applique comme avant.
+
+### Corrigé
+
+- Écran de revue, en-tête, sous-titre, molettes et message du viseur : mêmes règles jusqu'à 599 px de large (issue #452). Une fenêtre d'ordinateur de 521 à 599 px les suit aussi.
+
 ## [1.5.5] - 2026-12-29
 
 La routine de test joue les étapes d'un profil dans quatre navigateurs à la fois, au lieu d'un seul, sauf sur GitHub : mêmes étapes et mêmes contrôles, en moins de temps. Rien ne change pour le débutant.
@@ -6839,6 +6847,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.5.6]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.5.5...v1.5.6
 [1.5.5]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.5.4...v1.5.5
 [1.5.4]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.5.3...v1.5.4
 [1.5.3]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.5.2...v1.5.3
