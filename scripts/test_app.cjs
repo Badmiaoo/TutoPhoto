@@ -2061,7 +2061,10 @@ async function framePlaced(page) {
       const f = document.getElementById("frame").getBoundingClientRect();
       // Le cadre d'avant peut remplir la nouvelle zone sur un côté et la dépasser sur l'autre : il doit aussi y tenir
       // (contrôle final de la version 0.4.10, F7).
-      return (Math.abs(f.width - m.width) < 1 || Math.abs(f.height - m.height) < 1) && f.width <= m.width + 1 && f.height <= m.height + 1;
+      // Until the panel redraws it, the frame of the former size stays in percentages of the new area and can pass the
+      // test of the sides, without the sensor's 3:2 (issue #457).
+      const threeByTwo = Math.abs(Math.max(f.width, f.height) / Math.min(f.width, f.height) - 1.5) < 0.02;
+      return threeByTwo && (Math.abs(f.width - m.width) < 1 || Math.abs(f.height - m.height) < 1) && f.width <= m.width + 1 && f.height <= m.height + 1;
     },
     null,
     { timeout: 60000 },

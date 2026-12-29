@@ -20,6 +20,7 @@ La routine de test joue les étapes d'un profil dans quatre navigateurs à la fo
 
 - `scripts/test_app.cjs` : les étapes sont réparties entre les navigateurs d'après leurs durées connues ; un bilan unique les reprend dans leur ordre, et une étape prévue qui n'a pas été jouée est un échec nommé. Nouvelle option `--navigateurs N` ; un seul navigateur par défaut avec `--etapes` ou `--pages`, et sur GitHub.
 - Accès de la routine (`?routine`) : la remise au départ entre deux étapes remet aussi la mise au point (point au centre, loupe coupée, sans verrou), comme le bouton « Tout remettre au départ ».
+- `scripts/test_app.cjs` : après un changement de taille de la fenêtre, la routine attend que le cadre ait repris le 3:2 du capteur avant de lire le viseur ; sur une machine lente, le contrôle du repère après une rotation lisait le cadre d'avant et échouait (issue #457).
 
 ## [1.4.0] - 2026-12-28
 
