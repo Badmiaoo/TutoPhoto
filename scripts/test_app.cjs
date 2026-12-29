@@ -203,6 +203,8 @@
 // - « Tout remettre au départ » (issue #274), dans la fenêtre « Boîtier simulé », après un exercice qui a changé les
 //   molettes, l'exposition, le déclenchement, la zone AF, l'aperçu, la grille, le trépied, la loupe, le défi, la place et la
 //   direction, et verrouillé la mise au point : tout revient, la mémoire du navigateur comprise, sauf les noms choisis ;
+//   touché pendant le compte du retardateur, il l'arrête, sans photo, et dans le défi SIT-28 rend le panneau et les
+//   gestes (issue #446) ;
 // - vue de dessus, groupe (issue #283) : au 70 mm et à f/1.4, le point sur Sophia, le cercle de Fabienne est vert et
 //   celui de Percy blanc, et aucun cercle du groupe n'en couvre un autre ; à f/8, les quatre sont verts ;
 // - avec --photo : la photo se calcule et n'est pas noire, sa légende commence par le mode et les réglages
@@ -2155,7 +2157,7 @@ const STEP_SECONDS = {
   memoire: 77,
   af: 76,
   grilles: 58,
-  depart: 55,
+  depart: 77,
   loupe: 40,
   "vue-de-dessus-groupe": 40,
   "retardateur-revue": 39,
@@ -5238,6 +5240,39 @@ async function runProfile(browser, name, base, say, report, share) {
             preview.noise === true,
           JSON.stringify(saved),
         );
+        // Issue #446 : retardateur de 2 s, puis la remise au départ, dans un même appel pour que le compte ne finisse pas
+        // entre les deux. Dans le défi SIT-28, le panneau grisé cache la fenêtre : son bouton est cliqué par le code.
+        for (const challenge of ["none", "SIT-28"]) {
+          const stopped = await page.evaluate((value) => {
+            const el = (id) => document.getElementById(id);
+            const read = () => ({ shutter: el("shutter-button").textContent, grey: el("body-button").disabled });
+            document.querySelector(`#challenge-dialog input[name=challenge][value="${value}"]`).click();
+            const delay = document.querySelector("#release-dialog [name=timerDelay]");
+            delay.value = "2";
+            delay.dispatchEvent(new Event("change"));
+            document.querySelector("#release-dialog input[name=release][value=timer]").click();
+            el("shutter-button").click();
+            const during = read();
+            el("start-reset").click();
+            return { during, after: read(), said: el("start-reset-said").textContent };
+          }, challenge);
+          await page.waitForTimeout(4000);
+          const photo = await page.evaluate(() => !document.getElementById("progress").hidden || !document.getElementById("review").hidden);
+          const start = await settledPose();
+          const turned = await turnAway();
+          const where = challenge === "none" ? "" : `, défi ${challenge}`;
+          check(
+            `tout remettre au départ : le compte du retardateur s'arrête, sans photo, l'appareil se règle et se tourne${where} (issue #446)`,
+            /^Retardateur\s: 2\s?s$/.test(stopped.during.shutter) &&
+              stopped.during.grey === (challenge !== "none") &&
+              stopped.after.shutter === "Déclencher" &&
+              !stopped.after.grey &&
+              /^C'est fait/.test(stopped.said) &&
+              !photo &&
+              !samePose(start, turned),
+            `« ${stopped.during.shutter} » puis « ${stopped.after.shutter} » ; panneau ${stopped.during.grey ? "grisé" : "actif"} puis ${stopped.after.grey ? "grisé" : "actif"} ; ${photo ? "photo prise" : "aucune photo"} ; ${poseText(start)} puis ${poseText(turned)}`,
+          );
+        }
         if (topCollapsed) await page.click("#top-view-toggle");
       },
     },

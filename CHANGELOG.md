@@ -12,6 +12,18 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.5.6] - 2026-12-29
+
+« Tout remettre au départ », touché pendant le compte du retardateur, l'arrête maintenant, sans photo : avant, il répondait « C'est fait : tout est revenu au départ. », et la photo partait quand même (issue #446). Dans le défi SIT-28, où le panneau est grisé pendant le compte, il le rend, avec les gestes.
+
+### Corrigé
+
+- `app/src/start.ts`, `app/src/ui/shutter.ts` : le compte à rebours, passé dans `app/src/ui/countdown.ts`, peut être arrêté, et la remise au départ l'arrête.
+
+### Ajouté
+
+- Tests rapides du compte à rebours et de son arrêt ; étape « tout remettre au départ » de la routine : la remise pendant un compte, en entraînement libre et dans le défi SIT-28.
+
 ## [1.5.5] - 2026-12-29
 
 La routine de test joue les étapes d'un profil dans quatre navigateurs à la fois, au lieu d'un seul, sauf sur GitHub : mêmes étapes et mêmes contrôles, en moins de temps. Rien ne change pour le débutant.
@@ -6839,6 +6851,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.5.6]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.5.5...v1.5.6
 [1.5.5]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.5.4...v1.5.5
 [1.5.4]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.5.3...v1.5.4
 [1.5.3]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.5.2...v1.5.3
