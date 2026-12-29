@@ -33,14 +33,15 @@
 // - Le point : au centre quand rien ne dépasse ; il s'écarte vers l'ISO si le bruit dépasse 40:1 (un peu)
 //   ou 10:1 (beaucoup), vers la vitesse si la traînée dépasse le flou acceptable. Géométrie choisie pour
 //   l'affichage ; les seuils, eux, sont sourcés, celui de la vitesse avec le choix dit plus haut.
-// Camera shake (MVT-01) is not counted here: the photo simulates it (camera/shake.ts) and its bulletin gives it.
+// - Hand shake: the shutter line also gives the mean shake expected at the centre (ui/balanceShake.ts), and its vertex
+//   takes the worse of the two colours, shake and trail. The viewfinder itself does not shake.
 
 import type { Engine } from "@babylonjs/core/Engines/engine";
 import type { Scene } from "@babylonjs/core/scene";
 import type { Camera } from "@babylonjs/core/Cameras/camera";
 import { Vector3 } from "@babylonjs/core/Maths/math.vector";
 import type { Autofocus } from "../camera/autofocus";
-import { PHOTO_LONG_SIDE, blurLimitMm, photoSize, rayThrough, sharpZone } from "../camera/optics";
+import { PHOTO_LONG_SIDE, blurLimitMm, photoSize, rayThrough, sensorMmToPixels, sharpZone } from "../camera/optics";
 import { WHOLE, aimedPoint } from "../camera/viewfinder";
 import { GREEN, noiseLevel, noiseParameters, signalToNoise } from "../camera/noiseModel";
 import type { SceneTimeControl } from "../camera/photo";
@@ -48,6 +49,7 @@ import { measureThing } from "../camera/bulletin";
 import type { FaceSubject } from "../camera/faces";
 import { judgedPoints, type ThingNames } from "../scene";
 import type { CameraPanel } from "./cameraPanel";
+import { expectedShake, worse, type Hold, type Status } from "./balanceShake";
 import { smallScreen, type Foldable } from "./smallScreen";
 import { simulatorSpaces } from "../frenchSpaces";
 import { t } from "../texts";
@@ -57,8 +59,6 @@ const REFRESH_MS = 300;
 const SAMPLE_SIDE = 5;
 /** Distance horizontale au-delà de laquelle le point visé n'est pas sur un sujet en mouvement (choisie). */
 const MOVER_RADIUS_M = 1;
-
-type Status = "ok" | "warn" | "bad" | "neutral";
 
 interface BalanceElements {
   root: HTMLElement;
@@ -102,6 +102,8 @@ export class BalanceIndicator implements Foldable {
     private readonly subjects: readonly FaceSubject[],
     /** Noms des sujets, que dit la scène (scene.ts, PARK.names ; version 0.4.22) : celui d'un sujet en mouvement visé. */
     private readonly names: Readonly<Record<string, ThingNames>>,
+    /** How the camera is held, as the next photo will have it (ui/shutter.ts). */
+    private readonly hold: () => Hold,
     private readonly el: BalanceElements,
   ) {
     setInterval(() => void this.refresh(), REFRESH_MS);
@@ -222,9 +224,21 @@ export class BalanceIndicator implements Foldable {
         }
       }
       const view = this.camera.getViewMatrix();
-      let motion: Status = "neutral";
+      const shake = expectedShake(
+        this.hold(),
+        tSec,
+        {
+          focalMm: f,
+          sensorWidthMm: body.sensorWidthMm,
+          sensorHeightMm: body.sensorHeightMm,
+          portrait: s.frame.portrait,
+          longSide: PHOTO_LONG_SIDE,
+        },
+        sensorMmToPixels(blurLimit, Math.max(body.sensorWidthMm, body.sensorHeightMm)),
+      );
+      let motion = shake.status;
       let motionText: string;
-      const shutterText = s.labels.shutter;
+      const shutterText = `${s.labels.shutter} · ${shake.text}`;
       if (mover) {
         const measure = measureThing(
           { id: mover.id, points: judgedPoints(this.subjects, mover.id, mover.position), velocity: mover.velocity },
@@ -245,7 +259,7 @@ export class BalanceIndicator implements Foldable {
         const who = short ? tr(short) : mover.id;
         const pixels = measure.trailPx;
         const pixelText = `${this.decimal(pixels, pixels < 10 ? 1 : 0)} ${tr("balancePixels")}`;
-        motion = measure.frozen ? "ok" : "bad";
+        motion = worse(motion, measure.frozen ? "ok" : "bad");
         motionText = measure.frozen
           ? `${shutterText} · ${who}\u00a0: ${tr("balanceSharp")} (${pixelText})`
           : `${shutterText} · ${who}\u00a0: ${tr("balanceTrail")} ${this.decimal(ratio, 1)} ${tr("balanceTimesLimit")} (${pixelText})`;
@@ -266,7 +280,7 @@ export class BalanceIndicator implements Foldable {
     this.el.shutter.setAttribute("class", `balance-vertex ${motion}`);
     this.el.iso.setAttribute("class", `balance-vertex ${noise}`);
     const vertices = { aperture: [60, 10], shutter: [10, 96], iso: [110, 96] };
-    const weights = { aperture: 1, shutter: 1 + (motion === "bad" ? 3 : 0), iso: 1 + (noise === "bad" ? 3 : noise === "warn" ? 1 : 0) };
+    const weights = { aperture: 1, shutter: 1 + (motion === "bad" ? 3 : motion === "warn" ? 1 : 0), iso: 1 + (noise === "bad" ? 3 : noise === "warn" ? 1 : 0) };
     const total = weights.aperture + weights.shutter + weights.iso;
     const x = (weights.aperture * vertices.aperture[0] + weights.shutter * vertices.shutter[0] + weights.iso * vertices.iso[0]) / total;
     const y = (weights.aperture * vertices.aperture[1] + weights.shutter * vertices.shutter[1] + weights.iso * vertices.iso[1]) / total;

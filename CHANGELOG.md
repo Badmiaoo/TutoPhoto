@@ -12,6 +12,21 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.5.0] - 2026-12-29
+
+L'indicateur d'équilibre dit maintenant, avant de déclencher, le bougé attendu à main levée : « 1/100 s · bougé attendu au centre : 0,7 px en moyenne, sous le seuil de la norme ». Le sommet de la vitesse, gris jusqu'ici sans sujet en mouvement visé, prend une couleur : vert sous le seuil de flou de la norme CIPA (0,8 px sur la photo), orange au-delà, rouge au-delà du flou acceptable (1,2 px). C'est une moyenne et une approximation, dites dans « Limites et lecture » : une photo peut sortir bougée alors que le sommet est vert. Sur trépied, rien n'est attendu. C'était la dernière partie de la spécification du bougé de la main.
+
+### Ajouté
+
+- Bougé attendu sur la ligne de la vitesse (`app/src/ui/balanceShake.ts`), avec son verdict en mots ; « sur trépied » ou, au retardateur du défi SIT-28, « appareil posé ».
+- Tests rapides des deux seuils et des couleurs, et contrôles de la routine à main levée au 50 mm et au 200 mm, puis sur trépied.
+- Essai T38, à faire sur un téléphone.
+
+### Modifié
+
+- Sommet de la vitesse : la pire des deux couleurs, bougé attendu et traînée du sujet visé ; le point part aussi vers la vitesse quand le bougé attendu dépasse.
+- Fiches MVT-01, MVT-02 et MVT-04 : ce que dit la nouvelle ligne.
+
 ## [1.4.3] - 2026-12-29
 
 ### Modifié
@@ -6762,6 +6777,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.5.0]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.4.3...v1.5.0
 [1.4.3]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.4.2...v1.4.3
 [1.4.2]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.4.1...v1.4.2
 [1.4.1]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.4.0...v1.4.1
