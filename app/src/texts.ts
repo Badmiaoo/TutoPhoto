@@ -369,6 +369,14 @@ const messages = {
   balanceTimesLimit: "fois la limite",
   balancePixels: "px sur la photo",
   balanceStill: "sujet visé immobile",
+  // Expected hand shake (ui/balanceShake.ts).
+  balanceShake: "bougé attendu au centre :",
+  balanceShakeMean: "px en moyenne",
+  balanceShakeOk: "sous le seuil de la norme",
+  balanceShakeWarn: "au-delà du seuil de la norme",
+  balanceShakeBad: "au-delà du flou acceptable",
+  balanceTripod: "sur trépied",
+  balanceRested: "appareil posé",
   balanceNoise: "bruit",
   balanceExcellent: "excellent",
   balanceAcceptable: "acceptable",
@@ -377,7 +385,7 @@ const messages = {
   balanceNoiseUnknown: "bruit non mesuré",
   balanceClipped: "hautes lumières écrêtées au point visé",
   balanceNote:
-    "Sommets du triangle : ouverture en haut, vitesse en bas à gauche, ISO en bas à droite. Point au centre : rien ne dépasse les limites. Il part vers l'ISO quand le bruit dépasse, vers la vitesse quand le sujet visé laisse une traînée ; la profondeur de champ est indiquée sans jugement. Limites : flou acceptable égal à la diagonale du capteur divisée par 1500 (0,029 mm en plein format) ; rapport signal/bruit de 40:1 (excellent) et 10:1 (acceptable), pour une photo d'environ 21 cm de large vue à 25 cm. Approximations : le rapport signal/bruit ne compte que le vert, alors que la norme mêle luminosité et couleurs ; le bruit part de mesures de l'EOS\u00a0R50 qui comptent parfois déjà une réduction du bruit, sans qu'on sache de combien. Le bougé de la main n'est pas compté ici : le bulletin de la photo le donne.",
+    "Sommets du triangle : ouverture en haut, vitesse en bas à gauche, ISO en bas à droite. Point au centre : rien ne dépasse les limites. Il part vers l'ISO quand le bruit dépasse, vers la vitesse quand le sujet visé laisse une traînée ou quand le bougé attendu dépasse ; la profondeur de champ est indiquée sans jugement. Limites : flou acceptable égal à la diagonale du capteur divisée par 1500 (0,029 mm en plein format) ; rapport signal/bruit de 40:1 (excellent) et 10:1 (acceptable), pour une photo d'environ 21 cm de large vue à 25 cm. Approximations : le rapport signal/bruit ne compte que le vert, alors que la norme mêle luminosité et couleurs ; le bruit part de mesures de l'EOS\u00a0R50 qui comptent parfois déjà une réduction du bruit, sans qu'on sache de combien. Bougé attendu : celui d'une main moyenne d'après la norme CIPA (approximation), au centre de l'image. Sommet de la vitesse, pour ce bougé : vert sous le seuil de flou de la norme (20 µm sur un 24 × 36, soit 0,8 px sur la photo), orange au-delà, rouge au-delà du flou acceptable (1,2 px). C'est une moyenne : une photo en a plus ou moins, et le vert ne promet pas une photo nette ; le bulletin donne celui de la photo.",
   and: " et ",
   loupe: "Loupe",
   problemError: "Erreur",

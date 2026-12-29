@@ -96,7 +96,7 @@ test("noise: the screen says what is approximate wherever it shows it, whatever 
   for (const brand of ["canon", "nikon", "sony"] as const) {
     setNameBrand(brand);
     assert.match(t("balanceNote"), /Approximations\u00a0: le rapport signal\/bruit ne compte que le vert.* réduction du bruit, sans qu'on sache de combien\./, brand);
-    assert.match(t("balanceNote"), /Le bougé de la main n'est pas compté ici/, brand);
+    assert.match(t("balanceNote"), /Bougé attendu\u00a0: celui d'une main moyenne d'après la norme CIPA \(approximation\), au centre de l'image\./, brand);
     assert.match(t("previewNote"), /Le bruit montré est une approximation.*dont certaines comptent déjà une réduction du bruit/, brand);
     assert.equal(t("bulletinNoiseApprox"), "approximation", brand);
   }

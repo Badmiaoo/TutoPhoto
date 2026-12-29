@@ -234,6 +234,14 @@ export function meanCenterBlurPx(seconds: number, g: ShakeGeometry): number {
 }
 
 /**
+ * Seuil de flou de la norme CIPA DC-X011-2024, « this level is defined as 20 μm » sur un 24 × 36 [cipa-dc-x011-2024], en
+ * pixels d'une image de longSide pixels de grand côté : 0,83 px pour la photo.
+ */
+export function normBlurPx(longSide: number): number {
+  return (0.02 / 36) * longSide;
+}
+
+/**
  * Lissage de la photo dû au bougé (choix de TutoPhoto) : au-delà de 4 px entre deux copies du rendu (écart local / rendus
  * faits), un rayon d'au moins la moitié de cet écart, au plus 12 px ; 0 en deçà.
  */
