@@ -814,6 +814,11 @@ sources:
     label: "Poly Haven, Autumn Hockey HDRI, photo à 360° de Greg Zaal, fond et éclairage de la scène de parc : « Soft midday overcast light in an autumn park with low-contrast, natural tones, diffuse shadows » ; catégories « overcast », « midday », « low contrast » (lu le 20 novembre 2026)"
     url: "https://polyhaven.com/a/autumn_hockey"
     read: 2026-11-20
+  - id: polyhaven-autumn-hockey-api
+    group: "Physique, rendu et technique"
+    label: "Poly Haven, réponse de l'API pour « autumn_hockey » : « Unclipped, free 16K HDRI » ; aucun champ ne donne la hauteur de prise de vue (lue le 29 décembre 2026)"
+    url: "https://api.polyhaven.com/info/autumn_hockey"
+    read: 2026-12-29
   - id: sketchfab-archive-cc0
     group: "Outils"
     label: "Sketchfab, archive glTF et fichier GLB du modèle « Tétradrachme d'Eumène Ier » du Musée Saint-Raymond, sous CC0 d'après sa fiche dans l'API (« CC0 Public Domain »), téléchargés par l'API le 28 novembre 2026 : le fichier license.txt de l'archive a, sous « Model Information: », les lignes « * title: », « * source: » et « * author: », puis, sous « Model License: », les lignes « * license type: » et « * requirements: », chacune suivie d'une tabulation et de sa valeur ; la licence y est écrite « CC0-1.0 (http://creativecommons.org/publicdomain/zero/1.0/) », l'auteur « Musée Saint-Raymond (https://sketchfab.com/museesaintraymond) », ce que la licence demande « Credit is not mandatory. Commercial use is allowed. » ; le fichier s'arrête là, sans le paragraphe du crédit à recopier qui finit les license.txt des cinq modèles sous CC BY 4.0 de la scène de parc (« If you use this 3D model in your project be sure to copy paste this credit wherever you share it: », puis « This work is based on […] ») ; le bloc asset.extras de scene.gltf et celui du JSON du fichier GLB portent les clés author, license, source et title, avec les mêmes valeurs ; dans le fichier GLB, le tampon n'a pas d'uri et les images sont dans le tampon ; le fichier GLB est donné seul, sans license.txt (lu le 28 novembre 2026)"

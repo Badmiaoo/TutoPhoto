@@ -12,6 +12,19 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.5.4] - 2026-12-29
+
+Le site dit maintenant ce que la photo de fond du parc a d'approché, dans « Aperçu » et sous une photo dans « Lecture et limites » : elle est placée à 500 m, supposée prise à 1,6 m du sol, et son ciel est jusqu'à environ 7 fois moins lumineux qu'en vrai. Le rendu ne change pas. Mesuré dans le site construit, au 18 mm, appareil levé à fond dans la direction de départ : aucun pixel à la valeur maximale sans correction d'exposition, 13,9 % de l'image à +1/3 IL.
+
+### Modifié
+
+- Fiches MES-07, EXP-09, EXP-14, CMP-07 et NET-06 : ce que le fond ne montre pas comme dehors (issue #317).
+- `docs/camera-physique.md` : les mesures du ciel et leur méthode ; la photo de fond a ses hautes lumières comprimées, pas écrêtées.
+
+### Corrigé
+
+- Fiche NET-06 : les flous du fond étaient comparés à 0,029 mm, la limite du plein format ; celle du boîtier simulé est 0,0179 mm, soit 2,0, 2,5 et 5,3 fois.
+
 ## [1.5.3] - 2026-12-29
 
 La liste des essais à faire à la main passe de 37 à un, qui demande un iPhone et n'attend donc plus Julien, qui n'en a pas. Claude a joué les autres sur un Pixel 8 Pro émulé, et Julien, sur son téléphone, ce que l'émulation ne peut pas dire (T38). Rien ne change sur le site.
@@ -6816,6 +6829,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.5.4]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.5.3...v1.5.4
 [1.5.3]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.5.2...v1.5.3
 [1.5.2]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.5.1...v1.5.2
 [1.5.1]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.5.0...v1.5.1

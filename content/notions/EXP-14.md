@@ -14,7 +14,7 @@
 - **Assombrir le ciel à la prise de vue** : un filtre gris dégradé, sombre en haut, clair en bas, se place devant l'objectif, la partie sombre sur le ciel ; il ne change pas ce que le capteur peut enregistrer, mais rend l'exposition plus égale (« Dynamic range »).
 - **Fusionner trois photos** : le mode HDR de l'EOS R50 prend trois images, standard, sous-exposée et surexposée, et les fusionne ; d'après Canon, il convient aux paysages et aux natures mortes ; à main levée, un alignement automatique recadre un peu l'image, et sans lui un trépied est recommandé ; il n'enregistre pas en RAW, et le ciel ou les murs blancs peuvent y montrer du bruit ou une exposition irrégulière (« Mode HDR »).
 
-**Dans TutoPhoto.** Le simulateur ne montre pas la scène telle que l'œil la verrait ; le parc vaut 12,5 IL partout (EXP-02). Ce que la photo perd dans les hautes lumières se voit dans sa section de MES-07. Cette fiche se travaille sur le terrain.
+**Dans TutoPhoto.** Le simulateur ne montre pas la scène telle que l'œil la verrait ; le parc vaut 12,5 IL partout (EXP-02). Ce que la photo perd dans les hautes lumières se voit dans sa section de MES-07. Le ciel du parc, lui, est plus sombre qu'en vrai : dans TutoPhoto, il perd ses détails plus tard que dehors (MES-07). Cette fiche se travaille sur le terrain.
 
 ## Exercice
 

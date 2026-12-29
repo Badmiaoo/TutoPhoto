@@ -11,7 +11,7 @@
 
 ## Simulateur
 
-Dans TutoPhoto, l'appareil reste à 1,6 m du sol : le fond du parc est une photo à 360° prise d'un seul point, et une autre hauteur décollerait les personnages de son sol (choix de TutoPhoto). Tu ne peux donc ni te baisser ni monter, mais tu peux :
+Dans TutoPhoto, l'appareil reste à 1,6 m du sol : le fond du parc est une photo à 360° prise d'un seul point, et une autre hauteur décollerait les personnages de son sol (choix de TutoPhoto). Cette hauteur est supposée : Poly Haven ne publie pas celle de la photo ([Poly Haven, réponse de son API pour « autumn_hockey »](https://api.polyhaven.com/info/autumn_hockey), lue le 29 décembre 2026). Tu ne peux donc ni te baisser ni monter, mais tu peux :
 
 - **choisir l'angle** : glisse dans le viseur vers le bas pour pencher l'appareil vers le sol, vers le haut pour le pencher vers le ciel ; il s'arrête à 40° de chaque côté. Au départ, il penche déjà de 3° vers le bas. L'écran n'affiche pas l'angle : regarde où tombe l'horizon dans le cadre ;
 - **changer de place** : touche la vue de dessus pour déplacer l'appareil ; il garde son orientation et son angle ; « Retour au départ » le remet à sa place et dans sa direction de départ.
