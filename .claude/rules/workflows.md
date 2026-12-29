@@ -39,7 +39,7 @@ paths:
   whose `paths` it touches; all of them for a minor or a major version, and when it changes a
   manifest beyond its version number, a workflow of the project or the declaration. A check
   declared `full_only` (an image to build, a device, a service) never plays in a session. The
-  package's own files, `.claude/` and its two workflows, change with an update of the package,
+  package's own files, `.claude/` and its workflows, change with an update of the package,
   which its own repository tests: they count as documentation.
   `.claude/kit/version-level.sh` gives the level.
 - The whole suite, `full_only` checks included, runs on GitHub Actions in the workflow `full`
