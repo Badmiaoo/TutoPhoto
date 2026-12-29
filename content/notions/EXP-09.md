@@ -19,7 +19,7 @@ Hors du boîtier : la fusion de plusieurs expositions par logiciel (HDR, MES-08 
 
 Le simulateur écrête à la saturation du capteur et donne aux ombres un bruit plus fort, en proportion (EXP-08). Ses chiffres pour l'EOS R50 (mesures de [William J. Claff, PhotonsToPhotos, « Input-referred Read Noise versus ISO Setting »](https://www.photonstophotos.net/Charts/RN_e.htm)) : 34 577 électrons à saturation à ISO 100, un bruit de lecture de 4,32 électrons. Calcul de TutoPhoto, en prenant ce bruit pour le bas de la plage : log₂(34 577 / 4,32) = 13,0 IL à ISO 100. À ISO 1600, la saturation tombe à 34 577 × 100 / 1600 = 2 161 électrons, le bruit de lecture à 2,35 : log₂(2 161 / 2,35) = 9,8 IL. Le choix de ce bas (signal égal au bruit) est une convention de ce calcul, non sourcée pour la photo.
 
-La scène du parc, sous un ciel couvert, est peu contrastée. Fenêtre « Exposition » : mode Av, « AUTO » décoché sous « Sensibilité ISO », f/8, ISO 100, focale 18 mm. Clique en bas du viseur, sur le sol de feuilles, pour y viser. Fais une photo par correction ; sur l'écran de revue, le bouton « Infos » donne la part de pixels à la valeur maximale, le bulletin le bruit au point visé. Mesuré le 6 décembre 2026 dans le site :
+Dans ce cadre, presque sans ciel, la scène du parc est peu contrastée ; le parc entier l'est moins : entre le haut de son ciel et le sol, le fichier HDR de la même prise de vue compte 5,7 IL, contre 3,0 dans TutoPhoto (calcul de TutoPhoto ; MES-07). Fenêtre « Exposition » : mode Av, « AUTO » décoché sous « Sensibilité ISO », f/8, ISO 100, focale 18 mm. Clique en bas du viseur, sur le sol de feuilles, pour y viser. Fais une photo par correction ; sur l'écran de revue, le bouton « Infos » donne la part de pixels à la valeur maximale, le bulletin le bruit au point visé. Mesuré le 6 décembre 2026 dans le site :
 - **0** : 1/100 s, 0,2 % de pixels à la valeur maximale ; sol à 155:1 ;
 - **+1 IL** : 1/50 s, 2,9 % ;
 - **+2 IL** : 1/25 s, 12,0 % ;
@@ -27,7 +27,7 @@ La scène du parc, sous un ciel couvert, est peu contrastée. Fenêtre « Exposi
 - **−2 IL** : 1/400 s, aucun pixel à la valeur maximale ; sol à 77:1 ;
 - **−3 IL** : 1/800 s, aucun ; sol à 54:1, encore « excellent ».
 
-Ce que ça montre : dans cette scène peu contrastée, sous-exposer coûte peu, et surexposer brûle vite. Une seule photo par correction : la tienne peut donner des chiffres un peu différents, le promeneur et le chien bougent.
+Ce que ça montre : dans ce cadre, presque sans ciel, la scène du parc est peu contrastée ; sous-exposer coûte peu, et surexposer brûle vite. Une seule photo par correction : la tienne peut donner des chiffres un peu différents, le promeneur et le chien bougent.
 
 ## Exercice
 

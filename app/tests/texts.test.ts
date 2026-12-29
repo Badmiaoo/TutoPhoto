@@ -112,6 +112,16 @@ test("the screen says how the viewfinder approximates a blurred foreground, and 
   setNameBrand("canon");
 });
 
+test("park backdrop: the screen says what the 360° photo approximates, whatever the brand (issue #317)", () => {
+  for (const brand of ["canon", "nikon", "sony"] as const) {
+    setNameBrand(brand);
+    const backdrop = t("backdropNote");
+    for (const said of [/500\u00a0m/, /1,6\u00a0m/, /suppose/, /ciel/]) assert.match(backdrop, said, brand);
+    assert.match(t("reviewInfoNote"), /ciel du parc.*2,8\u00a0IL/, brand);
+  }
+  setNameBrand("canon");
+});
+
 test("no WebGL: the message says what to do (issue #290)", () => {
   assert.equal(
     t("noWebgl"),
