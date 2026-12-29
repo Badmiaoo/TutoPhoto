@@ -28,6 +28,16 @@ Les personnages et les objets du parc reçoivent maintenant à peu près la lumi
 - `scripts/measure_light.cjs` rejoue les réglages des fiches sur un site construit et mesure la lumière des photos.
 - Une étape « eclairage » de la routine, qui échoue si la lumière des objets dérive, dans un sens ou dans l'autre.
 
+## [1.5.5] - 2026-12-29
+
+La routine de test joue les étapes d'un profil dans quatre navigateurs à la fois, au lieu d'un seul, sauf sur GitHub : mêmes étapes et mêmes contrôles, en moins de temps. Rien ne change pour le débutant.
+
+### Modifié
+
+- `scripts/test_app.cjs` : les étapes sont réparties entre les navigateurs d'après leurs durées connues ; un bilan unique les reprend dans leur ordre, et une étape prévue qui n'a pas été jouée est un échec nommé. Nouvelle option `--navigateurs N` ; un seul navigateur par défaut avec `--etapes` ou `--pages`, et sur GitHub.
+- Accès de la routine (`?routine`) : la remise au départ entre deux étapes remet aussi la mise au point (point au centre, loupe coupée, sans verrou), comme le bouton « Tout remettre au départ ».
+- `scripts/test_app.cjs` : après un changement de taille de la fenêtre, la routine attend que le cadre ait repris le 3:2 du capteur avant de lire le viseur ; sur une machine lente, le contrôle du repère après une rotation lisait le cadre d'avant et échouait (issue #457).
+
 ## [1.5.4] - 2026-12-29
 
 Le site dit maintenant ce que la photo de fond du parc a d'approché, dans « Aperçu » et sous une photo dans « Lecture et limites » : elle est placée à 500 m, supposée prise à 1,6 m du sol, et son ciel est jusqu'à environ 7 fois moins lumineux qu'en vrai. Le rendu ne change pas. Mesuré dans le site construit, au 18 mm, appareil levé à fond dans la direction de départ : aucun pixel à la valeur maximale sans correction d'exposition, 13,9 % de l'image à +1/3 IL.
@@ -6845,7 +6855,8 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
-[1.6.0]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.5.4...v1.6.0
+[1.6.0]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.5.5...v1.6.0
+[1.5.5]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.5.4...v1.5.5
 [1.5.4]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.5.3...v1.5.4
 [1.5.3]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.5.2...v1.5.3
 [1.5.2]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.5.1...v1.5.2
