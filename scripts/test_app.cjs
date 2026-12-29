@@ -2433,7 +2433,7 @@ async function runProfile(browser, name, base, say, report, share) {
   const noiseDetail = (n) =>
     `${n.text || "aucune ligne « bruit »"} ; vert avant le bruit ${Number.isFinite(n.value) ? n.value.toFixed(5) : "-"} au point ${n.point || "-"}, ` +
     `${Number.isFinite(n.photoValue) ? n.photoValue.toFixed(5) : "-"} relu sur la photo (rapport ${(n.photoValue / n.value).toFixed(2)}${n.saturated ? ", carré en partie saturé" : ""})`;
-  // Clics répétés sur un bouton (molettes) ; profondeur de champ du viseur, par la fenêtre « Aperçu ».
+  // Clics répétés sur un bouton ; profondeur de champ du viseur, par la fenêtre « Aperçu ».
   const clicks = async (selector, n) => { for (let i = 0; i < n; i++) await page.click(selector); };
   const setDof = async (on) => {
     await openSetting(page, "preview");

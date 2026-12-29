@@ -34,7 +34,7 @@ Contrastes : au moins 4,5:1 pour les textes, 3:1 pour les bords des commandes et
 ## Typographie, espaces et formes
 
 - **Police** : celle du système (`--police`) ; aucune police distante, aucune dépendance de plus.
-- **Texte** : `--taille-texte` (17 px) sur les pages, `--taille-note` pour les notes. Les chiffres qui changent sont à chasse fixe (`tabular-nums`).
+- **Texte** : `--taille-texte` (17 px) sur les pages, `--taille-note` pour les notes. Les chiffres des molettes, de l'indicateur d'exposition et du diagnostic sont à chasse fixe (`tabular-nums`).
 - **Espaces** : `--espace-1` à `--espace-6`, de 0,25 à 2 rem. Les dimensions du simulateur, mesurées pour que le viseur garde sa place, restent dans `app/src/style.css`.
 - **Rayons** : `--rayon-petit` (6 px) sur le viseur, `--rayon` (10 px) pour les boutons du panneau et les fenêtres, `--rayon-pilule` pour l'action principale et les boutons seuls.
 - **Ombres** : aucune, hors le trait qui détache un repère de la scène.
@@ -44,7 +44,7 @@ Contrastes : au moins 4,5:1 pour les textes, 3:1 pour les bords des commandes et
 - **Action principale** : fond jaune, texte `--sur-jaune` ; une par écran.
 - **Autre bouton** : fond transparent, bord `--bordure`.
 - **Bouton enfoncé** (`aria-pressed`) : fond jaune.
-- **Désactivé** : à moitié transparent.
+- **Désactivé** : les molettes, les boutons du panneau et le déclencheur sont à moitié transparents.
 - **Focus** : celui du navigateur, jamais retiré.
 
 ## La bague (à venir)
