@@ -12,6 +12,14 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.6.3] - 2026-12-29
+
+Un téléphone tenu droit a la disposition d'un téléphone jusqu'à 599 px de large, au lieu de 520 : avec un petit réglage de taille d'affichage, l'écran de revue ne couvrait pas tout l'écran. Vérifié en émulation à 527 × 1035 px : écran de revue plein écran, photo de 527 × 789 px au lieu de 357 × 534. La routine joue désormais cette taille. À 520 px et moins, et à 600 px et plus, la feuille de style s'applique comme avant.
+
+### Corrigé
+
+- Écran de revue, en-tête, sous-titre, molettes et message du viseur : mêmes règles jusqu'à 599 px de large (issue #452). Une fenêtre d'ordinateur de 521 à 599 px les suit aussi, et un petit téléphone tenu à l'horizontale de cette largeur en prend l'en-tête et le message (à 568 × 320 px, en-tête plus bas de 4 px, cadre inchangé).
+
 ## [1.6.2] - 2026-12-29
 
 « Tout remettre au départ », touché pendant le compte du retardateur, l'arrête maintenant, sans photo : avant, il répondait « C'est fait : tout est revenu au départ. », et la photo partait quand même (issue #446). Dans le défi SIT-28, le bouton « Boîtier simulé » est grisé dès le départ du compte : rien à l'écran ne l'arrête, et la fiche le dit.
@@ -6878,6 +6886,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.6.3]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.6.2...v1.6.3
 [1.6.2]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.6.1...v1.6.2
 [1.6.1]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.6.0...v1.6.1
 [1.6.0]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.5.5...v1.6.0
