@@ -49,6 +49,7 @@ Les décisions de Julien encore en vigueur, datées et citées ; rien d'autre (`
 - **26 décembre 2026** : à la question « Où veux-tu le bouton « Tout remettre au départ » ? », « Fenêtre Boîtier simulé », plutôt que la barre sous le viseur ou la vue de dessus (issue #274, fait).
 - **27 décembre 2026** : à la question « Quel fichier « Enregistrer la photo » doit-il donner ? », « Enregistrer en PNG » : `tutophoto.png`, exactement l'image de l'écran, plutôt que le JPEG d'avant ou un JPEG de qualité maximale (issue #302, fait).
 - **27 décembre 2026** : à la question « Que doit-il dire quand un défi est choisi ? », pour le bouton des défis de l'en-tête, « Un nom court », plutôt que le titre entier ou un libellé selon l'écran ; pour SIT-28, « Défi selfie », plutôt que « Défi autoportrait », qui débordait à 320 px de large (issue #295, fait).
+- **29 décembre 2026** : à la question « Veux-tu que je lance ces trois sessions, avec l'option 1 pour #330 et les choix recommandés pour #338 ? », posée après « seuls les textes changent. On garde la courbe actuelle du bougé, la mention actuelle à l'écran et l'absence de stabilisation. », « Lance les trois sessions » : le bougé garde la courbe de la norme pour 600 g ou plus, la mention « approximation » de l'écran ne change pas et son détail va dans MVT-02, et le simulateur reste sans stabilisation (issue #338, fait).
 
 ## Le recadrage du 5 décembre 2026
 
