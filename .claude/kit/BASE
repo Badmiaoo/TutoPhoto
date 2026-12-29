@@ -1,6 +1,7 @@
 CLAUDE.md
 .claude/agents/kit-planner.md
 .claude/agents/kit-reviewer.md
+.claude/hooks/.gitignore
 .claude/hooks/kit-approve-hand-over.py
 .claude/hooks/kit-ask-guard.py
 .claude/hooks/kit-git-guard.py
@@ -12,6 +13,7 @@ CLAUDE.md
 .claude/hooks/kit-run-hook.py
 .claude/reference/git.md
 .claude/reference/github.md
+.claude/reference/kit-security-scan.md
 .claude/reference/orchestration.md
 .claude/reference/review-patterns.md
 .claude/reference/sessions.md
@@ -42,4 +44,5 @@ CLAUDE.md
 .claude/skills/kit-writing-shell/SKILL.md
 .claude/skills/kit-writing-tests/SKILL.md
 .github/workflows/kit-checks.yml
+.github/workflows/kit-security-scan.yml
 .github/workflows/kit-version.yml
