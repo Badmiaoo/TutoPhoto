@@ -12,6 +12,17 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.5.1] - 2026-12-29
+
+Les exercices de NET-01, MAP-05 et MAP-09 et la recette de SIT-05 sont réécrits pour un débutant, après avoir été joués à la lettre dans le site construit (issue #444, lot 1). Chaque étape est une action, nomme le bouton à toucher et part de « Tout remettre au départ ». Ces fiches restent « à relire » : seule une personne les valide.
+
+### Corrigé
+
+- Fiche SIT-05 : sur un téléphone tenu debout, la recette au 50 mm manquait le défi, Dennis hors du cadre ; elle fait passer à 35 mm. La part de photos bougées était attribuée à MVT-02, qui ne la donne pas : elle est dite calculée par TutoPhoto, environ une photo sur sept.
+- Fiche NET-01 : l'exercice ne donnait ni le mode ni la zone AF ; suivi à la lettre depuis le départ, il manquait le défi SIT-01. Il dit aussi que le défi réussit déjà au 50 mm : c'est le flou du fond qui change.
+- Fiche MAP-05 : cinq défis, et non trois, avec la réponse pour chacun ; un téléphone peut rester debout, où l'exercice est plus facile.
+- Fiche MAP-09 : le cas du téléphone tenu debout, où le repère tombe sur le sol et non sur les jambes du groupe.
+
 ## [1.5.0] - 2026-12-29
 
 L'indicateur d'équilibre dit maintenant, avant de déclencher, le bougé attendu à main levée : « 1/100 s · bougé attendu au centre : 0,7 px en moyenne, sous le seuil de la norme ». Le sommet de la vitesse, gris jusqu'ici sans sujet en mouvement visé, prend une couleur : vert sous le seuil de flou de la norme CIPA (0,8 px sur la photo), orange au-delà, rouge au-delà du flou acceptable (1,2 px). C'est une moyenne et une approximation, dites dans « Limites et lecture » : une photo peut sortir bougée alors que le sommet est vert. Sur trépied, rien n'est attendu. C'était la dernière partie de la spécification du bougé de la main.
@@ -6777,6 +6788,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.5.1]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.5.0...v1.5.1
 [1.5.0]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.4.3...v1.5.0
 [1.4.3]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.4.2...v1.4.3
 [1.4.2]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.4.1...v1.4.2
