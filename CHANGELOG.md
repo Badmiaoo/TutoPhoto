@@ -12,6 +12,23 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.4.1] - 2026-12-29
+
+La fiche OPT-12 dit maintenant sous quel angle un filtre polarisant atténue le mieux les reflets : quand le regard fait environ 30 à 40° avec l'eau ou la vitre (Wikipedia, source secondaire), et moins de face ; pour l'eau, l'article de David Brewster de 1815 (source primaire) donne environ 37°. Les autres points de l'issue #330 étaient déjà réglés ou sont hors du périmètre. Le simulateur ne change pas.
+
+### Ajouté
+
+- Fiche OPT-12 : une puce « De biais, pas de face », avec la distance où viser l'eau (calcul de TutoPhoto), et une phrase à la fin de l'exercice sur les reflets.
+- Trois sources : l'article de Brewster, et les pages de Wikipedia « Brewster's angle » et « Fresnel equations ».
+
+### Corrigé
+
+- `data/sources.yaml` : le lien de `wikipedia-polarizing-filter` écrit ses parenthèses en `%28` et `%29`, sans quoi la fiche l'aurait coupé ; trois dates `read` de pages Nikon suivent leur libellé ; l'en-tête ne donne plus un compte devenu faux.
+
+### Retiré
+
+- Les `todo` de MES-04, d'OPT-12 et du domaine MVT, réglés ; la source `cic-compact-dslr`, qu'aucune fiche ne citait plus.
+
 ## [1.4.0] - 2026-12-28
 
 Les défis SIT-01 (portrait), SIT-05 (groupe) et SIT-06 (chien qui court) jugent maintenant le bougé de la main : ils demandent une « photo sans bougé ». À main levée, le flou de bougé aux yeux du sujet doit rester sous le flou acceptable, 1,2 px, la limite de la ligne « Flou de bougé » du bulletin ; sur trépied, le critère est toujours réussi. C'est une approximation, dite dans la fenêtre « Défis ». Une photo qui réussissait un de ces défis peut donc être à reprendre : avec la recette de SIT-05 (f/8, 1/100 s), environ 13 photos sur 100 à main levée (calcul sur 8000 tirages du modèle).
@@ -6730,6 +6747,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.4.1]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.4.0...v1.4.1
 [1.4.0]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.3.15...v1.4.0
 [1.3.15]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.3.14...v1.3.15
 [1.3.14]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.3.13...v1.3.14
