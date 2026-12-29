@@ -1,7 +1,7 @@
-// Pages statiques du site, produites après Vite : l'accueil (dist/index.html) et les fiches des notions et des
-// situations (dist/fiches/<identifiant>.html), d'après content/ (docs/contenus.md). Décisions de Julien du
-// 11 novembre 2026 : accueil à la racine, simulateur sous simulateur/, fiches publiées avec un bandeau « en cours
-// de relecture » tant qu'elles ne sont pas listées dans data/relecture.yaml, convertisseur écrit pour TutoPhoto.
+// Static pages of the site, built after Vite: the home page (dist/index.html) and the fiches of the notions and
+// situations (dist/fiches/<id>.html), from content/ (docs/contenus.md). Julien's decisions of 11 November 2026:
+// home page at the root, simulator under simulateur/, fiches published with a mention under their title as long as
+// data/relecture.yaml does not list them, a converter written for TutoPhoto.
 //
 // Le convertisseur ne reconnaît que ce qu'emploient les fiches : un titre de niveau 1 (« # ID · Titre »), des
 // sections de niveau 2 aux titres de docs/contenus.md, des paragraphes, des listes à tirets, du gras (**…**) et des
@@ -58,7 +58,7 @@ const TEXT = {
   simulator: "Simulateur",
   reviewMark: "en relecture",
   reviewLegend: "Une fiche marquée « en relecture » n'a pas encore été vérifiée.",
-  banner: "Fiche en cours de relecture : son contenu et ses sources n'ont pas encore été vérifiés par les relecteurs de TutoPhoto.",
+  notReviewed: "pas encore relue",
   situations: "Situations",
   licences: "Licences",
   contentLicence: "Textes sous licence CC BY-SA 4.0, code sous licence MIT.",
@@ -261,7 +261,7 @@ function block(lines, ctx) {
   let list = [];
   const flush = () => {
     if (paragraph.length) out.push(`<p>${paragraph.map((p) => inline(p.line.trim(), p.at, ctx)).join(" ")}</p>`);
-    if (list.length) out.push(`<ul>\n${list.map((l) => `<li>${inline(l.line.slice(2).trim(), l.at, ctx)}</li>`).join("\n")}\n</ul>`);
+    if (list.length) out.push(`<ul role="list">\n${list.map((l) => `<li>${inline(l.line.slice(2).trim(), l.at, ctx)}</li>`).join("\n")}\n</ul>`);
     paragraph = [];
     list = [];
   };
@@ -310,15 +310,34 @@ h1 { font-size: 1.6rem; line-height: 1.25; margin: 0.5rem 0 1rem; }
 h2 { font-size: 1.25rem; margin: 1.75rem 0 0.5rem; }
 .code { color: var(--discret); font-weight: 600; margin-right: 0.4rem; }
 .crumb { color: var(--discret); margin: 0; font-size: 0.95rem; }
-.banner { background: var(--surface); border: 1px solid var(--ligne); border-radius: var(--rayon); padding: 0.6rem 0.8rem; }
+.ref { margin: 0; color: var(--discret); font-size: var(--taille-note); }
 .mark { color: var(--discret); font-size: var(--taille-note); }
 .door { border-top: 1px solid var(--ligne); padding-top: 0.25rem; margin-top: 1.5rem; }
-.door ul, .fiche ul { padding-left: 1.25rem; }
+.door ul { padding-left: 1.25rem; }
 .door li { margin: 0.35rem 0; }
 h3 { font-size: 1.05rem; margin: 1rem 0 0.25rem; }
 .button { display: inline-block; padding: 0.6rem 1.25rem; border-radius: var(--rayon-pilule); background: var(--jaune);
   color: var(--sur-jaune); text-decoration: none; font-weight: 600; }
 .actions { margin-top: 2rem; }
+.fiche h1 { font-size: 2.0625rem; line-height: 1.08; letter-spacing: -0.02em; text-wrap: balance; overflow-wrap: break-word;
+  margin: 1.25rem 0 var(--espace-2); }
+.fiche h2 { font-size: 1.4375rem; line-height: 1.2; letter-spacing: -0.01em; margin: 2.125rem 0 0.5rem; }
+.fiche ul { list-style: none; padding: 0; }
+.fiche li { padding: var(--espace-3) 0; border-top: 1px solid var(--ligne); }
+.fiche .button { display: inline-flex; align-items: center; justify-content: center; min-height: 3.25rem;
+  padding: 0 1.625rem; font-weight: 650; }
+@media (min-width: 900px) {
+  .fiche h1 { font-size: 2.875rem; }
+}
+/* On a phone the fiche's action stays at the bottom of the screen, on the graphite of the simulator; a focused link
+   scrolls clear of it. Same breakpoint as the simulator's phone layout. */
+@media (max-width: 599px) {
+  html:has(.fiche) { scroll-padding-bottom: 6rem; }
+  .fiche .actions { position: sticky; bottom: 0; margin: 2rem calc(-1 * var(--espace-4)) 0;
+    padding: var(--espace-3) var(--espace-4) var(--espace-4); background: var(--graphite);
+    border-top: 1px solid var(--graphite-ligne); }
+  .fiche .button { display: flex; }
+}
 footer { max-width: 44rem; margin: 0 auto; padding: var(--espace-4); border-top: 1px solid var(--ligne); color: var(--discret);
   font-size: var(--taille-note); }
 [hidden] { display: none !important; }
@@ -370,7 +389,7 @@ function fichePage(id, fiche, ctx) {
   let related = "";
   if (fiche.kind === "notions") {
     const list = ctx.situationsOf(id).map((sid) => `<li><a href="${sid}.html">${sid} · ${escapeHtml(ctx.fiches[sid].title)}</a></li>`);
-    if (list.length) related = `<section>\n<h2>${t.situations}</h2>\n<ul>\n${list.join("\n")}\n</ul>\n</section>`;
+    if (list.length) related = `<section>\n<h2>${t.situations}</h2>\n<ul role="list">\n${list.join("\n")}\n</ul>\n</section>`;
   }
   const domain = fiche.kind === "notions" ? ctx.domains[id.slice(0, 3)] : null;
   const door = fiche.kind === "notions" ? [t.learnDoor, t.anchors.learn] : [t.situationDoor, t.anchors.situation];
@@ -396,8 +415,8 @@ function fichePage(id, fiche, ctx) {
 </header>
 <main class="fiche">
 <p class="crumb">${crumb}</p>
-<h1><span class="code">${id}</span>${escapeHtml(fiche.title)}</h1>
-${reviewed ? "" : `<p class="banner" role="note">${t.banner}</p>`}
+<h1>${escapeHtml(fiche.title)}</h1>
+${reviewed ? `<p class="ref">${id}</p>` : `<p class="ref banner" role="note">${id} · ${t.notReviewed}</p>`}
 ${sections}
 ${related}
 <p class="actions">${action}</p>

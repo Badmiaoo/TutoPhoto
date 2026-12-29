@@ -11,7 +11,7 @@ Direction A, « la bague », choisie par Julien le 29 décembre 2026. Elle arriv
 
 ## Couleurs
 
-Le jaune (`--jaune`, `#ffc21a`) marque ce qui se touche ou se règle : un fond sous le texte `--sur-jaune`, ou une case cochée sur fond sombre. Sur fond clair, il n'est **jamais** un texte ni un trait seul (1,5:1). Un lien garde la couleur du texte et reste souligné.
+Le jaune (`--jaune`, `#ffc21a`) marque ce qui se touche ou se règle : un fond sous le texte `--sur-jaune`, une case cochée sur fond sombre, ou la poignée d'un curseur, cerclée de `--sur-jaune`. Sur fond clair, il n'est **jamais** un texte ni un trait seul (1,5:1). Un lien garde la couleur du texte et reste souligné.
 
 | Rôle | Variable | Clair | Sombre et simulateur |
 | --- | --- | --- | --- |
@@ -23,7 +23,7 @@ Le jaune (`--jaune`, `#ffc21a`) marque ce qui se touche ou se règle : un fond s
 | Bord d'une commande | `--bordure` | `#6d7b78` | `#8b9996` |
 | Erreur | `--erreur` | `#9b1c1c` | `#f19a9a` |
 | Réussite | `--reussi` | `#1d6b2a` | `#7ee08a` |
-| Case cochée, curseur | `--selection` | `#16201f` | `#ffc21a` |
+| Case cochée, curseur natif | `--selection` | `#16201f` | `#ffc21a` |
 
 Contrastes : au moins 4,5:1 pour les textes, 3:1 pour les bords des commandes et la sélection, dans les trois thèmes ; `--sur-jaune` sur le jaune est à 10,3:1.
 
@@ -43,6 +43,8 @@ Contrastes : au moins 4,5:1 pour les textes, 3:1 pour les bords des commandes et
 
 - **Action principale** : fond jaune, texte `--sur-jaune` ; une par écran.
 - **Autre bouton** : fond transparent, bord `--bordure`.
+- **Fiche** : le titre d'abord, puis son code, suivi de « pas encore relue » tant qu'elle ne l'est pas ; des traits `--ligne` séparent les éléments d'une liste. Sur un téléphone tenu droit, son action reste collée en bas, sur une barre graphite.
+- **Curseur** (activité de LUM-02) : poignée jaune cerclée de `--sur-jaune`, piste `--bordure`.
 - **Bouton enfoncé** (`aria-pressed`) : fond jaune.
 - **Désactivé** : les molettes, les boutons du panneau et le déclencheur sont à moitié transparents.
 - **Focus** : celui du navigateur, jamais retiré.

@@ -12,6 +12,20 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.7.1] - 2026-12-29
+
+Les fiches prennent la mise en page de « la bague » : le titre d'abord, et sur un téléphone tenu droit le bouton « Jouer le défi » reste en bas de l'écran (issue #441, version 2 sur 6).
+
+### Modifié
+
+- Fiches, sur le site et par-dessus le simulateur : sous le titre, le code de la fiche et « pas encore relue » remplacent le bandeau « Fiche en cours de relecture » ; des traits séparent les éléments des listes. Les textes des fiches sont les mêmes.
+- Sur un téléphone tenu droit, l'action d'une fiche (« Jouer le défi », « Faire l'activité » ou « Ouvrir le simulateur ») reste collée en bas de l'écran.
+- Activité de LUM-02 : titre plus grand, curseurs à poignée jaune, boutons plus hauts.
+
+### Vérifié
+
+- Les 180 fiches se construisent, sans défilement horizontal à 320, 390 et 1440 px, et le texte de leurs sections est le même qu'avant.
+
 ## [1.7.0] - 2026-12-29
 
 En AF zone complète, si aucun visage n'est détecté quand tu touches un sujet, il garde la mise au point quand un visage passe ensuite ailleurs dans le cadre, et l'aide de la fenêtre « Mise au point » dit pourquoi la mise au point change quand tu ne touches rien : un visage passe avant le reste (issue #284).
@@ -6930,6 +6944,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.7.1]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.7.0...v1.7.1
 [1.7.0]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.6.5...v1.7.0
 [1.6.5]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.6.4...v1.6.5
 [1.6.4]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.6.3...v1.6.4

@@ -1,6 +1,6 @@
 # Fiches relues (décision de Julien du 11 novembre 2026). Julien et une relectrice qu'il a désignée valident
-# l'exactitude des contenus et de leurs sources. Une fiche publiée sur le site porte le bandeau « en cours de
-# relecture » tant qu'elle n'est pas listée ici.
+# l'exactitude des contenus et de leurs sources. Une fiche publiée sur le site dit « pas encore relue » sous son
+# titre tant qu'elle n'est pas listée ici.
 #
 # Une ligne par fiche, sous cette forme exacte (lue aussi par app/scripts/build-pages.mjs) :
 #   - {fiche: NET-01, date: 2026-11-12}
