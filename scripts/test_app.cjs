@@ -281,6 +281,10 @@
 // - repère après une rotation (issue #299), en AF-S et zone automatique, un point verrouillé loin du centre : fenêtre
 //   tournée, le repère garde sa place par rapport au centre du cadre, en grands côtés du cadre, à 2 px près, et la
 //   pastille tient dans le viseur ; dans la loupe, il est au milieu ; de 50 à 70 mm, il s'éloigne du centre de 1,4 fois ; en bout d'échelle, il est masqué ;
+// - repère après un recadrage (issue #282), mêmes réglages : appareil tourné au doigt ou à la souris, le repère est à la
+//   place calculée d'après le lacet, le tangage et la focale, à 2 px près, pastille inchangée ; masqué une fois sorti du
+//   cadre, puis de nouveau à sa place au retour ; l'œil du chien tenu en AF-S, puis l'appareil tourné hors de sa course,
+//   la ligne de la vitesse ne le nomme plus pendant 10 s ;
 // - with --photo, light of the 3D objects (issue #316): on a tripod in M at f/8, ISO 100 and 50 mm, the scene clock at
 //   15.5 s, less than 0.3 % of the photo is clipped at 1/100 s, and from 1.2 to 2.3 % at 1/50 s;
 // - en fin de profil (constat INT-06 de l'audit, version 0.3.64) : aucun problème affiché à la fin du parcours, la
@@ -2197,6 +2201,7 @@ const STEP_SECONDS = {
   "retardateur-revue": 39,
   flottants: 36,
   "repere-rotation": 31,
+  "repere-recadrage": 60,
   "demarrage-arrete": 31,
   chargement: 30,
   "textures-legeres": 17,
@@ -2498,6 +2503,30 @@ async function runProfile(browser, name, base, say, report, share) {
       )
       .then((handle) => handle.jsonValue())
       .catch(() => null);
+  // From AF Servo in the automatic area, the badge of the subject whose eye or face is then held in One-Shot; null if it
+  // never held. The dog crosses the frame quickly: One-Shot is chosen in the page as soon as the badge names it. Readings
+  // under way can still end after that, hence the wait, the two equal texts and the new tries.
+  const holdDetected = async () => {
+    for (let i = 0; i < 5; i++) {
+      await page.evaluate(() => document.querySelector('#af-dialog input[name="focusMode"][value="continuous"]').click());
+      await page
+        .waitForFunction(
+          () => {
+            if (!/^Servo · Zone complète · (œil|visage) · /.test(document.getElementById("af-badge").textContent)) return false;
+            document.querySelector('#af-dialog input[name="focusMode"][value="single"]').click();
+            return true;
+          },
+          null,
+          { timeout: 30000 },
+        )
+        .catch(() => undefined);
+      await page.waitForTimeout(1500);
+      const text = await afText();
+      await page.waitForTimeout(1000);
+      if (/^One-Shot · Zone complète · (œil|visage) · /.test(text) && (await afText()) === text) return text;
+    }
+    return null;
+  };
   // Orientation de l'appareil, lue sur la vue de dessus (triangle de l'appareil, ui/topView.ts) : pour les deux
   // contrôles du viseur et du calcul d'une photo (COD-01, version 0.3.63), étapes « AF-S, zone L et AF-C » et
   // « rafale ».
@@ -4430,27 +4459,8 @@ async function runProfile(browser, name, base, say, report, share) {
           /1\/4000\u00a0s · sur trépied · chien\u00a0: net/.test(dogMotion ?? "") && Boolean(dogPixels) && Number(dogPixels[1].replace(",", ".")) < 1,
           dogMotion ?? "chien non visé",
         );
-        // Issue #311. The dog crosses the frame quickly: One-Shot is chosen in the page as soon as the badge names its eye.
-        // Readings under way can still end after that, hence the wait, the two equal texts and the new tries.
-        let held = null;
-        for (let i = 0; i < 5 && !held; i++) {
-          await page.evaluate(() => document.querySelector('#af-dialog input[name="focusMode"][value="continuous"]').click());
-          await page
-            .waitForFunction(
-              () => {
-                if (!/^Servo · Zone complète · (œil|visage) · /.test(document.getElementById("af-badge").textContent)) return false;
-                document.querySelector('#af-dialog input[name="focusMode"][value="single"]').click();
-                return true;
-              },
-              null,
-              { timeout: 30000 },
-            )
-            .catch(() => undefined);
-          await page.waitForTimeout(1500);
-          const text = await afText();
-          await page.waitForTimeout(1000);
-          if (/^One-Shot · Zone complète · (œil|visage) · /.test(text) && (await afText()) === text) held = text;
-        }
+        // Issue #311.
+        const held = await holdDetected();
         const named = await balanceLine("balance-motion", /chien\u00a0: /);
         await setAf("single", "point");
         const still = await balanceLine("balance-motion", /sujet visé immobile/);
@@ -4899,6 +4909,109 @@ async function runProfile(browser, name, base, say, report, share) {
         await page.waitForTimeout(1000);
         const out = await read();
         check("repère en AF-S : masqué quand ce qui est mis au point sort du cadre", out.hidden, describe(out));
+      },
+    },
+    {
+      id: "repere-recadrage",
+      name: "repère après un recadrage",
+      simulator: true,
+      // Detection off for the marker: the target is the point touched, which nothing moves. Then the dog's eye.
+      start: () => ({ previewDepthOfField: false, focusMode: "single", areaMode: "auto", detection: "off" }),
+      run: async () => {
+        const frame = await page.locator("#frame").boundingBox();
+        // Place of the marker from the centre of the frame, in long sides of the frame, and the text of the badge.
+        const read = () =>
+          page.evaluate(() => {
+            const f = document.getElementById("frame").getBoundingClientRect();
+            const marker = document.getElementById("focus-marker");
+            const m = marker.getBoundingClientRect();
+            const long = Math.max(f.width, f.height);
+            return {
+              long,
+              x: (m.x + m.width / 2 - f.x - f.width / 2) / long,
+              y: (m.y + m.height / 2 - f.y - f.height / 2) / long,
+              hidden: marker.hidden,
+              text: document.getElementById("af-badge").textContent,
+            };
+          });
+        const describe = (r) => `repère ${r.hidden ? "masqué" : `à ${r.x.toFixed(4)} ; ${r.y.toFixed(4)}`}, « ${r.text} »`;
+        // Long side of the sensor, as a tangent of the half field at 50 mm: 22.3 / 50 (APS-C, app/src/camera/bodies.ts).
+        const LONG = 22.3 / 50;
+        // Where a fixed point, seen at `from` with the camera turned as `was`, shows once it is turned as `now`: its
+        // direction in the scene, yaw over pitch (Babylon.js, pitch positive downwards), then back in the new frame.
+        const placeAt = (from, was, now) => {
+          let [x, y, z] = [from.x * LONG, -from.y * LONG, 1];
+          [y, z] = [y * Math.cos(was.pitch) - z * Math.sin(was.pitch), y * Math.sin(was.pitch) + z * Math.cos(was.pitch)];
+          [x, z] = [x * Math.cos(was.yaw) + z * Math.sin(was.yaw), z * Math.cos(was.yaw) - x * Math.sin(was.yaw)];
+          [x, z] = [x * Math.cos(now.yaw) - z * Math.sin(now.yaw), x * Math.sin(now.yaw) + z * Math.cos(now.yaw)];
+          [y, z] = [y * Math.cos(now.pitch) + z * Math.sin(now.pitch), z * Math.cos(now.pitch) - y * Math.sin(now.pitch)];
+          return { x: x / z / LONG, y: -y / z / LONG };
+        };
+        const onPlace = (r, place) => !r.hidden && Math.hypot(r.x - place.x, r.y - place.y) * r.long <= 2;
+        const cx = frame.x + frame.width / 2;
+        const cy = frame.y + frame.height / 2;
+        const drag = async (dx) => {
+          await g.down(cx, cy);
+          for (let i = 1; i <= 10; i++) await g.move(cx + (dx * i) / 10, cy);
+          await g.up();
+          return settledPose();
+        };
+        // Drags until the yaw passes the test, ten at most; returns the settled orientation.
+        const turnUntil = async (dx, done) => {
+          let turned = await settledPose();
+          for (let n = 0; n < 10 && !done(turned.yaw); n++) turned = await drag(dx);
+          return turned;
+        };
+
+        await g.tap(frame.x + 0.5 * frame.width, frame.y + 0.25 * frame.height);
+        const locked = await waitBadge(/point touché · verrouillée à/, 30000);
+        const from = await settledPose();
+        const before = await read();
+        check("recadrage : point touché verrouillé en AF-S", locked !== null && !before.hidden, describe(before));
+
+        const turned = await drag(40);
+        const after = await read();
+        const place = placeAt(before, from, turned);
+        check(
+          "recadrage : le repère reste à l'endroit mis au point, distance gardée (issue #282)",
+          Math.abs(turned.yaw - from.yaw) > 0.03 && onPlace(after, place) && after.text === before.text,
+          `${poseText(from)} puis ${poseText(turned)} ; attendu à ${place.x.toFixed(4)} ; ${place.y.toFixed(4)}, ${describe(after)}`,
+        );
+
+        const far = await turnUntil(120, (yaw) => yaw > from.yaw + 0.35);
+        const out = await read();
+        check("recadrage : repère masqué quand l'endroit mis au point sort du cadre", far.yaw > from.yaw + 0.35 && out.hidden, `${poseText(far)} ; ${describe(out)}`);
+        // Back by shorter drags: past the start, the place would leave a portrait frame, whose half field is 0.15 rad across.
+        const back = await turnUntil(-60, (yaw) => yaw < from.yaw + 0.1);
+        const seen = await read();
+        const again = placeAt(before, from, back);
+        check(
+          "recadrage : revenu dans le cadre, le repère est à l'endroit mis au point",
+          onPlace(seen, again),
+          `${poseText(back)} ; attendu à ${again.x.toFixed(4)} ; ${again.y.toFixed(4)}, ${describe(seen)}`,
+        );
+
+        // The dog held, then turned away from its whole run: it ends at 0.57 rad, plus 0.22 rad of half field.
+        await setAf("continuous", "auto", "animal");
+        const held = await holdDetected();
+        const named = await balanceLine("balance-motion", /chien\u00a0: /);
+        const away = await turnUntil(120, (yaw) => yaw > 0.85);
+        const still = await balanceLine("balance-motion", /sujet visé immobile/);
+        // 10 s, more than the dog's way there and back (5.7 s).
+        const lines = [];
+        for (let i = 0; i < 40; i++) {
+          lines.push(await page.evaluate(() => document.getElementById("balance-motion").textContent));
+          await page.waitForTimeout(250);
+        }
+        const dogLine = lines.find((line) => /chien/.test(line));
+        check(
+          "indicateur : le chien tenu en AF-S n'est plus nommé une fois hors du cadre",
+          held !== null && named !== null && away.yaw > 0.85 && still !== null && !dogLine,
+          `${held ?? "chien non gardé"} ; avant : ${named ?? "chien non nommé"} ; ${poseText(away)} : ${dogLine ?? lines[lines.length - 1]}`,
+        );
+
+        // Comme à la fin de « repère après une rotation » : un toucher au centre.
+        await g.tap(cx, cy);
       },
     },
     {

@@ -41,14 +41,17 @@
 import type { Scene } from "@babylonjs/core/scene";
 import type { Camera } from "@babylonjs/core/Cameras/camera";
 import { Constants } from "@babylonjs/core/Engines/constants";
-import { Vector3 } from "@babylonjs/core/Maths/math.vector";
+import { Vector3, type Matrix } from "@babylonjs/core/Maths/math.vector";
 import { DepthRenderer } from "@babylonjs/core/Rendering/depthRenderer";
 import { RenderTargetTexture } from "@babylonjs/core/Materials/Textures/renderTargetTexture";
-import { depthOrGround, pointAlong, rayThrough, type GroundInfo } from "./optics";
+import { depthOrGround, type GroundInfo } from "./optics";
 import { detectFaces, nearestFace, type CanvasPoint, type DetectionView, type FaceSubject } from "./faces";
 import { ownReading, type OwnReading } from "./focusReading";
 import { DepthReadings } from "./depthReadings";
+import { hold, seen, type FocusTarget, type HeldTarget, type SeenTarget } from "./heldTarget";
 import type { FocusMode, SettingsStore } from "./settings";
+
+export type { FocusTarget, SeenTarget };
 
 export interface Rect {
   left: number;
@@ -70,33 +73,6 @@ export interface FocusArea {
   auto: DetectionView | null;
   /** Projection of the viewfinder, magnifier included (camera/viewfinder.ts, viewProjection); null before the first layout. */
   projection: readonly number[] | null;
-}
-
-/** Ce sur quoi la zone automatique a fait le point, pour le repère du viseur. */
-export interface FocusTarget {
-  kind: "eye" | "face" | "nearest" | "point";
-  /** Sujet du visage retenu (camera/faces.ts), pour l'œil ou le visage. */
-  id?: string;
-  point: CanvasPoint;
-  /** Côté du repère, en fraction de la largeur du canevas ; 0 : taille de la feuille de style. */
-  size: number;
-}
-
-/**
- * Target as it is kept between two readings: its direction in the camera's frame and its width at z = 1. A place in the
- * canvas would leave the subject when the phone is turned, the focal length changed or the magnifier opened, since AF-S
- * reads nothing more once locked (issue #299).
- */
-interface HeldTarget {
-  kind: FocusTarget["kind"];
-  id?: string;
-  ray: { x: number; y: number };
-  width: number;
-}
-
-function hold(target: FocusTarget, projection: readonly number[]): HeldTarget {
-  const { x, y } = rayThrough(projection, target.point);
-  return { kind: target.kind, id: target.id, ray: { x, y }, width: (target.size * 2) / projection[0] };
 }
 
 const FOCUS_REFRESH_MS = 200;
@@ -211,16 +187,16 @@ export class Autofocus {
   }
 
   /**
-   * What the automatic area focused on, where the viewfinder shows it now, out of the canvas perhaps; null in the other
-   * modes.
+   * What the automatic area focused on, where the viewfinder shows its place now, out of the canvas perhaps, or behind the
+   * camera (point null); null in the other modes. In AF Servo, where the reading showed it (camera/heldTarget.ts).
    */
-  target(): FocusTarget | null {
+  target(): SeenTarget | null {
     const held = this.focusTarget;
     if (!held) return null;
     // AF-S reads nothing after a change of area mode: the target held is still the automatic area's (issue #311).
     const { auto, projection } = this.focusArea();
     if (!auto || !projection) return null;
-    return { kind: held.kind, id: held.id, point: pointAlong(projection, held.ray), size: (held.width * projection[0]) / 2 };
+    return seen(held, this.mode(), projection, this.camera.getViewMatrix(), this.camera.minZ);
   }
 
   /**
@@ -330,6 +306,8 @@ export class Autofocus {
    */
   private async read(reading: OwnReading): Promise<{ distance: number; target: HeldTarget | null } | null> {
     if (!(await this.freshImage())) return null;
+    // A copy, taken before any wait: the view of the image read, though the camera may turn while its pixels come.
+    const viewMatrix = this.camera.getViewMatrix().clone();
     const size = this.depthMap().getSize();
     if (!size.width || !size.height) return null;
     const area = this.focusArea();
@@ -339,12 +317,12 @@ export class Autofocus {
       const distance = zone ? ((await this.nearestIn(zone))?.distance ?? null) : await this.depthAt(area.point);
       return distance === null ? null : { distance, target: null };
     }
-    const found = await this.readAuto(area, area.auto);
-    return found && { distance: found.distance, target: area.projection && hold(found.target, area.projection) };
+    const found = await this.readAuto(area, area.auto, viewMatrix);
+    return found && { distance: found.distance, target: area.projection && hold(found.target, found.distance, area.projection, viewMatrix) };
   }
 
   /** Zone automatique : visage suivi ou le plus proche du point ; sinon point touché ou sujet le plus proche. */
-  private async readAuto(area: FocusArea, view: DetectionView): Promise<{ distance: number; target: FocusTarget } | null> {
+  private async readAuto(area: FocusArea, view: DetectionView, viewMatrix: Matrix): Promise<{ distance: number; target: FocusTarget } | null> {
     if (!this.wasAuto) {
       this.wasAuto = true;
       this.selectedId = null;
@@ -352,7 +330,7 @@ export class Autofocus {
     }
     // A copy: Babylon.js rewrites its matrix in place when the view changes, and the detection waits for pixels.
     const projection = this.camera.getProjectionMatrix().clone();
-    const faces = await detectFaces(this.subjects, this.camera.getViewMatrix(), projection, this.camera.minZ, view, (p) =>
+    const faces = await detectFaces(this.subjects, viewMatrix, projection, this.camera.minZ, view, (p) =>
       this.depthsAround(p),
     );
     const reselect = this.reselect;
