@@ -14,11 +14,11 @@ Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré
 
 ## [1.4.1] - 2026-12-28
 
-La routine de test joue les étapes d'un profil dans quatre navigateurs à la fois, au lieu d'un seul : mêmes étapes et mêmes contrôles, en moins de temps. Rien ne change pour le débutant.
+La routine de test joue les étapes d'un profil dans quatre navigateurs à la fois, au lieu d'un seul (sur GitHub, pour les profils ordinateur et WebGL 1) : mêmes étapes et mêmes contrôles, en moins de temps. Rien ne change pour le débutant.
 
 ### Modifié
 
-- `scripts/test_app.cjs` : les étapes sont réparties entre les navigateurs d'après leurs durées connues ; un bilan unique les reprend dans leur ordre, et une étape prévue qui n'a pas été jouée est un échec nommé. Nouvelle option `--navigateurs N` ; un seul navigateur avec `--etapes` ou `--pages`.
+- `scripts/test_app.cjs` : les étapes sont réparties entre les navigateurs d'après leurs durées connues ; un bilan unique les reprend dans leur ordre, et une étape prévue qui n'a pas été jouée est un échec nommé. Nouvelle option `--navigateurs N` ; un seul navigateur avec `--etapes` ou `--pages`. Sur GitHub, un seul navigateur pour les profils android et iphone, et l'étape du suivi du chien jouée seule après les autres.
 - Accès de la routine (`?routine`) : la remise au départ entre deux étapes remet aussi la mise au point (point au centre, loupe coupée, sans verrou), comme le bouton « Tout remettre au départ ».
 
 ## [1.4.0] - 2026-12-28
