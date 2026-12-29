@@ -14,7 +14,7 @@ Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré
 
 ## [1.5.4] - 2026-12-29
 
-Le site dit maintenant ce que la photo de fond du parc a d'approché, dans « Aperçu » et sous une photo dans « Lecture et limites » : elle est placée à 500 m, supposée prise à 1,6 m du sol, et son ciel est jusqu'à environ 7 fois moins lumineux qu'en vrai. Le rendu ne change pas. Mesuré dans le site construit, au 18 mm, appareil levé à fond : aucun pixel à la valeur maximale sans correction d'exposition, 13,9 % de l'image à +1/3 IL.
+Le site dit maintenant ce que la photo de fond du parc a d'approché, dans « Aperçu » et sous une photo dans « Lecture et limites » : elle est placée à 500 m, supposée prise à 1,6 m du sol, et son ciel est jusqu'à environ 7 fois moins lumineux qu'en vrai. Le rendu ne change pas. Mesuré dans le site construit, au 18 mm, appareil levé à fond dans la direction de départ : aucun pixel à la valeur maximale sans correction d'exposition, 13,9 % de l'image à +1/3 IL.
 
 ### Modifié
 
