@@ -51,8 +51,9 @@
 // - l'accueil s'affiche en français, sans bouton de langue ni défilement horizontal ; ouvert avec « ?lang=en »,
 //   paramètre retiré en version 0.3.60, il reste en français, comme le simulateur ;
 //   « Télécharger les ressources du simulateur » remplit sa barre et donne un bilan sans échec (version 0.3.51) ;
-// - une fiche (NET-01) s'affiche sans défilement horizontal, avec le bandeau de relecture tant qu'elle n'est pas
-//   listée dans data/relecture.yaml, et son bouton mène au simulateur ;
+// - the fiche NET-01 shows without horizontal scroll, its title without its code and the code under it, with
+//   « pas encore relue » as long as data/relecture.yaml does not list it, and its button leads to the simulator; on a
+//   phone, « Jouer le défi » (SIT-05) is on screen as soon as the fiche opens;
 // - aucune page construite ne garde une espace ordinaire avant « : », « ; », « ? », « ! » ni dans des guillemets
 //   (issue #296) ;
 // - le simulateur (simulateur/) a un lien vers l'accueil et son propre titre, « Simulateur · TutoPhoto » (INT-19,
@@ -780,16 +781,21 @@ async function checkPages(page, base, name, check) {
   await page.goto(`${base}/fiches/NET-01.html`);
   const fiche = await page.evaluate(() => ({
     title: document.querySelector("h1")?.textContent ?? "",
+    ref: document.querySelector(".ref")?.textContent ?? "",
     banner: document.querySelectorAll(".banner").length,
     sections: [...document.querySelectorAll("h2")].map((h) => h.textContent).join(", "),
     simulator: document.querySelector(".actions a")?.getAttribute("href") ?? "",
   }));
   const ficheOverflow = await overflow();
-  const banner = isReviewed("NET-01") ? 0 : 1;
+  const reviewed = isReviewed("NET-01");
   check(
     "fiche NET-01 en français",
-    fiche.title.startsWith("NET-01") && fiche.banner === banner && fiche.simulator === "../simulateur/" && ficheOverflow <= 0,
-    `${fiche.title} ; bandeau de relecture : ${fiche.banner ? "oui" : "non"} ; sections : ${fiche.sections} ; débordement ${ficheOverflow} px`,
+    fiche.title === "Profondeur de champ" &&
+      fiche.ref === (reviewed ? "NET-01" : "NET-01 · pas encore relue") &&
+      fiche.banner === (reviewed ? 0 : 1) &&
+      fiche.simulator === "../simulateur/" &&
+      ficheOverflow <= 0,
+    `« ${fiche.title} », « ${fiche.ref} » ; bandeau de relecture : ${fiche.banner ? "oui" : "non"} ; sections : ${fiche.sections} ; débordement ${ficheOverflow} px`,
   );
   if (outDir) await page.screenshot({ path: path.join(outDir, `${name}-fiche.png`), fullPage: true });
   await page.goto(`${base}/fiches/SIT-05.html`);
@@ -798,6 +804,18 @@ async function checkPages(page, base, name, check) {
     return { text: a?.textContent ?? "", href: a?.getAttribute("href") ?? "" };
   });
   check("fiche SIT-05 : bouton « Jouer le défi »", play.text === "Jouer le défi" && play.href === "../simulateur/?defi=SIT-05", `« ${play.text} » → ${play.href}`);
+  // Same width limit as the fiche's style sheet (scripts/build-pages.mjs): under it the action stays at the bottom.
+  const phone = await page.evaluate(() => {
+    if (!matchMedia("(max-width: 599px)").matches) return null;
+    const box = document.querySelector(".actions a").getBoundingClientRect();
+    return { top: Math.round(box.top), bottom: Math.round(box.bottom), height: innerHeight, scroll: scrollY };
+  });
+  if (phone)
+    check(
+      "fiche SIT-05 sur un téléphone : « Jouer le défi » à l'écran dès l'ouverture",
+      phone.scroll === 0 && phone.top >= 0 && phone.bottom <= phone.height,
+      `bouton de ${phone.top} à ${phone.bottom} px, écran de ${phone.height} px, défilement ${phone.scroll} px`,
+    );
   // Activité LUM-02 (version 0.3.50).
   await page.goto(`${base}/fiches/LUM-02.html`);
   const toActivity = await page.evaluate(() => document.querySelector(".actions a")?.getAttribute("href") ?? "");
@@ -4204,25 +4222,32 @@ async function runProfile(browser, name, base, say, report, share) {
         );
         await turnDial(page, "aperture", 9);
         // Fiche ouverte depuis le bulletin, puis une autre fiche depuis un lien de la première (version 0.3.47).
-        const ficheTitle = (prefix) =>
+        // The fiche is known by its code, on the line under its title.
+        const ficheShown = (code) =>
           page
-            .waitForFunction((p) => document.getElementById("fiche-dialog").open && (document.getElementById("fiche-title")?.textContent ?? "").startsWith(p), prefix, { timeout: 30000 })
-            .then(() => page.evaluate(() => ({ title: document.getElementById("fiche-title").textContent, banner: document.querySelectorAll("#fiche-body .banner").length })))
-            .catch(() => ({ title: "", banner: 0 }));
-        let fromBulletin = { title: "", banner: 0 };
-        let fromLink = { title: "", banner: 0 };
+            .waitForFunction((c) => document.getElementById("fiche-dialog").open && (document.querySelector("#fiche-body .ref")?.textContent ?? "").startsWith(c), code, { timeout: 30000 })
+            .then(() =>
+              page.evaluate(() => ({
+                ref: document.querySelector("#fiche-body .ref").textContent,
+                title: document.getElementById("fiche-title").textContent,
+                banner: document.querySelectorAll("#fiche-body .banner").length,
+              })),
+            )
+            .catch(() => ({ ref: "", title: "", banner: 0 }));
+        let fromBulletin = { ref: "", title: "", banner: 0 };
+        let fromLink = { ref: "", title: "", banner: 0 };
         const portrait = await challengeShot("SIT-01", async () => {
           await page.click("#review-bulletin [data-fiche]");
-          fromBulletin = await ficheTitle("NET-01");
+          fromBulletin = await ficheShown("NET-01");
           await page.click('#fiche-body a[href="SIT-01.html"]');
-          fromLink = await ficheTitle("SIT-01");
+          fromLink = await ficheShown("SIT-01");
           if (outDir) await page.screenshot({ path: path.join(outDir, `${name}-fiche-fenetre.png`), timeout: 120000 });
           await page.click("#fiche-close");
         });
         check(
           "bulletin : fiche ouverte par-dessus le simulateur",
-          fromBulletin.title.startsWith("NET-01") && fromBulletin.banner === (isReviewed("NET-01") ? 0 : 1) && fromLink.title.startsWith("SIT-01"),
-          `${fromBulletin.title} (bandeau : ${fromBulletin.banner ? "oui" : "non"}) puis ${fromLink.title}`,
+          fromBulletin.title === "Profondeur de champ" && fromBulletin.banner === (isReviewed("NET-01") ? 0 : 1) && fromLink.ref.startsWith("SIT-01"),
+          `${fromBulletin.ref}, ${fromBulletin.title} (bandeau : ${fromBulletin.banner ? "oui" : "non"}) puis ${fromLink.ref}, ${fromLink.title}`,
         );
         await turnDial(page, "aperture", -9);
         check(
@@ -4237,10 +4262,10 @@ async function runProfile(browser, name, base, say, report, share) {
         await page.check('#challenge-dialog input[name="challenge"][value="none"]');
         // Bouton « Fiche » de la fenêtre « Défis » : la fiche s'ouvre par-dessus, la fenêtre « Défis » reste derrière.
         await page.click('#challenge-dialog .fiche-open[data-fiche="SIT-05"]');
-        const fromChallenges = await ficheTitle("SIT-05");
+        const fromChallenges = await ficheShown("SIT-05");
         await page.click("#fiche-close");
         const challengesOpen = await page.evaluate(() => document.getElementById("challenge-dialog").open);
-        check("défis : fiche de la situation", fromChallenges.title.startsWith("SIT-05") && challengesOpen, `${fromChallenges.title} ; fenêtre « Défis » encore ouverte : ${challengesOpen ? "oui" : "non"}`);
+        check("défis : fiche de la situation", fromChallenges.ref.startsWith("SIT-05") && challengesOpen, `${fromChallenges.ref}, ${fromChallenges.title} ; fenêtre « Défis » encore ouverte : ${challengesOpen ? "oui" : "non"}`);
         await page.click("#challenge-close");
         await openSetting(page, "focus");
         await page.check('#af-dialog input[name="focusMode"][value="single"]');
