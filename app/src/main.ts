@@ -455,7 +455,12 @@ function startSimulator(engine: Engine): void {
   const backToStart = startPose({ eye, camera });
   // Accès de la routine de test (routineAccess.ts ; Sujet 49 du plan de corrections, version 0.4.19), avec « ?routine »
   // dans l'adresse seulement : posé ici, avant tout geste, il garde l'orientation de départ de la caméra.
-  if (routineRequested(window.location.search)) Object.assign(window, { __tutophotoRoutine: routineAccess({ settings, eye, camera, time }) });
+  // Le panneau et l'autofocus, créés plus bas, ne sont lus qu'à l'appel.
+  const restartFocus = () => {
+    panel.resetView();
+    autofocus.restart();
+  };
+  if (routineRequested(window.location.search)) Object.assign(window, { __tutophotoRoutine: routineAccess({ settings, eye, camera, time, restartFocus }) });
   cameraPanel = new CameraPanel(
     engine,
     scene,
