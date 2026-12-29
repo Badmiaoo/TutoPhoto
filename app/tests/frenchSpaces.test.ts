@@ -25,6 +25,7 @@ test("un second passage ne change rien", () => {
 
 test("finished HTML: a number stays with its unit, next to a bold too", () => {
   assert.equal(pageSpaces("<p>À 6,55 m, 85 mm : 1/3 d'IL, 12 %</p>"), "<p>À 6,55\u00a0m, 85\u00a0mm\u00a0: 1/3\u00a0d'IL, 12\u00a0%</p>");
+  assert.equal(pageSpaces("20 \u00b5m, 20 \u03bcm"), "20\u00a0\u00b5m, 20\u00a0\u03bcm"); // micro sign, Greek letter
   assert.equal(pageSpaces("<strong>85</strong> mm, 2 <strong>m</strong>"), "<strong>85</strong>\u00a0mm, 2\u00a0<strong>m</strong>");
   assert.equal(pageSpaces("<li>1/100 s</li>\n<li>les 3 mises au point</li>"), "<li>1/100\u00a0s</li>\n<li>les 3 mises au point</li>");
 });

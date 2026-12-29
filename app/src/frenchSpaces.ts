@@ -17,8 +17,8 @@ export function frenchSpaces(text: string): string {
     .replace(/ »/g, "\u00a0»");
 }
 
-/** A unit that stays with the number before it, not the first letters of a longer word. */
-const UNIT = "(?:mm|cm|µm|m|px|ms|s|d'IL|IL|Mio|vps|%)(?![\\p{L}\\p{N}'’])";
+/** A unit that stays with the number before it, not the first letters of a longer word. "µ" is written U+00B5 or U+03BC. */
+const UNIT = "(?:mm|cm|[\\u00b5\\u03bc]m|m|px|ms|s|d'IL|IL|Mio|vps|%)(?![\\p{L}\\p{N}'’])";
 const NUMBER_UNIT = new RegExp(`([\\d}]) (?=${UNIT})`, "gu");
 // In finished HTML: a link or a code, a tag, else the space between a number and its unit, which bold can separate.
 const HTML_NUMBER_UNIT = new RegExp(`<(a|code)\\b[^>]*>.*?</\\1>|(\\d(?:</?strong>)?) (?=(?:</?strong>)?${UNIT})|<[^>]*>`, "gsu");

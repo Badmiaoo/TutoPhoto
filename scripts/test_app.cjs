@@ -676,7 +676,7 @@ async function checkSpaces(page, base, check) {
     const left = [];
     const units = [];
     // Written apart from the conversion (app/src/frenchSpaces.ts), on purpose, as in checkGroups.
-    const unit = /\d (?:[mcµ]?m|px|m?s|(?:d['’])?IL|Mio|vps|%)(?![\p{L}\p{N}'’])/gu;
+    const unit = /\d (?:[mc\u00b5\u03bc]?m|px|m?s|(?:d['’])?IL|Mio|vps|%)(?![\p{L}\p{N}'’])/gu;
     let kept = 0;
     let pages = 0;
     for (const url of list) {
