@@ -12,7 +12,7 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
-## [1.6.3] - 2026-12-29
+## [1.6.4] - 2026-12-29
 
 En AF One-Shot et en AF zone complète, le repère reste maintenant sur l'endroit mis au point quand tu recadres ou te déplaces : avant, il restait au même endroit du viseur et quittait le sujet, et l'indicateur d'équilibre mesurait sous lui (issue #282). C'est une approximation, que l'aide de la fenêtre « Mise au point » dit ; la distance, elle, ne change pas.
 
@@ -25,6 +25,14 @@ En AF One-Shot et en AF zone complète, le repère reste maintenant sur l'endroi
 
 - Aide « Mise au point », aux trois noms, et fiche MAP-09 : ce que fait le repère quand on recadre.
 - Tests rapides de la place gardée.
+
+## [1.6.3] - 2026-12-29
+
+Un téléphone tenu droit a la disposition d'un téléphone jusqu'à 599 px de large, au lieu de 520 : avec un petit réglage de taille d'affichage, l'écran de revue ne couvrait pas tout l'écran. Vérifié en émulation à 527 × 1035 px : écran de revue plein écran, photo de 527 × 789 px au lieu de 357 × 534. La routine joue désormais cette taille. À 520 px et moins, et à 600 px et plus, la feuille de style s'applique comme avant.
+
+### Corrigé
+
+- Écran de revue, en-tête, sous-titre, molettes et message du viseur : mêmes règles jusqu'à 599 px de large (issue #452). Une fenêtre d'ordinateur de 521 à 599 px les suit aussi, et un petit téléphone tenu à l'horizontale de cette largeur en prend l'en-tête et le message (à 568 × 320 px, en-tête plus bas de 4 px, cadre inchangé).
 
 ## [1.6.2] - 2026-12-29
 
@@ -6892,6 +6900,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.6.4]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.6.3...v1.6.4
 [1.6.3]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.6.2...v1.6.3
 [1.6.2]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.6.1...v1.6.2
 [1.6.1]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.6.0...v1.6.1

@@ -111,7 +111,7 @@ main {
 
 /* Petit écran : un message d'échec de quatre lignes cachait le point de mise au point du centre sur un iPhone 14
    émulé (relecture du Sujet 10). */
-@media (max-width: 520px) {
+@media (max-width: 599px) {
   .status {
     font-size: 0.85rem;
   }
@@ -657,10 +657,14 @@ dialog fieldset label {
   }
 }
 
-/* Même règle d'après la largeur de la fenêtre, pour un navigateur sans requêtes de conteneur (Safari avant la version 16
-   [mdn-bcd-8-1-10-layout]) : sans elle, les molettes restaient sur quatre colonnes et la page défilait en largeur
-   (relecture de la version 0.4.10, R4). */
-@media (max-width: 520px) {
+/* Phone held upright: the four `max-width: 599px` rules of this file (status message, dials, header, review screen).
+   A phone is wider or narrower with its display size setting: a Pixel 8 Pro reaches about 527 px, above the former
+   520 px threshold (issue #452). Android's compact width class, below 600dp, holds 99.96% of phones held upright; most
+   tablets held upright are from 600dp [android-window-size-classes].
+   The dials take two columns there; this rule also stands for the container query above where a browser has none
+   (Safari before 16 [mdn-bcd-8-1-10-layout]): without it, the dials stayed on four columns and the page scrolled
+   sideways (review of version 0.4.10, R4). */
+@media (max-width: 599px) {
   .dials {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -1413,7 +1417,7 @@ body:has(> main > .review[hidden]):has(> main > .progress:not([hidden])) .focus-
 /* Écran étroit : en-tête de deux lignes, le titre puis les liens, qui ne passent pas à la ligne ; sa hauteur ne dépend
    plus du libellé du bouton des défis (« Défis » ou « Défi groupe » ; mesuré avec « Défi SIT-05 » : de 114 à 130 px à 320 px de large, police de la
    CI). Le sous-titre est masqué : sur deux lignes, il prenait 40 px au viseur. */
-@media (max-width: 520px) {
+@media (max-width: 599px) {
   .bar {
     padding: 0.4rem 0.75rem;
     row-gap: 0.3rem;
@@ -1452,7 +1456,7 @@ body:has(> main > .review[hidden]):has(> main > .progress:not([hidden])) .focus-
    le téléphone droit.
    Le panneau va de 17 à 20rem selon la largeur de la fenêtre, et ses rangées sont resserrées (issue #287) : à 20rem, il
    prenait plus de la moitié d'une fenêtre de 568 × 320 px (iPhone SE émulé), où le cadre était vertical (189 × 283 px)
-   et le déclencheur coupé (de 291 à 329 px) ; le cadre y fait 296 × 198 px et le déclencheur finit à 309 px. Dans une
+   et le déclencheur coupé (de 291 à 329 px) ; le cadre y fait 296 × 198 px et le déclencheur finit à 305 px. Dans une
    fenêtre plus basse, le panneau défile toujours. */
 @media (orientation: landscape) and (max-height: 500px) {
   body {
@@ -1552,7 +1556,7 @@ body:has(> main > .review[hidden]):has(> main > .progress:not([hidden])) .focus-
 /* Écran de revue sur téléphone : il couvre tout l'écran, panneau compris, et la photo prend toute la largeur (constat
    INT-17 de l'audit, corrections 2 et 3 : la photo s'affichait en 220 × 146 px, plus petite que le cadre du viseur
    de 390 × 260 px où elle avait été composée, et le panneau du boîtier, inutile à ce moment, gardait 298 px). */
-@media (max-width: 520px), (orientation: landscape) and (max-height: 500px) {
+@media (max-width: 599px), (orientation: landscape) and (max-height: 500px) {
   .review {
     position: fixed;
     padding: 0.5rem 0 0;

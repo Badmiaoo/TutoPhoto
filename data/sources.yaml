@@ -610,6 +610,11 @@ sources:
     label: "MDN, browser-compat-data, version 8.1.10 (commit 557b13d, publiée sur le registre npm le 19 novembre 2026), fichiers css/at-rules/container.json, css/selectors/has.json et html/global_attributes.json : les requêtes de conteneur (@container) dans Chrome depuis la version 105, Firefox depuis 110 et Safari depuis 16 ; le sélecteur :has() dans Chrome depuis 105, Firefox depuis 121 et Safari depuis 15.4 ; l'attribut inert dans Chrome depuis 102, Firefox depuis 112 et Safari depuis 15.5 ; Chrome Android et Safari iOS comme leur version pour ordinateur (« mirror ») (lu le 23 novembre 2026)"
     url: "https://raw.githubusercontent.com/mdn/browser-compat-data/v8.1.10/css/at-rules/container.json"
     read: 2026-11-23
+  - id: android-window-size-classes
+    group: "Outils"
+    label: "Google, Android Developers, « Use window size classes » (page mise à jour le 9 décembre 2026) : « Compact width | width < 600dp | 99.96% of phones in portrait » et « Medium width | 600dp ≤ width < 840dp | 93.73% of tablets in portrait, most large unfolded inner displays in portrait » ; ce qu'en tire TutoPhoto : la feuille de style donne la disposition d'un téléphone tenu droit jusqu'à 599 px de large, un pixel CSS valant ici un dp, approximation (issue #452)"
+    url: "https://developer.android.com/develop/ui/compose/layouts/adaptive/use-window-size-classes"
+    read: 2026-12-29
   - id: khronos-webgl-ext-color-buffer-float
     group: "Outils"
     label: "Khronos, spécification de l'extension WebGL EXT_color_buffer_float : « The following floating-point internal formats become color-renderable: R16F, RG16F, RGBA16F, R32F, RG32F, RGBA32F and R11F_G11F_B10F. A renderbuffer or a texture with a color-renderable internal format can be used as a rendering target by attaching it to a framebuffer object as a color attachment. » (dépôt KhronosGroup/WebGL, commit 3944321, fichier extensions/EXT_color_buffer_float/extension.xml, dernière révision datée du 19 avril 2017 ; lu le 22 novembre 2026)"
