@@ -4596,8 +4596,8 @@ async function runProfile(browser, name, base, say, report, share) {
         const homeAt = home ? lockedMetres(home) : NaN;
         check("sujet touché : « Retour au départ » ramène au visage du groupe", homeAt > 5.5 && homeAt < 7.5, home ?? (await afText()));
         // L'endroit touché d'où l'appareil est parti sort le plus souvent du cadre : l'oubli se voit depuis la place de départ,
-        // en « Animaux » (les personnes ne sont pas détectées), sur un endroit touché qui reste dans le cadre.
-        await setAf("continuous", "auto", "animal");
+        // avec « Aucun » (aucun visage détecté, ni l'œil du chien qui passe), sur un endroit touché qui reste dans le cadre.
+        await setAf("continuous", "auto", "off");
         await sceneTime(6.5);
         await waitBadge(/sujet le plus proche · /, 30000);
         const startFrame = await page.locator("#frame").boundingBox();
