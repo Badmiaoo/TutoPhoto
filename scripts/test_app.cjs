@@ -34,9 +34,8 @@
 // leurs durées connues (STEP_SECONDS) ; chaque navigateur qui a une étape du simulateur le charge, et un bilan unique
 // reprend ensuite les étapes dans l'ordre de STEPS. Une étape prévue et pas jouée est un échec. --navigateurs N
 // choisit leur nombre : quatre par défaut (moins sur une machine qui a moins de cœurs), un avec --etapes ou --pages,
-// pour rejouer une suite d'étapes dans une même page. Sur GitHub (GITHUB_ACTIONS), les profils android et iphone n'en
-// ont qu'un par défaut, et sur les autres « suivi-chien » se joue seule, après les étapes des autres navigateurs : à
-// quatre, elle y échouait, et ces deux profils duraient plus longtemps qu'avec un seul. Autres options : --pages ne joue que les pages, liens internes une fois puis, pour chaque profil, l'étape « pages »
+// pour rejouer une suite d'étapes dans une même page. Un seul aussi par défaut sur GitHub (GITHUB_ACTIONS), où quatre
+// faisaient échouer des contrôles qui réussissent avec un seul. Autres options : --pages ne joue que les pages, liens internes une fois puis, pour chaque profil, l'étape « pages »
 // (accueil, fiches NET-01, SIT-05 et LUM-02, activité LUM-02) et les erreurs des pages (constat CHX-07 de l'audit, voie B ; la CI le
 // lance sur les profils ordinateur et iphone, seul quand une pull request ne touche que content/ ou data/) ;
 // --etapes id,id ne joue que ces étapes (et le chargement du simulateur, si l'une en a besoin) ; --echec-injecte id
@@ -333,21 +332,17 @@ const onlyPages = args.includes("--pages");
 const chosenSteps = onlyPages ? new Set(["pages"]) : option("--etapes", null) ? new Set(option("--etapes", "").split(",")) : null;
 const injected = option("--echec-injecte", null);
 // Navigateurs à la fois (--navigateurs). --echec-injecte navigateur les tue tous : un seul par défaut avec lui, et
-// refusé avec plusieurs. Sur GitHub, un seul aussi pour les profils de SINGLE_BROWSER_ON_GITHUB, et les étapes de
-// ALONE_ON_GITHUB jouées seules (en-tête de ce fichier).
+// refusé avec plusieurs. Un seul par défaut sur GitHub aussi (en-tête de ce fichier).
 const onGithub = process.env.GITHUB_ACTIONS === "true";
-const SINGLE_BROWSER_ON_GITHUB = ["android", "iphone"];
-const ALONE_ON_GITHUB = ["suivi-chien"];
 const countAt = args.indexOf("--navigateurs");
 const askedCount = countAt >= 0 ? args[countAt + 1] : undefined;
 if (countAt >= 0 && !/^[1-9]\d*$/.test(askedCount ?? "")) {
   console.error(`--navigateurs : il faut un entier d'au moins 1 (reçu : ${askedCount ?? "rien"}).`);
   process.exit(2);
 }
-const forcedCount = countAt >= 0 ? Number(askedCount) : chosenSteps !== null || injected === "navigateur" ? 1 : null;
-const browserCountFor = (name) =>
-  forcedCount ?? (onGithub && SINGLE_BROWSER_ON_GITHUB.includes(name) ? 1 : Math.min(4, os.availableParallelism()));
-if (injected === "navigateur" && forcedCount > 1) {
+const browserCount =
+  countAt >= 0 ? Number(askedCount) : onGithub || chosenSteps !== null || injected === "navigateur" ? 1 : Math.min(4, os.availableParallelism());
+if (injected === "navigateur" && browserCount > 1) {
   console.error("--echec-injecte navigateur tue tous les navigateurs de la routine : ne le joue qu'avec --navigateurs 1.");
   process.exit(2);
 }
@@ -2176,20 +2171,17 @@ const UNKNOWN_STEP_SECONDS = 60;
  * Les étapes d'un profil réparties entre `count` navigateurs : de la plus longue à la plus courte, chacune au groupe
  * le moins chargé, au premier à égalité ; chaque groupe garde l'ordre de STEPS. Le chargement du simulateur, mis à
  * part, revient à chaque groupe qui a une étape du simulateur. La répartition ne dépend que de la liste des étapes : un
- * échec se rejoue à l'identique. Avec plusieurs navigateurs, les étapes d'`aloneIds` forment un groupe de plus, à
- * jouer après les autres.
+ * échec se rejoue à l'identique.
  */
-function shareSteps(played, count, aloneIds) {
+function shareSteps(played, count) {
   const weight = (step) => STEP_SECONDS[step.id] ?? UNKNOWN_STEP_SECONDS;
   const loading = played.find((step) => step.id === "chargement");
-  const alone = count > 1 ? played.filter((s) => aloneIds.includes(s.id)) : [];
   const groups = Array.from({ length: count }, () => ({ seconds: 0, steps: [] }));
-  for (const step of played.filter((s) => s !== loading && !alone.includes(s)).sort((a, b) => weight(b) - weight(a))) {
+  for (const step of played.filter((s) => s !== loading).sort((a, b) => weight(b) - weight(a))) {
     const group = groups.reduce((least, g) => (g.seconds < least.seconds ? g : least));
     group.steps.push(step);
     group.seconds += weight(step);
   }
-  if (alone.length) groups.push({ steps: alone });
   // Le chargement demandé sans autre étape du simulateur.
   if (loading && !groups.some((g) => g.steps.some((s) => s.simulator))) groups[0].steps.push(loading);
   return groups.map(({ steps }) => played.filter((s) => steps.includes(s) || (s === loading && steps.some((o) => o.simulator))));
@@ -5504,8 +5496,7 @@ async function runProfile(browser, name, base, say, report, share) {
     chosenSteps.has(step.id) ||
     (step.id === "chargement" && STEPS.some((s) => s.simulator && s.id !== "chargement" && chosenSteps.has(s.id)));
   const planned = STEPS.filter((step) => (!step.photo || withPhoto) && (!step.only || step.only.includes(name)) && wanted(step));
-  // Le groupe d'indice share.count, s'il existe, est celui des étapes jouées seules.
-  const played = shareSteps(planned, share.count, share.alone)[share.index] ?? [];
+  const played = shareSteps(planned, share.count)[share.index];
   const bilan = [];
   // Plus de navigateurs que d'étapes : celui-ci n'a rien à jouer ; le premier écrit toujours son bilan.
   if (!played.length && share.index > 0) {
@@ -5516,8 +5507,7 @@ async function runProfile(browser, name, base, say, report, share) {
   for (const id of share.index === 0 ? (chosenSteps ?? []) : []) {
     if (!known.has(id)) check(`étape inconnue : ${id}`, false, `étapes : ${[...known].join(", ")}`);
   }
-  const who = share.index < share.count ? `navigateur ${share.index + 1}/${share.count}` : "seule, après les autres";
-  const tag = share.count > 1 ? ` [${who}]` : "";
+  const tag = share.count > 1 ? ` [navigateur ${share.index + 1}/${share.count}]` : "";
   let written = 0;
   const flush = (header) => {
     say(header);
@@ -5607,19 +5597,17 @@ async function runProfile(browser, name, base, say, report, share) {
  */
 async function playProfile(browsers, name, base, say, report) {
   const started = Date.now();
-  const alone = onGithub ? ALONE_ON_GITHUB : [];
-  const play = (browser, index) =>
-    runProfile(browser, name, base, say, report, { index, count: browsers.length, alone }).catch((error) => {
-      // Une exception hors des étapes (contexte impossible à créer, par exemple) : le profil est compté en échec, ses
-      // contrôles déjà écrits le restent.
-      const part = index < browsers.length ? `navigateur ${index + 1}/${browsers.length}` : "étapes jouées seules";
-      const who = browsers.length > 1 ? `, ${part}` : "";
-      report({ label: `profil ${name}${who} : déroulement`, ok: false, detail: String(error).split("\n").slice(0, 10).join(" ⏎ ") });
-      return null;
-    });
-  const results = await Promise.all(browsers.map(play));
-  // Les étapes jouées seules, dans le premier navigateur, quand les autres ne jouent plus.
-  if (alone.length && browsers.length > 1) results.push(await play(browsers[0], browsers.length));
+  const results = await Promise.all(
+    browsers.map((browser, index) =>
+      runProfile(browser, name, base, say, report, { index, count: browsers.length }).catch((error) => {
+        // Une exception hors des étapes (contexte impossible à créer, par exemple) : le profil est compté en échec, ses
+        // contrôles déjà écrits le restent.
+        const who = browsers.length > 1 ? `, navigateur ${index + 1}/${browsers.length}` : "";
+        report({ label: `profil ${name}${who} : déroulement`, ok: false, detail: String(error).split("\n").slice(0, 10).join(" ⏎ ") });
+        return null;
+      }),
+    ),
+  );
   const done = results.filter(Boolean);
   const planned = done[0]?.planned ?? [];
   const order = planned.map((step) => step.id);
@@ -5669,9 +5657,8 @@ async function playProfile(browsers, name, base, say, report) {
   for (const name of profileNames) {
     console.log(`\n== ${name}`);
     // Navigateurs lancés au premier profil ; un navigateur fermé ou tué pendant le profil d'avant est relancé.
-    const count = browserCountFor(name);
-    for (let i = 0; i < count; i++) if (!browsers[i]?.isConnected()) browsers[i] = await launch();
-    await playProfile(browsers.slice(0, count), name, base, say, (c) => report(c, name));
+    for (let i = 0; i < browserCount; i++) if (!browsers[i]?.isConnected()) browsers[i] = await launch();
+    await playProfile(browsers, name, base, say, (c) => report(c, name));
   }
   await Promise.all(browsers.map((browser) => browser.close().catch(() => undefined)));
   server.close();
