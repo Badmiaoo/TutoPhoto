@@ -14,16 +14,14 @@ Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré
 
 ## [1.7.0] - 2026-12-29
 
-En AF zone complète, un sujet que tu touches sans visage détecté garde la mise au point quand un visage passe ailleurs dans le cadre, et l'aide de la fenêtre « Mise au point » dit pourquoi la mise au point change quand tu ne touches rien : un visage passe avant le reste (issue #284).
+En AF zone complète, si aucun visage n'est détecté quand tu touches un sujet, il garde la mise au point quand un visage passe ensuite ailleurs dans le cadre, et l'aide de la fenêtre « Mise au point » dit pourquoi la mise au point change quand tu ne touches rien : un visage passe avant le reste (issue #284).
 
 ### Modifié
 
-- AF zone complète : l'endroit touché sans visage détecté est gardé comme un lieu de la scène tant qu'il est dans la zone couverte par l'autofocus. Le visage du sujet touché (à moins de 0,5 m, seuil choisi pour TutoPhoto) le reprend. L'endroit est oublié au toucher suivant, au changement de mode, de zone ou de sujet à détecter, et au retour au départ.
+- AF zone complète : l'endroit touché quand aucun visage n'est détecté est gardé comme un lieu de la scène tant qu'il est dans la zone couverte par l'autofocus. Le visage du sujet touché (à moins de 0,5 m, seuil choisi pour TutoPhoto) le reprend. L'endroit est oublié au toucher suivant, au changement de mode, de zone ou de sujet à détecter, et au retour au départ.
 - Aide « Mise au point » (noms Canon, Nikon et Sony), fiche MAP-07 et modèle physique : la règle, et ce qu'elle approxime.
 
-### Corrigé
-
-- Un toucher fait pendant une lecture de l'autofocus n'est plus pris avec le point d'avant ce toucher.
+- Un toucher fait avec une autre zone AF n'est plus repris quand tu passes ensuite en AF zone complète.
 
 ### Ajouté
 

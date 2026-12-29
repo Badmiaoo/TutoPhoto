@@ -104,6 +104,8 @@ export class Autofocus {
   private memory: AutoMemory = NO_MEMORY;
   /** A touch no reading has seen yet. */
   private pendingTouch = false;
+  /** The place touched is to be dropped by the next reading that gets its image. */
+  private pendingForget = false;
   private wasAuto = false;
   private focusTarget: HeldTarget | null = null;
 
@@ -255,11 +257,12 @@ export class Autofocus {
     });
   }
 
-  /** The place touched is no longer focused, after the readings under way; what the viewfinder shows stays. */
+  /**
+   * The place touched is no longer focused; what the viewfinder shows stays. Applied by the next reading before it
+   * chooses, not queued after the readings under way: queued, it would drop the place of a touch made after this call.
+   */
   forgetPlace(): void {
-    void this.readings.inTurn(() => {
-      this.memory = { ...this.memory, place: null };
-    });
+    this.pendingForget = true;
   }
 
   /** Fin des mesures en cours (avant le déclenchement). */
@@ -323,6 +326,10 @@ export class Autofocus {
     const viewMatrix = this.camera.getViewMatrix().clone();
     const size = this.depthMap().getSize();
     if (!size.width || !size.height) return null;
+    if (this.pendingForget) {
+      this.pendingForget = false;
+      this.memory = { ...this.memory, place: null };
+    }
     const area = this.focusArea();
     if (!area.auto || reading === "rest") {
       this.wasAuto = false;
