@@ -129,6 +129,8 @@
 //   du cadre, et « Revenir au viseur » et « Enregistrer la photo » sont visibles sans le faire défiler ; à
 //   320 × 568 px (iPhone SE émulé), la vue de dessus dépliée reste dans le viseur, et un toucher de son bouton, que
 //   l'en-tête ne couvre pas, la replie (issue #285) ;
+//   at 527 × 1035 px, a phone with a small display size setting (issue #452): a header without subtitle, two columns
+//   of dials, and the review screen over the whole window, the photo as wide as it;
 //   sur un petit téléphone tenu à l'horizontale (568 × 320 et 640 × 360 px), les mêmes dix gestes, le cadre horizontal,
 //   le viseur plus large que le panneau et le déclencheur entier à l'écran (issue #287) ;
 //   à chacune des sept tailles où ces gestes sont joués, la bande « Calcul de la photo… » tient dans la fenêtre et ne couvre
@@ -1884,7 +1886,8 @@ async function checkPhoneLayout(browser, base, check) {
       }
     });
   };
-  const review = async (label) => {
+  // `fullWidth`: the photo must take the whole width of the window, beyond that of the viewfinder frame.
+  const review = async (label, fullWidth = false) => {
     const before = await page.evaluate(layoutState);
     await page.evaluate(readBand, true);
     await page.evaluate(() => document.getElementById("shutter-button").click());
@@ -1896,11 +1899,11 @@ async function checkPhoneLayout(browser, base, check) {
       const visible = (b) => b.top >= 0 && b.bottom <= innerHeight && b.left >= 0 && b.right <= innerWidth;
       const review = box("review");
       const image = box("review-image");
-      return { width: image.width, height: image.height, covers: review.top <= 0.5 && review.bottom >= innerHeight - 0.5 && review.left <= 0.5 && review.right >= innerWidth - 0.5, back: visible(box("review-back")), save: visible(box("review-save")) };
+      return { windowWidth: innerWidth, width: image.width, height: image.height, covers: review.top <= 0.5 && review.bottom >= innerHeight - 0.5 && review.left <= 0.5 && review.right >= innerWidth - 0.5, back: visible(box("review-back")), save: visible(box("review-save")) };
     });
     check(
-      `${label} : écran de revue sur tout l'écran, photo d'au moins 90 % de la largeur du cadre, « Revenir au viseur » et « Enregistrer la photo » visibles (INT-17)`,
-      r.covers && r.width >= 0.9 * before.frameW && r.back && r.save,
+      `${label} : écran de revue sur tout l'écran, photo ${fullWidth ? "sur toute la largeur de la fenêtre" : "d'au moins 90 % de la largeur du cadre"}, « Revenir au viseur » et « Enregistrer la photo » visibles (INT-17)`,
+      r.covers && r.width >= (fullWidth ? r.windowWidth - 1 : 0.9 * before.frameW) && r.back && r.save,
       `photo de ${Math.round(r.width)} × ${Math.round(r.height)} px, cadre du viseur de ${before.frame} px ; ${r.covers ? "tout l'écran" : "pas tout l'écran"} ; « Revenir au viseur » ${r.back ? "visible" : "hors de l'écran"}, « Enregistrer la photo » ${r.save ? "visible" : "hors de l'écran"}`,
     );
     await page.evaluate(() => document.getElementById("review-back").click());
@@ -2010,6 +2013,21 @@ async function checkPhoneLayout(browser, base, check) {
       dialogs.map((d) => `${d.id} : ${d.taller ? "plus haute que l'écran" : "tient dans l'écran"}, « Fermer » ${d.closeVisible ? "visible" : "caché"}, rouverte à ${Math.round(d.reopened)} px, ${d.closedByBackdrop ? "fermée" : "pas fermée"} par un toucher sur le fond, ${d.keptOpen ? "ouverte" : "fermée"} après un appui relâché sur le fond`).join(" ; "),
     );
     await review("droit (320 × 664)");
+    // A phone with a small display size setting is wider than 520 px (a Pixel 8 Pro: about 527 px), where it had the
+    // header and the review screen of a tablet (issue #452).
+    await page.setViewportSize({ width: 527, height: 1035 });
+    await framePlaced(page);
+    const wide = await page.evaluate(() => ({
+      subtitle: getComputedStyle(document.querySelector(".subtitle")).display,
+      header: document.getElementById("header").getBoundingClientRect().height,
+      dials: getComputedStyle(document.querySelector(".dials")).gridTemplateColumns.split(" ").length,
+    }));
+    check(
+      "droit (527 × 1035) : en-tête sans sous-titre et molettes sur deux colonnes, comme sur un téléphone (issue #452)",
+      wide.subtitle === "none" && wide.dials === 2,
+      `en-tête de ${Math.round(wide.header)} px de haut, sous-titre ${wide.subtitle === "none" ? "masqué" : "affiché"}, molettes sur ${wide.dials} colonnes`,
+    );
+    await review("droit (527 × 1035)", true);
     // Vue de dessus dépliée à 320 × 568 px (iPhone SE émulé, issue #285) : son bouton passait sous l'en-tête, qui prenait
     // les touchers. Le toucher n'est fait que si le bouton est au point visé : il suivrait sinon un lien de l'en-tête.
     await page.setViewportSize({ width: 320, height: 568 });
