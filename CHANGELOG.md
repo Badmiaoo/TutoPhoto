@@ -12,7 +12,7 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
-## [1.4.1] - 2026-12-29
+## [1.4.2] - 2026-12-29
 
 La fiche OPT-12 dit maintenant sous quel angle un filtre polarisant atténue le mieux les reflets : quand le regard fait environ 30 à 40° avec l'eau ou la vitre (Wikipedia, source secondaire), et moins de face ; pour l'eau, l'article de David Brewster de 1815 (source primaire) donne environ 37°. Les autres points de l'issue #330 étaient déjà réglés ou sont hors du périmètre. Le simulateur ne change pas.
 
@@ -28,6 +28,18 @@ La fiche OPT-12 dit maintenant sous quel angle un filtre polarisant atténue le 
 ### Retiré
 
 - Les `todo` de MES-04, d'OPT-12 et du domaine MVT, réglés ; la source `cic-compact-dslr`, qu'aucune fiche ne citait plus.
+
+## [1.4.1] - 2026-12-29
+
+La fiche MVT-02 dit maintenant, point par point, ce que le bougé de la main tient de la norme de la CIPA et ce qui est une approximation de TutoPhoto. Aucune photo et aucun texte du simulateur ne changent.
+
+### Modifié
+
+- Fiche MVT-02 : la norme compte la masse avec l'objectif (EOS R50 : environ 645 g avec le zoom 55-210 mm, 505 g avec le 18-45 mm) ; les approximations sont listées ; les parts de photos floues sont dites dépendre d'un choix sans source.
+- Source `cipa-dc-x011-2024`, spécification du bougé et modèle physique : ce que la relecture du brouillon donne, et ce qui reste inconnu (manière de compter l'angle d'une pose, lacet et tangage séparés).
+- Décision de Julien du 29 décembre 2026 : courbe actuelle, écran inchangé, pas de stabilisation (`docs/historique.md`) ; le choix correspondant sort de ce qui l'attend (`docs/STATE.md`).
+
+Vérifié : contrôles du référentiel et des pages ; chaque point de l'issue 338 retrouvé sur la page MVT-02 construite.
 
 ## [1.4.0] - 2026-12-28
 
@@ -6747,6 +6759,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.4.2]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.4.1...v1.4.2
 [1.4.1]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.4.0...v1.4.1
 [1.4.0]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.3.15...v1.4.0
 [1.3.15]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.3.14...v1.3.15

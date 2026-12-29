@@ -37,7 +37,6 @@ Avant cette file, les issues ouvertes, `quick-win` d'abord, la plus ancienne en 
 - Les choix de Claude du 5 au 12 décembre 2026, que tu n'as pas relus : `git show e3ed4f6:docs/propositions.md` ; tu peux revenir sur chacun.
 - Les décisions que `docs/camera-physique.md` et `docs/contenus.md` disent en attente : D15, D16, D22, D25, D27, D32.
 - Choix de la version 1.1.0 (bougé de la main, MVT-02 ; `docs/specifications/bouge-main.md`), faits par Claude le 12 décembre 2026 : tu les confirmes ou tu les annules.
-  1. Pas de stabilisation : l'objectif virtuel n'en a pas, son gain pour l'EOS R50 n'est pas sourcé ; MVT-04 et BOI-15 restent sans section « Simulateur ».
   2. Cette version fait le bougé des photos, la case « Sur trépied », la légende et la ligne du bulletin ; le critère « Photo sans bougé » des défis est venu à la version 1.4.0 ; la ligne de l'indicateur d'équilibre viendra dans une version suivante.
   3. La rotation de chaque rendu est mise dans la projection gelée de la photo (équivalente à une rotation de l'appareil autour de la pupille), plutôt que dans `rotationQuaternion` : l'orientation du viseur n'est jamais touchée.
   4. Défi SIT-28 au retardateur : l'appareil est laissé posé pendant le compte, la photo est prise sans bougé.
