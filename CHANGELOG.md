@@ -12,6 +12,20 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.6.3] - 2026-12-29
+
+En AF One-Shot et en AF zone complète, le repère reste maintenant sur l'endroit mis au point quand tu recadres, te déplaces ou changes de focale : avant, il restait au même endroit du viseur et quittait le sujet, et l'indicateur d'équilibre mesurait sous lui (issue #282). C'est une approximation, que l'aide de la fenêtre « Mise au point » dit ; la distance, elle, ne change pas.
+
+### Corrigé
+
+- `app/src/camera/heldTarget.ts`, `app/src/camera/autofocus.ts`, `app/src/ui/shutter.ts` : ce sur quoi la zone automatique a fait le point est gardé à sa place dans la scène ; le repère le suit sur le viseur, se masque hors du cadre ou derrière l'appareil, et le bruit, la profondeur lue et le point visé de la photo se lisent à cet endroit.
+- `app/src/ui/balance.ts` : la ligne de la vitesse ne nomme plus le chien ou le promeneur suivi quand il est sorti du cadre.
+
+### Ajouté
+
+- Aide « Mise au point », aux trois noms, et fiche MAP-09 : ce que fait le repère quand on recadre.
+- Tests rapides de la place gardée.
+
 ## [1.6.2] - 2026-12-29
 
 « Tout remettre au départ », touché pendant le compte du retardateur, l'arrête maintenant, sans photo : avant, il répondait « C'est fait : tout est revenu au départ. », et la photo partait quand même (issue #446). Dans le défi SIT-28, le bouton « Boîtier simulé » est grisé dès le départ du compte : rien à l'écran ne l'arrête, et la fiche le dit.
@@ -6878,6 +6892,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.6.3]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.6.2...v1.6.3
 [1.6.2]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.6.1...v1.6.2
 [1.6.1]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.6.0...v1.6.1
 [1.6.0]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.5.5...v1.6.0

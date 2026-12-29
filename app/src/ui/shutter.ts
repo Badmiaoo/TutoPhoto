@@ -303,6 +303,11 @@ export class Shutter {
     el.reviewImage.addEventListener("click", (e) => void this.magnify(e));
     panel.onViewChange(() => this.placeMarker());
     autofocus.onChange(() => this.placeMarker());
+    // The target of the automatic area is a place in the scene: the marker follows the camera as it turns or moves (issue
+    // #282). Not while a photo is computed: its renders move the camera, and restoreView places the marker afterwards.
+    camera.onViewMatrixChangedObservable.add(() => {
+      if (panel.isEnabled()) this.placeMarker();
+    });
     this.applyTexts();
     requestAnimationFrame(() => this.placeMarker());
   }
@@ -350,9 +355,11 @@ export class Shutter {
     const area = this.panel.focusArea();
     const target = area.auto ? this.autofocus.target() : null;
     if (area.auto) {
-      const point = target?.point ?? area.point;
-      // The target can leave the view after a change of focal length or in the magnifier.
-      this.el.marker.hidden = !isWithin(point, area.auto.frame);
+      const point = target ? target.point : area.point;
+      // The target leaves the view as the camera turns or moves, after a change of focal length or in the magnifier; behind
+      // the camera it has no place on the canvas.
+      this.el.marker.hidden = !point || !isWithin(point, area.auto.frame);
+      if (!point) return;
       style.left = `${point.x * 100}%`;
       style.top = `${point.y * 100}%`;
       const side = target && target.size > 0 ? target.size : 0;
@@ -602,7 +609,7 @@ export class Shutter {
         // zone automatique, là où le viseur en montre le repère, sinon point de mise au point (version 0.4.20).
         // Out of the frame, the target is not in the photo: the focus point is measured instead.
         const focused = areaMode === "auto" ? this.autofocus.target() : null;
-        const aimed = focused ? this.panel.canvasToFrame(focused.point) : null;
+        const aimed = focused?.point ? this.panel.canvasToFrame(focused.point) : null;
         const request: PhotoRequest = {
           body: settings.body,
           focalMm: settings.focalMm,
