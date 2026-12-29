@@ -18,7 +18,7 @@ En AF zone complète, si aucun visage n'est détecté quand tu touches un sujet,
 
 ### Modifié
 
-- AF zone complète : l'endroit touché quand aucun visage n'est détecté est gardé comme un lieu de la scène tant qu'il est dans la zone couverte par l'autofocus. Le visage du sujet touché (à moins de 0,5 m, seuil choisi pour TutoPhoto) le reprend. L'endroit est oublié au toucher suivant, au changement de mode, de zone ou de sujet à détecter, et au retour au départ.
+- AF zone complète : l'endroit touché quand aucun visage n'est détecté est gardé comme un lieu de la scène tant qu'il est dans la zone couverte par l'autofocus. Un visage détecté à moins de 0,5 m de l'endroit (seuil choisi pour TutoPhoto), en principe celui du sujet touché, le reprend. L'endroit est oublié au toucher suivant, au changement de mode, de zone ou de sujet à détecter, et au retour au départ.
 - Aide « Mise au point » (noms Canon, Nikon et Sony), fiche MAP-07 et modèle physique : la règle, et ce qu'elle approxime.
 
 - Un toucher fait avec une autre zone AF n'est plus repris quand tu passes ensuite en AF zone complète.
