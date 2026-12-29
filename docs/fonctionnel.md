@@ -9,7 +9,7 @@ L'accueil (https://badmiaoo.github.io/TutoPhoto/) a trois entrées :
 - **Je m'entraîne** : le simulateur, qui télécharge la scène 3D (36 Mio), et un bouton « Télécharger les ressources du simulateur » qui mesure le réseau.
 - **J'apprends** : 173 fiches de notions, rangées par domaine. Une fiche a une explication et un exercice, sourcés ; une section « Simulateur » quand le simulateur aide.
 
-Toutes les fiches portent « en relecture » : aucune n'est encore relue par Julien. Le pied de l'accueil donne la version du site.
+Aucune fiche n'est encore relue par Julien : chacune dit « pas encore relue » sous son titre, et l'accueil la marque « en relecture ». Sur téléphone, le bouton d'une fiche (« Jouer le défi », « Faire l'activité » ou « Ouvrir le simulateur ») reste visible en bas de l'écran. Le pied de l'accueil donne la version du site.
 
 ## Simulateur
 

@@ -58,6 +58,8 @@ const PAIRS: [string, string, number][] = [
   ["--bordure", "--surface", 3],
   ["--selection", "--fond", 3],
   ["--selection", "--surface", 3],
+  // The fiche's action on its graphite bar, at the bottom of a phone.
+  ["--jaune", "--graphite", 3],
 ];
 
 for (const [name, theme] of Object.entries(THEMES)) {
@@ -83,6 +85,14 @@ test("yellow is only a fill, under --sur-jaune, in the three style readers", () 
       assert.match(rule, /[^-]color: var\(--sur-jaune\)/, `${path}: text on yellow in ${rule}`);
     }
     assert.doesNotMatch(read(path), /#ffc21a/i, `${path}: the yellow is taken from design.css`);
+  }
+});
+
+test("the handle of LUM-02's sliders, yellow ringed in ink, stands out from the page in every theme", () => {
+  for (const [name, theme] of Object.entries(THEMES)) {
+    const fill = ratio(colour(theme, "--jaune"), colour(theme, "--fond"));
+    const ring = ratio(colour(theme, "--sur-jaune"), colour(theme, "--fond"));
+    assert.ok(Math.max(fill, ring) >= 3, `${name}: fill ${fill.toFixed(2)}, ring ${ring.toFixed(2)}`);
   }
 });
 

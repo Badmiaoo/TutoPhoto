@@ -72,7 +72,7 @@ Règle écrite à la version 0.4.3, d'après les constats FEX-18 et FMA-09 de l'
 
 Décisions de Julien du 11 novembre 2026, version 0.3.46, en français seul depuis la version 0.3.60 :
 - chaque fiche est publiée sur le site, sous `fiches/` (`fiches/EXP-04.html`), avec un lien depuis l'accueil. Jusqu'à la version 0.3.59, les fiches étaient sous `fiches/fr/` et `fiches/en/` : ces adresses n'existent plus ;
-- tant qu'elle n'est pas relue, une fiche porte le bandeau « Fiche en cours de relecture », et l'accueil la marque « en relecture ». Une fiche est relue quand elle figure dans `data/relecture.yaml`, contrôlé par `scripts/validate.py` ;
+- tant qu'elle n'est pas relue, une fiche dit « pas encore relue » après son code, sous son titre (par exemple « SIT-01 · pas encore relue »), et l'accueil la marque « en relecture ». Une fiche est relue quand elle figure dans `data/relecture.yaml`, contrôlé par `scripts/validate.py` ;
 - `app/scripts/build-pages.mjs` convertit les fiches. Il ne reconnaît que :
   - un titre de niveau 1, `# ID · Titre`, sur la première ligne qui n'est pas blanche ;
   - les sections de niveau 2 des tableaux ci-dessus ;

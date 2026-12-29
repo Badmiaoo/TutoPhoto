@@ -1228,16 +1228,25 @@ body:has(> main > .review[hidden]):has(> main > .progress:not([hidden])) .focus-
   margin: 1rem 0 0.25rem;
 }
 
-.fiche-body .code {
+/* The fiche's code and, until it is proofread, the mention that it is not yet: under the title. */
+.fiche-body .ref {
+  margin-top: -0.5rem;
   color: var(--discret);
-  margin-right: 0.4rem;
+  font-size: var(--taille-note);
 }
 
-.fiche-body .banner {
-  padding: 0.5rem 0.7rem;
-  border: 1px solid var(--ligne);
-  border-radius: var(--rayon);
-  font-size: 0.9rem;
+.fiche-body ul {
+  padding: 0;
+  list-style: none;
+}
+
+.fiche-body li {
+  padding: var(--espace-3) 0;
+  border-top: 1px solid var(--ligne);
+}
+
+.fiche-body li + li {
+  margin-top: 0;
 }
 
 .fiche-body a {
