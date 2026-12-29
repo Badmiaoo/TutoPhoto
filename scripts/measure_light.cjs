@@ -4,7 +4,8 @@
 // Usage:
 //   node scripts/measure_light.cjs <built site> <result.json> [--series a,b] [--times 2,8,15.5] [--captures <dir>]
 // Series: depart, mes06, mes07, mes07-black, exp09, exp10, exp11, exp12, boi03, mes08, mvt12, exp01, step (all by
-// default). The series "step" (1/100 s and 1/50 s) is taken at 15.5 s only.
+// default). mes06, mes07 and exp11 are taken at five instants (2, 5, 8, 12 and 15.5 s), as their fiches say, and the
+// series "step" (1/100 s and 1/50 s) at 15.5 s only: --times does not change these.
 // Prerequisites: Playwright and its Chromium, installed outside the repository, as for scripts/test_app.cjs.
 //
 // Method, as scripts/compare_builds.cjs: 1280 × 800, density 1, performance.now frozen (the scene clock only moves when
@@ -47,6 +48,8 @@ const SHUTTER = { "2 s": -23, "1/25 s": -6, "1/50 s": -3, "1/80 s": -1, "1/100 s
 const ISO = { 100: 0, 200: 3, 500: 7, 1600: 12, 3200: 15, 6400: 18 };
 const FOCALS = [18, 24, 28, 35, 50, 70, 85, 105, 135, 200];
 const TIMES = [2, 8, 15.5];
+// The fiches that quote a range over five instants of the scene (MES-06, MES-07, EXP-11).
+const FIVE_TIMES = [2, 5, 8, 12, 15.5];
 
 // Focus points, in fractions of the frame.
 const CENTRE = [0.5, 0.5];
@@ -77,10 +80,12 @@ const SERIES = {
   // MES-06 and MES-07 say "Av at f/8" and nothing of ISO: ISO auto stays on, its default.
   mes06: {
     fiche: "MES-06",
+    times: FIVE_TIMES,
     shots: [0, -6, 6].map((thirds) => shot(ev(thirds), av(thirds, { autoIso: true }))),
   },
   mes07: {
     fiche: "MES-07",
+    times: FIVE_TIMES,
     shots: [0, -1, -2, -3, -4, -5, -6, 1, 2, 3, 4, 5, 6].map(mes07),
     // Goes on up while nothing has clipped.
     extend: { up: mes07, from: 7, to: 15 },
@@ -107,6 +112,7 @@ const SERIES = {
   },
   exp11: {
     fiche: "EXP-11",
+    times: FIVE_TIMES,
     shots: ["f/22", "f/16", "f/11", "f/8", "f/5.6", "f/4"].map((aperture) => shot(aperture, manual({ aperture }))),
   },
   exp12: {
