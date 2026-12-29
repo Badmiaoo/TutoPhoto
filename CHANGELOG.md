@@ -14,15 +14,16 @@ Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré
 
 ## [1.4.2] - 2026-12-29
 
-Les réponses de Julien aux questions en attente sont écrites. Rien ne change sur le site.
+Les réponses de Julien aux questions en attente sont écrites, avec les chiffres de son essai T21, qui ouvre le Sujet 40. Rien ne change sur le site.
 
 ### Modifié
 
 - `docs/historique.md` : les réponses du 29 décembre 2026, dans ses mots, avec leur issue.
 - `docs/STATE.md` : ce qui attend Julien ne garde que ce qui l'attend encore ; la refonte de l'interface y entre (issue #441).
 - `docs/camera-physique.md` et `docs/contenus.md` : D22, D25 et D27 ne sont plus dites en attente.
+- `docs/outillage.md` : la fluidité du viseur sur le téléphone de Julien (essai T21), point de départ du Sujet 40 ; `docs/tests-a-faire-faire.md` : T21 est fait.
 
-Vérifié : contrôles du référentiel ; chaque réponse relue contre le commentaire de son issue.
+Vérifié : contrôles du référentiel ; chaque réponse relue contre le commentaire de son issue ; les chiffres de T21 relus contre les quatre captures.
 
 ## [1.4.1] - 2026-12-29
 
