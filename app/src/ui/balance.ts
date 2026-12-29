@@ -17,9 +17,9 @@
 //   Projection d'un point (X, Y, Z) de la caméra : x = f X / Z ; un sujet de vitesse (vX, vY, vZ) se déplace
 //   de f (vX Z − X vZ) / Z² × t (et de même en y). Sujets en mouvement de la scène : le promeneur et le chien.
 //   Calcul fait par la fonction du bulletin (camera/bulletin.ts, measureThing), aux yeux du sujet (constat
-//   PHY-17, version 0.3.69). Sujet visé : celui que suit la détection, sinon le sujet en mouvement dont la
-//   position au sol (centre du modèle) est à moins de 1 m, à l'horizontale, du point vu sous le repère,
-//   reconstruit à la profondeur lue dans la carte du viseur.
+//   PHY-17, version 0.3.69). Sujet visé : celui que suit la détection tant qu'il est dans le cadre (issue #282),
+//   sinon le sujet en mouvement dont la position au sol (centre du modèle) est à moins de 1 m, à l'horizontale, du
+//   point vu sous le repère, reconstruit à la profondeur lue dans la carte du viseur.
 //   Traînée aussi donnée en pixels de la photo (MVT-01, « traînée mesurée en pixels ») : traînée sur le capteur
 //   × 1500 / grand côté du capteur, la photo faisant 1500 px sur le grand côté du capteur (camera/optics.ts,
 //   PHOTO_LONG_SIDE et sensorMmToPixels).
@@ -170,9 +170,10 @@ export class BalanceIndicator implements Foldable {
       const farText = Number.isFinite(far) ? `${this.decimal(far, 1)} m` : "∞";
       const dofText = `${s.labels.aperture} · ${tr("balanceDof")} ${this.decimal(near, 1)} m – ${farText}`;
 
-      // Point visé : œil ou visage suivi, s'il est encore dans la partie visible du cadre, sinon point de mise au point.
+      // Point visé : là où la zone automatique a fait le point, si cet endroit est dans la partie visible du cadre, sinon
+      // point de mise au point.
       const target = this.autofocus.target();
-      const point = aimedPoint(target && target.point, this.panel.coverageOnCanvas() ?? WHOLE, this.panel.focusOnCanvas());
+      const point = aimedPoint(target?.point ?? null, this.panel.coverageOnCanvas() ?? WHOLE, this.panel.focusOnCanvas());
 
       // En deux temps (relecture du Sujet 9, version 0.3.69) : la zone nette et l'ISO, qui ne dépendent que de
       // l'image du viseur, sont écrits dès sa lecture ; la ligne de la vitesse, qui peut attendre une image de la
@@ -203,11 +204,27 @@ export class BalanceIndicator implements Foldable {
       this.draw(this.lastMotion, noise);
 
       // Vitesse : traînée du sujet visé, à sa position (ses yeux, comme le bulletin), par la fonction du bulletin.
-      // Sujet visé : celui que suit la détection s'il bouge ; sinon le sujet en mouvement proche du point vu sous le
-      // repère, reconstruit à la profondeur lue dans la carte du viseur (constat PHY-17), à la distance de mise au
-      // point si la lecture échoue. La carte n'est lue que dans ce second cas.
+      // Sujet visé : celui que suit la détection s'il bouge et s'il est dans le cadre, comme le bulletin (issue #282) ;
+      // sinon le sujet en mouvement proche du point vu sous le repère, reconstruit à la profondeur lue dans la carte du
+      // viseur (constat PHY-17), à la distance de mise au point si la lecture échoue. La carte n'est lue que dans ce
+      // second cas.
       const movers = this.time.movers();
-      let mover = target?.id ? movers.find((mv) => mv.id === target.id) : undefined;
+      const measureOf = (mv: (typeof movers)[number]) =>
+        measureThing(
+          { id: mv.id, points: judgedPoints(this.subjects, mv.id, mv.position), velocity: mv.velocity },
+          {
+            view: this.camera.getViewMatrix(),
+            focalMm: f,
+            aperture: N,
+            shutterSeconds: tSec,
+            focusDistance: S1,
+            sensorWidthMm: body.sensorWidthMm,
+            sensorHeightMm: body.sensorHeightMm,
+            portrait: s.frame.portrait,
+          },
+        );
+      const followed = target?.id ? movers.find((mv) => mv.id === target.id) : undefined;
+      let mover = followed && measureOf(followed).inFrame ? followed : undefined;
       if (!mover) {
         const seen = (await this.autofocus.depthUnder(point)) ?? S1;
         if (!this.panel.isEnabled()) return;
@@ -223,7 +240,6 @@ export class BalanceIndicator implements Foldable {
           }
         }
       }
-      const view = this.camera.getViewMatrix();
       const shake = expectedShake(
         this.hold(),
         tSec,
@@ -240,19 +256,7 @@ export class BalanceIndicator implements Foldable {
       let motionText: string;
       const shutterText = `${s.labels.shutter} · ${shake.text}`;
       if (mover) {
-        const measure = measureThing(
-          { id: mover.id, points: judgedPoints(this.subjects, mover.id, mover.position), velocity: mover.velocity },
-          {
-            view,
-            focalMm: f,
-            aperture: N,
-            shutterSeconds: tSec,
-            focusDistance: S1,
-            sensorWidthMm: body.sensorWidthMm,
-            sensorHeightMm: body.sensorHeightMm,
-            portrait: s.frame.portrait,
-          },
-        );
+        const measure = measureOf(mover);
         const ratio = measure.trailMm / blurLimit;
         // Nom court que la scène donne au sujet visé (« chien », « promeneur »), ou son identifiant s'il n'en a pas.
         const short = this.names[mover.id]?.balance;

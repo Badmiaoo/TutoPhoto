@@ -12,6 +12,21 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.6.4] - 2026-12-29
+
+En AF One-Shot et en AF zone complète, le repère reste maintenant sur l'endroit mis au point quand tu recadres ou te déplaces : avant, il restait au même endroit du viseur et quittait le sujet, et l'indicateur d'équilibre mesurait sous lui (issue #282). C'est une approximation, que l'aide de la fenêtre « Mise au point » dit ; la distance, elle, ne change pas.
+
+### Corrigé
+
+- `app/src/camera/heldTarget.ts`, `app/src/camera/autofocus.ts`, `app/src/ui/shutter.ts` : ce sur quoi la zone automatique a fait le point est gardé à sa place dans la scène ; le repère le suit sur le viseur, se masque hors du cadre ou derrière l'appareil, et le bruit, la profondeur lue et le point visé de la photo se lisent à cet endroit. En AF Servo, rien ne change entre deux lectures : le repère reste à sa place dans le viseur.
+- `app/src/ui/balance.ts` : la ligne de la vitesse ne nomme plus le chien ou le promeneur suivi quand il est sorti du cadre.
+
+### Ajouté
+
+- Aide « Mise au point », aux trois noms, et fiche MAP-09 : ce que fait le repère quand on recadre.
+- Tests rapides de la place gardée.
+- Routine : étape « repère après un recadrage » (`scripts/test_app.cjs`).
+
 ## [1.6.3] - 2026-12-29
 
 Un téléphone tenu droit a la disposition d'un téléphone jusqu'à 599 px de large, au lieu de 520 : avec un petit réglage de taille d'affichage, l'écran de revue ne couvrait pas tout l'écran. Vérifié en émulation à 527 × 1035 px : écran de revue plein écran, photo de 527 × 789 px au lieu de 357 × 534. La routine joue désormais cette taille. À 520 px et moins, et à 600 px et plus, la feuille de style s'applique comme avant.
@@ -6886,6 +6901,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.6.4]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.6.3...v1.6.4
 [1.6.3]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.6.2...v1.6.3
 [1.6.2]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.6.1...v1.6.2
 [1.6.1]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.6.0...v1.6.1
