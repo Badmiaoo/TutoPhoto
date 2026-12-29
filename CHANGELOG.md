@@ -12,6 +12,16 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.5.6] - 2026-12-29
+
+Dans les fiches et sur l'accueil, un nombre et son unité restent sur la même ligne : une ligne de NET-01 pouvait commencer par « m, » seul (issue #448). Vérifié dans le site construit, sur les 180 fiches, à 448 et 360 px de large : 179 et 200 nombres séparés de leur unité avant, aucun après.
+
+### Corrigé
+
+- `app/src/frenchSpaces.ts` : `pageSpaces` pose aussi, sur le HTML fini des pages, l'espace insécable entre un nombre et son unité, avec la liste d'unités du simulateur. Les liens, le code et les attributs gardent la leur ; dans une citation, seule la sorte d'espace change.
+- Accueil : même chose pour la progression et le bilan du téléchargement.
+- `scripts/test_app.cjs` : l'étape « pages » compte les espaces ordinaires entre un nombre et son unité dans toutes les pages construites.
+
 ## [1.5.5] - 2026-12-29
 
 La routine de test joue les étapes d'un profil dans quatre navigateurs à la fois, au lieu d'un seul, sauf sur GitHub : mêmes étapes et mêmes contrôles, en moins de temps. Rien ne change pour le débutant.
@@ -6839,6 +6849,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.5.6]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.5.5...v1.5.6
 [1.5.5]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.5.4...v1.5.5
 [1.5.4]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.5.3...v1.5.4
 [1.5.3]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.5.2...v1.5.3

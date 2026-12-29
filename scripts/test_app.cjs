@@ -665,14 +665,19 @@ function checkLinks(root) {
 }
 
 /**
- * Espaces ordinaires avant « : », « ; », « ? », « ! » ou dans des guillemets, dans le texte et les attributs lus de chaque
- * page construite (issue #296) : une ligne pourrait y commencer par la ponctuation.
+ * Ordinary spaces before « : », « ; », « ? », « ! » or inside guillemets, in the text and the attributes read of each built
+ * page (issue #296), and between a number and its unit in its text, links and code left out (issue #448): a line could
+ * start with the punctuation or with the unit.
  */
 async function checkSpaces(page, base, check) {
   const urls = htmlPages(dist).map((file) => path.relative(dist, file).split(path.sep).join("/"));
   await page.goto(`${base}/`);
   const read = await page.evaluate(async (list) => {
     const left = [];
+    const units = [];
+    // Written apart from the conversion (app/src/frenchSpaces.ts), on purpose, as in checkGroups.
+    const unit = /\d (?:[mcµ]?m|px|m?s|(?:d['’])?IL|Mio|vps|%)(?![\p{L}\p{N}'’])/gu;
+    let kept = 0;
     let pages = 0;
     for (const url of list) {
       const response = await fetch(url);
@@ -689,13 +694,22 @@ async function checkSpaces(page, base, check) {
           if (!/[\u00a0\u202f]/.test(m[0])) left.push(`${url} « ${text.slice(Math.max(0, m.index - 20), m.index + 10).trim()} »`);
         }
       }
+      doc.querySelectorAll("a, code").forEach((node) => node.replaceWith("\u2026"));
+      const body = doc.body.textContent;
+      for (const m of body.matchAll(unit)) units.push(`${url} « ${body.slice(Math.max(0, m.index - 20), m.index + 10).trim()} »`);
+      kept += (body.match(/\d\u00a0(?:mm|m|s|IL|%)/g) ?? []).length;
     }
-    return { pages, count: left.length, first: left.slice(0, 5) };
+    return { pages, count: left.length, first: left.slice(0, 5), units: units.length, firstUnits: units.slice(0, 5), kept };
   }, urls);
   check(
     "espaces de la ponctuation, toutes les pages",
     read.pages === urls.length && read.pages > 0 && read.count === 0,
     `${read.pages} page(s) lue(s) sur ${urls.length}, ${read.count} espace(s) ordinaire(s)${read.count ? ` : ${read.first.join(" ; ")}` : ""}`,
+  );
+  check(
+    "un nombre et son unité, toutes les pages, hors liens et code (issue #448)",
+    read.pages === urls.length && read.kept > 0 && read.units === 0,
+    `${read.units} espace(s) ordinaire(s), ${read.kept} insécable(s)${read.units ? ` : ${read.firstUnits.join(" ; ")}` : ""}`,
   );
 }
 
@@ -746,7 +760,7 @@ async function checkPages(page, base, name, check) {
     .catch(() => ({ text: "", value: 0, errors: -1 }));
   check(
     "accueil : téléchargement des ressources du simulateur",
-    /^Téléchargé\u00a0: \d+,\d Mio en .*, débit moyen \d+,\d Mbit\/s\./.test(prefetch.text) && prefetch.value === 100 && prefetch.errors === 0,
+    /^Téléchargé\u00a0: \d+,\d\u00a0Mio en .*, débit moyen \d+,\d Mbit\/s\./.test(prefetch.text) && prefetch.value === 100 && prefetch.errors === 0,
     `${prefetch.text.slice(0, 90)} ; barre ${Math.round(prefetch.value)} % ; ${prefetch.errors} échec(s)`,
   );
   if (outDir) await page.screenshot({ path: path.join(outDir, `${name}-accueil.png`), fullPage: true });

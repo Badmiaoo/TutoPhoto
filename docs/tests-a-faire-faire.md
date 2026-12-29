@@ -40,7 +40,7 @@ Le 29 décembre 2026, version 1.4.2, à la demande de Julien : Pixel 8 Pro émul
 | T8 | Six photos pendant le passage du chien : « œil », vers 9 m, sur les deux du premier passage ; « sujet le plus proche » sur les quatre autres, où sa tête n'est pas visible en entier. | Fait. |
 | T9 | EXP-06, trois points du sol, rapport signal sur bruit : 68 à 71 à ISO 320 ; 60 à 62 à ISO 6400, soit 12 % de moins environ ; 15 à 18 à f/9 et 1/4000 s, soit 3,9 à 4,5 fois moins qu'à ISO 320. | Fait : la fiche annonce « change peu », puis environ 4,5. |
 | T10 | MAP-05, couché, 35 mm : au même endroit, sous les pieds, 6,7 m en « 1 collimateur AF » et 5,9 m en « Élargir zone AF : autour » (la fiche : 6,6 m et 5,9 m). | Fait. |
-| T15 | Aucune ponctuation seule en début de ligne ; dans une fiche, une unité seule l'est. | Issue #448. |
+| T15 | Aucune ponctuation seule en début de ligne ; dans une fiche, une unité seule l'était. | Corrigé (issue #448). |
 | T16, T20, T34 | Dessin de LUM-02 : « source », « objet » et « mur » lisibles, sans se chevaucher ; pointillés de l'autofocus justes dans les deux zones ; au 70 mm, f/1.4, Sophia et Fabienne en vert, Percy et Dennis non, puis les quatre à f/8. | Faits. |
 | T17 | SIT-05, couché, au 70 mm de la fiche : « manqués : Dennis, Percy » à f/1.4, « réussi » à f/2. Au 85 mm, le visage de Dennis sort du cadre, comme la fiche le dit. | Fait. |
 | T18 | Le grain du bruit se voit dans la loupe à 100 % du viseur et dans celle de la photo, d'aspect proche ; sa force n'est pas mesurée. | Fait. |
