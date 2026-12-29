@@ -25,6 +25,7 @@ En AF One-Shot et en AF zone complète, le repère reste maintenant sur l'endroi
 
 - Aide « Mise au point », aux trois noms, et fiche MAP-09 : ce que fait le repère quand on recadre.
 - Tests rapides de la place gardée.
+- Routine : étape « repère après un recadrage » (`scripts/test_app.cjs`).
 
 ## [1.6.3] - 2026-12-29
 
