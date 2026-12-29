@@ -14,11 +14,12 @@ Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré
 
 ## [1.5.6] - 2026-12-29
 
-« Tout remettre au départ », touché pendant le compte du retardateur, l'arrête maintenant, sans photo : avant, il répondait « C'est fait : tout est revenu au départ. », et la photo partait quand même (issue #446). Dans le défi SIT-28, où le panneau est grisé pendant le compte, il le rend, avec les gestes.
+« Tout remettre au départ », touché pendant le compte du retardateur, l'arrête maintenant, sans photo : avant, il répondait « C'est fait : tout est revenu au départ. », et la photo partait quand même (issue #446). Dans le défi SIT-28, le bouton « Boîtier simulé » est grisé dès le départ du compte : rien à l'écran ne l'arrête, et la fiche le dit.
 
 ### Corrigé
 
 - `app/src/start.ts`, `app/src/ui/shutter.ts` : le compte à rebours, passé dans `app/src/ui/countdown.ts`, peut être arrêté, et la remise au départ l'arrête.
+- Fiche SIT-28 : « rien n'arrête le compte une fois lancé » ne vaut plus que dans ce défi.
 
 ### Ajouté
 
