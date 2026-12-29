@@ -1456,7 +1456,7 @@ body:has(> main > .review[hidden]):has(> main > .progress:not([hidden])) .focus-
    le téléphone droit.
    Le panneau va de 17 à 20rem selon la largeur de la fenêtre, et ses rangées sont resserrées (issue #287) : à 20rem, il
    prenait plus de la moitié d'une fenêtre de 568 × 320 px (iPhone SE émulé), où le cadre était vertical (189 × 283 px)
-   et le déclencheur coupé (de 291 à 329 px) ; le cadre y fait 296 × 198 px et le déclencheur finit à 309 px. Dans une
+   et le déclencheur coupé (de 291 à 329 px) ; le cadre y fait 296 × 198 px et le déclencheur finit à 305 px. Dans une
    fenêtre plus basse, le panneau défile toujours. */
 @media (orientation: landscape) and (max-height: 500px) {
   body {

@@ -18,7 +18,7 @@ Un téléphone tenu droit a la disposition d'un téléphone jusqu'à 599 px de l
 
 ### Corrigé
 
-- Écran de revue, en-tête, sous-titre, molettes et message du viseur : mêmes règles jusqu'à 599 px de large (issue #452). Une fenêtre d'ordinateur de 521 à 599 px les suit aussi.
+- Écran de revue, en-tête, sous-titre, molettes et message du viseur : mêmes règles jusqu'à 599 px de large (issue #452). Une fenêtre d'ordinateur de 521 à 599 px les suit aussi, et un petit téléphone tenu à l'horizontale de cette largeur en prend l'en-tête et le message (à 568 × 320 px, en-tête plus bas de 4 px, cadre inchangé).
 
 ## [1.6.2] - 2026-12-29
 
