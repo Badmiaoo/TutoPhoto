@@ -3701,8 +3701,8 @@ async function runProfile(browser, name, base, say, report) {
       // main levée aux réglages de départ, la ligne du bulletin, la légende, et l'orientation du viseur rendue après la
       // photo ; au 200 mm à 1/8 s (f/22, ISO 100), le flou moyen de 23,3 px, « au-delà » et la fiche MVT-02, une photo
       // nettement moins nette que sur trépied, aux mêmes réglages, au même instant choisi de la scène et à la même mise au
-      // point (issue #356) ; sur trépied, « aucun » ; et, au 50 mm à 1/8 s, le critère « photo sans bougé » du défi
-      // SIT-01, manqué (version 1.4.0).
+      // point (issue #356) ; sur trépied, « aucun » ; dans ces trois cas, la ligne de la vitesse de l'indicateur
+      // d'équilibre ; et, au 50 mm à 1/8 s, le critère « photo sans bougé » du défi SIT-01, manqué (version 1.4.0).
       id: "bouge",
       name: "bougé de la main",
       simulator: true,
@@ -3774,6 +3774,14 @@ async function runProfile(browser, name, base, say, report) {
         await page.waitForTimeout(500);
         const hold = await page.evaluate(() => ({ checked: document.getElementById("top-view-tripod").checked, label: document.getElementById("top-view-tripod-label").textContent }));
         check("bougé : case « Sur trépied » décochée à main levée", !hold.checked && /Sur trépied/.test(hold.label), `${hold.label} : ${hold.checked ? "cochée" : "décochée"}`);
+        // Expected shake in the balance indicator: words, and colour of the shutter vertex. The colour is read with no moving
+        // subject under the marker, whose trail would count too.
+        const expectedShake = async (label, pattern, status) => {
+          const line = await balanceLine("balance-motion", new RegExp(`${pattern.source}sujet visé immobile$`));
+          const vertex = await page.evaluate(() => document.getElementById("balance-shutter").getAttribute("class"));
+          check(`indicateur : bougé attendu, ${label}`, line !== null && vertex === `balance-vertex ${status}`, `${line ?? (await page.evaluate(() => document.getElementById("balance-motion").textContent))} ; sommet : ${vertex}`);
+        };
+        await expectedShake("réglages de départ, sous le seuil de la norme", /^1\/100\u00a0s · bougé attendu au centre\u00a0: 0,7\u00a0px en moyenne, sous le seuil de la norme · /, "ok");
         await page.evaluate(() => window.__tutophotoRoutine.shakeSeed(20261212));
         const before = await pose();
         const start = await shootShake("depart");
@@ -3826,6 +3834,7 @@ async function runProfile(browser, name, base, say, report) {
           window.__tutophotoRoutine.reset(changes);
         }, { ...long, tripod: false });
         await page.waitForTimeout(500);
+        await expectedShake("200 mm à 1/8 s, au-delà du flou acceptable", /^1\/8\u00a0s · bougé attendu au centre\u00a0: 23,3\u00a0px en moyenne, au-delà du flou acceptable · /, "bad");
         await page.evaluate((instant) => {
           const real = performance.now.bind(performance);
           const frozen = real();
@@ -3851,6 +3860,7 @@ async function runProfile(browser, name, base, say, report) {
           /^Flou de bougé\u00a0: aucun, sur trépied/.test(tripod.line) && / · sur trépied · /.test(tripod.caption) && tripod.px === "0",
           `${tripod.line} ; ${tripod.caption.slice(0, 90)}`,
         );
+        await expectedShake("sur trépied, sans jugement", /^1\/8\u00a0s · sur trépied · /, "neutral");
         const percent = (edges) => `${(100 * edges.x).toFixed(3)} et ${(100 * edges.y).toFixed(3)} %`;
         const focusedAt = (caption) => Number(/ (\d+,\d)\sm(?!\p{L})/u.exec(caption)?.[1].replace(",", "."));
         // Témoin du contrôle suivant : sans lui, un mauvais instant ou une mise au point sur le fond passerait pour un défaut
@@ -4237,7 +4247,7 @@ async function runProfile(browser, name, base, say, report) {
         const dogPixels = /\((\d+(?:,\d)?)\u00a0px sur la photo\)/.exec(dogMotion ?? "");
         check(
           "indicateur : traînée du chien évaluée, en pixels",
-          /1\/4000\u00a0s · chien\u00a0: net/.test(dogMotion ?? "") && Boolean(dogPixels) && Number(dogPixels[1].replace(",", ".")) < 1,
+          /1\/4000\u00a0s · sur trépied · chien\u00a0: net/.test(dogMotion ?? "") && Boolean(dogPixels) && Number(dogPixels[1].replace(",", ".")) < 1,
           dogMotion ?? "chien non visé",
         );
         // Issue #311. The dog crosses the frame quickly: One-Shot is chosen in the page as soon as the badge names its eye.

@@ -587,6 +587,7 @@ function startSimulator(engine: Engine): void {
     panel,
     subjects,
     description.names,
+    () => (settings.get("tripod") ? "tripod" : challenges?.current() === "SIT-28" && settings.get("release") === "timer" ? "rested" : "hand"),
     {
       root: element("balance"),
       toggle: element<HTMLButtonElement>("balance-toggle"),
