@@ -43,7 +43,7 @@ const ids: Record<"notions" | "situations", string[]> = { notions: [], situation
 
 before(() => {
   copy = mkdtempSync(join(tmpdir(), "tutophoto-coverage-"));
-  for (const path of ["data", "content", "CHANGELOG.md", "app/scripts", "app/src/ficheId.mjs", "app/src/frenchSpaces.ts", "app/public/scenes/parc/scene.json"]) {
+  for (const path of ["data", "content", "CHANGELOG.md", "app/scripts", "app/src/ficheId.mjs", "app/src/frenchSpaces.ts", "app/src/design.css", "app/public/scenes/parc/scene.json"]) {
     mkdirSync(dirname(join(copy, path)), { recursive: true });
     cpSync(join(ROOT, path), join(copy, path), { recursive: true });
   }

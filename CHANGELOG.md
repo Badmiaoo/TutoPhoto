@@ -12,6 +12,20 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.6.5] - 2026-12-29
+
+Le site prend les couleurs de « la bague », la direction choisie pour la refonte : le simulateur est maintenant sur fond graphite, quel que soit le thème de ton appareil, et les actions principales et les boutons enfoncés sont jaunes. Les écrans et les fonctions sont les mêmes (issue #441, version 1 sur 6).
+
+### Modifié
+
+- Simulateur, accueil, fiches et LUM-02 : les couleurs, les bords et les arrondis viennent d'un seul fichier, `app/src/design.css`, à la place de trois copies.
+- Routine (`scripts/test_app.cjs`) : deux aides, une pour tourner une molette et une pour ouvrir un réglage, à la place des appels directs ; les contrôles sont les mêmes.
+
+### Ajouté
+
+- `docs/design.md` : la direction, les couleurs, les tailles et les espacements.
+- Test rapide des contrastes (`app/tests/designContrast.test.ts`).
+
 ## [1.6.4] - 2026-12-29
 
 En AF One-Shot et en AF zone complète, le repère reste maintenant sur l'endroit mis au point quand tu recadres ou te déplaces : avant, il restait au même endroit du viseur et quittait le sujet, et l'indicateur d'équilibre mesurait sous lui (issue #282). C'est une approximation, que l'aide de la fenêtre « Mise au point » dit ; la distance, elle, ne change pas.
@@ -6901,6 +6915,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.6.5]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.6.4...v1.6.5
 [1.6.4]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.6.3...v1.6.4
 [1.6.3]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.6.2...v1.6.3
 [1.6.2]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.6.1...v1.6.2

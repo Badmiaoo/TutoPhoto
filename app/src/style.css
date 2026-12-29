@@ -1,21 +1,4 @@
-:root {
-  --fond: #f6f6f4;
-  --texte: #1d1d1b;
-  --discret: #5b5b57;
-  --erreur: #9b1c1c;
-  --reussi: #1d6b2a;
-  color-scheme: light dark;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --fond: #161615;
-    --texte: #ececea;
-    --discret: #a4a49f;
-    --erreur: #f19a9a;
-    --reussi: #7ee08a;
-  }
-}
+@import "./design.css";
 
 * {
   box-sizing: border-box;
@@ -27,7 +10,7 @@ body {
   height: 100%;
   background: var(--fond);
   color: var(--texte);
-  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-family: var(--police);
 }
 
 body {
@@ -72,8 +55,8 @@ dialog button {
 .links button,
 dialog button {
   padding: 0.25rem 0.6rem;
-  border: 1px solid currentColor;
-  border-radius: 4px;
+  border: 1px solid var(--bordure);
+  border-radius: var(--rayon-pilule);
   background: transparent;
   cursor: pointer;
 }
@@ -103,8 +86,8 @@ main {
   z-index: 3;
   margin: 0 auto;
   padding: 0.4rem 0.8rem;
-  border-radius: 4px;
-  background: var(--fond);
+  border-radius: var(--rayon);
+  background: var(--surface);
   color: var(--texte);
   font-size: 0.9rem;
 }
@@ -122,8 +105,8 @@ main {
 .status button {
   min-height: 2rem;
   padding: 0.25rem 0.8rem;
-  border: 1px solid currentColor;
-  border-radius: 4px;
+  border: 1px solid var(--bordure);
+  border-radius: var(--rayon-pilule);
   background: transparent;
   color: inherit;
   font: inherit;
@@ -144,7 +127,7 @@ main {
   .status.failed button {
     position: sticky;
     bottom: 0;
-    background: var(--fond);
+    background: var(--surface);
   }
 
   /* 4.5rem: left margin (0.5rem), folded indicator (3.5rem) and the gap between the two. */
@@ -163,7 +146,7 @@ main {
   main:has(> .status.failed) > #balance:not(.collapsed),
   main:has(> .status.failed) > #top-view:not(.collapsed) {
     background: #1c1c1c;
-    /* In the dark theme, the message has almost the same colour. */
+    /* The message is almost as dark. */
     box-shadow: 0 0 0 1px rgb(255 255 255 / 0.4);
   }
 }
@@ -171,9 +154,9 @@ main {
 dialog {
   max-width: min(36rem, calc(100vw - 2rem));
   max-height: calc(100vh - 2rem);
-  border: 1px solid var(--discret);
-  border-radius: 6px;
-  background: var(--fond);
+  border: 1px solid var(--bordure);
+  border-radius: var(--rayon);
+  background: var(--surface);
   color: var(--texte);
 }
 
@@ -264,8 +247,8 @@ body.start-failed .diagnostic-view {
   z-index: 3;
   margin: 0;
   padding: 0.4rem 0.6rem;
-  border-radius: 4px;
-  background: var(--fond);
+  border-radius: var(--rayon-petit);
+  background: var(--surface);
   color: var(--erreur);
   font-size: 0.8rem;
   overflow-wrap: anywhere;
@@ -371,7 +354,7 @@ body.start-failed .diagnostic-view {
 /* Boîtier virtuel. */
 .panel {
   padding: 0.5rem 0.75rem 0.75rem;
-  border-top: 1px solid var(--discret);
+  border-top: 1px solid var(--ligne);
   /* Conteneur des requêtes de largeur : la disposition des molettes et des boutons suit la largeur du panneau, qu'il
      soit sous le viseur (téléphone tenu droit) ou à côté de lui (téléphone tenu à l'horizontale), version 0.4.10. */
   container-type: inline-size;
@@ -412,12 +395,16 @@ body.start-failed .diagnostic-view {
 .body-button {
   min-width: 2rem;
   min-height: 2rem;
-  border: 1px solid currentColor;
-  border-radius: 4px;
+  border: 1px solid var(--bordure);
+  border-radius: var(--rayon);
   background: transparent;
   color: inherit;
   font: inherit;
   cursor: pointer;
+}
+
+.dial-row button {
+  border-radius: var(--rayon-pilule);
 }
 
 .meter-row {
@@ -479,7 +466,7 @@ body.start-failed .diagnostic-view {
   max-height: calc(100% - 1rem);
   overflow-y: auto;
   padding: 0.3rem;
-  border-radius: 4px;
+  border-radius: var(--rayon-petit);
   background: rgb(0 0 0 / 0.6);
   color: #fff;
   font-size: 0.75rem;
@@ -493,7 +480,7 @@ body.start-failed .diagnostic-view {
 .top-view-toggle {
   padding: 0.1rem 0.4rem;
   border: 1px solid rgb(255 255 255 / 0.6);
-  border-radius: 4px;
+  border-radius: var(--rayon-petit);
   background: transparent;
   color: inherit;
   font: inherit;
@@ -637,8 +624,8 @@ body.start-failed .diagnostic-view {
 
 dialog fieldset {
   margin: 0 0 0.75rem;
-  border: 1px solid var(--discret);
-  border-radius: 4px;
+  border: 1px solid var(--ligne);
+  border-radius: var(--rayon);
 }
 
 dialog fieldset label {
@@ -686,10 +673,10 @@ dialog fieldset label {
 .shutter-button {
   min-height: 2.5rem;
   padding: 0.3rem 1rem;
-  border: 2px solid currentColor;
-  border-radius: 999px;
-  background: var(--texte);
-  color: var(--fond);
+  border: 2px solid var(--jaune);
+  border-radius: var(--rayon-pilule);
+  background: var(--jaune);
+  color: var(--sur-jaune);
   font: inherit;
   font-weight: 600;
   cursor: pointer;
@@ -745,7 +732,7 @@ dialog fieldset label {
   transform: translateX(-50%);
   margin: 0;
   padding: 0.15rem 0.6rem;
-  border-radius: 4px;
+  border-radius: var(--rayon-petit);
   background: rgb(0 0 0 / 0.6);
   color: #fff;
   font-size: 0.85rem;
@@ -805,7 +792,7 @@ dialog fieldset label {
   max-height: calc(100% - 1rem);
   overflow-y: auto;
   padding: 0.3rem 0.45rem;
-  border-radius: 6px;
+  border-radius: var(--rayon-petit);
   background: rgb(0 0 0 / 0.6);
   color: #fff;
   font-size: 0.78rem;
@@ -915,8 +902,9 @@ dialog fieldset label {
 }
 
 .body-button[aria-pressed="true"] {
-  background: var(--texte);
-  color: var(--fond);
+  border-color: var(--jaune);
+  background: var(--jaune);
+  color: var(--sur-jaune);
 }
 
 /* Calcul de la photo, au-dessus de l'écran de revue pendant le calcul de la loupe. Elle laisse passer les touchers
@@ -931,8 +919,8 @@ dialog fieldset label {
   width: min(20rem, calc(100% - 2rem));
   transform: translateX(-50%);
   padding: 0.5rem 0.75rem;
-  border-radius: 6px;
-  background: var(--fond);
+  border-radius: var(--rayon);
+  background: var(--surface);
 }
 
 .progress p {
@@ -963,13 +951,13 @@ body:has(> main > .review[hidden]):has(> main > .progress:not([hidden])) .focus-
 }
 
 /* Piste sans fond, bordée d'un trait en --discret ; la partie remplie, en --texte, se détache du fond du calque
-   (constat INT-18 de l'audit, version 0.4.7) : avant, remplie en --texte sur une piste en --discret, 2,48:1 en thème
-   clair et 2,12:1 en thème sombre ; le trait de la piste est à 6,30:1 et 7,23:1 sur le fond, la partie remplie à
-   15,60:1 et 15,31:1 [wcag-22-non-text-contrast]. */
+   (constat INT-18 de l'audit, version 0.4.7) : avant, remplie en --texte sur une piste en --discret, les deux se
+   distinguaient mal. Sur la surface graphite du calque, le trait de la piste est à 6,69:1 et la partie remplie à
+   11,18:1 [wcag-22-non-text-contrast] (issue #441 ; calculés par tests/designContrast.test.ts). */
 .progress-track {
   height: 0.4rem;
   border: 1px solid var(--discret);
-  border-radius: 999px;
+  border-radius: var(--rayon-pilule);
   overflow: hidden;
 }
 
@@ -1178,8 +1166,8 @@ body:has(> main > .review[hidden]):has(> main > .progress:not([hidden])) .focus-
 .review-actions button {
   min-height: 2rem;
   padding: 0.25rem 0.8rem;
-  border: 1px solid currentColor;
-  border-radius: 4px;
+  border: 1px solid var(--bordure);
+  border-radius: var(--rayon-pilule);
   background: transparent;
   color: inherit;
   font: inherit;
@@ -1188,8 +1176,9 @@ body:has(> main > .review[hidden]):has(> main > .progress:not([hidden])) .focus-
 
 /* « Comparer », enfoncé (version 1.0.133) : la photo à comparer est montrée. */
 .review-actions button[aria-pressed="true"] {
-  background: var(--texte);
-  color: var(--fond);
+  border-color: var(--jaune);
+  background: var(--jaune);
+  color: var(--sur-jaune);
 }
 
 .review-actions a {
@@ -1246,8 +1235,8 @@ body:has(> main > .review[hidden]):has(> main > .progress:not([hidden])) .focus-
 
 .fiche-body .banner {
   padding: 0.5rem 0.7rem;
-  border: 1px solid var(--discret);
-  border-radius: 4px;
+  border: 1px solid var(--ligne);
+  border-radius: var(--rayon);
   font-size: 0.9rem;
 }
 
@@ -1275,8 +1264,8 @@ body:has(> main > .review[hidden]):has(> main > .progress:not([hidden])) .focus-
   max-width: min(30rem, calc(100% - 1rem));
   margin: 0;
   padding: 0.3rem 0.5rem;
-  border-radius: 4px;
-  background: var(--fond);
+  border-radius: var(--rayon-petit);
+  background: var(--surface);
   color: var(--texte);
   opacity: 0.9;
   font-size: 0.66rem;
@@ -1491,7 +1480,7 @@ body:has(> main > .review[hidden]):has(> main > .progress:not([hidden])) .focus-
     grid-row: 2;
     overflow-y: auto;
     border-top: 0;
-    border-left: 1px solid var(--discret);
+    border-left: 1px solid var(--ligne);
     padding-top: 0.25rem;
   }
 
@@ -1612,6 +1601,6 @@ dialog > form[method="dialog"]:last-child {
   bottom: -1em;
   margin: 0.75rem -1em -1em;
   padding: 0.6rem 1em;
-  border-top: 1px solid var(--discret);
-  background: var(--fond);
+  border-top: 1px solid var(--ligne);
+  background: var(--surface);
 }

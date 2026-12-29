@@ -295,41 +295,39 @@ function block(lines, ctx) {
 
 // --- Pages -------------------------------------------------------------------------------------------------------
 
-const CSS = `:root { color-scheme: light dark; --fg: #1d1d1b; --bg: #fbfbf9; --muted: #5d5d58; --line: #d9d9d4; --accent: #1f5fbf;
-  --note-bg: #fff4d6; --note-fg: #4a3800; }
-@media (prefers-color-scheme: dark) { :root { --fg: #ececea; --bg: #161615; --muted: #a9a9a3; --line: #3a3a37; --accent: #9cc3ff;
-  --note-bg: #3b3115; --note-fg: #f5e3b3; } }
+// Colours, sizes and spacings come from src/design.css, shared with the simulator and the activities.
+const CSS = `${readFileSync(join(app, "src", "design.css"), "utf8")}
 * { box-sizing: border-box; }
-body { margin: 0; background: var(--bg); color: var(--fg); font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
-  line-height: 1.55; font-size: 1.0625rem; }
-a { color: var(--accent); overflow-wrap: anywhere; }
+body { margin: 0; background: var(--fond); color: var(--texte); font-family: var(--police);
+  line-height: 1.55; font-size: var(--taille-texte); }
+a { color: inherit; text-underline-offset: 3px; overflow-wrap: anywhere; }
 .bar { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; align-items: center; justify-content: space-between;
-  padding: 0.75rem 1rem; border-bottom: 1px solid var(--line); }
-.brand { font-weight: 700; font-size: 1.15rem; color: var(--fg); text-decoration: none; }
+  padding: var(--espace-3) var(--espace-4); border-bottom: 1px solid var(--ligne); }
+.brand { font-weight: 700; font-size: 1.15rem; color: var(--texte); text-decoration: none; }
 .bar nav { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; }
-main { max-width: 44rem; margin: 0 auto; padding: 1rem 1rem 2rem; }
+main { max-width: 44rem; margin: 0 auto; padding: var(--espace-4) var(--espace-4) var(--espace-6); }
 h1 { font-size: 1.6rem; line-height: 1.25; margin: 0.5rem 0 1rem; }
 h2 { font-size: 1.25rem; margin: 1.75rem 0 0.5rem; }
-.code { color: var(--muted); font-weight: 600; margin-right: 0.4rem; }
-.crumb { color: var(--muted); margin: 0; font-size: 0.95rem; }
-.banner { background: var(--note-bg); color: var(--note-fg); border-radius: 6px; padding: 0.6rem 0.8rem; }
-.mark { color: var(--muted); font-size: 0.9rem; }
-.door { border-top: 1px solid var(--line); padding-top: 0.25rem; margin-top: 1.5rem; }
+.code { color: var(--discret); font-weight: 600; margin-right: 0.4rem; }
+.crumb { color: var(--discret); margin: 0; font-size: 0.95rem; }
+.banner { background: var(--surface); border: 1px solid var(--ligne); border-radius: var(--rayon); padding: 0.6rem 0.8rem; }
+.mark { color: var(--discret); font-size: var(--taille-note); }
+.door { border-top: 1px solid var(--ligne); padding-top: 0.25rem; margin-top: 1.5rem; }
 .door ul, .fiche ul { padding-left: 1.25rem; }
 .door li { margin: 0.35rem 0; }
 h3 { font-size: 1.05rem; margin: 1rem 0 0.25rem; }
-.button { display: inline-block; padding: 0.6rem 1rem; border-radius: 6px; background: var(--accent); color: var(--bg);
-  text-decoration: none; font-weight: 600; }
+.button { display: inline-block; padding: 0.6rem 1.25rem; border-radius: var(--rayon-pilule); background: var(--jaune);
+  color: var(--sur-jaune); text-decoration: none; font-weight: 600; }
 .actions { margin-top: 2rem; }
-footer { max-width: 44rem; margin: 0 auto; padding: 1rem; border-top: 1px solid var(--line); color: var(--muted);
-  font-size: 0.9rem; }
+footer { max-width: 44rem; margin: 0 auto; padding: var(--espace-4); border-top: 1px solid var(--ligne); color: var(--discret);
+  font-size: var(--taille-note); }
 [hidden] { display: none !important; }
 .actions-row { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
-.button.secondary { background: transparent; color: var(--accent); border: 1px solid var(--accent); font: inherit; font-weight: 600; cursor: pointer; }
+.button.secondary { background: transparent; color: var(--texte); border: 1px solid var(--bordure); font: inherit; font-weight: 600; cursor: pointer; }
 .prefetch progress { width: 100%; height: 1rem; }
 .prefetch-status, .prefetch-progress { margin: 0.25rem 0; }
 .prefetch-status:empty, .prefetch-progress:empty { margin: 0; }
-.prefetch-errors { color: var(--muted); font-size: 0.9rem; }
+.prefetch-errors { color: var(--discret); font-size: var(--taille-note); }
 `;
 
 // Non-breaking spaces (French punctuation, a number and its unit) are set here, on the finished HTML: the text next to a bold
