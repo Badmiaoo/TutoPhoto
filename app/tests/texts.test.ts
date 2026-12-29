@@ -122,6 +122,14 @@ test("park backdrop: the screen says what the 360° photo approximates, whatever
   setNameBrand("canon");
 });
 
+test("exposure note: the light level of the park is said to be an approximation, whatever the brand (issue #316)", () => {
+  for (const brand of ["canon", "nikon", "sony"] as const) {
+    setNameBrand(brand);
+    assert.match(t("exposureNote"), /12,5\u00a0IL, une approximation /, brand);
+  }
+  setNameBrand("canon");
+});
+
 test("no WebGL: the message says what to do (issue #290)", () => {
   assert.equal(
     t("noWebgl"),

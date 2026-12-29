@@ -279,6 +279,8 @@
 // - repère après une rotation (issue #299), en AF-S et zone automatique, un point verrouillé loin du centre : fenêtre
 //   tournée, le repère garde sa place par rapport au centre du cadre, en grands côtés du cadre, à 2 px près, et la
 //   pastille tient dans le viseur ; dans la loupe, il est au milieu ; de 50 à 70 mm, il s'éloigne du centre de 1,4 fois ; en bout d'échelle, il est masqué ;
+// - with --photo, light of the 3D objects (issue #316): on a tripod in M at f/8, ISO 100 and 50 mm, the scene clock at
+//   15.5 s, less than 0.3 % of the photo is clipped at 1/100 s, and from 1.2 to 2.3 % at 1/50 s;
 // - en fin de profil (constat INT-06 de l'audit, version 0.3.64) : aucun problème affiché à la fin du parcours, la
 //   ligne de diagnostic étant relue avant le rechargement du simulateur pour le défi SIT-06, qui l'efface, et après
 //   lui, et avant chaque rechargement de la page entre deux étapes (version 0.4.19) ; et aucune erreur de la page ni
@@ -667,14 +669,19 @@ function checkLinks(root) {
 }
 
 /**
- * Espaces ordinaires avant « : », « ; », « ? », « ! » ou dans des guillemets, dans le texte et les attributs lus de chaque
- * page construite (issue #296) : une ligne pourrait y commencer par la ponctuation.
+ * Ordinary spaces before « : », « ; », « ? », « ! » or inside guillemets, in the text and the attributes read of each built
+ * page (issue #296), and between a number and its unit in its text, links and code left out (issue #448): a line could
+ * start with the punctuation or with the unit.
  */
 async function checkSpaces(page, base, check) {
   const urls = htmlPages(dist).map((file) => path.relative(dist, file).split(path.sep).join("/"));
   await page.goto(`${base}/`);
   const read = await page.evaluate(async (list) => {
     const left = [];
+    const units = [];
+    // Written apart from the conversion (app/src/frenchSpaces.ts), on purpose, as in checkGroups.
+    const unit = /\d (?:[mc\u00b5\u03bc]?m|px|m?s|(?:d['’])?IL|Mio|vps|%)(?![\p{L}\p{N}'’])/gu;
+    let kept = 0;
     let pages = 0;
     for (const url of list) {
       const response = await fetch(url);
@@ -691,13 +698,22 @@ async function checkSpaces(page, base, check) {
           if (!/[\u00a0\u202f]/.test(m[0])) left.push(`${url} « ${text.slice(Math.max(0, m.index - 20), m.index + 10).trim()} »`);
         }
       }
+      doc.querySelectorAll("a, code").forEach((node) => node.replaceWith("\u2026"));
+      const body = doc.body.textContent;
+      for (const m of body.matchAll(unit)) units.push(`${url} « ${body.slice(Math.max(0, m.index - 20), m.index + 10).trim()} »`);
+      kept += (body.match(/\d\u00a0(?:mm|m|s|IL|%)/g) ?? []).length;
     }
-    return { pages, count: left.length, first: left.slice(0, 5) };
+    return { pages, count: left.length, first: left.slice(0, 5), units: units.length, firstUnits: units.slice(0, 5), kept };
   }, urls);
   check(
     "espaces de la ponctuation, toutes les pages",
     read.pages === urls.length && read.pages > 0 && read.count === 0,
     `${read.pages} page(s) lue(s) sur ${urls.length}, ${read.count} espace(s) ordinaire(s)${read.count ? ` : ${read.first.join(" ; ")}` : ""}`,
+  );
+  check(
+    "un nombre et son unité, toutes les pages, hors liens et code (issue #448)",
+    read.pages === urls.length && read.kept > 0 && read.units === 0,
+    `${read.units} espace(s) ordinaire(s), ${read.kept} insécable(s)${read.units ? ` : ${read.firstUnits.join(" ; ")}` : ""}`,
   );
 }
 
@@ -748,7 +764,7 @@ async function checkPages(page, base, name, check) {
     .catch(() => ({ text: "", value: 0, errors: -1 }));
   check(
     "accueil : téléchargement des ressources du simulateur",
-    /^Téléchargé\u00a0: \d+,\d Mio en .*, débit moyen \d+,\d Mbit\/s\./.test(prefetch.text) && prefetch.value === 100 && prefetch.errors === 0,
+    /^Téléchargé\u00a0: \d+,\d\u00a0Mio en .*, débit moyen \d+,\d Mbit\/s\./.test(prefetch.text) && prefetch.value === 100 && prefetch.errors === 0,
     `${prefetch.text.slice(0, 90)} ; barre ${Math.round(prefetch.value)} % ; ${prefetch.errors} échec(s)`,
   );
   if (outDir) await page.screenshot({ path: path.join(outDir, `${name}-accueil.png`), fullPage: true });
@@ -3956,6 +3972,74 @@ async function runProfile(browser, name, base, say, report, share) {
           Math.min(...ratios) < 0.7,
           `rapports en x et en y : ${ratios.map((r) => r.toFixed(2)).join(" et ")} ; pixels de bord franc : ${percent(hand.edges)} à main levée, ${percent(tripod.edges)} sur trépied`,
         );
+      },
+    },
+    {
+      // Light of the 3D objects (issue #316; app/src/scene.ts, OBJECT_LIGHT), read by the share of clipped pixels of the
+      // same photo (tripod, M, f/8, ISO 100, 50 mm, scene clock at 15.5 s): too strong, it clips at 1/100 s; too weak,
+      // it barely clips one stop above. Bounds set from measures on the four profiles, between those of OBJECT_LIGHT and
+      // those of the intensities 0.7 and 0.35.
+      id: "eclairage",
+      name: "éclairage des objets",
+      simulator: true,
+      photo: true,
+      run: async () => {
+        // Through AF-C and back: releases the lock an earlier step may keep (issue #356).
+        await page.evaluate(
+          (changes) => {
+            window.__tutophotoRoutine.reset({ ...changes, focusMode: "continuous" });
+            window.__tutophotoRoutine.reset(changes);
+          },
+          { tripod: true, autoIso: false, previewNoise: false, previewDepthOfField: false, reviewDisplay: "highlights" },
+        );
+        const shoot = async () => {
+          await g.tapElement("#shutter-button");
+          await page.waitForFunction(
+            () => !document.getElementById("review").hidden && document.getElementById("progress").hidden && document.getElementById("review-image").complete && document.getElementById("review-image").naturalWidth > 0 && !document.getElementById("review-bulletin").hidden,
+            null,
+            { timeout: 600000 },
+          );
+          const shot = await page.evaluate(() => {
+            const image = document.getElementById("review-image");
+            const layer = document.getElementById("review-highlights");
+            // Hidden without a clipped pixel, the layer may keep an older drawing.
+            let clipped = 0;
+            if (!layer.hidden) {
+              const data = layer.getContext("2d").getImageData(0, 0, layer.width, layer.height).data;
+              for (let i = 3; i < data.length; i += 4) if (data[i] === 255) clipped++;
+            }
+            return { clipped, share: (100 * clipped) / (image.naturalWidth * image.naturalHeight), caption: document.getElementById("review-caption").textContent };
+          });
+          await page.click("#review-back");
+          await page.waitForFunction(() => document.getElementById("review").hidden);
+          return shot;
+        };
+        await page.evaluate(() => {
+          const real = performance.now.bind(performance);
+          const frozen = real();
+          window.__realNow = real;
+          performance.now = () => frozen;
+          window.__tutophotoRoutine.sceneTime(15.5);
+        });
+        let normal;
+        let brighter;
+        try {
+          await page.waitForTimeout(500);
+          const box = await page.locator("#frame").boundingBox();
+          await g.tap(box.x + box.width / 2, box.y + box.height / 2);
+          await page.waitForFunction(() => document.getElementById("focus-marker").classList.contains("locked"), null, { timeout: 60000 });
+          normal = await shoot();
+          await clicks('[data-dial="shutter"][data-step="-1"]', 3);
+          brighter = await shoot();
+        } finally {
+          await page.evaluate(() => {
+            performance.now = window.__realNow;
+          });
+        }
+        const taken = (shot, speed) => [/(^| )M · /, /f\/8 /, new RegExp(` ${speed}\u00a0s `), /ISO\u00a0100 /, / 50\u00a0mm /].every((part) => part.test(shot.caption));
+        const detail = (shot) => `${shot.share.toFixed(4)} % (${shot.clipped} pixels) ; ${shot.caption}`;
+        check("éclairage : au 1/100 s, moins de 0,3 % de la photo écrêtée", taken(normal, "1/100") && normal.share < 0.3, detail(normal));
+        check("éclairage : au 1/50 s, de 1,2 à 2,3 % de la photo écrêtée", taken(brighter, "1/50") && brighter.share > 1.2 && brighter.share < 2.3, detail(brighter));
       },
     },
     {

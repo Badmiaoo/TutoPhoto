@@ -335,13 +335,13 @@ const messages = {
   tooDark: "la photo sera sous-exposée",
   limitShutter: "La vitesse d'obturation clignote",
   limitAperture: "La valeur d'ouverture clignote",
-  // Limite de TutoPhoto (constat PHY-12 de l'audit) : la scène vaut 12,5 IL où que l'on vise (scene.ts, PARK.ev100,
-  // depuis la version 0.4.22 ; SCENE_EV100, camera/exposure.ts, avant). Phrase provisoire, à retirer avec la mesure de
-  // la lumière ; la phrase de la fiche MES-04, complétée sur le mode de mesure. Espaces insécables (\u00a0) dans
-  // « Z 6 », « ISO 100 », « 12,5 IL » et « mode P » : « Z 6 » se coupait en fin de ligne dans lensNote, et « le mode »
-  // / « P » dans cette note (Pixel 7 émulé).
+  // TutoPhoto limit (audit finding PHY-12): the scene is 12.5 EV wherever you aim (scene.ts, PARK.ev100), a declared
+  // approximation (docs/camera-physique.md, "Exposition"); no metering modes. To be revisited with light metering. It
+  // takes the sentence of fiche MES-04, completed on the metering mode. Non-breaking spaces (\u00a0) in "Z 6",
+  // "ISO 100", "12,5 IL" and "mode P": "Z 6" broke at a line end in lensNote, and "le mode" / "P" in this note
+  // (emulated Pixel 7).
   exposureNote:
-    "D'après le manuel de l'EOS\u00a0R50. En Av et en Tv, l'appareil choisit la vitesse ou l'ouverture ; hors de ses limites, elle clignote. Avec l'ISO auto, la correction d'exposition s'applique aussi en M ; sans lui, en M, TutoPhoto ne déplace que l'indicateur, comme le Nikon Z\u00a06. L'ISO auto va de ISO\u00a0100 à « Max. pour Auto » ; en Av, TutoPhoto ne le fait monter que si la vitesse passerait sous la vitesse minimale, un réglage du Nikon Z\u00a06 que le manuel de l'EOS\u00a0R50 ne décrit pas. Limite de TutoPhoto : sa mesure de la lumière donne la même valeur où que tu vises (toute la scène vaut 12,5\u00a0IL), et tu ne peux pas choisir de mode de mesure. Non simulés : le flash, le mode\u00a0P, la pose longue (BULB).",
+    "D'après le manuel de l'EOS\u00a0R50. En Av et en Tv, l'appareil choisit la vitesse ou l'ouverture ; hors de ses limites, elle clignote. Avec l'ISO auto, la correction d'exposition s'applique aussi en M ; sans lui, en M, TutoPhoto ne déplace que l'indicateur, comme le Nikon Z\u00a06. L'ISO auto va de ISO\u00a0100 à « Max. pour Auto » ; en Av, TutoPhoto ne le fait monter que si la vitesse passerait sous la vitesse minimale, un réglage du Nikon Z\u00a06 que le manuel de l'EOS\u00a0R50 ne décrit pas. Limite de TutoPhoto : sa mesure de la lumière donne la même valeur où que tu vises. Toute la scène vaut 12,5\u00a0IL, une approximation à mi-chemin entre un ciel couvert lumineux (13) et un couvert épais (12), pas une mesure ; et tu ne peux pas choisir de mode de mesure. Non simulés : le flash, le mode\u00a0P, la pose longue (BULB).",
   releaseFpsShort: "vps",
   // Cadences du manuel de l'EOS R50 [canon-eos-r50-drive-fr], avec le mode d'obturation « 1 rideau élec. » ; les
   // 20 vues au plus sont une limite de TutoPhoto (ui/shutter.ts, MAX_BURST).
@@ -569,7 +569,7 @@ const nikonNames = {
   limitShutter: "La vitesse clignote avec l'indicateur d'exposition",
   limitAperture: "L'ouverture clignote avec l'indicateur d'exposition",
   exposureNote:
-    "Noms du manuel du Nikon Z\u00a06. En A et en S, l'appareil choisit la vitesse ou l'ouverture ; hors de ses limites, elle clignote. Avec l'ISO auto, la correction d'exposition s'applique aussi en M ; sans lui, en M, elle ne déplace que l'indicateur. L'ISO auto va de ISO\u00a0100 à la sensibilité maximale, que TutoPhoto propose de ISO\u00a0400 à 6400, comme le réglage « Max. pour Auto » de l'EOS\u00a0R50 ; en A, il ne monte que si la vitesse passerait sous la vitesse d'obturation minimale. Limite de TutoPhoto : sa mesure de la lumière donne la même valeur où que tu vises (toute la scène vaut 12,5\u00a0IL), et tu ne peux pas choisir de mode de mesure. Non simulés : le flash, le mode\u00a0P, l'option « Automatique » de la vitesse minimale, les poses longues.",
+    "Noms du manuel du Nikon Z\u00a06. En A et en S, l'appareil choisit la vitesse ou l'ouverture ; hors de ses limites, elle clignote. Avec l'ISO auto, la correction d'exposition s'applique aussi en M ; sans lui, en M, elle ne déplace que l'indicateur. L'ISO auto va de ISO\u00a0100 à la sensibilité maximale, que TutoPhoto propose de ISO\u00a0400 à 6400, comme le réglage « Max. pour Auto » de l'EOS\u00a0R50 ; en A, il ne monte que si la vitesse passerait sous la vitesse d'obturation minimale. Limite de TutoPhoto : sa mesure de la lumière donne la même valeur où que tu vises. Toute la scène vaut 12,5\u00a0IL, une approximation à mi-chemin entre un ciel couvert lumineux (13) et un couvert épais (12), pas une mesure ; et tu ne peux pas choisir de mode de mesure. Non simulés : le flash, le mode\u00a0P, l'option « Automatique » de la vitesse minimale, les poses longues.",
 } satisfies Partial<Record<MessageKey, string>>;
 
 /**
@@ -642,7 +642,7 @@ const sonyNames = {
   tooBright: "le sujet est trop lumineux pour les réglages actuels ; la photo sera surexposée",
   tooDark: "le sujet est trop sombre pour les réglages actuels ; la photo sera sous-exposée",
   exposureNote:
-    "Noms du manuel du Sony A6000. En A et en S, l'appareil choisit la vitesse ou l'ouverture ; hors de ses limites, elle clignote. Avec l'ISO auto, la correction d'exposition s'applique aussi en M ; sans lui, en M, TutoPhoto ne déplace que l'indicateur, comme le Nikon Z\u00a06. L'ISO auto va de ISO\u00a0100 à « ISO AUTO Maximum », que TutoPhoto propose de ISO\u00a0400 à 6400, comme le réglage « Max. pour Auto » de l'EOS\u00a0R50 ; « ISO AUTO Minimum » n'est pas proposé. En A, l'ISO auto ne monte que si la vitesse passerait sous la vitesse minimale, un réglage du Nikon Z\u00a06 que le manuel de l'A6000 ne décrit pas. Limite de TutoPhoto : sa mesure de la lumière donne la même valeur où que tu vises (toute la scène vaut 12,5\u00a0IL), et tu ne peux pas choisir de mode de mesure. Non simulés : le flash, le mode\u00a0P, la pose longue (BULB).",
+    "Noms du manuel du Sony A6000. En A et en S, l'appareil choisit la vitesse ou l'ouverture ; hors de ses limites, elle clignote. Avec l'ISO auto, la correction d'exposition s'applique aussi en M ; sans lui, en M, TutoPhoto ne déplace que l'indicateur, comme le Nikon Z\u00a06. L'ISO auto va de ISO\u00a0100 à « ISO AUTO Maximum », que TutoPhoto propose de ISO\u00a0400 à 6400, comme le réglage « Max. pour Auto » de l'EOS\u00a0R50 ; « ISO AUTO Minimum » n'est pas proposé. En A, l'ISO auto ne monte que si la vitesse passerait sous la vitesse minimale, un réglage du Nikon Z\u00a06 que le manuel de l'A6000 ne décrit pas. Limite de TutoPhoto : sa mesure de la lumière donne la même valeur où que tu vises. Toute la scène vaut 12,5\u00a0IL, une approximation à mi-chemin entre un ciel couvert lumineux (13) et un couvert épais (12), pas une mesure ; et tu ne peux pas choisir de mode de mesure. Non simulés : le flash, le mode\u00a0P, la pose longue (BULB).",
 } satisfies Partial<Record<MessageKey, string>>;
 
 const spacedTable = (table: Partial<Record<MessageKey, string>>) =>

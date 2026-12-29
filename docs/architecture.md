@@ -12,7 +12,7 @@ Documentation technique : comment le site est fait, d'après le code de la versi
 
 - `app/simulateur/index.html` : la page du simulateur, entrée de Vite. Les éléments à texte fixe portent la clé de leur texte dans l'attribut `data-texte`, que pose `app/src/ui/pageTexts.ts`.
 - `app/activites/LUM-02/index.html` et `app/src/activities/` : l'activité de LUM-02 (schéma 2D d'une ombre), construite à part (`app/vite.activites.config.ts`).
-- `app/scripts/build-pages.mjs` : l'accueil et les fiches, pages statiques produites après Vite à partir de `content/` (format : `docs/contenus.md`) ; les espaces insécables de la ponctuation y sont posées par `app/src/frenchSpaces.ts`, comme dans le simulateur. `app/scripts/version.mjs` lit la version en tête de `CHANGELOG.md` ; `app/scripts/copy-licences.mjs` copie les licences dans `dist/licences/`.
+- `app/scripts/build-pages.mjs` : l'accueil et les fiches, pages statiques produites après Vite à partir de `content/` (format : `docs/contenus.md`) ; les espaces insécables, de la ponctuation et entre un nombre et son unité, y sont posées par `app/src/frenchSpaces.ts` (`pageSpaces`). `app/scripts/version.mjs` lit la version en tête de `CHANGELOG.md` ; `app/scripts/copy-licences.mjs` copie les licences dans `dist/licences/`.
 - `app/public/` : copié tel quel ; la scène de parc (`scenes/parc/`, avec son manifeste `scene.json`) et la page des licences.
 
 ## Le simulateur (`app/src/`)

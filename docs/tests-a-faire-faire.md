@@ -40,7 +40,7 @@ Le 29 décembre 2026, version 1.4.2, à la demande de Julien : Pixel 8 Pro émul
 | T8 | Six photos pendant le passage du chien : « œil », vers 9 m, sur les deux du premier passage ; « sujet le plus proche » sur les quatre autres, où sa tête n'est pas visible en entier. | Fait. |
 | T9 | EXP-06, trois points du sol, rapport signal sur bruit : 68 à 71 à ISO 320 ; 60 à 62 à ISO 6400, soit 12 % de moins environ ; 15 à 18 à f/9 et 1/4000 s, soit 3,9 à 4,5 fois moins qu'à ISO 320. | Fait : la fiche annonce « change peu », puis environ 4,5. |
 | T10 | MAP-05, couché, 35 mm : au même endroit, sous les pieds, 6,7 m en « 1 collimateur AF » et 5,9 m en « Élargir zone AF : autour » (la fiche : 6,6 m et 5,9 m). | Fait. |
-| T15 | Aucune ponctuation seule en début de ligne ; dans une fiche, une unité seule l'est. | Issue #448. |
+| T15 | Aucune ponctuation seule en début de ligne ; dans une fiche, une unité seule l'était. | Corrigé (issue #448). |
 | T16, T20, T34 | Dessin de LUM-02 : « source », « objet » et « mur » lisibles, sans se chevaucher ; pointillés de l'autofocus justes dans les deux zones ; au 70 mm, f/1.4, Sophia et Fabienne en vert, Percy et Dennis non, puis les quatre à f/8. | Faits. |
 | T17 | SIT-05, couché, au 70 mm de la fiche : « manqués : Dennis, Percy » à f/1.4, « réussi » à f/2. Au 85 mm, le visage de Dennis sort du cadre, comme la fiche le dit. | Fait. |
 | T18 | Le grain du bruit se voit dans la loupe à 100 % du viseur et dans celle de la photo, d'aspect proche ; sa force n'est pas mesurée. | Fait. |
@@ -52,6 +52,7 @@ Le 29 décembre 2026, version 1.4.2, à la demande de Julien : Pixel 8 Pro émul
 | T35 | Le bouton se voit sans faire défiler, « C'est fait » aussi ; pendant le compte du retardateur, la photo part quand même. | Issue #446, corrigée ; trouver le bouton sans aide va aux débutants. |
 | T36 | Fichier `tutophoto.png`, 2,9 Mo, valide ; deux rafales rapides de cinq vues à la suite, sans rechargement. | Fait ; la mémoire et la durée : T38. |
 | T39 | Version 1.5.2, à 448 px de large. La ligne de la vitesse se lit en entier, dès les réglages de départ (1/100 s, 0,7 px). À 200 mm, sommet et point verts à 1/500 s, orange de 1/400 s à 1/250 s, rouges de 1/200 s à 1/60 s ; sur trépied, « sur trépied » remplace le bougé attendu et le sommet devient gris. À 527 px, seuls les réglages de départ ont été vus. Cet essai porte le numéro T38 dans la version 1.5.0. | Fait ; la compréhension de « bougé attendu » et de « seuil de la norme » va aux débutants. |
+| T40 | Version 1.6.0, avant sa publication, jouée le 29 décembre 2026 : l'éclairage des personnages (issue #316). Réglages de départ (M, f/8, 1/100 s, ISO 100 auto, 50 mm, à main levée), tenu droit et couché, à trois instants de la scène, comparés à la version 1.5.4. Les visages regardés (Sophia, Fabienne, Percy, et Dennis couché) restent lisibles, yeux et bouche compris, mais sont nettement plus sombres qu'avant. Le haut blanc de Sophia garde ses plis et ses coutures, y compris sous la taille, où la version 1.5.4 rendait un blanc presque uni (loupe de l'écran de revue). Part de la photo à la valeur maximale : de 1,5 à 1,9 % avant, de 0,05 à 0,08 % après. | Fait ; ce que montre un vrai écran, à sa luminosité, n'est pas vu. |
 
 ## Joués par Julien sur son téléphone
 
