@@ -25,13 +25,11 @@ Avant cette file, les issues ouvertes, `quick-win` d'abord, la plus ancienne en 
    - l'histogramme en direct (`docs/specifications/aides-exposition-viseur.md`, livraison 2), après le Sujet 40 et une version de mesure ; les zébrures (livraison 3), à trancher ; l'alerte des zones sous-exposées est faite (version 1.0.135) ;
    - la balance des blancs (`docs/specifications/balance-des-blancs.md`), après le Sujet 40.
 3. **Plus tard** : de nouvelles scènes (dossier de sources : `git show 1a7a001:docs/dossiers/scenes.md`), le solveur de situations, le simulateur de LUM-02.
-4. **La V3** : ergonomie et interface seulement. Le 29 décembre 2026, Julien a demandé de refaire toute l'interface (issue #441) ; son rang se décide avec le plan.
+4. **La V3** : ergonomie et interface seulement. Exception, décidée par Julien le 29 décembre 2026 : la refonte de l'interface, direction A « la bague », n'attend pas la V3 ; ses six versions avancent en même temps que les corrections acceptées (plan et accord : issue #441).
 
 ## Ce qui attend Julien
 
-- **L'essai T29** : l'iPhone qui s'arrête au chargement. Les autres essais : `docs/tests-a-faire-faire.md`.
-- **L'essai T32** (version 1.0.135) : l'alerte des zones sous-exposées sur ton téléphone ; **l'essai T33** (version 1.1.0) : le bougé de la main sur ton téléphone (`docs/tests-a-faire-faire.md`).
-- Quand tu le voudras : les tests avec des débutants (`docs/grille-tests-debutants.md`).
-- **La refonte de l'interface** (issue #441) : choisir une direction sur images, puis donner ton accord sur le coût du plan.
+- Quand tu le voudras : les tests avec des débutants (`docs/grille-tests-debutants.md`). Si l'un d'eux a un iPhone, il peut jouer l'essai T29, une fois l'issue #306 publiée (`docs/tests-a-faire-faire.md`).
+- **La refonte de l'interface** (issue #441) : regarder les captures avant la fusion de chaque version, de la 2 à la 6.
 - **La relecture des fiches** (issue #326) : lire le lot 1, SIT-05, NET-01, MAP-05 et MAP-09, environ 1 h.
 - Facultatif, réglage de GitHub que toi seul peux faire : ajouter les jobs de la routine aux contrôles requis de la règle de `main` (Settings, Branches, Edit sur la règle de `main`, « Require status checks to pass before merging » : [règle de branche](https://raw.githubusercontent.com/github/docs/6dd875c27b0a1262bb71679e979059c80ff8de72/content/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/managing-a-branch-protection-rule.md) ; ou Settings, Rulesets : [ensembles de règles](https://raw.githubusercontent.com/github/docs/6dd875c27b0a1262bb71679e979059c80ff8de72/content/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/managing-rulesets-for-a-repository.md), [contrôles requis](https://raw.githubusercontent.com/github/docs/6dd875c27b0a1262bb71679e979059c80ff8de72/content/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/available-rules-for-rulesets.md)).

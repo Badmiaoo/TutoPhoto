@@ -12,6 +12,17 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.5.3] - 2026-12-29
+
+La liste des essais à faire à la main passe de 37 à un, qui demande un iPhone et n'attend donc plus Julien, qui n'en a pas. Claude a joué les autres sur un Pixel 8 Pro émulé, et Julien, sur son téléphone, ce que l'émulation ne peut pas dire (T38). Rien ne change sur le site.
+
+### Modifié
+
+- `docs/tests-a-faire-faire.md` : reste T29, qui attend l'issue #306, puis une personne qui a un iPhone ; T38 est fait : 256 rendus en 2,5 s sur un vrai téléphone, sans rechargement après deux rafales ; les résultats de l'émulation, essai par essai ; l'essai de l'indicateur d'équilibre, numéroté T38 dans la version 1.5.0, devient T39 et a été joué en émulation ; ce qui demande l'avis d'un débutant passe aux tests avec des débutants. Texte d'avant : `git show f7c6453:docs/tests-a-faire-faire.md`.
+- `docs/STATE.md`, `docs/historique.md` : la demande de Julien et ce qui l'attend encore ; `docs/camera-physique.md`, `docs/fonctionnel.md`, `docs/outillage.md` et `docs/grille-tests-debutants.md` : renvois aux essais retirés.
+
+Défauts trouvés en jouant la liste, chacun avec son issue : le retardateur continue après « Tout remettre au départ » (#446) ; la rotation est trop rapide à 200 mm (#447) ; une unité seule en début de ligne dans les fiches (#448) ; deux nombres affichés égaux et une conclusion inverse dans le bulletin (#449) ; l'écran de revue ne couvre pas un téléphone de plus de 520 px de large (#452).
+
 ## [1.5.2] - 2026-12-29
 
 La fiche OPT-12 dit maintenant sous quel angle un filtre polarisant atténue le mieux les reflets : quand le regard fait environ 30 à 40° avec l'eau ou la vitre (Wikipedia, source secondaire), et moins de face ; pour l'eau, l'article de David Brewster de 1815 (source primaire) donne environ 37°. Les autres points de l'issue #330 étaient déjà réglés ou sont hors du périmètre. Le simulateur ne change pas.
@@ -6805,6 +6816,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.5.3]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.5.2...v1.5.3
 [1.5.2]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.5.1...v1.5.2
 [1.5.1]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.5.0...v1.5.1
 [1.5.0]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.4.3...v1.5.0
