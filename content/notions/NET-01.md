@@ -12,4 +12,13 @@ La profondeur de champ se voit dans le viseur (aperçu réglable), sur la photo 
 
 ## Exercice
 
-Flouter le fond sans changer d'ouverture. À f/4 et au 50 mm, fais le point sur l'œil de Sophia : la zone nette va de 5,5 m à 8,0 m environ, et le chien qui passe derrière elle, à 9 m, n'y est pas, mais de peu. Sans toucher à l'ouverture, passe au 135 mm : la zone nette se réduit à 6,4–6,7 m (chiffres du simulateur : la mise au point, sur l'œil, est vers 6,55 m, affichée 6,6 m ; l'exemple du 135 mm plus haut est calculé à 6,6 m tout rond). Réussis ainsi le défi SIT-01.
+Flouter le fond sans changer d'ouverture : tu fais deux photos de Sophia, la femme au haut blanc, et seule la focale change.
+- **Repars du départ.** Touche « Canon EOS R50 » (le nom du boîtier), puis « Tout remettre au départ ». Ferme chaque fenêtre par « Fermer », ici et aux étapes suivantes. Touche ensuite « Défis » et choisis « SIT-01 · Portrait à l'ombre ou par ciel couvert ».
+- **Règle l'exposition.** Touche le bouton « M · −0,2 IL », puis choisis « Av : Priorité à l'ouverture ». Règle l'ouverture à f/4 : l'appareil choisit la vitesse, environ 1/400 s.
+- **Règle la mise au point.** Touche le bouton « One-Shot · 1 collimateur », puis choisis « AF zone complète » et « Personnes, avec la détection œil ».
+- **Première photo, à 50 mm.** Touche le visage de Sophia : le bandeau sous le viseur doit indiquer environ 6,5 m ; sinon, touche-le encore. Lis la zone nette en haut à gauche du viseur (si tu n'y vois qu'un triangle, touche-le) : de 5,5 m à 8,0 m environ. Déclenche. Le chien qui passe derrière elle, à 9 m, n'est pas dans la zone nette, mais de peu.
+- **Deuxième photo, à 135 mm.** Ne touche pas à l'ouverture. Si le haut de la tête de Sophia est coupé, fais glisser un peu le viseur vers le haut. Touche encore son visage, puis lis la zone nette : elle se réduit, de 6,4 m à 6,7 m environ. Déclenche.
+
+Compare les deux photos : à 135 mm, le fond est bien plus flou, alors que l'ouverture n'a pas bougé. Le bulletin, lui, écrit « réussi » pour les deux, car le défi SIT-01 juge le regard de Sophia et le fond, et le fond à 50 mm est déjà hors de la zone nette. S'il écrit « Manqué : photo sans bougé », refais la photo (MVT-02).
+
+Chiffres mesurés dans TutoPhoto le 29 décembre 2026 ; ils bougent un peu avec Sophia. L'exemple du 135 mm de l'explication donne 6,8 m et non 6,7 m, parce qu'il est calculé à 6,6 m tout rond, alors que l'œil est vers 6,55 m.

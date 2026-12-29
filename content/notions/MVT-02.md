@@ -22,6 +22,8 @@ Le reste est une approximation, dite à l'écran :
 
 Sous chaque photo, la ligne « Flou de bougé » du bulletin donne le flou au point visé, la limite de 1,2 px (MVT-01) et la moyenne attendue à ces réglages ; au-delà de la limite, elle ouvre cette fiche. Les défis SIT-01, SIT-05 et SIT-06 demandent une photo sans bougé : cette même limite, aux yeux de leurs sujets. La case « Sur trépied », dans la vue de dessus, arrête le bougé.
 
+Avant de déclencher, l'indicateur d'équilibre donne cette moyenne attendue, sur la ligne de la vitesse. Le sommet de la vitesse, en bas à gauche du triangle, est vert sous le seuil de flou de la norme (« this level is defined as 20 μm », sur un 24 × 36, soit 0,8 px sur la photo), orange au-delà, rouge au-delà de 1,2 px. Le vert ne promet pas une photo nette : d'une photo à l'autre, le bougé varie. Si tu vises un sujet qui bouge, sa traînée compte aussi : le sommet prend la pire des deux couleurs.
+
 ## Exercice
 
 La fiche du référentiel demande la vitesse la plus lente utilisable à main levée au 200 mm, sans stabilisation.

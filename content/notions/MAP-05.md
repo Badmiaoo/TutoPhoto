@@ -15,4 +15,17 @@ Fenêtre « Mise au point », sous « Zone AF », avec les noms de l'EOS R50 ([C
 
 ## Exercice
 
-Avec la focale à 35 mm et le cadre horizontal (sur un téléphone, tiens-le à l'horizontale), sans défi (« Aucun défi : entraînement libre » dans la fenêtre « Défis »), en mode Av à f/8, ISO 100 avec l'ISO auto activé et la correction d'exposition à « ±0,0 IL », en AF One-Shot et vue par vue. Si tu as déjà déplacé ou tourné l'appareil, touche « Retour au départ » sur la vue de dessus. Touche le sol juste devant les pieds d'un personnage, à l'intérieur du cadre en pointillés, en 1 collimateur AF, puis au même endroit en « Élargir zone AF : autour » : la zone fait le point plus près, sur le sol (environ 5,9 m contre 6,6 m devant les pieds de Sophia, mesuré le 6 décembre 2026 ; les chiffres changent avec l'endroit touché), parce qu'elle prend le point le plus proche de la zone. Sur un téléphone, le viseur est petit à l'horizontale, et le bandeau de mise au point (« One-Shot · 1 collimateur · … ») cache le sol devant les pieds : touche à travers le bandeau, juste sous les pieds ; le toucher passe au viseur. Choisis ensuite le mode adapté à chacun des trois défis et explique ton choix.
+Au même endroit, deux zones AF ne font pas le point à la même distance. Essaie-le sur le sol, devant les pieds de Sophia, la femme au haut blanc :
+- **Repars du départ.** Touche « Canon EOS R50 » (le nom du boîtier), puis « Tout remettre au départ ». Ferme chaque fenêtre par « Fermer » avant l'étape suivante. Reste sans défi.
+- **Règle l'exposition.** Touche le bouton « M · −0,2 IL », puis choisis « Av : Priorité à l'ouverture ». Garde f/8.
+- **Passe à 35 mm** pour voir les pieds et le sol. Un téléphone peut rester debout.
+- **Avec 1 collimateur AF**, le réglage du départ, touche le sol juste sous les pieds de Sophia. Lis la distance dans le bandeau sous le viseur : environ 6,2 à 6,6 m.
+- **Avec « Élargir zone AF : autour »**, à choisir par le bouton « One-Shot · 1 collimateur », touche le même endroit. La distance est plus courte : environ 5,9 m sur un cadre horizontal, 5 m sur un téléphone tenu debout, où la zone descend plus bas sur le sol.
+
+La zone large prend le point le plus proche de toi parmi ceux qu'elle couvre, ici le sol devant les pieds. Tes chiffres changeront avec l'endroit touché ; ce qui compte, c'est que la deuxième distance soit la plus courte. Si ton téléphone est couché, le bandeau de mise au point cache le sol : touche à travers lui, le toucher passe au viseur. Mesuré dans TutoPhoto le 29 décembre 2026.
+
+Choisis ensuite la zone AF de chacun des cinq défis de la fenêtre « Défis », et dis pourquoi, avant de lire la réponse, tirée de leurs recettes :
+- **SIT-01, portrait, et SIT-05, groupe** : AF zone complète, avec « Personnes, avec la détection œil ». L'appareil trouve l'œil lui-même.
+- **SIT-V2-02, portrait à deux distances** : la même zone, en AF Servo, pour suivre l'œil de Sophia.
+- **SIT-06, le chien qui court** : AF zone complète, avec « Animaux », en AF Servo, pour suivre le chien.
+- **SIT-28, l'autoportrait** : 1 collimateur AF, sur le banc. Tu n'es pas encore dans le cadre : l'appareil ne peut pas trouver ton œil.

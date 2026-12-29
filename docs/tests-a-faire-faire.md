@@ -24,7 +24,7 @@ Ce que l'émulation ne peut pas dire : la vitesse, la mémoire, Safari.
 
 Facultatif, avec une personne qui se sert d'un lecteur d'écran (T24) : parcourir le panneau du boîtier et répondre à la première question de LUM-02 ; noter ce qui est lu deux fois. Les noms que le navigateur donne au lecteur sont vérifiés, pas ce qu'il en dit.
 
-À venir, écrits par Claude après la fusion de chaque fonction, et joués d'abord en émulation : la fluidité du viseur après le Sujet 40 ; l'histogramme en direct et sa version de mesure (`docs/specifications/aides-exposition-viseur.md`) ; la suite du bougé de la main (indicateur d'équilibre) ; la balance des blancs.
+À venir, écrits par Claude après la fusion de chaque fonction, et joués d'abord en émulation : la fluidité du viseur après le Sujet 40 ; l'histogramme en direct et sa version de mesure (`docs/specifications/aides-exposition-viseur.md`) ; la balance des blancs.
 
 ## Joués par Claude en émulation
 
@@ -51,6 +51,7 @@ Le 29 décembre 2026, version 1.4.2, à la demande de Julien : Pixel 8 Pro émul
 | T32, T33, T37 | Zones sombres et claires distinctes, deuxième ligne lue en entier ; ligne « Flou de bougé » et case « Sur trépied » visibles ; critère « photo sans bougé » manqué à main levée, réussi sur trépied. À 200 mm et 4 s, copies distinctes du décor, défaut déjà connu. | Issue #449 pour les nombres arrondis ; la compréhension va aux débutants. |
 | T35 | Le bouton se voit sans faire défiler, « C'est fait » aussi ; pendant le compte du retardateur, la photo part quand même. | Issue #446 ; trouver le bouton sans aide va aux débutants. |
 | T36 | Fichier `tutophoto.png`, 2,9 Mo, valide ; deux rafales rapides de cinq vues à la suite, sans rechargement. | Fait ; la mémoire et la durée : T38. |
+| T39 | Version 1.5.2, à 448 px de large. La ligne de la vitesse se lit en entier, dès les réglages de départ (1/100 s, 0,7 px). À 200 mm, sommet et point verts à 1/500 s, orange de 1/400 s à 1/250 s, rouges de 1/200 s à 1/60 s ; sur trépied, « sur trépied » remplace le bougé attendu et le sommet devient gris. À 527 px, seuls les réglages de départ ont été vus. Cet essai porte le numéro T38 dans la version 1.5.0. | Fait ; la compréhension de « bougé attendu » et de « seuil de la norme » va aux débutants. |
 
 ## Joués par Julien sur son téléphone
 
@@ -63,7 +64,7 @@ Le 29 décembre 2026, sur le Google Pixel 8 Pro de Julien :
 
 Protocole retenu par Julien le 11 novembre 2026 : cinq testeurs, débutants de son entourage, chacun sur son propre téléphone ou ordinateur, et quatre critères pour étendre (`docs/historique.md` ; texte du protocole : `git show 1a7a001:docs/propositions.md`, section 2) ; depuis D14, ces critères ne bloquent plus le travail. Grille de relevé, une par testeur, à imprimer ou à recopier : `docs/grille-tests-debutants.md` (version 0.4.23). Les grilles remplies restent hors du dépôt, qui est public ; Julien les donne à Claude dans une session, et Claude écrit ici la synthèse, anonyme, puis ce qu'il en fait (`docs/publication.md`). Ce qui suit, sauf la synthèse, se lit avant les tests, mais ne se montre pas aux testeurs : il donne les réponses attendues.
 
-À regarder pendant ces tests, sans le demander au testeur (venus de T31, T32, T33 et T35) : trouve-t-il « Comparer » et « Tout remettre au départ » sans aide ; comprend-il que les points noirs et blancs montrent les zones sans détail ; comprend-il que le flou de bougé est celui d'une main moyenne ?
+À regarder pendant ces tests, sans le demander au testeur (venus de T31, T32, T33, T35 et T39) : trouve-t-il « Comparer » et « Tout remettre au départ » sans aide ; comprend-il que les points noirs et blancs montrent les zones sans détail ; comprend-il que le flou de bougé est celui d'une main moyenne ; comprend-il, dans l'indicateur d'équilibre, que « bougé attendu » parle de sa main et pas du sujet, et « sous le seuil de la norme » sans ouvrir « Limites et lecture » ?
 
 ### Ce qui entre dans la synthèse
 

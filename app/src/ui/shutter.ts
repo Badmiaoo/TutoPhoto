@@ -54,6 +54,7 @@ import {
 } from "../camera/bulletin";
 import { MOVE_AREA } from "./topView";
 import { drawSeed, shakePath } from "../camera/shake";
+import { holdFor } from "./balanceShake";
 import { WHOLE, aimedPoint, isWithin } from "../camera/viewfinder";
 import type { FaceSubject } from "../camera/faces";
 import { EYE_HEIGHT, LANDMARKS, type EyeControl, type Photographer, type SceneDescription } from "../scene";
@@ -569,7 +570,7 @@ export class Shutter {
     const selfPortrait = challenge === "SIT-28" && timer;
     // Bougé : une graine pour toute la prise, à main levée seulement (rien n'est tiré sur trépied).
     const tripod = this.settings.get("tripod");
-    const seed = tripod || selfPortrait ? null : drawSeed();
+    const seed = holdFor(tripod, challenge, timer) === "hand" ? drawSeed() : null;
     const shots: Shot[] = [];
     // Vues gardées du défi SIT-V2-02 remplacées par cette série : leur photo est libérée à la fin.
     const replaced: Shot[] = [];
