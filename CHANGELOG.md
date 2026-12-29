@@ -27,6 +27,18 @@ L'indicateur d'équilibre dit maintenant, avant de déclencher, le bougé attend
 - Sommet de la vitesse : la pire des deux couleurs, bougé attendu et traînée du sujet visé ; le point part aussi vers la vitesse quand le bougé attendu dépasse.
 - Fiches MVT-01, MVT-02 et MVT-04 : ce que dit la nouvelle ligne.
 
+## [1.4.1] - 2026-12-29
+
+La fiche MVT-02 dit maintenant, point par point, ce que le bougé de la main tient de la norme de la CIPA et ce qui est une approximation de TutoPhoto. Aucune photo et aucun texte du simulateur ne changent.
+
+### Modifié
+
+- Fiche MVT-02 : la norme compte la masse avec l'objectif (EOS R50 : environ 645 g avec le zoom 55-210 mm, 505 g avec le 18-45 mm) ; les approximations sont listées ; les parts de photos floues sont dites dépendre d'un choix sans source.
+- Source `cipa-dc-x011-2024`, spécification du bougé et modèle physique : ce que la relecture du brouillon donne, et ce qui reste inconnu (manière de compter l'angle d'une pose, lacet et tangage séparés).
+- Décision de Julien du 29 décembre 2026 : courbe actuelle, écran inchangé, pas de stabilisation (`docs/historique.md`) ; le choix correspondant sort de ce qui l'attend (`docs/STATE.md`).
+
+Vérifié : contrôles du référentiel et des pages ; chaque point de l'issue 338 retrouvé sur la page MVT-02 construite.
+
 ## [1.4.0] - 2026-12-28
 
 Les défis SIT-01 (portrait), SIT-05 (groupe) et SIT-06 (chien qui court) jugent maintenant le bougé de la main : ils demandent une « photo sans bougé ». À main levée, le flou de bougé aux yeux du sujet doit rester sous le flou acceptable, 1,2 px, la limite de la ligne « Flou de bougé » du bulletin ; sur trépied, le critère est toujours réussi. C'est une approximation, dite dans la fenêtre « Défis ». Une photo qui réussissait un de ces défis peut donc être à reprendre : avec la recette de SIT-05 (f/8, 1/100 s), environ 13 photos sur 100 à main levée (calcul sur 8000 tirages du modèle).
@@ -6745,7 +6757,8 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
-[1.5.0]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.4.0...v1.5.0
+[1.5.0]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.4.1...v1.5.0
+[1.4.1]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.4.0...v1.4.1
 [1.4.0]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.3.15...v1.4.0
 [1.3.15]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.3.14...v1.3.15
 [1.3.14]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.3.13...v1.3.14
