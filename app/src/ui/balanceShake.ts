@@ -14,6 +14,12 @@ export type Status = "ok" | "warn" | "bad" | "neutral";
 /** How the camera is held: by hand, on a tripod, or laid down during the self-timer of challenge SIT-28 (ui/shutter.ts). */
 export type Hold = "hand" | "tripod" | "rested";
 
+/** How the next photo holds the camera, for the shutter (its shake) and the indicator alike; timer: self-timer release. */
+export function holdFor(tripod: boolean, challenge: string | null, timer: boolean): Hold {
+  if (tripod) return "tripod";
+  return challenge === "SIT-28" && timer ? "rested" : "hand";
+}
+
 /** Words and colour of the expected shake; limitPx: acceptable blur, in pixels of the photo. */
 export function expectedShake(hold: Hold, seconds: number, g: ShakeGeometry, limitPx: number): { status: Status; text: string } {
   if (hold !== "hand") return { status: "neutral", text: t(hold === "tripod" ? "balanceTripod" : "balanceRested") };

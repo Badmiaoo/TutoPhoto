@@ -2,7 +2,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { assertClose } from "./approx";
-import { expectedShake, worse } from "../src/ui/balanceShake";
+import { expectedShake, holdFor, worse } from "../src/ui/balanceShake";
 import { normBlurPx } from "../src/camera/shake";
 
 const frame = (focalMm: number) => ({ focalMm, sensorWidthMm: 22.3, sensorHeightMm: 14.9, portrait: false, longSide: 1500 });
@@ -28,6 +28,15 @@ test("expected shake, hand-held: value, words and colour on each side of the two
 test("expected shake: none, and no colour, on a tripod or laid down during the self-timer", () => {
   assert.deepEqual(expectedShake("tripod", 1, frame(200), LIMIT), { status: "neutral", text: "sur trépied" });
   assert.deepEqual(expectedShake("rested", 1, frame(200), LIMIT), { status: "neutral", text: "appareil posé" });
+});
+
+test("hold of the next photo: tripod first, then laid down for the self-timer of challenge SIT-28 only, else by hand", () => {
+  assert.equal(holdFor(false, null, false), "hand");
+  assert.equal(holdFor(false, "SIT-28", false), "hand");
+  assert.equal(holdFor(false, "SIT-01", true), "hand");
+  assert.equal(holdFor(false, null, true), "hand");
+  assert.equal(holdFor(false, "SIT-28", true), "rested");
+  assert.equal(holdFor(true, "SIT-28", true), "tripod");
 });
 
 test("shutter vertex: the worse of shake and trail, a state without judgement giving way", () => {
