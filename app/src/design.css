@@ -1,0 +1,77 @@
+/* Colours, sizes and spacings of the site, direction A, « la bague » (issue #441; rules and reasons: docs/design.md).
+   Read by the simulator (style.css), the LUM-02 activity (activities/lum02.css) and the home page and fiches
+   (scripts/build-pages.mjs, which copies this file at the start of pages.css). Contrasts: tests/designContrast.test.ts.
+   Yellow is for what can be touched or set, as a fill under --sur-jaune: on a light background it is never a text or
+   a line on its own (1.5:1). */
+:root {
+  --jaune: #ffc21a;
+  --encre: #16201f;
+  --graphite: #1b2423;
+  --graphite-clair: #2a3634;
+  --graphite-texte: #eef3f2;
+  --graphite-discret: #b4c0bd;
+  --graphite-ligne: #3a4745;
+  --graphite-bordure: #8b9996;
+  --graphite-erreur: #f19a9a;
+  --graphite-reussi: #7ee08a;
+
+  /* Roles, light theme. --ligne separates, --bordure draws the outline of a control, --selection fills a ticked box
+     or a slider. */
+  --fond: #f3f5f5;
+  --surface: #ffffff;
+  --texte: var(--encre);
+  --discret: #566361;
+  --ligne: #d5dcda;
+  --bordure: #6d7b78;
+  --erreur: #9b1c1c;
+  --reussi: #1d6b2a;
+  --selection: var(--encre);
+  --sur-jaune: var(--encre);
+
+  --police: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --taille-texte: 1.0625rem;
+  --taille-note: 0.9rem;
+
+  --espace-1: 0.25rem;
+  --espace-2: 0.5rem;
+  --espace-3: 0.75rem;
+  --espace-4: 1rem;
+  --espace-5: 1.5rem;
+  --espace-6: 2rem;
+
+  --rayon-petit: 6px;
+  --rayon: 10px;
+  --rayon-pilule: 999px;
+
+  color-scheme: light dark;
+  accent-color: var(--selection);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fond: var(--graphite);
+    --surface: var(--graphite-clair);
+    --texte: var(--graphite-texte);
+    --discret: var(--graphite-discret);
+    --ligne: var(--graphite-ligne);
+    --bordure: var(--graphite-bordure);
+    --erreur: var(--graphite-erreur);
+    --reussi: var(--graphite-reussi);
+    --selection: var(--jaune);
+  }
+}
+
+/* The simulator is graphite in both themes, so that nothing around the viewfinder is brighter than the scene: the
+   same values as the dark theme above. */
+:root[data-theme="graphite"] {
+  --fond: var(--graphite);
+  --surface: var(--graphite-clair);
+  --texte: var(--graphite-texte);
+  --discret: var(--graphite-discret);
+  --ligne: var(--graphite-ligne);
+  --bordure: var(--graphite-bordure);
+  --erreur: var(--graphite-erreur);
+  --reussi: var(--graphite-reussi);
+  --selection: var(--jaune);
+  color-scheme: dark;
+}

@@ -1,24 +1,5 @@
-/* Activité LUM-02 (version 0.3.50) : mêmes couleurs que le simulateur et les fiches. */
-:root {
-  --fond: #f6f6f4;
-  --texte: #1d1d1b;
-  --discret: #5b5b57;
-  --accent: #1f5fbf;
-  --erreur: #9b1c1c;
-  --reussi: #1d6b2a;
-  color-scheme: light dark;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --fond: #161615;
-    --texte: #ececea;
-    --discret: #a4a49f;
-    --accent: #9cc3ff;
-    --erreur: #f19a9a;
-    --reussi: #7ee08a;
-  }
-}
+/* Activité LUM-02 (version 0.3.50) : mêmes couleurs que le simulateur et les fiches, tirées de design.css. */
+@import "../design.css";
 
 * {
   box-sizing: border-box;
@@ -28,22 +9,23 @@ body {
   margin: 0;
   background: var(--fond);
   color: var(--texte);
-  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-family: var(--police);
   line-height: 1.5;
 }
 
 a {
-  color: var(--accent);
+  color: inherit;
+  text-underline-offset: 3px;
 }
 
 .act-bar {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem 1rem;
+  gap: var(--espace-2) var(--espace-4);
   align-items: center;
   justify-content: space-between;
-  padding: 0.75rem 1rem;
-  border-bottom: 1px solid var(--discret);
+  padding: var(--espace-3) var(--espace-4);
+  border-bottom: 1px solid var(--ligne);
 }
 
 .act-bar nav {
@@ -61,8 +43,8 @@ a {
 
 button {
   padding: 0.35rem 0.7rem;
-  border: 1px solid currentColor;
-  border-radius: 4px;
+  border: 1px solid var(--bordure);
+  border-radius: var(--rayon-pilule);
   background: transparent;
   color: inherit;
   font: inherit;
@@ -73,7 +55,7 @@ button {
 .act-main {
   max-width: 44rem;
   margin: 0 auto;
-  padding: 1rem;
+  padding: var(--espace-4);
 }
 
 h1 {
@@ -85,8 +67,8 @@ h1 {
   display: block;
   width: 100%;
   height: auto;
-  border: 1px solid var(--discret);
-  border-radius: 6px;
+  border: 1px solid var(--bordure);
+  border-radius: var(--rayon);
   background: #fbfbf9;
 }
 
@@ -145,7 +127,7 @@ h1 {
 
 .act-note {
   color: var(--discret);
-  font-size: 0.9rem;
+  font-size: var(--taille-note);
 }
 
 .act-question {
