@@ -27,6 +27,19 @@ L'indicateur d'équilibre dit maintenant, avant de déclencher, le bougé attend
 - Sommet de la vitesse : la pire des deux couleurs, bougé attendu et traînée du sujet visé ; le point part aussi vers la vitesse quand le bougé attendu dépasse.
 - Fiches MVT-01, MVT-02 et MVT-04 : ce que dit la nouvelle ligne.
 
+## [1.4.2] - 2026-12-29
+
+Les réponses de Julien aux questions en attente sont écrites, avec les chiffres de son essai T21, qui ouvre le Sujet 40. Rien ne change sur le site.
+
+### Modifié
+
+- `docs/historique.md` : les réponses du 29 décembre 2026, dans ses mots, avec leur issue.
+- `docs/STATE.md` : ce qui attend Julien ne garde que ce qui l'attend encore ; la refonte de l'interface y entre (issue #441).
+- `docs/camera-physique.md` et `docs/contenus.md` : D22, D25 et D27 ne sont plus dites en attente.
+- `docs/outillage.md` : la fluidité du viseur sur le téléphone de Julien (essai T21), point de départ du Sujet 40 ; `docs/tests-a-faire-faire.md` : T21 est fait.
+
+Vérifié : contrôles du référentiel ; chaque réponse relue contre le commentaire de son issue ; les chiffres de T21 relus contre les quatre captures.
+
 ## [1.4.1] - 2026-12-29
 
 La fiche MVT-02 dit maintenant, point par point, ce que le bougé de la main tient de la norme de la CIPA et ce qui est une approximation de TutoPhoto. Aucune photo et aucun texte du simulateur ne changent.
@@ -6757,7 +6770,8 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
-[1.5.0]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.4.1...v1.5.0
+[1.5.0]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.4.2...v1.5.0
+[1.4.2]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.4.1...v1.4.2
 [1.4.1]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.4.0...v1.4.1
 [1.4.0]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.3.15...v1.4.0
 [1.3.15]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.3.14...v1.3.15
