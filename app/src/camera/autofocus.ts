@@ -188,7 +188,7 @@ export class Autofocus {
 
   /**
    * What the automatic area focused on, where the viewfinder shows its place now, out of the canvas perhaps, or behind the
-   * camera (point null); null in the other modes.
+   * camera (point null); null in the other modes. In AF Servo, where the reading showed it (camera/heldTarget.ts).
    */
   target(): SeenTarget | null {
     const held = this.focusTarget;
@@ -196,7 +196,7 @@ export class Autofocus {
     // AF-S reads nothing after a change of area mode: the target held is still the automatic area's (issue #311).
     const { auto, projection } = this.focusArea();
     if (!auto || !projection) return null;
-    return seen(held, projection, this.camera.getViewMatrix(), this.camera.minZ);
+    return seen(held, this.mode(), projection, this.camera.getViewMatrix(), this.camera.minZ);
   }
 
   /**

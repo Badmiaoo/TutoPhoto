@@ -14,11 +14,11 @@ Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré
 
 ## [1.6.3] - 2026-12-29
 
-En AF One-Shot et en AF zone complète, le repère reste maintenant sur l'endroit mis au point quand tu recadres, te déplaces ou changes de focale : avant, il restait au même endroit du viseur et quittait le sujet, et l'indicateur d'équilibre mesurait sous lui (issue #282). C'est une approximation, que l'aide de la fenêtre « Mise au point » dit ; la distance, elle, ne change pas.
+En AF One-Shot et en AF zone complète, le repère reste maintenant sur l'endroit mis au point quand tu recadres ou te déplaces : avant, il restait au même endroit du viseur et quittait le sujet, et l'indicateur d'équilibre mesurait sous lui (issue #282). C'est une approximation, que l'aide de la fenêtre « Mise au point » dit ; la distance, elle, ne change pas.
 
 ### Corrigé
 
-- `app/src/camera/heldTarget.ts`, `app/src/camera/autofocus.ts`, `app/src/ui/shutter.ts` : ce sur quoi la zone automatique a fait le point est gardé à sa place dans la scène ; le repère le suit sur le viseur, se masque hors du cadre ou derrière l'appareil, et le bruit, la profondeur lue et le point visé de la photo se lisent à cet endroit.
+- `app/src/camera/heldTarget.ts`, `app/src/camera/autofocus.ts`, `app/src/ui/shutter.ts` : ce sur quoi la zone automatique a fait le point est gardé à sa place dans la scène ; le repère le suit sur le viseur, se masque hors du cadre ou derrière l'appareil, et le bruit, la profondeur lue et le point visé de la photo se lisent à cet endroit. En AF Servo, rien ne change entre deux lectures : le repère reste à sa place dans le viseur.
 - `app/src/ui/balance.ts` : la ligne de la vitesse ne nomme plus le chien ou le promeneur suivi quand il est sorti du cadre.
 
 ### Ajouté

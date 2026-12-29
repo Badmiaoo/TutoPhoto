@@ -303,8 +303,8 @@ export class Shutter {
     el.reviewImage.addEventListener("click", (e) => void this.magnify(e));
     panel.onViewChange(() => this.placeMarker());
     autofocus.onChange(() => this.placeMarker());
-    // The target of the automatic area is a place in the scene: the marker follows the camera as it turns or moves (issue
-    // #282). Not while a photo is computed: its renders move the camera, and restoreView places the marker afterwards.
+    // In AF-S the target of the automatic area is a place in the scene: the marker follows the camera as it turns or moves
+    // (issue #282). Not while a photo is computed: its renders move the camera, and restoreView places the marker afterwards.
     camera.onViewMatrixChangedObservable.add(() => {
       if (panel.isEnabled()) this.placeMarker();
     });
