@@ -252,5 +252,10 @@
         ]
       }
     ]
+  },
+  "statusLine": {
+    "type": "command",
+    "command": "CLAUDE_STATUSLINE_ANIM=1 python3 \"${CLAUDE_PROJECT_DIR:-.}/.claude/hooks/kit-statusline.py\"",
+    "refreshInterval": 1
   }
 }
