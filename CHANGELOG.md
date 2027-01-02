@@ -12,6 +12,14 @@
 
 Chaque version range ses changements sous : Ajouté, Modifié, Corrigé, Retiré.
 
+## [1.7.2] - 2027-01-02
+
+Le module `statusline` du paquet claude-kit 0.55.2 est installé : dans un terminal, Claude Code affiche en bas de l'écran le modèle, le contexte, le cache, les coûts, la branche et la dernière CI. Le site ne change pas.
+
+### Ajouté
+
+- Barre d'état de Claude Code : `.claude/hooks/kit-statusline.py`, réglé par la clé `statusLine` de `.claude/settings.json`.
+
 ## [1.7.1] - 2026-12-29
 
 Les fiches prennent la mise en page de « la bague » : le titre d'abord, et sur un téléphone tenu droit le bouton « Jouer le défi » reste en bas de l'écran (issue #441, version 2 sur 6).
@@ -6944,6 +6952,7 @@ Première version : le dépôt reprend le brouillon de référentiel v0.2 de `RE
 - `README.md`, `README.en.md`, `CLAUDE.md`, ce changelog.
 - Workflow GitHub Actions qui lance `validate.py` et `coverage.py` sur chaque pull request et sur `main`.
 
+[1.7.2]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.7.1...v1.7.2
 [1.7.1]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.7.0...v1.7.1
 [1.7.0]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.6.5...v1.7.0
 [1.6.5]: https://github.com/Badmiaoo/TutoPhoto/compare/v1.6.4...v1.6.5
