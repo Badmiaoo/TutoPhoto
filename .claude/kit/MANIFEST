@@ -1,5 +1,5 @@
 version 0.55.2
-modules github
+modules github,statusline
 3c0e4a41eb00c3da440d26fe2275822194cd753df22e5738a2312551bb1c89e0  .claude/agents/kit-planner.md
 b4c0db8b51e71acfddd59fd2d96edc1ef56fa0872950238babda0199b24befa6  .claude/agents/kit-reviewer.md
 32dae3052f331ee34d628ef535709b301259a45df7c7522c4d35dcf49873f00b  .claude/hooks/.gitignore
@@ -12,6 +12,7 @@ ad6d38c53305f7179d5edd59dcf8e31a182a7868a8a7ef738f793f2fda22c287  .claude/hooks/
 ce250920e0d160e2b210d19908a2e886bbc815499d556efc0f58a7702d5c816b  .claude/hooks/kit-review-guard.py
 1908ff5891aabaf0210cfb59399ed60f4656a0a800063b40a1985811468f8394  .claude/hooks/kit-reviewer-readonly.py
 4b6e2d10d6a9c4f55e898c0fce9998c1ab00919690c61085e9dc42c29949b408  .claude/hooks/kit-run-hook.py
+07e920ecddc19699fa08239aeba455ceaf39610ee7dd34d038b37ed6fa07d203  .claude/hooks/kit-statusline.py
 32dae3052f331ee34d628ef535709b301259a45df7c7522c4d35dcf49873f00b  .claude/kit/.gitignore
 d67f86dbfa51650dd9e37793c7e17cce1995e102a0eea8d28d48e57ab2b9ad12  .claude/kit/BASE
 f10eef162b996715b070cdb348549708993efc1d40c53ef580463d3ba2b01787  .claude/kit/VERSION
@@ -60,7 +61,7 @@ f9506cb9219aebce5eea33d268f957b8ace1e7e5922e905d54d28d757c634ab5  .claude/rules/
 d762d8e24966ac6c3910e9c2fd73807b68f1dce4747b58be3d77696b7928c674  .claude/rules/style.md
 5bc459f94ee6b012aec980c695b6fadc9219f7e7d74aeb5f35a7fd56f862269a  .claude/rules/tests.md
 5b8a5d54ad2d2a2caec38e9e04fa6c55d286c4d25e96b95b70b9013d850081c8  .claude/rules/workflows.md
-91750cb1b650398349bb203389b4fd03e56b72219bc4fe590d4675d86a7efc1a  .claude/settings.json
+355a48fb4a9b71b7b7f47183cd789b7b0f6f9527b4e2ddca8ca52dcc3c42ccab  .claude/settings.json
 f917776956e78d8c09989977b98b3fc9befb1b4c42ce9f7705c367a793f01b48  .claude/skills/kit-configuring-github/SKILL.md
 505826ab8235b5c73b0d4a2f3ede593e8dbd50584804b578daf2820f87baa95d  .claude/skills/kit-designing-interfaces/SKILL.md
 add740a1cda4399da2d88604f333ff791ef9f2081a9b8d4c00db90d327200379  .claude/skills/kit-designing-interfaces/assets/design-template.md
